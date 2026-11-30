@@ -11,13 +11,13 @@
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "doc_wild_sage" ;
     skos:prefLabel "Wild Sage"@en ;
-    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0408 (Spices Unenumerated). Attested in: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 337."@en ;
+    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0408 (Spices Unenumerated). Attested in: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 337. Facets inherited from its group (Spices, Aromatics & Condiments), whose customs headings share them: land basis, SITC division; not attested for this commodity individually."@en ;
     <ontology/attestationBasis/#resource> "document_attested" ;
     <ontology/dictionarySource/#resource> <https://archive.org/details/b21780535/page/n337> ;
     <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
     <ontology/groundingStatus/#resource> "document_attested_local" ;
-    <ontology/harvestMode/#resource> "unclassified" ;
-    <ontology/landBasis/#resource> "unclassified" ;
-    <ontology/sitcCode/#resource> "oe:sitcUnassigned" ;
+    <ontology/harvestMode/#resource> "cultivated" ;
+    <ontology/landBasis/#resource> "terrestrial_crop" ;
+    <ontology/sitcCode/#resource> "SITC4_07_Coffee_Tea_Cocoa_Spices" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q7685686> ;
     <ontology/subsumedInCustomsHeading/#resource> <id/04/0408/#concept> .

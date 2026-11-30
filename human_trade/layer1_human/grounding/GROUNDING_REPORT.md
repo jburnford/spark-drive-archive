@@ -9,12 +9,12 @@ All QIDs strictly read from verified local authorities (`ceylon/spine`, `empire-
 | Category | Unique Places | Mentions | Share |
 | --- | ---: | ---: | ---: |
 | Global places & polities (Base World + Wikidata 2026-11-09) | 244 | 217,400 | 80.5% |
-| Canadian customs ports (Canada KG + Wikidata 2026-11-09) | 86 | 33,547 | 12.4% |
-| Multi-place customs compounds (`multi_place_aggregate`) | 11 | 2,754 | 1.0% |
-| **Subtotal grounded to verified QID(s)** | **341** | **253,701** | **93.9%** |
+| Canadian customs ports (Canada KG + Wikidata 2026-11-09) | 89 | 33,892 | 12.5% |
+| Multi-place customs compounds (`multi_place_aggregate`) | 14 | 3,079 | 1.1% |
+| **Subtotal grounded to verified QID(s)** | **347** | **254,371** | **94.2%** |
 | Explicit non-geographic / fishery aggregates | 14 | 12,261 | 4.5% |
-| **Total resolved** | **355** | **265,962** | **98.5%** |
-| Remaining unmatched (`places_review_queue.tsv`) | 144 | 4,118 | 1.5% |
+| **Total resolved** | **361** | **266,632** | **98.7%** |
+| Remaining unmatched (`places_review_queue.tsv`) | 138 | 3,448 | 1.3% |
 
 - **Year-aware Empire Evolution `IN_POLITY` links:** **1,065** `(place, year)` pairs in `place_year_polities.tsv`.
 

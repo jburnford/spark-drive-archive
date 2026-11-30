@@ -12,13 +12,13 @@
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "doc_ambergris" ;
     skos:prefLabel "Ambergris"@en ;
-    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0071 (Furs Unenumerated Undressed). Attested in: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (Project Gutenberg #44562)."@en ;
+    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0071 (Furs Unenumerated Undressed). Attested in: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (Project Gutenberg #44562). Facets inherited from its group (Furs & Marine Pelts), whose customs headings share them: SITC division; not attested for this commodity individually."@en ;
     <ontology/attestationBasis/#resource> "document_attested" ;
     <ontology/dictionarySource/#resource> <https://www.gutenberg.org/ebooks/44562> ;
     <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
     <ontology/groundingStatus/#resource> "document_attested_grounded" ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
-    <ontology/sitcCode/#resource> "oe:sitcUnassigned" ;
+    <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" ;
     <ontology/subsumedInCustomsHeading/#resource> <id/00/0071/#concept> ;
     <ontology/usedInIndustry/#resource> <ontology/ind_chocolate_confectionery/#concept>, <ontology/ind_perfumery_cosmetics/#concept> .

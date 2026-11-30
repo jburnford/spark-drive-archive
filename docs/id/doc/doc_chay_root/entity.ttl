@@ -11,13 +11,13 @@
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "doc_chay_root" ;
     skos:prefLabel "Chay Root"@en ;
-    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0054 (Dye Stuffs Unenumerated). Attested in: P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854, Project Gutenberg #15191)."@en ;
+    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0054 (Dye Stuffs Unenumerated). Attested in: P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854, Project Gutenberg #15191). Facets inherited from its group (Natural Dyestuffs, Dyewoods & Pigments), whose customs headings share them: SITC division; not attested for this commodity individually."@en ;
     <ontology/attestationBasis/#resource> "document_attested" ;
     <ontology/dictionarySource/#resource> <https://www.gutenberg.org/ebooks/15191> ;
     <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
     <ontology/groundingStatus/#resource> "document_attested_local" ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
-    <ontology/sitcCode/#resource> "oe:sitcUnassigned" ;
+    <ontology/sitcCode/#resource> "SITC4_53_Dyeing_Tanning_Colouring" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q7085552> ;
     <ontology/subsumedInCustomsHeading/#resource> <id/00/0054/#concept> .

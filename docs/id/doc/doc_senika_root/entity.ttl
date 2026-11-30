@@ -11,11 +11,11 @@
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "doc_senika_root" ;
     skos:prefLabel "Senika Root"@en ;
-    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0122 (Drugs Unenumerated). Attested in: Danika Drugs.xlsx (SKOS Sheet), 1866 British Customs Commodities List (Danika / HGIS Lab)."@en ;
+    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0122 (Drugs Unenumerated). Attested in: Danika Drugs.xlsx (SKOS Sheet), 1866 British Customs Commodities List (Danika / HGIS Lab). Facets inherited from its group (Drugs, Alkaloids & Medicinal Botanicals), whose customs headings share them: SITC division, Theodoridis category; not attested for this commodity individually."@en ;
     <ontology/attestationBasis/#resource> "document_attested" ;
     <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
     <ontology/groundingStatus/#resource> "document_attested_local" ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
-    <ontology/sitcCode/#resource> "oe:sitcUnassigned" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" ;
     <ontology/subsumedInCustomsHeading/#resource> <id/01/0122/#concept> .

@@ -12,14 +12,14 @@
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "doc_bergamot" ;
     skos:prefLabel "Bergamot"@en ;
-    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0124 (Oil Unenumerated). Attested in: 1866 British Customs Commodities List (Danika / HGIS Lab), P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 46, Thomas Mortimer (rev. Dickinson), A General Commercial Dictionary (1823), scan p. 122."@en ;
+    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0124 (Oil Unenumerated). Attested in: 1866 British Customs Commodities List (Danika / HGIS Lab), P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 46, Thomas Mortimer (rev. Dickinson), A General Commercial Dictionary (1823), scan p. 122. Facets inherited from its group (Vegetable & Nut Oils (Palm, Olive, Coconut, Linseed)), whose customs headings share them: land basis, SITC division, Theodoridis category; not attested for this commodity individually."@en ;
     <ontology/attestationBasis/#resource> "document_attested" ;
     <ontology/dictionarySource/#resource> <https://archive.org/details/b21780535/page/n46>, <https://archive.org/details/generalcommercia00mort/page/n122> ;
     <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
     <ontology/groundingStatus/#resource> "document_attested_local" ;
-    <ontology/harvestMode/#resource> "unclassified" ;
-    <ontology/landBasis/#resource> "unclassified" ;
-    <ontology/sitcCode/#resource> "oe:sitcUnassigned" ;
+    <ontology/harvestMode/#resource> "cultivated" ;
+    <ontology/landBasis/#resource> "terrestrial_crop" ;
+    <ontology/sitcCode/#resource> "SITC4_42_Fixed_Vegetable_Fats_and_Oils" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q2607185> ;
     <ontology/subsumedInCustomsHeading/#resource> <id/01/0124/#concept> ;
     <ontology/usedInIndustry/#resource> <ontology/ind_soap_manufacture/#concept> .

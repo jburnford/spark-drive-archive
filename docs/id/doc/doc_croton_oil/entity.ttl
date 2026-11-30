@@ -13,13 +13,13 @@
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "doc_croton_oil" ;
     skos:prefLabel "Croton Oil"@en ;
-    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0124 (Oil Unenumerated). Attested in: J. R. McCulloch, Dictionary of Commerce and Commercial Navigation (1880), scan p. 555."@en ;
+    skos:scopeNote "Document-attested minor 19th-century commodity absent as a standalone line in Layer-1 British/Canadian customs ledgers; typically subsumed under htc:0124 (Oil Unenumerated). Attested in: J. R. McCulloch, Dictionary of Commerce and Commercial Navigation (1880), scan p. 555. Facets inherited from its group (Vegetable & Nut Oils (Palm, Olive, Coconut, Linseed)), whose customs headings share them: land basis, SITC division, Theodoridis category; not attested for this commodity individually."@en ;
     <ontology/attestationBasis/#resource> "document_attested" ;
     <ontology/dictionarySource/#resource> <https://archive.org/details/dictionaryprac00mccu/page/n555> ;
     <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
     <ontology/groundingStatus/#resource> "document_attested_grounded" ;
-    <ontology/harvestMode/#resource> "unclassified" ;
-    <ontology/landBasis/#resource> "unclassified" ;
-    <ontology/sitcCode/#resource> "oe:sitcUnassigned" ;
+    <ontology/harvestMode/#resource> "cultivated" ;
+    <ontology/landBasis/#resource> "terrestrial_crop" ;
+    <ontology/sitcCode/#resource> "SITC4_42_Fixed_Vegetable_Fats_and_Oils" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q2089847> ;
     <ontology/subsumedInCustomsHeading/#resource> <id/01/0124/#concept> .
