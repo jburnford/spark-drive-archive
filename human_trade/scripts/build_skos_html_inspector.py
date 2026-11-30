@@ -467,7 +467,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     <a href="{RAW_URL}/end_use_network_links.tsv">end-use links (TSV)</a>,
     <a href="{RAW_URL}/commodities_mappings.sssom.tsv">mappings (SSSOM)</a> ·
     <a href="{REPO_URL}/blob/main/MANIFEST.json">all files &amp; checksums</a></p>
-  <p class="about">How this was made: the trade observations were transcribed by hand by research assistants. The code, classification rules, editorial notes and documentation were written by large language models under the project lead's direction and review. Definitions and quotes are verbatim from the cited dictionaries, selected by keyword matching and only partly hand-checked.</p>
+  <p class="about">How this was made: the research design is the project lead's: the decision to build from the primary sources, the questions that drove the work (above all, what was hidden inside the unenumerated commodity headings), the approach of working from both directions (from the customs commodities out to their uses, and from the major industries back to their inputs), and the plan to ground as much as possible in Wikidata. The trade observations were transcribed by hand by paid research assistants. The code, classification rules, editorial notes and documentation were written by large language models, working to the project lead's instructions and reviewed by the project lead. Definitions and quotes are verbatim from the cited dictionaries, selected by keyword matching and only partly hand-checked.</p>
 </header>
 
 <div class="container">
