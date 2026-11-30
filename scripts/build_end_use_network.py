@@ -3,7 +3,7 @@
 18-Industry Primary-Source End-Use Network Builder (`oe:industry_scheme`).
 
 Models where 19th-century traded commodities went in British & Imperial manufacturing —
-built strictly from primary-source evidence across ALL 6,455 full-text pages of our
+built strictly from primary-source evidence across ALL 6,648 full-text pages of our
 6 OCR'd / Project Gutenberg 19th-century commercial & manufacturing books:
   - Andrew Ure, Dictionary of Arts, Manufactures, and Mines (PG #44562, 6.57M chars)
   - P. L. Simmonds, Commercial Products of the Vegetable Kingdom (1854, PG #15191)

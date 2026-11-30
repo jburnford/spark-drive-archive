@@ -2411,7 +2411,7 @@ def main():
         "dcterms:title": {"@value": scheme_title, "@language": "en"},
         "dcterms:description": {"@value": scheme_desc, "@language": "en"},
         "dcterms:creator": {"@value": "Dr. Jim Clifford & HGIS Lab, University of Saskatchewan", "@language": "en"},
-        "dcterms:license": {"@id": "https://creativecommons.org/licenses/by/4.0/"},
+        "dcterms:license": {"@id": "https://creativecommons.org/publicdomain/zero/1.0/"},
         "dcterms:created": {"@value": TODAY, "@type": "xsd:date"},
         "owl:versionInfo": VOCAB_VERSION,
         "skos:hasTopConcept": [{"@id": tid} for tid in top_sec_ids],
@@ -2628,7 +2628,7 @@ def main():
                 w.writerow([c["total_rows"], c["status"], c["concept_id"], c["skos_prefLabel"], c["facets"]["substance_head"], c["facets"]["ghost_acres_domain"], c["facets"]["sitc_code"]])
     sssom_path = GROUND / "commodities_mappings.sssom.tsv"
     with open(sssom_path, "w", encoding="utf-8", newline="") as fh:
-        fh.write(f"#curie_map:\n#  htc: {BASE_URI}\n#  wd: http://www.wikidata.org/entity/\n#  agrovoc: http://aims.fao.org/aos/agrovoc/\n#  stw: http://zbw.eu/stw/descriptor/\n#  aat: http://vocab.getty.edu/aat/\n#mapping_set_id: {MAPPING_SET}\n#mapping_set_version: {VOCAB_VERSION}\n#mapping_date: {TODAY}\n#license: https://creativecommons.org/licenses/by/4.0/\n")
+        fh.write(f"#curie_map:\n#  htc: {BASE_URI}\n#  wd: http://www.wikidata.org/entity/\n#  agrovoc: http://aims.fao.org/aos/agrovoc/\n#  stw: http://zbw.eu/stw/descriptor/\n#  aat: http://vocab.getty.edu/aat/\n#mapping_set_id: {MAPPING_SET}\n#mapping_set_version: {VOCAB_VERSION}\n#mapping_date: {TODAY}\n#license: https://creativecommons.org/publicdomain/zero/1.0/\n")
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["subject_id", "subject_label", "predicate_id", "object_id", "object_label", "mapping_justification", "mapping_tool", "author_label", "confidence", "comment"])
         w.writerows([[public_id(subject, "concept"), *fields] for subject, *fields in sssom_rows])

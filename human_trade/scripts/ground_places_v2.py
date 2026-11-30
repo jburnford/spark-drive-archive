@@ -477,6 +477,9 @@ COMPOUND_PLACES = {
     "austria and hungary": ["austria", "hungary"],
     "china and hong kong": ["china", "hong kong"],
     "argentine republic and uruguay": ["argentina", "uruguay"],
+    "india singapore and ceylon": ["british india", "singapore", "ceylon"],
+    "portugal and madeira": ["portugal", "madeira"],
+    "british india bengal and pegu": ["bengal", "burma"],  # Pegu = British Lower Burma after 1852
 }
 
 # Historical Ontario/Quebec customs port spelling aliases (name only, ZERO QIDs!)
@@ -519,6 +522,10 @@ CANADIAN_PORT_ALIASES = {
     ("bytown", "ON"): ["ottawa"],
     ("penetanquishene", "ON"): ["penetanguishene"],
     ("newcastle", "ON"): ["newcastle"],
+    ("new castle", "ON"): ["newcastle"],
+    ("napanee", "ON"): ["greater napanee", "napanee"],  # the town's Wikidata item is the amalgamated municipality
+    ("dickenson s landing", "ON"): ["dickinson s landing ontario", "dickinson s landing"],  # flooded by the Seaway, 1958
+    ("maria town", "ON"): ["mariatown"],
     ("oakville", "ON"): ["oakville"],
     ("oshawa", "ON"): ["oshawa"],
     ("owens sound", "ON"): ["owen sound"],

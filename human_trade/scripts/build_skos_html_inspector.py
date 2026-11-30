@@ -12,10 +12,12 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-from public_rdf import SITE, public_id
+from public_rdf import SITE, VOCAB_VERSION, public_id
 
 BASE = Path(__file__).resolve().parents[2] / "human_trade"
 REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_URL = "https://github.com/jburnford/spark-drive-archive"
+RAW_URL = REPO_URL + "/raw/main/human_trade/layer1_human/grounding"
 GROUND = BASE / "layer1_human" / "grounding"
 OUT_HTML = GROUND / "open_empire_layer1_skos_v4.html"
 DOCS_HTML = REPO_ROOT / "docs" / "index.html"
@@ -305,6 +307,8 @@ header h1 {{
   margin: 0 0 6px 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.65rem; font-weight: 700;
 }}
 header p {{ margin: 0; color: #cedae3; font-size: 0.92rem; max-width: 1120px; }}
+header p.about {{ margin-top: 8px; font-size: 0.86rem; }}
+header a {{ color: #f3d998; }}
 .container {{ max-width: 1500px; margin: 0 auto; padding: 20px 28px 48px; }}
 .kpis {{
   display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px;
@@ -449,8 +453,21 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
 <body>
 <header>
   <h1>Open Empire — 19th-Century Archival Trade SKOS Vocabulary &amp; Text-Mining Gazetteer</h1>
-  <p>4-tier historical commodity SKOS vocabulary (9 Macro-Sectors → 44 Commodity Groups → {len(sub_ids)} S14-safe Substance Groups → <strong>2,066 Layer-1 customs-enumerated</strong> + <strong>{len(doc_concepts):,} document-attested text-mining</strong> <code>htc:</code> concepts, <strong>{gaz_cnt:,}</strong> gazetteer surface forms; dual-typed as <code>skos:Concept</code> &amp; <code>crm:E55_Type</code> for LINCS / CIDOC CRM compatibility), enriched from 6 19th-century commercial dictionaries, Danika's Drugs Project (<em>British Pharmacopoeia</em> 1867 / Savory 1865 / 1866 Customs List), Wikidata, AGROVOC, STW, Getty AAT, and Catalogue of Life. Generated {date.today().isoformat()}.</p>
-<p><a href="{SITE}data/open-empire.ttl.gz" style="color:inherit">Download the full graph (Turtle, gzip)</a> · <a href="{SITE}void.ttl" style="color:inherit">Dataset description (VoID)</a> · <a href="{SITE}identifier-crosswalk.tsv" style="color:inherit">Identifier crosswalk</a></p>
+  <p>4-tier historical commodity SKOS vocabulary (9 Macro-Sectors → 44 Commodity Groups → {len(sub_ids)} Substance Groups → <strong>2,066 Layer-1 customs-enumerated</strong> + <strong>{len(doc_concepts):,} document-attested text-mining</strong> <code>htc:</code> concepts, <strong>{gaz_cnt:,}</strong> gazetteer surface forms; dual-typed as <code>skos:Concept</code> &amp; <code>crm:E55_Type</code> for LINCS / CIDOC CRM compatibility), enriched from 6 19th-century commercial dictionaries, Danika's Drugs Project (<em>British Pharmacopoeia</em> 1867 / Savory 1865 / 1866 Customs List), Wikidata, AGROVOC, STW, Getty AAT, and Catalogue of Life. Generated {date.today().isoformat()}.</p>
+  <p class="about">Vocabulary version {VOCAB_VERSION} · Project lead: Jim Clifford, HGIS Lab, University of Saskatchewan ·
+    Public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>); <a href="{REPO_URL}/blob/main/CITATION.cff">please cite</a> ·
+    <a href="{REPO_URL}">Code, data &amp; documentation on GitHub</a> ·
+    Download: <a href="{SITE}data/open-empire.ttl.gz">full graph (Turtle, gzip)</a>,
+    <a href="{SITE}void.ttl">dataset description (VoID)</a>,
+    <a href="{SITE}identifier-crosswalk.tsv">identifier crosswalk</a>,
+    <a href="{RAW_URL}/commodities_skos_extended.ttl">SKOS vocabulary (Turtle)</a>,
+    <a href="{RAW_URL}/commodities_skos_extended.jsonld">JSON-LD</a>,
+    <a href="{RAW_URL}/commodity_gazetteer.tsv">text-mining gazetteer (TSV)</a>,
+    <a href="{RAW_URL}/places_grounding.jsonl">places (JSONL)</a>,
+    <a href="{RAW_URL}/end_use_network_links.tsv">end-use links (TSV)</a>,
+    <a href="{RAW_URL}/commodities_mappings.sssom.tsv">mappings (SSSOM)</a> ·
+    <a href="{REPO_URL}/blob/main/MANIFEST.json">all files &amp; checksums</a></p>
+  <p class="about">How this was made: the trade observations were transcribed by hand by research assistants. The code, classification rules, editorial notes and documentation were written by large language models under the project lead's direction and review. Definitions and quotes are verbatim from the cited dictionaries, selected by keyword matching and only partly hand-checked.</p>
 </header>
 
 <div class="container">
@@ -574,7 +591,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
   <!-- TAB 2: HIERARCHY -->
   <div id="tab-hierarchy" class="panel">
     <div class="card" style="margin-bottom:14px;">
-      <strong>4-Tier SKOS Hierarchy Structure:</strong> <code>htc:scheme</code> → <strong>9 Macro-Sectors</strong> (<code>skos:hasTopConcept</code>) → <strong>44 Mid-Level Commodity Groups</strong> (e.g., <em>Stimulant Beverages &amp; Infusions</em> uniting Tea, Coffee &amp; Cocoa; <em>Latexes &amp; Elastic Gums</em> uniting Caoutchouc, India Rubber &amp; Gutta Percha) → <strong>{len(sub_ids)} S14-safe Substance Groups</strong> → <strong>2,066 Verbatim Customs Headings</strong> (0 orphan concepts). Click any leaf chip to inspect it.
+      <strong>4-Tier SKOS Hierarchy Structure:</strong> <code>htc:scheme</code> → <strong>9 Macro-Sectors</strong> (<code>skos:hasTopConcept</code>) → <strong>44 Mid-Level Commodity Groups</strong> (e.g., <em>Stimulant Beverages &amp; Infusions</em> uniting Tea, Coffee &amp; Cocoa; <em>Latexes &amp; Elastic Gums</em> uniting Caoutchouc, India Rubber &amp; Gutta Percha) → <strong>{len(sub_ids)} Substance Groups</strong> (one per distinct substance within a group; their labels never duplicate a customs heading's label, so every <code>skos:prefLabel</code> in the scheme is unique) → <strong>2,066 Verbatim Customs Headings</strong> (0 orphan concepts). Click any leaf chip to inspect it.
     </div>
     <div id="tree-root"></div>
   </div>
@@ -583,7 +600,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
   <div id="tab-industries" class="panel">
     <div class="card" style="margin-bottom:14px;">
       <strong>18-Industry Primary-Source End-Use Network (<code>oe:usedInIndustry</code> / <code>oe:usesCommodityInput</code>):</strong>
-      Every commodity link below is mined from the <strong>full text of 6 19th-century commercial &amp; manufacturing books</strong> (6,455 pages across Ure 1840, Simmonds 1854 &amp; 1892, McCulloch 1880, Mortimer 1823, and Watt 1908) — uniting <strong>Layer-1 customs-enumerated commodities</strong> with <strong>Document-Attested minor inputs (<code>htc:doc_*</code>)</strong> without altering the 4-tier material taxonomy. Select any industry pill below or search across all 18 industries.
+      Every commodity link below is mined from the <strong>full text of 6 19th-century commercial &amp; manufacturing books</strong> (6,648 pages across Ure 1840, Simmonds 1854 &amp; 1892, McCulloch 1880, Mortimer 1823, and Watt 1908) — uniting <strong>Layer-1 customs-enumerated commodities</strong> with <strong>Document-Attested minor inputs (<code>htc:doc_*</code>)</strong> without altering the 4-tier material taxonomy. Links are keyword-mined and then hand-reviewed in part: the sentence counts below are <strong>keyword-matched sentences</strong>, of which up to three per link are quoted verbatim with a citation. Links resting on a single quote are candidates, not findings (see <code>review_status</code> in the downloadable links file). Select any industry pill below or search across all 18 industries.
     </div>
     <div class="controls" style="margin-bottom:10px">
       <input type="text" id="ind-q" placeholder="Filter inputs or search across all 18 industries (e.g. 'palm oil', 'cochineal', 'shellac', 'quicksilver')..." oninput="renderIndustries()">
@@ -920,7 +937,7 @@ function renderTable() {{
             </div>
             <div class="detail-box">
               <h4>Archival Provenance &amp; Dictionary Sources</h4>
-              <div><strong>Years:</strong> ${{c.y0 || '?'}}–${{c.y1 || '?'}}</div>
+              <div><strong>Years:</strong> ${{c.basis === 'doc' ? 'not in the ledgers (dated by its dictionary source)' : (c.y0 || '?') + '–' + (c.y1 || '?')}}</div>
               <div><strong>Series:</strong> ${{esc(c.ser.join('; ') || 'n/a')}}</div>
               <div><strong>Theodoridis Bucket:</strong> <code>${{c.th}}</code></div>
               ${{c.b1866 ? `<div><strong>1866 SKOS Broader:</strong> <code>htc1866:${{esc(c.b1866)}}</code></div>` : ''}}
@@ -1539,6 +1556,7 @@ function renderIndustries() {{
   const l1n = rows.filter(x => x.attestation_basis === 'customs_enumerated').length;
   const docn = rows.length - l1n;
   const totM = rows.reduce((s, x) => s + (x.mention_count || 0), 0);
+  const totQ = rows.reduce((s, x) => s + (x.evidence_quotes || []).length, 0);
 
   let html = `
     <div class="card" style="margin-bottom:14px;border-left:4px solid #1d4e6b">
@@ -1548,7 +1566,8 @@ function renderIndustries() {{
           <span class="badge b-exact">${{rows.length}} Attested Inputs</span>
           <span class="badge b-close">${{l1n}} Layer-1 Customs</span>
           <span class="badge b-doc">${{docn}} Doc-Attested</span>
-          <span class="badge b-tag">${{fmt(totM)}} Primary-Source Sentences</span>
+          <span class="badge b-tag">${{fmt(totM)}} Keyword-Matched Sentences</span>
+          <span class="badge b-tag">${{fmt(totQ)}} Verbatim Quotes Shown</span>
         </div>
       </div>
       <p style="margin:8px 0 0 0;color:var(--muted);font-size:0.86rem">${{esc(meta.desc)}}</p>
@@ -1592,7 +1611,7 @@ function renderIndustries() {{
           <td>${{tierBadge}}</td>
           <td>
             <span class="badge b-exact">${{r.book_count}} book${{r.book_count>1?'s':''}}</span>
-            <div class="mono" style="color:var(--muted);margin-top:2px">${{r.mention_count}} sent.</div>
+            <div class="mono" style="color:var(--muted);margin-top:2px">${{r.mention_count}} matched sent.</div>
           </td>
           <td>${{quotesHtml}}</td>
         </tr>`;

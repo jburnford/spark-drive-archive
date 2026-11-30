@@ -16,7 +16,7 @@ All QIDs strictly read from verified local authorities (`ceylon/spine`, `empire-
 | **Total resolved** | **355** | **265,962** | **98.5%** |
 | Remaining unmatched (`places_review_queue.tsv`) | 144 | 4,118 | 1.5% |
 
-- **Year-aware Empire Evolution `IN_POLITY` links:** **1,067** `(place, year)` pairs in `place_year_polities.tsv`.
+- **Year-aware Empire Evolution `IN_POLITY` links:** **1,065** `(place, year)` pairs in `place_year_polities.tsv`.
 
 ## 2. 4-Tier Archival Commodity SKOS v4 Ontology (`2,066` Persistent `htc:` Concepts)
 - **Hierarchy:** `htc:scheme` → **9 Macro-Sectors** (`skos:hasTopConcept`) → **44 Mid-Level Commodity Groups** → **181 S14-safe Substance Groups** (`htc:sub_*`) → **2,066 Verbatim Customs Concepts** (residuals cut to **3.08%** / 4,697 rows).

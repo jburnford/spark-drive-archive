@@ -144,7 +144,7 @@ def main():
         f"    dcterms:title {ttl_str(scheme_title)}@en ;\n"
         f"    dcterms:description {ttl_str(scheme_desc)}@en ;\n"
         '    dcterms:creator "Dr. Jim Clifford & HGIS Lab, University of Saskatchewan"@en ;\n'
-        '    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;\n'
+        '    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n'
         f'    dcterms:created "{TODAY}"^^xsd:date ;\n'
         '    owl:versionInfo "3.0-layer1-human" ;\n'
         f"    skos:hasTopConcept {', '.join(top_dom_ids)} .\n"
@@ -163,7 +163,7 @@ def main():
             "dcterms:title": {"@value": scheme_title, "@language": "en"},
             "dcterms:description": {"@value": scheme_desc, "@language": "en"},
             "dcterms:creator": {"@value": "Dr. Jim Clifford & HGIS Lab, University of Saskatchewan", "@language": "en"},
-            "dcterms:license": {"@id": "https://creativecommons.org/licenses/by/4.0/"},
+            "dcterms:license": {"@id": "https://creativecommons.org/publicdomain/zero/1.0/"},
             "dcterms:created": {"@value": TODAY, "@type": "xsd:date"},
             "owl:versionInfo": "3.0-layer1-human",
             "skos:hasTopConcept": [{"@id": tid} for tid in top_dom_ids],
@@ -438,7 +438,7 @@ def main():
     sssom_path = GROUND / "commodities_mappings.sssom.tsv"
     with open(sssom_path, "w", encoding="utf-8", newline="") as fh:
         fh.write(f"#curie_map:\n#  htc: {BASE_URI}\n#  wd: http://www.wikidata.org/entity/\n#  agrovoc: http://aims.fao.org/aos/agrovoc/\n#  stw: http://zbw.eu/stw/descriptor/\n#  aat: http://vocab.getty.edu/aat/\n")
-        fh.write(f"#mapping_set_id: {BASE_URI}mappings/v3\n#mapping_date: {TODAY}\n#license: https://creativecommons.org/licenses/by/4.0/\n")
+        fh.write(f"#mapping_set_id: {BASE_URI}mappings/v3\n#mapping_date: {TODAY}\n#license: https://creativecommons.org/publicdomain/zero/1.0/\n")
         w = csv.writer(fh, delimiter="\t")
         w.writerow(["subject_id", "subject_label", "predicate_id", "object_id", "object_label", "mapping_justification", "mapping_tool", "author_label", "confidence", "comment"])
         w.writerows(sssom_rows)

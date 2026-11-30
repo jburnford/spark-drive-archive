@@ -350,6 +350,39 @@ def read_danika_descriptions(path: Path):
     return descs
 
 
+# Document-attested commodities whose dictionary entry names no binomial but whose plant is not in doubt.
+# Names only: each is resolved through dictionary_binomials_grounded.jsonl, never to a QID written here.
+DOC_CURATED_TAXA = {
+    "abaca": "musa textilis",  # Manila hemp
+}
+
+GROUP_DEFAULT_SHARE = 1.0
+PLANT_LAND_BASES = {"terrestrial_crop", "terrestrial_forest"}
+GROUP_DEFAULT_MIN = 5
+_UNSET = {"land_basis": "unclassified", "sitc_code": "oe:sitcUnassigned", "theodoridis_category": "unclassified"}
+
+
+def group_facet_defaults(l1_concepts):
+    """Per commodity group, the land basis / SITC division / Theodoridis bucket that every one of its customs
+    headings shares (at least five of them). A document-attested commodity that the label rules leave
+    unclassified may inherit these; mixed groups (drugs, dyestuffs, furs) yield nothing. Land basis is inherited
+    more narrowly still, see main(): a group is a commercial class, not an ecological one, so Bismuth filed
+    under drugs is no crop and Albumen filed under chemicals is no mineral."""
+    counts = defaultdict(lambda: defaultdict(Counter))
+    for c in l1_concepts:
+        grp = c["ontology"]["group_id"].replace("htc:", "")
+        for f in _UNSET:
+            counts[grp][f][c["facets"][f]] += 1
+    out = {}
+    for grp, per in counts.items():
+        for f, cnt in per.items():
+            n = sum(cnt.values())
+            val, top = cnt.most_common(1)[0]
+            if val != _UNSET[f] and n >= GROUP_DEFAULT_MIN and top / n >= GROUP_DEFAULT_SHARE:
+                out.setdefault(grp, {})[f] = val
+    return out
+
+
 def load_danika_and_1866():
     """Load curated commodities, altLabels, multi-use roles, and descriptions from Danika's Drugs Project."""
     cache_path = DICT_DIR / "danika_and_1866_extracted.json"
@@ -551,6 +584,7 @@ def load_doc_decisions():
 def main():
     # 1. Load Layer-1 Customs-Enumerated Core + ALL base SKOS prefLabels (including htc:sg_* substance groups!)
     l1_concepts = [json.loads(l) for l in open(GROUND / "commodities_concepts.jsonl", encoding="utf-8") if l.strip()]
+    group_defaults = group_facet_defaults(l1_concepts)
     base_jld_pref = json.loads((GROUND / "commodities_skos.jsonld").read_text(encoding="utf-8"))
     all_base_skos_prefs = set()
     for n in base_jld_pref["@graph"]:
@@ -890,6 +924,15 @@ def main():
                     "qid": bg["qid"], "taxon_name": bg["taxon_name"],
                     "col_id": bg.get("col_id", ""), "relation": "danika_binomial",
                 })
+        if k in DOC_CURATED_TAXA and not taxa:
+            bg = binom_map.get(DOC_CURATED_TAXA[k])
+            if not bg:
+                raise ValueError(f"DOC_CURATED_TAXA: {DOC_CURATED_TAXA[k]!r} is not in dictionary_binomials_grounded.jsonl")
+            seen_tq.add(bg["qid"])
+            taxa.append({
+                "qid": bg["qid"], "taxon_name": bg["taxon_name"],
+                "col_id": bg.get("col_id", ""), "relation": "curated_source_taxon",
+            })
         if k in ("coca", "cocaine") and not taxa:
             tx = v4.pick_taxon(wd_by_term.get("erythroxylum coca", []))
             if tx and tx["qid"] not in seen_tq:
@@ -920,6 +963,22 @@ def main():
         )
         if cp["danika_notes"]:
             scope_note += f" Research note: {cp['danika_notes'][:180]}."
+        inherited = []
+        gd = group_defaults.get(cp["group"], {})
+        for cp_key, facet, name in (("land_basis", "land_basis", "land basis"), ("sitc", "sitc_code", "SITC division"),
+                                    ("theodoridis", "theodoridis_category", "Theodoridis category")):
+            if cp[cp_key] != _UNSET[facet] or facet not in gd:
+                continue
+            # Land basis needs evidence about the commodity itself: a Linnaean source taxon, in a plant-based group.
+            if facet == "land_basis" and not (taxa and gd[facet] in PLANT_LAND_BASES):
+                continue
+            cp[cp_key] = gd[facet]
+            inherited.append((facet, name))
+        if inherited:
+            scope_note += (
+                f" Facets inherited from its group ({v4.GROUPS[cp['group']][0]}), whose customs headings share them: "
+                f"{', '.join(n for _, n in inherited)}; not attested for this commodity individually."
+            )
 
         rec = {
             "concept_id": cid,
@@ -958,6 +1017,7 @@ def main():
                 "theodoridis_category": cp["theodoridis"],
                 "sitc_code": cp["sitc"],
                 "is_aggregate": False,
+                "inherited_from_group": [f for f, _ in inherited],
             },
             "wikidata_anchor": ({
                 "mapping_relation": "skos:closeMatch",
