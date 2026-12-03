@@ -24,6 +24,7 @@ PUBLISHED = (
        ROOT / "docs" / "data" / "open-empire.ttl.gz", ROOT / "docs" / "void.ttl",
        DOCS / ".nojekyll", DOCS / "records.css", ROOT / "docs" / "identifier-crosswalk.tsv"]
     + sorted((ROOT / "human_trade" / "layer1_human" / "names").glob("*.tsv"))
+    + sorted(p for p in (ROOT / "layer2_llm" / "cust4").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
 )
 
 
@@ -45,7 +46,7 @@ def rows(path: Path) -> int:
 
 
 def main():
-    curated = sorted(GROUND.glob("curated_*.tsv"))
+    curated = sorted(GROUND.glob("curated_*.tsv")) + sorted((ROOT / "layer2_llm" / "cust4").glob("curated_*.tsv"))
     manifest = {
         "vocabulary": "Open Empire historical trade commodities",
         "vocabulary_version": VOCAB_VERSION,

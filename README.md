@@ -27,12 +27,12 @@ Run `python scripts/build_entity_pages.py` to generate the static pages from the
    - Raw archival transcription spreadsheets and unpermissioned raw archival source files (`human_trade/raw_sources/`).
    - Licensed/vendor digitized corpora (e.g., Adam Matthew `CO 879`, paywalled JSTOR, `historyofceylontea.com`).
    - Large binary PDFs and raw OCR page dumps (`/mnt/data/jic823/open_empire_corpus/`).
-3. **Layer Separation:** Layer-1 (`human_transcribed`) extracted trade records are kept strictly distinct from future Layer-2 (`llm_extracted`) archival OCR extractions.
+3. **Layer Separation:** Layer-1 (`human_transcribed`) extracted trade records are kept strictly distinct from Layer-2 (`llm_extracted`) archival extractions. Layer 2 began in December 2026 with the TNA `CUST 4` import ledgers (`layer2_llm/cust4/`).
 
 ## Build, Version and Verification
 - **Version 7.0** (`MANIFEST.json`): one record of the vocabulary version, namespaces, Wikidata snapshot, curated-table sizes and a SHA-256 for every published file.
 - **Verify the published files** without any restricted source: `pip install rdflib && python scripts/verify.py` (file hashes, Turtle = JSON-LD, core ⊂ extended, the end-use graph joins to the vocabulary by IRI, tier filters, clean hierarchy, plausible dates).
-- **Rebuild everything** in dependency order: `scripts/build_all.sh` (needs the raw sources and external data roots; override with `OE_WD_SLIM_GLOB`, `OE_OCR_ROOT`, `OE_GUTENBERG_ROOT`). Outputs are deterministic.
+- **Rebuild everything** in dependency order: `scripts/build_all.sh` (needs the raw sources and external data roots; override with `OE_WD_SLIM_GLOB`, `OE_OCR_ROOT`, `OE_GUTENBERG_ROOT`, `OE_CUST4_ROOT`). Outputs are deterministic.
 - `archive/end_use_pilot/` holds the superseded 3-industry pilot. Do not load it alongside the end-use network.
 
 ## Repository Layout
@@ -40,6 +40,7 @@ Run `python scripts/build_entity_pages.py` to generate the static pages from the
 - `manifests/` — Audited Internet Archive / BHL item catalogs (`wave1_economic_botany.tsv`, `wave1b_commercial_dictionaries*.tsv`, `wave2_colonial_bluebooks.tsv`, `wave3_regional_ghost_acres.tsv`, and discovery snapshots).
 - `scripts/` — Discovery, curation, download, Narval Slurm OCR bundling, dictionary parser (`parse_commercial_dictionaries.py`), and binomial grounding (`ground_dictionary_binomials.py`).
 - `dictionaries/` — Parsed structured lexicon (`commercial_dictionaries_lexicon.jsonl`, 28,063 entries across 6 19th-century commercial dictionaries) and verified Linnaean taxon grounding (`dictionary_binomials_grounded.jsonl`, 1,193 Wikidata/Catalogue of Life taxa).
+- `layer2_llm/cust4/` — Layer-2 (`llm_extracted`) rows from the TNA `CUST 4` import ledgers, built by `scripts/build_cust4_layer.py`: verbatim ledger headings, status wording (warehoused, free, British/foreign plantation) read into its own column, and every heading mapped to an `htc:` concept on a recorded basis or left in a review queue. See `layer2_llm/cust4/README.md` and `CUST4_INGEST_REPORT.md` (regenerated each build) for current coverage. The comparison also shows the Layer-1 `CUST 4` rows are an edited transcription (headings standardised, duty lines summed).
 - `human_trade/`
   - `scripts/` — Layer-1 consolidation (`build_human_layer1.py`), places/polities grounding (`ground_places_v2.py`), SKOS v4 builder (`build_skos_v4.py`), and interactive HTML inspector builder (`build_skos_html_inspector.py`).
   - `layer1_human/` — Consolidated extracted Layer-1 observations (`human_trade_observations.tsv.gz`, 153,579 rows cleanly partitioned by `row_kind`), `CONSOLIDATION_REPORT.md`, `names/*.tsv`, and `grounding/` (persistent `htc_id_registry.tsv`, `commodities_skos.{ttl,jsonld}`, `commodities_mappings.sssom.tsv`, `places_grounding.jsonl`, `place_year_polities.tsv`, `GROUNDING_REPORT.md`, Opus review reports, and standalone `open_empire_layer1_skos_v4.html`).

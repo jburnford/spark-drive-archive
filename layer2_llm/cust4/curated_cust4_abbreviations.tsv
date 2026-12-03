@@ -1,0 +1,97 @@
+kind	pattern	replacement	note
+qualifier	\bware?h?(?:ous)?[.']?e?[.']?d\b\.?|\bwarehoused\b|\bwareh\.|\bward\.|\bw[.']d\b\.?|\bwd\.	warehoused	Goods entered into bonded warehouse; duty not yet paid. Spellings seen 1809: Warehoused, Warehd., Wareh.d, Wareh'd, Warehous'd, War.d, Ward., W.d, Wd.
+qualifier	\bb(?:ritish|rith|rit|ri|r|sh|th|t|h)?[.']?h?\.?\s*(?:plantation|p[lant.']*)(?=\s|,|$)	british_plantation	Produce of a British plantation (lower duty class). Spellings seen 1809: British Plantation, B.h Pltn, Bsh Pltn, Brit. Plant., Br. Pn., B.Pn.
+qualifier	\bf(?:oreign|orn|or|n)?[.']?n?\.?\s*(?:plantation|p[lant.']*)(?=\s|,|$)	foreign_plantation	Produce of a foreign plantation (higher duty class). Spellings seen 1809: Fn. Pltn., Forn. Pltn., For.n Pl.tn
+qualifier	,\s*free\s*$	free	Line entered free of duty; the same heading usually appears beside it as a dutiable line
+qualifier	[,:]?\s*\bnot\s+of(?:\s+(?:and|&)\s+from)?\s+b(?:r(?:it(?:i?sh)?)?|sh|t)?[.:']?h?[.:]?\s+poss(?:essions?|[.']?ns?)?\b[.:]?	not_british_possessions	Duty class in the 1850 ledger: goods not the produce of a British possession (higher duty). Wording seen 1850: not of Brit. Poss; Not of British Possessions. 1840: not of B. Poss.
+qualifier	[,:]?\s*\bof(?:\s+(?:and|&)\s+from)?\s+b(?:r(?:it(?:i?sh)?)?|sh|t)?[.:']?h?[.:]?\s+poss(?:essions?|[.']?ns?)?\b[.:]?	british_possessions	Duty class in the 1850 ledger: produce of a British possession (lower duty). Wording seen 1850: Of British Possessions, Of and from British Possessions. Listed after the 'not of' row so that row is read first. 1840: of B. Poss., of Bsh. Possessions, of Britsh. Possns.
+qualifier	[,:]?\s*\bof\s+(?:british\s+taking(?:\s*(?:and|&)\s*curing)?|b(?:r(?:it(?:i?sh)?)?|sh|t)?[.:']?h?[.:]?\s+fish[.']?(?:ings?|ery|g|y)\b\.?)\b:?	british_taking	Fish taken by British fishermen (free or lower duty). Wording seen 1850: Fish, Of British taking. 1840 whale oil, whalefins and seal skins: of British Fishing, of Brit. Fishg, of Bt. Fishy.
+qualifier	[,:]?\s*\bof\s+(?:foreign\s+taking(?:\s*(?:and|&)\s*curing)?|f(?:or(?:eig)?n?|n)\.?\s+fish[.']?(?:ings?|ery|g|y)\b\.?)\b:?	foreign_taking	Fish taken by foreign fishermen (dutiable). Wording seen 1850: Fish, of Foreign taking. 1840: of Foreign Fishing, of For. Fishg.
+qualifier	[,:]?\s*\b(?:of\s+)?b(?:rit|r|sh|t)\.?\s+f(?:ish(?:ing|ery|y|g)?|y)\b\.?	british_taking	1823 and 1824 whale oil and whalefins lines, written short and often without 'of': Br. Fy, Bt. Fy, Br. Fishy, Br. Fishing
+qualifier	[,:]?\s*\b(?:of\s+)?f(?:or|orn|n)\.?\s+f(?:ish(?:ing|ery|y|g)?|y)\b\.?	foreign_taking	1823 and 1824 short form of 'of Foreign Fishing': For. Fy, Forn. Fishy
+word	\botherw(?:ise|[.']?s?e|'d|\.)?(?=\s|,|$)|\both[.']se\b|\bother[.']se\b	otherwise
+word	\bdes(?:c(?:ri)?)?[.']?b?[.']?e?[.']?d\b\.?|\bdescribed\b|\bdesbd\.?	described
+word	\bundre?st\b	undressed	Period spelling of undressed
+word	\bdre?st\b	dressed	Period spelling of dressed
+word	\bunmanuf(?:ac)?[.']?d\b\.?	unmanufactured
+word	\bmanuf(?:ac)?[.']?d\b\.?	manufactured
+word	\bexc(?:ee)?(?:d)?[.']?g\b\.?|\bexc\.	exceeding
+word	\bupw[.']?ds?\b\.?|\bup[.']ds\b	upwards
+word	\bin(?:ch|c)?[.']?e?s\b\.?|\bin\.(?=\s|,|$)|\binch\.	inches
+word	\bdia(?:m)?[.']?r\b\.?|\bdiam\.|\bdiatr\b\.?|\bd[.']r\b	diameter
+word	\bft\.	feet
+word	\bothw\.|\botherse\.	otherwise	
+word	\bexcd\.|\bexceedd\.	exceeding	'not excd. 50 Ins.' is 'not exceeding 50 inches'
+word	\bundr\.	under	
+word	\bmakg\.	making	
+word	\bbowspts\.	Bowsprits	
+word	\bdia\b\.?	diameter	
+word	\bjordn\b\.?	Jordan	
+word	\bunwrot\b\.?	unwrought	
+word	\bwrot\b\.?	wrought	
+word	\bcomn\.	common	
+word	\bforn\.|\bfn\.	Foreign	Standalone, after the plantation qualifiers have been read
+word	\botherwse\.|\bothse\.|\botherwe\.|\bothe\.se\b	otherwise	
+word	\bexg\.|\bexceed\.|\bexcee\.	exceeding	
+word	\bsqu?[.']r?e\b|\bsq\.|\bsqe\.|\bsqu\.	square	
+word	\bbr[.']?o?d\b\.?	broad	Linen widths: 'In. br.d' is 'inches broad'
+word	\btann?[.']d\b	tanned	
+word	\bmanufs\.|\bmanuf[.']rs\b	Manufactures	
+word	\b(\w+?)[.']d\b	\1ed	Elided past participle: smok'd, preserv'd, polish'd
+word	\b(\w+?)[.']g\b	\1ing	Elided participle: mak.g, Towel'g
+word	\bmelasses\b	molasses	Period spelling
+word	\bpease\b	peas	Period spelling
+word	\bvizt?\b[.,:]*		Clerks' connective (videlicet) between a heading and its sub-line; carries no meaning for matching. Seen 1850: vizt, vizt., Vizt:
+word	\bcontinued\b[.,]?		A heading carried over from the previous page (1850: 'Pears, Continued, vizt. Raw').
+word	\bunenu(?:m)?e?e?d\b\.?	unenumerated	1850 clerks' contractions: unenumd., unenumed, unenued
+word	\benume?e?d\b\.?	enumerated	1850: enumd, enumed, enumeed
+word	\bpart[a-z.']*(?=\s+(?:charged|enum))	particularly	1850: part., part.y, partr., particy, parti.ly before 'charged' or 'enumerated'
+word	\bcontg\b\.?	containing	1850 glass lines: 'not contg. more than 9 square feet'
+word	\bexced?g\b\.?|\bexce\.	exceeding	
+word	\bhandkfs\b\.?	Handkerchiefs	
+word	\bprohd\b\.?	prohibited	1850 sugar lines
+word	\bcontd\b\.?,?		A heading carried over from the previous page, abbreviated (1850: 'Silk Manufactures, Of Foreign Europe, Contd.').
+word	\bhist[.']?y\b	History	
+word	\bremanuf[a-z.']*d\b\.?	remanufactured	1850: 'Copper Old, fit only to be remanufd'
+word	\bdescrd\b\.?|\bdesc\b\.?(?=\s*$)	described	
+word	\bcolor(ed|s)?\b	colour\1	Spelling without the u, used by some 1850 clerks
+word	\bex[dc]?g\b\.?	exceeding	1840: exg., exdg.
+word	\bc[no]tg\b\.?	containing	1840: cntg., cotg.
+word	\bent[d']?\b\.?(?=\s+(?:at|by|from|before)\b)	entered	1840: entd. at value, ent. at value, entd. from 25 June
+word	\bacc(?:or)?d?g\b\.?	according	1840 timber lines: accg. to the scale of duties
+word	\bincl(?:d)?g\b\.?	including	1840 timber lines: inclg. balks
+word	\bgt?\b\.?\s+(?=britain)	Great 	1840 timber lines: scale of duties for Gt. Britain, G. Britain
+word	\bft\b\.?	feet	1840 timber lines
+word	\bupds\b\.?	upwards	1840 timber lines
+word	\bcub\b\.?(?=\s+inch)	cubic	1840 lemons and oranges lines
+word	\bm(?:an(?:u?f(?:r)?s?|s|t)?|fs)\b\.?(?=\s+(?:of|for|exclusive|not)\b)	manufactures	1840: manf., manfs., manuf., manufs., manfrs., mans., mant., mfs. before of, for, exclusive, not
+word	\bman[f']?d\b\.?	manufactured	1840: mand., manfd.
+word	^\s*(?:foreign\s+produce\s+(?:and|&)\s+manufactures|(?:irish\s+)?produce\s+(?:and|&)\s+manufactures(?:\s+of\s+the\s+islands?)?|produce\s+of\s+the\s+isle\s+of\s+man)\s*,\s*(?=\S)		1840, Channel Islands and Isle of Man accounts: the section heading over the lines for the islands' own produce and for foreign goods sent on from them. Removed only when a commodity follows; the bare heading is kept. 1823 and 1824: the same for 'Irish Produce & Manufactures', 'Produce and Manufactures' and 'Produce of the Isle of Man'.
+word	\both(?:e|r|er|we|w|s)?\b\.?(?=\s+des)	otherwise	1823 and 1824: othr., othe., oth., other., othwe., oths. before 'described'
+word	(?<=otherwise\s)des(?:cr?|cred)?\b\.?	described	1823 and 1824: des., desc., descr. after 'otherwise'
+word	\bexd\b\.?|\bexing\b	exceeding	1823 and 1824: exd.; 'exing' is ex'g after the elided-participle rule
+word	\bsqre?\b\.?	square	1823 and 1824: sqr., sqre.
+word	\bperf(?:m?e?d)?\b\.?(?=\s|,|$)	perfumed	1823 and 1824 oil lines: perfd., perfmd., perf.
+word	\bcheml\b\.?	chemical	1823 and 1824 oil lines: cheml.
+word	\bunm(?:an|a|n)?u?f(?:ac)?t?e?d\b\.?	unmanufactured	1823 and 1824: unmfd, unmanfd, unmanufactd, unmnfd, unmafd
+word	\bm(?:an|a|n)?u?f(?:ac)?t?e?d\b\.?|\bmanafd\b\.?	manufactured	1823 and 1824: mfd, manfd, manufactd, manafd
+word	\b(?:manu?f(?:r|t|act)?s?|mfs|mfre?s?|mnf|mf)\b\.?	manufactures	1823 and 1824: manfs., manf., manuf., manft., manfr., mfs., mfres., mfr., manufacts.
+word	\bunen(?:e?d|td)?\b\.?	unenumerated	1823 and 1824: unend, unened, unen., unentd
+word	\bunr(?:ae)?d\b\.?	unrated	1823 and 1824: unrd, unraed
+word	\bcheqd\b\.?|\bchkd\b\.?	chequered	1823 and 1824 cotton and linen lines: cheqd., chkd.
+word	\bstri?pd\b\.?|\bstpd\b\.?	striped	1823 and 1824 cotton lines: stripd., stpd.
+word	\bpols?d\b\.?	polished	1823 and 1824: pold., polsd.
+word	\bprep(?:d|ard|aird)?\.	prepared	1823 and 1824: prepd., prepard., prep.
+word	\billus?t?(?:r|e|ve|tve)?\b\.?(?=\s+of\b)	illustrative	1823 and 1824 specimens lines: illustr., illuste., illve., ill. of Natural History
+word	\bn(?:at|atl|l)?\b\.?\s+h(?:ist(?:ory)?|y)\b\.?	Natural History	1823 and 1824 specimens lines: N. History, N. Hy, Nat. Hist.
+word	\bet?\.\s+india\b	East India	1823 and 1824: E. India, Et. India
+word	\bpr\.(?=\s+(?:yard|lb|cwt|dozen|gallon)\b)	per	1823 and 1824 lace lines: 5s. pr. Yard
+word	(?<=in\s)dr\b\.?	diameter	1823 and 1824 hat lines: not exceeding 22 inches in dr
+word	(?<=\d\s)is\b\.	inches	1823 and 1824 timber lines: 2 Is. thick
+word	\bpcs\b\.?	pieces	1823 and 1824: Hides & Pcs.
+word	\bunwr?t\b\.?	unwrought	1823 and 1824: unwrt., unwt.
+word	\bexp(?:ort|t)?n\b\.?	exportation	1823 and 1824: exportn., exptn., expn.
+word	\bnethds\b\.?	Netherlands	1823 and 1824 linen lines
+word	\btang\.	tanning	1823 and 1824 bark lines: for tang. or dyeing
+word	^\s*(seeds|corn|rags|apparel)\s*,?\s*&c\b\.?\s*,?	\1,	1823 and 1824 class headings written 'Seeds &c.', 'Corn &c.': the '&c' belongs to the class heading, not to the goods on the line
+word	\bclayd\b\.?	clayed	1809 to 1811 sugar lines: clayd, not clayd
