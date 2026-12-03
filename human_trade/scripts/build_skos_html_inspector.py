@@ -8,6 +8,7 @@ Zero external JS/CSS dependencies — opens offline in any browser or from Googl
 """
 
 import csv
+import re
 import gzip
 import json
 from collections import Counter, defaultdict
@@ -312,6 +313,63 @@ def main():
         led_tot = {"lines": sum(r[3] for r in led_years), "mapped": sum(r[4] for r in led_years),
                    "parts": sum(r[2] for r in led_years)}
 
+    # ---- Map of ledger origins: commodities entered under each linked place, by year (written beside the page)
+    map_places, map_years, map_stats = [], [], {"lines": 0, "placed": 0}
+    origins_path = CUST4 / "cust4_origins.tsv"
+    if obs_path.exists() and origins_path.exists():
+        def okey(x):
+            x = re.sub(r"[^a-z0-9\s]", " ", (x or "").strip().lower().replace("&", " and "))
+            return re.sub(r"\s+", " ", x).strip()
+        with open(origins_path, encoding="utf-8", newline="") as fh:
+            origin = {r["origin_key"]: r for r in csv.DictReader(fh, delimiter="\t")}
+        lines = {}
+        with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                if r["row_kind"] != "entry":
+                    continue
+                key = (r["vol_id"], r["image_seq"], r["row_idx"])
+                l = lines.setdefault(key, {"o": okey(r["origin_as_printed"]), "y": r["year"], "c": r["concept_id"], "v": {}})
+                val = r["value_pounds"] or r["real_value_pounds"]
+                if val:
+                    l["v"][r["destination"]] = float(val)
+
+        def line_value(v):  # the widest division the ledger gives for the line
+            for d in ("United Kingdom", "Great Britain"):
+                if d in v:
+                    return v[d]
+            if "England" in v:
+                return v["England"] + v.get("Scotland", 0.0)
+            return v.get("London", 0.0) + v.get("Out Ports", 0.0) + v.get("Scotland", 0.0)
+
+        places = {}
+        for l in lines.values():
+            map_stats["lines"] += 1
+            o = origin.get(l["o"])
+            if not o or o["link"] != "place":
+                continue
+            map_stats["placed"] += 1
+            pl = places.setdefault(o["wikidata_qid"], {"q": o["wikidata_qid"], "l": o["place_label"], "lat": float(o["lat"]),
+                                                       "lon": float(o["lon"]), "names": Counter(), "y": {}})
+            pl["names"][o["origin_as_printed"]] += 1
+            yr = pl["y"].setdefault(l["y"], {"n": 0, "u": 0, "c": {}})
+            yr["n"] += 1
+            if l["c"]:
+                c = yr["c"].setdefault(l["c"], [0, 0.0])
+                c[0] += 1
+                c[1] += line_value(l["v"])
+            else:
+                yr["u"] += 1
+        for pl in sorted(places.values(), key=lambda x: x["q"]):
+            pl["names"] = [n for n, _ in pl["names"].most_common(6)]
+            for yr in pl["y"].values():
+                yr["c"] = sorted(([cid, n, round(v)] for cid, (n, v) in yr["c"].items()), key=lambda x: (-x[2], -x[1], x[0]))
+            pl["y"] = dict(sorted(pl["y"].items()))
+            map_places.append(pl)
+        map_years = sorted({y for pl in map_places for y in pl["y"]})
+        (DOCS_HTML.parent / "data").mkdir(exist_ok=True)
+        (DOCS_HTML.parent / "data" / "cust4-map.json").write_text(
+            json.dumps({"years": map_years, "places": map_places}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -519,6 +577,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     <button class="tab" id="btn-hierarchy" onclick="switchTab('hierarchy', this)">Outline Hierarchy Tree</button>
     <button class="tab" id="btn-industries" onclick="switchTab('industries', this)">Industries / End-Use Network ({len(ind_meta)})</button>
     <button class="tab" id="btn-places" onclick="switchTab('places', this)">Places &amp; Polities (499)</button>
+    <button class="tab" id="btn-map" onclick="switchTab('map', this)">Map of Origins ({len(map_places)} places)</button>
     <button class="tab" id="btn-ledgers" onclick="switchTab('ledgers', this)">Customs Ledgers 1809–1860 ({led_tot["lines"]:,} lines)</button>
   </div>
 
@@ -679,6 +738,22 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       </thead>
       <tbody id="ptbody"></tbody>
     </table>
+  </div>
+
+  <!-- TAB: MAP OF LEDGER ORIGINS -->
+  <div id="tab-map" class="panel">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
+      <strong>Where Britain's imports came from, 1809–1860.</strong> Each circle is a country or place the customs ledgers (CUST 4) enter goods under.
+      Click a circle to see the commodities entered from it in each year. {map_stats["placed"]:,} of {map_stats["lines"]:,} ledger lines
+      ({(100 * map_stats["placed"] / map_stats["lines"]) if map_stats["lines"] else 0:.0f}%) are on the map; the rest are entered under origins not yet linked to a place.
+      The ledgers were read by a language model, and the links to places and commodities are not yet reviewed by hand. The base map shows present-day borders.
+    </div>
+    <div class="controls" style="align-items:center">
+      <label for="map-year" style="font-size:0.88rem"><strong>Year:</strong></label>
+      <select id="map-year" onchange="drawMap()"></select>
+      <span id="map-note" style="font-size:0.85rem;color:var(--muted)"></span>
+    </div>
+    <div id="map" style="height:620px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
   </div>
 
   <!-- TAB: CUST 4 LEDGERS (LAYER 2) -->
@@ -1719,6 +1794,70 @@ function switchTab(name, btn) {{
   if (name === 'industries') renderIndustries();
   if (name === 'places') renderPlaces();
   if (name === 'ledgers') renderLedgers();
+  if (name === 'map') openMap();
+}}
+
+// ---- Map of ledger origins (Leaflet is loaded only when the tab is first opened) ----
+let MAPDATA = null, LMAP = null, MAPLAYER = null;
+function loadOnce(tag, attrs) {{
+  return new Promise((resolve, reject) => {{
+    const el = document.createElement(tag);
+    Object.assign(el, attrs); el.onload = resolve; el.onerror = reject;
+    document.head.appendChild(el);
+  }});
+}}
+async function openMap() {{
+  if (LMAP) {{ LMAP.invalidateSize(); return; }}
+  const note = document.getElementById('map-note');
+  note.textContent = 'Loading map...';
+  try {{
+    await loadOnce('link', {{rel: 'stylesheet', href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'}});
+    await loadOnce('script', {{src: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'}});
+    MAPDATA = await (await fetch('data/cust4-map.json')).json();
+  }} catch (e) {{ note.textContent = 'The map could not be loaded (it needs an internet connection).'; return; }}
+  const sel = document.getElementById('map-year');
+  sel.innerHTML = '<option value="">All years</option>' + MAPDATA.years.map(y => `<option>${{y}}</option>`).join('');
+  LMAP = L.map('map', {{worldCopyJump: true}}).setView([25, -10], 2);
+  L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom: 8,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(LMAP);
+  drawMap();
+}}
+function placeLines(p, year) {{
+  return Object.entries(p.y).filter(([y]) => !year || y === year).reduce((a, [, v]) => a + v.n, 0);
+}}
+function drawMap() {{
+  const year = document.getElementById('map-year').value;
+  if (MAPLAYER) MAPLAYER.remove();
+  MAPLAYER = L.layerGroup().addTo(LMAP);
+  let shown = 0;
+  MAPDATA.places.map(p => [p, placeLines(p, year)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).forEach(([p, n]) => {{
+    shown++;
+    L.circleMarker([p.lat, p.lon], {{radius: 4 + Math.sqrt(n) * (year ? 0.9 : 0.45), color: '#1d4e6b', weight: 1, fillColor: '#b58d3d', fillOpacity: 0.6}})
+      .bindTooltip(`${{esc(p.l)}} (${{n.toLocaleString('en-GB')}} lines)`)
+      .bindPopup(() => placePopup(p, year || Object.keys(p.y)[0]), {{maxWidth: 440, minWidth: 320, autoPanPaddingTopLeft: [56, 12], autoPanPaddingBottomRight: [12, 12]}})
+      .addTo(MAPLAYER);
+  }});
+  document.getElementById('map-note').textContent = `${{shown}} places` + (year ? ` in ${{year}}` : ' in all years')
+    + '. Circle size follows the number of ledger lines.';
+}}
+function placePopup(p, year) {{
+  const box = document.createElement('div');
+  const draw = y => {{
+    const d = p.y[y];
+    const num = n => n.toLocaleString('en-GB');
+    box.innerHTML = `<div style="font-family:Georgia,serif;font-size:1.05rem;color:#1d4e6b"><strong>${{esc(p.l)}}</strong></div>`
+      + `<div style="font-size:0.78rem;color:#666;margin-bottom:6px">In the ledgers as: ${{p.names.map(esc).join('; ')}}</div>`
+      + `<div style="margin-bottom:6px">${{Object.keys(p.y).map(k => `<button data-y="${{k}}" style="margin:0 3px 3px 0;padding:2px 6px;border:1px solid #c9c1b0;border-radius:4px;cursor:pointer;background:${{k === y ? '#1d4e6b' : '#fff'}};color:${{k === y ? '#fff' : '#333'}}">${{k}}</button>`).join('')}}</div>`
+      + `<div style="font-size:0.8rem;margin-bottom:4px"><strong>${{y}}:</strong> ${{num(d.n)}} ledger lines, ${{num(d.c.length)}} commodities`
+      + (d.u ? `; ${{num(d.u)}} lines under headings not yet linked to a commodity` : '') + '</div>'
+      + `<div style="max-height:260px;overflow-y:auto"><table style="font-size:0.8rem;width:100%"><thead><tr><th>Commodity</th><th style="text-align:right">Lines</th><th style="text-align:right">${{y === '1860' ? 'Real value' : 'Official value'}} (£)</th></tr></thead><tbody>`
+      + d.c.map(c => `<tr><td style="padding:3px 6px"><a href="#" data-c="${{c[0]}}">${{esc((BY_ID[c[0]] || {{}}).l || c[0])}}</a></td><td style="padding:3px 6px;text-align:right">${{c[1]}}</td><td style="padding:3px 6px;text-align:right">${{c[2] ? num(c[2]) : ''}}</td></tr>`).join('')
+      + '</tbody></table></div>';
+    box.querySelectorAll('button[data-y]').forEach(b => b.onclick = ev => {{ ev.stopPropagation(); draw(b.dataset.y); }});
+    box.querySelectorAll('a[data-c]').forEach(a => a.onclick = ev => {{ ev.preventDefault(); jumpToConcept(a.dataset.c); }});
+  }};
+  draw(year);
+  return box;
 }}
 
 function renderLedgers() {{

@@ -16,6 +16,8 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `cust4_headings.tsv` | Every distinct heading: how it was read, the concept it maps to, and on what basis. |
 | `cust4_review_queue.tsv` | Headings with no concept yet, largest first, with candidate concepts. |
 | `cust4_units.tsv` | Every unit spelling and its normalised key. |
+| `cust4_origins.tsv` | Every printed country or place of origin, the place it is linked to, and the years it appears in. |
+| `curated_cust4_origin_crosswalk.tsv` | The curated link from each printed origin to a place, with a reason per row. |
 | `CUST4_INGEST_REPORT.md` | Coverage, arithmetic checks, and agreement with the hand transcription. Regenerated each build. |
 | `curated_cust4_heading_crosswalk.tsv` | Curated heading-to-concept decisions, each with a rationale. |
 | `curated_cust4_abbreviations.tsv` | Status wording and clerks' abbreviations, as patterns. |
@@ -97,3 +99,20 @@ they are an edited transcription: headings were standardised (*Skins undrest, Be
 and quantities were converted (7 dozen 2 tongues became 86). Their `commodity_as_printed` is therefore the
 transcribers' heading, not the ledger's. `CUST4_INGEST_REPORT.md` lists every figure where the two differ,
 with a test of which one satisfies the ledger's own sums.
+
+## Origins and the map
+
+The ledgers enter goods under the country or place they came from, as the clerks wrote it: 493 different
+wordings in the parts read so far. `curated_cust4_origin_crosswalk.tsv` links each wording to a place, with a
+reason per row, and `cust4_origins.tsv` lists every wording with its link and the years it appears in.
+
+- A wording that the hand-transcribed customs data already grounds takes the same place.
+- The others were linked to entries in a local Wikidata snapshot (identifier, label and coordinates copied from
+  it, never from memory), drafted with Claude and not yet reviewed by hand.
+- `relation` says how the wording stands to the place: `exact`, `part_of` ("Russia, Northern Ports" is part of
+  Russia) or `wider` ("Denmark proper and Duchy of Holstein" is wider than Denmark).
+- Totals, "Prize Goods" and similar headings are `not_place`. Wordings too general to place ("British
+  Settlements", the Southern Whale Fishery) are `unresolved`.
+
+The website's map is built from these two files. A point stands for the linked place, so a large country sits
+at its centre and several wordings can share one point; the base map shows present-day borders.

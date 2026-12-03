@@ -8,6 +8,7 @@ Output: layer2_llm/cust4/
           cust4_observations.tsv.gz   one row per ledger line and division of the kingdom
           cust4_headings.tsv          every distinct heading, how it was read, which concept it maps to and why
           cust4_units.tsv             every unit spelling and its normalised key
+          cust4_origins.tsv           every printed country or place of origin and the place it is linked to
           cust4_review_queue.tsv      headings with no concept, largest first, with candidate concepts
           CUST4_INGEST_REPORT.md
 
@@ -285,6 +286,58 @@ def load_crosswalk(reg):
     if problems:
         raise SystemExit("curated_cust4_heading_crosswalk.tsv:\n  " + "\n  ".join(problems))
     return keys, patterns
+
+
+def load_origin_crosswalk():
+    """curated_cust4_origin_crosswalk.tsv: origin_key, origin_example, action, relation, qid, wd_label, lat, lon,
+    rationale.
+      action    place | not_place (a heading, total or prize goods: no geographic origin) | unresolved
+      relation  exact | part_of (the printed origin is part of the linked place) | wider (it is wider than it)
+    The identifier, label and coordinates were copied from the local Wikidata snapshot when the row was curated.
+    An origin that Layer 1 already grounds (places_grounding.jsonl) must carry the same identifier."""
+    import json
+    path = OUT / "curated_cust4_origin_crosswalk.tsv"
+    out, problems = {}, []
+    if not path.exists():
+        return out
+    grounded = {}
+    gp = GROUND / "places_grounding.jsonl"
+    if gp.exists():
+        with open(gp, encoding="utf-8") as fh:
+            for line in fh:
+                d = json.loads(line)
+                if d.get("qid"):
+                    grounded[norm_key(d["name_as_printed"])] = d["qid"]
+    for i, r in enumerate(read_tsv(path), 2):
+        r = {k: (v or "").strip() for k, v in r.items()}
+        k = r["origin_key"]
+        if not k or k != norm_key(k):
+            problems.append(f"line {i}: origin_key {k!r} is not in normalised form")
+        if k in out:
+            problems.append(f"line {i}: origin_key {k!r} given twice")
+        if not r["rationale"]:
+            problems.append(f"line {i}: no rationale")
+        if r["action"] == "place":
+            if r["relation"] not in {"exact", "part_of", "wider"}:
+                problems.append(f"line {i}: place needs relation exact|part_of|wider")
+            if not re.fullmatch(r"Q[1-9][0-9]*", r["qid"]) or not r["wd_label"]:
+                problems.append(f"line {i}: place needs a Wikidata identifier and its label")
+            try:
+                if not (-90 <= float(r["lat"]) <= 90 and -180 <= float(r["lon"]) <= 180):
+                    raise ValueError
+            except ValueError:
+                problems.append(f"line {i}: place needs coordinates")
+            if k in grounded and grounded[k] != r["qid"]:
+                problems.append(f"line {i}: {k!r} is grounded as {grounded[k]} in Layer 1, not {r['qid']}")
+        elif r["action"] in {"not_place", "unresolved"}:
+            if r["relation"] or r["qid"] or r["wd_label"] or r["lat"] or r["lon"]:
+                problems.append(f"line {i}: {r['action']} must not name a place")
+        else:
+            problems.append(f"line {i}: bad action {r['action']!r}")
+        out[k] = r
+    if problems:
+        raise SystemExit("curated_cust4_origin_crosswalk.tsv:\n  " + "\n  ".join(problems))
+    return out
 
 
 def load_gazetteer_forms():
@@ -596,6 +649,36 @@ def main():
         w.writerow(["unit_as_printed", "unit_norm", "ledger_rows"])
         for u, n in sorted(unit_rows.items(), key=lambda x: (unit_norm(x[0]), x[0])):
             w.writerow([u, unit_norm(u), n])
+
+    # ---- origins: every country or place the ledgers enter goods under, and the place it is linked to ----
+    origin_xw = load_origin_crosswalk()
+    o_lines, o_years, o_forms = Counter(), defaultdict(set), defaultdict(Counter)
+    for r in ledger:
+        if r["is_total_row"] == "True":
+            continue
+        k = norm_key(r["country"])
+        o_lines[k] += 1
+        o_years[k].add(r["year"])
+        o_forms[k][r["country"].strip()] += 1
+    in_ledger = {norm_key(r["country"]) for r in ledger}  # total rows included
+    stale = sorted(k for k in origin_xw if k not in in_ledger)
+    if stale:
+        msg = "curated_cust4_origin_crosswalk.tsv: rows that match no ledger origin (stale?): " + "; ".join(stale[:20])
+        if not os.environ.get("OE_LENIENT_FIXES"):
+            raise SystemExit(msg)
+        print("WARNING", msg)
+    with open(OUT / "cust4_origins.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["origin_key", "origin_as_printed", "ledger_lines", "years", "link", "relation", "wikidata_qid",
+                    "place_label", "lat", "lon"])
+        for k in sorted(o_lines, key=lambda k: (-o_lines[k], k)):
+            x = origin_xw.get(k, {})
+            w.writerow([k, o_forms[k].most_common(1)[0][0], o_lines[k], " ".join(sorted(o_years[k])),
+                        x.get("action", "not_yet_linked"), x.get("relation", ""), x.get("qid", ""),
+                        x.get("wd_label", ""), x.get("lat", ""), x.get("lon", "")])
+    linked_lines = sum(n for k, n in o_lines.items() if origin_xw.get(k, {}).get("action") == "place")
+    print(f"origins {len(o_lines):,} | linked to a place {sum(1 for k in o_lines if origin_xw.get(k, {}).get('action') == 'place'):,} "
+          f"({linked_lines:,} of {sum(o_lines.values()):,} lines)")
 
     # ---- review queue: one row per unmapped heading key, with candidate concepts sharing its rarest words ----
     by_key = defaultdict(lambda: {"rows": 0, "examples": Counter(), "first": ""})
