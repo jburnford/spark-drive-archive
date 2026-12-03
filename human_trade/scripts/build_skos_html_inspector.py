@@ -7,6 +7,8 @@ for Layer-1 (`human_transcribed`) archival commodities (v4 — 4-tier ontology +
 Zero external JS/CSS dependencies — opens offline in any browser or from Google Drive.
 """
 
+import csv
+import gzip
 import json
 from collections import Counter, defaultdict
 from datetime import date
@@ -19,6 +21,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 REPO_URL = "https://github.com/jburnford/spark-drive-archive"
 RAW_URL = REPO_URL + "/raw/main/human_trade/layer1_human/grounding"
 GROUND = BASE / "layer1_human" / "grounding"
+CUST4 = BASE.parent / "layer2_llm" / "cust4"
+CUST4_URL = REPO_URL + "/raw/main/layer2_llm/cust4"
 OUT_HTML = GROUND / "open_empire_layer1_skos_v4.html"
 DOCS_HTML = REPO_ROOT / "docs" / "index.html"
 
@@ -276,6 +280,38 @@ def main():
 
     concept_ids = {item[key] for item in compact for key in ("id", "br") if item[key]}
     record_paths = {cid: public_id(cid, "concept").split(":", 1)[1] for cid in sorted(concept_ids)}
+    # ---- Layer 2: CUST 4 ledgers (LLM-extracted). One ledger line has one row per division; count lines once.
+    led_years, led_concepts, led_tot = [], [], {"lines": 0, "mapped": 0, "parts": 0}
+    obs_path = CUST4 / "cust4_observations.tsv.gz"
+    if obs_path.exists():
+        seen, per_year, per_concept, parts = set(), defaultdict(Counter), defaultdict(Counter), defaultdict(set)
+        refs = defaultdict(set)
+        with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                key = (r["vol_id"], r["image_seq"], r["row_idx"])
+                if r["row_kind"] == "country_total":  # the ledger's own totals are not commodity lines
+                    continue
+                if key in seen:
+                    continue
+                seen.add(key)
+                y = r["year"]
+                parts[y].add(r["vol_id"])
+                refs[y].add(r["tna_ref"])
+                basis = r["mapping_basis"]
+                kind = ("unmapped" if basis == "unmapped" else "new" if basis == "new_concept_needed"
+                        else "notc" if basis == "not_commodity" else "mapped")
+                per_year[y][kind] += 1
+                if r["concept_id"]:
+                    per_concept[r["concept_id"]][y] += 1
+        years = sorted(per_year)
+        for y in years:
+            c = per_year[y]
+            led_years.append([y, "; ".join(sorted(refs[y])), len(parts[y]), sum(c.values()), c["mapped"], c["notc"], c["new"], c["unmapped"]])
+        led_concepts = sorted(([cid, [n.get(y, 0) for y in years]] for cid, n in per_concept.items()),
+                              key=lambda x: (-sum(x[1]), x[0]))
+        led_tot = {"lines": sum(r[3] for r in led_years), "mapped": sum(r[4] for r in led_years),
+                   "parts": sum(r[2] for r in led_years)}
+
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -468,7 +504,8 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     <a href="{RAW_URL}/commodity_gazetteer.tsv">text-mining gazetteer (TSV)</a>,
     <a href="{RAW_URL}/places_grounding.jsonl">places (JSONL)</a>,
     <a href="{RAW_URL}/end_use_network_links.tsv">end-use links (TSV)</a>,
-    <a href="{RAW_URL}/commodities_mappings.sssom.tsv">mappings (SSSOM)</a> ·
+    <a href="{RAW_URL}/commodities_mappings.sssom.tsv">mappings (SSSOM)</a>,
+    <a href="{CUST4_URL}/cust4_observations.tsv.gz">CUST 4 ledger lines (TSV, gzip)</a> ·
     <a href="{REPO_URL}/blob/main/MANIFEST.json">all files &amp; checksums</a></p>
   <p class="about">How this was made: the research design is the project lead's: the decision to build from the primary sources, the questions that drove the work (above all, what was hidden inside the unenumerated commodity headings), the approach of working from both directions (from the customs commodities out to their uses, and from the major industries back to their inputs), and the plan to ground as much as possible in Wikidata. The trade observations were transcribed by hand by paid research assistants. The code, classification rules, editorial notes and documentation were written by large language models, working to the project lead's instructions and reviewed by the project lead. Definitions and quotes are verbatim from the cited dictionaries, selected by keyword matching and only partly hand-checked.</p>
 </header>
@@ -482,6 +519,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     <button class="tab" id="btn-hierarchy" onclick="switchTab('hierarchy', this)">Outline Hierarchy Tree</button>
     <button class="tab" id="btn-industries" onclick="switchTab('industries', this)">Industries / End-Use Network ({len(ind_meta)})</button>
     <button class="tab" id="btn-places" onclick="switchTab('places', this)">Places &amp; Polities (499)</button>
+    <button class="tab" id="btn-ledgers" onclick="switchTab('ledgers', this)">Customs Ledgers 1809–1860 ({led_tot["lines"]:,} lines)</button>
   </div>
 
   <!-- TAB 1: COMMODITIES -->
@@ -642,6 +680,45 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <tbody id="ptbody"></tbody>
     </table>
   </div>
+
+  <!-- TAB: CUST 4 LEDGERS (LAYER 2) -->
+  <div id="tab-ledgers" class="panel">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:0.9rem;line-height:1.5">
+      <p style="margin:0 0 8px 0"><strong>British import ledgers, The National Archives (Kew), CUST 4.</strong>
+      Each ledger lists, country by country, the quantity, value and duty of every commodity imported in one year.
+      {led_tot["lines"]:,} ledger lines from {led_tot["parts"]} transcribed parts are published so far, and
+      {led_tot["mapped"]:,} of them ({(100 * led_tot["mapped"] / led_tot["lines"]) if led_tot["lines"] else 0:.0f}%) are linked to a concept in this vocabulary.</p>
+      <p style="margin:0 0 8px 0"><strong>Read by a language model, not by hand.</strong> The pages were transcribed by Gemini and are published as a
+      separate layer (<code>llm_extracted</code>), apart from the hand-transcribed customs data. The links from ledger headings to concepts were
+      drafted with Claude and recorded row by row with a reason; they have not yet been reviewed by hand. Every line keeps its heading and
+      figures as read and a citation to the ledger. The page images are Crown copyright and are not published here.</p>
+      <p style="margin:0">Download:
+        <a href="{CUST4_URL}/cust4_observations.tsv.gz">ledger lines (TSV, gzip)</a>,
+        <a href="{CUST4_URL}/cust4_headings.tsv">headings and their concepts</a>,
+        <a href="{CUST4_URL}/curated_cust4_heading_crosswalk.tsv">curated heading decisions</a>,
+        <a href="{CUST4_URL}/cust4_review_queue.tsv">headings still open</a> ·
+        <a href="{REPO_URL}/blob/main/layer2_llm/cust4/README.md">how the layer is built</a> ·
+        <a href="{REPO_URL}/blob/main/layer2_llm/cust4/CUST4_INGEST_REPORT.md">ingest report</a></p>
+    </div>
+    <h3 style="font-family:Georgia,serif;color:var(--accent);margin:0 0 6px 0">Coverage by year</h3>
+    <table style="margin-bottom:18px">
+      <thead><tr><th>Year</th><th>Reference</th><th style="text-align:right">Parts transcribed</th><th style="text-align:right">Ledger lines</th>
+        <th style="text-align:right">Linked to a concept</th><th style="text-align:right">Not a commodity</th>
+        <th style="text-align:right">New concept needed</th><th style="text-align:right">Not yet linked</th></tr></thead>
+      <tbody id="ledger-years"></tbody>
+    </table>
+    <h3 style="font-family:Georgia,serif;color:var(--accent);margin:0 0 6px 0">Ledger lines by commodity and year</h3>
+    <div class="controls">
+      <input type="text" id="lq" placeholder="Search commodity or htc number..." oninput="renderLedgers()">
+      <span id="ledger-count" style="font-size:0.85rem;color:var(--muted);align-self:center"></span>
+    </div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead id="ledger-head"></thead>
+      <tbody id="ledger-body"></tbody>
+    </table>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -653,6 +730,8 @@ const IND_META = {json.dumps(ind_meta, ensure_ascii=False)};
 const END_USES_BY_CID = {{}};
 for (const eu of END_USES) {{ (END_USES_BY_CID[eu.commodity_id] = END_USES_BY_CID[eu.commodity_id] || []).push(eu); }}
 const BY_ID = Object.fromEntries(CONCEPTS.map(c => [c.id, c]));
+const LEDGER_YEARS = {json.dumps(led_years, ensure_ascii=False)};
+const LEDGER_CONCEPTS = {json.dumps(led_concepts, ensure_ascii=False)};
 
 const PAGE_SIZE = 75;
 let curPage = 1;
@@ -1639,6 +1718,25 @@ function switchTab(name, btn) {{
   if (name === 'hierarchy') buildTree();
   if (name === 'industries') renderIndustries();
   if (name === 'places') renderPlaces();
+  if (name === 'ledgers') renderLedgers();
+}}
+
+function renderLedgers() {{
+  const num = n => n.toLocaleString('en-GB');
+  const right = v => `<td style="text-align:right">${{v}}</td>`;
+  document.getElementById('ledger-years').innerHTML = LEDGER_YEARS.map(r =>
+    `<tr><td><strong>${{r[0]}}</strong></td><td>${{esc(r[1])}}</td>` + right(r[2]) + right(num(r[3]))
+    + right(`${{num(r[4])}} (${{(100 * r[4] / r[3]).toFixed(0)}}%)`) + right(num(r[5])) + right(num(r[6])) + right(num(r[7])) + '</tr>').join('');
+  const years = LEDGER_YEARS.map(r => r[0]);
+  document.getElementById('ledger-head').innerHTML = '<tr><th>Commodity</th><th style="text-align:right">All years</th>'
+    + years.map(y => `<th style="text-align:right">${{y}}</th>`).join('') + '</tr>';
+  const q = (document.getElementById('lq').value || '').trim().toLowerCase();
+  const rows = LEDGER_CONCEPTS.filter(r => !q || r[0].toLowerCase().includes(q) || ((BY_ID[r[0]] || {{}}).l || '').toLowerCase().includes(q));
+  document.getElementById('ledger-count').textContent = `${{num(rows.length)}} of ${{num(LEDGER_CONCEPTS.length)}} commodities`
+    + (rows.length > 300 ? ' (first 300 shown)' : '') + '. Figures are the number of ledger lines, one per country and duty class.';
+  document.getElementById('ledger-body').innerHTML = rows.slice(0, 300).map(r =>
+    `<tr><td><span class="badge b-comb" style="cursor:pointer" onclick="jumpToConcept('${{r[0]}}')">${{r[0]}}</span> ${{esc((BY_ID[r[0]] || {{}}).l || '')}}</td>`
+    + right(`<strong>${{num(r[1].reduce((a, b) => a + b, 0))}}</strong>`) + r[1].map(n => right(n ? num(n) : '')).join('') + '</tr>').join('');
 }}
 
 initDashboard();
