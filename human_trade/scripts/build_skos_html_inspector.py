@@ -348,8 +348,10 @@ def main():
             if not o or o["link"] != "place":
                 continue
             map_stats["placed"] += 1
-            pl = places.setdefault(o["wikidata_qid"], {"q": o["wikidata_qid"], "l": o["place_label"], "lat": float(o["lat"]),
-                                                       "lon": float(o["lon"]), "names": Counter(), "y": {}})
+            pl = places.setdefault((o["place_id"], o["lat"], o["lon"]), {  # one entry can have two points
+                "q": o["place_id"], "l": o["place_label"], "lat": float(o["lat"]),
+                                                   "lon": float(o["lon"]), "src": o["coord_source"].split(":")[0],
+                                                   "names": Counter(), "y": {}})
             pl["names"][o["origin_as_printed"]] += 1
             yr = pl["y"].setdefault(l["y"], {"n": 0, "u": 0, "c": {}})
             yr["n"] += 1
@@ -359,7 +361,7 @@ def main():
                 c[1] += line_value(l["v"])
             else:
                 yr["u"] += 1
-        for pl in sorted(places.values(), key=lambda x: x["q"]):
+        for pl in sorted(places.values(), key=lambda x: (x["q"], x["lat"], x["lon"])):
             pl["names"] = [n for n, _ in pl["names"].most_common(6)]
             for yr in pl["y"].values():
                 yr["c"] = sorted(([cid, n, round(v)] for cid, (n, v) in yr["c"].items()), key=lambda x: (-x[2], -x[1], x[0]))
@@ -1846,7 +1848,9 @@ function placePopup(p, year) {{
     const d = p.y[y];
     const num = n => n.toLocaleString('en-GB');
     box.innerHTML = `<div style="font-family:Georgia,serif;font-size:1.05rem;color:#1d4e6b"><strong>${{esc(p.l)}}</strong></div>`
-      + `<div style="font-size:0.78rem;color:#666;margin-bottom:6px">In the ledgers as: ${{p.names.map(esc).join('; ')}}</div>`
+      + `<div style="font-size:0.78rem;color:#666;margin-bottom:6px">In the ledgers as: ${{p.names.map(esc).join('; ')}}`
+      + ({{minted: '<br>A place defined by this project; Wikidata has no fitting entry.', seat: '<br>Shown at its capital or principal port.'}}[p.src] || '') + '</div>'
+
       + `<div style="margin-bottom:6px">${{Object.keys(p.y).map(k => `<button data-y="${{k}}" style="margin:0 3px 3px 0;padding:2px 6px;border:1px solid #c9c1b0;border-radius:4px;cursor:pointer;background:${{k === y ? '#1d4e6b' : '#fff'}};color:${{k === y ? '#fff' : '#333'}}">${{k}}</button>`).join('')}}</div>`
       + `<div style="font-size:0.8rem;margin-bottom:4px"><strong>${{y}}:</strong> ${{num(d.n)}} ledger lines, ${{num(d.c.length)}} commodities`
       + (d.u ? `; ${{num(d.u)}} lines under headings not yet linked to a commodity` : '') + '</div>'

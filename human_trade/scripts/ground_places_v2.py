@@ -660,6 +660,33 @@ def pick_best_wd_place(candidates, require_canada=False, prov_hint=None, target_
     return scored[0][1]
 
 
+def load_curated_place_links():
+    """curated_place_links.tsv: name_as_printed, qid, wd_label (guard), rationale. Checked against the snapshot."""
+    path = GROUND / "curated_place_links.tsv"
+    out = {}
+    if not path.exists():
+        return out
+    with open(path, encoding="utf-8") as fh:
+        rows = list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
+    for r in rows:
+        r = {k: (v or "").strip() for k, v in r.items()}
+        if not re.fullmatch(r"Q[1-9][0-9]*", r["qid"]) or not r["rationale"]:
+            raise SystemExit(f"curated_place_links.tsv: {r['name_as_printed']!r} needs a Wikidata identifier and a rationale")
+        if norm_key(r["name_as_printed"]) in out:
+            raise SystemExit(f"curated_place_links.tsv: {r['name_as_printed']!r} given twice")
+        out[norm_key(r["name_as_printed"])] = r
+    if out:
+        ids = ", ".join(f"'{r['qid']}'" for r in out.values())
+        snap = {q: (l, d or "") for q, l, d in duckdb.connect().execute(
+            f"SELECT qid, label_en, description_en FROM '{WD_SLIM_GLOB}' WHERE qid IN ({ids})").fetchall()}
+        for r in out.values():
+            if r["qid"] not in snap or snap[r["qid"]][0] != r["wd_label"]:
+                raise SystemExit(f"curated_place_links.tsv: {r['qid']} is {snap.get(r['qid'], ('missing',))[0]!r} in the "
+                                 f"snapshot, the row says {r['wd_label']!r}")
+            r["description"], r["_used"] = snap[r["qid"]][1], False
+    return out
+
+
 def main():
     rejections = load_rejections()
     bw_places = load_base_world_places(rejections)
@@ -695,9 +722,16 @@ def main():
                 wd_terms.add(k[8:])
 
     wd_by_term = query_wikidata_places(wd_terms)
+    curated_links = load_curated_place_links()
 
     def resolve_single_place(raw_label, target_coords=None):
         k = norm_key(raw_label)
+        # 0. Hand-curated links (curated_place_links.tsv) come before every automatic source
+        if k in curated_links:
+            c = curated_links[k]
+            c["_used"] = True
+            return {"qid": c["qid"], "label": c["wd_label"], "description": c["description"],
+                    "source_authority": "curated_place_links.tsv", "match_method": "curated"}
         k_alias = norm_key(PLACE_SPELLING_ALIASES.get(k, k))
         # 1. Verified Base World (ceylon/spine + empire-evolution)
         if k in bw_places:
@@ -896,6 +930,10 @@ def main():
             mention_stats["unmatched"] += cnt
             review_queue.append((cnt, "unmatched_place", raw, ""))
         results.append(rec)
+
+    stale = [r["name_as_printed"] for r in curated_links.values() if not r["_used"]]
+    if stale:
+        raise SystemExit("curated_place_links.tsv: rows that match no printed place (stale?): " + "; ".join(stale))
 
     # Save places_grounding.jsonl
     with open(GROUND / "places_grounding.jsonl", "w", encoding="utf-8") as fh:

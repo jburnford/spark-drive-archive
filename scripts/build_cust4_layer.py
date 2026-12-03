@@ -290,11 +290,16 @@ def load_crosswalk(reg):
 
 def load_origin_crosswalk():
     """curated_cust4_origin_crosswalk.tsv: origin_key, origin_example, action, relation, qid, wd_label, lat, lon,
-    rationale.
+    coord_source, rationale.
+      qid          a Wikidata identifier, or a place minted by the project (oep:..., defined with its point and
+                   reason in curated_cust4_minted_places.tsv) where Wikidata has no fitting entry
+      coord_source wikidata (the entry's own point) | hand_transcription | seat:<QID> (the point of the entry's
+                   capital or principal port, where the entry has no point or a misleading one) | minted
       action    place | not_place (a heading, total or prize goods: no geographic origin) | unresolved
       relation  exact | part_of (the printed origin is part of the linked place) | wider (it is wider than it)
     The identifier, label and coordinates were copied from the local Wikidata snapshot when the row was curated.
-    An origin that Layer 1 already grounds (places_grounding.jsonl) must carry the same identifier."""
+    An origin that Layer 1 already grounds (places_grounding.jsonl) must carry the same identifier, unless the
+    rationale names the Layer 1 identifier and says why the ledger origin differs."""
     import json
     path = OUT / "curated_cust4_origin_crosswalk.tsv"
     out, problems = {}, []
@@ -308,6 +313,15 @@ def load_origin_crosswalk():
                 d = json.loads(line)
                 if d.get("qid"):
                     grounded[norm_key(d["name_as_printed"])] = d["qid"]
+    minted = {}
+    mp = OUT / "curated_cust4_minted_places.tsv"
+    if mp.exists():
+        for m in read_tsv(mp):
+            m = {k: (v or "").strip() for k, v in m.items()}
+            if not re.fullmatch(r"oep:[a-z0-9_]+", m["place_id"]) or m["place_id"] in minted or not m["rationale"]:
+                problems.append(f"curated_cust4_minted_places.tsv: bad, repeated or unexplained place {m['place_id']!r}")
+            minted[m["place_id"]] = m
+    used_minted = set()
     for i, r in enumerate(read_tsv(path), 2):
         r = {k: (v or "").strip() for k, v in r.items()}
         k = r["origin_key"]
@@ -320,21 +334,30 @@ def load_origin_crosswalk():
         if r["action"] == "place":
             if r["relation"] not in {"exact", "part_of", "wider"}:
                 problems.append(f"line {i}: place needs relation exact|part_of|wider")
-            if not re.fullmatch(r"Q[1-9][0-9]*", r["qid"]) or not r["wd_label"]:
-                problems.append(f"line {i}: place needs a Wikidata identifier and its label")
+            src = r["coord_source"]
+            if r["qid"] in minted:
+                m = minted[r["qid"]]
+                used_minted.add(r["qid"])
+                if src != "minted" or (r["wd_label"], r["lat"], r["lon"]) != (m["label"], m["lat"], m["lon"]):
+                    problems.append(f"line {i}: {r['qid']} does not agree with curated_cust4_minted_places.tsv")
+            elif not re.fullmatch(r"Q[1-9][0-9]*", r["qid"]) or not r["wd_label"]:
+                problems.append(f"line {i}: place needs a Wikidata identifier and its label, or a minted place")
+            elif not (src in {"wikidata", "hand_transcription"} or re.fullmatch(r"seat:Q[1-9][0-9]*", src)):
+                problems.append(f"line {i}: bad coord_source {src!r}")
             try:
                 if not (-90 <= float(r["lat"]) <= 90 and -180 <= float(r["lon"]) <= 180):
                     raise ValueError
             except ValueError:
                 problems.append(f"line {i}: place needs coordinates")
-            if k in grounded and grounded[k] != r["qid"]:
+            if k in grounded and grounded[k] != r["qid"] and grounded[k] not in r["rationale"]:
                 problems.append(f"line {i}: {k!r} is grounded as {grounded[k]} in Layer 1, not {r['qid']}")
         elif r["action"] in {"not_place", "unresolved"}:
-            if r["relation"] or r["qid"] or r["wd_label"] or r["lat"] or r["lon"]:
+            if r["relation"] or r["qid"] or r["wd_label"] or r["lat"] or r["lon"] or r["coord_source"]:
                 problems.append(f"line {i}: {r['action']} must not name a place")
         else:
             problems.append(f"line {i}: bad action {r['action']!r}")
         out[k] = r
+    problems += [f"curated_cust4_minted_places.tsv: {m} is used by no origin" for m in sorted(set(minted) - used_minted)]
     if problems:
         raise SystemExit("curated_cust4_origin_crosswalk.tsv:\n  " + "\n  ".join(problems))
     return out
@@ -669,13 +692,13 @@ def main():
         print("WARNING", msg)
     with open(OUT / "cust4_origins.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        w.writerow(["origin_key", "origin_as_printed", "ledger_lines", "years", "link", "relation", "wikidata_qid",
-                    "place_label", "lat", "lon"])
+        w.writerow(["origin_key", "origin_as_printed", "ledger_lines", "years", "link", "relation", "place_id",
+                    "place_label", "lat", "lon", "coord_source"])
         for k in sorted(o_lines, key=lambda k: (-o_lines[k], k)):
             x = origin_xw.get(k, {})
             w.writerow([k, o_forms[k].most_common(1)[0][0], o_lines[k], " ".join(sorted(o_years[k])),
                         x.get("action", "not_yet_linked"), x.get("relation", ""), x.get("qid", ""),
-                        x.get("wd_label", ""), x.get("lat", ""), x.get("lon", "")])
+                        x.get("wd_label", ""), x.get("lat", ""), x.get("lon", ""), x.get("coord_source", "")])
     linked_lines = sum(n for k, n in o_lines.items() if origin_xw.get(k, {}).get("action") == "place")
     print(f"origins {len(o_lines):,} | linked to a place {sum(1 for k in o_lines if origin_xw.get(k, {}).get('action') == 'place'):,} "
           f"({linked_lines:,} of {sum(o_lines.values()):,} lines)")
