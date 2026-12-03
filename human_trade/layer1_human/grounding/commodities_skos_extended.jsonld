@@ -399,6 +399,57 @@
       }
     },
     {
+      "@id": "oe:sameCommodityAs/#resource",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": {
+        "@value": "the same commodity printed under another heading by another source; figures for both belong to one series",
+        "@language": "en"
+      },
+      "rdfs:domain": {
+        "@id": "skos:Concept"
+      },
+      "rdfs:range": {
+        "@id": "skos:Concept"
+      },
+      "owl:inverseOf": {
+        "@id": "oe:sameCommodityAs/#resource"
+      }
+    },
+    {
+      "@id": "oe:narrowerKindOf/#resource",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": {
+        "@value": "a grade, sort or origin class of this other archival concept, whose figures are part of that concept's total",
+        "@language": "en"
+      },
+      "rdfs:domain": {
+        "@id": "skos:Concept"
+      },
+      "rdfs:range": {
+        "@id": "skos:Concept"
+      },
+      "owl:inverseOf": {
+        "@id": "oe:hasNarrowerKind/#resource"
+      }
+    },
+    {
+      "@id": "oe:hasNarrowerKind/#resource",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": {
+        "@value": "a grade, sort or origin class whose figures are part of this archival concept's total",
+        "@language": "en"
+      },
+      "rdfs:domain": {
+        "@id": "skos:Concept"
+      },
+      "rdfs:range": {
+        "@id": "skos:Concept"
+      },
+      "owl:inverseOf": {
+        "@id": "oe:narrowerKindOf/#resource"
+      }
+    },
+    {
       "@id": "oe:sourceTaxon/#resource",
       "@type": "owl:ObjectProperty",
       "rdfs:label": {
@@ -522,7 +573,7 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "dcterms:created": {
-        "@value": "2026-11-30",
+        "@value": "2026-12-03",
         "@type": "xsd:date"
       },
       "owl:versionInfo": "7.0",
@@ -14377,6 +14428,31 @@
           "@id": "oe:series_kew_cust_4/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:04/0496/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:02/0284/#concept"
+        },
+        {
+          "@id": "htc:06/0615/#concept"
+        },
+        {
+          "@id": "htc:06/0626/#concept"
+        },
+        {
+          "@id": "htc:07/0704/#concept"
+        },
+        {
+          "@id": "htc:07/0776/#concept"
+        },
+        {
+          "@id": "htc:10/1092/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q11002"
@@ -26628,11 +26704,22 @@
       "oe:theodoridisBucket/#resource": "other_food_drink_spices",
       "oe:sitcCode/#resource": "SITC4_06_Sugars_and_Honey",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0103 Sugar Unrefined Total): From 1886 the Annual Statement of Trade divides unrefined sugar by source into beetroot and 'cane and other sorts'; the heading itself says it is unrefined sugar. The sum against the total has not been tested for these years.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1886,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0103/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -39802,6 +39889,12 @@
       "oe:theodoridisBucket/#resource": "other_food_drink_spices",
       "oe:sitcCode/#resource": "SITC4_06_Sugars_and_Honey",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0103 Sugar Unrefined Total): Raw sugar and unrefined sugar are the same goods. 'Raw Sugar' is the heading of the parliamentary returns of 1831 to 1842; 'Sugar Unrefined Total' is the heading of the Annual Statement of Trade and of the hand transcription of CUST 4 from 1825. The CUST 4 ledgers of 1830 and 1840 write 'Sugar, unrefined'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1831,
       "oe:lastAttested/#resource": 1842,
       "prov:hadPrimarySource": [
@@ -39817,6 +39910,11 @@
       "skos:related": [
         {
           "@id": "htc:03/0360/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:01/0103/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -46584,11 +46682,22 @@
       "oe:theodoridisBucket/#resource": "other_food_drink_spices",
       "oe:sitcCode/#resource": "SITC4_06_Sugars_and_Honey",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0103 Sugar Unrefined Total): A duty grade of unrefined sugar. In the Annual Statement of Trade for 1856 and 1866 the grades printed for all countries sum exactly to 'Sugar Unrefined Total' (1856: 15,522,480 cwt; 1866: 21,278,170 cwt).",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0103/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -47260,11 +47369,22 @@
       "oe:theodoridisBucket/#resource": "other_food_drink_spices",
       "oe:sitcCode/#resource": "SITC4_06_Sugars_and_Honey",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0103 Sugar Unrefined Total): A duty grade of unrefined sugar. In the Annual Statement of Trade for 1856 and 1866 the grades printed for all countries sum exactly to 'Sugar Unrefined Total' (1856: 15,522,480 cwt; 1866: 21,278,170 cwt).",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0103/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -51922,11 +52042,22 @@
       "oe:theodoridisBucket/#resource": "other_food_drink_spices",
       "oe:sitcCode/#resource": "SITC4_06_Sugars_and_Honey",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0103 Sugar Unrefined Total): A duty grade of unrefined sugar. In the Annual Statement of Trade for 1856 and 1866 the grades printed for all countries sum exactly to 'Sugar Unrefined Total' (1856: 15,522,480 cwt; 1866: 21,278,170 cwt).",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0103/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -55963,11 +56094,22 @@
       "oe:theodoridisBucket/#resource": "other_food_drink_spices",
       "oe:sitcCode/#resource": "SITC4_06_Sugars_and_Honey",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0103 Sugar Unrefined Total): From 1886 the Annual Statement of Trade divides unrefined sugar by source into beetroot and 'cane and other sorts'; the heading itself says it is unrefined sugar. The sum against the total has not been tested for these years.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1886,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0103/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -73513,11 +73655,22 @@
       "oe:theodoridisBucket/#resource": "other_food_drink_spices",
       "oe:sitcCode/#resource": "SITC4_06_Sugars_and_Honey",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0103 Sugar Unrefined Total): A duty grade of unrefined sugar, printed in 1866 only. In the Annual Statement of Trade for 1866 the four grades sum exactly to 'Sugar Unrefined Total' (21,278,170 cwt).",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1866,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0103/#concept"
         }
       ],
       "skos:broadMatch": [

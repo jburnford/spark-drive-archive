@@ -135,6 +135,9 @@ def main():
             "matc": c.get("material_concepts") or [],
             "relc": c.get("related_concepts") or [],
             "comb": c.get("combines_concepts") or [],
+            "same": c.get("same_commodity_as") or [],
+            "kindof": c.get("narrower_kind_of") or [],
+            "kinds": c.get("has_narrower_kinds") or [],
             "y0": prov.get("first_attested"),
             "y1": prov.get("last_attested"),
             "ser": prov.get("series", []) + [f"{x} (inferred: series not printed)" for x in prov.get("inferred_series", [])],
@@ -838,7 +841,8 @@ function buildTtlSnippet(c) {{
   if (c.sn) properties.push('    skos:scopeNote ' + JSON.stringify(c.sn) + '@en');
   if (c.wd.length) properties.push('    ' + c.rel + ' ' + c.wd.map(x => 'wd:' + x[0]).join(', '));
   for (const [property, ids] of [['skos:related', c.relc], [term('combinesConcept'), c.comb],
-      [term('materialConcept'), c.matc], [term('subsumedInCustomsHeading'), c.sub ? [c.sub] : []]]) {{
+      [term('materialConcept'), c.matc], [term('sameCommodityAs'), c.same], [term('narrowerKindOf'), c.kindof],
+      [term('hasNarrowerKind'), c.kinds], [term('subsumedInCustomsHeading'), c.sub ? [c.sub] : []]]) {{
     if (ids.length) properties.push('    ' + property + ' ' + ids.map(concept).join(', '));
   }}
   return lines.join('\\n') + ' ;\\n' + properties.join(' ;\\n') + ' .';
@@ -912,6 +916,10 @@ function renderTable() {{
       const combChips = c.comb.length
         ? c.comb.map(id => `<span class="badge b-comb" onclick="jumpToConcept('${{id}}')">${{id}} ${{esc((BY_ID[id]||{{}}).l || '')}}</span>`).join('')
         : 'none';
+      const linkChips = ids => ids.map(id => `<span class="badge b-comb" onclick="jumpToConcept('${{id}}')">${{id}} ${{esc((BY_ID[id]||{{}}).l || '')}}</span>`).join('');
+      const kinBlock = (c.same.length ? `<div style="margin-top:4px"><strong>Same commodity under another heading (<code>oe:sameCommodityAs</code>):</strong> ${{linkChips(c.same)}}</div>` : '')
+        + (c.kindof.length ? `<div style="margin-top:4px"><strong>A grade or sort of (<code>oe:narrowerKindOf</code>):</strong> ${{linkChips(c.kindof)}}</div>` : '')
+        + (c.kinds.length ? `<div style="margin-top:4px"><strong>Grades and sorts within it (<code>oe:hasNarrowerKind</code>):</strong> ${{linkChips(c.kinds)}}</div>` : '');
       const matcChips = c.matc.length
         ? c.matc.map(id => `<span class="badge b-comb" onclick="jumpToConcept('${{id}}')">${{id}} ${{esc((BY_ID[id]||{{}}).l || '')}}</span>`).join('')
         : 'none';
@@ -933,6 +941,7 @@ function renderTable() {{
               <div style="margin-top:4px"><strong>Base Material (<code>oe:materialConcept</code>):</strong> ${{matcChips}}</div>
               <div style="margin-top:4px"><strong>Combines (<code>oe:combinesConcept</code>):</strong> ${{combChips}}</div>
               <div style="margin-top:4px"><strong>Related (<code>skos:related</code>):</strong> ${{relChips}}</div>
+              ${{kinBlock}}
               ${{indChips ? `<div style="margin-top:6px"><strong>Industrial End-Uses (<code>oe:usedInIndustry</code>):</strong> ${{indChips}}</div>` : ''}}
             </div>
             <div class="detail-box">

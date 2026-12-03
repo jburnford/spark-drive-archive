@@ -1,6 +1,6 @@
 # 19th-Century Commodity Text-Mining Gazetteer & Extended SKOS Report
 
-Generated 2026-11-30 by `scripts/build_commodity_gazetteer.py` for downstream NER and text mining across open 19th-century botanical, commercial, and archival corpora (zero quantity estimation).
+Generated 2026-12-03 by `scripts/build_commodity_gazetteer.py` for downstream NER and text mining across open 19th-century botanical, commercial, and archival corpora (zero quantity estimation).
 
 ## Coverage Summary
 - **Layer-1 Customs-Enumerated Core (`htc:0001`–`htc:2066`):** **2,066** concepts (enriched with 278 additional vernacular `altLabel`s from Danika's Drugs Project & 1866 Customs List)

@@ -1055,6 +1055,50 @@ def load_curated_field_fixes(reg):
     return out
 
 
+CURATED_CONCEPT_RELATIONS_PATH = GROUND / "curated_concept_relations.tsv"
+
+
+def apply_curated_concept_relations(concepts, reg):
+    """Hand-curated links between two concepts of the vocabulary (`curated_concept_relations.tsv`).
+
+    same_commodity_as : two sources print one commodity under two headings (symmetric; both identifiers are kept)
+    narrower_kind_of  : a grade, sort or origin class whose figures are part of the target's total
+    Columns: concept_id, commodity_as_printed (guard), relation, target_id, target_as_printed (guard), rationale.
+    """
+    for c in concepts:
+        c["same_commodity_as"], c["narrower_kind_of"], c["has_narrower_kinds"] = [], [], []
+    if not CURATED_CONCEPT_RELATIONS_PATH.exists():
+        return
+    label = {v: k for k, v in reg.items()}
+    by_id = {c["concept_id"]: c for c in concepts}
+    seen = set()
+    with open(CURATED_CONCEPT_RELATIONS_PATH, encoding="utf-8") as fh:
+        for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"):
+            r = {k: (v or "").strip() for k, v in r.items()}
+            a, b, rel = r["concept_id"], r["target_id"], r["relation"]
+            for cid, lab in ((a, r["commodity_as_printed"]), (b, r["target_as_printed"])):
+                if label.get(cid) != lab or cid not in by_id:
+                    raise ValueError(f"curated_concept_relations.tsv: {cid} label guard {lab!r} != registry {label.get(cid)!r}")
+            if rel not in ("same_commodity_as", "narrower_kind_of") or a == b:
+                raise ValueError(f"curated_concept_relations.tsv: {a} bad relation {rel!r} to {b}")
+            if not r["rationale"]:
+                raise ValueError(f"curated_concept_relations.tsv: {a} -> {b} has no rationale")
+            if (a, b) in seen or (b, a) in seen:
+                raise ValueError(f"curated_concept_relations.tsv: {a} and {b} are linked twice")
+            seen.add((a, b))
+            if rel == "same_commodity_as":
+                by_id[a]["same_commodity_as"].append(b)
+                by_id[b]["same_commodity_as"].append(a)
+            else:
+                by_id[a]["narrower_kind_of"].append(b)
+                by_id[b]["has_narrower_kinds"].append(a)
+            note = (f"Curated link ({rel.replace('_', ' ')} {b} {r['target_as_printed']}): {r['rationale']}")
+            by_id[a].setdefault("curated_relation_notes", []).append(note)
+    for c in concepts:
+        for k in ("same_commodity_as", "narrower_kind_of", "has_narrower_kinds"):
+            c[k] = sorted(c[k])
+
+
 def apply_curated_field_fixes(concepts, fixes, rejections):
     """Apply curated_field_fixes.tsv. Fails loudly when a fix no longer matches, so stale rows cannot rot silently."""
     if not fixes:
@@ -2328,6 +2372,9 @@ def main():
     # 5f. Curated field-level corrections (wrong-sense definitions, taxa, labels, notes, bridges)
     apply_curated_field_fixes(concepts, load_curated_field_fixes(reg), rejections)
 
+    # 5g. Curated links between two concepts: the same commodity under two headings, and grades of a total
+    apply_curated_concept_relations(concepts, reg)
+
     # Save updated commodities_concepts.jsonl
     with open(GROUND / "commodities_concepts.jsonl", "w", encoding="utf-8") as fh:
         for c in concepts:
@@ -2383,6 +2430,9 @@ def main():
         ("oe:definesConcept", "owl:ObjectProperty", "archival concept defined by this dictionary source page", None, "skos:Concept", "oe:dictionarySource"),
         ("oe:combinesConcept", "owl:ObjectProperty", "merged customs line combining constituent archival concepts", "skos:Concept", "skos:Concept", "oe:isCombinedInConcept"),
         ("oe:isCombinedInConcept", "owl:ObjectProperty", "merged customs heading combining this archival concept", "skos:Concept", "skos:Concept", "oe:combinesConcept"),
+        ("oe:sameCommodityAs", "owl:ObjectProperty", "the same commodity printed under another heading by another source; figures for both belong to one series", "skos:Concept", "skos:Concept", "oe:sameCommodityAs"),
+        ("oe:narrowerKindOf", "owl:ObjectProperty", "a grade, sort or origin class of this other archival concept, whose figures are part of that concept's total", "skos:Concept", "skos:Concept", "oe:hasNarrowerKind"),
+        ("oe:hasNarrowerKind", "owl:ObjectProperty", "a grade, sort or origin class whose figures are part of this archival concept's total", "skos:Concept", "skos:Concept", "oe:narrowerKindOf"),
         ("oe:sourceTaxon", "owl:ObjectProperty", "biological source taxon (Wikidata/CoL)", "skos:Concept", None, "oe:isSourceTaxonOf"),
         ("oe:isSourceTaxonOf", "owl:ObjectProperty", "archival commodity concept derived from this biological taxon", None, "skos:Concept", "oe:sourceTaxon"),
         ("oe:madeOfMaterial", "owl:ObjectProperty", "base material of manufactured article or ore (Wikidata)", "skos:Concept", None, "oe:isMaterialOf"),
@@ -2495,6 +2545,7 @@ def main():
             enotes.append(f"Curated classification ({'; '.join(f'{k}={v}' for k, v in c['curation']['overrides'].items()) or 'note only'}): {c['curation']['rationale']} {c['curation']['trade_evidence']}")
         if c.get("field_curation"):
             enotes.append("Curated fields — " + " | ".join(c["field_curation"]))
+        enotes.extend(c.get("curated_relation_notes") or [])
         if enotes:
             node["skos:editorialNote"] = [{"@value": x, "@language": "en"} for x in enotes]
 
@@ -2518,6 +2569,10 @@ def main():
             node["oe:materialConcept"] = [{"@id": x} for x in c["material_concepts"]]
         if c["related_concepts"]:
             node["skos:related"] = [{"@id": x} for x in c["related_concepts"]]
+        for key, prop in (("same_commodity_as", "oe:sameCommodityAs"), ("narrower_kind_of", "oe:narrowerKindOf"),
+                          ("has_narrower_kinds", "oe:hasNarrowerKind")):
+            if c.get(key):
+                node[prop] = [{"@id": x} for x in c[key]]
 
         if br.get("broaderConcept"):
             b1866 = f"htc1866:{slugify(br['broaderConcept'])}"
