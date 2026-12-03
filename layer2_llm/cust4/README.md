@@ -18,6 +18,7 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `cust4_units.tsv` | Every unit spelling and its normalised key. |
 | `cust4_origins.tsv` | Every printed country or place of origin, the place it is linked to, and the years it appears in. |
 | `curated_cust4_origin_crosswalk.tsv` | The curated link from each printed origin to a place, with a reason per row. |
+| `curated_cust4_minted_places.tsv` | Places defined by the project where Wikidata has no fitting entry. |
 | `CUST4_INGEST_REPORT.md` | Coverage, arithmetic checks, and agreement with the hand transcription. Regenerated each build. |
 | `curated_cust4_heading_crosswalk.tsv` | Curated heading-to-concept decisions, each with a rationale. |
 | `curated_cust4_abbreviations.tsv` | Status wording and clerks' abbreviations, as patterns. |
@@ -111,6 +112,15 @@ reason per row, and `cust4_origins.tsv` lists every wording with its link and th
   it, never from memory), drafted with Claude and not yet reviewed by hand.
 - `relation` says how the wording stands to the place: `exact`, `part_of` ("Russia, Northern Ports" is part of
   Russia) or `wider` ("Denmark proper and Duchy of Holstein" is wider than Denmark).
+- `coord_source` says where the point comes from: the entry's own point (`wikidata`), the hand transcription,
+  or the entry's capital or principal port (`seat:<QID>`). The last is used where the fitting entry has no point
+  in the snapshot (Company rule in India is shown at Calcutta, the Kingdom of Sardinia at Turin) or a misleading
+  one (the Russian Empire's point is in Siberia, so its Baltic trade is shown at Saint Petersburg and its Black
+  Sea trade at Odessa).
+- Where Wikidata has no fitting entry, the project mints its own place (`oep:...`), defined with its point and
+  reason in `curated_cust4_minted_places.tsv`. There are two: the Hanseatic Towns, and the Southern Whale
+  Fishery, whose point is nominal.
+- A wording may differ from the hand-transcribed data's link only if its reason names that link and says why.
 - Totals, "Prize Goods" and similar headings are `not_place`. Wordings too general to place ("British
   Settlements", the Southern Whale Fishery) are `unresolved`.
 

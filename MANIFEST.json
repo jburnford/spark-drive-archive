@@ -11,9 +11,11 @@
     "curated_field_fixes.tsv": 172,
     "curated_gazetteer_forms.tsv": 314,
     "curated_overrides.tsv": 285,
+    "curated_place_links.tsv": 5,
     "curated_scoped_readings.tsv": 3,
     "curated_cust4_abbreviations.tsv": 96,
     "curated_cust4_heading_crosswalk.tsv": 1455,
+    "curated_cust4_minted_places.tsv": 2,
     "curated_cust4_origin_crosswalk.tsv": 515
   },
   "entity_pages": {
@@ -90,6 +92,10 @@
       "sha256": "57a294369f58ab55b606409e5b7b62026e5490dd2da6c5d564055486a3f7ec04",
       "bytes": 57102
     },
+    "human_trade/layer1_human/grounding/curated_place_links.tsv": {
+      "sha256": "7574c4d2b7e84088e2b2e6f08bc0adc873cef6af18ad17bba25feb3206ef1c14",
+      "bytes": 1391
+    },
     "human_trade/layer1_human/grounding/curated_scoped_readings.tsv": {
       "sha256": "272a8202e3c15f81c00f6068071202d7a398ff53a4db260f9dd02e7e4428128f",
       "bytes": 1374
@@ -123,16 +129,16 @@
       "bytes": 71480
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "17106846742830d732b080be62aba40f08d6b81a4a5f0c270870f3ea65f6aef4",
-      "bytes": 3913730
+      "sha256": "25d9a604cc5049b0492f7d3766b199ae72da1388bc36209aa45c3ec0964d6a95",
+      "bytes": 3913861
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
-      "sha256": "fcd44f4380759e99eb26db45594e111e7efafe0d0b61f081db8f7c40a54111b7",
-      "bytes": 92583
+      "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
+      "bytes": 90745
     },
     "human_trade/layer1_human/grounding/places_grounding.jsonl": {
-      "sha256": "3d8a2790027b5bb6a4f706fb8fe6eeb025e651876241f949671c665eb467986a",
-      "bytes": 162880
+      "sha256": "411119e9a475d2224e651d1f367d15148f1cafd9df3b0abab8de7a1fa1a84cd1",
+      "bytes": 162911
     },
     "human_trade/layer1_human/grounding/places_review_queue.tsv": {
       "sha256": "6bff167c36e209a9a64b81455d69a5eba74d715043ebfe604a85011fded840a8",
@@ -167,8 +173,8 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "17106846742830d732b080be62aba40f08d6b81a4a5f0c270870f3ea65f6aef4",
-      "bytes": 3913730
+      "sha256": "25d9a604cc5049b0492f7d3766b199ae72da1388bc36209aa45c3ec0964d6a95",
+      "bytes": 3913861
     },
     "docs/data/open-empire.ttl.gz": {
       "sha256": "667e72a572050d0714b8b9aff1c4301775aa926358a0745570de97395adfc993",
@@ -207,8 +213,8 @@
       "bytes": 7940
     },
     "layer2_llm/cust4/README.md": {
-      "sha256": "a0a7c8fec18a6138a15ef6c5f51b1e6cf2592ba8cb37895556b297cddcbea86d",
-      "bytes": 8233
+      "sha256": "8bda922d0d96bfd12cf29bf162c659e729713fc32af950c2745d87cdc6331401",
+      "bytes": 9174
     },
     "layer2_llm/cust4/curated_cust4_abbreviations.tsv": {
       "sha256": "c40ab73ad95bcfcff6b3b3132b5d99c128daaf1c7a96c71283d809dc84dd9c3d",
@@ -218,9 +224,13 @@
       "sha256": "0092c3fbf004f8731429d7ed69ebdb6de3983d072494dc3f210ad9a602a89ba1",
       "bytes": 338667
     },
+    "layer2_llm/cust4/curated_cust4_minted_places.tsv": {
+      "sha256": "fb0a88c3150288cd76eb11223073105ae39b96ea8d72eb36b602e12304beec2f",
+      "bytes": 913
+    },
     "layer2_llm/cust4/curated_cust4_origin_crosswalk.tsv": {
-      "sha256": "1bb67fb2eafda8327934ab8a405828b5019389f483a077de22af8bd7e15c82d5",
-      "bytes": 101634
+      "sha256": "851ad0d0b0ab772bd5d53df2369021bcc45a2f5708fcb99bcfec5d9baab55f09",
+      "bytes": 110254
     },
     "layer2_llm/cust4/cust4_headings.tsv": {
       "sha256": "91b461d685dfffbe0ae786565a92ba9e10a40fc39185ee13abf3a8aac05d467b",
@@ -231,8 +241,8 @@
       "bytes": 4642086
     },
     "layer2_llm/cust4/cust4_origins.tsv": {
-      "sha256": "59df19978df9edefe334f62737e52acd14570a2e5c7f91c09ab579869b039656",
-      "bytes": 55675
+      "sha256": "1b966634142fadd2fc1b79b3eda5cee18814639dfecb625d563b2bf707b1ffff",
+      "bytes": 60642
     },
     "layer2_llm/cust4/cust4_review_queue.tsv": {
       "sha256": "d26ef9300d7a25cd964103c5e89f2fbe3ff071505909ffa57b279e6b5a02e605",
