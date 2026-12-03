@@ -108,6 +108,24 @@ def main():
     check(f"every scoped reading points at a registered heading ({len(readings)})",
           all(any(o in concepts for o in ext.objects(r, oe("readingOf"))) for r in readings))
 
+    c4 = ROOT / "layer2_llm" / "cust4" / "cust4_observations.tsv.gz"
+    if c4.exists():
+        import csv
+        with gzip.open(c4, "rt", encoding="utf-8", newline="") as fh:
+            c4rows = list(csv.DictReader(fh, delimiter="\t"))
+        reg_ids = {l.split("\t")[0] for l in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")}
+        ids = [r["record_id"] for r in c4rows]
+        check(f"CUST 4 layer: {len(c4rows):,} rows, record ids unique", len(ids) == len(set(ids)))
+        check("CUST 4 layer: every row is marked llm_extracted and cites a TNA reference and image number",
+              all(r["extraction_layer"] == "llm_extracted" and r["tna_ref"] and r["image_seq"] for r in c4rows))
+        check("CUST 4 layer: every row without a ledger page number is flagged ledger_page_not_read",
+              all(r["ledger_page"] or "ledger_page_not_read" in r["qa_flags"] for r in c4rows))
+        mapped = [r for r in c4rows if r["concept_id"]]
+        check(f"CUST 4 layer: every mapped row names a registered heading and a basis ({len(mapped):,})",
+              all(r["concept_id"] in reg_ids and r["mapping_basis"] and r["mapping_relation"] for r in mapped))
+        check("CUST 4 layer: no row is mapped without a recorded basis",
+              not [r for r in c4rows if r["mapping_basis"] in ("", "unmapped", "not_commodity", "new_concept_needed") and r["concept_id"]])
+
     from verify_entity_pages import verify_pages
     verify_pages(man, ext, net, check)
 

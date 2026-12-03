@@ -1,0 +1,99 @@
+# Layer 2: TNA CUST 4 import ledgers (`llm_extracted`)
+
+Rows read by a language model from page images of the CUST 4 ledgers (*Ledgers of Imports under Countries*,
+The National Archives, Kew). This is Layer 2. It is kept apart from Layer 1 (`human_transcribed`,
+`human_trade/layer1_human/`) and never mixed into it. The page images are Crown copyright and stay private;
+the figures here are derived data, cited by TNA reference and ledger page.
+
+Build: `python scripts/build_cust4_layer.py` (input root: `$OE_CUST4_ROOT`, one `<vol_id>_rows.csv` per volume).
+A new volume needs no code change unless its column layout is new; an unknown layout stops the build.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `cust4_observations.tsv.gz` | One row per ledger line and division (London, Out Ports, England, Scotland, Great Britain). |
+| `cust4_headings.tsv` | Every distinct heading: how it was read, the concept it maps to, and on what basis. |
+| `cust4_review_queue.tsv` | Headings with no concept yet, largest first, with candidate concepts. |
+| `cust4_units.tsv` | Every unit spelling and its normalised key. |
+| `CUST4_INGEST_REPORT.md` | Coverage, arithmetic checks, and agreement with the hand transcription. Regenerated each build. |
+| `curated_cust4_heading_crosswalk.tsv` | Curated heading-to-concept decisions, each with a rationale. |
+| `curated_cust4_abbreviations.tsv` | Status wording and clerks' abbreviations, as patterns. |
+
+## How a ledger line is read
+
+- **Verbatim wording is kept** in `commodity_as_printed` and `commodity_group_as_printed` (the class heading
+  in the margin, such as *Wood* or *Skins*). `heading_full` joins the two; `heading_core` is the same with
+  abbreviations expanded and status wording removed. Only `heading_core` is used for matching.
+- **Status wording becomes `status_qualifiers`**: `warehoused`, `free`, `british_plantation`,
+  `foreign_plantation`, and from the 1850 ledger `british_possessions`, `not_british_possessions`,
+  `british_taking` and `foreign_taking` (fish, and whale oil, whalefins and seal skins "of British fishing", written "Br. Fy" in 1823 and 1824). *Sugar, Br. Pltn. not Clayed, Warehd.* and *Sugar, not Clayed* reach the same concept
+  and stay distinguishable.
+- **Quantities** are kept as written (`qty_british_bottoms`, `qty_foreign_bottoms`, `qty_total_as_printed`).
+  `amount_as_printed` is the printed total, or the single entry when only one of British or foreign bottoms is
+  filled; `amount_basis` says which. Compound quantities (cwt. qr. lb.) are not converted.
+- **Values and duties** are kept as written and also given in decimal pounds (`value_pounds`, `duty_pounds`).
+- **A line with nothing entered** is kept as one row with `row_kind = listed_no_entry`. Country totals have
+  `row_kind = country_total`.
+
+## Ledger layouts
+
+- **1809 layout (`era1`)**: London and Out Ports (quantity by British and foreign bottoms, total, value), then
+  England, Scotland and Great Britain (quantity, value, duty).
+- **1823 layout (`era2`)**: England, Scotland and Great Britain only (quantity, value, duty); no London and
+  Out Ports columns and no British and foreign split.
+- **1840 and 1850 layout (`era3`)**: one set of columns for the whole kingdom, written here as `destination =
+  United Kingdom`: quantity by British and foreign ships, total, official value, gross duty. Goods rated by
+  value have `unit_as_printed = Value` and a quantity in pounds, shillings and pence.
+
+- **1855 and 1860 layout (`era4`)**: as 1840 and 1850, with a second value column. `value_as_printed` and
+  `value_pounds` hold the official value (the old fixed-rate valuation); `real_value_as_printed` and
+  `real_value_pounds` hold the real value. The two are different measures and must not be added or compared
+  as one series. Values in this layout are in whole pounds. The 1860 ledger gives the real value only.
+
+A line read with no heading at all carries the flag `heading_not_read` and stays unmapped. These are the
+summary of countries at the end of a volume (1840), or the facing page of an opening whose headings were not
+carried across (1815).
+
+In 1823 and 1824 the summary of countries is entered under its region ("Foreign Kingdoms and States",
+"British America, Islands of"). Those lines are read, and marked `not_commodity`: each is one country's total
+over all goods.
+
+In the 1850 ledger a page number is written on one side of each opening only. Rows read from the other side have
+an empty `ledger_page`, carry the flag `ledger_page_not_read`, and are cited by TNA reference and image number.
+
+## How a heading reaches a concept
+
+`mapping_basis`, in order of precedence:
+
+1. `curated_crosswalk`: a row in `curated_cust4_heading_crosswalk.tsv`.
+2. `exact_heading`: the core heading equals an existing customs heading.
+3. `rule_class_word_dropped`: *Corn, Wheat* is *Wheat* (only for class words that never name a commodity).
+4. `rule_same_words_reordered`: *Seeds, Clover* is *Clover Seeds* (two or more words, plural ignored).
+5. `gazetteer_form`: an unambiguous gazetteer form of one customs concept.
+6. `hand_transcription_figures`: the Layer-1 hand transcription of the same ledger has a line for the same
+   year and country with the identical value. This records how the hand transcribers filed the heading; the
+   relation is `as_hand_transcribed`, and some of those filings are loose (*Boards, Pine* under *Pine Logs*).
+7. `not_commodity`, `new_concept_needed` (curated), or `unmapped`.
+
+`mapping_relation` is `exact`, `narrower` (the ledger heading is narrower than the concept, for example staves
+by length class), `broader`, or `as_hand_transcribed`.
+
+This layer never changes the vocabulary. Headings marked `new_concept_needed` or left `unmapped` are the
+input to a separate, reviewed step.
+
+## The crosswalk table
+
+Columns: `match_type` (`key` or `pattern`), `heading_key`, `heading_example`, `action`, `relation`,
+`concept_id`, `concept_label`, `rationale`. A `pattern` is a regular expression that must match the whole
+normalised core heading. The build stops if a concept label no longer matches the registry, or if a row
+matches no ledger heading (`OE_LENIENT_FIXES=1` lists stale rows instead).
+
+## A note on the Layer-1 CUST 4 rows
+
+Layer 1 already holds hand-transcribed CUST 4 rows (Canada, 1809 to 1852). Comparison with this layer shows
+they are an edited transcription: headings were standardised (*Skins undrest, Bear* became
+*Skins - Furs - Pelts Bear*), duty lines were summed (*Timber, Oak* and *Timber, Oak, Free* became one row),
+and quantities were converted (7 dozen 2 tongues became 86). Their `commodity_as_printed` is therefore the
+transcribers' heading, not the ledger's. `CUST4_INGEST_REPORT.md` lists every figure where the two differ,
+with a test of which one satisfies the ledger's own sums.

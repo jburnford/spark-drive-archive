@@ -1,0 +1,751 @@
+#!/usr/bin/env python3
+"""Build the Layer-2 (`llm_extracted`) CUST 4 ledger layer (TNA CUST 4, Ledgers of Imports under Countries).
+
+Layer 2 is kept apart from Layer 1 (`human_transcribed`): its own directory, its own observations file.
+
+Input : <root>/<vol_id>/<vol_id>_rows.csv, one file per ledger volume (root: $OE_CUST4_ROOT).
+Output: layer2_llm/cust4/
+          cust4_observations.tsv.gz   one row per ledger line and division of the kingdom
+          cust4_headings.tsv          every distinct heading, how it was read, which concept it maps to and why
+          cust4_units.tsv             every unit spelling and its normalised key
+          cust4_review_queue.tsv      headings with no concept, largest first, with candidate concepts
+          CUST4_INGEST_REPORT.md
+
+Principles (same as the rest of the vocabulary):
+  * The ledger wording is kept verbatim (`commodity_as_printed`, `commodity_group_as_printed`). Everything
+    else is derived and says how.
+  * Status wording (warehoused, free, British / foreign plantation) is read into `status_qualifiers`, so that
+    "Wheat" and "Wheat, Warehoused" reach one concept without losing the distinction.
+  * A heading reaches a concept by a recorded basis: a curated crosswalk row, an exact match to an existing
+    customs heading, a rule, or matching figures in the hand transcription of the same ledger. Nothing is
+    guessed: a heading with no basis stays unmapped and goes to the review queue.
+  * Curated tables are guarded: a row whose concept label no longer matches the registry stops the build.
+  * This layer never changes the vocabulary. New concepts are a separate, reviewed step.
+"""
+import csv
+import gzip
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "layer2_llm" / "cust4"
+GROUND = ROOT / "human_trade" / "layer1_human" / "grounding"
+HUMAN_OBS = ROOT / "human_trade" / "layer1_human" / "human_trade_observations.tsv.gz"
+SRC_ROOT = Path(os.environ.get("OE_CUST4_ROOT", "/mnt/data/jic823/tna_cust_ledgers/ocr_output"))
+SERIES = "KEW_CUST 4"
+
+# Column layout by ledger era. An unknown era or an unexpected column stops the build.
+ERA_COLUMNS = {
+    "era1": {
+        "meta": ["vol_id", "era", "seq_num", "source_file", "year", "tna_ref", "ledger_page_num", "commodity",
+                 "commodity_group", "country", "is_total_row", "row_idx", "unit"],
+        # division -> (british bottoms qty, foreign bottoms qty, total qty, value, duty)
+        "divisions": {
+            "London": ("london_brit_qty", "london_for_qty", "london_total_qty", "london_value", None),
+            "Out Ports": ("outports_brit_qty", "outports_for_qty", "outports_total_qty", "outports_value", None),
+            "England": (None, None, "england_qty", "england_value", "england_duty"),
+            "Scotland": (None, None, "scotland_qty", "scotland_value", "scotland_duty"),
+            "Great Britain": (None, None, "gb_qty", "gb_value", "gb_duty"),
+        },
+        "ignored_if_empty": ["outports_total_qty_end"],
+    },
+    # 1820s layout: England, Scotland and Great Britain only; no London and Out Ports columns and no
+    # British and foreign split.
+    "era2": {
+        "meta": ["vol_id", "era", "seq_num", "source_file", "year", "tna_ref", "ledger_page_num", "commodity",
+                 "commodity_group", "country", "is_total_row", "row_idx", "unit"],
+        "divisions": {
+            "England": (None, None, "england_qty", "england_value", "england_duty"),
+            "Scotland": (None, None, "scotland_qty", "scotland_value", "scotland_duty"),
+            "Great Britain": (None, None, "gb_qty", "gb_value", "gb_duty"),
+        },
+        "ignored_if_empty": [],
+    },
+    # 1840s and 1850s layout: one set of columns for the whole United Kingdom, quantity by British and foreign ships,
+    # official value and gross duty. The source file does not name the division; "United Kingdom" is the
+    # ledger's scope at this date.
+    "era3": {
+        "meta": ["vol_id", "era", "seq_num", "source_file", "year", "tna_ref", "ledger_page_num", "commodity",
+                 "commodity_group", "country", "is_total_row", "row_idx", "unit"],
+        "divisions": {
+            "United Kingdom": ("british_ships_qty", "foreign_ships_qty", "total_qty", "official_value",
+                               "gross_duty"),
+        },
+        "ignored_if_empty": [],
+    },
+    # 1855 and 1860 layout: as era3, with a second value column. "Official value" is the old fixed-rate
+    # valuation; "real value" is the computed real value the ledgers carry from 1854. The two are different
+    # measures and are kept in separate columns. Values are written in whole pounds.
+    "era4": {
+        "meta": ["vol_id", "era", "seq_num", "source_file", "year", "tna_ref", "ledger_page_num", "commodity",
+                 "commodity_group", "country", "is_total_row", "row_idx", "unit"],
+        "divisions": {
+            "United Kingdom": ("british_ships_qty", "foreign_ships_qty", "total_qty", "official_value",
+                               "gross_duty", "real_value"),
+        },
+        "ignored_if_empty": [],
+        "whole_pound_values": True,
+    },
+}
+
+# Compound quantities whose parts can be added: unit_norm -> how many of each part make one of the part before.
+COMPOUND_UNITS = {"cwt qr lb": (4, 28), "tons cwt qr lb": (20, 4, 28), "qr bush": (8,), "value": (20, 12)}
+
+
+def quantity_in_smallest_part(s, unit):
+    """A quantity as an exact count of its smallest part, or None when it cannot be read with certainty.
+    Reads whole numbers (with an optional fraction) and the compound units in COMPOUND_UNITS."""
+    m = re.fullmatch(r"(\d+(?:\.\d+)*)(?: (\d+)/(\d+))?", (s or "").strip())
+    if not m or (m.group(3) and int(m.group(3)) == 0):
+        return None
+    parts = [int(x) for x in m.group(1).split(".")]
+    radices = COMPOUND_UNITS.get(unit, ()) if len(parts) > 1 else ()
+    if len(parts) != len(radices) + 1 or any(v >= r for v, r in zip(parts[1:], radices)):
+        return None
+    total = Fraction(parts[0])
+    for v, r in zip(parts[1:], radices):
+        total = total * r + v
+    return total + (Fraction(int(m.group(2)), int(m.group(3))) if m.group(2) else 0)
+
+OBS_COLUMNS = [
+    "record_id", "extraction_layer", "source_file", "vol_id", "tna_ref", "image_seq", "ledger_page", "row_idx",
+    "series_name", "year", "commodity_group_as_printed", "commodity_as_printed", "heading_full", "heading_core",
+    "status_qualifiers", "origin_as_printed", "destination", "row_kind", "qty_british_bottoms",
+    "qty_foreign_bottoms", "qty_total_as_printed", "amount_as_printed", "amount_basis", "amount_numeric",
+    "unit_as_printed", "unit_norm", "value_as_printed", "value_pounds", "real_value_as_printed",
+    "real_value_pounds", "duty_as_printed", "duty_pounds",
+    "concept_id", "concept_label", "mapping_basis", "mapping_relation", "qa_flags",
+]
+
+# Words that only ever head a class of goods in the ledger. A heading "Corn, Wheat" is the grain itself.
+CLASS_ONLY_GROUPS = {"corn", "animals living"}
+
+
+def norm_key(s):
+    s = (s or "").strip().lower().replace("&", " and ")
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def singular(tok):
+    if len(tok) > 4 and tok.endswith("ies"):
+        return tok[:-3] + "y"
+    if len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+        return tok[:-1]
+    return tok
+
+
+def loose_key(s):
+    """Order-free, number-free key: used only to propose candidates and for rule matching on full token sets."""
+    return " ".join(sorted({singular(t) for t in norm_key(s).split() if t not in {"and", "or", "of", "the"}}))
+
+
+def read_tsv(path):
+    with open(path, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def load_abbreviations():
+    rows = read_tsv(OUT / "curated_cust4_abbreviations.tsv")
+    quals, words = [], []
+    for r in rows:
+        rx = re.compile(r["pattern"], re.I)
+        (quals if r["kind"] == "qualifier" else words).append((rx, r["replacement"]))
+    return quals, words
+
+
+def clean_group(g):
+    # "Wood and Timber, continued" is the same class heading carried over a page
+    g = re.sub(r"[\s,(\-—–]*\bcontinued\b\.?\)?\s*$", "", (g or "").strip(), flags=re.I)
+    g = re.sub(r"\s*[—–;]\s*", ", ", g)
+    return re.sub(r"\s+", " ", g).strip(" ,")
+
+
+def full_heading(group, commodity):
+    """Join the class heading written in the margin with the line beneath it, unless the line repeats it."""
+    c = re.sub(r"\s+", " ", (commodity or "").strip())
+    g = clean_group(group)
+    if not g:
+        return c
+    segs = [x.strip() for x in g.split(",") if x.strip()]
+    if norm_key(c).startswith(norm_key(segs[0])):
+        return c
+    # margin heading "Wood - Masts" over the line "Masts, Yards & Bowsprits ...": do not repeat "Masts"
+    if len(segs) > 1 and norm_key(c).startswith(norm_key(segs[-1])):
+        segs = segs[:-1]
+    return f"{', '.join(segs)}, {c}"
+
+
+def read_heading(heading, quals, words):
+    """-> (core heading for matching, sorted status qualifiers). The verbatim heading is kept elsewhere."""
+    s = heading.replace("*", " ")
+    found = []
+    for rx, name in quals:
+        if rx.search(s):
+            found.append(name)
+            s = rx.sub(" ", s)
+    for rx, rep in words:
+        s = rx.sub(rep, s)
+    s = re.sub(r"\(\s*\)", " ", s)
+    s = re.sub(r"\s+,", ",", s)
+    s = re.sub(r",(\s*,)+", ",", s)
+    s = re.sub(r"\s+", " ", s).strip(" ,.;")
+    return s, sorted(set(found))
+
+
+def lsd_to_pounds(s, whole_pounds=False):
+    """'117.1.8' (pounds.shillings.pence) -> decimal pounds, or ('', flag). With whole_pounds (ledgers that
+    write values in pounds only), a plain number is that many pounds."""
+    s = (s or "").strip()
+    if not s or s.lower() == "nil":
+        return "", ""
+    if whole_pounds and re.fullmatch(r"\d+", s):
+        return s, ""
+    m = re.fullmatch(r"(\d+)\.(\d{1,2})\.(\d{1,2})(?: (1/4|1/2|3/4))?", s)
+    if not m:
+        return "", "value_not_lsd"
+    l, sh, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    d += {"1/4": 0.25, "1/2": 0.5, "3/4": 0.75}.get(m.group(4), 0)
+    if sh >= 20 or d >= 12:
+        return "", "value_lsd_out_of_range"
+    return f"{l + sh / 20 + d / 240:.5f}".rstrip("0").rstrip("."), ""
+
+
+def plain_number(s):
+    s = (s or "").strip()
+    return s if re.fullmatch(r"\d+", s) else ""
+
+
+def unit_norm(u):
+    u = (u or "").strip().lower()
+    u = re.sub(r"[.,;:]+", " ", u)
+    toks = []
+    for t in u.split():
+        t = {"lbs": "lb", "qrs": "qr", "galls": "gal", "gall": "gal", "gallons": "gal", "gallon": "gal",
+             "gals": "gal", "hhds": "hhd", "tuns": "tun", "bus": "bush", "bu": "bush", "bushels": "bush",
+             "bushel": "bush", "bush": "bush", "nos": "no", "yds": "yd", "yards": "yd", "ins": "in",
+             "doz": "doz", "dozen": "doz", "lds": "load", "loads": "load", "load": "load", "feet": "ft",
+             "vessels": "ves", "vessel": "ves"}.get(t, t)
+        toks.append(t)
+    return " ".join(toks)
+
+
+def load_registry():
+    reg = {}
+    for r in read_tsv(GROUND / "htc_id_registry.tsv"):
+        reg[r["concept_id"]] = r["commodity_as_printed"]
+    return reg
+
+
+def load_crosswalk(reg):
+    """curated_cust4_heading_crosswalk.tsv: match_type, heading_key, heading_example, action, relation,
+    concept_id, concept_label (guard), rationale.
+      match_type  key      heading_key equals norm_key(heading core)
+                  pattern  heading_key is a regular expression that must match the whole normalised core
+      action      map | not_commodity | new_concept_needed
+      relation    exact | narrower (the ledger heading is narrower than the concept) | broader
+    Returns (rows by key, pattern rows in file order)."""
+    path = OUT / "curated_cust4_heading_crosswalk.tsv"
+    keys, patterns, problems = {}, [], []
+    if not path.exists():
+        return keys, patterns
+    for i, r in enumerate(read_tsv(path), 2):
+        k = r["heading_key"].strip()
+        r["_line"], r["_used"] = i, 0
+        if r["match_type"] == "key":
+            if not k or k != norm_key(k):
+                problems.append(f"line {i}: heading_key {k!r} is not in normalised form")
+            if k in keys:
+                problems.append(f"line {i}: duplicate heading_key {k!r}")
+            keys[k] = r
+        elif r["match_type"] == "pattern":
+            try:
+                r["_rx"] = re.compile(k)
+            except re.error as e:
+                problems.append(f"line {i}: bad pattern {k!r}: {e}")
+            patterns.append(r)
+        else:
+            problems.append(f"line {i}: unknown match_type {r['match_type']!r}")
+        if r["action"] not in {"map", "not_commodity", "new_concept_needed"}:
+            problems.append(f"line {i}: unknown action {r['action']!r}")
+        if not r["rationale"].strip():
+            problems.append(f"line {i}: no rationale")
+        if r["action"] == "map":
+            if reg.get(r["concept_id"]) != r["concept_label"]:
+                problems.append(f"line {i}: label guard {r['concept_label']!r} != registry "
+                                f"{reg.get(r['concept_id'])!r} for {r['concept_id']}")
+            if r["relation"] not in {"exact", "narrower", "broader"}:
+                problems.append(f"line {i}: map needs relation exact|narrower|broader")
+        elif r["concept_id"].strip() or r["relation"].strip():
+            problems.append(f"line {i}: {r['action']} must not name a concept or relation")
+    if problems:
+        raise SystemExit("curated_cust4_heading_crosswalk.tsv:\n  " + "\n  ".join(problems))
+    return keys, patterns
+
+
+def load_gazetteer_forms():
+    """surface form -> concept, only where the form names exactly one customs concept and is not flagged."""
+    by = defaultdict(set)
+    amb = set()
+    for r in read_tsv(GROUND / "commodity_gazetteer.tsv"):
+        if r["attestation_basis"] != "customs_enumerated":
+            continue
+        by[r["surface_norm"]].add(r["concept_id"])
+        if r.get("ambiguous_alone", "").strip():
+            amb.add(r["surface_norm"])
+    return {k: next(iter(v)) for k, v in by.items() if len(v) == 1 and k not in amb}
+
+
+def load_hand_transcription():
+    """(year, origin) -> list of hand-transcribed CUST 4 lines, for figure matching and validation."""
+    by = defaultdict(lambda: defaultdict(dict))
+    with gzip.open(HUMAN_OBS, "rt", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            if r["series_name"] != SERIES:
+                continue
+            by[(r["year_start"], r["origin_as_printed"])][r["commodity_as_printed"]][r["destination_as_printed"]] = (
+                r["amount_as_printed"].strip(), r["value_as_printed"].strip())
+    return by
+
+
+def read_volume(path):
+    with open(path, encoding="utf-8", newline="") as fh:
+        rd = csv.DictReader(fh)
+        rows = list(rd)
+        cols = rd.fieldnames
+    if not rows:
+        raise SystemExit(f"{path}: no rows")
+    eras = {r["era"] for r in rows}
+    if len(eras) != 1 or next(iter(eras)) not in ERA_COLUMNS:
+        raise SystemExit(f"{path}: unknown ledger era {sorted(eras)}; add its column layout to ERA_COLUMNS")
+    spec = ERA_COLUMNS[next(iter(eras))]
+    known = set(spec["meta"]) | set(spec["ignored_if_empty"])
+    for div in spec["divisions"].values():
+        known |= {c for c in div if c}
+    extra, missing = set(cols) - known, known - set(cols) - set(spec["ignored_if_empty"])
+    if extra or missing:
+        raise SystemExit(f"{path}: columns changed. unexpected={sorted(extra)} missing={sorted(missing)}")
+    for c in spec["ignored_if_empty"]:
+        if c in cols and any(r[c].strip() for r in rows):
+            raise SystemExit(f"{path}: column {c} is expected to be empty but has values")
+    return rows, spec
+
+
+def main():
+    quals, words = load_abbreviations()
+    reg = load_registry()
+    reg_by_key = {}
+    for cid, lab in reg.items():
+        reg_by_key.setdefault(norm_key(lab), cid)
+    reg_by_loose = defaultdict(set)
+    for cid, lab in reg.items():
+        reg_by_loose[loose_key(lab)].add(cid)
+    xw_keys, xw_patterns = load_crosswalk(reg)
+    forms = load_gazetteer_forms()
+    hand = load_hand_transcription()
+
+    files = sorted(SRC_ROOT.glob("*/*_rows.csv"))
+    if not files:
+        raise SystemExit(f"No *_rows.csv under {SRC_ROOT} (set OE_CUST4_ROOT)")
+
+    ledger = []  # one dict per ledger line
+    for path in files:
+        rows, spec = read_volume(path)
+        for r in rows:
+            r["_spec"], r["_file"] = spec, path.name
+            ledger.append(r)
+
+    # ---- headings: read once per distinct (group, commodity) ----
+    heading_info = {}
+    for r in ledger:
+        hk = (r["commodity_group"].strip(), r["commodity"].strip())
+        if hk in heading_info:
+            continue
+        full = full_heading(*hk)
+        core, q = read_heading(full, quals, words)
+        heading_info[hk] = {"full": full, "core": core, "quals": q, "key": norm_key(core)}
+
+    # ---- figure matches against the hand transcription (same year, same country, same division) ----
+    # A ledger line and a hand-transcribed line are the same entry when their value is identical in a division,
+    # that value occurs once on each side, and either the quantity is identical too or the names share a word.
+    figure_votes = defaultdict(Counter)
+    div_to_hand = {"London": "London", "Out Ports": "Other English Ports", "England": "England",
+                   "Scotland": "Scotland", "Great Britain": "Great Britain"}
+    by_page = defaultdict(list)
+    for r in ledger:
+        if r["is_total_row"] != "True":
+            by_page[(r["year"], r["country"])].append(r)
+    for (year, country), lines in by_page.items():
+        h = hand.get((year, country))
+        if not h:
+            continue
+        for div, hdiv in div_to_hand.items():
+            if div not in lines[0]["_spec"]["divisions"]:
+                continue
+            _, _, qcol, vcol = lines[0]["_spec"]["divisions"][div][:4]
+            o_vals = Counter(l[vcol].strip() for l in lines if l[vcol].strip())
+            h_vals = Counter(v[hdiv][1] for v in h.values() if hdiv in v and v[hdiv][1])
+            h_by_val = {v[hdiv][1]: (name, v[hdiv][0]) for name, v in h.items() if hdiv in v and v[hdiv][1]}
+            for l in lines:
+                val = l[vcol].strip()
+                if not val or re.fullmatch(r"0(\.0)*", val) or o_vals[val] != 1 or h_vals.get(val) != 1:
+                    continue
+                hname, hqty = h_by_val[val]
+                info = heading_info[(l["commodity_group"].strip(), l["commodity"].strip())]
+                same_qty = re.sub(r"\.0$", "", l[qcol].strip()) == re.sub(r"\.0$", "", hqty) and hqty != ""
+                shared = set(loose_key(info["core"]).split()) & set(loose_key(hname).split())
+                if same_qty or shared:
+                    figure_votes[info["key"]][hname] += 1
+
+    # ---- map each heading core to a concept ----
+    def map_heading(info):
+        key, core = info["key"], info["core"]
+        x = xw_keys.get(key) or next((r for r in xw_patterns if r["_rx"].fullmatch(key)), None)
+        if x:
+            x["_used"] += 1
+            if x["action"] == "map":
+                return x["concept_id"], "curated_crosswalk", x["relation"]
+            return "", x["action"], ""
+        if key in reg_by_key:
+            return reg_by_key[key], "exact_heading", "exact"
+        parts = [p.strip() for p in core.split(",") if p.strip()]
+        # "Corn, Wheat" -> "Wheat": only for class words that never name a commodity themselves
+        if len(parts) >= 2 and norm_key(parts[0]) in CLASS_ONLY_GROUPS:
+            k2 = norm_key(" ".join(parts[1:]))
+            if k2 in reg_by_key:
+                return reg_by_key[k2], "rule_class_word_dropped", "exact"
+        # same words in another order, singular/plural ignored: "Skins, Seal" = "Seal Skins"
+        # (a single word is never matched this way: "Corks" are not "Cork")
+        cands = reg_by_loose.get(loose_key(core), set()) if len(key.split()) > 1 else set()
+        if len(cands) == 1:
+            return next(iter(cands)), "rule_same_words_reordered", "exact"
+        if key in forms:
+            return forms[key], "gazetteer_form", "exact"
+        votes = figure_votes.get(key)
+        if votes:
+            (hname, n), *rest = votes.most_common(2)
+            if not rest or rest[0][1] < n:
+                cid = reg_by_key.get(norm_key(hname))
+                if cid:
+                    return cid, "hand_transcription_figures", "as_hand_transcribed"
+        return "", "unmapped", ""
+
+    for info in heading_info.values():
+        info["concept_id"], info["basis"], info["relation"] = map_heading(info)
+
+    unused = [r for r in list(xw_keys.values()) + xw_patterns if not r["_used"]]
+    if unused:
+        msg = ("curated_cust4_heading_crosswalk.tsv: rows that match no ledger heading (stale?): "
+               + "; ".join(f"line {r['_line']} {r['heading_key']!r}" for r in unused[:20]))
+        if not os.environ.get("OE_LENIENT_FIXES"):
+            raise SystemExit(msg)
+        print("WARNING", msg)
+
+    # ---- observations ----
+    obs, flags_count = [], Counter()
+    heading_rows, heading_first = Counter(), {}
+    unit_rows = Counter()
+    checks = Counter()
+    for r in ledger:
+        spec = r["_spec"]
+        hk = (r["commodity_group"].strip(), r["commodity"].strip())
+        info = heading_info[hk]
+        is_total = r["is_total_row"] == "True"
+        base_id = f"c4_{r['vol_id']}_{int(r['seq_num']):03d}_{int(r['row_idx']):03d}"
+        common = {
+            "extraction_layer": "llm_extracted", "source_file": r["_file"], "vol_id": r["vol_id"],
+            "tna_ref": r["tna_ref"], "image_seq": r["seq_num"], "ledger_page": r["ledger_page_num"],
+            "row_idx": r["row_idx"], "series_name": SERIES, "year": r["year"],
+            "commodity_group_as_printed": r["commodity_group"].strip(),
+            "commodity_as_printed": r["commodity"].strip(), "origin_as_printed": r["country"].strip(),
+            "unit_as_printed": r["unit"].strip(), "unit_norm": unit_norm(r["unit"]),
+        }
+        if is_total:
+            common.update({"heading_full": "", "heading_core": "", "status_qualifiers": "", "concept_id": "",
+                           "concept_label": "", "mapping_basis": "country_total", "mapping_relation": ""})
+        else:
+            common.update({"heading_full": info["full"], "heading_core": info["core"],
+                           "status_qualifiers": ";".join(info["quals"]), "concept_id": info["concept_id"],
+                           "concept_label": reg.get(info["concept_id"], ""), "mapping_basis": info["basis"],
+                           "mapping_relation": info["relation"]})
+            heading_rows[hk] += 1
+            heading_first.setdefault(hk, (f"{r['tna_ref']} " + (f"p. {r['ledger_page_num']}" if r["ledger_page_num"].strip()
+                                                        else f"image {r['seq_num']}")
+                                     + f" ({r['country'].strip()})"))
+            unit_rows[r["unit"].strip()] += 1
+
+        pounds, emitted = {}, 0
+        whole = spec.get("whole_pound_values", False)
+        for div, cols in spec["divisions"].items():
+            bcol, fcol, tcol, vcol, dcol = cols[:5]
+            rcol = cols[5] if len(cols) > 5 else None
+            rv = r[rcol].strip() if rcol else ""
+            b = r[bcol].strip() if bcol else ""
+            f = r[fcol].strip() if fcol else ""
+            t = r[tcol].strip() if tcol else ""
+            v = r[vcol].strip()
+            d = r[dcol].strip() if dcol else ""
+            if not (b or f or t or v or d or rv):
+                continue
+            qa = []
+            if t:
+                amount, basis = t, "total_as_printed"
+            elif b and not f:
+                amount, basis = b, "british_bottoms_only"
+            elif f and not b:
+                amount, basis = f, "foreign_bottoms_only"
+            elif b and f:
+                amount, basis = "", "no_total_printed"
+                qa.append("british_and_foreign_without_total")
+            else:
+                amount, basis = "", ""
+            if b and f and t and not is_total:
+                un = unit_norm(r["unit"])
+                qb, qf, qt = (quantity_in_smallest_part(x, un) for x in (b, f, t))
+                if None not in (qb, qf, qt):
+                    ok = qb + qf == qt
+                    checks["british+foreign=total", ok] += 1
+                    if not ok:
+                        qa.append("qty_british_plus_foreign_ne_total")
+            vp, vflag = lsd_to_pounds(v, whole)
+            rp, rflag = lsd_to_pounds(rv, whole)
+            dp, dflag = lsd_to_pounds(d)
+            if vflag:
+                qa.append(vflag)
+            if rflag:
+                qa.append("real_" + rflag)
+            if dflag:
+                qa.append("duty_" + dflag.replace("value_", ""))
+            if vp:
+                pounds[div] = float(vp)
+            rec = dict(common)
+            rec.update({
+                "record_id": f"{base_id}_{norm_key(div).replace(' ', '')}", "destination": div,
+                "row_kind": "country_total" if is_total else "entry",
+                "qty_british_bottoms": b, "qty_foreign_bottoms": f, "qty_total_as_printed": t if bcol else "",
+                "amount_as_printed": amount, "amount_basis": basis, "amount_numeric": plain_number(amount),
+                "value_as_printed": v, "value_pounds": vp,
+                "real_value_as_printed": rv, "real_value_pounds": rp, "duty_as_printed": d, "duty_pounds": dp,
+                "_qa": qa,
+            })
+            obs.append(rec)
+            emitted += 1
+        if emitted == 0:
+            rec = dict(common)
+            rec.update({"record_id": f"{base_id}_none", "destination": "",
+                        "row_kind": "country_total" if is_total else "listed_no_entry", "_qa": []})
+            obs.append(rec)
+            emitted = 1
+        # arithmetic the ledger itself should satisfy (to the penny)
+        line_flags = []
+        if not r["ledger_page_num"].strip():
+            # the page number was not read from this image; the row is cited by TNA reference and image number
+            line_flags.append("ledger_page_not_read")
+        if not is_total and hk == ("", ""):
+            # no heading was read for this line: a summary of countries at the end of a volume (1840), or the
+            # facing page of an opening whose headings were not carried across (1815). Left unmapped.
+            line_flags.append("heading_not_read")
+        if not is_total:
+            if "London" in pounds and "Out Ports" in pounds and "England" in pounds:
+                ok = abs(pounds["London"] + pounds["Out Ports"] - pounds["England"]) < 0.0045
+                checks["london+outports=england", ok] += 1
+                if not ok:
+                    line_flags.append("value_london_plus_outports_ne_england")
+            if "England" in pounds and "Scotland" in pounds and "Great Britain" in pounds:
+                ok = abs(pounds["England"] + pounds["Scotland"] - pounds["Great Britain"]) < 0.0045
+                checks["england+scotland=gb", ok] += 1
+                if not ok:
+                    line_flags.append("value_england_plus_scotland_ne_gb")
+        for rec in obs[-emitted:]:
+            fl = rec.pop("_qa") + line_flags
+            rec["qa_flags"] = ";".join(fl)
+            for x in fl:
+                flags_count[x] += 1
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    with gzip.GzipFile(OUT / "cust4_observations.tsv.gz", "wb", mtime=0) as gz:
+        import io
+        tw = io.TextIOWrapper(gz, encoding="utf-8", newline="")
+        w = csv.DictWriter(tw, fieldnames=OBS_COLUMNS, delimiter="\t", lineterminator="\n", extrasaction="ignore",
+                           restval="")
+        w.writeheader()
+        w.writerows(obs)
+        tw.flush()
+
+    # ---- headings table ----
+    hrows = []
+    for hk, n in heading_rows.items():
+        i = heading_info[hk]
+        hrows.append({"ledger_rows": n, "commodity_group_as_printed": hk[0], "commodity_as_printed": hk[1],
+                      "heading_core": i["core"], "heading_key": i["key"],
+                      "status_qualifiers": ";".join(i["quals"]), "concept_id": i["concept_id"],
+                      "concept_label": reg.get(i["concept_id"], ""), "mapping_basis": i["basis"],
+                      "mapping_relation": i["relation"], "first_seen": heading_first[hk]})
+    hrows.sort(key=lambda x: (x["heading_key"], x["commodity_group_as_printed"], x["commodity_as_printed"]))
+    with open(OUT / "cust4_headings.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(hrows[0]), delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(hrows)
+
+    with open(OUT / "cust4_units.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["unit_as_printed", "unit_norm", "ledger_rows"])
+        for u, n in sorted(unit_rows.items(), key=lambda x: (unit_norm(x[0]), x[0])):
+            w.writerow([u, unit_norm(u), n])
+
+    # ---- review queue: one row per unmapped heading key, with candidate concepts sharing its rarest words ----
+    by_key = defaultdict(lambda: {"rows": 0, "examples": Counter(), "first": ""})
+    for h in hrows:
+        if h["mapping_basis"] != "unmapped":
+            continue
+        e = by_key[h["heading_key"]]
+        e["rows"] += h["ledger_rows"]
+        e["examples"][h["heading_core"]] += h["ledger_rows"]
+        e["first"] = e["first"] or h["first_seen"]
+    tok_index = defaultdict(set)
+    for cid, lab in reg.items():
+        for t in loose_key(lab).split():
+            tok_index[t].add(cid)
+
+    def candidates(key):
+        toks = [t for t in loose_key(key).split() if t in tok_index and not t.isdigit()]
+        score = Counter()
+        for t in toks:
+            for cid in tok_index[t]:
+                score[cid] += 1.0 / len(tok_index[t])
+        best = sorted(score.items(), key=lambda x: (-x[1], x[0]))[:3]
+        return " | ".join(f"{cid} {reg[cid]}" for cid, _ in best)
+
+    queue = sorted(by_key.items(), key=lambda x: (-x[1]["rows"], x[0]))
+    with open(OUT / "cust4_review_queue.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["ledger_rows", "heading_key", "heading_example", "first_seen", "candidate_concepts"])
+        for key, e in queue:
+            w.writerow([e["rows"], key, e["examples"].most_common(1)[0][0], e["first"], candidates(key)])
+
+    def line_arithmetic(l, div):
+        """Does this layer's figure for `div` satisfy the ledger's own sums on that line?"""
+        d = l["_spec"]["divisions"]
+        v = {k: lsd_to_pounds(l[d[k][3]])[0] for k in d}
+        v = {k: float(x) for k, x in v.items() if x}
+        out = []
+        if div in ("London", "Out Ports", "England") and {"London", "Out Ports", "England"} <= set(v):
+            out.append(abs(v["London"] + v["Out Ports"] - v["England"]) < 0.0045)
+        if div in ("England", "Scotland", "Great Britain") and {"England", "Scotland", "Great Britain"} <= set(v):
+            out.append(abs(v["England"] + v["Scotland"] - v["Great Britain"]) < 0.0045)
+        if not out:
+            return "not testable"
+        return "holds" if all(out) else "fails"
+
+    # ---- validation against the hand transcription ----
+    val = Counter()
+    disagreements = []
+    core_to_cid = {}
+    for (year, country), lines in sorted(by_page.items()):
+        h = hand.get((year, country))
+        if not h:
+            continue
+        h_by_cid = defaultdict(list)
+        for name in h:
+            cid = reg_by_key.get(norm_key(name))
+            if cid:
+                h_by_cid[cid].append(name)
+        o_by_cid = defaultdict(list)
+        for l in lines:
+            info = heading_info[(l["commodity_group"].strip(), l["commodity"].strip())]
+            if info["concept_id"]:
+                o_by_cid[info["concept_id"]].append(l)
+        for cid, ls in o_by_cid.items():
+            if len(ls) != 1 or len(h_by_cid.get(cid, [])) != 1:
+                continue  # summed or split lines cannot be compared one to one
+            l, hv = ls[0], h[h_by_cid[cid][0]]
+            for div, hdiv in div_to_hand.items():
+                if div not in l["_spec"]["divisions"]:
+                    continue
+                vcol = l["_spec"]["divisions"][div][3]
+                if hdiv in hv and hv[hdiv][1] and l[vcol].strip():
+                    same = hv[hdiv][1] == l[vcol].strip()
+                    val["value_same" if same else "value_differs"] += 1
+                    if not same:
+                        disagreements.append((year, country, l["commodity"].strip(), div, l[vcol].strip(),
+                                              hv[hdiv][1], line_arithmetic(l, div)))
+
+    # ---- report ----
+    n_lines = sum(heading_rows.values())
+    basis_rows, basis_names = Counter(), Counter()
+    for h in hrows:
+        basis_rows[h["mapping_basis"]] += h["ledger_rows"]
+        basis_names[h["mapping_basis"]] += 1
+    vols = Counter((r["vol_id"], r["tna_ref"], r["year"]) for r in ledger)
+    rep = ["# CUST 4 ledger layer: ingest report\n",
+           "Layer-2 (`llm_extracted`) rows from the TNA CUST 4 import ledgers, built by "
+           "`scripts/build_cust4_layer.py`. This file is regenerated on every build.\n",
+           "## Volumes\n", "| Volume | TNA reference | Year | Ledger lines |", "|---|---|---|---|"]
+    for (vid, ref, year), n in sorted(vols.items()):
+        rep.append(f"| {vid} | {ref} | {year} | {n:,} |")
+    rep += ["", f"Ledger lines with a commodity: **{n_lines:,}** under **{len(hrows):,}** distinct headings "
+            f"({len({h['heading_key'] for h in hrows}):,} after status wording and abbreviations are read). "
+            f"Observation rows written: **{len(obs):,}**.\n",
+            "## How headings reached a concept\n", "| Basis | Headings | Ledger lines | Share of lines |",
+            "|---|---|---|---|"]
+    order = ["curated_crosswalk", "exact_heading", "rule_class_word_dropped", "rule_same_words_reordered",
+             "gazetteer_form", "hand_transcription_figures", "not_commodity", "new_concept_needed", "unmapped"]
+    for b in order:
+        if basis_names[b]:
+            rep.append(f"| {b} | {basis_names[b]:,} | {basis_rows[b]:,} | {100 * basis_rows[b] / n_lines:.1f}% |")
+    year_basis = defaultdict(Counter)
+    for r in ledger:
+        if r["is_total_row"] != "True":
+            b = heading_info[(r["commodity_group"].strip(), r["commodity"].strip())]["basis"]
+            kind = ("mapped" if b not in ("unmapped", "not_commodity", "new_concept_needed") else b)
+            year_basis[r["year"]][kind] += 1
+    rep += ["", "## Coverage by year\n", "| Year | Ledger lines | Mapped | Not a commodity | New concept needed | "
+            "Unmapped |", "|---|---|---|---|---|---|"]
+    for y, c in sorted(year_basis.items()):
+        n = sum(c.values())
+        rep.append(f"| {y} | {n:,} | {c['mapped']:,} ({100 * c['mapped'] / n:.1f}%) | {c['not_commodity']:,} | "
+                   f"{c['new_concept_needed']:,} | {c['unmapped']:,} ({100 * c['unmapped'] / n:.1f}%) |")
+    qc = Counter()
+    for h in hrows:
+        for q in h["status_qualifiers"].split(";"):
+            if q:
+                qc[q] += h["ledger_rows"]
+    rep += ["", "## Status wording read out of headings\n", "| Qualifier | Ledger lines |", "|---|---|"]
+    rep += [f"| {q} | {n:,} |" for q, n in sorted(qc.items())]
+    rep += ["", "## Arithmetic the ledger should satisfy\n",
+            "Values are tested to the penny. Quantities by British and foreign ships are tested against the "
+            "printed total wherever the unit can be added exactly (whole numbers, cwt. qr. lb., tons cwt. qr. lb., "
+            "qr. bush., and goods entered by value).\n",
+            "| Check | Holds | Fails |", "|---|---|---|"]
+    for name in ("london+outports=england", "england+scotland=gb", "british+foreign=total"):
+        rep.append(f"| {name} | {checks[name, True]:,} | {checks[name, False]:,} |")
+    rep += ["", "## Agreement with the hand transcription\n",
+            "Compared only where one ledger line and one hand-transcribed line reach the same concept for the "
+            "same year and country (the hand transcription renamed headings and summed duty lines, so other "
+            "lines cannot be compared one to one).\n",
+            f"- Values identical: **{val['value_same']:,}**; different: **{val['value_differs']:,}**\n"]
+    if disagreements:
+        rep += ["The last column tests this layer's figure against the ledger's own sums on that line "
+                "(London + Out Ports = England; England + Scotland = Great Britain).\n",
+                "| Year | Country | Ledger heading | Division | This layer | Hand transcription | Ledger sum |",
+                "|---|---|---|---|---|---|---|"]
+        rep += [f"| {' | '.join(d)} |" for d in disagreements[:40]]
+    rep += ["", "## Flags on observation rows\n"]
+    rep += [f"- `{k}`: {n:,}" for k, n in sorted(flags_count.items())] or ["- none"]
+    rep += ["", f"## Review queue\n\n{len(queue):,} heading keys ({basis_rows['unmapped']:,} ledger lines) have no "
+            "concept yet; see `cust4_review_queue.tsv`, largest first.\n"]
+    (OUT / "CUST4_INGEST_REPORT.md").write_text("\n".join(rep), encoding="utf-8")
+
+    print(f"volumes {len(vols)}  ledger lines {n_lines:,}  observation rows {len(obs):,}")
+    for b in order:
+        if basis_names[b]:
+            print(f"  {b:28s} headings {basis_names[b]:5,}  lines {basis_rows[b]:6,}  {100*basis_rows[b]/n_lines:5.1f}%")
+    print("checks", dict(checks), "| hand transcription", dict(val), "| flags", dict(flags_count))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
