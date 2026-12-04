@@ -1,0 +1,39 @@
+# Port gazetteer
+
+Ports named in the two port-level sources Open Empire draws on, each with a point and, where one fits, a link
+to Wikidata. Built by `scripts/build_port_gazetteer.py`.
+
+| Source | Period | What it gives |
+|---|---|---|
+| *Timber Trades Journal* import lists ([timber-data](https://github.com/jburnford/timber-data)) | 1874–1900 | Ports of loading and British and Irish ports of arrival, geocoded in that project. |
+| CLIWOC ship logbooks ([CLIWOC_work](https://github.com/jburnford/CLIWOC_work)) | 1750–1850 | Ports, anchorages, islands and coasts named in Dutch, British, Spanish and French logbooks. Names with at least 20 mentions are taken. |
+
+The logbooks are a record of where ships went, chiefly naval and East India Company ships. They are used here
+for their port names, not as a record of trade. Their points come from ships' positions at anchor and can be
+far from the port itself (Rotterdam's falls in the English Channel), so a logbook port is shown at its linked
+entry's point when it has one, and its own point is marked approximate.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `port_gazetteer.tsv` | One row per port: identifier, name, point and its source, Wikidata entry, how it was linked, the names as recorded. |
+| `curated_port_links.tsv` | Hand-curated links, applied before the rules: a chosen entry, or `none` to refuse a link. |
+| `port_review_queue.tsv` | Ports with no link, largest first, with entries of the same name. |
+| `PORT_GAZETTEER_REPORT.md` | Counts. Regenerated each build. |
+
+## How a port is linked
+
+Identifiers and labels come only from the local Wikidata snapshot, never from memory. `link_basis` says which
+rule applied:
+
+- `name_and_within_40_km` / `name_and_within_300_km`: the port's name equals the entry's English label or an
+  alias, and the entry lies within that distance of the source's point (40 km for timber ports, 300 km for the
+  rougher logbook points). Of several, the entry with most sitelinks.
+- `settlement_at_the_point`: a timber port whose name matches nothing (period spellings such as Christiania or
+  Sundswall) takes the settlement with most sitelinks within 3 km of its point. This is a weaker basis: it
+  says what stands at the point today, and should be read as such.
+- `curated`: a row of `curated_port_links.tsv`, drafted with Claude from snapshot lookups and not yet reviewed
+  by hand.
+
+A port is never linked by name alone. A trial of that rule put "Havre" in Montana.

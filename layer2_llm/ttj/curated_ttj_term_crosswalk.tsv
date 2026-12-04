@@ -1,0 +1,88 @@
+kind	term	action	relation	concept_id	concept_label	rationale
+form	deals	map	narrower	htc:0432	Timber Deals and Deal ends	Deals are sawn softwood planks of standard Baltic and North American sizes, the staple of the British timber trade. The CUST 4 crosswalk files deals under Timber Deals and Deal ends, so this follows it for agreement between sources.
+form	battens	map	exact	htc:0131	Battens	Battens are sawn softwood pieces narrower than deals. Same goods as the general Battens concept, as in the CUST 4 crosswalk.
+form	pit props	map	exact	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	Pit props are short round or hewn lengths of timber used to support the roofs of coal mines. The vocabulary has a concept for pit props or pit wood.
+form	boards	map	narrower	htc:0004	Planks and Boards	Boards are thin sawn timber; the vocabulary concept groups planks and boards together.
+form	staves	map	exact	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	Staves are the shaped wooden pieces from which casks are built. The CUST 4 crosswalk uses this staves concept; the TTJ term gives no size class.
+form	firewood	map	exact	htc:0044	Firewood	Wood for burning; the CUST 4 crosswalk uses this firewood concept.
+form	pitwood	map	exact	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	Pitwood is timber for propping coal mines, the same trade as pit props.
+form	timber	map	exact	htc:1864	Wood and Timber Rough Hewn Sawn or Split	A generic word for unmanufactured wood, here mapped to the general concept for rough, hewn, sawn or split wood and timber.
+form	ends	map	narrower	htc:0432	Timber Deals and Deal ends	Ends are short off-cut lengths, mostly of deals (also of battens). Filed with deals and deal ends, following the CUST 4 crosswalk.
+form	sleepers	map	exact	htc:0747	Sleepers	Sleepers are the wooden cross-ties laid under railway rails. Same goods as the Sleepers concept.
+form	wood	map	exact	htc:1864	Wood and Timber Rough Hewn Sawn or Split	A generic word for unmanufactured wood, mapped to the general concept for rough, hewn, sawn or split wood and timber.
+form	lathwood	map	exact	htc:0298	Lathwood	Lathwood is split wood (often Baltic) for making laths. The general Lathwood concept is used because the term gives no length class.
+form	lumber	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	A generic North American word for sawn timber, mapped to the general wood and timber concept, of which sawn lumber is part.
+form	deal ends	map	narrower	htc:0432	Timber Deals and Deal ends	Deal ends are short lengths cut from deals. The CUST 4 crosswalk files deal ends under Timber Deals and Deal ends, so this follows it.
+form	laths	map	exact	htc:0333	Laths	Laths are thin narrow strips of wood used under plaster or for slating. Same goods as the Laths concept.
+form	hoops	map	exact	htc:1271	Wood and Timber Hoops	Wooden hoops for binding casks; the CUST 4 crosswalk uses this concept.
+form	logs	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	A generic word for unsquared trunks of any wood, mapped to the general wood and timber concept, of which logs are part.
+form	scantlings	map	exact	htc:0078	Scantling	Scantlings are sawn timber of small standard cross-section used for joists and framing. Same goods as the Scantling concept.
+form	spars	map	exact	htc:0057	Spars	Spars are round timbers for ships' masts and yards and similar uses; the CUST 4 crosswalk uses this concept.
+form	poles	map	exact	htc:0585	Hop Hoop Telegraph and other Poles	Round wooden poles (hop, telegraph and other); this concept covers poles of all kinds.
+form	planks	map	narrower	htc:0004	Planks and Boards	Planks are thick sawn timber; the vocabulary concept groups planks and boards together.
+form	mining timber	map	exact	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	Timber for propping and lining mines, the same trade as pit props and pitwood.
+form	squares	map	narrower	htc:1448	Wood and Timber Hewn	Squares are logs squared by hewing (or sawing) into square timber. Mapped to the hewn wood and timber concept.
+form	mouldings	map	narrower	htc:0607	Wood Manufactures Mouldings Trimmings and other House Furnishings	Mouldings are shaped wooden strips for interior finishing; the concept covers mouldings, trimmings and other house furnishings.
+form	doors	map	narrower	htc:0373	Wood Manufactures Doors Sashes and Blinds	Ready-made wooden doors; the concept covers doors, sashes and blinds.
+form	blocks	new_concept_needed				In the timber trade "blocks" may be wood paving blocks, mahogany or other logs in the block, or pulp blocks; the vocabulary has only blocks for pulp, so a general concept is needed.
+form	flooring	map	narrower	htc:0004	Planks and Boards	Flooring is planed (often tongued and grooved) boards for floors, a kind of planks and boards.
+form	rickers	map	narrower	htc:0585	Hop Hoop Telegraph and other Poles	Rickers are slender poles, usually small spruce or fir; mapped to the poles concept.
+form	palings	map	exact	htc:1082	Palings	Palings are pointed wooden pales for fencing. Same goods as the Palings concept.
+form	oars	map	exact	htc:0093	Oars	Wooden oars; the CUST 4 crosswalk uses this concept.
+form	handles	new_concept_needed				Tool and implement handles of wood, shipped chiefly from North America. The vocabulary has only axe handles and boat-hook handles, each narrower than the trade term.
+form	shooks	new_concept_needed				Shooks are sets of cask or box parts shipped knocked down for assembly. The vocabulary has only shooks by cask or box type and an Unenumerated shooks heading, which should not take a named good.
+form	boxboards	map	narrower	htc:0004	Planks and Boards	Boxboards are thin boards cut for making packing boxes, a kind of planks and boards.
+form	spokes	map	exact	htc:1233	Timber Spokes for Wheels	Wooden spokes for cart and carriage wheels; the CUST 4 crosswalk uses this concept.
+form	wood pulp	map	exact	htc:0868	Paper Making Materials Pulp of Wood	Ground or chemically prepared wood fibre for papermaking. Same goods as the wood pulp paper-making concept.
+form	splits	new_concept_needed				Splits are split wood (cleft rather than sawn), not split peas; the vocabulary has no concept for split wood as such.
+form	crowntrees	map	narrower	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	Crowntrees are the horizontal timbers laid across props to support a mine roof, a kind of pit timber.
+form	headings	map	narrower	htc:0217	Staves other and Headings	Headings are the pieces forming the ends of casks; the concept groups them with other staves.
+form	woodware	map	narrower	htc:0108	Wood Manufactures	Woodware is small manufactured wooden goods (turnery, hollow ware and the like), a part of wood manufactures.
+form	splints	map	narrower	htc:0759	Matches and Match Splints	Splints are thin slips of wood for making matches; the concept covers matches and match splints.
+form	joinery	map	narrower	htc:0469	Wood and Timber House Frames Fittings and Joiners Work	Joinery is ready-made woodwork for buildings; the concept covers house frames, fittings and joiners' work.
+form	rails	new_concept_needed				Rails in the timber lists are wooden rails (for fencing, railings or carriage work); the vocabulary's rail concepts are iron or steel railway rails.
+form	batten ends	map	exact	htc:0580	Timber Batten Ends	Batten ends are short lengths cut from battens; the CUST 4 crosswalk uses this concept, and the term gives no size class.
+form	bobbins	map	narrower	htc:0839	Wood Manufactures Spool Wood and Spools	Wooden bobbins for the textile mills; the concept covers spool wood and spools.
+form	posts	map	broader	htc:0894	Posts Cedar Tamarac &c	Wooden posts of any wood. The vocabulary's only posts heading names cedar and tamarac posts, so the trade term is wider than it.
+form	trellis	map	narrower	htc:0108	Wood Manufactures	Wooden trellis work for gardens, a manufactured wooden article within wood manufactures.
+form	balks	map	exact	htc:0961	Wood Balks	Balks are roughly squared beams of timber; the CUST 4 crosswalk uses this concept.
+form	spoolwood	map	narrower	htc:0839	Wood Manufactures Spool Wood and Spools	Spoolwood is wood (often birch) cut for making spools and bobbins; the concept covers spool wood and spools.
+form	treenails	map	exact	htc:0648	Wood and Timber Treenails	Treenails are wooden pins used to fasten ship planking; the CUST 4 crosswalk uses this concept.
+form	boathooks	map	exact	htc:2032	Boathook Staffs	Wooden boathook staffs; the same goods as the Boathook Staffs concept.
+form	matchboards	map	narrower	htc:0004	Planks and Boards	Matchboards are tongued and grooved boards for lining walls and ceilings, a kind of planks and boards.
+form	gun stocks	map	exact	htc:1901	Gun stocks	Wooden gun stocks, usually walnut, shaped in the rough. Same goods as the Gun stocks concept.
+species	fir	map	broader	htc:0176	Wood and Timber Hewn Fir (Other than Pit Wood or Pit Props as of 1901)	Fir in the British trade meant Baltic and northern softwood (Scots pine and spruce). The CUST 4 crosswalk maps fir timber to Hewn Fir, which covers only part of what the term covers.
+species	oak	map	exact	htc:0029	Timber Oak	Oak as timber; the CUST 4 crosswalk uses this Timber Oak concept.
+species	birch	map	exact	htc:0322	Timber Birch	Birch as timber. Same wood as the Timber Birch concept.
+species	pine	map	exact	htc:1022	Timber Pine	Pine as timber. Same wood as the Timber Pine concept.
+species	walnut	map	exact	htc:0133	Timber Walnut	Walnut as timber, chiefly for furniture and gun stocks. Same wood as the Timber Walnut concept.
+species	mahogany	map	exact	htc:0182	Mahogany - Furniture, Hardwoods or Veneers	Mahogany, the main tropical furniture wood; the CUST 4 crosswalk uses this concept.
+species	spruce	map	broader	htc:0490	Spruce Logs	Spruce, a northern softwood sold as deals and logs. The vocabulary has no spruce timber concept, only Spruce Logs, which the term includes but exceeds.
+species	elm	map	exact	htc:0137	Timber Elm	Elm as timber. Same wood as the Timber Elm concept.
+species	ash	map	exact	htc:0252	Timber Ash	Ash as timber; the CUST 4 crosswalk uses this Timber Ash concept.
+species	poplar	new_concept_needed				Poplar (including American whitewood or tulip tree sold as poplar) as timber; the vocabulary has no concept for it.
+species	pitch pine	map	narrower	htc:1022	Timber Pine	Pitch pine is the resinous southern American pine, much used for heavy construction; it is a kind of pine timber.
+species	maple	map	exact	htc:0219	Timber Maple	Maple as timber. Same wood as the Timber Maple concept.
+species	white pine	map	exact	htc:0260	Timber White Pine	White (Weymouth) pine from North America as timber. Same wood as the Timber White Pine concept.
+species	teak	map	broader	htc:0394	Wood and Timber Hewn Teak	Teak, the Burmese and Siamese shipbuilding hardwood. The CUST 4 crosswalk maps teak to Hewn Teak, which covers only part of what the term covers.
+species	cedar	map	exact	htc:0619	Wood and Timber Hardwoods Cedar	Cedar (cigar-box and pencil cedar); the CUST 4 crosswalk uses this concept.
+species	hickory	map	exact	htc:1272	Hickory	Hickory, the tough American wood for handles and spokes. Same wood as the Hickory concept.
+species	whitewood	new_concept_needed				Whitewood in the British trade meant Baltic spruce or silver fir deals (or American tulip tree); the vocabulary has no concept for it.
+species	red pine	map	exact	htc:0470	Timber Red Pine	Red pine as timber. Same wood as the Timber Red Pine concept.
+species	redwood	map	narrower	htc:1022	Timber Pine	In the British trade redwood meant Baltic Scots pine (red deal), a kind of pine timber; Californian redwood is rarer in these lists.
+species	ebony	map	exact	htc:1134	Wood and Timber Hardwoods Ebony	Ebony, a dense black ornamental hardwood; the CUST 4 crosswalk uses this concept.
+species	boxwood	map	exact	htc:1104	Wood and Timber Hardwoods Boxwood	Boxwood, a fine hard wood for engraving blocks and rules; the CUST 4 crosswalk uses this concept.
+species	hardwood	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	A generic word for broad-leaved timber of any kind, mapped to the general wood and timber concept, of which hardwoods are part.
+species	lignum vitae	map	exact	htc:1132	Lignum Vitae	Lignum vitae, a very hard tropical wood for pulley sheaves and bearings; the CUST 4 crosswalk uses this concept.
+species	beech	map	broader	htc:2013	Timber Beech Quarters	Beech as timber. The vocabulary's only beech concept is Timber Beech Quarters, which the term includes but exceeds.
+species	waney pine	map	narrower	htc:1022	Timber Pine	Waney pine is Canadian pine timber hewn with rounded (waney) edges, a kind of pine timber.
+species	lancewood	map	broader	htc:2037	Lancewood Spars	Lancewood, a tough elastic West Indian wood imported mainly as spars for shafts; the vocabulary has only Lancewood Spars.
+species	satinwood	new_concept_needed				Satinwood, a lustrous yellow cabinet wood from the West and East Indies; the vocabulary has no concept for it.
+species	logwood	map	exact	htc:0096	Dye Woods Logwood	Logwood, the Central American dye wood; the CUST 4 crosswalk uses this concept.
+species	rosewood	map	exact	htc:1205	Wood and Timber Hardwoods Rosewood	Rosewood, a dark ornamental cabinet wood; the CUST 4 crosswalk uses this concept.
+species	yellow pine	map	narrower	htc:1022	Timber Pine	Yellow pine (Canadian white pine or American southern pine, depending on use) is a kind of pine timber.
+species	fustic	map	exact	htc:0203	Wood and Timber Dye Woods Fustic	Fustic, a yellow dye wood; the CUST 4 crosswalk uses this concept.
+species	jarrah	new_concept_needed				Jarrah, a durable Western Australian eucalypt used for paving and piles; the vocabulary has no concept for it.
+species	greenheart	new_concept_needed				Greenheart, a very durable Guiana hardwood used for dock and ship work; the vocabulary has no concept for it.
+species	sapanwood	map	exact	htc:0633	Wood and Timber Dye Woods Sapan Wood	Sapanwood, an East Indian red dye wood. Same goods as the Sapan Wood dye wood concept.
+species	snakewood	new_concept_needed				Snakewood (letterwood), a mottled South American ornamental wood; the vocabulary has no concept for it.

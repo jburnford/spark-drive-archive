@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Build the port gazetteer: ports named in two port-level sources, with coordinates and Wikidata links.
+
+Sources (sibling repositories, read-only):
+  timber-data  ($OE_TTJ_ROOT)     ports of the Timber Trades Journal import lists, 1874-1900: origin ports and
+                                  British and Irish arrival ports, geocoded in that project.
+  CLIWOC_work  ($OE_CLIWOC_ROOT)  ports named in ship logbooks, 1750-1850 (CLIWOC 2.1). Its coordinates come from
+                                  ships' positions at anchor and can be far from the port itself.
+
+Output: ports/port_gazetteer.tsv, ports/port_review_queue.tsv, ports/PORT_GAZETTEER_REPORT.md
+
+Linking to Wikidata is by rule, against the local snapshot, never from memory:
+  * the port's name equals the entry's English label or an alias (letters and digits only, case ignored), and
+  * the entry lies within a set distance of the source's own point (40 km for the timber ports, 300 km for the
+    logbook ports, whose points are rough), and
+  * of several such entries the one with most sitelinks is taken.
+A timber port whose name matches no entry (period spellings: Christiania, Sundswall) takes the settlement with
+most sitelinks within 3 km of its point, marked `settlement_at_the_point` so the weaker basis shows.
+A name is never linked by name alone: a logbook name with no point of its own stays unlinked unless curated
+(a trial of name-only linking put "Havre" in Montana and "Acara" in Georgia). Everything unlinked goes to the
+review queue.
+curated_port_links.tsv overrides the rule for a name: a chosen entry, or `none` to refuse any link.
+"""
+import csv
+import json
+import math
+import os
+import re
+import sys
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+
+import duckdb
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "ports"
+TTJ_ROOT = Path(os.environ.get("OE_TTJ_ROOT", "/home/jic823/Documents/timber-data"))
+CLIWOC_ROOT = Path(os.environ.get("OE_CLIWOC_ROOT", "/home/jic823/Documents/CLIWOC_work"))
+WD_SLIM_GLOB = os.environ.get("OE_WD_SLIM_GLOB", "/mnt/data/jic823/wikidata/20261109/slim/*.parquet")
+TTJ_KM, CLIWOC_KM, AT_POINT_KM = 40.0, 300.0, 3.0
+SETTLEMENT = re.compile(r"\b(city|town|village|municipality|commune|port|capital|locality|settlement|borough|urban area)\b", re.I)
+CLIWOC_MIN_MENTIONS = 20
+# Words in the logbook port column that are not ports
+NOT_A_PORT = re.compile(r"\b(cruis|coastal|fishing grounds|at sea|unknown|convoy|patrol|station)\w*", re.I)
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", s)).strip()
+
+
+def km(a, b, c, d):
+    p1, p2 = math.radians(a), math.radians(c)
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(d - b) / 2) ** 2
+    return 6371.0 * 2 * math.asin(math.sqrt(h))
+
+
+def load_sources():
+    ports = {}
+
+    def get(key, name):
+        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "name": name, "ttj": None, "cliwoc": None})
+
+    graph = json.loads((TTJ_ROOT / "kg" / "timber_kg.json").read_text(encoding="utf-8"))
+    for n in graph["nodes"]:
+        if n["type"] != "Port":
+            continue
+        label = n["label"].strip()
+        p = get(norm(label), label)
+        p["names"][label] += n["shipments_out"] + n["shipments_in"]
+        t = p["ttj"] or {"out": 0, "in": 0, "lat": None, "lon": None}
+        t["out"] += n["shipments_out"]
+        t["in"] += n["shipments_in"]
+        if n.get("lat") is not None and t["lat"] is None:
+            t["lat"], t["lon"] = float(n["lat"]), float(n["lon"])
+        p["ttj"] = t
+    with open(CLIWOC_ROOT / "all_ports_geocoded.csv", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            label, mentions = r["port_name"].strip(), int(float(r["total_mentions"] or 0))
+            key = norm(label)
+            if mentions < CLIWOC_MIN_MENTIONS or not key or NOT_A_PORT.search(label):
+                continue
+            p = get(key, label.title())
+            p["names"][label] += mentions
+            c = p["cliwoc"] or {"mentions": 0, "lat": None, "lon": None}
+            c["mentions"] += mentions
+            if r["latitude"] and r["longitude"] and c["lat"] is None:
+                c["lat"], c["lon"] = float(r["latitude"]), float(r["longitude"])
+            p["cliwoc"] = c
+    return ports
+
+
+def load_curated():
+    path, out = OUT / "curated_port_links.tsv", {}
+    if not path.exists():
+        return out
+    with open(path, encoding="utf-8") as fh:
+        for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"):
+            r = {k: (v or "").strip() for k, v in r.items()}
+            key = norm(r["port_name"])
+            if key in out or not r["rationale"] or not (r["qid"] == "none" or re.fullmatch(r"Q[1-9][0-9]*", r["qid"])):
+                raise SystemExit(f"curated_port_links.tsv: bad, repeated or unexplained row for {r['port_name']!r}")
+            r["_used"] = False
+            out[key] = r
+    return out
+
+
+def snapshot_candidates(keys):
+    """name key -> entries of the snapshot with coordinates whose English label or an alias has that key."""
+    con = duckdb.connect()
+    rows = con.execute(
+        f"SELECT qid, label_en, description_en, aliases, sitelinks, lat, lon FROM '{WD_SLIM_GLOB}' "
+        "WHERE lat IS NOT NULL AND lon IS NOT NULL AND label_en IS NOT NULL AND sitelinks >= 4").fetchall()
+    by_key, by_qid, grid = defaultdict(list), {}, defaultdict(list)
+    for qid, label, desc, aliases, sitelinks, lat, lon in rows:
+        names = {norm(label)}
+        if aliases:
+            try:
+                for vals in json.loads(aliases).values():
+                    names.update(norm(v) for v in vals)
+            except (ValueError, AttributeError):
+                pass
+        hit = names & keys
+        entry = {"qid": qid, "label": label, "desc": desc or "", "sitelinks": int(sitelinks or 0), "lat": lat, "lon": lon}
+        by_qid[qid] = entry
+        if entry["sitelinks"] >= 10 and SETTLEMENT.search(entry["desc"]):
+            grid[(round(lat * 4), round(lon * 4))].append(entry)  # quarter-degree cells
+        for k in hit:
+            by_key[k].append(entry)
+    return by_key, by_qid, grid
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    ports = load_sources()
+    curated = load_curated()
+    cands, by_qid, grid = snapshot_candidates(set(ports))
+    rows, queue = [], []
+    for key in sorted(ports):
+        p = ports[key]
+        t, c = p["ttj"], p["cliwoc"]
+        src_pt = (t["lat"], t["lon"], "timber_trades_journal", TTJ_KM) if t and t["lat"] is not None else \
+                 (c["lat"], c["lon"], "cliwoc_logbooks", CLIWOC_KM) if c and c["lat"] is not None else None
+        pool = sorted(cands.get(key, []), key=lambda e: (-e["sitelinks"], e["qid"]))
+        link, basis, dist = None, "", ""
+        cur = curated.get(key)
+        if cur:
+            cur["_used"] = True
+            if cur["qid"] != "none":
+                link = by_qid.get(cur["qid"])
+                if not link or link["label"] != cur["wd_label"]:
+                    raise SystemExit(f"curated_port_links.tsv: {cur['qid']} is {(link or {}).get('label')!r} in the "
+                                     f"snapshot, the row for {cur['port_name']!r} says {cur['wd_label']!r}")
+            basis = "curated" if link else "curated_no_link"
+        elif src_pt:
+            near = [(km(src_pt[0], src_pt[1], e["lat"], e["lon"]), e) for e in pool]
+            near = [(d, e) for d, e in near if d <= src_pt[3]]
+            if near:
+                d, link = sorted(near, key=lambda x: (-x[1]["sitelinks"], x[0], x[1]["qid"]))[0]
+                basis = f"name_and_within_{int(src_pt[3])}_km"
+            elif src_pt[2] == "timber_trades_journal":
+                gy, gx = round(src_pt[0] * 4), round(src_pt[1] * 4)
+                close = [e for dy in (-1, 0, 1) for dx in (-1, 0, 1) for e in grid.get((gy + dy, gx + dx), [])
+                         if km(src_pt[0], src_pt[1], e["lat"], e["lon"]) <= AT_POINT_KM]
+                if close:
+                    link = sorted(close, key=lambda e: (-e["sitelinks"], e["qid"]))[0]
+                    basis = "settlement_at_the_point"
+        if link and src_pt:
+            dist = f"{km(src_pt[0], src_pt[1], link['lat'], link['lon']):.0f}"
+        # the point shown: the timber project's own, else the linked entry's, else the logbooks' rough one
+        if t and t["lat"] is not None:
+            lat, lon, coord = t["lat"], t["lon"], "timber_trades_journal"
+        elif link:
+            lat, lon, coord = link["lat"], link["lon"], "wikidata"
+        elif c and c["lat"] is not None:
+            lat, lon, coord = c["lat"], c["lon"], "cliwoc_logbooks_approximate"
+        else:
+            lat = lon = coord = ""
+        name = max(p["names"].items(), key=lambda x: (x[1], x[0]))[0]
+        name = name.title() if name.isupper() else name
+        row = {
+            "port_id": "oep:port_" + key.replace(" ", "_"), "port_name": name,
+            "lat": f"{lat:.4f}" if lat != "" else "", "lon": f"{lon:.4f}" if lon != "" else "", "coord_source": coord,
+            "wikidata_qid": link["qid"] if link else "", "wd_label": link["label"] if link else "",
+            "wd_description": link["desc"] if link else "", "link_basis": basis, "km_from_source_point": dist,
+            "sources": " ".join(s for s, x in (("timber_trades_journal", t), ("cliwoc_logbooks", c)) if x),
+            "ttj_shipments_out": t["out"] if t else "", "ttj_shipments_in": t["in"] if t else "",
+            "cliwoc_mentions": c["mentions"] if c else "",
+            "names_as_recorded": " | ".join(sorted(p["names"])),
+        }
+        rows.append(row)
+        if not link:
+            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0)
+            why = ("no entry of that name" if not pool else "an entry of that name exists but not near the source's point"
+                   if src_pt else "several entries of that name and no point to choose by")
+            queue.append((weight, name, row["sources"], row["lat"], row["lon"], why,
+                          "; ".join(f"{e['qid']} {e['label']} ({e['desc'][:40]})" for e in pool[:3])))
+    stale = [r["port_name"] for r in curated.values() if not r["_used"]]
+    if stale:
+        raise SystemExit("curated_port_links.tsv: rows that match no port (stale?): " + "; ".join(stale))
+
+    with open(OUT / "port_gazetteer.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    queue.sort(key=lambda x: (-x[0], x[1]))
+    with open(OUT / "port_review_queue.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["weight", "port_name", "sources", "lat", "lon", "why_unlinked", "entries_of_that_name"])
+        w.writerows(queue)
+
+    n = len(rows)
+    ttj = [r for r in rows if "timber" in r["sources"]]
+    cli = [r for r in rows if "cliwoc" in r["sources"]]
+    both = [r for r in rows if "timber" in r["sources"] and "cliwoc" in r["sources"]]
+    linked = [r for r in rows if r["wikidata_qid"]]
+    basis = defaultdict(int)
+    for r in rows:
+        basis[r["link_basis"] or "not_linked"] += 1
+    rep = [
+        "# Port gazetteer report", "",
+        f"{n:,} ports: {len(ttj):,} from the Timber Trades Journal lists (1874–1900), {len(cli):,} from the CLIWOC "
+        f"logbooks (1750–1850, names with at least {CLIWOC_MIN_MENTIONS} mentions), {len(both):,} in both.", "",
+        f"{len(linked):,} ({100 * len(linked) / n:.0f}%) are linked to a Wikidata entry; "
+        f"{sum(1 for r in rows if r['lat']):,} have a point.", "",
+        "| Source | Ports | Linked to Wikidata | With a point |", "|---|---|---|---|",
+    ]
+    for label, grp in (("Timber Trades Journal", ttj), ("CLIWOC logbooks", cli)):
+        rep.append(f"| {label} | {len(grp):,} | {sum(1 for r in grp if r['wikidata_qid']):,} | {sum(1 for r in grp if r['lat']):,} |")
+    rep += ["", "| How linked | Ports |", "|---|---|"] + [f"| {k} | {v:,} |" for k, v in sorted(basis.items(), key=lambda x: -x[1])]
+    rep += ["", "Unlinked ports, largest first, are in `port_review_queue.tsv`.", ""]
+    (OUT / "PORT_GAZETTEER_REPORT.md").write_text("\n".join(rep), encoding="utf-8")
+    print(f"ports {n:,} | linked {len(linked):,} | with a point {sum(1 for r in rows if r['lat']):,} | review queue {len(queue):,}")
+    print(dict(basis))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

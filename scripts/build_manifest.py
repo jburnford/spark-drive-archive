@@ -25,6 +25,9 @@ PUBLISHED = (
        DOCS / ".nojekyll", DOCS / "records.css", ROOT / "docs" / "identifier-crosswalk.tsv"]
     + sorted((ROOT / "human_trade" / "layer1_human" / "names").glob("*.tsv"))
     + sorted(p for p in (ROOT / "layer2_llm" / "cust4").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
+    + sorted(p for p in (ROOT / "layer2_llm" / "ttj").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
+    + sorted(p for p in (ROOT / "ports").glob("*") if p.suffix in (".tsv", ".md"))
+    + sorted((DOCS / "data").glob("*.json"))
 )
 
 
@@ -46,7 +49,8 @@ def rows(path: Path) -> int:
 
 
 def main():
-    curated = sorted(GROUND.glob("curated_*.tsv")) + sorted((ROOT / "layer2_llm" / "cust4").glob("curated_*.tsv"))
+    curated = sorted(GROUND.glob("curated_*.tsv")) + sorted((ROOT / "layer2_llm" / "cust4").glob("curated_*.tsv")) \
+        + sorted((ROOT / "layer2_llm" / "ttj").glob("curated_*.tsv")) + sorted((ROOT / "ports").glob("curated_*.tsv"))
     manifest = {
         "vocabulary": "Open Empire historical trade commodities",
         "vocabulary_version": VOCAB_VERSION,
