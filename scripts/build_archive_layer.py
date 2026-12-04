@@ -25,9 +25,10 @@ A goods wording is matched, in this order:
   5. any of 1, 3 or 4 behind a curated qualifier or a dimension ("white deals", "1 1/8 flooring"), as a narrower
      kind of that concept.
 Where the gazetteer and the timber crosswalk give different concepts for one word, nothing is matched and the word
-goes to the review queue. A place wording is matched to a port of ports/port_gazetteer.tsv by name, else to an
-origin of the customs-ledger crosswalk, else to a place the hand-transcribed customs data grounds, else to a
-territory of the British Empire in the Empire Evolution graph ($OE_EMPIRE_DATA). A territory is chosen by the
+goes to the review queue. A place wording is matched to a territory of the British Empire in the Empire
+Evolution graph ($OE_EMPIRE_DATA) that was in being at the page's date, else to an origin of the customs-ledger
+crosswalk, else to a place the hand-transcribed customs data grounds, else to a port of
+ports/port_gazetteer.tsv by name. A territory is chosen by the
 page's year: "Assam" in 1860 is Assam under the Bengal Presidency, in 1880 Assam Province. An undated page takes
 the middle year of the dated pages that use the same wording. A goods and a place are paired only by standing within 150 characters on
 one line of the page: nearness, not a stated relation.
@@ -275,19 +276,23 @@ def main():
             r["_used"] += 1
             if how in {"not_place", "unresolved"}:
                 return "", "", "", "", "", "curated_" + how
+        when = year or typical_year.get(key) or 1880   # an undated page takes the wording's middle dated year
         if not how:
-            if len(port_by_name.get(key, ())) == 1:
-                how, target = "port", next(iter(port_by_name[key]))
+            # The Empire's own territories first, but only one in being at the page's date; a port is matched last,
+            # because a port name alone says least (Lagos is also a port in Portugal).
+            if key in empire_by_name and territory(empire_by_name[key], when):
+                how, target = "empire", " ".join(empire_by_name[key])
             elif key in origins and origins[key]["action"] == "place":
                 how, target = "origin", key
             elif key in grounded and (snap.get(grounded[key][0]) or (0, None))[1] is not None:
                 q, lab = grounded[key]
                 return q, lab, q, f"{snap[q][1]:.4f}", f"{snap[q][2]:.4f}", "layer1_trade_place"
+            elif len(port_by_name.get(key, ())) == 1:
+                how, target = "port", next(iter(port_by_name[key]))
             elif key in empire_by_name:
-                how, target = "empire", " ".join(empire_by_name[key])
+                return "", "", "", "", "", "no territory of that name in being at the page's date"
         if how == "empire":
-            # an undated page takes the middle year of the dated pages that use the same wording
-            e = territory(target.split(), year or typical_year.get(key) or 1880)
+            e = territory(target.split(), when)
             if not e:
                 return "", "", "", "", "", "no territory of that name in being at the page's date"
             pt = snap.get(e["qid"]) or (None, None, None)

@@ -1,63 +1,71 @@
 place_key	place_as_printed	pages_beside_goods	place_id	place_label	wikidata_qid	lat	lon	link_basis
 india	India	8413	ee:indian_empire_british_raj_1858_1947	Indian Empire (British Raj)	Q129286	22.5411	88.3378	curated_empire_evolution
-ceylon	Ceylon	3430	oep:port_ceylon	Ceylon	Q918153	6.9167	79.8333	port_gazetteer
+ceylon	Ceylon	3430	ee:ceylon_1795_1948	Ceylon	Q918153	6.9167	79.8333	empire_evolution
 kew	Kew	2298	Q188617	Kew Gardens	Q188617	51.4789	-0.2936	curated_wikidata_exact
 bengal	Bengal	2117	oep:port_bengal	Bengal	Q80338	23.9888	88.7311	port_gazetteer
 europe	Europe	1881	Q46	Europe	Q46	53.5000	15.5000	customs_ledger_origin
-quebec	Quebec	1776	oep:port_quebec	Québec	Q2145	46.8161	-71.2242	port_gazetteer
-england	England	1598	oep:port_england	England	Q21	53.0000	-1.0000	port_gazetteer
+quebec	Quebec	932	ee:quebec_1867	Quebec	Q176	52.0000	-72.0000	empire_evolution
+quebec	Quebec	844	Q176	Quebec	Q176	52.0000	-72.0000	layer1_trade_place
+england	England	1598	Q21	England	Q21	53.0000	-1.0000	layer1_trade_place
 madras	Madras	1572	oep:port_madras	Madras	Q1352	13.0825	80.2750	port_gazetteer
 calcutta	Calcutta	1436	oep:port_calcutta	Calcutta	Q2088496	22.5730	88.3640	port_gazetteer
-london	London	1287	oep:port_london	London	Q84	51.5074	-0.1278	port_gazetteer
+london	London	1287	Q84	London	Q84	51.5072	-0.1275	layer1_trade_place
 bombay	Bombay	1120	oep:port_bombay	Bombay	Q1156	18.9407	72.8347	port_gazetteer
 assam	Assam	901	ee:assam_province_1874_1905	Assam Province (1874-1905)	Q17513379	26.1400	91.7700	empire_evolution
 assam	Assam	159	ee:assam_bengal_presidency_1826_1874	Assam (Bengal Presidency)	Q817165	22.5411	88.3378	empire_evolution
 assam	Assam	1	ee:assam_province_restored_1912_1947	Assam Province (Restored)	Q17513379	26.1400	91.7700	empire_evolution
-brazil	Brazil	1054	oep:port_brazil	Brazil				port_gazetteer
-lagos	Lagos	1052	oep:port_lagos	Lagos	Q732548	37.1028	-8.6728	port_gazetteer
-china	China	954	oep:port_china	China	Q29520	35.0000	105.0000	port_gazetteer
-java	Java	947	oep:port_java	Java	Q3757	-7.3117	109.4183	port_gazetteer
-america	America	849	oep:port_america	América				port_gazetteer
-jamaica	Jamaica	795	oep:port_jamaica	Jamaica	Q2526023	17.9970	-76.7940	port_gazetteer
+brazil	Brazil	1054	Q155	Brazil	Q155	-14.0000	-53.0000	customs_ledger_origin
+lagos	Lagos	998	ee:lagos_protectorate_1887_1906	Lagos Colony	Q472146	6.4531	3.3958	empire_evolution
+lagos	Lagos	54	oep:port_lagos	Lagos	Q732548	37.1028	-8.6728	port_gazetteer
+china	China	954	Q29520	China	Q29520	35.0000	105.0000	customs_ledger_origin
+java	Java	947	Q3757	Java	Q3757	-7.3117	109.4183	customs_ledger_origin
+america	America	849	Q828	Americas	Q828	19.0000	-96.0000	customs_ledger_origin
+jamaica	Jamaica	795	ee:jamaica_1655_1962	Jamaica	Q2526023	17.9833	-76.8000	empire_evolution
 punjab	Punjab	760	ee:punjab_province_1849_1947	Punjab Province	Q2629708			curated_empire_evolution
 burma	Burma	547	ee:burma_british_india_1886_1937	Burma (British India)	Q2376315			curated_empire_evolution
 burma	Burma	193	ee:lower_burma_1824_1886	Lower Burma	Q1937196	17.7300	95.8100	curated_empire_evolution
 united states	United States	674	Q30	United States	Q30	39.8282	-98.5795	customs_ledger_origin
-singapore	Singapore	667	oep:port_singapore	Singapore	Q334	1.2640	103.8230	port_gazetteer
-africa	Africa	646	oep:port_africa	Africa		0.0540	9.3439	port_gazetteer
-australia	Australia	619	Q408	Australia	Q408	-25.0000	133.0000	layer1_trade_place
+singapore	Singapore	667	Q334	Singapore	Q334	1.3000	103.8000	customs_ledger_origin
+africa	Africa	646	Q15	Africa	Q15	0.0000	15.0000	customs_ledger_origin
+australia	Australia	615	Q408	Australia	Q408	-25.0000	133.0000	layer1_trade_place
+australia	Australia	4	ee:australia_independent_1942	Australia	Q408	-25.0000	133.0000	empire_evolution
 south america	South America	602	Q18	South America	Q18	-21.0000	-59.0000	layer1_trade_place
 para	Para	559	Q39517	Pará	Q39517	-3.8500	-52.4000	curated_wikidata_exact
 west africa	West Africa	559	oep:port_west_africa	West Africa	Q4412	12.0000	3.0000	port_gazetteer
 peradeniya	Peradeniya	555	Q3119056	Royal Botanic Gardens, Peradeniya	Q3119056	7.2711	80.5956	curated_wikidata_exact
-france	France	511	oep:port_france	France		47.2167	-1.5500	port_gazetteer
-canada	Canada	506	Q16	Canada	Q16	46.8161	-71.2242	customs_ledger_origin
+france	France	511	Q142	France	Q142	47.0000	2.0000	customs_ledger_origin
+canada	Canada	503	Q16	Canada	Q16	46.8161	-71.2242	customs_ledger_origin
+canada	Canada	3	ee:canada_independent_1931	Canada	Q16	56.0000	-109.0000	empire_evolution
 glasgow	Glasgow	504	oep:port_glasgow	Glasgow	Q4093	55.8582	-4.2425	port_gazetteer
 nilgiris	Nilgiris	495	Q10094	Nilgiri Mountains	Q10094	11.3750	76.7611	curated_wikidata_exact
 sikkim	Sikkim	491	ee:kingdom_of_sikkim_1642_1975	Kingdom of Sikkim	Q3960459	27.5500	88.5000	curated_empire_evolution
 west indies	West Indies	489	oep:port_west_indies	West Indies	Q669037	21.9833	-79.0333	port_gazetteer
-liverpool	Liverpool	481	oep:port_liverpool	Liverpool	Q24826	53.4084	-2.9916	port_gazetteer
+liverpool	Liverpool	481	Q24826	Liverpool	Q24826	53.4072	-2.9917	layer1_trade_place
 colombo	Colombo	459	oep:port_colombo	Colombo	Q35381	6.9323	79.8474	port_gazetteer
 perak	Perak	456	Q188953	Perak	Q188953	4.7500	101.0000	curated_wikidata_exact
 japan	Japan	447	Q17	Japan	Q17	35.0000	136.0000	layer1_trade_place
 borneo	Borneo	415	Q36117	Borneo	Q36117	-1.0000	114.0000	layer1_trade_place
-sumatra	Sumatra	371	oep:port_sumatra	Sumatra	Q3492	-0.2989	101.2708	port_gazetteer
-gold coast	Gold Coast	364	oep:port_gold_coast	Gold Coast	Q221283	5.1000	-1.2500	port_gazetteer
-penang	Penang	347	oep:port_penang	Penang	Q188096	5.4025	100.3650	port_gazetteer
+sumatra	Sumatra	371	Q3492	Sumatra	Q3492	-0.2989	101.2708	customs_ledger_origin
+gold coast	Gold Coast	358	ee:gold_coast_colony_1874_1957	Gold Coast Colony	Q503623	5.5500	-0.2167	empire_evolution
+gold coast	Gold Coast	6	oep:port_gold_coast	Gold Coast	Q221283	5.1000	-1.2500	port_gazetteer
+penang	Penang	344	oep:port_penang	Penang	Q188096	5.4025	100.3650	port_gazetteer
+penang	Penang	3	ee:penang_prince_of_wales_island_1786_1826	Penang (Prince of Wales Island)	Q1150673	5.3700	100.2600	empire_evolution
 st john	St. John	340	oep:port_st_john	St. John	Q203403	45.2727	-66.0682	port_gazetteer
 mexico	Mexico	333	Q96	Mexico	Q96	23.0000	-102.0000	customs_ledger_origin
 malacca	Malacca	329	oep:port_malacca	Malacca	Q185221	2.2000	102.2510	port_gazetteer
 mysore	Mysore	306	ee:kingdom_of_mysore_1399_1950	Kingdom of Mysore	Q266923	12.3000	76.6500	curated_empire_evolution
 paris	Paris	297	Q90	Paris	Q90	48.8567	2.3522	curated_wikidata_exact
-egypt	Egypt	285	Q79	Egypt	Q79	27.0000	29.0000	customs_ledger_origin
-mauritius	Mauritius	284	oep:port_mauritius	Mauritius	Q1027	-20.2000	57.5000	port_gazetteer
+egypt	Egypt	204	ee:egypt_1882_1922	Egypt	Q2474428			empire_evolution
+egypt	Egypt	81	Q79	Egypt	Q79	27.0000	29.0000	customs_ledger_origin
+mauritius	Mauritius	284	ee:mauritius_1814_1968	Mauritius	Q12053604	-20.2000	57.5000	empire_evolution
 southern india	Southern India	277	Q542146	South India	Q542146	13.0000	77.0000	curated_wikidata_exact
-trinidad	Trinidad	271	oep:port_trinidad	Trinidad	Q128323	10.4606	-61.2486	port_gazetteer
+trinidad	Trinidad	271	ee:trinidad_and_tobago_colony_1797_1962	Trinidad Colony	Q116282722			empire_evolution
 germany	Germany	270	Q183	Germany	Q183	51.0000	10.0000	customs_ledger_origin
 persia	Persia	270	Q794	Iran	Q794	32.0000	53.0000	customs_ledger_origin
 malabar	Malabar	262	Q1534252	Malabar	Q1534252	12.0167	75.2833	curated_wikidata_exact
 central provinces	Central Provinces	251	ee:central_provinces_1861_1947	Central Provinces	Q521864	21.1500	79.0900	empire_evolution
-sierra leone	Sierra Leone	258	oep:port_sierra_leone	Sierra Leone	Q1044	8.5000	-12.1000	port_gazetteer
+sierra leone	Sierra Leone	162	Q30059027	Sierra Leone Colony and Protectorate	Q30059027	8.5000	-11.5000	customs_ledger_origin
+sierra leone	Sierra Leone	96	ee:sierra_leone_colony_1808_1896	Sierra Leone Colony	Q30059027	8.5000	-11.5000	empire_evolution
 north western provinces	North-Western Provinces	257	Q138521	North-Western Provinces	Q138521	25.4500	81.8500	curated_wikidata_exact
 united kingdom	United Kingdom	254	Q145	United Kingdom	Q145	54.6000	-2.0000	customs_ledger_origin
 south india	South India	241	Q542146	South India	Q542146	13.0000	77.0000	curated_wikidata_exact
@@ -70,7 +78,7 @@ italy	Italy	230	Q38	Italy	Q38	42.5000	12.5000	customs_ledger_origin
 ootacamund	Ootacamund	230	Q9888	Ooty	Q9888	11.4086	76.6939	curated_wikidata_exact
 western province	Western Province	224	Q856686	Western Province	Q856686	6.8333	80.0833	curated_wikidata_exact
 mungpoo	Mungpoo	220	Q1134759	Darjeeling district	Q1134759	27.0375	88.2631	curated_wikidata_part_of
-great britain	Great Britain	217	oep:port_great_britain	Great Britain	Q161885	51.5000	-0.1333	port_gazetteer
+great britain	Great Britain	217	Q23666	Great Britain	Q23666	53.8333	-2.4167	layer1_trade_place
 dodabetta	Dodabetta	216	Q336749	Doddabetta	Q336749	11.4024	76.7367	curated_wikidata_exact
 lahore	Lahore	216	Q11739	Lahore	Q11739	31.5497	74.3436	curated_wikidata_exact
 russia	Russia	215	Q34266	Russian Empire	Q34266	59.9500	30.3167	customs_ledger_origin
@@ -84,7 +92,7 @@ southern nigeria	Southern Nigeria	186	ee:southern_nigeria_protectorate_1900_1914
 british burma	British Burma	182	ee:lower_burma_1824_1886	Lower Burma	Q1937196	17.7300	95.8100	curated_empire_evolution
 british burma	British Burma	9	ee:burma_british_india_1886_1937	Burma (British India)	Q2376315			curated_empire_evolution
 north west provinces	North-West Provinces	190	Q138521	North-Western Provinces	Q138521	25.4500	81.8500	curated_wikidata_exact
-straits settlements	Straits Settlements	189	Q376178	Straits Settlements	Q376178	1.3667	103.8000	layer1_trade_place
+straits settlements	Straits Settlements	189	ee:straits_settlements_1826_1946	Straits Settlements	Q376178	1.3667	103.8000	empire_evolution
 delhi	Delhi	187	Q1353	Delhi	Q1353	28.6667	77.2167	curated_wikidata_exact
 naduvatam	Naduvatam	187	Q2554761	Naduvattam	Q2554761	11.4800	76.5700	curated_wikidata_exact
 st petersburg	St. Petersburg	187	oep:port_st_petersburg	St. Petersburg	Q656	59.9340	30.3067	port_gazetteer
@@ -93,9 +101,9 @@ montreal	Montreal	186	oep:port_montreal	Montreal	Q340	45.5130	-73.5554	port_gaze
 himalayas	Himalayas	184	Q5451	Himalayas	Q5451	29.0000	84.0000	curated_wikidata_exact
 amazon	Amazon	181	Q244451	Amazon basin	Q244451	-3.0000	-60.0000	curated_wikidata_exact
 queensland	Queensland	164	ee:queensland_1859_1901	Queensland	Q28401203			empire_evolution
-new york	New York	180	oep:port_new_york	New York	Q60	40.7132	-74.0078	port_gazetteer
+new york	New York	180	Q1384	New York	Q1384	43.0000	-75.0000	customs_ledger_origin
 kashmir	Kashmir	179	ee:jammu_and_kashmir_1846_1947	Jammu and Kashmir	Q2571484	34.0900	74.7900	curated_empire_evolution
-madagascar	Madagascar	179	oep:port_madagascar	Madagascar	Q7463928	-19.3333	47.0667	port_gazetteer
+madagascar	Madagascar	179	Q1019	Madagascar	Q1019	-20.0000	47.0000	customs_ledger_origin
 colombia	Colombia	175	Q739	Colombia	Q739	4.0000	-73.2500	layer1_trade_place
 cachar	Cachar	171	Q42209	Cachar district	Q42209	25.0833	92.9167	curated_wikidata_exact
 cawnpore	Cawnpore	171	Q66568	Kanpur	Q66568	26.4725	80.3311	curated_wikidata_exact
@@ -104,7 +112,7 @@ nigeria	Nigeria	168	Q1033	Nigeria	Q1033	9.0000	8.0000	curated_wikidata_exact
 buitenzorg	Buitenzorg	161	Q10393	Bogor	Q10393	-6.5978	106.7993	curated_wikidata_exact
 burmah	Burmah	95	ee:lower_burma_1824_1886	Lower Burma	Q1937196	17.7300	95.8100	curated_empire_evolution
 burmah	Burmah	66	ee:burma_british_india_1886_1937	Burma (British India)	Q2376315			curated_empire_evolution
-liberia	Liberia	160	oep:port_liberia	Liberia		6.3175	-10.7797	port_gazetteer
+liberia	Liberia	160	Q1014	Liberia	Q1014	6.5333	-9.7500	layer1_trade_place
 nuwara eliya	Nuwara Eliya	157	Q1340579	Nuwara Eliya	Q1340579	6.9667	80.7667	curated_wikidata_exact
 bombay presidency	Bombay Presidency	136	ee:bombay_presidency_crown_1858_1947	Bombay Presidency (Crown)	Q891827	18.9667	72.8333	empire_evolution
 bombay presidency	Bombay Presidency	15	ee:bombay_presidency_company_1687_1858	Bombay Presidency (Company)	Q891827	18.9667	72.8333	empire_evolution
@@ -123,7 +131,7 @@ california	California	138	Q99	California	Q99	37.0000	-120.0000	curated_wikidata_
 northern india	Northern India	138	Q1058785	North India	Q1058785	31.0562	76.5911	curated_wikidata_exact
 behar	Behar	137	Q1165	Bihar	Q1165	25.3700	85.1300	curated_wikidata_exact
 berar	Berar	137	Q2983297	Berar Province	Q2983297	20.9167	77.7500	curated_wikidata_exact
-new zealand	New Zealand	135	oep:port_new_zealand	New Zealand	Q664	-41.2000	174.0000	port_gazetteer
+new zealand	New Zealand	135	ee:new_zealand_colony_1840_1907	New Zealand Colony	Q664	-41.2000	174.0000	empire_evolution
 coimbatore	Coimbatore	134	Q9885	Coimbatore	Q9885	11.0008	76.9633	curated_wikidata_exact
 selangor	Selangor	133	Q189710	Selangor	Q189710	3.3333	101.5000	curated_wikidata_exact
 central america	Central America	132	Q27611	Central America	Q27611	12.0000	-86.0000	customs_ledger_origin
@@ -134,11 +142,12 @@ coorg	Coorg	124	ee:coorg_province_1834_1947	Coorg	Q24905912			empire_evolution
 pegu	Pegu	127	Q800124	Bago Region	Q800124	17.3339	96.4864	curated_wikidata_exact
 sylhet	Sylhet	127	Q459732	Sylhet Division	Q459732	24.5000	91.6667	curated_wikidata_exact
 philippines	Philippines	126	Q928	Philippines	Q928	12.0000	123.0000	curated_wikidata_exact
-spain	Spain	126	oep:port_spain	Spain		36.5336	-6.2994	port_gazetteer
+spain	Spain	126	Q29	Spain	Q29	40.2000	-3.5000	customs_ledger_origin
 tenasserim	Tenasserim	126	Q843954	Tanintharyi Region	Q843954	13.0000	98.7500	curated_wikidata_exact
 kumaon	Kumaon	125	Q2299057	Kumaon division	Q2299057	29.6000	79.7000	curated_wikidata_exact
 east indies	East Indies	123	Q213137	East Indies	Q213137	1.0000	103.0000	layer1_trade_place
-gambia	Gambia	123	oep:port_gambia	Gambia	Q1005	13.5000	-15.5000	port_gazetteer
+gambia	Gambia	101	Q3557236	Gambia Colony and Protectorate	Q3557236	13.4531	-16.5775	layer1_trade_place
+gambia	Gambia	22	ee:gambia_colony_1816_1888	Gambia Colony	Q3557236	13.4531	-16.5775	empire_evolution
 oudh	Oudh	123	Q248705	Awadh	Q248705	26.8606	80.9158	curated_wikidata_exact
 manchester	Manchester	122	oep:port_manchester	Manchester	Q18125	53.4808	-2.2426	port_gazetteer
 north central province	North-Central Province	122	Q1057124	North Central Province	Q1057124	8.3333	80.5000	curated_wikidata_exact
@@ -149,19 +158,20 @@ siam	Siam	120	Q1081620	Siam	Q1081620	13.7500	100.5167	customs_ledger_origin
 tinnevelly	Tinnevelly	120	Q15200	Tirunelveli district	Q15200	8.6500	77.3833	curated_wikidata_exact
 amritsar	Amritsar	119	Q48403	Amritsar	Q48403	31.6269	74.8770	curated_wikidata_exact
 kangra	Kangra	119	Q727232	Kangra district	Q727232	32.2167	76.3167	curated_wikidata_exact
-venezuela	Venezuela	119	oep:port_venezuela	Venezuela		10.4453	-67.9644	port_gazetteer
+venezuela	Venezuela	119	Q717	Venezuela	Q717	8.0000	-67.0000	customs_ledger_origin
 nilgiri	Nilgiri	116	Q10094	Nilgiri Mountains	Q10094	11.3750	76.7611	curated_wikidata_exact
-victoria	Victoria	115	Q36687	Victoria	Q36687	-36.8542	144.2811	customs_ledger_origin
+victoria	Victoria	110	ee:victoria_colony_1851_1901	Victoria (Colony)	Q56850459			empire_evolution
+victoria	Victoria	5	Q36687	Victoria	Q36687	-36.8542	144.2811	customs_ledger_origin
 neilgherries	Neilgherries	114	Q10094	Nilgiri Mountains	Q10094	11.3750	76.7611	curated_wikidata_exact
 kew gardens	Kew Gardens	112	Q188617	Kew Gardens	Q188617	51.4789	-0.2936	curated_wikidata_exact
 panjab	Panjáb	107	ee:punjab_province_1849_1947	Punjab Province	Q2629708			curated_empire_evolution
 dharwar	Dharwar	108	Q2761728	Dharwad	Q2761728	15.4590	75.0078	curated_wikidata_exact
 new guinea	New Guinea	108	oep:port_new_guinea	New Guinea	Q40285	-5.0000	140.0000	port_gazetteer
-federated malay states	Federated Malay States	107	Q1400154	Federated Malay States	Q1400154	3.1597	101.7000	layer1_trade_place
+federated malay states	Federated Malay States	107	ee:federated_malay_states_1895_1946	Federated Malay States	Q1400154	3.1597	101.7000	empire_evolution
 jaffna	Jaffna	107	Q215277	Jaffna	Q215277	9.6647	80.0167	curated_wikidata_exact
 old calabar	Old Calabar	107	oep:port_old_calabar	Old Calabar	Q844091	4.9580	8.3220	port_gazetteer
 nepal	Nepal	106	Q1078602	Kingdom of Nepal	Q1078602	27.7000	85.3167	curated_wikidata_exact
-cape	Cape	105	oep:port_cape	Cape	Q4092	-34.3581	18.4719	port_gazetteer
+cape	Cape	105	ee:cape_colony_british_1806_1910	Cape Colony (British)	Q4806993			empire_evolution
 hoshiarpur	Hoshiárpur	105	Q928349	Hoshiarpur	Q928349	31.5322	75.9172	curated_wikidata_exact
 bellary	Bellary	104	Q1791926	Ballari district	Q1791926	15.1500	76.9333	curated_wikidata_exact
 mergui	Mergui	104	Q1018163	Myeik	Q1018163	12.4394	98.6003	curated_wikidata_exact
@@ -179,10 +189,12 @@ kandy	Kandy	96	Q203197	Kandy	Q203197	7.2931	80.6350	curated_wikidata_exact
 matale	Matale	95	Q1540498	Matale	Q1540498	7.4667	80.6167	curated_wikidata_exact
 pahang	Pahang	95	Q191346	Pahang	Q191346	3.7500	102.5000	curated_wikidata_exact
 sialkot	Siálkot	93	Q643883	Sialkot	Q643883	32.5000	74.5333	curated_wikidata_exact
-ireland	Ireland	92	Q22890	Ireland	Q22890	53.3510	-7.9210	customs_ledger_origin
+ireland	Ireland	84	ee:ireland_uk_1801_1922	Ireland (UK)	Q174193	51.5072	-0.1275	empire_evolution
+ireland	Ireland	8	Q22890	Ireland	Q22890	53.3510	-7.9210	customs_ledger_origin
 jullundur	Jullundur	92	Q33377	Jalandhar	Q33377	31.3256	75.5792	curated_wikidata_exact
-british columbia	British Columbia	91	Q1973	British Columbia	Q1973	54.5000	-124.5000	layer1_trade_place
-demerara	Demerara	91	oep:port_demerara	Demerara	Q1185346	6.8040	-58.1550	port_gazetteer
+british columbia	British Columbia	88	ee:british_columbia_province_1871	British Columbia	Q1973	54.5000	-124.5000	empire_evolution
+british columbia	British Columbia	3	ee:mainland_british_columbia_1858_1866	Colony of British Columbia (Mainland)	Q918861			empire_evolution
+demerara	Demerara	91	ee:demerara_colony_1803_1831	Demerara	Q1185346	6.8121	-58.1701	empire_evolution
 karachi	Karachi	91	Q8660	Karachi	Q8660	24.8600	67.0100	curated_wikidata_exact
 fiji	Fiji	88	ee:fiji_1874_1970	Fiji	Q5148320	-17.6840	178.8401	empire_evolution
 ibadan	Ibadan	88	Q183298	Ibadan	Q183298	7.3775	3.9058	curated_wikidata_exact
@@ -194,18 +206,18 @@ north america	North America	85	Q49	North America	Q49	47.0000	-105.0000	curated_w
 munsong	Munsong	84	Q1134759	Darjeeling district	Q1134759	27.0375	88.2631	curated_wikidata_part_of
 sarawak	Sarawak	84	ee:sarawak_1841_1946	Sarawak	Q1658411	2.6310	113.5393	empire_evolution
 southern province	Southern Province	84	Q876308	Southern Province	Q876308	6.1667	80.7500	curated_wikidata_exact
-cuba	Cuba	83	oep:port_cuba	Cuba	Q241	22.0000	-79.5000	port_gazetteer
+cuba	Cuba	83	Q241	Cuba	Q241	22.0000	-79.5000	customs_ledger_origin
 manilla	Manilla	83	oep:port_manilla	Manilla	Q1461	14.5958	120.9772	port_gazetteer
 puttalam	Puttalam	83	Q3088741	Puttalam	Q3088741	8.0342	79.8353	curated_wikidata_exact
 sabaragamuwa	Sabaragamuwa	83	Q853272	Sabaragamuwa Province	Q853272	6.6667	80.4000	curated_wikidata_exact
-holland	Holland	82	oep:port_holland	Holland	Q102911	52.2500	4.6670	port_gazetteer
+holland	Holland	82	Q55	Netherlands	Q55	52.3167	5.5500	customs_ledger_origin
 gurdaspur	Gurdáspur	81	Q1707629	Gurdaspur	Q1707629	32.0333	75.4000	curated_wikidata_exact
 kulu	Kulu	81	Q2980880	Kullu district	Q2980880	31.9567	77.1101	curated_wikidata_exact
-nova scotia	Nova Scotia	81	oep:port_nova_scotia	Nova Scotia				port_gazetteer
+nova scotia	Nova Scotia	81	ee:nova_scotia_pre_1713_1784	Nova Scotia	Q98931415			empire_evolution
 pictou	Pictou	81	oep:port_pictou	Pictou	Q1018711	45.6782	-62.7074	port_gazetteer
 rio	Rio	81	oep:port_rio	Rio	Q8678	-22.9111	-43.2056	port_gazetteer
 sydney	Sydney	81	oep:port_sydney	Sydney	Q932261	46.1350	-60.1830	port_gazetteer
-british guiana	British Guiana	80	Q918126	British Guiana	Q918126	5.0000	-58.7500	layer1_trade_place
+british guiana	British Guiana	80	ee:british_guiana_1831_1966	British Guiana	Q918126	5.0000	-58.7500	empire_evolution
 nowgong	Nowgong	80	Q42686	Nagaon district	Q42686	26.3500	92.6667	curated_wikidata_exact
 afghanistan	Afghanistan	78	Q1335260	Emirate of Afghanistan	Q1335260	34.5400	69.1300	curated_wikidata_exact
 bahia	Bahia	78	oep:port_bahia	Bahia	Q36947	-12.9550	-38.5050	port_gazetteer
@@ -217,7 +229,8 @@ simla	Simla	77	Q83786	Shimla	Q83786	31.1033	77.1722	curated_wikidata_exact
 straits	Straits	77	ee:straits_settlements_1826_1946	Straits Settlements	Q376178	1.3667	103.8000	curated_empire_evolution
 benares	Benares	76	Q79980	Varanasi	Q79980	25.3189	83.0128	curated_wikidata_exact
 congo	Congo	76	Q932289	Congo Basin	Q932289	0.0000	22.0000	curated_wikidata_exact
-new south wales	New South Wales	76	Q18348382	New South Wales (Original)	Q18348382	-33.8642	151.2053	customs_ledger_origin
+new south wales	New South Wales	66	ee:new_south_wales_original_1788_1901	New South Wales	Q18348382			empire_evolution
+new south wales	New South Wales	10	Q18348382	New South Wales (Original)	Q18348382	-33.8642	151.2053	customs_ledger_origin
 turkey	Turkey	76	Q12560	Ottoman Empire	Q12560	41.0000	29.0000	customs_ledger_origin
 agra	Agra	75	Q42941	Agra	Q42941	27.1800	78.0200	curated_wikidata_exact
 carthagena	Carthagena	75	Q657461	Cartagena	Q657461	10.4236	-75.5253	customs_ledger_origin
@@ -248,10 +261,13 @@ kurunegala	Kurunegala	68	Q745073	Kurunegala District	Q745073	7.7500	80.2500	cura
 broach	Broach	67	Q760153	Bharuch	Q760153	21.7000	72.9667	curated_wikidata_exact
 central asia	Central Asia	67	Q27275	Central Asia	Q27275	45.3000	63.9000	curated_wikidata_exact
 gujrat	Gujrát	67	Q45303	Gujrat District	Q45303	32.5833	73.7500	curated_wikidata_exact
-new brunswick	New Brunswick	67	Q107499350	New Brunswick	Q107499350	46.0000	-66.0000	customs_ledger_origin
+new brunswick	New Brunswick	52	ee:new_brunswick_1784_1867	New Brunswick	Q107499350			empire_evolution
+new brunswick	New Brunswick	15	ee:new_brunswick_province_1867	New Brunswick (Province)	Q1965	46.6000	-66.0000	empire_evolution
 pernambuco	Pernambuco	67	Q40942	Pernambuco	Q40942	-8.3400	-37.8100	curated_wikidata_exact
 toronto	Toronto	66	Q172	Toronto	Q172	43.6703	-79.3867	curated_wikidata_exact
-aden	Aden	65	oep:port_aden	Aden	Q131694	12.8000	45.0333	port_gazetteer
+aden	Aden	49	ee:aden_protectorate_1839_1967	Aden Protectorate	Q1865132	15.6207	47.4683	empire_evolution
+aden	Aden	15	ee:aden_1839_1963	Aden Province	Q17509767	12.8000	45.0333	empire_evolution
+aden	Aden	1	Q131694	Aden	Q131694	12.8000	45.0333	customs_ledger_origin
 calabar	Calabar	65	Q844091	Calabar	Q844091	4.9500	8.3250	curated_wikidata_exact
 cashmere	Cashmere	65	Q43100	Kashmir	Q43100	34.5000	76.0000	curated_wikidata_exact
 gujranwala	Gujránwála	65	Q2281238	Gujranwala District	Q2281238	32.1667	73.8333	curated_wikidata_exact
@@ -271,10 +287,11 @@ tavoy	Tavoy	62	Q1018167	Dawei	Q1018167	14.0367	98.1867	curated_wikidata_exact
 columbia	Columbia	61	Q739	Colombia	Q739	4.0000	-73.2500	customs_ledger_origin
 johore	Johore	61	Q183032	Johor	Q183032	1.4872	103.7811	curated_wikidata_exact
 umballa	Umballa	61	Q2086226	Ambala district	Q2086226	30.3255	76.9469	curated_wikidata_exact
-new orleans	New Orleans	60	oep:port_new_orleans	New Orleans	Q34404	29.9530	-90.0764	port_gazetteer
+new orleans	New Orleans	60	Q34404	New Orleans	Q34404	29.9761	-90.0783	customs_ledger_origin
 province wellesley	Province Wellesley	60	Q1861984	Seberang Perai	Q1861984	5.4083	100.3696	curated_wikidata_exact
 pykara	Pykara	60	Q15188	Nilgiris district	Q15188	11.4000	76.7000	curated_wikidata_part_of
-south australia	South Australia	60	Q35715	South Australia	Q35715	-30.0000	135.0000	customs_ledger_origin
+south australia	South Australia	46	ee:south_australia_1836_1901	South Australia	Q35715	-30.0000	135.0000	empire_evolution
+south australia	South Australia	14	Q35715	South Australia	Q35715	-30.0000	135.0000	customs_ledger_origin
 assam valley	Assam Valley	59	Q4955590	Brahmaputra Valley	Q4955590	26.5983	92.4506	curated_wikidata_exact
 cochin	Cochin	59	oep:port_cochin	Cochin	Q1800	9.9667	76.2833	port_gazetteer
 haputale	Haputalé	59	Q3533257	Haputale	Q3533257	6.7678	80.9586	curated_wikidata_exact
@@ -294,7 +311,7 @@ freetown	Freetown	57	oep:port_freetown	Freetown	Q3780	8.4872	-13.2356	port_gazet
 ganjam	Ganjam	57	Q776213	Ganjam district	Q776213	19.3830	85.0500	curated_wikidata_exact
 guzerat	Guzerat	57	Q1061	Gujarat	Q1061	23.1564	71.8380	curated_wikidata_exact
 ludhiana	Ludhiána	57	Q172482	Ludhiana district	Q172482	30.8833	75.8500	curated_wikidata_exact
-united states of america	United States of America	57	Q30	United States	Q30	39.8282	-98.5795	customs_ledger_origin
+united states of america	United States of America	57	ee:united_states_1776	United States of America	Q30	39.8282	-98.5795	empire_evolution
 aburi	Aburi	56	Q336029	Aburi	Q336029	5.8500	-0.1833	curated_wikidata_exact
 amsterdam	Amsterdam	56	oep:port_amsterdam	Amsterdam	Q727	52.3697	4.9106	port_gazetteer
 boston	Boston	56	oep:port_boston	Boston	Q100	42.3596	-71.0574	port_gazetteer
@@ -305,8 +322,9 @@ shahabad	Shahabad	56	Q49153	Bhojpur district	Q49153	25.5562	84.6653	curated_wiki
 upper burma	Upper Burma	56	Q1936648	Upper Burma	Q1936648	25.2400	96.1500	curated_wikidata_exact
 western india	Western India	56	Q1151567	West India	Q1151567	19.0000	74.1500	curated_wikidata_exact
 woodside	Woodside	56	Q746718	Birkenhead	Q746718	53.3833	-3.0167	curated_wikidata_part_of
-zanzibar	Zanzibar	56	oep:port_zanzibar	Zanzibar	Q2222874	-6.1667	39.2000	port_gazetteer
-barbados	Barbados	55	oep:port_barbados	Barbados	Q244	13.1700	-59.5525	port_gazetteer
+zanzibar	Zanzibar	40	oep:port_zanzibar	Zanzibar	Q2222874	-6.1667	39.2000	port_gazetteer
+zanzibar	Zanzibar	16	ee:zanzibar_1890_1963	Zanzibar	Q3574782			empire_evolution
+barbados	Barbados	55	ee:barbados_colony_1627_1966	Barbados Colony	Q63973349			empire_evolution
 bokhara	Bokhara	55	Q746558	Emirate of Bukhara	Q746558	39.7747	64.4286	curated_wikidata_exact
 brisbane	Brisbane	55	Q34932	Brisbane	Q34932	-27.4678	153.0278	curated_wikidata_exact
 calicut	Calicut	55	oep:port_calicut	Calicut	Q28729	11.2478	75.7803	port_gazetteer
@@ -323,18 +341,19 @@ bihar	Bihar	53	Q1165	Bihar	Q1165	25.3700	85.1300	curated_wikidata_exact
 kano	Kano	53	Q182984	Kano	Q182984	12.0000	8.5167	curated_wikidata_exact
 rajputana	Rajputana	53	Q1437	Rajasthan	Q1437	26.5728	73.8389	curated_wikidata_exact
 accra	Accra	52	oep:port_accra	Accra	Q3761	5.5560	-0.1969	port_gazetteer
-cape of good hope	Cape of Good Hope	52	oep:port_cape_of_good_hope	Cape Of Good Hope	Q4092	-34.3581	18.4719	port_gazetteer
+cape of good hope	Cape of Good Hope	52	Q370736	Cape Colony	Q370736	-33.0000	18.0000	customs_ledger_origin
 cuddapah	Cuddapah	52	Q15342	YSR  Kadapa district	Q15342	14.4800	78.8100	curated_wikidata_exact
 goalpara	Goálpára	52	Q42522	Goalpara district	Q42522	26.4333	90.3667	curated_wikidata_exact
-newfoundland	Newfoundland	52	oep:port_newfoundland	Newfoundland	Q48335	48.5417	-56.1250	port_gazetteer
-ontario	Ontario	52	Q1904	Ontario	Q1904	50.0000	-85.0000	layer1_trade_place
+newfoundland	Newfoundland	52	Q48335	Newfoundland	Q48335	48.5417	-56.1250	customs_ledger_origin
+ontario	Ontario	52	ee:ontario_1867	Ontario	Q1904	50.0000	-85.0000	empire_evolution
 saidapet	Saidápet	52	Q1352	Chennai	Q1352	13.0825	80.2750	curated_wikidata_part_of
 south canara	South Canara	52	Q950571	Dakshina Kannada district	Q950571	13.0000	75.4000	curated_wikidata_exact
 trichinopoly	Trichinopoly	52	Q15201	Tiruchirappalli district	Q15201	10.9700	78.6500	curated_wikidata_exact
-virginia	Virginia	52	oep:port_virginia	Virginia	Q1070529	37.2086	-76.7786	port_gazetteer
+virginia	Virginia	51	Q1370	Virginia	Q1370	37.5000	-79.0000	customs_ledger_origin
+virginia	Virginia	1	ee:virginia_colony_1607_1783	Virginia Colony	Q1070529	37.2086	-76.7786	empire_evolution
 abeokuta	Abeokuta	51	Q206484	Abeokuta	Q206484	7.1500	3.3500	curated_wikidata_exact
 bannu	Bannu	51	Q3030995	Bannu District	Q3030995	32.9036	70.6368	curated_wikidata_exact
-dominica	Dominica	51	oep:port_dominica	Dominica	Q784	15.4167	-61.3333	port_gazetteer
+dominica	Dominica	51	ee:dominica_colony_1763_1978	Dominica Colony	Q784	15.4167	-61.3333	empire_evolution
 gurhwal	Gurhwal	51	Q1460406	Garhwal division	Q1460406	30.5000	78.5000	curated_wikidata_part_of
 jhelum	Jhelum	51	Q32429	Jhelum District	Q32429	32.9333	73.7333	curated_wikidata_exact
 andes	Andes	50	Q5456	Andes	Q5456	-21.8260	-66.6980	curated_wikidata_exact
@@ -350,16 +369,16 @@ andamans	Andamans	48	Q186233	Andaman Islands	Q186233	12.5000	92.7500	curated_wik
 austria	Austria	48	Q40	Austria	Q40	48.0000	14.0000	layer1_trade_place
 kurnool	Kurnool	48	Q15381	Kurnool district	Q15381	15.8300	78.0500	curated_wikidata_exact
 n america	N. America	48	Q49	North America	Q49	47.0000	-105.0000	curated_wikidata_exact
-scotland	Scotland	48	oep:port_scotland	Scotland		56.7804	-4.0100	port_gazetteer
-angola	Angola	47	oep:port_angola	Angola	Q541858	-9.0505	13.5000	port_gazetteer
-bahamas	Bahamas	47	oep:port_bahamas	Bahamas		26.5333	-78.7000	port_gazetteer
+scotland	Scotland	48	Q22	Scotland	Q22	57.0000	-5.0000	layer1_trade_place
+angola	Angola	47	Q2826232	Portuguese Angola	Q2826232	-12.3500	17.3500	layer1_trade_place
+bahamas	Bahamas	47	ee:bahamas_colony_1666_1973	Bahamas Colony	Q21815597			empire_evolution
 dera ghazi khan	Dera Gházi Khan	47	Q2315476	Dera Ghazi Khan District	Q2315476	30.4750	70.4045	curated_wikidata_exact
-honduras	Honduras	47	oep:port_honduras	Honduras		17.4986	-88.1886	port_gazetteer
+honduras	Honduras	47	Q1643555	British Honduras	Q1643555	17.0667	-88.7000	customs_ledger_origin
 kabul	Kabul	47	Q5838	Kabul	Q5838	34.5328	69.1658	curated_wikidata_exact
 vizagapatam	Vizagapatam	47	Q15394	Visakhapatnam district	Q15394	17.6884	83.2188	curated_wikidata_exact
-belgium	Belgium	46	oep:port_belgium	Belgium		51.2167	4.4167	port_gazetteer
+belgium	Belgium	46	Q31	Belgium	Q31	50.6411	4.6681	customs_ledger_origin
 karnal	Karnál	46	Q607915	Karnal district	Q607915	29.6667	76.8333	curated_wikidata_exact
-senegal	Senegal	46	oep:port_senegal	Senegal	Q5502051	16.0300	-16.5000	port_gazetteer
+senegal	Senegal	46	Q1041	Senegal	Q1041	14.3667	-14.2833	customs_ledger_origin
 seychelles	Seychelles	32	ee:seychelles_mauritius_dependency_1814_1903	Seychelles (Mauritius Dependency)	Q21821453			empire_evolution
 seychelles	Seychelles	14	ee:seychelles_1903_1976	Seychelles	Q21821453			empire_evolution
 w indies	W. Indies	46	Q669037	West Indies	Q669037	21.9833	-79.0333	curated_wikidata_exact
@@ -378,7 +397,7 @@ dindings	Dindings	43	Q2302576	Manjung	Q2302576	4.1833	100.6500	curated_wikidata_
 indus	Indus	43	Q7348	Indus River	Q7348	23.9944	67.4308	curated_wikidata_exact
 malwa	Malwa	43	Q550691	Malwa	Q550691	22.4200	75.5400	curated_wikidata_exact
 nanu oya	Nánu-oya	43	Q1583950	Nuwara Eliya District	Q1583950	7.0000	80.7500	curated_wikidata_part_of
-portugal	Portugal	43	oep:port_portugal	Portugal	Q45	38.7000	-9.1833	port_gazetteer
+portugal	Portugal	43	Q45	Portugal	Q45	38.7000	-9.1833	customs_ledger_origin
 savannah	Savannah	43	oep:port_savannah	Savannah	Q83813	32.0840	-81.1000	port_gazetteer
 siberia	Siberia	43	Q5428	Siberia	Q5428	60.0000	105.0000	curated_wikidata_exact
 jebu ode	Jebu Ode	42	Q1023726	Ijebu Ode	Q1023726	6.8249	3.9191	curated_wikidata_exact
@@ -414,41 +433,41 @@ mirigama	Mirigama	39	Q206344	Gampaha District	Q206344	7.1333	80.0000	curated_wik
 mullaittivu	Mullaittívu	39	Q1587508	Mullaitivu District	Q1587508	9.2333	80.5333	curated_wikidata_exact
 sandia	Sandia	39	Q1948135	Sandia Province	Q1948135	-14.2482	-69.4310	curated_wikidata_exact
 batang padang	Batang Padang	38	Q188953	Perak	Q188953	4.7500	101.0000	curated_wikidata_part_of
-british north borneo	British North Borneo	38	Q1147441	British North Borneo	Q1147441	5.2500	117.0000	layer1_trade_place
+british north borneo	British North Borneo	38	ee:british_north_borneo_1882_1946	British North Borneo	Q1147441	5.2500	117.0000	empire_evolution
 cameroons	Cameroons	38	oep:port_cameroons	Cameroons		3.9131	9.5806	port_gazetteer
-hamburg	Hamburg	38	oep:port_hamburg	Hamburg	Q1055	53.5382	9.9646	port_gazetteer
+hamburg	Hamburg	38	Q1055	Hamburg	Q1055	53.5500	10.0000	layer1_trade_place
 new granada	New Granada	38	Q739	Colombia	Q739	4.0000	-73.2500	customs_ledger_origin
-panama	Panama	38	oep:port_panama	Panama	Q3306	8.9711	-79.5347	port_gazetteer
+panama	Panama	38	Q804	Panama	Q804	8.6167	-80.3667	layer1_trade_place
 benin	Benin	37	oep:port_benin	Benin	Q320704	6.3176	5.6145	port_gazetteer
 brest	Brest	37	oep:port_brest	Brest	Q12193	48.3865	-4.4870	port_gazetteer
 labuan	Labuan	37	ee:labuan_1846_1963	Labuan	Q6420545			empire_evolution
-tasmania	Tasmania	37	Q5148519	Tasmania	Q5148519	-41.3650	146.6285	customs_ledger_origin
+tasmania	Tasmania	37	ee:tasmania_1856_1901	Tasmania	Q5148519			empire_evolution
 naples	Naples	35	Q2634	Naples	Q2634	40.8358	14.2486	layer1_trade_place
-guatemala	Guatemala	34	oep:port_guatemala	Guatemala		15.8000	-88.7000	port_gazetteer
-louisiana	Louisiana	34	oep:port_louisiana	Louisiana		29.5247	-92.6700	port_gazetteer
+guatemala	Guatemala	34	Q774	Guatemala	Q774	15.5000	-90.2500	customs_ledger_origin
+louisiana	Louisiana	34	Q1588	Louisiana	Q1588	31.0000	-92.0000	customs_ledger_origin
 mocha	Mocha	34	oep:port_mocha	Mocha	Q339258	13.3167	43.2500	port_gazetteer
 sicily	Sicily	34	Q1460	Sicily	Q1460	37.6000	14.0167	customs_ledger_origin
 trieste	Trieste	34	oep:port_trieste	Trieste	Q546	45.6582	13.7725	port_gazetteer
 united provinces	United Provinces	24	ee:united_provinces_1877_1947	United Provinces	Q2160037	25.4500	81.8500	empire_evolution
-malta	Malta	32	oep:port_malta	Malta	Q233	35.9000	14.4000	port_gazetteer
-martinique	Martinique	32	oep:port_martinique	Martinique	Q17054	14.6500	-61.0150	port_gazetteer
+malta	Malta	32	ee:malta_1800_1964	Malta	Q6744657	35.8986	14.5139	empire_evolution
+martinique	Martinique	32	Q17054	Martinique	Q17054	14.6500	-61.0150	customs_ledger_origin
 philippine islands	Philippine Islands	32	Q928	Philippines	Q928	12.0000	123.0000	customs_ledger_origin
 costa rica	Costa Rica	31	Q800	Costa Rica	Q800	10.0000	-84.0000	layer1_trade_place
 east africa	East Africa	23	ee:east_africa_protectorate_1895_1920	East Africa Protectorate	Q876185	-4.0500	39.6667	empire_evolution
 manitoba	Manitoba	31	Q1948	Manitoba	Q1948	55.0000	-97.0000	layer1_trade_place
 norway	Norway	31	Q20	Norway	Q20	59.9333	10.6833	customs_ledger_origin
 bangkok	Bangkok	30	oep:port_bangkok	Bangkok	Q1861	13.7534	100.5048	port_gazetteer
-barbadoes	Barbadoes	30	oep:port_barbadoes	Barbadoes	Q244	13.1700	-59.5525	port_gazetteer
+barbadoes	Barbadoes	30	Q244	Barbados	Q244	13.1700	-59.5525	customs_ledger_origin
 metis	Metis	30	oep:port_metis	Metis	Q3113451	48.6700	-68.0000	port_gazetteer
 nicaragua	Nicaragua	30	Q811	Nicaragua	Q811	13.0000	-85.0000	layer1_trade_place
 bristol	Bristol	29	oep:port_bristol	Bristol	Q23154	51.4545	-2.5879	port_gazetteer
 dundee	Dundee	29	oep:port_dundee	Dundee	Q123709	56.4612	-2.9677	port_gazetteer
 epe	Epe	29	oep:port_epe	Epe		6.4167	2.8833	port_gazetteer
-madeira	Madeira	29	oep:port_madeira	Madeira	Q26253	32.7500	-17.0000	port_gazetteer
+madeira	Madeira	29	Q26253	Madeira	Q26253	32.7500	-17.0000	customs_ledger_origin
 saguenay	Saguenay	29	oep:port_saguenay	Saguenay	Q139229	48.4294	-71.0538	port_gazetteer
 genoa	Genoa	28	oep:port_genoa	Genoa	Q1449	44.4030	8.9170	port_gazetteer
-georgia	Georgia	28	oep:port_georgia	Georgia		32.0833	-81.1000	port_gazetteer
-st helena	St. Helena	28	oep:port_st_helena	St Helena	Q34497	-15.9650	-5.7150	port_gazetteer
+georgia	Georgia	28	Q1428	Georgia	Q1428	33.0000	-83.5000	customs_ledger_origin
+st helena	St. Helena	28	ee:st._helena_1659_ongoing	St. Helena	Q34497	-15.9650	-5.7150	empire_evolution
 baltimore	Baltimore	27	oep:port_baltimore	Baltimore	Q5092	39.2909	-76.6096	port_gazetteer
 niger coast protectorate	Niger Coast Protectorate	24	ee:niger_coast_protectorate_1893_1900	Niger Coast Protectorate	Q2566427	5.0910	6.3170	empire_evolution
 portland	Portland	27	oep:port_portland	Portland	Q49201	43.6592	-70.2569	port_gazetteer
@@ -463,7 +482,7 @@ st lawrence	St. Lawrence	25	oep:port_st_lawrence	St Lawrence				port_gazetteer
 tripoli	Tripoli	25	Q3579	Tripoli	Q3579	32.8875	13.1875	layer1_trade_place
 chicoutimi	Chicoutimi	24	oep:port_chicoutimi	Chicoutimi				port_gazetteer
 paraguay	Paraguay	24	Q733	Paraguay	Q733	-23.5000	-58.0000	layer1_trade_place
-christmas island	Christmas Island	23	oep:port_christmas_island	Christmas Island				port_gazetteer
+christmas island	Christmas Island	23	ee:christmas_island_line_islands_1857_1979	Christmas Island (Line Islands)	Q193331	1.8500	-157.4000	empire_evolution
 morocco	Morocco	23	Q1028	Morocco	Q1028	32.0000	-6.0000	customs_ledger_origin
 st johns	St Johns	23	oep:port_st_johns	St Johns				port_gazetteer
 toulon	Toulon	23	oep:port_toulon	Toulon	Q44160	43.1250	5.9306	port_gazetteer
@@ -472,29 +491,31 @@ bengal presidency	Bengal Presidency	13	ee:bengal_presidency_crown_1858_1912	Beng
 bengal presidency	Bengal Presidency	9	ee:bengal_presidency_company_1757_1858	Bengal Presidency (Company)	Q817165	22.5411	88.3378	empire_evolution
 canton	Canton	22	oep:port_canton	Canton	Q16572	23.1300	113.2600	port_gazetteer
 caracas	Caracas	22	oep:port_caracas	Caracas	Q1533	10.5061	-66.9144	port_gazetteer
-grenada	Grenada	22	oep:port_grenada	Grenada	Q769	12.1000	-61.7000	port_gazetteer
-pensacola	Pensacola	22	oep:port_pensacola	Pensacola	Q486306	30.4172	-87.2104	port_gazetteer
+grenada	Grenada	22	ee:grenada_colony_1763_1974	Grenada Colony	Q3116419	12.1286	-61.6869	empire_evolution
+pensacola	Pensacola	22	Q486306	Pensacola	Q486306	30.4214	-87.2172	customs_ledger_origin
 providence	Providence	22	oep:port_providence	Providence	Q18383	41.8240	-71.4128	port_gazetteer
 riga	Riga	22	oep:port_riga	Riga	Q1773	56.9520	24.1137	port_gazetteer
-british honduras	British Honduras	21	Q1643555	British Honduras	Q1643555	17.0667	-88.7000	layer1_trade_place
+british honduras	British Honduras	21	ee:british_honduras_1862_1981	British Honduras	Q1643555	17.0667	-88.7000	empire_evolution
 coromandel	Coromandel	21	oep:port_coromandel	Coromandel				port_gazetteer
 river plate	River Plate	21	oep:port_river_plate	River Plate	Q35827	-34.8831	-56.7136	port_gazetteer
 mozambique	Mozambique	20	oep:port_mozambique	Mozambique		-15.0385	40.7358	port_gazetteer
 st thomas	St. Thomas	20	Q463937	Saint Thomas	Q463937	18.3333	-64.9167	customs_ledger_origin
 sweden	Sweden	20	Q34	Sweden	Q34	61.0000	15.0000	customs_ledger_origin
 cardenas	Cardenas	19	oep:port_cardenas	Cardenas	Q986387	23.0428	-81.2036	port_gazetteer
-maryland	Maryland	19	oep:port_maryland	Maryland		38.3090	-76.4512	port_gazetteer
+maryland	Maryland	19	Q1391	Maryland	Q1391	39.0000	-76.7000	customs_ledger_origin
 socotra	Socotra	19	oep:port_socotra	Socotra?				port_gazetteer
 switzerland	Switzerland	19	Q39	Switzerland	Q39	46.7986	8.2320	layer1_trade_place
 ardrossan	Ardrossan	18	oep:port_ardrossan	Ardrossan	Q640073	55.6481	-4.8096	port_gazetteer
 congo free state	Congo Free State	18	Q76048	Congo Free State	Q76048	-5.8547	13.0567	layer1_trade_place
-fernando po	Fernando Po	18	oep:port_fernando_po	Fernando Po	Q205022	3.5000	8.7000	port_gazetteer
+fernando po	Fernando Po	17	Q205022	Bioko	Q205022	3.5000	8.7000	customs_ledger_origin
+fernando po	Fernando Po	1	ee:fernando_po_british_1827_1843	Fernando Po (British)	Q205022	3.5000	8.7000	empire_evolution
 gold coast colony	Gold Coast Colony	18	ee:gold_coast_colony_1874_1957	Gold Coast Colony	Q503623	5.5500	-0.2167	empire_evolution
-hong kong	Hong Kong	18	oep:port_hong_kong	Hong Kong	Q1054923	22.2801	114.1603	port_gazetteer
+hong kong	Hong Kong	18	ee:hong_kong_1841_1997	Hong Kong	Q1054923	22.2801	114.1603	empire_evolution
 lagos colony	Lagos Colony	18	ee:lagos_protectorate_1887_1906	Lagos Colony	Q472146	6.4531	3.3958	empire_evolution
 mangalore	Mangalore	18	oep:port_mangalore	Mangalore	Q127041	12.8717	74.8425	port_gazetteer
-st lucia	St. Lucia	18	oep:port_st_lucia	St Lucia	Q760	13.8833	-60.9667	port_gazetteer
-british new guinea	British New Guinea	17	Q2645837	British New Guinea	Q2645837	-9.4789	147.1494	layer1_trade_place
+st lucia	St. Lucia	18	Q760	Saint Lucia	Q760	13.8833	-60.9667	customs_ledger_origin
+british new guinea	British New Guinea	12	ee:british_new_guinea_1884_1906	British New Guinea	Q2645837	-9.4789	147.1494	empire_evolution
+british new guinea	British New Guinea	5	Q2645837	British New Guinea	Q2645837	-9.4789	147.1494	layer1_trade_place
 elbe	Elbe	17	oep:port_elbe	Elbe		53.5500	10.0000	port_gazetteer
 fort st george	Fort St. George	17	oep:port_fort_st_george	Fort St George	Q1438739	13.0797	80.2869	port_gazetteer
 matanzas	Matanzas	17	oep:port_matanzas	Matanzas	Q272471	23.0494	-81.5736	port_gazetteer
@@ -508,16 +529,16 @@ cape colony	Cape Colony	16	ee:cape_colony_british_1806_1910	Cape Colony (British
 hawaii	Hawaii	16	Q782	Hawaii	Q782	21.5000	-158.0000	layer1_trade_place
 south sea islands	South Sea Islands	16	Q538	Insular Oceania	Q538	-21.0000	166.0000	customs_ledger_origin
 west australia	West Australia	16	Q3206	Western Australia	Q3206	-26.0000	121.0000	layer1_trade_place
-bourbon	Bourbon	15	oep:port_bourbon	Bourbon				port_gazetteer
+bourbon	Bourbon	15	Q17070	Réunion	Q17070	-21.1144	55.5325	layer1_trade_place
 cape town	Cape Town	15	oep:port_cape_town	Cape Town	Q5465	-33.9253	18.4239	port_gazetteer
-cayenne	Cayenne	15	oep:port_cayenne	Cayenne	Q44401	4.9386	-52.3350	port_gazetteer
+cayenne	Cayenne	15	Q3769	French Guiana	Q3769	4.0000	-53.0000	customs_ledger_origin
 cyprus	Cyprus	15	ee:cyprus_1878_1960	Cyprus	Q15240466			empire_evolution
 porto novo	Porto Novo	15	oep:port_porto_novo	Porto Novo	Q3799	6.4833	2.6167	port_gazetteer
-porto rico	Porto Rico	15	oep:port_porto_rico	Porto Rico				port_gazetteer
+porto rico	Porto Rico	15	Q1183	Puerto Rico	Q1183	18.2500	-66.5000	customs_ledger_origin
 ashanti	Ashanti	12	ee:ashanti_1901_1957	Ashanti	Q96372444			empire_evolution
 crete	Crete	14	Q34374	Crete	Q34374	35.3097	24.8933	layer1_trade_place
 goa	Goa	14	oep:port_goa	Goa	Q1171	15.4019	74.0433	port_gazetteer
-jersey	Jersey	14	oep:port_jersey	Jersey	Q785	49.2123	-2.1166	port_gazetteer
+jersey	Jersey	14	Q785	Jersey	Q785	49.1900	-2.1100	customs_ledger_origin
 prussia	Prussia	14	Q918723	Prussia	Q918723	53.8500	20.8167	customs_ledger_origin
 timor	Timor	14	oep:port_timor	Timor	Q83067	-9.0833	125.0833	port_gazetteer
 campeche	Campeche	13	oep:port_campeche	Campeche	Q61301	19.8448	-90.5396	port_gazetteer
@@ -525,26 +546,27 @@ german east africa	German East Africa	13	Q153963	German East Africa	Q153963	-2.4
 guinea	Guinea	13	oep:port_guinea	Guinea	Q1006	10.0000	-11.0000	port_gazetteer
 hull	Hull	13	oep:port_hull	Hull	Q128147	53.7457	-0.3367	port_gazetteer
 indian empire	Indian Empire	13	ee:indian_empire_british_raj_1858_1947	Indian Empire (British Raj)	Q129286	22.5411	88.3378	empire_evolution
-lima	Lima	13	oep:port_lima	Lima	Q2868	-12.0600	-77.0375	port_gazetteer
+lima	Lima	13	Q2868	Lima	Q2868	-12.0600	-77.0375	customs_ledger_origin
 tellicherry	Tellicherry	13	oep:port_tellicherry	Tellicherry				port_gazetteer
 austria hungary	Austria-Hungary	12	Q28513	Austria–Hungary	Q28513	48.2075	16.3650	layer1_trade_place
 baluchistan	Baluchistan	12	ee:baluchistan_1877_1947	Baluchistan	Q3303188	29.0258	66.5900	empire_evolution
-bermuda	Bermuda	12	oep:port_bermuda	Bermuda	Q23635	32.3200	-64.7400	port_gazetteer
+bermuda	Bermuda	12	ee:bermuda_1609_ongoing	Bermuda	Q23635	32.3200	-64.7400	empire_evolution
 bonny	Bonny	12	oep:port_bonny	Bonny	Q604978	4.4333	7.1667	port_gazetteer
 lisbon	Lisbon	12	oep:port_lisbon	Lisbon	Q597	38.7080	-9.1390	port_gazetteer
-netherlands	Netherlands	12	oep:port_netherlands	Netherlands		53.1493	4.8199	port_gazetteer
+netherlands	Netherlands	12	Q55	Netherlands	Q55	52.3167	5.5500	layer1_trade_place
 norfolk island	Norfolk Island	12	ee:norfolk_island_1788_1914	Norfolk Island	Q31057	-29.0333	167.9497	empire_evolution
 oil rivers	Oil Rivers	7	ee:oil_rivers_protectorate_1885_1893	Oil Rivers Protectorate	Q2566427	5.0910	6.3170	empire_evolution
-st domingo	St. Domingo	12	oep:port_st_domingo	St Domingo				port_gazetteer
+st domingo	St. Domingo	12	Q34820	Santo Domingo	Q34820	18.4625	-69.9361	customs_ledger_origin
 ternate	Ternate	12	oep:port_ternate	Ternate	Q19151	0.7833	127.3667	port_gazetteer
 algiers	Algiers	11	oep:port_algiers	Algiers	Q3561	36.7764	3.0586	port_gazetteer
 carolina	Carolina	11	oep:port_carolina	Carolina				port_gazetteer
 mobile	Mobile	11	oep:port_mobile	Mobile	Q79875	30.7122	-88.0433	port_gazetteer
 rio pongo	Rio Pongo	11	oep:port_rio_pongo	Rio Pongo		10.1376	-14.0616	port_gazetteer
-sandwich islands	Sandwich Islands	11	oep:port_sandwich_islands	Sandwich Islands	Q192626	20.7500	-156.1500	port_gazetteer
+sandwich islands	Sandwich Islands	11	Q192626	Hawaiian Islands	Q192626	20.7500	-156.1500	layer1_trade_place
 trinidad and tobago	Trinidad and Tobago	11	ee:trinidad_and_tobago_colony_1797_1962	Trinidad Colony	Q116282722			empire_evolution
 united states of colombia	United States of Colombia	11	Q1061488	United States of Colombia	Q1061488	4.6500	-74.0500	layer1_trade_place
-western australia	Western Australia	11	Q57676556	Western Australia	Q57676556	-26.0000	121.0000	layer1_trade_place
+western australia	Western Australia	10	ee:western_australia_1832_1901	Western Australia	Q57676556	-26.0000	121.0000	empire_evolution
+western australia	Western Australia	1	Q57676556	Western Australia	Q57676556	-26.0000	121.0000	layer1_trade_place
 winnebah	Winnebah	11	oep:port_winnebah	Winnebah	Q1188560	5.3511	-0.6231	port_gazetteer
 archangel	Archangel	10	oep:port_archangel	Archangel	Q1851	64.5412	40.5440	port_gazetteer
 australasia	Australasia	10	Q45256	Australasia	Q45256	-28.1095	146.3010	layer1_trade_place
@@ -559,7 +581,7 @@ swansea	Swansea	10	oep:port_swansea	Swansea	Q23051	51.6214	-3.9436	port_gazettee
 tahiti	Tahiti	10	oep:port_tahiti	Tahiti	Q42000	-17.6667	-149.4667	port_gazetteer
 tunis	Tunis	10	Q3572	Tunis	Q3572	36.8008	10.1800	layer1_trade_place
 wales	Wales	10	oep:port_wales	Wales	Q25	52.3500	-3.6333	port_gazetteer
-banda	Banda	9	oep:port_banda	Banda	Q4194865	-4.5271	129.8971	port_gazetteer
+banda	Banda	9	ee:banda_1790_1858	Banda	Q806233			empire_evolution
 batiscan	Batiscan	9	oep:port_batiscan	Batiscan	Q2891383	46.5066	-72.2465	port_gazetteer
 british central africa	British Central Africa	9	ee:british_central_africa_protectorate_1891_1907	British Central Africa Protectorate	Q2642989	-15.3833	35.3333	empire_evolution
 british east africa	British East Africa	9	Q876185	East Africa Protectorate	Q876185	-4.0500	39.6667	layer1_trade_place
@@ -570,11 +592,11 @@ havanna	Havanna	9	oep:port_havanna	Havanna	Q1563	23.1367	-82.3589	port_gazetteer
 leeward islands	Leeward Islands	9	oep:port_leeward_islands	Leeward Islands				port_gazetteer
 new calabar	New Calabar	9	oep:port_new_calabar	New Calabar	Q6350012	4.5683	6.9761	port_gazetteer
 palestine	Palestine	9	Q193714	Palestine	Q193714	31.7544	35.2367	layer1_trade_place
-surinam	Surinam	9	oep:port_surinam	Surinam				port_gazetteer
-transvaal	Transvaal	9	Q1187978	Transvaal Colony	Q1187978	-25.0000	30.0000	layer1_trade_place
+surinam	Surinam	9	Q7646305	Surinam	Q7646305	5.8211	-55.1860	customs_ledger_origin
+transvaal	Transvaal	9	ee:transvaal_colony_second_british_1900_1910	Transvaal Colony (Second British)	Q1187978	-25.0000	30.0000	empire_evolution
 ambon	Ambon	8	oep:port_ambon	Ambon	Q18970	-3.6967	128.1783	port_gazetteer
 batavia	Batavia	8	oep:port_batavia	Batavia	Q3630	-6.1753	106.8269	port_gazetteer
-bremen	Bremen	8	oep:port_bremen	Bremen	Q24879	53.0751	8.8045	port_gazetteer
+bremen	Bremen	8	Q24879	Bremen	Q24879	53.0758	8.8072	layer1_trade_place
 british east indies	British East Indies	8	Q129286	British Raj	Q129286	22.5411	88.3378	layer1_trade_place
 british west indies	British West Indies	8	Q920396	British West Indies	Q920396	24.0000	-71.0000	customs_ledger_origin
 chatham	Chatham	8	oep:port_chatham	Chatham	Q729006	51.3819	0.5233	port_gazetteer
@@ -584,22 +606,22 @@ havannah	Havannah	8	oep:port_havannah	Havannah	Q1563	23.1367	-82.3589	port_gazet
 lower burma	Lower Burma	2	ee:lower_burma_1824_1886	Lower Burma	Q1937196	17.7300	95.8100	empire_evolution
 mississippi	Mississippi	8	oep:port_mississippi	Mississippi		30.3050	-89.2800	port_gazetteer
 muscat	Muscat	8	oep:port_muscat	Muscat	Q3826	23.6139	58.5922	port_gazetteer
-new england	New England	8	oep:port_new_england	New England		44.1228	-69.1700	port_gazetteer
+new england	New England	8	Q18389	New England	Q18389	44.2056	-70.3064	customs_ledger_origin
 plymouth	Plymouth	8	oep:port_plymouth	Plymouth	Q43382	50.3755	-4.1427	port_gazetteer
 poland	Poland	8	Q36	Poland	Q36	52.0000	19.0000	customs_ledger_origin
 quilimane	Quilimane	8	oep:port_quilimane	Quilimane				port_gazetteer
 reading	Reading	8	oep:port_reading	Reading	Q161491	51.4543	-0.9781	port_gazetteer
-st vincent	St. Vincent	8	oep:port_st_vincent	St Vincent	Q757	13.2500	-61.2000	port_gazetteer
+st vincent	St. Vincent	8	ee:st_vincent_colony_1763_1979	St. Vincent Colony	Q15240384			empire_evolution
 tuscany	Tuscany	8	Q1273	Tuscany	Q1273	43.4500	11.2000	customs_ledger_origin
 argentina	Argentina	7	Q414	Argentina	Q414	-34.0000	-64.0000	layer1_trade_place
 belfast	Belfast	7	oep:port_belfast	Belfast	Q10686	54.6135	-5.9070	port_gazetteer
 belgian congo	Belgian Congo	7	Q213510	Belgian Congo	Q213510	-4.3067	15.2803	layer1_trade_place
-belize	Belize	7	oep:port_belize	Belize	Q108223	17.5050	-88.1960	port_gazetteer
+belize	Belize	7	Q242	Belize	Q242	17.0667	-88.7000	layer1_trade_place
 cardiff	Cardiff	7	oep:port_cardiff	Cardiff	Q10690	51.4816	-3.1791	port_gazetteer
 cooch behar	Cooch Behar	7	ee:cooch_behar_1586_1949	Cooch Behar	Q509572	26.2000	89.0000	empire_evolution
 cuddalore	Cuddalore	7	oep:port_cuddalore	Cuddalore				port_gazetteer
 dalhousie	Dalhousie	7	oep:port_dalhousie	Dalhousie	Q5210864	48.0644	-66.3698	port_gazetteer
-dominion of canada	Dominion of Canada	7	Q16	Canada, Dominion of	Q16	56.0000	-109.0000	layer1_trade_place
+dominion of canada	Dominion of Canada	7	ee:canada_dominion_of_1867_ongoing	Dominion of Canada	Q16	56.0000	-109.0000	empire_evolution
 equator	Equator	7	oep:port_equator	Equator				port_gazetteer
 grangemouth	Grangemouth	7	oep:port_grangemouth	Grangemouth	Q617845	56.0087	-3.7171	port_gazetteer
 nantes	Nantes	7	oep:port_nantes	Nantes	Q12191	47.2175	-1.5482	port_gazetteer
@@ -615,7 +637,7 @@ annapolis	Annapolis	6	oep:port_annapolis	Annapolis	Q28271	38.9786	-76.4919	port_
 axim	Axim	6	oep:port_axim	Axim	Q792509	4.8667	-2.2414	port_gazetteer
 bali	Bali	6	oep:port_bali	Bali	Q4648	-8.3564	115.0719	port_gazetteer
 bencoolen	Bencoolen	6	oep:port_bencoolen	Bencoolen	Q1890	-3.8209	102.2841	port_gazetteer
-berbice	Berbice	6	oep:port_berbice	Berbice		6.6713	-57.9300	port_gazetteer
+berbice	Berbice	6	ee:berbice_colony_1803_1831	Berbice	Q675322	6.2337	-57.5430	empire_evolution
 british west africa	British West Africa	6	Q918150	British West Africa	Q918150	8.8333	2.1833	layer1_trade_place
 cork	Cork	6	oep:port_cork	Cork	Q36647	51.9015	-8.4469	port_gazetteer
 dutch guiana	Dutch Guiana	6	Q7646305	Surinam	Q7646305	5.8211	-55.1860	customs_ledger_origin
@@ -630,7 +652,7 @@ santo domingo	Santo Domingo	6	oep:port_santo_domingo	Santo Domingo				port_gazet
 sundswall	Sundswall	6	oep:port_sundswall	Sundswall	Q26476	62.3891	17.3063	port_gazetteer
 upper canada	Upper Canada	1	ee:upper_canada_1791_1841	Upper Canada	Q795427	44.0000	-80.0000	empire_evolution
 aberdeen	Aberdeen	5	oep:port_aberdeen	Aberdeen	Q36405	57.1453	-2.1031	port_gazetteer
-antigua	Antigua	5	oep:port_antigua	Antigua	Q316390	17.0850	-61.8000	port_gazetteer
+antigua	Antigua	5	ee:antigua_colony_1632_1981	Antigua Colony	Q130386222			empire_evolution
 beaufort	Beaufort	5	oep:port_beaufort	Beaufort	Q813376	32.4319	-80.6894	port_gazetteer
 benguela	Benguela	5	oep:port_benguela	Benguela				port_gazetteer
 brunswick	Brunswick	5	oep:port_brunswick	Brunswick	Q994144	31.1330	-81.5830	port_gazetteer
@@ -653,14 +675,14 @@ soerabaya	Soerabaya	5	oep:port_soerabaya	Soerabaya	Q11462	-7.2463	112.7378	port_
 sunderland	Sunderland	5	oep:port_sunderland	Sunderland	Q188304	54.9069	-1.3838	port_gazetteer
 tampico	Tampico	5	oep:port_tampico	Tampico	Q273014	22.2400	-97.8600	port_gazetteer
 venetia	Venetia	5	Q1243	Veneto	Q1243	45.7333	11.8500	layer1_trade_place
-vera cruz	Vera Cruz	5	oep:port_vera_cruz	Vera Cruz				port_gazetteer
+vera cruz	Vera Cruz	5	Q173270	Veracruz	Q173270	19.1903	-96.1533	customs_ledger_origin
 waterford	Waterford	5	oep:port_waterford	Waterford	Q183551	52.2583	-7.1190	port_gazetteer
 alberta	Alberta	3	ee:alberta_1905	Alberta	Q1951	54.5000	-115.0000	empire_evolution
 australie	Australie	4	oep:port_australie	Australie				port_gazetteer
-azores	Azores	4	oep:port_azores	Azores	Q25263	38.6240	-28.0310	port_gazetteer
+azores	Azores	4	Q25263	Azores	Q25263	38.6240	-28.0310	customs_ledger_origin
 bahawalpur state	Baháwalpur State	4	ee:bahawalpur_state_1690_1955	Bahawalpur State	Q800236	28.8333	71.7167	empire_evolution
 bight of benin	Bight of Benin	4	oep:port_bight_of_benin	Bight of Benin		6.3667	2.0833	port_gazetteer
-canary islands	Canary Islands	4	oep:port_canary_islands	Canary Islands	Q5813	28.0000	-15.7500	port_gazetteer
+canary islands	Canary Islands	4	Q5813	Canary Islands	Q5813	28.0000	-15.7500	layer1_trade_place
 caraccas	Caraccas	4	Q10463	Captaincy General of Venezuela	Q10463	10.5000	-66.9333	customs_ledger_origin
 cartagena	Cartagena	4	oep:port_cartagena	Cartagena	Q657461	10.4236	-75.5253	port_gazetteer
 channel islands	Channel Islands	4	Q42314	Channel Islands	Q42314	49.4300	-2.3500	customs_ledger_origin
@@ -671,7 +693,8 @@ curacoa	Curacoa	4	Q25279	Curaçao	Q25279	12.2000	-69.0000	customs_ledger_origin
 deptford	Deptford	4	oep:port_deptford	Deptford	Q2308650	51.4780	-0.0265	port_gazetteer
 dover	Dover	4	oep:port_dover	Dover	Q179224	51.1279	1.3134	port_gazetteer
 europa	Europa	4	oep:port_europa	Europa	Q46	53.5000	15.5000	port_gazetteer
-fort william	Fort William	4	oep:port_fort_william	Fort William				port_gazetteer
+fort william	Fort William	3	oep:port_fort_william	Fort William				port_gazetteer
+fort william	Fort William	1	ee:fort_william_calcutta_1696_1857	Fort William (Calcutta)	Q2750027	22.5578	88.3381	empire_evolution
 gothenburg	Gothenburg	4	oep:port_gothenburg	Gothenburg	Q25287	57.7007	11.9680	port_gazetteer
 hernosand	Hernosand	4	oep:port_hernosand	Hernosand	Q3240427	62.6336	17.9375	port_gazetteer
 hudson bay	Hudson Bay	4	oep:port_hudson_bay	Hudson Bay				port_gazetteer
@@ -682,10 +705,10 @@ monte video	Monte Video	4	Q1335	Montevideo	Q1335	-34.9059	-56.1913	customs_ledge
 morlaix	Morlaix	4	oep:port_morlaix	Morlaix	Q202368	48.5780	-3.8281	port_gazetteer
 moss	Moss	4	oep:port_moss	Moss	Q13418001	59.4592	10.7008	port_gazetteer
 northwest territories	Northwest Territories	4	Q2007	Northwest Territories	Q2007	67.0000	-121.0000	layer1_trade_place
-san salvador	San Salvador	4	oep:port_san_salvador	San Salvador				port_gazetteer
+san salvador	San Salvador	4	Q3110	San Salvador	Q3110	13.6976	-89.1912	layer1_trade_place
 sardinia	Sardinia	4	Q1462	Sardinia	Q1462	40.0000	9.0000	customs_ledger_origin
 servia	Servia	4	Q403	Serbia	Q403	43.9500	20.9333	layer1_trade_place
-south carolina	South Carolina	4	oep:port_south_carolina	South Carolina		32.7810	-79.9355	port_gazetteer
+south carolina	South Carolina	4	Q1456	South Carolina	Q1456	34.0000	-81.0000	customs_ledger_origin
 suket state	Suket State	4	ee:suket_state_765_1948	Suket State	Q3503368	31.5300	76.8800	empire_evolution
 barcelona	Barcelona	3	oep:port_barcelona	Barcelona	Q1492	41.3825	2.1769	port_gazetteer
 baroda state	Baroda State	3	ee:baroda_state_1721_1949	Baroda State	Q808575	22.1800	73.1200	empire_evolution
@@ -693,8 +716,8 @@ bassa	Bassa	3	oep:port_bassa	Bassa		5.9800	-10.1498	port_gazetteer
 benkulen	Benkulen	3	oep:port_benkulen	Benkulen	Q8042	-3.7956	102.2592	port_gazetteer
 black river	Black River	3	oep:port_black_river	Black River	Q880512	18.0256	-77.8508	port_gazetteer
 cadiz	Cadiz	3	oep:port_cadiz	Cádiz	Q15682	36.5350	-6.2975	port_gazetteer
-cape breton	Cape Breton	3	Q188489	Cape Breton Island	Q188489	46.1867	-60.7708	customs_ledger_origin
-cape verde islands	Cape Verde Islands	3	oep:port_cape_verde_islands	Cape Verde Islands		16.1018	-22.9387	port_gazetteer
+cape breton	Cape Breton	3	ee:cape_breton_colony_1784_1820	Cape Breton Colony	Q107457458			empire_evolution
+cape verde islands	Cape Verde Islands	3	Q3023340	Portuguese Cape Verde	Q3023340	14.9177	-23.5092	customs_ledger_origin
 congo river	Congo River	3	oep:port_congo_river	Congo River		-5.8946	12.9711	port_gazetteer
 delaware	Delaware	3	oep:port_delaware	Delaware				port_gazetteer
 fayal	Fayal	3	oep:port_fayal	Fayal	Q657187	38.5769	-28.7028	port_gazetteer
@@ -708,12 +731,12 @@ maldives	Maldives	3	ee:maldives_protectorate_1887_1965	Maldives Protectorate	Q11
 maranhao	Maranhao	3	oep:port_maranhao	Maranhao				port_gazetteer
 matane	Matane	3	oep:port_matane	Matane	Q142029	48.8500	-67.5333	port_gazetteer
 norfolk	Norfolk	3	oep:port_norfolk	Norfolk	Q49231	36.8507	-76.2859	port_gazetteer
-north carolina	North Carolina	3	oep:port_north_carolina	North Carolina		35.8837	-75.6495	port_gazetteer
+north carolina	North Carolina	3	Q1454	North Carolina	Q1454	35.5000	-80.0000	customs_ledger_origin
 odessa	Odessa	3	oep:port_odessa	Odessa	Q1874	46.4758	30.7419	port_gazetteer
 perth	Perth	3	oep:port_perth	Perth	Q203000	56.3958	-3.4318	port_gazetteer
 pinang	Pinang	3	oep:port_pinang	Pinang				port_gazetteer
 portsmouth	Portsmouth	3	oep:port_portsmouth	Portsmouth	Q72259	50.8198	-1.0880	port_gazetteer
-prince edward island	Prince Edward Island	3	Q1978	Prince Edward Island	Q1978	46.4000	-63.2000	customs_ledger_origin
+prince edward island	Prince Edward Island	3	ee:prince_edward_island_1769_1873	Prince Edward Island	Q1978	46.4000	-63.2000	empire_evolution
 roumania	Roumania	3	Q203493	Kingdom of Romania	Q203493	44.4167	26.1000	layer1_trade_place
 sherbro	Sherbro	3	oep:port_sherbro	Sherbro		7.5732	-12.7042	port_gazetteer
 st jago	St. Jago	3	oep:port_st_jago	St Jago	Q108448	15.0778	-23.6247	port_gazetteer
@@ -735,7 +758,7 @@ colchester	Colchester	2	oep:port_colchester	Colchester	Q184163	51.8959	0.8919	po
 cronstadt	Cronstadt	2	oep:port_cronstadt	Cronstadt	Q155863	59.9939	29.7715	port_gazetteer
 demerary	Demerary	2	oep:port_demerary	Demerary	Q1185346	6.8121	-58.1701	port_gazetteer
 drogheda	Drogheda	2	oep:port_drogheda	Drogheda				port_gazetteer
-east africa protectorate	East Africa Protectorate	2	Q876185	East Africa Protectorate	Q876185	-4.0500	39.6667	layer1_trade_place
+east africa protectorate	East Africa Protectorate	2	ee:east_africa_protectorate_1895_1920	East Africa Protectorate	Q876185	-4.0500	39.6667	empire_evolution
 frankrijk	Frankrijk	2	oep:port_frankrijk	Frankrijk	Q142	47.0000	2.0000	port_gazetteer
 french guiana	French Guiana	2	Q3769	French Guiana	Q3769	4.0000	-53.0000	customs_ledger_origin
 french west africa	French West Africa	2	Q210682	French West Africa	Q210682	14.4926	-5.6609	layer1_trade_place
@@ -744,7 +767,7 @@ gombroon	Gombroon	2	oep:port_gombroon	Gombroon				port_gazetteer
 goree	Goree	2	oep:port_goree	Goree	Q244347	14.6669	-17.3983	port_gazetteer
 grand bassa	Grand Bassa	2	oep:port_grand_bassa	Grand Bassa		5.9111	-10.0625	port_gazetteer
 ibo	Ibo	2	oep:port_ibo	Ibo				port_gazetteer
-iceland	Iceland	2	oep:port_iceland	Iceland				port_gazetteer
+iceland	Iceland	2	Q189	Iceland	Q189	65.0000	-19.0000	layer1_trade_place
 jasrota	Jasrota	2	ee:jasrota_1020_1820	Jasrota	Q104151575	32.4800	75.4400	empire_evolution
 le havre	le Havre	2	oep:port_le_havre	Le Havre	Q42810	49.4944	0.1079	port_gazetteer
 londonderry	Londonderry	2	oep:port_londonderry	Londonderry	Q163584	55.0114	-7.3004	port_gazetteer
@@ -769,9 +792,9 @@ samarang	Samarang	2	oep:port_samarang	Samarang	Q11025	-6.9900	110.4225	port_gaze
 saskatchewan	Saskatchewan	1	ee:saskatchewan_1905	Saskatchewan	Q1989	55.0000	-106.0000	empire_evolution
 seville	Seville	2	oep:port_seville	Seville	Q8717	37.3886	-5.9950	port_gazetteer
 st johns newfoundland	St. Johns, Newfoundland	2	oep:port_st_johns_newfoundland	St Johns, Newfoundland	Q2082	47.5614	-52.7119	port_gazetteer
-st martin	St. Martin	2	oep:port_st_martin	St Martin	Q25596	18.0600	-63.0500	port_gazetteer
-tobago	Tobago	2	oep:port_tobago	Tobago	Q185111	11.2500	-60.6670	port_gazetteer
-west florida	West Florida	2	Q1425202	West Florida	Q1425202	30.6500	-88.5000	customs_ledger_origin
+st martin	St. Martin	2	Q25596	Saint Martin	Q25596	18.0600	-63.0500	customs_ledger_origin
+tobago	Tobago	2	Q185111	Tobago	Q185111	11.2500	-60.6670	customs_ledger_origin
+west florida	West Florida	2	ee:west_florida_1763_1783	West Florida	Q4971241	30.4330	-87.1907	empire_evolution
 whampoa	Whampoa	2	oep:port_whampoa	Whampoa	Q1023890	23.1044	113.4489	port_gazetteer
 zululand	Zululand	1	ee:zululand_1887_1897	Zululand	Q729768	-28.2975	31.4217	empire_evolution
 abo	Abo	1	oep:port_abo	Abo	Q38511	60.4528	22.2515	port_gazetteer
@@ -801,7 +824,7 @@ drammen	Drammen	1	oep:port_drammen	Drammen	Q26525	59.7479	10.1840	port_gazetteer
 ellice islands	Ellice Islands	1	ee:ellice_islands_separate_1892_1916	Ellice Islands (Separate)	Q3593530			empire_evolution
 fleetwood	Fleetwood	1	oep:port_fleetwood	Fleetwood	Q1012507	53.9154	-3.0133	port_gazetteer
 french indo china	French Indo-China	1	Q185682	French Indochina	Q185682	21.0333	105.8500	layer1_trade_place
-gibraltar	Gibraltar	1	oep:port_gibraltar	Gibraltar	Q1410	36.1400	-5.3500	port_gazetteer
+gibraltar	Gibraltar	1	ee:gibraltar_1704_ongoing	Gibraltar	Q1410	36.1400	-5.3500	empire_evolution
 gloucester	Gloucester	1	oep:port_gloucester	Gloucester	Q170497	51.8642	-2.2382	port_gazetteer
 granton	Granton	1	oep:port_granton	Granton	Q3115421	55.9820	-3.2290	port_gazetteer
 grimsby	Grimsby	1	oep:port_grimsby	Grimsby	Q179406	53.5675	-0.0808	port_gazetteer
@@ -822,10 +845,10 @@ marquesas	Marquesas	1	oep:port_marquesas	Marquesas				port_gazetteer
 mascarene islands	Mascarene Islands	1	oep:port_mascarene_islands	Mascarene Islands				port_gazetteer
 menado	Menado	1	oep:port_menado	Menado	Q15847	1.4931	124.8413	port_gazetteer
 montego bay	Montego Bay	1	oep:port_montego_bay	Montego Bay	Q637555	18.4667	-77.9167	port_gazetteer
-montserrat	Montserrat	1	oep:port_montserrat	Montserrat	Q13353	16.7500	-62.2000	port_gazetteer
+montserrat	Montserrat	1	ee:montserrat_1632_ongoing	Montserrat	Q13353	16.7500	-62.2000	empire_evolution
 nassau	[?Nassau]	1	oep:port_nassau	Nassau	Q2467	25.0781	-77.3386	port_gazetteer
 nederland	Nederland	1	oep:port_nederland	Nederland	Q55	52.3167	5.5500	port_gazetteer
-nevis	Nevis	1	oep:port_nevis	Nevis	Q207794	17.1500	-62.5833	port_gazetteer
+nevis	Nevis	1	Q207794	Nevis	Q207794	17.1500	-62.5833	customs_ledger_origin
 new holland	New Holland	1	Q408	Australia	Q408	-25.0000	133.0000	customs_ledger_origin
 newcastle	Newcastle	1	oep:port_newcastle	Newcastle	Q3339099	47.0807	-65.4567	port_gazetteer
 newhaven	Newhaven	1	oep:port_newhaven	Newhaven	Q573788	50.7931	0.0456	port_gazetteer
@@ -852,8 +875,8 @@ st helens	St Helens	1	oep:port_st_helens	St Helens	Q153647	53.4501	-2.7330	port_
 st malo	St Malo	1	oep:port_st_malo	St. Malo	Q163108	48.6506	-2.0232	port_gazetteer
 truxillo	Truxillo	1	oep:port_truxillo	Truxillo				port_gazetteer
 turk s island	Turk's Island	1	oep:port_turk_s_island	Turk's Island		21.4000	-71.1167	port_gazetteer
-union of south africa	Union of South Africa	1	Q193619	Union of South Africa	Q193619	-29.0000	24.0000	layer1_trade_place
-valparaiso	Valparaiso	1	oep:port_valparaiso	Valparaiso	Q33986	-33.0461	-71.6197	port_gazetteer
+union of south africa	Union of South Africa	1	ee:union_of_south_africa_1910_1961	Union of South Africa	Q193619	-29.0000	24.0000	empire_evolution
+valparaiso	Valparaiso	1	Q33986	Valparaíso	Q33986	-33.0461	-71.6197	layer1_trade_place
 van diemen s land	Van Diemen's Land	1	Q1780114	Van Diemen's Land	Q1780114	-42.0000	147.0000	customs_ledger_origin
 whydah	Whydah	1	oep:port_whydah	Whydah	Q850031	6.3667	2.0833	port_gazetteer
 woolwich	Woolwich	1	oep:port_woolwich	Woolwich	Q1006232	51.4917	0.0667	port_gazetteer
