@@ -11,6 +11,11 @@ Sources (sibling repositories, read-only):
                                   published as the port's point; they serve only to tell apart places of one name
                                   when choosing a Wikidata entry.
 
+  Enslaved.org ($OE_ENSLAVED_ROOT) places it types as ports, with the number and the first and last year of the
+                                  voyages, embarkations and disembarkations it records there (1590s-1860s), read
+                                  from ports/enslaved_org_ports.tsv (scripts/extract_enslaved_ports.py). Its points
+                                  are deliberate geocodes of the port, so they are used like the timber project's.
+
 Output: ports/port_gazetteer.tsv, ports/port_review_queue.tsv, ports/PORT_GAZETTEER_REPORT.md
 
 Linking to Wikidata is by rule, against the local snapshot, never from memory:
@@ -45,6 +50,7 @@ WD_SLIM_GLOB = os.environ.get("OE_WD_SLIM_GLOB", "/mnt/data/jic823/wikidata/2026
 TTJ_KM, CLIWOC_KM, AT_POINT_KM = 40.0, 300.0, 3.0
 SETTLEMENT = re.compile(r"\b(city|town|village|municipality|commune|port|capital|locality|settlement|borough|urban area)\b", re.I)
 CLIWOC_MIN_MENTIONS = 20
+SAME_NAME_KM = 500.0     # two sources' points for one name further apart than this are two ports
 # Words in the logbook port column that are not ports
 NOT_A_PORT = re.compile(r"\b(cruis|coastal|fishing grounds|at sea|unknown|convoy|patrol|station)\w*", re.I)
 
@@ -64,7 +70,7 @@ def load_sources():
     ports = {}
 
     def get(key, name):
-        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "name": name, "ttj": None, "cliwoc": None})
+        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "name": name, "ttj": None, "cliwoc": None, "enslaved": None})
 
     graph = json.loads((TTJ_ROOT / "kg" / "timber_kg.json").read_text(encoding="utf-8"))
     for n in graph["nodes"]:
@@ -92,6 +98,32 @@ def load_sources():
             if r["latitude"] and r["longitude"] and c["lat"] is None:
                 c["lat"], c["lon"] = float(r["latitude"]), float(r["longitude"])
             p["cliwoc"] = c
+    # Enslaved.org: ports of the slave trade with the dates of the voyages recorded at them (extract_enslaved_ports.py).
+    ens = OUT / "enslaved_org_ports.tsv"
+    if ens.exists():
+        with open(ens, encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                key = norm(r["name"])
+                if not key or "Port" not in r["place_types"].split(" | "):
+                    continue
+                # A name another source uses for a place far away is a different port: keep the two apart.
+                other = ports.get(key)
+                o = other and ((other["ttj"] if other["ttj"] and other["ttj"]["lat"] is not None else None) or
+                               (other["cliwoc"] if other["cliwoc"] and other["cliwoc"]["lat"] is not None else None))
+                if o and r["lat"] and km(o["lat"], o["lon"], float(r["lat"]), float(r["lon"])) > SAME_NAME_KM:
+                    key = f"{key} enslaved org {r['enslaved_org_id'].lower()}"
+                p = get(key, r["name"])
+                n = int(r["shipping_events"] or 0)
+                p["names"][r["name"]] += n
+                e = p["enslaved"] or {"ids": [], "events": 0, "first": None, "last": None, "lat": None, "lon": None}
+                e["ids"].append(r["enslaved_org_id"])
+                e["events"] += n
+                for k, f in (("first", min), ("last", max)):
+                    y = int(r[k + "_year"]) if r[k + "_year"] else None
+                    e[k] = y if e[k] is None else f(e[k], y) if y is not None else e[k]
+                if r["lat"] and e["lat"] is None:
+                    e["lat"], e["lon"] = float(r["lat"]), float(r["lon"])
+                p["enslaved"] = e
     # Dated attestation: every logbook day carries its voyage's two end ports and a year.
     con = duckdb.connect()
     q = f"""select port, Year, Nationality, count(*) from (
@@ -156,8 +188,9 @@ def main():
     rows, queue = [], []
     for key in sorted(ports):
         p = ports[key]
-        t, c = p["ttj"], p["cliwoc"]
+        t, c, en = p["ttj"], p["cliwoc"], p["enslaved"]
         src_pt = (t["lat"], t["lon"], "timber_trades_journal", TTJ_KM) if t and t["lat"] is not None else \
+                 (en["lat"], en["lon"], "enslaved_org", TTJ_KM) if en and en["lat"] is not None else \
                  (c["lat"], c["lon"], "cliwoc_logbooks", CLIWOC_KM) if c and c["lat"] is not None else None
         pool = sorted(cands.get(key, []), key=lambda e: (-e["sitelinks"], e["qid"]))
         link, basis, dist = None, "", ""
@@ -173,6 +206,9 @@ def main():
         elif src_pt:
             near = [(km(src_pt[0], src_pt[1], e["lat"], e["lon"]), e) for e in pool]
             near = [(d, e) for d, e in near if d <= src_pt[3]]
+            if not near and src_pt[2] == "enslaved_org" and c and c["lat"] is not None:
+                src_pt = (c["lat"], c["lon"], "cliwoc_logbooks", CLIWOC_KM)
+                near = [(d, e) for d, e in ((km(src_pt[0], src_pt[1], e["lat"], e["lon"]), e) for e in pool) if d <= src_pt[3]]
             if near:
                 d, link = sorted(near, key=lambda x: (-x[1]["sitelinks"], x[0], x[1]["qid"]))[0]
                 basis = f"name_and_within_{int(src_pt[3])}_km"
@@ -190,6 +226,8 @@ def main():
             lat, lon, coord = t["lat"], t["lon"], "timber_trades_journal"
         elif link:
             lat, lon, coord = link["lat"], link["lon"], "wikidata"
+        elif en and en["lat"] is not None:
+            lat, lon, coord = en["lat"], en["lon"], "enslaved_org"
         else:
             lat = lon = coord = ""
         name = max(p["names"].items(), key=lambda x: (x[1], x[0]))[0]
@@ -199,18 +237,22 @@ def main():
             "lat": f"{lat:.4f}" if lat != "" else "", "lon": f"{lon:.4f}" if lon != "" else "", "coord_source": coord,
             "wikidata_qid": link["qid"] if link else "", "wd_label": link["label"] if link else "",
             "wd_description": link["desc"] if link else "", "link_basis": basis, "km_from_source_point": dist,
-            "sources": " ".join(s for s, x in (("timber_trades_journal", t), ("cliwoc_logbooks", c)) if x),
+            "sources": " ".join(s for s, x in (("timber_trades_journal", t), ("cliwoc_logbooks", c), ("enslaved_org", en)) if x),
             "ttj_shipments_out": t["out"] if t else "", "ttj_shipments_in": t["in"] if t else "",
             "cliwoc_mentions": c["mentions"] if c else "",
             "cliwoc_first_year": min(c["years"]) if c and c.get("years") else "",
             "cliwoc_last_year": max(c["years"]) if c and c.get("years") else "",
             "cliwoc_years_attested": len(c["years"]) if c and c.get("years") else "",
             "cliwoc_flags": " ".join(sorted(c["nations"])) if c and c.get("nations") else "",
+            "enslaved_org_id": " ".join(en["ids"]) if en else "",
+            "enslaved_org_shipping_events": en["events"] if en else "",
+            "enslaved_org_first_year": (en["first"] or "") if en else "",
+            "enslaved_org_last_year": (en["last"] or "") if en else "",
             "names_as_recorded": " | ".join(sorted(p["names"])),
         }
         rows.append(row)
         if not link:
-            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0)
+            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0) + (en["events"] if en else 0)
             why = ("no entry of that name" if not pool else "an entry of that name exists but not near the source's point"
                    if src_pt else "several entries of that name and no point to choose by")
             queue.append((weight, name, row["sources"], row["lat"], row["lon"], why,
@@ -233,6 +275,7 @@ def main():
     ttj = [r for r in rows if "timber" in r["sources"]]
     cli = [r for r in rows if "cliwoc" in r["sources"]]
     both = [r for r in rows if "timber" in r["sources"] and "cliwoc" in r["sources"]]
+    ensl = [r for r in rows if "enslaved_org" in r["sources"]]
     linked = [r for r in rows if r["wikidata_qid"]]
     basis = defaultdict(int)
     for r in rows:
@@ -245,7 +288,7 @@ def main():
         f"{sum(1 for r in rows if r['lat']):,} have a point.", "",
         "| Source | Ports | Linked to Wikidata | With a point |", "|---|---|---|---|",
     ]
-    for label, grp in (("Timber Trades Journal", ttj), ("CLIWOC logbooks", cli)):
+    for label, grp in (("Timber Trades Journal", ttj), ("CLIWOC logbooks", cli), ("Enslaved.org", ensl)):
         rep.append(f"| {label} | {len(grp):,} | {sum(1 for r in grp if r['wikidata_qid']):,} | {sum(1 for r in grp if r['lat']):,} |")
     dated = [r for r in cli if r["cliwoc_first_year"]]
     rep += ["", f"{len(dated):,} of the {len(cli):,} logbook ports carry dates of use: the first and last year a logbook "

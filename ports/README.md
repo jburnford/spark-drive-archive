@@ -7,6 +7,7 @@ to Wikidata. Built by `scripts/build_port_gazetteer.py`.
 |---|---|---|
 | *Timber Trades Journal* import lists ([timber-data](https://github.com/jburnford/timber-data)) | 1874–1900 | Ports of loading and British and Irish ports of arrival, geocoded in that project. |
 | CLIWOC ship logbooks ([CLIWOC_work](https://github.com/jburnford/CLIWOC_work)) | 1750–1850 | Ports, anchorages, islands and coasts named in Dutch, British, Spanish and French logbooks. Names with at least 20 mentions are taken. |
+| [Enslaved.org](https://enslaved.org) linked open data (Enslaved: Peoples of the Historical Slave Trade, Michigan State University, Matrix) | 1590s–1860s | Places it types as ports, with the number and the first and last year of the voyages, embarkations and disembarkations recorded there. Only places and counts are taken; nothing about any person. |
 
 The logbooks are a record of where ships went, chiefly naval and East India Company ships. They are used here
 as dated evidence that a port was in use, not as a record of trade and not as a source of coordinates. For each
@@ -19,6 +20,12 @@ The logbooks' positions come from ships at sea or at anchor and can be far from 
 the English Channel). They are never published as a port's point. A logbook port has a point only when it is
 linked to a Wikidata entry, and then the point is that entry's. The logbook position is used for one thing:
 telling apart places of the same name when choosing the entry.
+
+Enslaved.org's points are deliberate geocodes of each port, so they are used like the timber project's: to
+choose the Wikidata entry (same name, within 40 km) and, where no entry is linked, as the port's point. Where
+Enslaved.org and another source use one name for places more than 500 km apart (Port Louis, St Thomas, Newport),
+the two are kept as separate ports. `enslaved_org_ports.tsv` is the extract the gazetteer reads, made by
+`scripts/extract_enslaved_ports.py` from the project's Wikibase dump.
 
 ## Files
 

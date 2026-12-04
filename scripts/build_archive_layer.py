@@ -13,7 +13,8 @@ Curated tables (layer2_llm/archive/), each row with a rationale:
   curated_archive_abbreviations.tsv     ledger shorthand expanded before matching (Y.P. -> yellow pine)
   curated_archive_goods_crosswalk.tsv   goods wording -> concept, overriding the automatic matches
   curated_archive_qualifiers.tsv        words of sort, state or size that may stand before a timber wording
-  curated_archive_place_crosswalk.tsv   place wording -> a port or a customs-ledger origin, overriding the same
+  curated_archive_place_crosswalk.tsv   place wording -> a port, a customs-ledger origin or a Wikidata entry
+                                        (checked against the local snapshot), overriding the automatic match
 
 A goods wording is matched, in this order:
   1. the curated crosswalk;
@@ -25,7 +26,10 @@ A goods wording is matched, in this order:
      kind of that concept.
 Where the gazetteer and the timber crosswalk give different concepts for one word, nothing is matched and the word
 goes to the review queue. A place wording is matched to a port of ports/port_gazetteer.tsv by name, else to an
-origin of the customs-ledger crosswalk. A goods and a place are paired only by standing within 150 characters on
+origin of the customs-ledger crosswalk, else to a place the hand-transcribed customs data grounds, else to a
+territory of the British Empire in the Empire Evolution graph ($OE_EMPIRE_DATA). A territory is chosen by the
+page's year: "Assam" in 1860 is Assam under the Bengal Presidency, in 1880 Assam Province. An undated page takes
+the middle year of the dated pages that use the same wording. A goods and a place are paired only by standing within 150 characters on
 one line of the page: nearness, not a stated relation.
 
 Output (layer2_llm/archive/): archive_commodity_years.tsv, archive_commodity_places.tsv, archive_terms.tsv,
@@ -41,10 +45,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_port_gazetteer import norm  # noqa: E402
+from build_port_gazetteer import WD_SLIM_GLOB, norm  # noqa: E402
 
 GROUND = ROOT / "human_trade" / "layer1_human" / "grounding"
 OUT = ROOT / "layer2_llm" / "archive"
+EMPIRE_DATA = Path(os.environ.get("OE_EMPIRE_DATA", "/home/jic823/Documents/ceylon/empire-evolution/data"))
 ARCHIVE_ROOT = Path(os.environ.get("OE_ARCHIVE_ROOT", "/mnt/data/jic823/archive_mining_20261204"))
 QUEUE_MIN_PAGES = 5      # an unmatched wording enters the review queue from this many pages
 LENIENT = bool(os.environ.get("OE_LENIENT_FIXES"))
@@ -200,19 +205,70 @@ def main():
         for n in [r["port_name"]] + r["names_as_recorded"].split(" | "):
             port_by_name[norm(n)].add(r["port_id"])
     origins = {norm(r["origin_key"]): r for r in read_tsv(ROOT / "layer2_llm" / "cust4" / "curated_cust4_origin_crosswalk.tsv")}
+    # Empire Evolution: the dated territories of the British Empire, each with its years and its Wikidata entry.
+    empire, empire_by_name = {}, defaultdict(list)
+    with open(EMPIRE_DATA / "qid_manifest.tsv", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            start = int(r["established_year"]) if r["established_year"].isdigit() else None
+            end = int(r["end_date"][:4]) if r["end_date"][:4].isdigit() else None
+            label = r["canonical_name"] or r["name"]
+            empire[r["colony_id"]] = {"id": r["colony_id"], "label": label, "qid": r["wikidata_id"], "start": start, "end": end}
+            for n in {r["name"], r["canonical_name"]}:
+                for v in {n, re.sub(r"\s*\(.*?\)", "", n)}:
+                    v = norm(v)
+                    for w in {v, re.sub(r" (province|colony|protectorate)$", "", v)}:
+                        if w and r["colony_id"] not in empire_by_name[w]:
+                            empire_by_name[w].append(r["colony_id"])
+
+    def territory(ids, year):
+        """Of several dated territories, the one in being in that year (the longest-lived if two overlap)."""
+        y = int(year)
+        ents = [e for e in (empire[i] for i in ids)
+                if (e["start"] is None or e["start"] <= y) and (e["end"] is None or y <= e["end"])]
+        span = lambda e: (e["end"] or 2000) - (e["start"] or 1600)
+        return max(ents, key=lambda e: (span(e), e["id"])) if ents else None
+
     pxw, problems = {}, []
     for i, r in enumerate(read_tsv(OUT / "curated_archive_place_crosswalk.tsv"), 2):
         r["_used"] = 0
         ok = (r["action"] == "port" and r["target"] in ports) or (r["action"] == "origin" and r["target"] in origins
-              and origins[r["target"]]["action"] == "place") or (r["action"] in {"not_place", "unresolved"} and not r["target"])
+              and origins[r["target"]]["action"] == "place") or (r["action"] in {"not_place", "unresolved"} and not r["target"]) \
+            or (r["action"] == "empire" and r["target"] and all(t in empire for t in r["target"].split())) \
+            or (r["action"] == "wikidata" and re.fullmatch(r"Q\d+", r["target"]) and r["wd_label"] and r["lat"] and r["lon"]
+                and r["relation"] in {"exact", "part_of", "wider"})
         if not ok or not r["rationale"] or r["place_key"] != norm(r["place_key"]) or r["place_key"] in pxw:
-            problems.append(f"line {i}: needs port <port_id> | origin <origin_key> | not_place | unresolved, a rationale, "
-                            "and a normalised place_key given once")
+            problems.append(f"line {i}: needs port <port_id> | origin <origin_key> | empire <colony_id ...> | wikidata <QID> "
+                            "with label, point and relation | not_place | unresolved, a rationale, and a normalised "
+                            "place_key given once")
         pxw[r["place_key"]] = r
+    # A curated Wikidata entry must be in the local snapshot under the label and at the point the row gives.
+    # Places the hand-transcribed customs data already grounds (places_grounding.jsonl) are a third source.
+    grounded = {}
+    with open(GROUND / "places_grounding.jsonl", encoding="utf-8") as fh:
+        for line in fh:
+            d = json.loads(line)
+            if d.get("qid"):
+                grounded[norm(d["name_as_printed"])] = (d["qid"], d["wd_label"])
+    qids = sorted({r["target"] for r in pxw.values() if r["action"] == "wikidata"} | {q for q, _l in grounded.values()}
+                  | {e["qid"] for e in empire.values() if re.fullmatch(r"Q\d+", e["qid"] or "")})
+    snap = {}
+    if qids:
+        import duckdb
+        snap = {q: (l, la, lo) for q, l, la, lo in duckdb.connect().execute(
+            f"SELECT qid, label_en, lat, lon FROM '{WD_SLIM_GLOB}' WHERE qid IN ({','.join(repr(q) for q in qids)})").fetchall()}
+        for r in pxw.values():
+            if r["action"] == "wikidata":
+                e = snap.get(r["target"])
+                if not e or e[0] != r["wd_label"]:
+                    problems.append(f"{r['place_key']!r}: {r['target']} is {(e or [None])[0]!r} in the snapshot, the row says {r['wd_label']!r}")
+                elif e[1] is None or abs(e[1] - float(r["lat"])) > 0.01 or abs(e[2] - float(r["lon"])) > 0.01:
+                    problems.append(f"{r['place_key']!r}: point of {r['target']} differs from the snapshot's {e[1]}, {e[2]}")
     stop(problems, "curated_archive_place_crosswalk.tsv")
 
-    def place_for(key):
-        """-> (place_id, label, qid, lat, lon, basis)"""
+    typical_year = {}
+
+    def place_for(key, year):
+        """-> (place_id, label, qid, lat, lon, basis). The year matters only for a territory of the Empire."""
         r = pxw.get(key)
         how, target = (r["action"], r["target"]) if r else ("", "")
         if r:
@@ -224,6 +280,21 @@ def main():
                 how, target = "port", next(iter(port_by_name[key]))
             elif key in origins and origins[key]["action"] == "place":
                 how, target = "origin", key
+            elif key in grounded and (snap.get(grounded[key][0]) or (0, None))[1] is not None:
+                q, lab = grounded[key]
+                return q, lab, q, f"{snap[q][1]:.4f}", f"{snap[q][2]:.4f}", "layer1_trade_place"
+            elif key in empire_by_name:
+                how, target = "empire", " ".join(empire_by_name[key])
+        if how == "empire":
+            # an undated page takes the middle year of the dated pages that use the same wording
+            e = territory(target.split(), year or typical_year.get(key) or 1880)
+            if not e:
+                return "", "", "", "", "", "no territory of that name in being at the page's date"
+            pt = snap.get(e["qid"]) or (None, None, None)
+            return ("ee:" + e["id"], e["label"], e["qid"], f"{pt[1]:.4f}" if pt[1] is not None else "",
+                    f"{pt[2]:.4f}" if pt[2] is not None else "", ("curated_" if r else "") + "empire_evolution")
+        if how == "wikidata":
+            return target, r["wd_label"], target, r["lat"], r["lon"], "curated_wikidata_" + r["relation"]
         basis = ("curated_" if r else "") + ("port_gazetteer" if how == "port" else "customs_ledger_origin")
         if how == "port":
             p = ports[target]
@@ -298,24 +369,34 @@ def main():
               [["llm_extracted", c, colls[c]["holder"], y, k, reg[k], len(p)] for (c, y, k), p in sorted(cy.items())])
 
     # ---- places ----
+    dated = defaultdict(list)
+    for (_c, year, _g, pk, _role), pages in pair_pages.items():
+        if year:
+            dated[pk] += [int(year)] * len(pages)
+    typical_year.update({pk: sorted(ys)[len(ys) // 2] for pk, ys in dated.items()})
+    placed = {}                          # (place key, year) -> link
+    link_pages = defaultdict(Counter)    # place key -> link -> pages
     place_pages = Counter()
-    for (cid, _y, _g, pk, _role), pages in pair_pages.items():
+    for (cid, year, _g, pk, _role), pages in pair_pages.items():
+        if (pk, year) not in placed:
+            placed[(pk, year)] = place_for(pk, year)
         place_pages[pk] += len(pages)
-    placed = {pk: place_for(pk) for pk in place_pages}
+        link_pages[pk][placed[(pk, year)]] += len(pages)
     stop([f"{r['place_key']!r} matched no wording (stale?)" for r in pxw.values() if not r["_used"]],
          "curated_archive_place_crosswalk.tsv")
     pkeys = sorted(place_pages, key=lambda k: (-place_pages[k], k))
     write_tsv(OUT / "archive_places.tsv",
               ["place_key", "place_as_printed", "pages_beside_goods", "place_id", "place_label", "wikidata_qid", "lat",
                "lon", "link_basis"],
-              [[k, best(place_example[k]), place_pages[k], *placed[k]] for k in pkeys if placed[k][0]])
+              [[k, best(place_example[k]), n, *link] for k in pkeys
+               for link, n in sorted(link_pages[k].items(), key=lambda x: (-x[1], x[0])) if link[0]])
     write_tsv(OUT / "archive_place_review_queue.tsv", ["pages_beside_goods", "place_key", "place_as_printed", "why_unlinked"],
-              [[place_pages[k], k, best(place_example[k]), placed[k][5]] for k in pkeys
-               if not placed[k][0] and place_pages[k] >= QUEUE_MIN_PAGES])
+              [[n, k, best(place_example[k]), link[5]] for k in pkeys
+               for link, n in sorted(link_pages[k].items(), key=lambda x: (-x[1], x[0])) if not link[0] and n >= QUEUE_MIN_PAGES])
     by_id = {v[0]: v for v in placed.values() if v[0]}
     cp = defaultdict(set)
     for (cid, year, gk, pk, role), pages in pair_pages.items():
-        d, pl = decided[gk], placed[pk]
+        d, pl = decided[gk], placed[(pk, year)]
         if d[0] == "map" and pl[0]:
             cp[(cid, year, d[2], pl[0], role)] |= pages
     write_tsv(OUT / "archive_commodity_places.tsv",
@@ -338,7 +419,7 @@ def main():
         coll_map[cid] += len(pages) if decided[gk][0] == "map" else 0
     undated = sum(len(p) for (c, y, g), p in goods_pages.items() if not y)
     pt = sum(place_pages.values())
-    pl = sum(n for k, n in place_pages.items() if placed[k][0])
+    pl = sum(n for k in place_pages for link, n in link_pages[k].items() if link[0])
     pct = lambda a, b: f"{100 * a / b:.0f}%" if b else "–"
     rep = [
         "# Archive layer report", "",

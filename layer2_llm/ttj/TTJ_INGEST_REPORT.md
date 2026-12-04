@@ -4,7 +4,7 @@ Source graph: British Timber Trade Knowledge Graph, 1874-1900, built 2026-07-03,
 
 - Routes: 30,162 origin-arrival-year rows, 124,192 shipments, 417 origin ports and 160 arrival ports.
 - Product forms: 52; 98.3% of arriving cargo mentions are of a form linked to a concept.
-- Ports used: 517; 433 linked to Wikidata, 466 with a point.
+- Ports used: 517; 434 linked to Wikidata, 467 with a point.
 
 The source's own caveats apply: counts are shipments, never quantities; even years from 1876 to 1892 are nearly absent because the volumes were photographed every other year; London in 1877 is not included; and about 15% of origin mentions could not be normalised to a port and are left out of the routes.
 
