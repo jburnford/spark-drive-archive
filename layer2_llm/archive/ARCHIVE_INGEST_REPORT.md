@@ -35,4 +35,4 @@
 
 Left out: 2012_tna_cust5_80_and_trade_imports (customs ledgers enter through their own layer, with figures, not as page mentions); 2018_timber_trades_journal_1873_1883 (the Timber Trades Journal is already a layer of its own, layer2_llm/ttj; counting its pages here would count the journal twice); 2020_timber_trades_journal_1882_1900 (the Timber Trades Journal is already a layer of its own, layer2_llm/ttj); 2023_bl_timber_trades_journal_aug_1900 (the Timber Trades Journal is already a layer of its own, layer2_llm/ttj); 2025_onedrive_files_425_429 (the holdings catalogue does not say which archive these files come from; left out until that is known).
 
-Places: 122,898 page mentions of a place beside a goods wording, 40,159 (33%) linked to a port or a customs-ledger origin. A pairing is nearness on the page, not a stated origin or destination.
+Places: 122,898 page mentions of a place beside a goods wording, 85,755 (70%) linked to a port or a customs-ledger origin. A pairing is nearness on the page, not a stated origin or destination.

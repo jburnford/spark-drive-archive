@@ -1,2 +1,267 @@
-# Place wording -> a port (target = port_id of ports/port_gazetteer.tsv) or a customs-ledger origin (target = origin_key of curated_cust4_origin_crosswalk.tsv), or not_place / unresolved.
-place_key	place_example	action	target	rationale
+# Place wording -> a place. action: port (target = port_id of ports/port_gazetteer.tsv) | origin (target = origin_key of curated_cust4_origin_crosswalk.tsv) | empire (target = one or more colony_id of the Empire Evolution graph, the page's year choosing between them) | wikidata (target = QID, with label and point copied from the local snapshot; relation exact|part_of|wider) | not_place | unresolved.
+place_key	place_example	action	target	wd_label	lat	lon	relation	rationale
+india	India	empire	indian_empire_british_raj_1858_1947					In these files, chiefly Kew's India volumes of 1858 to 1915, the word means British India as a whole; taken from the Empire Evolution graph, which dates it. Pages before 1858 are left unlinked: the graph has no single entry for India under the Company.
+british india	British India	empire	indian_empire_british_raj_1858_1947					British India as a whole, from the Empire Evolution graph.
+burma	Burma	empire	lower_burma_1824_1886 burma_british_india_1886_1937 burma_separate_colony_1937_1948					British Burma; the Empire Evolution graph gives its three successive forms and the page's year chooses between them.
+burmah	Burmah	empire	lower_burma_1824_1886 burma_british_india_1886_1937 burma_separate_colony_1937_1948					Period spelling of Burma; as Burma.
+british burma	British Burma	empire	lower_burma_1824_1886 burma_british_india_1886_1937 burma_separate_colony_1937_1948					As Burma.
+punjab	Punjab	empire	punjab_province_1849_1947					The British province of the Punjab, from the Empire Evolution graph.
+panjab	Panjáb	empire	punjab_province_1849_1947					Period spelling of Punjab; as Punjab.
+sind	Sind	empire	sind_division_bombay_1843_1936 sind_province_1936_1947					Sind, a division of the Bombay Presidency until 1936 and then a province; from the Empire Evolution graph, which names the earlier form 'Sind Division'.
+sindh	Sindh	empire	sind_division_bombay_1843_1936 sind_province_1936_1947					Spelling of Sind; as Sind.
+kew	Kew	wikidata	Q188617	Kew Gardens	51.4789	-0.2936	exact	Royal Botanic Gardens, Kew; linked to the garden entry (a place) rather than the institution Q18748726 or the suburb Q1740301; same entry as Kew Gardens.
+para	Para	wikidata	Q39517	Pará	-3.8500	-52.4000	exact	Para (Brazil), source of Para rubber; linked to Para state (the province in the period); the port city Belem (Q12829733) was also called Para, so some pages may mean the town.
+peradeniya	Peradeniya	wikidata	Q3119056	Royal Botanic Gardens, Peradeniya	7.2711	80.5956	exact	Peradeniya, Ceylon; in these files the Royal Botanic Gardens there; no separate town entry in snapshot.
+nilgiris	Nilgiris	wikidata	Q10094	Nilgiri Mountains	11.3750	76.7611	exact	Nilgiri Hills, South India; natural region entry (alias Neilgherries). Same entry as Nilgiri and Neilgherries.
+sikkim	Sikkim	empire	kingdom_of_sikkim_1642_1975					Sikkim; period entity Kingdom of Sikkim (protectorate) rather than the modern Indian state. The Empire Evolution graph has this territory, so it is taken from there.
+perak	Perak	wikidata	Q188953	Perak	4.7500	101.0000	exact	Perak, Malay state (Federated Malay States from 1896); modern state entry, same territory.
+mysore	Mysore	empire	kingdom_of_mysore_1399_1950					Mysore as princely state (Kingdom of Mysore entry, alias Mysore State); some pages may mean the city Q10086. The Empire Evolution graph has this territory, so it is taken from there.
+paris	Paris	wikidata	Q90	Paris	48.8567	2.3522	exact	Paris, France.
+southern india	Southern India	wikidata	Q542146	South India	13.0000	77.0000	exact	South India region entry, which carries the alias Southern India. Same entry as South India.
+malabar	Malabar	wikidata	Q1534252	Malabar	12.0167	75.2833	exact	Malabar (district of Madras Presidency) in Kerala; Malabar region entry; Malabar Coast Q473181 is the wider coastline alternative.
+north western provinces	North-Western Provinces	wikidata	Q138521	North-Western Provinces	25.4500	81.8500	exact	North-Western Provinces of British India; period entity. Same entry as North-West Provinces.
+south india	South India	wikidata	Q542146	South India	13.0000	77.0000	exact	South India geographic region.
+malaya	Malaya	wikidata	Q1973345	Peninsular Malaysia	4.0000	102.5000	exact	Malaya (British Malaya); Peninsular Malaysia entry carries alias Malaya; Federation of Malaya (1948) is too late.
+malay peninsula	Malay Peninsula	wikidata	Q18758	Malay Peninsula	7.0000	100.0000	exact	Malay Peninsula, natural region.
+ootacamund	Ootacamund	wikidata	Q9888	Ooty	11.4086	76.6939	exact	Ootacamund (Ooty), Nilgiris hill station; entry alias Ootacamund.
+western province	Western Province	wikidata	Q856686	Western Province	6.8333	80.0833	exact	Assumed Western Province of Ceylon (Sri Lanka), per brief convention for unqualified provinces in these files.
+mungpoo	Mungpoo	wikidata	Q1134759	Darjeeling district	27.0375	88.2631	part_of	Mungpoo, government cinchona plantation in Darjeeling district; no plantation entry in snapshot, linked to its district.
+dodabetta	Dodabetta	wikidata	Q336749	Doddabetta	11.4024	76.7367	exact	Dodabetta (Doddabetta), highest peak of the Nilgiris, site of cinchona plantations.
+lahore	Lahore	wikidata	Q11739	Lahore	31.5497	74.3436	exact	Lahore, capital of the Punjab.
+central province	Central Province	wikidata	Q190716	Central Province	7.3333	80.7500	exact	Assumed Central Province of Ceylon (Sri Lanka), per brief convention; the planting district around Kandy.
+hakgala	Hakgala	wikidata	Q1583950	Nuwara Eliya District	7.0000	80.7500	part_of	Hakgala botanic garden near Nuwara Eliya, Ceylon; no garden entry in snapshot, linked to Nuwara Eliya District.
+eastern province	Eastern Province	wikidata	Q1046126	Eastern Province	8.5711	81.2372	exact	Assumed Eastern Province of Ceylon (Sri Lanka), per brief convention.
+darjeeling	Darjeeling	wikidata	Q169997	Darjeeling	27.0375	88.2631	exact	Darjeeling town (hill station); some pages may mean the district (Q1134759).
+north west provinces	North-West Provinces	wikidata	Q138521	North-Western Provinces	25.4500	81.8500	exact	North-West Provinces is the entry's own alias for North-Western Provinces, British India.
+delhi	Delhi	wikidata	Q1353	Delhi	28.6667	77.2167	exact	Delhi; modern union territory entry (the city).
+naduvatam	Naduvatam	wikidata	Q2554761	Naduvattam	11.4800	76.5700	exact	Naduvatam (Naduvattam), Nilgiris village, site of government cinchona plantation.
+bangalore	Bangalore	wikidata	Q1355	Bengaluru	12.9791	77.5913	exact	Bangalore (Bengaluru), Mysore State; entry alias Bangalore.
+himalayas	Himalayas	wikidata	Q5451	Himalayas	29.0000	84.0000	exact	Himalayas mountain range. Same entry as Himalaya.
+amazon	Amazon	wikidata	Q244451	Amazon basin	-3.0000	-60.0000	exact	Amazon as rubber region; Amazon basin entry; the river (Q3783) is the alternative where the stream itself is meant.
+kashmir	Kashmir	empire	jammu_and_kashmir_1846_1947					Kashmir as the princely state of Jammu and Kashmir (period entity); the region entry Q43100 is the disputed-territory alternative. The Empire Evolution graph has this territory, so it is taken from there.
+cachar	Cachar	wikidata	Q42209	Cachar district	25.0833	92.9167	exact	Cachar district, Assam tea district; entry alias Cachar.
+cawnpore	Cawnpore	wikidata	Q66568	Kanpur	26.4725	80.3311	exact	Cawnpore (Kanpur); entry alias Cawnpore.
+nigeria	Nigeria	wikidata	Q1033	Nigeria	9.0000	8.0000	exact	Nigeria; colonial Nigeria (1914-) entity not in snapshot, modern state used (same territory).
+buitenzorg	Buitenzorg	wikidata	Q10393	Bogor	-6.5978	106.7993	exact	Buitenzorg (Bogor), Java; town entry alias Buitenzorg; usually its botanic garden ('s Lands Plantentuin, Q1123665).
+nuwara eliya	Nuwara Eliya	wikidata	Q1340579	Nuwara Eliya	6.9667	80.7667	exact	Nuwara Eliya, Ceylon hill station.
+henaratgoda	Henaratgoda	wikidata	Q2616818	Gampaha	7.0917	79.9997	part_of	Henaratgoda botanic garden (Ceylon rubber trials) at Gampaha; no garden entry in snapshot, linked to Gampaha town.
+wynaad	Wynaad	wikidata	Q1364427	Wayanad district	11.6264	76.0889	exact	Wynaad (Wayanad), Malabar planting district; entry alias Wynnad.
+cambridge	Cambridge	wikidata	Q350	Cambridge	52.2081	0.1225	exact	Cambridge, England, presumed (university/herbarium correspondence); Cambridge, Massachusetts is possible on some pages.
+ceara	Ceara	wikidata	Q40123	Ceará	-5.2000	-39.3000	exact	Ceara, Brazil, source of Ceara rubber (Manihot glaziovii); state entry (province in period).
+peshawar	Pesháwar	wikidata	Q1113311	Peshawar	34.0144	71.5675	exact	Peshawar; entry alias Peshawar with accent.
+upper india	Upper India	unresolved						A vague region with no entry that fits; Upper India, colonial term for the north (Hindustan, NWP, Punjab); linked to North India region; doubtful fit, could be left unresolved.
+california	California	wikidata	Q99	California	37.0000	-120.0000	exact	California, US state.
+northern india	Northern India	wikidata	Q1058785	North India	31.0562	76.5911	exact	Northern India; North India entry carries alias northern India.
+behar	Behar	wikidata	Q1165	Bihar	25.3700	85.1300	exact	Behar (Bihar); part of Bengal Presidency to 1912; modern state entry, alias Behar.
+berar	Berar	wikidata	Q2983297	Berar Province	20.9167	77.7500	exact	Berar, province of British India (Hyderabad Assigned Districts); period entity.
+coimbatore	Coimbatore	wikidata	Q9885	Coimbatore	11.0008	76.9633	exact	Coimbatore city; may mean the district on some pages.
+selangor	Selangor	wikidata	Q189710	Selangor	3.3333	101.5000	exact	Selangor, Malay state.
+tropical america	Tropical America	unresolved						A vague region with no entry that fits; Tropical America; Neotropical realm is the biogeographic region of tropical America; region fit somewhat loose.
+north western province	North-Western Province	wikidata	Q876339	North Western Province	7.7500	80.1667	exact	Singular North-Western Province assumed to be Ceylon (Sri Lanka) province, following the brief's rule for singular provinces; may sometimes be a slip for the Indian North-Western Provinces (Q138521).
+uva	Uva	wikidata	Q876293	Uva Province	6.5900	81.0300	exact	Uva, province of Ceylon (tea); Uva Province entry.
+mooltan	Mooltan	wikidata	Q185453	Multan	30.1978	71.4711	exact	Mooltan (Multan), Punjab; entry alias Mooltan.
+pegu	Pegu	wikidata	Q800124	Bago Region	17.3339	96.4864	exact	Pegu as division/province of British Burma (teak); Bago Region entry (alias Pegu Division); the town Bago (Q800122) where the town is meant.
+sylhet	Sylhet	wikidata	Q459732	Sylhet Division	24.5000	91.6667	exact	Sylhet district of colonial Assam; Sylhet Division entry (alias Greater Sylhet) matches the colonial district's extent.
+philippines	Philippines	wikidata	Q928	Philippines	12.0000	123.0000	exact	Philippine Islands; period spans Spanish and US rule, so modern entry used.
+tenasserim	Tenasserim	wikidata	Q843954	Tanintharyi Region	13.0000	98.7500	exact	Tenasserim, division of British Burma; Tanintharyi Region entry (alias Tenasserim).
+kumaon	Kumaon	wikidata	Q2299057	Kumaon division	29.6000	79.7000	exact	Kumaon division, NWP hill district.
+oudh	Oudh	wikidata	Q248705	Awadh	26.8606	80.9158	exact	Oudh (Awadh); historical region entry (alias Oude), rather than the United Provinces (Q2160037).
+north central province	North-Central Province	wikidata	Q1057124	North Central Province	8.3333	80.5000	exact	North-Central Province of Ceylon (Sri Lanka), per brief convention.
+northern province	Northern Province	wikidata	Q598745	Northern Province	9.7500	80.0333	exact	Assumed Northern Province of Ceylon (Sri Lanka), per brief convention.
+tinnevelly	Tinnevelly	wikidata	Q15200	Tirunelveli district	8.6500	77.3833	exact	Tinnevelly district (senna), Madras Presidency; district entry alias Tinnevelly district; city Q213248 where the town is meant.
+amritsar	Amritsar	wikidata	Q48403	Amritsar	31.6269	74.8770	exact	Amritsar, Punjab.
+kangra	Kangra	wikidata	Q727232	Kangra district	32.2167	76.3167	exact	Kangra district (tea), Punjab; district entry rather than the town.
+nilgiri	Nilgiri	wikidata	Q10094	Nilgiri Mountains	11.3750	76.7611	exact	Nilgiri = Nilgiris variant; same entry.
+neilgherries	Neilgherries	wikidata	Q10094	Nilgiri Mountains	11.3750	76.7611	exact	Neilgherries = Nilgiris period spelling; entry alias Neilgherries.
+kew gardens	Kew Gardens	wikidata	Q188617	Kew Gardens	51.4789	-0.2936	exact	Kew Gardens; same entry as Kew.
+dharwar	Dharwar	wikidata	Q2761728	Dharwad	15.4590	75.0078	exact	Dharwar (Dharwad) city, entry alias Dharwar; may mean the cotton district (Q1790904).
+jaffna	Jaffna	wikidata	Q215277	Jaffna	9.6647	80.0167	exact	Jaffna, Ceylon.
+nepal	Nepal	wikidata	Q1078602	Kingdom of Nepal	27.7000	85.3167	exact	Nepal; period entity Kingdom of Nepal.
+hoshiarpur	Hoshiárpur	wikidata	Q928349	Hoshiarpur	31.5322	75.9172	exact	Hoshiarpur town, Punjab; may mean the district (Q304800).
+bellary	Bellary	wikidata	Q1791926	Ballari district	15.1500	76.9333	exact	Bellary district, Madras Presidency; district entry carries the alias Bellary district.
+mergui	Mergui	wikidata	Q1018163	Myeik	12.4394	98.6003	exact	Mergui (Myeik), Tenasserim; entry alias Mergui.
+saharanpur	Saharanpur	wikidata	Q242895	Saharanpur	29.9640	77.5460	exact	Saharanpur, NWP, seat of the government botanic garden.
+edinburgh	Edinburgh	wikidata	Q23436	Edinburgh	55.9533	-3.1892	exact	Edinburgh, Scotland.
+clyde	Clyde	wikidata	Q19721	River Clyde	55.4064	-3.6522	exact	River Clyde (Glasgow timber trade); river entry; Firth of Clyde Q35654 if the estuary is meant.
+himalaya	Himalaya	wikidata	Q5451	Himalayas	29.0000	84.0000	exact	Himalaya = Himalayas; same entry.
+deccan	Deccan	wikidata	Q169966	Deccan Plateau	15.0000	77.0000	exact	Deccan, linked to Deccan Plateau entry.
+yoruba	Yoruba	unresolved						Yoruba, likely the Yoruba country (Lagos hinterland) or Yoruba plant names; snapshot only has the language entry, no Yorubaland.
+lucknow	Lucknow	wikidata	Q47916	Lucknow	26.8470	80.9470	exact	Lucknow, Oudh.
+poona	Poona	wikidata	Q1538	Pune	18.5211	73.8553	exact	Poona (Pune); entry alias Poona.
+kandy	Kandy	wikidata	Q203197	Kandy	7.2931	80.6350	exact	Kandy, Ceylon.
+matale	Matale	wikidata	Q1540498	Matale	7.4667	80.6167	exact	Matale, Ceylon planting town.
+pahang	Pahang	wikidata	Q191346	Pahang	3.7500	102.5000	exact	Pahang, Malay state.
+sialkot	Siálkot	wikidata	Q643883	Sialkot	32.5000	74.5333	exact	Sialkot, Punjab.
+jullundur	Jullundur	wikidata	Q33377	Jalandhar	31.3256	75.5792	exact	Jullundur (Jalandhar); entry alias Jullundur.
+karachi	Karachi	wikidata	Q8660	Karachi	24.8600	67.0100	exact	Karachi, Sind port; entry alias Kurrachee.
+ilaro	Ilaro	unresolved						Ilaro, town in Lagos hinterland (Egba/Yoruba country, now Ogun State, Nigeria); no entry in snapshot.
+ibadan	Ibadan	wikidata	Q183298	Ibadan	7.3775	3.9058	exact	Ibadan, Yoruba country.
+rungbee	Rungbee	wikidata	Q1134759	Darjeeling district	27.0375	88.2631	part_of	Rungbee (Rangbee), cinchona plantation near Darjeeling; no entry, linked to Darjeeling district.
+british sikkim	British Sikkim	wikidata	Q1134759	Darjeeling district	27.0375	88.2631	part_of	British Sikkim = the Darjeeling hill tract ceded by Sikkim; now part of Darjeeling district.
+tropical africa	tropical Africa	unresolved						tropical Africa: vague zone, no region entry (sub-Saharan Africa is wider and different).
+north america	North America	wikidata	Q49	North America	47.0000	-105.0000	exact	Continent of North America.
+munsong	Munsong	wikidata	Q1134759	Darjeeling district	27.0375	88.2631	part_of	Munsong cinchona plantation, Darjeeling district; no entry, linked to district.
+southern province	Southern Province	wikidata	Q876308	Southern Province	6.1667	80.7500	exact	Assumed Southern Province of Ceylon (Sri Lanka), per brief convention.
+puttalam	Puttalam	wikidata	Q3088741	Puttalam	8.0342	79.8353	exact	Puttalam, Ceylon.
+sabaragamuwa	Sabaragamuwa	wikidata	Q853272	Sabaragamuwa Province	6.6667	80.4000	exact	Sabaragamuwa Province, Ceylon.
+gurdaspur	Gurdáspur	wikidata	Q1707629	Gurdaspur	32.0333	75.4000	exact	Gurdaspur town, Punjab; may mean the district (Q146708).
+kulu	Kulu	wikidata	Q2980880	Kullu district	31.9567	77.1101	exact	Kulu valley/subdivision of Kangra; Kullu district entry (alias Kulu).
+east	East	unresolved						East: directional, not a place.
+nowgong	Nowgong	wikidata	Q42686	Nagaon district	26.3500	92.6667	exact	Nowgong, Assam district (tea); Nagaon district entry; the town Q11938328 carries the alias; Nowgong in Bundelkhand is a remote possibility.
+afghanistan	Afghanistan	wikidata	Q1335260	Emirate of Afghanistan	34.5400	69.1300	exact	Afghanistan; period entity Emirate of Afghanistan (1823-1926).
+central india	Central India	wikidata	Q29024970	Central India	22.7000	81.6000	exact	Central India (Central India Agency); geographic region entry; agency entity not in snapshot.
+patna	Patna	wikidata	Q80484	Patna	25.6100	85.1414	exact	Patna, Behar.
+tanjore	Tanjore	wikidata	Q41496	Thanjavur	10.7870	79.1378	exact	Tanjore (Thanjavur) city, entry alias Tanjore; may mean the district (Q15194).
+simla	Simla	wikidata	Q83786	Shimla	31.1033	77.1722	exact	Simla (Shimla); entry alias Simla.
+straits	Straits	empire	straits_settlements_1826_1946					The Straits = Straits Settlements, common shorthand; some pages may mean the Strait of Malacca. The Empire Evolution graph has this territory, so it is taken from there.
+benares	Benares	wikidata	Q79980	Varanasi	25.3189	83.0128	exact	Benares (Varanasi); entry alias Benaras.
+congo	Congo	wikidata	Q932289	Congo Basin	0.0000	22.0000	exact	Congo (rubber region); Congo Basin entry spans Free State (Q76048) and French Congo; Congo River Q3503 if the river is meant.
+agra	Agra	wikidata	Q42941	Agra	27.1800	78.0200	exact	Agra, NWP.
+saigon	Saigon	wikidata	Q1854	Ho Chi Minh City	10.7756	106.7019	exact	Saigon (Ho Chi Minh City); entry alias Saigon.
+anuradhapura	Anuradhapura	wikidata	Q5724	Anuradhapura	8.3350	80.4108	exact	Anuradhapura, Ceylon.
+batticaloa	Batticaloa	wikidata	Q810963	Batticaloa	7.7167	81.7000	exact	Batticaloa, Ceylon.
+st john n b	St. John, N.B.	wikidata	Q203403	Saint John	45.2796	-66.0628	exact	Saint John, New Brunswick (timber port); entry alias St. John, NB.
+chittagong	Chittagong	wikidata	Q376749	Chittagong	22.3350	91.8325	exact	Chittagong, Bengal.
+kalutara	Kalutara	wikidata	Q1295530	Kalutara	6.5869	79.9603	exact	Kalutara, Ceylon.
+manipur	Manipur	empire	manipur_state_1110_1949					Manipur princely state; period entity Manipur State. The Empire Evolution graph has this territory, so it is taken from there.
+berlin	Berlin	wikidata	Q64	Berlin	52.5167	13.3833	exact	Berlin, capital of Prussia and the German Empire; the city entry.
+sittong	Sittong	wikidata	Q1134759	Darjeeling district	27.0375	88.2631	part_of	Sittong, a division of the Bengal government cinchona plantation in Darjeeling district (all mentions are in the Sikkim/Darjeeling cinchona file); no plantation entry, linked to the district. Not the Sittaung river of Burma.
+hissar	Hissár	wikidata	Q1815773	Hisar district	29.1667	75.7500	exact	Hissar district, Punjab (accented Watt-style district list); district entry rather than the town.
+ferozepore	Ferozepore	wikidata	Q172385	Firozpur district	30.9400	74.6200	exact	Ferozepore district, Punjab; district entry, consistent with other Punjab district wordings.
+florida	Florida	wikidata	Q812	Florida	28.1333	-81.6317	exact	Florida, US state (territory before 1845).
+salem	Salem	wikidata	Q15192	Salem district	11.6646	78.1460	exact	Salem district, Madras Presidency (cotton, sugar, Madras cinchona files); not Salem, Massachusetts.
+badulla	Badulla	wikidata	Q799713	Badulla District	6.9847	81.0564	exact	Badulla district, Uva, Ceylon; revenue/forest district rather than the town.
+baltic	Baltic	wikidata	Q545	Baltic Sea	58.0000	20.0000	exact	The Baltic Sea and its ports, as a timber and produce source.
+kamrup	Kámrúp	wikidata	Q2247441	Kamrup district	26.3333	91.2500	exact	Kamrup district, Assam; modern Kamrup Rural entry, the old district also covered today's Kamrup Metropolitan, so slightly narrower.
+kurunegala	Kurunegala	wikidata	Q745073	Kurunegala District	7.7500	80.2500	exact	Kurunegala district, North-Western Province, Ceylon; district rather than the town.
+broach	Broach	wikidata	Q760153	Bharuch	21.7000	72.9667	exact	Broach (Bharuch), Gujarat cotton town; city entry (alias Broach).
+central asia	Central Asia	wikidata	Q27275	Central Asia	45.3000	63.9000	exact	Central Asia as a region.
+gujrat	Gujrát	wikidata	Q45303	Gujrat District	32.5833	73.7500	exact	Gujrat district, Punjab (alias Goojerat); not Gujarat.
+pernambuco	Pernambuco	wikidata	Q40942	Pernambuco	-8.3400	-37.8100	exact	Pernambuco, Brazilian province; the name was also used for the port of Recife, so some mentions may mean the port.
+toronto	Toronto	wikidata	Q172	Toronto	43.6703	-79.3867	exact	Toronto, Ontario.
+calabar	Calabar	wikidata	Q844091	Calabar	4.9500	8.3250	exact	(Old) Calabar, Nigeria; city entry.
+cashmere	Cashmere	wikidata	Q43100	Kashmir	34.5000	76.0000	exact	Kashmir as a region (alias Cashmere); same entry as Kashmir. Princely state Jammu and Kashmir (Q2571484) is the alternative if a polity is wanted.
+gujranwala	Gujránwála	wikidata	Q2281238	Gujranwala District	32.1667	73.8333	exact	Gujranwala district, Punjab.
+allahabad	Allahabad	wikidata	Q1773426	Prayagraj district	25.4500	81.8500	exact	Allahabad district, North-Western Provinces; district entry (alias Allahabad district). Some mentions may mean the city Q162442.
+jebu	Jebu	wikidata	Q1023726	Ijebu Ode	6.8249	3.9191	wider	Jebu (Ijebu) country of Yorubaland; no kingdom entry, linked to its capital Ijebu Ode, so the wording is wider than the entry.
+sibsagar	Sibságar	wikidata	Q42768	Sivasagar district	26.9844	94.6314	exact	Sibsagar district, Assam (now Sivasagar district).
+dacca	Dacca	wikidata	Q1354	Dhaka	23.7289	90.3944	exact	Dacca (Dhaka), Bengal; city entry (alias Dacca).
+dera ismail khan	Dera Ismail Khan	wikidata	Q284210	Dera Ismail Khan District	32.0000	70.5000	exact	Dera Ismail Khan district, Punjab/NWFP frontier.
+gaspe	Gaspé	wikidata	Q141903	Gaspé	48.8310	-64.4844	exact	Gaspé, Quebec timber and fishing port; town entry. Gaspé Peninsula (Q151559) if the district is meant.
+madura	Madura	wikidata	Q15184	Madurai district	9.8333	77.8333	exact	Madura district, Madras Presidency (cotton, tobacco, Madras cinchona files); not Madura Island, Java.
+neddivuttum	Neddivuttum	wikidata	Q2554761	Naduvattam	11.4800	76.5700	exact	Neddivuttum = Naduvattam, Nilgiris cinchona station; village entry.
+orissa	Orissa	wikidata	Q22048	Odisha	20.1500	83.5000	exact	Orissa (Odisha); no period division entry in snapshot, modern state used (alias Orissa).
+royal gardens kew	Royal Gardens, Kew	wikidata	Q188617	Kew Gardens	51.4789	-0.2936	exact	Royal Botanic Gardens, Kew, the garden itself (Kew Gardens entry) rather than the institute entry Q18748726.
+tavoy	Tavoy	wikidata	Q1018167	Dawei	14.0367	98.1867	exact	Tavoy (Dawei), Tenasserim, Burma; town entry (alias Tavoy).
+johore	Johore	wikidata	Q183032	Johor	1.4872	103.7811	exact	Johore, Malay sultanate/state; Johor entry (alias Johore). The Johor Sultanate entry is the earlier Johor-Riau realm.
+umballa	Umballa	wikidata	Q2086226	Ambala district	30.3255	76.9469	exact	Umballa (Ambala) district, Punjab; district entry, consistent with other Punjab districts.
+province wellesley	Province Wellesley	wikidata	Q1861984	Seberang Perai	5.4083	100.3696	exact	Province Wellesley, Straits Settlements mainland of Penang; Seberang Perai entry (alias Province Wellesley).
+pykara	Pykara	wikidata	Q15188	Nilgiris district	11.4000	76.7000	part_of	Pykara, Nilgiris cinchona plantation/river (Madras cinchona reports); no entry, linked to Nilgiris district.
+the east	the East	unresolved						Directional wording; no single region.
+assam valley	Assam Valley	wikidata	Q4955590	Brahmaputra Valley	26.5983	92.4506	exact	Assam Valley = Brahmaputra Valley (alias Assam Valley).
+haputale	Haputalé	wikidata	Q3533257	Haputale	6.7678	80.9586	exact	Haputale, Uva, Ceylon planting town.
+kuala kangsar	Kuala Kangsar	wikidata	Q1790832	Kuala Kangsar	4.7667	100.9333	exact	Kuala Kangsar, Perak; town entry (no district entry in snapshot).
+tibet	Tibet	wikidata	Q17252	Tibet	29.6500	91.1000	exact	Tibet as a region; the de facto state entry (Q2444884) dates from 1912.
+alipore	Alipore	wikidata	Q2341786	Alipore	22.5265	88.3324	exact	Alipore, Calcutta, seat of the Agri-Horticultural Society garden; locality entry.
+arakan	Arakan	wikidata	Q233838	Rakhine State	19.5000	94.0000	exact	Arakan division of British Burma; modern Rakhine State entry (alias Arakan), no period entry.
+hazara	Hazára	wikidata	Q3246880	Hazara Division	34.8333	73.2333	exact	Hazara district (Punjab, later NWFP); modern Hazara Division covers the same ground. Not Hazarajat, Afghanistan.
+nagpur	Nagpur	wikidata	Q1797367	Nagpur district	21.1500	79.0900	exact	Nagpur district, Central Provinces; district entry. Some mentions may mean the city Q1513.
+native states	Native States	unresolved						Collective term for Indian princely states; no single place.
+niger	Niger	wikidata	Q3542	Niger River	9.0972	-10.6828	exact	The Niger (river and its basin; Royal Niger Company, Northern Nigeria files); not the modern Republic of Niger.
+ganjam	Ganjam	wikidata	Q776213	Ganjam district	19.3830	85.0500	exact	Ganjam district, Madras Presidency.
+guzerat	Guzerat	wikidata	Q1061	Gujarat	23.1564	71.8380	exact	Guzerat = Gujarat (alias Guzerat); modern state entry stands for the historical region; same entry as Gujarat.
+ludhiana	Ludhiána	wikidata	Q172482	Ludhiana district	30.8833	75.8500	exact	Ludhiana district, Punjab.
+aburi	Aburi	wikidata	Q336029	Aburi	5.8500	-0.1833	exact	Aburi, Gold Coast, site of the Aburi botanic station; town entry (no garden entry).
+lancashire	Lancashire	wikidata	Q23077	Lancashire	53.8000	-2.6000	exact	Lancashire, England.
+s europe	S. Europe	wikidata	Q27449	Southern Europe	41.0935	15.0170	exact	Southern Europe.
+shahabad	Shahabad	wikidata	Q49153	Bhojpur district	25.5562	84.6653	wider	Shahabad district, Bihar (Bengal), split in 1972 into Bhojpur and Rohtas; linked to Bhojpur district, so the wording is wider.
+upper burma	Upper Burma	wikidata	Q1936648	Upper Burma	25.2400	96.1500	exact	Upper Burma region (annexed 1886).
+western india	Western India	wikidata	Q1151567	West India	19.0000	74.1500	exact	Western India region (alias Western India).
+woodside	Woodside	wikidata	Q746718	Birkenhead	53.3833	-3.0167	part_of	Woodside, Birkenhead, Mersey ferry and landing stage (Merseyside Maritime Museum records); linked to Birkenhead.
+bokhara	Bokhara	wikidata	Q746558	Emirate of Bukhara	39.7747	64.4286	exact	Bokhara, the Emirate of Bukhara (1785-1920), period entity; city Q5764 if the town is meant.
+brisbane	Brisbane	wikidata	Q34932	Brisbane	-27.4678	153.0278	exact	Brisbane, Queensland.
+cochin china	Cochin China	wikidata	Q19955896	French Cochinchina	10.5530	106.1830	exact	Cochin China, French colony (alias Cochin-China).
+hongkong	Hongkong	empire	hong_kong_1841_1997					Hongkong, the British colony (period entity). The Empire Evolution graph has this territory, so it is taken from there.
+shahpur	Shahpur	wikidata	Q2315589	Sargodha District	32.0800	72.6700	exact	Shahpur district, Punjab, renamed Sargodha district in 1960; Sargodha District entry.
+south arcot	South Arcot	wikidata	Q15150	Cuddalore district	11.7500	79.7500	wider	South Arcot district, Madras Presidency, headquarters Cuddalore; later split into Cuddalore and Villupuram, so linked to Cuddalore district as wider.
+trop america	Trop. America	unresolved						A vague region with no entry that fits; Tropical America = the Neotropics; Neotropical realm entry. Could be left unresolved if biogeographic realms are unwanted.
+dimbula	Dimbula	wikidata	Q1583950	Nuwara Eliya District	7.0000	80.7500	part_of	Dimbula, Ceylon tea/coffee planting district; no entry, linked to Nuwara Eliya district.
+gurgaon	Gurgáon	wikidata	Q1815766	Gurugram district	28.2500	77.1667	exact	Gurgaon district, Punjab (alias Gurgaon district).
+kinta	Kinta	wikidata	Q188953	Perak	4.7500	101.0000	part_of	Kinta district, Perak (tin, Malay States files); no district entry, linked to Perak.
+belgaum	Belgaum	wikidata	Q815464	Belagavi district	15.8500	74.5500	exact	Belgaum district, Bombay Presidency (alias Belgaum district).
+bihar	Bihar	wikidata	Q1165	Bihar	25.3700	85.1300	exact	Bihar (Behar), then part of the Bengal Presidency; modern state entry stands for the region (alias Behar).
+kano	Kano	wikidata	Q182984	Kano	12.0000	8.5167	exact	Kano, Northern Nigeria; city entry.
+rajputana	Rajputana	wikidata	Q1437	Rajasthan	26.5728	73.8389	exact	Rajputana; no Agency entry in snapshot, Rajasthan entry (alias Rajputana).
+cuddapah	Cuddapah	wikidata	Q15342	YSR  Kadapa district	14.4800	78.8100	exact	Cuddapah district, Madras Presidency (alias Cuddapah District).
+goalpara	Goálpára	wikidata	Q42522	Goalpara district	26.4333	90.3667	exact	Goalpara district, Assam.
+saidapet	Saidápet	wikidata	Q1352	Chennai	13.0825	80.2750	part_of	Saidapet, Madras, site of the government experimental farm; no entry, linked to Madras (Chennai).
+south canara	South Canara	wikidata	Q950571	Dakshina Kannada district	13.0000	75.4000	exact	South Canara district, Madras Presidency = Dakshina Kannada district.
+trichinopoly	Trichinopoly	wikidata	Q15201	Tiruchirappalli district	10.9700	78.6500	exact	Trichinopoly district, Madras Presidency.
+abeokuta	Abeokuta	wikidata	Q206484	Abeokuta	7.1500	3.3500	exact	Abeokuta, Egba capital; city entry.
+bannu	Bannu	wikidata	Q3030995	Bannu District	32.9036	70.6368	exact	Bannu district, Punjab/NWFP.
+gurhwal	Gurhwal	wikidata	Q1460406	Garhwal division	30.5000	78.5000	part_of	British Garhwal (Gurhwal) district, Kumaon; linked to Garhwal division (alias Garhwal), which also includes Tehri.
+jhelum	Jhelum	wikidata	Q32429	Jhelum District	32.9333	73.7333	exact	Jhelum district, Punjab; not the river.
+andes	Andes	wikidata	Q5456	Andes	-21.8260	-66.6980	exact	The Andes (cinchona region).
+bogota	Bogota	wikidata	Q2841	Bogotá	4.6097	-74.0817	exact	Bogotá, Colombia; city entry (the plain-spelling hit is a New Jersey borough).
+darrang	Darrang	wikidata	Q42461	Darrang district	26.7500	92.5000	exact	Darrang district, Assam.
+lakhimpur	Lakhimpur	wikidata	Q42743	Lakhimpur district	27.2300	94.1000	exact	Lakhimpur district, Assam (listed with the Assam tea districts); not Lakhimpur Kheri, UP.
+u s a	U.S.A.	empire	united_states_1776 united_states_of_america_1783					United States. The Empire Evolution graph has this territory, so it is taken from there.
+hyderabad	Hyderabad	empire	hyderabad_state_1724_1948					Hyderabad, assumed the Nizam's Dominions (Deccan) in the India economic files; could be Hyderabad, Sind (Q1640079) in some mentions. The Empire Evolution graph has this territory, so it is taken from there.
+kohat	Kohát	wikidata	Q1250340	Kohat District	33.3333	71.1667	exact	Kohat district, Punjab/NWFP.
+ahmedabad	Ahmedabad	wikidata	Q401686	Ahmedabad district	23.0300	72.5800	exact	Ahmedabad district, Bombay Presidency.
+andamans	Andamans	wikidata	Q186233	Andaman Islands	12.5000	92.7500	exact	Andaman Islands (alias Andamans).
+kurnool	Kurnool	wikidata	Q15381	Kurnool district	15.8300	78.0500	exact	Kurnool district, Madras Presidency.
+n america	N. America	wikidata	Q49	North America	47.0000	-105.0000	exact	North America.
+dera ghazi khan	Dera Gházi Khan	wikidata	Q2315476	Dera Ghazi Khan District	30.4750	70.4045	exact	Dera Ghazi Khan district, Punjab.
+kabul	Kabul	wikidata	Q5838	Kabul	34.5328	69.1658	exact	Kabul, Afghanistan; city entry.
+vizagapatam	Vizagapatam	wikidata	Q15394	Visakhapatnam district	17.6884	83.2188	exact	Vizagapatam district, Madras Presidency (alias Vizagapatam).
+karnal	Karnál	wikidata	Q607915	Karnal district	29.6667	76.8333	exact	Karnal district, Punjab.
+new world	New World	unresolved						A vague region with no entry that fits; The New World = the Americas (alias the New World).
+w indies	W. Indies	wikidata	Q669037	West Indies	21.9833	-79.0333	exact	West Indies.
+west african colonies	West African Colonies	wikidata	Q918150	British West Africa	8.8333	2.1833	exact	The British West African colonies; British West Africa entry (dated 1821-1888 in Wikidata, but the term covers the later colonies too).
+central depot	Central Depôt	unresolved						Central Depôt of the Ceylon Forest Department; not identifiable as a mapped place.
+oude	Oude	wikidata	Q248705	Awadh	26.8606	80.9158	exact	Oude = Oudh (Awadh); Awadh entry (alias Oude), same entry as Oudh.
+rawalpindi	Ráwalpindi	wikidata	Q24440	Rawalpindi District	33.3333	73.2500	exact	Rawalpindi district, Punjab.
+ajmere	Ajmere	wikidata	Q413037	Ajmer district	26.4500	74.6333	exact	Ajmere (Ajmer-Merwara); no province entry, Ajmer district entry.
+badagry	Badagry	wikidata	Q798812	Badagry	6.4167	2.8833	exact	Badagry, Lagos colony.
+godavari	Godávari	wikidata	Q15338	East Godavari district	16.9961	81.8003	wider	Godavari district, Madras Presidency (accented district form), split 1925 into East and West Godavari; linked to East Godavari district as wider. The river is Q191314.
+maskeliya	Maskeliya	wikidata	Q1583950	Nuwara Eliya District	7.0000	80.7500	part_of	Maskeliya, Ceylon planting district; no entry, linked to Nuwara Eliya district.
+muzaffargarh	Muzaffargarh	wikidata	Q12156132	Muzaffargarh District	30.3333	71.0833	exact	Muzaffargarh district, Punjab.
+north shore	North Shore	wikidata	Q24826	Liverpool	53.4072	-2.9917	part_of	North Shore of Liverpool (North Shore Mill Company, Mersey docks); linked to Liverpool.
+rajshahi	Rajshahi	wikidata	Q2344697	Rajshahi District	24.4000	88.5000	exact	Rajshahi district, Bengal.
+west coast	West Coast	unresolved						Ambiguous 'West Coast' (Africa, India, timber-trade usage) across collections.
+britain	Britain	wikidata	Q23666	Great Britain	53.8333	-2.4167	exact	Britain as Great Britain (alias Britain), mostly Timber Trades Journal; the state would be Q174193.
+dindings	Dindings	wikidata	Q2302576	Manjung	4.1833	100.6500	exact	Dindings, Straits Settlements territory; Manjung entry (alias Dindings).
+indus	Indus	wikidata	Q7348	Indus River	23.9944	67.4308	exact	Indus River.
+malwa	Malwa	wikidata	Q550691	Malwa	22.4200	75.5400	exact	Malwa, historical region of west-central India (opium); not Malwa, Punjab.
+nanu oya	Nánu-oya	wikidata	Q1583950	Nuwara Eliya District	7.0000	80.7500	part_of	Nanu Oya, Ceylon planting area; no entry, linked to Nuwara Eliya district.
+siberia	Siberia	wikidata	Q5428	Siberia	60.0000	105.0000	exact	Siberia.
+jebu ode	Jebu Ode	wikidata	Q1023726	Ijebu Ode	6.8249	3.9191	exact	Jebu Ode = Ijebu Ode; LGA entry.
+krian	Krian	wikidata	Q2674376	Kerian	5.0000	100.5000	exact	Krian (Kerian) district, Perak.
+sandakan	Sandakan	wikidata	Q137203	Sandakan	5.8388	118.1173	exact	Sandakan, British North Borneo.
+south africa	South Africa	wikidata	Q27394	Southern Africa	-25.8791	23.0976	exact	South Africa as a region before the 1910 Union; Southern Africa entry. Post-1910 mentions would be Union of South Africa Q193619.
+washington	Washington	wikidata	Q1223	Washington	47.5000	-120.5000	exact	Washington Territory/State, Pacific timber (Timber Trades Journal, Canada files); not the US capital.
+abyssinia	Abyssinia	wikidata	Q207521	Ethiopian Empire	12.6000	37.4667	exact	Abyssinia, the Ethiopian Empire (alias Abyssinia).
+asia minor	Asia Minor	wikidata	Q51614	Anatolia	39.0000	35.0000	exact	Asia Minor = Anatolia (alias Asia Minor).
+continent	Continent	wikidata	Q466039	continental Europe	48.2083	16.3731	exact	'The Continent' (Timber Trades Journal) = continental Europe (alias the Continent).
+formosa	Formosa	wikidata	Q22502	Taiwan Island	23.7667	121.0000	exact	Formosa = Taiwan island (alias Formosa Island).
+indo malayan region	Indo-Malayan region	wikidata	Q757081	Indomalayan realm	7.0000	97.0000	exact	Indo-Malayan region = Indomalayan realm (alias Indo-Malayan ecozone).
+jhang	Jhang	wikidata	Q936703	Jhang District	30.5833	71.6500	exact	Jhang district, Punjab.
+levant	Levant	wikidata	Q81483	Levant	34.0000	36.0000	exact	The Levant.
+lower port	Lower Port	unresolved						'Lower Port' in Glasgow ledgers and Timber Trades Journal; perhaps a lower Clyde harbour or the timber trade's 'Lower Ports' of New Brunswick/Nova Scotia; not settled.
+nimbong	Nimbong	wikidata	Q1134759	Darjeeling district	27.0375	88.2631	part_of	Nimbong, a division of the Bengal cinchona plantation in Darjeeling district (all mentions in the Sikkim/Darjeeling cinchona file); linked to the district.
+tamankaduwa	Tamankaduwa	wikidata	Q931057	Polonnaruwa District	8.0000	81.0000	exact	Tamankaduwa, North-Central Province, Ceylon, the colonial name of the district now Polonnaruwa District; boundaries may differ.
+celebes	Celebes	wikidata	Q3812	Sulawesi	-2.0000	121.0000	exact	Celebes = Sulawesi (alias Celebes).
+dehra dun	Dehra Dun	wikidata	Q199528	Dehradun	30.3180	78.0290	exact	Dehra Dun, seat of the Imperial Forest School; town entry (alias Dehra Dun). District is Q1815740.
+lower perak	Lower Perak	wikidata	Q188953	Perak	4.7500	101.0000	part_of	Lower Perak district, Perak; no district entry, linked to Perak.
+loxa	Loxa	wikidata	Q944697	Loja	-3.9906	-79.2050	exact	Loxa = Loja, Ecuador, source of Loxa (crown) cinchona bark; city entry; the bark region is roughly Loja Province Q504238.
+meerut	Meerut	wikidata	Q1764627	Meerut district	28.9900	77.7000	exact	Meerut district, North-Western Provinces.
+peradenia	Peradenia	wikidata	Q3119056	Royal Botanic Gardens, Peradeniya	7.2711	80.5956	exact	Peradenia = Royal Botanic Gardens, Peradeniya, Ceylon.
+east india	East India	wikidata	Q213137	East Indies	1.0000	103.0000	exact	'East India' (Timber Trades Journal, East India teak etc.) as the East Indies; could mean British India in some mentions.
+galboda	Galboda	unresolved						Galboda, Ceylon forest location (Ceylon forests file); several Galbodas exist (Kegalle, Kurunegala, Galle) and no entry found; not settled.
+khandesh	Khandesh	wikidata	Q598803	Khandesh	21.0000	75.0000	exact	Khandesh district, Bombay Presidency.
+kurrachee	Kurrachee	wikidata	Q8660	Karachi	24.8600	67.0100	exact	Kurrachee = Karachi (alias Kurrachee).
+mirigama	Mirigama	wikidata	Q206344	Gampaha District	7.1333	80.0000	part_of	Mirigama, Western Province, Ceylon; no entry, linked to Gampaha district.
+mullaittivu	Mullaittívu	wikidata	Q1587508	Mullaitivu District	9.2333	80.5333	exact	Mullaittivu district, Northern Province, Ceylon (forest district); no town entry.
+sandia	Sandia	wikidata	Q1948135	Sandia Province	-14.2482	-69.4310	exact	Sandia, Carabaya, Peru, cinchona region; Sandia Province entry.
+batang padang	Batang Padang	wikidata	Q188953	Perak	4.7500	101.0000	part_of	Batang Padang district, Perak; no district entry, linked to Perak.

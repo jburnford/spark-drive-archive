@@ -52,8 +52,14 @@ In order: the curated crosswalk; a form in the commodity gazetteer that belongs 
 of the timber crosswalk; a timber species followed by a timber form ("spruce deals", which counts for both the
 form's concept and the species' concept); and any timber wording behind a curated qualifier or a dimension
 ("white deals"). Where the gazetteer and the timber crosswalk disagree about a word, it is left unmatched for a
-curated decision. Places are matched by name to `ports/port_gazetteer.tsv`, then to the origins of the customs
-ledgers; a name that several ports share is left unlinked.
+curated decision. Places are matched, in order: the curated place crosswalk; a port of `ports/port_gazetteer.tsv` by name
+(a name several ports share is left unlinked); an origin of the customs ledgers; a place the hand-transcribed
+customs data grounds; and a territory of the British Empire in the Empire Evolution graph. A territory is
+chosen by the page's year, so "Assam" in 1860 is Assam under the Bengal Presidency and in 1880 Assam Province;
+an undated page takes the middle year of the dated pages that use the same wording, and a dated page with no
+territory in being that year is left unlinked ("India" before 1858). Curated rows may also point at a Wikidata
+entry, for towns, gardens and natural regions that none of those graphs holds; the build checks each one's
+label and point against the local snapshot.
 
 The input is `archive_evidence_private.tsv`, produced by the archive-mining work outside this repository
 (`$OE_ARCHIVE_ROOT`).
