@@ -49,6 +49,13 @@ def write_tsv(path, header, rows):
 def main():
     graph = json.loads((TTJ_ROOT / "kg" / "timber_kg.json").read_text(encoding="utf-8"))
     reg = {r["concept_id"]: r["commodity_as_printed"] for r in read_tsv(GROUND / "htc_id_registry.tsv")}
+    # Concepts attested in the commercial dictionaries (htc:doc_*) are part of the vocabulary too: woods the
+    # customs ledgers never enumerate (greenheart, jarrah, lancewood) have their concept there.
+    with open(GROUND / "document_attested_concepts.jsonl", encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                d = json.loads(line)
+                reg.setdefault(d["concept_id"], d["skos_prefLabel"])
     gaz = {r["port_id"]: r for r in read_tsv(ROOT / "ports" / "port_gazetteer.tsv")}
     nodes = {n["id"]: n for n in graph["nodes"]}
 

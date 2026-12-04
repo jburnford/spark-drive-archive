@@ -9,9 +9,16 @@ to Wikidata. Built by `scripts/build_port_gazetteer.py`.
 | CLIWOC ship logbooks ([CLIWOC_work](https://github.com/jburnford/CLIWOC_work)) | 1750–1850 | Ports, anchorages, islands and coasts named in Dutch, British, Spanish and French logbooks. Names with at least 20 mentions are taken. |
 
 The logbooks are a record of where ships went, chiefly naval and East India Company ships. They are used here
-for their port names, not as a record of trade. Their points come from ships' positions at anchor and can be
-far from the port itself (Rotterdam's falls in the English Channel), so a logbook port is shown at its linked
-entry's point when it has one, and its own point is marked approximate.
+as dated evidence that a port was in use, not as a record of trade and not as a source of coordinates. For each
+port the gazetteer gives the first and last year a logbook names it as the start or end of a voyage
+(`cliwoc_first_year`, `cliwoc_last_year`), the number of years it is named (`cliwoc_years_attested`) and the
+flags of the ships (`cliwoc_flags`). A year here proves the port was in use that year. The absence of a year
+proves nothing: the logbooks are a sample, thin before 1750, and London itself is first named only in 1764.
+
+The logbooks' positions come from ships at sea or at anchor and can be far from the port (Rotterdam's falls in
+the English Channel). They are never published as a port's point. A logbook port has a point only when it is
+linked to a Wikidata entry, and then the point is that entry's. The logbook position is used for one thing:
+telling apart places of the same name when choosing the entry.
 
 ## Files
 

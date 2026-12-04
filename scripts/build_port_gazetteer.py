@@ -4,8 +4,12 @@
 Sources (sibling repositories, read-only):
   timber-data  ($OE_TTJ_ROOT)     ports of the Timber Trades Journal import lists, 1874-1900: origin ports and
                                   British and Irish arrival ports, geocoded in that project.
-  CLIWOC_work  ($OE_CLIWOC_ROOT)  ports named in ship logbooks, 1750-1850 (CLIWOC 2.1). Its coordinates come from
-                                  ships' positions at anchor and can be far from the port itself.
+  CLIWOC_work  ($OE_CLIWOC_ROOT)  ports named as the start or end of a voyage in ship logbooks, chiefly 1750-1850
+                                  (CLIWOC 2.1). Used as dated evidence that a port was in use: the first and last
+                                  year a logbook names it, in how many years, and under which flags. Its coordinates
+                                  come from ships' positions and can be far from the port, so they are never
+                                  published as the port's point; they serve only to tell apart places of one name
+                                  when choosing a Wikidata entry.
 
 Output: ports/port_gazetteer.tsv, ports/port_review_queue.tsv, ports/PORT_GAZETTEER_REPORT.md
 
@@ -88,6 +92,19 @@ def load_sources():
             if r["latitude"] and r["longitude"] and c["lat"] is None:
                 c["lat"], c["lon"] = float(r["latitude"]), float(r["longitude"])
             p["cliwoc"] = c
+    # Dated attestation: every logbook day carries its voyage's two end ports and a year.
+    con = duckdb.connect()
+    q = f"""select port, Year, Nationality, count(*) from (
+              select VoyageFrom as port, Year, Nationality from read_parquet('{CLIWOC_ROOT / "cleaned" / "cliwoc_cleaned.parquet"}')
+              union all
+              select VoyageTo, Year, Nationality from read_parquet('{CLIWOC_ROOT / "cleaned" / "cliwoc_cleaned.parquet"}'))
+            where port is not null and Year is not null group by all"""
+    for label, year, nation, _n in con.execute(q).fetchall():
+        p = ports.get(norm(label))
+        if p and p["cliwoc"]:
+            p["cliwoc"].setdefault("years", set()).add(int(year))
+            if nation:
+                p["cliwoc"].setdefault("nations", set()).add(nation.strip().title())
     return ports
 
 
@@ -168,13 +185,11 @@ def main():
                     basis = "settlement_at_the_point"
         if link and src_pt:
             dist = f"{km(src_pt[0], src_pt[1], link['lat'], link['lon']):.0f}"
-        # the point shown: the timber project's own, else the linked entry's, else the logbooks' rough one
+        # the point shown: the timber project's own, else the linked entry's. A logbook position is never shown.
         if t and t["lat"] is not None:
             lat, lon, coord = t["lat"], t["lon"], "timber_trades_journal"
         elif link:
             lat, lon, coord = link["lat"], link["lon"], "wikidata"
-        elif c and c["lat"] is not None:
-            lat, lon, coord = c["lat"], c["lon"], "cliwoc_logbooks_approximate"
         else:
             lat = lon = coord = ""
         name = max(p["names"].items(), key=lambda x: (x[1], x[0]))[0]
@@ -187,6 +202,10 @@ def main():
             "sources": " ".join(s for s, x in (("timber_trades_journal", t), ("cliwoc_logbooks", c)) if x),
             "ttj_shipments_out": t["out"] if t else "", "ttj_shipments_in": t["in"] if t else "",
             "cliwoc_mentions": c["mentions"] if c else "",
+            "cliwoc_first_year": min(c["years"]) if c and c.get("years") else "",
+            "cliwoc_last_year": max(c["years"]) if c and c.get("years") else "",
+            "cliwoc_years_attested": len(c["years"]) if c and c.get("years") else "",
+            "cliwoc_flags": " ".join(sorted(c["nations"])) if c and c.get("nations") else "",
             "names_as_recorded": " | ".join(sorted(p["names"])),
         }
         rows.append(row)
@@ -228,6 +247,14 @@ def main():
     ]
     for label, grp in (("Timber Trades Journal", ttj), ("CLIWOC logbooks", cli)):
         rep.append(f"| {label} | {len(grp):,} | {sum(1 for r in grp if r['wikidata_qid']):,} | {sum(1 for r in grp if r['lat']):,} |")
+    dated = [r for r in cli if r["cliwoc_first_year"]]
+    rep += ["", f"{len(dated):,} of the {len(cli):,} logbook ports carry dates of use: the first and last year a logbook "
+            "names the port as the start or end of a voyage, and the number of years it is named. The logbooks' "
+            "positions are not published as port coordinates.", ""]
+    by_decade = defaultdict(int)
+    for r in dated:
+        by_decade[int(r["cliwoc_first_year"]) // 10 * 10] += 1
+    rep += ["| First named in the logbooks | Ports |", "|---|---|"] + [f"| {d}s | {v:,} |" for d, v in sorted(by_decade.items())]
     rep += ["", "| How linked | Ports |", "|---|---|"] + [f"| {k} | {v:,} |" for k, v in sorted(basis.items(), key=lambda x: -x[1])]
     rep += ["", "Unlinked ports, largest first, are in `port_review_queue.tsv`.", ""]
     (OUT / "PORT_GAZETTEER_REPORT.md").write_text("\n".join(rep), encoding="utf-8")

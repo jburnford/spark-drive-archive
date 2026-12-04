@@ -1,5 +1,5 @@
 kind	term	shipments	action	mapping_relation	concept_id	concept_label
-form	deals	42987	map	narrower	htc:0432	Timber Deals and Deal ends
+form	deals	42987	map	exact	htc:0033	Deals
 form	battens	23086	map	exact	htc:0131	Battens
 form	pit props	23009	map	exact	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood
 form	boards	18217	map	narrower	htc:0004	Planks and Boards
@@ -12,7 +12,7 @@ form	sleepers	6768	map	exact	htc:0747	Sleepers
 form	wood	5190	map	exact	htc:1864	Wood and Timber Rough Hewn Sawn or Split
 form	lathwood	4869	map	exact	htc:0298	Lathwood
 form	lumber	3838	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split
-form	deal ends	3677	map	narrower	htc:0432	Timber Deals and Deal ends
+form	deal ends	3677	map	exact	htc:0067	Deal Ends
 form	laths	3438	map	exact	htc:0333	Laths
 form	hoops	3320	map	exact	htc:1271	Wood and Timber Hoops
 form	logs	3311	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split
@@ -76,13 +76,13 @@ species	hardwood	419	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Sp
 species	lignum vitae	419	map	exact	htc:1132	Lignum Vitae
 species	beech	367	map	broader	htc:2013	Timber Beech Quarters
 species	waney pine	289	map	narrower	htc:1022	Timber Pine
-species	lancewood	277	map	broader	htc:2037	Lancewood Spars
+species	lancewood	277	map	exact	htc:doc_lancewood	Lancewood
 species	satinwood	239	new_concept_needed			
 species	logwood	236	map	exact	htc:0096	Dye Woods Logwood
 species	rosewood	140	map	exact	htc:1205	Wood and Timber Hardwoods Rosewood
 species	yellow pine	140	map	narrower	htc:1022	Timber Pine
 species	fustic	130	map	exact	htc:0203	Wood and Timber Dye Woods Fustic
-species	jarrah	123	new_concept_needed			
-species	greenheart	95	new_concept_needed			
+species	jarrah	123	map	exact	htc:doc_jarrah	Jarrah
+species	greenheart	95	map	exact	htc:doc_greenheart	Greenheart
 species	sapanwood	66	map	exact	htc:0633	Wood and Timber Dye Woods Sapan Wood
 species	snakewood	1	new_concept_needed			

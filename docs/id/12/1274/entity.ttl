@@ -8,6 +8,7 @@
     rdfs:label "Wood and Timber Hardwoods Walnut"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_8421>, <http://vocab.getty.edu/aat/300011914>, <http://www.wikidata.org/entity/Q287>, <http://zbw.eu/stw/descriptor/14150-4> ;
     skos:broader <id/sub/sub_hewn_round_wd_q287/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0133 Timber Walnut): Both headings name walnut wood. They never occur in the same source and year, so the figures cannot be set against each other; the link rests on the wording."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1274" ;
     skos:prefLabel "Wood and Timber Hardwoods Walnut"@en ;
@@ -23,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "15"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/01/0133/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_24_Cork_and_Wood" ;
     <ontology/substanceHead/#resource> "Wood and Timber Hardwoods Walnut" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

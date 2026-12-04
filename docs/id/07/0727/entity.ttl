@@ -8,6 +8,7 @@
     rdfs:label "Hoop"@en ;
     skos:broader <id/grp/grp_cooperage_ship_timber/#concept> ;
     skos:definition "a circular band of wood or iron, for binding the staves of casks together; a frame of whalebone to spread out petticoats. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 207]"@en ;
+    skos:editorialNote "Curated link (same commodity as htc:1271 Wood and Timber Hoops): Both are wooden cask hoops. In the Canadian export tables for 1837 to 1840 the two headings occur together and never for the same destination (none of 8 cells is shared): one commodity entered under two wordings."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0727" ;
     skos:prefLabel "Hoop"@en ;
@@ -26,6 +27,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "44"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "sawn_hewn" ;
+    <ontology/sameCommodityAs/#resource> <id/12/1271/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_63_Cork_and_Wood_Manufactures" ;
     <ontology/substanceHead/#resource> "Hoop" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .
