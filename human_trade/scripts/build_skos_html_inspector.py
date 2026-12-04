@@ -361,9 +361,11 @@ def main():
                 c[1] += line_value(l["v"])
             else:
                 yr["u"] += 1
+                yr["uv"] = yr.get("uv", 0.0) + line_value(l["v"])
         for pl in sorted(places.values(), key=lambda x: (x["q"], x["lat"], x["lon"])):
             pl["names"] = [n for n, _ in pl["names"].most_common(6)]
             for yr in pl["y"].values():
+                yr["uv"] = round(yr.get("uv", 0.0))
                 yr["c"] = sorted(([cid, n, round(v)] for cid, (n, v) in yr["c"].items()), key=lambda x: (-x[2], -x[1], x[0]))
             pl["y"] = dict(sorted(pl["y"].items()))
             map_places.append(pl)
@@ -540,6 +542,8 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
   border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;
   font-size: 0.74rem; color: var(--muted); pointer-events: none; display: flex; gap: 10px; flex-wrap: wrap;
 }}
+.lm-grid {{ display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }}
+@media (max-width: 1000px) {{ .lm-grid {{ grid-template-columns: 1fr; }} }}
 .vtree-node {{ cursor: pointer; }}
 .vtree-node text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1e242b; }}
 .vtree-node:hover text {{ fill: #1d4e6b; font-weight: 700; }}
@@ -745,17 +749,37 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
   <!-- TAB: MAP OF LEDGER ORIGINS -->
   <div id="tab-map" class="panel">
     <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
-      <strong>Where Britain's imports came from, 1809–1860.</strong> Each circle is a country or place the customs ledgers (CUST 4) enter goods under.
-      Click a circle to see the commodities entered from it in each year. {map_stats["placed"]:,} of {map_stats["lines"]:,} ledger lines
-      ({(100 * map_stats["placed"] / map_stats["lines"]) if map_stats["lines"] else 0:.0f}%) are on the map; the rest are entered under origins not yet linked to a place.
+      <strong>Where Britain's imports came from, and what they were, 1809–1860.</strong>
+      The map shows the countries and places the customs ledgers (CUST 4) enter goods under; the treemap shows the commodities, grouped by sector.
+      The two are linked: click a place to see what came from it, or click a commodity to see where it came from.
+      {map_stats["placed"]:,} of {map_stats["lines"]:,} ledger lines ({(100 * map_stats["placed"] / map_stats["lines"]) if map_stats["lines"] else 0:.0f}%) are on the map.
       The ledgers were read by a language model, and the links to places and commodities are not yet reviewed by hand. The base map shows present-day borders.
     </div>
-    <div class="controls" style="align-items:center">
-      <label for="map-year" style="font-size:0.88rem"><strong>Year:</strong></label>
-      <select id="map-year" onchange="drawMap()"></select>
-      <span id="map-note" style="font-size:0.85rem;color:var(--muted)"></span>
+    <div class="controls" style="align-items:center;flex-wrap:wrap">
+      <label for="map-year" style="font-size:0.88rem"><strong>Year</strong></label>
+      <select id="map-year" onchange="mapState.year = this.value; drawLinked()"></select>
+      <label for="map-measure" style="font-size:0.88rem"><strong>Size by</strong></label>
+      <select id="map-measure" onchange="mapState.measure = this.value; drawLinked()">
+        <option value="v">Value (£)</option>
+        <option value="n">Ledger lines</option>
+      </select>
+      <span id="map-selection" style="font-size:0.88rem"></span>
     </div>
-    <div id="map" style="height:620px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
+    <div id="map-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
+    <div class="lm-grid">
+      <div id="map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
+      <div>
+        <div id="tm-title" style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px"></div>
+        <div id="tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden"></div>
+        <div id="tm-legend" style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.76rem;color:var(--muted);margin:6px 0 0 2px"></div>
+      </div>
+    </div>
+    <div id="lm-tip" style="position:fixed;display:none;pointer-events:none;z-index:2000;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.18);padding:6px 9px;font-size:0.8rem;max-width:300px"></div>
+    <h3 id="lm-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
+    <table>
+      <thead id="lm-thead"></thead>
+      <tbody id="lm-tbody"></tbody>
+    </table>
   </div>
 
   <!-- TAB: CUST 4 LEDGERS (LAYER 2) -->
@@ -1799,8 +1823,17 @@ function switchTab(name, btn) {{
   if (name === 'map') openMap();
 }}
 
-// ---- Map of ledger origins (Leaflet is loaded only when the tab is first opened) ----
+// ---- Linked map and treemap of ledger origins (Leaflet is loaded only when the tab is first opened) ----
 let MAPDATA = null, LMAP = null, MAPLAYER = null;
+const mapState = {{year: '', measure: 'v', place: null, concept: null}};
+// One fixed hue per sector (never re-assigned when a filter changes); neutral greys for the two residual groups.
+const SECTOR_HUE = {{
+  'htc:sec_minerals_metals_manufactures': '#2a78d6', 'htc:sec_food_and_drink': '#eb6834',
+  'htc:sec_fibres_textiles': '#1baf7a', 'htc:sec_botanicals_dyes_chemicals': '#eda100',
+  'htc:sec_hides_skins_tanning': '#e87ba4', 'htc:sec_forestry_timber': '#008300',
+  'htc:sec_oils_fats_waxes': '#6250d6', 'htc:sec_livestock_fodder': '#e34948',
+  'htc:sec_unclassified_residuals': '#7d848c', '_unlinked': '#b9bdc2'}};
+const UNLINKED = '_unlinked';
 function loadOnce(tag, attrs) {{
   return new Promise((resolve, reject) => {{
     const el = document.createElement(tag);
@@ -1817,51 +1850,162 @@ async function openMap() {{
     await loadOnce('script', {{src: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'}});
     MAPDATA = await (await fetch('data/cust4-map.json')).json();
   }} catch (e) {{ note.textContent = 'The map could not be loaded (it needs an internet connection).'; return; }}
+  // start on the year with the most ledger lines: sums across years mix full and part-transcribed ledgers
+  const perYear = {{}};
+  MAPDATA.places.forEach(p => Object.entries(p.y).forEach(([y, d]) => perYear[y] = (perYear[y] || 0) + d.n));
+  mapState.year = Object.keys(perYear).sort((a, b) => perYear[b] - perYear[a])[0];
   const sel = document.getElementById('map-year');
-  sel.innerHTML = '<option value="">All years</option>' + MAPDATA.years.map(y => `<option>${{y}}</option>`).join('');
+  sel.innerHTML = MAPDATA.years.map(y => `<option>${{y}}</option>`).join('') + '<option value="">All years</option>';
+  sel.value = mapState.year;
   LMAP = L.map('map', {{worldCopyJump: true}}).setView([25, -10], 2);
   L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom: 8,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(LMAP);
-  drawMap();
+  window.addEventListener('resize', () => {{ if (document.getElementById('tab-map').classList.contains('active')) drawTreemap(); }});
+  drawLinked();
 }}
-function placeLines(p, year) {{
-  return Object.entries(p.y).filter(([y]) => !year || y === year).reduce((a, [, v]) => a + v.n, 0);
+const lmNum = n => Math.round(n).toLocaleString('en-GB');
+const lmFmt = n => mapState.measure === 'v' ? '£' + lmNum(n) : lmNum(n) + (Math.round(n) === 1 ? ' line' : ' lines');
+function lmYears(p) {{ return Object.entries(p.y).filter(([y]) => !mapState.year || y === mapState.year).map(e => e[1]); }}
+// measure for one place, for one commodity (or all commodities, lines without a commodity included)
+function placeMeasure(p, cid) {{
+  const v = mapState.measure === 'v';
+  let t = 0;
+  for (const d of lmYears(p)) {{
+    if (cid === UNLINKED) t += v ? d.uv : d.u;
+    else if (cid) {{ const c = d.c.find(c => c[0] === cid); if (c) t += v ? c[2] : c[1]; }}
+    else t += v ? d.c.reduce((a, c) => a + c[2], 0) + d.uv : d.n;
+  }}
+  return t;
 }}
-function drawMap() {{
-  const year = document.getElementById('map-year').value;
+// commodity totals for one place, or for all places
+function commodityTotals(place) {{
+  const v = mapState.measure === 'v', tot = new Map();
+  for (const p of (place ? [place] : MAPDATA.places)) for (const d of lmYears(p)) {{
+    for (const c of d.c) tot.set(c[0], (tot.get(c[0]) || 0) + (v ? c[2] : c[1]));
+    const u = v ? d.uv : d.u;
+    if (u) tot.set(UNLINKED, (tot.get(UNLINKED) || 0) + u);
+  }}
+  return tot;
+}}
+const lmLabel = cid => cid === UNLINKED ? 'Headings not yet linked to a commodity' : ((BY_ID[cid] || {{}}).l || cid);
+const lmSector = cid => cid === UNLINKED ? [UNLINKED, 'Not yet linked to a commodity'] : [(BY_ID[cid] || {{}}).sec || UNLINKED, (BY_ID[cid] || {{}}).secl || 'Other'];
+function lmTip(ev, html) {{
+  const t = document.getElementById('lm-tip');
+  if (!html) {{ t.style.display = 'none'; return; }}
+  t.innerHTML = html; t.style.display = 'block';
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.min(ev.clientX + 14, window.innerWidth - w - 8) + 'px';
+  t.style.top = (ev.clientY + 16 + h > window.innerHeight ? ev.clientY - h - 10 : ev.clientY + 16) + 'px';
+}}
+function drawLinked() {{
+  const st = mapState, yr = st.year || 'all years transcribed';
+  const chip = (label, clear) => `<span style="display:inline-block;background:var(--accent-soft);border:1px solid var(--border);border-radius:12px;padding:1px 4px 1px 9px;margin-left:6px">${{label}} <button onclick="${{clear}}" title="Clear" style="border:0;background:none;cursor:pointer;color:var(--accent);font-weight:700">×</button></span>`;
+  document.getElementById('map-selection').innerHTML =
+    (st.place ? chip('Place: <strong>' + esc(st.place.l) + '</strong>', 'mapState.place=null;drawLinked()') : '')
+    + (st.concept ? chip('Commodity: <strong>' + esc(lmLabel(st.concept)) + '</strong>', 'mapState.concept=null;drawLinked()') : '');
+  document.getElementById('map-note').textContent =
+    (st.measure === 'v' ? (st.year === '1860' ? 'Values in 1860 are real (declared) values; other years are official values at fixed historic rates. '
+        : st.year ? 'Values are official values, at fixed historic rates, not market prices. '
+        : 'All years: the sum of the years transcribed so far, some only in part; official values, except real values in 1860. ') : '')
+    + 'Circle area and box area follow the chosen measure.';
+  drawMapCircles(); drawTreemap(); drawLinkedTable();
+}}
+function drawMapCircles() {{
+  const st = mapState;
   if (MAPLAYER) MAPLAYER.remove();
   MAPLAYER = L.layerGroup().addTo(LMAP);
-  let shown = 0;
-  MAPDATA.places.map(p => [p, placeLines(p, year)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).forEach(([p, n]) => {{
-    shown++;
-    L.circleMarker([p.lat, p.lon], {{radius: 4 + Math.sqrt(n) * (year ? 0.9 : 0.45), color: '#1d4e6b', weight: 1, fillColor: '#b58d3d', fillOpacity: 0.6}})
-      .bindTooltip(`${{esc(p.l)}} (${{n.toLocaleString('en-GB')}} lines)`)
-      .bindPopup(() => placePopup(p, year || Object.keys(p.y)[0]), {{maxWidth: 440, minWidth: 320, autoPanPaddingTopLeft: [56, 12], autoPanPaddingBottomRight: [12, 12]}})
+  const rows = MAPDATA.places.map(p => [p, placeMeasure(p, st.concept)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  const max = rows.length ? rows[0][1] : 1;
+  const hue = st.concept ? SECTOR_HUE[lmSector(st.concept)[0]] : '#b58d3d';
+  rows.forEach(([p, n]) => {{
+    const chosen = st.place === p;
+    L.circleMarker([p.lat, p.lon], {{radius: 3 + 27 * Math.sqrt(n / max), color: chosen ? '#111' : '#fff', weight: chosen ? 2.5 : 1,
+        fillColor: hue, fillOpacity: st.place && !chosen ? 0.35 : 0.75}})
+      .bindTooltip(`<strong>${{lmFmt(n)}}</strong><br>${{esc(p.l)}}` + (st.concept ? `<br><span style="color:#666">${{esc(lmLabel(st.concept))}}</span>` : ''))
+      .on('click', () => {{ st.place = chosen ? null : p; drawLinked(); }})
       .addTo(MAPLAYER);
   }});
-  document.getElementById('map-note').textContent = `${{shown}} places` + (year ? ` in ${{year}}` : ' in all years')
-    + '. Circle size follows the number of ledger lines.';
 }}
-function placePopup(p, year) {{
-  const box = document.createElement('div');
-  const draw = y => {{
-    const d = p.y[y];
-    const num = n => n.toLocaleString('en-GB');
-    box.innerHTML = `<div style="font-family:Georgia,serif;font-size:1.05rem;color:#1d4e6b"><strong>${{esc(p.l)}}</strong></div>`
-      + `<div style="font-size:0.78rem;color:#666;margin-bottom:6px">In the ledgers as: ${{p.names.map(esc).join('; ')}}`
-      + ({{minted: '<br>A place defined by this project; Wikidata has no fitting entry.', seat: '<br>Shown at its capital or principal port.'}}[p.src] || '') + '</div>'
-
-      + `<div style="margin-bottom:6px">${{Object.keys(p.y).map(k => `<button data-y="${{k}}" style="margin:0 3px 3px 0;padding:2px 6px;border:1px solid #c9c1b0;border-radius:4px;cursor:pointer;background:${{k === y ? '#1d4e6b' : '#fff'}};color:${{k === y ? '#fff' : '#333'}}">${{k}}</button>`).join('')}}</div>`
-      + `<div style="font-size:0.8rem;margin-bottom:4px"><strong>${{y}}:</strong> ${{num(d.n)}} ledger lines, ${{num(d.c.length)}} commodities`
-      + (d.u ? `; ${{num(d.u)}} lines under headings not yet linked to a commodity` : '') + '</div>'
-      + `<div style="max-height:260px;overflow-y:auto"><table style="font-size:0.8rem;width:100%"><thead><tr><th>Commodity</th><th style="text-align:right">Lines</th><th style="text-align:right">${{y === '1860' ? 'Real value' : 'Official value'}} (£)</th></tr></thead><tbody>`
-      + d.c.map(c => `<tr><td style="padding:3px 6px"><a href="#" data-c="${{c[0]}}">${{esc((BY_ID[c[0]] || {{}}).l || c[0])}}</a></td><td style="padding:3px 6px;text-align:right">${{c[1]}}</td><td style="padding:3px 6px;text-align:right">${{c[2] ? num(c[2]) : ''}}</td></tr>`).join('')
-      + '</tbody></table></div>';
-    box.querySelectorAll('button[data-y]').forEach(b => b.onclick = ev => {{ ev.stopPropagation(); draw(b.dataset.y); }});
-    box.querySelectorAll('a[data-c]').forEach(a => a.onclick = ev => {{ ev.preventDefault(); jumpToConcept(a.dataset.c); }});
+// Squarified treemap (Bruls, Huizing and van Wijk): items [{{v, ...}}] sorted by v descending, laid into x,y,w,h
+function squarify(items, x, y, w, h) {{
+  const total = items.reduce((a, i) => a + i.v, 0), out = [];
+  if (!total || w <= 0 || h <= 0) return out;
+  const scale = w * h / total;
+  let rest = items.map(i => ({{item: i, a: i.v * scale}})), row = [];
+  const worst = (r, side) => {{ const s = r.reduce((a, i) => a + i.a, 0), mx = Math.max(...r.map(i => i.a)), mn = Math.min(...r.map(i => i.a));
+    return Math.max(side * side * mx / (s * s), s * s / (side * side * mn)); }};
+  const flush = () => {{
+    const s = row.reduce((a, i) => a + i.a, 0);
+    if (w >= h) {{ const cw = s / h; let cy = y; row.forEach(i => {{ out.push({{...i.item, x, y: cy, w: cw, h: i.a / cw}}); cy += i.a / cw; }}); x += cw; w -= cw; }}
+    else {{ const ch = s / w; let cx = x; row.forEach(i => {{ out.push({{...i.item, x: cx, y, w: i.a / ch, h: ch}}); cx += i.a / ch; }}); y += ch; h -= ch; }}
+    row = [];
   }};
-  draw(year);
-  return box;
+  while (rest.length) {{
+    const side = Math.min(w, h), next = rest[0];
+    if (!row.length || worst(row.concat([next]), side) <= worst(row, side)) {{ row.push(next); rest.shift(); }}
+    else flush();
+  }}
+  if (row.length) flush();
+  return out;
+}}
+function drawTreemap() {{
+  const st = mapState, box = document.getElementById('tm');
+  const tot = commodityTotals(st.place), grand = [...tot.values()].reduce((a, b) => a + b, 0);
+  document.getElementById('tm-title').textContent = (st.place ? 'Commodities from ' + st.place.l : 'Commodities from all places')
+    + ', ' + (st.year || 'all years') + (grand ? ' — ' + lmFmt(grand) : '');
+  box.innerHTML = '';
+  if (!grand) {{ box.innerHTML = '<div style="padding:16px;color:var(--muted)">Nothing entered for this selection.</div>'; return; }}
+  const sectors = new Map();
+  for (const [cid, v] of tot) {{ if (v <= 0) continue; const [sid, sl] = lmSector(cid);
+    if (!sectors.has(sid)) sectors.set(sid, {{id: sid, label: sl, v: 0, kids: []}});
+    const s = sectors.get(sid); s.v += v; s.kids.push({{cid, v}}); }}
+  const W = box.clientWidth, H = box.clientHeight, GAP = 2, HEAD = 15;
+  const secList = [...sectors.values()].sort((a, b) => b.v - a.v);
+  for (const s of squarify(secList, 0, 0, W, H)) {{
+    const hue = SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED];
+    const head = s.w > 70 && s.h > 44 ? HEAD : 0;
+    if (head) {{ const hd = document.createElement('div');
+      hd.style.cssText = `position:absolute;left:${{s.x + GAP}}px;top:${{s.y + GAP}}px;width:${{s.w - 2 * GAP}}px;height:${{head - 1}}px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10.5px;line-height:${{head - 1}}px;font-weight:700;color:#1e242b;border-top:3px solid ${{hue}};box-sizing:border-box;padding-left:2px`;
+      hd.textContent = s.label; box.appendChild(hd); }}
+    const kids = s.kids.sort((a, b) => b.v - a.v);
+    for (const k of squarify(kids, s.x + GAP, s.y + GAP + head, s.w - 2 * GAP, s.h - 2 * GAP - head)) {{
+      const w = k.w - 1, h = k.h - 1; if (w < 1 || h < 1) continue;
+      const cell = document.createElement('div'), chosen = st.concept === k.cid;
+      cell.style.cssText = `position:absolute;left:${{k.x}}px;top:${{k.y}}px;width:${{w}}px;height:${{h}}px;box-sizing:border-box;overflow:hidden;cursor:pointer;`
+        + `background:color-mix(in srgb, ${{hue}} ${{st.concept && !chosen ? 18 : 42}}%, #fff);outline:${{chosen ? '2.5px solid #111' : 'none'}};outline-offset:-2px;`
+        + 'font-size:10.5px;line-height:1.2;color:#1e242b;padding:2px 3px';
+      if (w > 46 && h > 15) cell.textContent = lmLabel(k.cid) + (h > 30 ? '\\n' + lmFmt(k.v) : '');
+      cell.style.whiteSpace = 'pre-line';
+      cell.tabIndex = 0;
+      const tip = `<strong>${{lmFmt(k.v)}}</strong> (${{(100 * k.v / grand).toFixed(1)}}%)<br>${{esc(lmLabel(k.cid))}}<br><span style="color:#666">${{esc(s.label)}}</span>`;
+      cell.onpointermove = ev => {{ cell.style.filter = 'brightness(0.93)'; lmTip(ev, tip); }};
+      cell.onpointerleave = () => {{ cell.style.filter = ''; lmTip(null); }};
+      const pick = () => {{ st.concept = chosen ? null : k.cid; lmTip(null); drawLinked(); }};
+      cell.onclick = pick; cell.onkeydown = ev => {{ if (ev.key === 'Enter' || ev.key === ' ') {{ ev.preventDefault(); pick(); }} }};
+      cell.setAttribute('aria-label', lmLabel(k.cid) + ', ' + lmFmt(k.v));
+      box.appendChild(cell);
+    }}
+  }}
+  document.getElementById('tm-legend').innerHTML = secList.map(s =>
+    `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:color-mix(in srgb, ${{SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED]}} 42%, #fff);border-top:3px solid ${{SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED]}};box-sizing:border-box"></span>${{esc(s.label)}} (${{(100 * s.v / grand).toFixed(0)}}%)</span>`).join('');
+}}
+// The same figures as a table: places for a chosen commodity, otherwise commodities for the chosen place
+function drawLinkedTable() {{
+  const st = mapState, right = v => `<td style="text-align:right">${{v}}</td>`;
+  let rows, first, title;
+  if (st.concept) {{
+    rows = MAPDATA.places.map(p => [esc(p.l), placeMeasure(p, st.concept)]).filter(r => r[1] > 0);
+    first = 'Place'; title = `Where ${{lmLabel(st.concept)}} came from, ${{st.year || 'all years'}}`;
+  }} else {{
+    rows = [...commodityTotals(st.place)].map(([cid, v]) => [cid === UNLINKED ? esc(lmLabel(cid))
+      : `<span class="badge b-comb" style="cursor:pointer" onclick="jumpToConcept('${{cid}}')">${{cid}}</span> ${{esc(lmLabel(cid))}}`, v]).filter(r => r[1] > 0);
+    first = 'Commodity'; title = `Commodities from ${{st.place ? st.place.l : 'all places'}}, ${{st.year || 'all years'}}`;
+  }}
+  rows.sort((a, b) => b[1] - a[1]);
+  const total = rows.reduce((a, r) => a + r[1], 0);
+  document.getElementById('lm-table-title').textContent = title + (rows.length > 40 ? ` (largest 40 of ${{lmNum(rows.length)}})` : '');
+  document.getElementById('lm-thead').innerHTML = `<tr><th>${{first}}</th><th style="text-align:right">${{st.measure === 'v' ? 'Value (£)' : 'Ledger lines'}}</th><th style="text-align:right">Share</th></tr>`;
+  document.getElementById('lm-tbody').innerHTML = rows.slice(0, 40).map(r => `<tr><td>${{r[0]}}</td>` + right(lmNum(r[1])) + right((100 * r[1] / total).toFixed(1) + '%') + '</tr>').join('');
 }}
 
 function renderLedgers() {{
