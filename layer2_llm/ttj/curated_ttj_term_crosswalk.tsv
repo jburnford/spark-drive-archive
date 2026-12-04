@@ -1,5 +1,5 @@
 kind	term	action	relation	concept_id	concept_label	rationale
-form	deals	map	narrower	htc:0432	Timber Deals and Deal ends	Deals are sawn softwood planks of standard Baltic and North American sizes, the staple of the British timber trade. The CUST 4 crosswalk files deals under Timber Deals and Deal ends, so this follows it for agreement between sources.
+form	deals	map	exact	htc:0033	Deals	Deals are sawn softwood planks of standard Baltic and North American sizes, the staple of the British timber trade. The vocabulary has a concept for deals alone; the combined 'Timber Deals and Deal ends' is a different customs line (in CUST 4 for 1819 to 1835 the two carry different figures for the same origin and destination).
 form	battens	map	exact	htc:0131	Battens	Battens are sawn softwood pieces narrower than deals. Same goods as the general Battens concept, as in the CUST 4 crosswalk.
 form	pit props	map	exact	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	Pit props are short round or hewn lengths of timber used to support the roofs of coal mines. The vocabulary has a concept for pit props or pit wood.
 form	boards	map	narrower	htc:0004	Planks and Boards	Boards are thin sawn timber; the vocabulary concept groups planks and boards together.
@@ -12,7 +12,7 @@ form	sleepers	map	exact	htc:0747	Sleepers	Sleepers are the wooden cross-ties lai
 form	wood	map	exact	htc:1864	Wood and Timber Rough Hewn Sawn or Split	A generic word for unmanufactured wood, mapped to the general concept for rough, hewn, sawn or split wood and timber.
 form	lathwood	map	exact	htc:0298	Lathwood	Lathwood is split wood (often Baltic) for making laths. The general Lathwood concept is used because the term gives no length class.
 form	lumber	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	A generic North American word for sawn timber, mapped to the general wood and timber concept, of which sawn lumber is part.
-form	deal ends	map	narrower	htc:0432	Timber Deals and Deal ends	Deal ends are short lengths cut from deals. The CUST 4 crosswalk files deal ends under Timber Deals and Deal ends, so this follows it.
+form	deal ends	map	exact	htc:0067	Deal Ends	Deal ends are short lengths cut from deals. The vocabulary has a concept for deal ends alone; the combined 'Timber Deals and Deal ends' is a different customs line (in CUST 4 for 1821 to 1834 the two carry different figures for the same origin and destination).
 form	laths	map	exact	htc:0333	Laths	Laths are thin narrow strips of wood used under plaster or for slating. Same goods as the Laths concept.
 form	hoops	map	exact	htc:1271	Wood and Timber Hoops	Wooden hoops for binding casks; the CUST 4 crosswalk uses this concept.
 form	logs	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	A generic word for unsquared trunks of any wood, mapped to the general wood and timber concept, of which logs are part.
@@ -76,13 +76,13 @@ species	hardwood	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	
 species	lignum vitae	map	exact	htc:1132	Lignum Vitae	Lignum vitae, a very hard tropical wood for pulley sheaves and bearings; the CUST 4 crosswalk uses this concept.
 species	beech	map	broader	htc:2013	Timber Beech Quarters	Beech as timber. The vocabulary's only beech concept is Timber Beech Quarters, which the term includes but exceeds.
 species	waney pine	map	narrower	htc:1022	Timber Pine	Waney pine is Canadian pine timber hewn with rounded (waney) edges, a kind of pine timber.
-species	lancewood	map	broader	htc:2037	Lancewood Spars	Lancewood, a tough elastic West Indian wood imported mainly as spars for shafts; the vocabulary has only Lancewood Spars.
+species	lancewood	map	exact	htc:doc_lancewood	Lancewood	Lancewood, a tough elastic West Indian and Guiana wood used for shafts. The dictionary concept is the wood itself; the customs concept 'Lancewood Spars' is only one form of it.
 species	satinwood	new_concept_needed				Satinwood, a lustrous yellow cabinet wood from the West and East Indies; the vocabulary has no concept for it.
 species	logwood	map	exact	htc:0096	Dye Woods Logwood	Logwood, the Central American dye wood; the CUST 4 crosswalk uses this concept.
 species	rosewood	map	exact	htc:1205	Wood and Timber Hardwoods Rosewood	Rosewood, a dark ornamental cabinet wood; the CUST 4 crosswalk uses this concept.
 species	yellow pine	map	narrower	htc:1022	Timber Pine	Yellow pine (Canadian white pine or American southern pine, depending on use) is a kind of pine timber.
 species	fustic	map	exact	htc:0203	Wood and Timber Dye Woods Fustic	Fustic, a yellow dye wood; the CUST 4 crosswalk uses this concept.
-species	jarrah	new_concept_needed				Jarrah, a durable Western Australian eucalypt used for paving and piles; the vocabulary has no concept for it.
-species	greenheart	new_concept_needed				Greenheart, a very durable Guiana hardwood used for dock and ship work; the vocabulary has no concept for it.
+species	jarrah	map	exact	htc:doc_jarrah	Jarrah	Jarrah, a durable Western Australian eucalypt used for paving and piles. The customs ledgers do not enumerate it; the concept comes from the commercial dictionaries (Simmonds 1892).
+species	greenheart	map	exact	htc:doc_greenheart	Greenheart	Greenheart, a very durable Guiana hardwood used for dock and ship work. The customs ledgers do not enumerate it; the concept comes from the commercial dictionaries (Simmonds 1892).
 species	sapanwood	map	exact	htc:0633	Wood and Timber Dye Woods Sapan Wood	Sapanwood, an East Indian red dye wood. Same goods as the Sapan Wood dye wood concept.
 species	snakewood	new_concept_needed				Snakewood (letterwood), a mottled South American ornamental wood; the vocabulary has no concept for it.

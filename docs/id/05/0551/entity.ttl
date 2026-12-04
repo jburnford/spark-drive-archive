@@ -9,6 +9,7 @@
     skos:broadMatch <http://vocab.getty.edu/aat/300068625>, <http://www.wikidata.org/entity/Q7837705> ;
     skos:broader <id/grp/grp_cooperage_ship_timber/#concept> ;
     skos:definition "a wooden pin or plug, employed where metal bolts would be injurious, as in ship-building, for securing planks to the timbers. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 401]"@en ;
+    skos:editorialNote "Curated link (same commodity as htc:0648 Wood and Timber Treenails): Both headings name treenails, the wooden pins that fasten ship planking. They never occur in the same source and year, so the figures cannot be set against each other; the link rests on the wording."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0551" ;
     skos:prefLabel "Treenails"@en ;
@@ -25,6 +26,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "65"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "sawn_hewn" ;
+    <ontology/sameCommodityAs/#resource> <id/06/0648/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_63_Cork_and_Wood_Manufactures" ;
     <ontology/substanceHead/#resource> "Treenails" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

@@ -573,7 +573,7 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "dcterms:created": {
-        "@value": "2026-12-03",
+        "@value": "2026-12-04",
         "@type": "xsd:date"
       },
       "owl:versionInfo": "7.0",
@@ -12940,6 +12940,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_24_Cork_and_Wood",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0260 Timber White Pine): Both are white pine timber in tons in the Canadian export tables. In the five years where both headings occur (1837 to 1840, 1871) they never share an origin and destination (none of 24 cells): one commodity entered under two wordings.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1837,
       "oe:lastAttested/#resource": 1872,
       "prov:hadPrimarySource": [
@@ -12950,6 +12956,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:02/0260/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -16575,6 +16586,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:12/1274/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -22371,6 +22387,12 @@
         "@value": "the *Pinus resinosa* of North America. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 499]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0470 Timber Red Pine): Both are red pine timber in tons in the Canadian export tables. In 1837 to 1840 the two headings stand in the same table for the same port and never for the same destination (none of 9 origin and destination cells is shared): one commodity entered under two wordings.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n499"
@@ -22386,6 +22408,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:04/0470/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -25066,6 +25093,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0082/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -38324,6 +38356,11 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:02/0218/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q287"
@@ -43026,6 +43063,12 @@
         "@value": "a wooden pin or plug, employed where metal bolts would be injurious, as in ship-building, for securing planks to the timbers. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 401]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0648 Wood and Timber Treenails): Both headings name treenails, the wooden pins that fasten ship planking. They never occur in the same source and year, so the figures cannot be set against each other; the link rests on the wording.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n401"
@@ -43036,6 +43079,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:06/0648/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -48710,6 +48758,11 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:05/0551/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q287"
@@ -53300,6 +53353,12 @@
         "@value": "Historical cooperage heading (Quebec/Maritime timber trade, measured in pieces): wooden barrel hoops, not iron hoops.",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:1271 Wood and Timber Hoops): Both are wooden cask hoops. In the Canadian export tables for 1837 to 1840 the two headings occur together and never for the same destination (none of 8 cells is shared): one commodity entered under two wordings.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n207"
@@ -53310,6 +53369,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:12/1271/#concept"
         }
       ],
       "skos:relatedMatch": [
@@ -83051,6 +83115,11 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0727/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q287"
@@ -83226,6 +83295,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_24_Cork_and_Wood",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0133 Timber Walnut): Both headings name walnut wood. They never occur in the same source and year, so the figures cannot be set against each other; the link rests on the wording.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1844,
       "oe:lastAttested/#resource": 1871,
       "prov:hadPrimarySource": [
@@ -83237,6 +83312,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:01/0133/#concept"
         }
       ],
       "skos:broadMatch": [

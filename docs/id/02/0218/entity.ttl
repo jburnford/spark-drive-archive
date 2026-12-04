@@ -9,6 +9,7 @@
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_8421>, <http://vocab.getty.edu/aat/300011914>, <http://www.wikidata.org/entity/Q287>, <http://zbw.eu/stw/descriptor/14150-4> ;
     skos:broader <id/sub/sub_hewn_round_wd_q287/#concept> ;
     skos:definition "the *Pinus resinosa* of North America. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 499]"@en ;
+    skos:editorialNote "Curated link (same commodity as htc:0470 Timber Red Pine): Both are red pine timber in tons in the Canadian export tables. In 1837 to 1840 the two headings stand in the same table for the same port and never for the same destination (none of 9 origin and destination cells is shared): one commodity entered under two wordings."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0218" ;
     skos:prefLabel "Red Pine"@en ;
@@ -26,6 +27,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "166"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/04/0470/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_24_Cork_and_Wood" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q2045958> ;
     <ontology/substanceHead/#resource> "Red Pine" ;
