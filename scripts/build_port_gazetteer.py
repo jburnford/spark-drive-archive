@@ -15,6 +15,10 @@ Sources (sibling repositories, read-only):
                                   voyages, embarkations and disembarkations it records there (1590s-1860s), read
                                   from ports/enslaved_org_ports.tsv (scripts/extract_enslaved_ports.py). Its points
                                   are deliberate geocodes of the port, so they are used like the timber project's.
+  Canadian trade tables           the customs ports of Ontario and Quebec named in the hand-transcribed Canadian
+                                  trade tables, 1763-1883 (places_grounding.jsonl), with the years they appear.
+                                  They are ports of entry, so some are inland or border posts, not harbours.
+                                  The Wikidata link made for that data is kept.
 
 Output: ports/port_gazetteer.tsv, ports/port_review_queue.tsv, ports/PORT_GAZETTEER_REPORT.md
 
@@ -70,7 +74,7 @@ def load_sources():
     ports = {}
 
     def get(key, name):
-        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "name": name, "ttj": None, "cliwoc": None, "enslaved": None})
+        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "name": name, "ttj": None, "cliwoc": None, "enslaved": None, "canada": None})
 
     graph = json.loads((TTJ_ROOT / "kg" / "timber_kg.json").read_text(encoding="utf-8"))
     for n in graph["nodes"]:
@@ -124,6 +128,35 @@ def load_sources():
                 if r["lat"] and e["lat"] is None:
                     e["lat"], e["lon"] = float(r["lat"]), float(r["lon"])
                 p["enslaved"] = e
+    # Canadian customs ports of the hand-transcribed trade tables, already linked there (places_grounding.jsonl).
+    con = duckdb.connect()
+    canada = []
+    with open(ROOT / "human_trade" / "layer1_human" / "grounding" / "places_grounding.jsonl", encoding="utf-8") as fh:
+        for line in fh:
+            d = json.loads(line)
+            if d.get("province") and d.get("status") != "aggregate_category" and not d["name_as_printed"].startswith("Other "):
+                canada.append(d)
+    qids = sorted({d["qid"] for d in canada if d.get("qid")})
+    wd = {q: {"qid": q, "label": l, "desc": de or "", "sitelinks": int(sl or 0), "lat": la, "lon": lo}
+          for q, l, de, sl, la, lo in con.execute(
+              f"SELECT qid, label_en, description_en, sitelinks, lat, lon FROM '{WD_SLIM_GLOB}' "
+              f"WHERE qid IN ({','.join(repr(q) for q in qids)})").fetchall()} if qids else {}
+    for d in canada:
+        name = d["name_as_printed"]
+        bare = norm(name[:-len(d["province"])])
+        e = wd.get(d.get("qid"))
+        # the same port under its bare name in another source (Quebec, Montreal), if that source puts it nearby
+        other = ports.get(bare)
+        o = other and next((x for x in (other["ttj"], other["enslaved"], other["cliwoc"]) if x and x["lat"] is not None), None)
+        same = o and e and e["lat"] is not None and km(o["lat"], o["lon"], e["lat"], e["lon"]) <= TTJ_KM
+        p = get(bare if same else norm(name), name)
+        p["names"][name] += d["total_rows"]
+        c = p["canada"] or {"rows": 0, "first": d["year_span"][0], "last": d["year_span"][1], "entry": None}
+        c["rows"] += d["total_rows"]
+        c["first"], c["last"] = min(c["first"], d["year_span"][0]), max(c["last"], d["year_span"][1])
+        if e and e["lat"] is not None:
+            c["entry"] = e
+        p["canada"] = c
     # Dated attestation: every logbook day carries its voyage's two end ports and a year.
     con = duckdb.connect()
     q = f"""select port, Year, Nationality, count(*) from (
@@ -188,7 +221,7 @@ def main():
     rows, queue = [], []
     for key in sorted(ports):
         p = ports[key]
-        t, c, en = p["ttj"], p["cliwoc"], p["enslaved"]
+        t, c, en, ca = p["ttj"], p["cliwoc"], p["enslaved"], p["canada"]
         src_pt = (t["lat"], t["lon"], "timber_trades_journal", TTJ_KM) if t and t["lat"] is not None else \
                  (en["lat"], en["lon"], "enslaved_org", TTJ_KM) if en and en["lat"] is not None else \
                  (c["lat"], c["lon"], "cliwoc_logbooks", CLIWOC_KM) if c and c["lat"] is not None else None
@@ -219,6 +252,8 @@ def main():
                 if close:
                     link = sorted(close, key=lambda e: (-e["sitelinks"], e["qid"]))[0]
                     basis = "settlement_at_the_point"
+        if not link and not cur and ca and ca["entry"]:
+            link, basis = ca["entry"], "layer1_trade_place"   # the link made for the hand-transcribed trade tables
         if link and src_pt:
             dist = f"{km(src_pt[0], src_pt[1], link['lat'], link['lon']):.0f}"
         # the point shown: the timber project's own, else the linked entry's. A logbook position is never shown.
@@ -237,7 +272,8 @@ def main():
             "lat": f"{lat:.4f}" if lat != "" else "", "lon": f"{lon:.4f}" if lon != "" else "", "coord_source": coord,
             "wikidata_qid": link["qid"] if link else "", "wd_label": link["label"] if link else "",
             "wd_description": link["desc"] if link else "", "link_basis": basis, "km_from_source_point": dist,
-            "sources": " ".join(s for s, x in (("timber_trades_journal", t), ("cliwoc_logbooks", c), ("enslaved_org", en)) if x),
+            "sources": " ".join(s for s, x in (("timber_trades_journal", t), ("cliwoc_logbooks", c), ("enslaved_org", en),
+                                                    ("canadian_trade_tables", ca)) if x),
             "ttj_shipments_out": t["out"] if t else "", "ttj_shipments_in": t["in"] if t else "",
             "cliwoc_mentions": c["mentions"] if c else "",
             "cliwoc_first_year": min(c["years"]) if c and c.get("years") else "",
@@ -248,11 +284,14 @@ def main():
             "enslaved_org_shipping_events": en["events"] if en else "",
             "enslaved_org_first_year": (en["first"] or "") if en else "",
             "enslaved_org_last_year": (en["last"] or "") if en else "",
+            "canada_table_rows": ca["rows"] if ca else "",
+            "canada_first_year": ca["first"] if ca else "",
+            "canada_last_year": ca["last"] if ca else "",
             "names_as_recorded": " | ".join(sorted(p["names"])),
         }
         rows.append(row)
         if not link:
-            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0) + (en["events"] if en else 0)
+            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0) + (en["events"] if en else 0) + (ca["rows"] if ca else 0)
             why = ("no entry of that name" if not pool else "an entry of that name exists but not near the source's point"
                    if src_pt else "several entries of that name and no point to choose by")
             queue.append((weight, name, row["sources"], row["lat"], row["lon"], why,
@@ -276,6 +315,7 @@ def main():
     cli = [r for r in rows if "cliwoc" in r["sources"]]
     both = [r for r in rows if "timber" in r["sources"] and "cliwoc" in r["sources"]]
     ensl = [r for r in rows if "enslaved_org" in r["sources"]]
+    cana = [r for r in rows if "canadian_trade_tables" in r["sources"]]
     linked = [r for r in rows if r["wikidata_qid"]]
     basis = defaultdict(int)
     for r in rows:
@@ -288,7 +328,8 @@ def main():
         f"{sum(1 for r in rows if r['lat']):,} have a point.", "",
         "| Source | Ports | Linked to Wikidata | With a point |", "|---|---|---|---|",
     ]
-    for label, grp in (("Timber Trades Journal", ttj), ("CLIWOC logbooks", cli), ("Enslaved.org", ensl)):
+    for label, grp in (("Timber Trades Journal", ttj), ("CLIWOC logbooks", cli), ("Enslaved.org", ensl),
+                       ("Canadian trade tables", cana)):
         rep.append(f"| {label} | {len(grp):,} | {sum(1 for r in grp if r['wikidata_qid']):,} | {sum(1 for r in grp if r['lat']):,} |")
     dated = [r for r in cli if r["cliwoc_first_year"]]
     rep += ["", f"{len(dated):,} of the {len(cli):,} logbook ports carry dates of use: the first and last year a logbook "
