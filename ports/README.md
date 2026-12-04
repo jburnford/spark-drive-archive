@@ -8,6 +8,7 @@ to Wikidata. Built by `scripts/build_port_gazetteer.py`.
 | *Timber Trades Journal* import lists ([timber-data](https://github.com/jburnford/timber-data)) | 1874–1900 | Ports of loading and British and Irish ports of arrival, geocoded in that project. |
 | CLIWOC ship logbooks ([CLIWOC_work](https://github.com/jburnford/CLIWOC_work)) | 1750–1850 | Ports, anchorages, islands and coasts named in Dutch, British, Spanish and French logbooks. Names with at least 20 mentions are taken. |
 | [Enslaved.org](https://enslaved.org) linked open data (Enslaved: Peoples of the Historical Slave Trade, Michigan State University, Matrix) | 1590s–1860s | Places it types as ports, with the number and the first and last year of the voyages, embarkations and disembarkations recorded there. Only places and counts are taken; nothing about any person. |
+| Canadian trade tables (this project's hand-transcribed data) | 1763–1883 | The customs ports of Ontario and Quebec named in the Canadian export and trade tables, with the years they appear and the Wikidata link already made for that data. They are ports of entry, so some are lake, river or border posts and not sea harbours. |
 
 The logbooks are a record of where ships went, chiefly naval and East India Company ships. They are used here
 as dated evidence that a port was in use, not as a record of trade and not as a source of coordinates. For each
