@@ -1,0 +1,19 @@
+# Which transcribed collections enter the archive layer. Every collection in the input needs a row.
+collection_id	action	holder	rationale
+2012_kew_garden_archives	include	Royal Botanic Gardens, Kew	Miscellaneous Reports and related volumes on economic plants, photographed in 2012.
+2019_kew_garden_archive	include	Royal Botanic Gardens, Kew	Kew archive volumes photographed in 2019.
+2012_09_21_canon_114_0921	include	Royal Botanic Gardens, Kew (attribution not confirmed)	An unsorted camera card of September 2012 that the holdings catalogue gives as likely Kew. Included with that doubt on record.
+2022_glasgow_scottish_business_archives	include	University of Glasgow, Scottish Business Archives	Timber merchants' ledgers and business records.
+2026_price_archive_p666	include	Price Brothers Archive (Fonds P-666)	Records of a Quebec timber firm.
+2019_lma_churchill_sims	include	London Metropolitan Archives	Churchill and Sim, London timber brokers.
+2019_reading_peak_frean	include	University of Reading Special Collections	Peek Frean biscuit company records.
+2019_merseyside_maritime_museum	include	Merseyside Maritime Museum Archive	Liverpool trade and dock records.
+2019_liverpool_city_archive	include	Liverpool City Archive	Liverpool trade records.
+2024_banks_papers	include	Sir Joseph Banks Papers	Banks correspondence.
+2016_indian_tanning_bevington_archival_pdfs	include	British Library, India Office Records, and Bevington archives	Indian tanning and the Bevington leather firm.
+2019_tna_british_national_archives	include	The National Archives (UK)	Miscellaneous TNA documents other than the customs ledgers.
+2018_timber_trades_journal_1873_1883	exclude	British Library	the Timber Trades Journal is already a layer of its own, layer2_llm/ttj; counting its pages here would count the journal twice
+2020_timber_trades_journal_1882_1900	exclude	Timber Trades Journal (shared archive)	the Timber Trades Journal is already a layer of its own, layer2_llm/ttj
+2023_bl_timber_trades_journal_aug_1900	exclude	British Library	the Timber Trades Journal is already a layer of its own, layer2_llm/ttj
+2012_tna_cust5_80_and_trade_imports	exclude	The National Archives (UK)	customs ledgers enter through their own layer, with figures, not as page mentions
+2025_onedrive_files_425_429	exclude	Not identified	the holdings catalogue does not say which archive these files come from; left out until that is known

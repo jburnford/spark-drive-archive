@@ -18,7 +18,12 @@
     "curated_cust4_minted_places.tsv": 2,
     "curated_cust4_origin_crosswalk.tsv": 515,
     "curated_ttj_term_crosswalk.tsv": 87,
-    "curated_port_links.tsv": 330
+    "curated_port_links.tsv": 330,
+    "curated_archive_abbreviations.tsv": 6,
+    "curated_archive_collections.tsv": 17,
+    "curated_archive_goods_crosswalk.tsv": 892,
+    "curated_archive_place_crosswalk.tsv": 0,
+    "curated_archive_qualifiers.tsv": 9
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
@@ -277,6 +282,58 @@
     "layer2_llm/ttj/ttj_terms.tsv": {
       "sha256": "c3071f9c68c557c10b77d1b82cc7f32204a37de2ebc2fbb21caf14633914140a",
       "bytes": 5348
+    },
+    "layer2_llm/archive/ARCHIVE_INGEST_REPORT.md": {
+      "sha256": "94d602c46df1ef0e5fe4ac1036287975e24c44b666d3282d5f2397a1c2f37013",
+      "bytes": 2792
+    },
+    "layer2_llm/archive/README.md": {
+      "sha256": "ec1bcd71262c53d39353b35870d0c6f824e2ac4ca8a1e13e72363f72ab3729c1",
+      "bytes": 3937
+    },
+    "layer2_llm/archive/archive_commodity_places.tsv": {
+      "sha256": "55300e1ea0c63a9d79dc0dce3e53a647fe6dce208031305801f8c1f264cd21c4",
+      "bytes": 1626671
+    },
+    "layer2_llm/archive/archive_commodity_years.tsv": {
+      "sha256": "6e2489b39a9a81c1abd4e04ce4d881fd31345e5bd90883091279c718011d6409",
+      "bytes": 1745322
+    },
+    "layer2_llm/archive/archive_place_review_queue.tsv": {
+      "sha256": "18cbd9cbc004ff02c268e4d0a99a0ad3a4998576fc177a4e2462a7128429e6b4",
+      "bytes": 60229
+    },
+    "layer2_llm/archive/archive_places.tsv": {
+      "sha256": "2f747655e33c97c6e365b7f05e92ae1146af2fc2b065f9e9b465ef3e6a8ed001",
+      "bytes": 35250
+    },
+    "layer2_llm/archive/archive_review_queue.tsv": {
+      "sha256": "37ac980c4b48f74a24ef04615c75902e6b952f3b27420ef0d95acd48f94a9b34",
+      "bytes": 294073
+    },
+    "layer2_llm/archive/archive_terms.tsv": {
+      "sha256": "eb2ce6416cdf4319fee5c046ad3dc019cbed112a48597b41e1683cafdb8cb3aa",
+      "bytes": 226640
+    },
+    "layer2_llm/archive/curated_archive_abbreviations.tsv": {
+      "sha256": "3518f432a44ad029b192ab1166bd7f8c6f780fd9ec1ceae9d5ef2ced1e2db560",
+      "bytes": 516
+    },
+    "layer2_llm/archive/curated_archive_collections.tsv": {
+      "sha256": "44ce14a1c166c1345d28b97d4270df4cd0015920bd5d5cf55aab3c2c4fb5ac9a",
+      "bytes": 2401
+    },
+    "layer2_llm/archive/curated_archive_goods_crosswalk.tsv": {
+      "sha256": "ba3ab6496ee5ac6ad8895d03517e02dacda177f63f86d837a3b0b35468c42d24",
+      "bytes": 118300
+    },
+    "layer2_llm/archive/curated_archive_place_crosswalk.tsv": {
+      "sha256": "44fe4a0f02efd01c125757eddc49d8edca123dc73f0c0b7a653e47cf58f8da15",
+      "bytes": 236
+    },
+    "layer2_llm/archive/curated_archive_qualifiers.tsv": {
+      "sha256": "4a3aea76566be7f3925c2a4ce8ec09f778c28c20bf14670e258aaaa9271c9a34",
+      "bytes": 600
     },
     "ports/PORT_GAZETTEER_REPORT.md": {
       "sha256": "382226fe29558e125b1ff7f27b6dd430670c5a9063b274ded7121507c8f79104",

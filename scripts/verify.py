@@ -129,6 +129,28 @@ def main():
         check(f"timber layer: both ends of every route are ports in the gazetteer ({len(rrows):,})",
               all(r["origin_port_id"] in port_ids and r["arrival_port_id"] in port_ids for r in rrows))
 
+    arch = ROOT / "layer2_llm" / "archive"
+    if (arch / "archive_commodity_years.tsv").exists():
+        import csv
+        ids = {l.split("\t")[0] for l in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")}
+        ids |= {json.loads(l)["concept_id"] for l in open(GROUND / "document_attested_concepts.jsonl", encoding="utf-8") if l.strip()}
+        with open(arch / "archive_commodity_years.tsv", encoding="utf-8", newline="") as fh:
+            arows = list(csv.DictReader(fh, delimiter="\t"))
+        check(f"archive layer: every row is marked llm_extracted and names a concept of the vocabulary ({len(arows):,})",
+              all(r["extraction_layer"] == "llm_extracted" and r["concept_id"] in ids for r in arows))
+        private = {"document_id", "page", "quotation", "archive_reference", "goods_found_in_text"}
+        heads = {}
+        for f in sorted(arch.glob("*.tsv")):
+            with open(f, encoding="utf-8") as fh:
+                heads[f.name] = set(next(l for l in fh if not l.startswith("#")).rstrip("\n").split("\t"))
+        check("archive layer: no published table carries a page, document, reference or quotation column",
+              not any(h & private for h in heads.values()))
+        with open(arch / "curated_archive_collections.tsv", encoding="utf-8") as fh:
+            included = {r["collection_id"] for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")
+                        if r["action"] == "include"}
+        check("archive layer: every row comes from a collection curated as included",
+              all(r["collection_id"] in included for r in arows))
+
     c4 = ROOT / "layer2_llm" / "cust4" / "cust4_observations.tsv.gz"
     if c4.exists():
         import csv
