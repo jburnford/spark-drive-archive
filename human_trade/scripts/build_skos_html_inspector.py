@@ -415,6 +415,68 @@ def main():
             json.dumps({"ports": tports, "forms": forms, "routes": t_routes, "pc": t_pc}, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8")
 
+    # ---- Archive layer: pages naming a commodity, and the places standing near it (written beside the page)
+    ARCH = BASE.parent / "layer2_llm" / "archive"
+    arch_stats = {"pages": 0, "collections": 0, "places": 0}
+    if (ARCH / "archive_commodity_years.tsv").exists():
+        dec = lambda y: (int(y) // 10 * 10) if y else 0          # 0 = undated
+        with open(ARCH / "archive_places.tsv", encoding="utf-8", newline="") as fh:
+            pinfo = {}
+            for r in csv.DictReader(fh, delimiter="\t"):
+                if r["lat"] and r["place_id"] not in pinfo:
+                    pinfo[r["place_id"]] = {"l": r["place_label"], "lat": float(r["lat"]), "lon": float(r["lon"]), "q": r["wikidata_qid"]}
+        a_colls, cidx, a_places, aidx = [], {}, [], {}
+        cy, cp = Counter(), Counter()
+        with open(ARCH / "archive_commodity_years.tsv", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                if r["collection_id"] not in cidx:
+                    cidx[r["collection_id"]] = len(a_colls)
+                    a_colls.append({"id": r["collection_id"], "h": r["holder"]})
+                cy[(cidx[r["collection_id"]], dec(r["year"]), r["concept_id"])] += int(r["pages"])
+                arch_stats["pages"] += int(r["pages"])
+        with open(ARCH / "archive_commodity_places.tsv", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                if r["place_id"] not in pinfo:
+                    continue
+                if r["place_id"] not in aidx:
+                    aidx[r["place_id"]] = len(a_places)
+                    a_places.append(pinfo[r["place_id"]])
+                cp[(cidx[r["collection_id"]], dec(r["year"]), r["concept_id"], aidx[r["place_id"]])] += int(r["pages"])
+        a_labels = {}
+        with open(ARCH / "archive_terms.tsv", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                if r["concept_id"]:
+                    a_labels[r["concept_id"]] = r["concept_label"]
+        arch_stats["collections"], arch_stats["places"] = len(a_colls), len(a_places)
+        (DOCS_HTML.parent / "data").mkdir(exist_ok=True)
+        (DOCS_HTML.parent / "data" / "archive-pages.json").write_text(
+            json.dumps({"collections": a_colls, "places": a_places, "labels": a_labels,
+                        "cy": [[*k, n] for k, n in sorted(cy.items())], "cp": [[*k, n] for k, n in sorted(cp.items())]},
+                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # ---- Port gazetteer: every port with a point, its sources and the years each source attests it
+    port_stats = {"ports": 0, "mapped": 0}
+    pg_path = BASE.parent / "ports" / "port_gazetteer.tsv"
+    if pg_path.exists():
+        num = lambda v: int(v) if v else 0
+        p_rows = []
+        with open(pg_path, encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                port_stats["ports"] += 1
+                if not r["lat"]:
+                    continue
+                src = r["sources"].split()
+                p_rows.append([r["port_name"], round(float(r["lat"]), 3), round(float(r["lon"]), 3), r["wikidata_qid"],
+                               (1 if "timber_trades_journal" in src else 0) + (2 if "cliwoc_logbooks" in src else 0)
+                               + (4 if "enslaved_org" in src else 0),
+                               num(r["ttj_shipments_out"]) + num(r["ttj_shipments_in"]),
+                               num(r["cliwoc_first_year"]), num(r["cliwoc_last_year"]), num(r["cliwoc_years_attested"]),
+                               num(r.get("enslaved_org_first_year")), num(r.get("enslaved_org_last_year")),
+                               num(r.get("enslaved_org_shipping_events"))])
+        port_stats["mapped"] = len(p_rows)
+        (DOCS_HTML.parent / "data").mkdir(exist_ok=True)
+        (DOCS_HTML.parent / "data" / "ports.json").write_text(json.dumps(p_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -626,6 +688,8 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     <button class="tab" id="btn-places" onclick="switchTab('places', this)">Places &amp; Polities (499)</button>
     <button class="tab" id="btn-map" onclick="switchTab('map', this)">Map of Origins ({len(map_places)} places)</button>
     <button class="tab" id="btn-timber" onclick="switchTab('timber', this)">Timber Trade 1874–1900 ({ttj_stats["ports"]} ports)</button>
+    <button class="tab" id="btn-ports" onclick="switchTab('ports', this)">Ports ({port_stats["ports"]:,})</button>
+    <button class="tab" id="btn-archive" onclick="switchTab('archive', this)">Archives ({arch_stats["pages"]:,} page mentions)</button>
     <button class="tab" id="btn-ledgers" onclick="switchTab('ledgers', this)">Customs Ledgers 1809–1860 ({led_tot["lines"]:,} lines)</button>
   </div>
 
@@ -859,6 +923,85 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     <table>
       <thead id="tt-thead"></thead>
       <tbody id="tt-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- TAB: PORT GAZETTEER -->
+  <div id="tab-ports" class="panel">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
+      <strong>Ports, and when a source shows them in use.</strong>
+      {port_stats["ports"]:,} ports named in three sources; the {port_stats["mapped"]:,} with a known position are on the map.
+      Ship logbooks (CLIWOC) name a port as the start or end of a voyage, chiefly 1750–1850; Enslaved.org records slave-trade voyages at a port, 1590s–1860s;
+      the <em>Timber Trades Journal</em> lists timber cargoes between ports, 1874–1900.
+      <strong>A date shows the port in use; a missing date shows nothing</strong>: each source covers one trade, one period and one part of the world,
+      so Australia, New Zealand, the Pacific, East Asia and the smaller ports of India are thinly covered.
+      <a href="{REPO_URL}/blob/main/ports/README.md">About the gazetteer</a> ·
+      <a href="{REPO_URL}/raw/main/ports/port_gazetteer.tsv">port gazetteer (TSV)</a>
+    </div>
+    <div class="controls" style="align-items:center;flex-wrap:wrap">
+      <label for="po-period" style="font-size:0.88rem"><strong>In use during</strong></label>
+      <select id="po-period" onchange="poState.period = this.value; drawPorts()">
+        <option value="">Any date</option><option value="1590-1699">Before 1700</option><option value="1700-1749">1700–1749</option>
+        <option value="1750-1799">1750–1799</option><option value="1800-1849">1800–1849</option><option value="1850-1873">1850–1873</option>
+        <option value="1874-1900">1874–1900</option>
+      </select>
+      <span style="font-size:0.85rem">
+        <label><input type="checkbox" checked onchange="poState.src ^= 2; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2a78d6;vertical-align:-1px"></span> ship logbooks</label>
+        <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 4; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#eb6834;vertical-align:-1px"></span> Enslaved.org</label>
+        <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 1; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#008300;vertical-align:-1px"></span> Timber Trades Journal</label>
+        <span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#3d3d4a;vertical-align:-1px"></span> more than one source</span>
+      </span>
+    </div>
+    <div id="po-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
+    <div class="lm-grid">
+      <div id="po-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
+      <div>
+        <div style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px">Ports on the map, by region</div>
+        <table><thead><tr><th>Region</th><th style="text-align:right">Ports</th><th style="text-align:right">Logbooks</th><th style="text-align:right">Enslaved.org</th><th style="text-align:right">Timber</th></tr></thead>
+        <tbody id="po-regions"></tbody></table>
+      </div>
+    </div>
+    <h3 id="po-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
+    <table>
+      <thead><tr><th>Port</th><th>Wikidata</th><th>Ship logbooks</th><th>Enslaved.org voyages</th><th style="text-align:right">Timber shipments 1874–1900</th></tr></thead>
+      <tbody id="po-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- TAB: ARCHIVE PAGE MENTIONS -->
+  <div id="tab-archive" class="panel">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
+      <strong>What the archives talk about, and where.</strong>
+      Letters, reports and ledgers photographed in {arch_stats["collections"]} archival collections, chiefly the economic-botany files of the
+      Royal Botanic Gardens, Kew, and timber merchants' records in the Scottish Business Archives, Glasgow.
+      <strong>Figures are numbers of pages that name a commodity, not quantities.</strong>
+      A place is shown beside a commodity only because the two stand close together on a page: that is nearness, not a statement that the goods
+      came from or went to the place. The pages were read by a language model and its lists have not been checked by hand; about two in five
+      mentions are linked to a commodity so far. The photographs, transcriptions and page references are not published.
+      <a href="{REPO_URL}/blob/main/layer2_llm/archive/README.md">About this layer</a> ·
+      <a href="{REPO_URL}/raw/main/layer2_llm/archive/archive_commodity_years.tsv">commodities by year (TSV)</a> ·
+      <a href="{REPO_URL}/raw/main/layer2_llm/archive/archive_commodity_places.tsv">commodities and places (TSV)</a>
+    </div>
+    <div class="controls" style="align-items:center;flex-wrap:wrap">
+      <label for="ar-coll" style="font-size:0.88rem"><strong>Collection</strong></label>
+      <select id="ar-coll" onchange="arState.coll = this.value; drawArchive()"></select>
+      <label for="ar-dec" style="font-size:0.88rem"><strong>Decade</strong></label>
+      <select id="ar-dec" onchange="arState.dec = this.value; drawArchive()"></select>
+      <span id="ar-selection" style="font-size:0.88rem"></span>
+    </div>
+    <div id="ar-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
+    <div class="lm-grid">
+      <div id="ar-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
+      <div>
+        <div id="ar-tm-title" style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px"></div>
+        <div id="ar-tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden"></div>
+        <div id="ar-legend" style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.76rem;color:var(--muted);margin:6px 0 0 2px"></div>
+      </div>
+    </div>
+    <h3 id="ar-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
+    <table>
+      <thead id="ar-thead"></thead>
+      <tbody id="ar-tbody"></tbody>
     </table>
   </div>
 
@@ -1902,6 +2045,8 @@ function switchTab(name, btn) {{
   if (name === 'ledgers') renderLedgers();
   if (name === 'map') openMap();
   if (name === 'timber') openTimber();
+  if (name === 'archive') openArchive();
+  if (name === 'ports') openPorts();
 }}
 
 // ---- Linked map and treemap of ledger origins (Leaflet is loaded only when the tab is first opened) ----
@@ -2219,6 +2364,196 @@ function drawTimberTable(out, inn) {{
   document.getElementById('tt-table-title').textContent = title + (rows.length > 40 ? ` (largest 40 of ${{lmNum(rows.length)}})` : '');
   document.getElementById('tt-thead').innerHTML = '<tr>' + head.map((h, i) => `<th${{i > 1 ? ' style="text-align:right"' : ''}}>${{h}}</th>`).join('') + '</tr>';
   document.getElementById('tt-tbody').innerHTML = rows.slice(0, 40).map(r => `<tr><td>${{r[0]}}</td><td>${{r[1]}}</td>` + right(r[2]) + right(r[3]) + '</tr>').join('');
+}}
+
+// ---- Archives: linked map of places and treemap of commodities (pages naming a commodity) ----
+let AR = null, ARMAP = null, ARLAYER = null;
+const arState = {{coll: '', dec: '', place: null, concept: null}};
+const arLabel = cid => (BY_ID[cid] || {{}}).l || AR.labels[cid] || cid;
+const arPages = n => lmNum(n) + (n === 1 ? ' page' : ' pages');
+const arDec = d => d ? d + 's' : 'undated';
+async function openArchive() {{
+  if (ARMAP) {{ ARMAP.invalidateSize(); return; }}
+  const note = document.getElementById('ar-note');
+  note.textContent = 'Loading map...';
+  try {{
+    if (!window.L) {{
+      await loadOnce('link', {{rel: 'stylesheet', href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'}});
+      await loadOnce('script', {{src: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'}});
+    }}
+    AR = await (await fetch('data/archive-pages.json')).json();
+  }} catch (e) {{ note.textContent = 'The map could not be loaded (it needs an internet connection).'; return; }}
+  const perColl = {{}}, perDec = {{}};
+  AR.cy.forEach(r => {{ perColl[r[0]] = (perColl[r[0]] || 0) + r[3]; perDec[r[1]] = (perDec[r[1]] || 0) + r[3]; }});
+  document.getElementById('ar-coll').innerHTML = '<option value="">All collections</option>'
+    + Object.keys(perColl).sort((a, b) => perColl[b] - perColl[a])
+        .map(i => `<option value="${{i}}">${{esc(AR.collections[i].h)}} (${{lmNum(perColl[i])}})</option>`).join('');
+  document.getElementById('ar-dec').innerHTML = '<option value="">All dates</option>'
+    + Object.keys(perDec).map(Number).sort((a, b) => (a || 9999) - (b || 9999))
+        .map(d => `<option value="${{d}}">${{arDec(d)}} (${{lmNum(perDec[d])}})</option>`).join('');
+  ARMAP = L.map('ar-map', {{worldCopyJump: true}}).setView([18, 40], 2);
+  L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom: 9,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(ARMAP);
+  window.addEventListener('resize', () => {{ if (document.getElementById('tab-archive').classList.contains('active')) drawArchiveTreemap(); }});
+  drawArchive();
+}}
+const arKeep = r => (arState.coll === '' || String(r[0]) === arState.coll) && (arState.dec === '' || String(r[1]) === arState.dec);
+// pages per commodity: all pages when no place is chosen, else the pages where the commodity stands near that place
+function arConceptTotals() {{
+  const st = arState, tot = new Map();
+  if (st.place === null) {{ for (const r of AR.cy) if (arKeep(r)) tot.set(r[2], (tot.get(r[2]) || 0) + r[3]); }}
+  else for (const r of AR.cp) if (arKeep(r) && r[3] === st.place) tot.set(r[2], (tot.get(r[2]) || 0) + r[4]);
+  return tot;
+}}
+function arPlaceTotals() {{
+  const st = arState, tot = new Map();
+  for (const r of AR.cp) if (arKeep(r) && (st.concept === null || r[2] === st.concept)) tot.set(r[3], (tot.get(r[3]) || 0) + r[4]);
+  return tot;
+}}
+function drawArchive() {{
+  const st = arState;
+  const chip = (label, clear) => `<span style="display:inline-block;background:var(--accent-soft);border:1px solid var(--border);border-radius:12px;padding:1px 4px 1px 9px;margin-left:6px">${{label}} <button onclick="${{clear}}" title="Clear" style="border:0;background:none;cursor:pointer;color:var(--accent);font-weight:700">×</button></span>`;
+  document.getElementById('ar-selection').innerHTML =
+    (st.place !== null ? chip('Place: <strong>' + esc(AR.places[st.place].l) + '</strong>', 'arState.place=null;drawArchive()') : '')
+    + (st.concept !== null ? chip('Commodity: <strong>' + esc(arLabel(st.concept)) + '</strong>', 'arState.concept=null;drawArchive()') : '');
+  document.getElementById('ar-note').textContent = 'Circle area: pages where a commodity stands near the place. Box area: pages naming the commodity. '
+    + 'Click a place to see the commodities named near it; click a commodity to see the places named near it.';
+  if (ARLAYER) ARLAYER.remove();
+  ARLAYER = L.layerGroup().addTo(ARMAP);
+  const rows = [...arPlaceTotals()].sort((a, b) => b[1] - a[1]), max = rows.length ? rows[0][1] : 1;
+  const hue = st.concept !== null ? (SECTOR_HUE[lmSector(st.concept)[0]] || SECTOR_HUE[UNLINKED]) : '#b58d3d';
+  for (const [k, n] of rows) {{
+    const p = AR.places[k], chosen = st.place === k;
+    L.circleMarker([p.lat, p.lon], {{radius: 3 + 25 * Math.sqrt(n / max), color: chosen ? '#111' : '#fff', weight: chosen ? 2.5 : 1,
+        fillColor: hue, fillOpacity: st.place !== null && !chosen ? 0.3 : 0.72}})
+      .bindTooltip(`<strong>${{arPages(n)}}</strong><br>${{esc(p.l)}}` + (st.concept !== null ? `<br><span style="color:#666">near ${{esc(arLabel(st.concept))}}</span>` : ''))
+      .on('click', () => {{ st.place = chosen ? null : k; drawArchive(); }})
+      .addTo(ARLAYER);
+  }}
+  drawArchiveTreemap(); drawArchiveTable(rows);
+}}
+function drawArchiveTreemap() {{
+  const st = arState, box = document.getElementById('ar-tm'), tot = arConceptTotals();
+  const grand = [...tot.values()].reduce((a, b) => a + b, 0);
+  document.getElementById('ar-tm-title').textContent = (st.place !== null ? 'Commodities named near ' + AR.places[st.place].l : 'Commodities named in the archives')
+    + (st.dec !== '' ? ', ' + arDec(Number(st.dec)) : '') + (grand ? ' — ' + lmNum(grand) + ' page mentions' : '');
+  box.innerHTML = '';
+  if (!grand) {{ box.innerHTML = '<div style="padding:16px;color:var(--muted)">Nothing recorded for this selection.</div>'; document.getElementById('ar-legend').innerHTML = ''; return; }}
+  const all = [...tot].map(([cid, v]) => ({{cid, v}})).sort((a, b) => b.v - a.v), TOP = 70;
+  const items = all.slice(0, TOP), rest = all.slice(TOP).reduce((a, k) => a + k.v, 0), seen = new Map();
+  if (rest) items.push({{cid: null, v: rest, n: all.length - TOP}});
+  items.sort((a, b) => b.v - a.v);
+  for (const k of squarify(items, 0, 0, box.clientWidth, box.clientHeight)) {{
+    const w = k.w - 2, h = k.h - 2; if (w < 1 || h < 1) continue;
+    const cell = document.createElement('div'), chosen = k.cid !== null && st.concept === k.cid;
+    const sec = k.cid === null ? [UNLINKED, 'Other commodities'] : lmSector(k.cid), hue = SECTOR_HUE[sec[0]] || SECTOR_HUE[UNLINKED];
+    if (k.cid !== null) seen.set(sec[0], sec[1]);
+    const name = k.cid === null ? lmNum(k.n) + ' smaller commodities' : arLabel(k.cid);
+    cell.style.cssText = `position:absolute;left:${{k.x + 1}}px;top:${{k.y + 1}}px;width:${{w}}px;height:${{h}}px;box-sizing:border-box;overflow:hidden;white-space:pre-line;`
+      + `cursor:${{k.cid === null ? 'default' : 'pointer'}};background:color-mix(in srgb, ${{hue}} ${{st.concept !== null && !chosen ? 12 : 32}}%, #fff);`
+      + `outline:${{chosen ? '2.5px solid #111' : 'none'}};outline-offset:-2px;font-size:10.5px;line-height:1.2;color:#1e242b;padding:2px 3px`;
+    if (w > 44 && h > 15) cell.textContent = name + (h > 30 ? '\\n' + lmNum(k.v) : '');
+    const tip = `<strong>${{arPages(k.v)}}</strong> (${{(100 * k.v / grand).toFixed(1)}}%)<br>${{esc(name)}}<br><span style="color:#666">${{esc(sec[1])}}</span>`;
+    cell.onpointermove = ev => {{ cell.style.filter = 'brightness(0.93)'; lmTip(ev, tip); }};
+    cell.onpointerleave = () => {{ cell.style.filter = ''; lmTip(null); }};
+    if (k.cid !== null) {{
+      cell.tabIndex = 0;
+      const pick = () => {{ st.concept = chosen ? null : k.cid; lmTip(null); drawArchive(); }};
+      cell.onclick = pick; cell.onkeydown = ev => {{ if (ev.key === 'Enter' || ev.key === ' ') {{ ev.preventDefault(); pick(); }} }};
+    }}
+    cell.setAttribute('aria-label', name + ', ' + arPages(k.v));
+    box.appendChild(cell);
+  }}
+  document.getElementById('ar-legend').innerHTML = [...seen].map(([id, label]) =>
+    `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:color-mix(in srgb, ${{SECTOR_HUE[id] || SECTOR_HUE[UNLINKED]}} 32%, #fff);border:1px solid ${{SECTOR_HUE[id] || SECTOR_HUE[UNLINKED]}}"></span>${{esc(label)}}</span>`).join('');
+}}
+function drawArchiveTable(placeRows) {{
+  const st = arState, right = v => `<td style="text-align:right">${{v}}</td>`;
+  let title, head, rows;
+  if (st.concept !== null && st.place === null) {{
+    const g = placeRows.reduce((a, r) => a + r[1], 0);
+    title = 'Places named near ' + arLabel(st.concept); head = ['Place', 'Wikidata', 'Pages', 'Share'];
+    rows = placeRows.map(([k, n]) => [esc(AR.places[k].l), AR.places[k].q ? `<a href="https://www.wikidata.org/wiki/${{AR.places[k].q}}" target="_blank" rel="noopener">${{AR.places[k].q}}</a>` : '', lmNum(n), (100 * n / g).toFixed(1) + '%']);
+  }} else {{
+    const tot = arConceptTotals(), g = [...tot.values()].reduce((a, b) => a + b, 0);
+    title = st.place !== null ? 'Commodities named near ' + AR.places[st.place].l : 'Commodities named in the archives';
+    head = ['Commodity', 'Sector', 'Pages', 'Share'];
+    rows = [...tot].sort((a, b) => b[1] - a[1]).map(([cid, v]) => [
+      `<span class="badge b-comb" style="cursor:pointer" onclick="jumpToConcept('${{cid}}')">${{cid}}</span> ${{esc(arLabel(cid))}}`, esc(lmSector(cid)[1]), lmNum(v), (100 * v / g).toFixed(1) + '%']);
+  }}
+  document.getElementById('ar-table-title').textContent = title + (rows.length > 40 ? ` (largest 40 of ${{lmNum(rows.length)}})` : '');
+  document.getElementById('ar-thead').innerHTML = '<tr>' + head.map((h, i) => `<th${{i > 1 ? ' style="text-align:right"' : ''}}>${{h}}</th>`).join('') + '</tr>';
+  document.getElementById('ar-tbody').innerHTML = rows.slice(0, 40).map(r => `<tr><td>${{r[0]}}</td><td>${{r[1]}}</td>` + right(r[2]) + right(r[3]) + '</tr>').join('');
+}}
+
+// ---- Ports: every port with a position, by source and by the years a source shows it in use ----
+let PO = null, POMAP = null, POLAYER = null;
+const poState = {{period: '', src: 7}};
+const PO_HUE = {{1: '#008300', 2: '#2a78d6', 4: '#eb6834'}}, PO_MANY = '#3d3d4a';
+const PO_REGIONS = [['British Isles', 49, 61, -11, 2], ['Baltic and Scandinavia', 53, 71, 4, 32], ['Western and southern Europe, Mediterranean', 30, 53, -10, 40],
+  ['North America, Atlantic side', 24, 62, -100, -50], ['North America, Pacific side', 30, 62, -170, -115], ['Caribbean and Central America', 7, 24, -93, -58],
+  ['South America', -56, 7, -82, -34], ['West and Central Africa', -18, 22, -18, 15], ['Southern and East Africa, Indian Ocean', -36, 12, 15, 60],
+  ['India, Ceylon and Burma', 5, 30, 66, 99], ['South-East Asia', -11, 22, 99, 128], ['East Asia', 20, 46, 105, 146],
+  ['Australia', -44, -10, 112, 154], ['New Zealand and the Pacific', -48, 25, 154, 180]];
+async function openPorts() {{
+  if (POMAP) {{ POMAP.invalidateSize(); return; }}
+  const note = document.getElementById('po-note');
+  note.textContent = 'Loading map...';
+  try {{
+    if (!window.L) {{
+      await loadOnce('link', {{rel: 'stylesheet', href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'}});
+      await loadOnce('script', {{src: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'}});
+    }}
+    PO = await (await fetch('data/ports.json')).json();
+  }} catch (e) {{ note.textContent = 'The map could not be loaded (it needs an internet connection).'; return; }}
+  POMAP = L.map('po-map', {{worldCopyJump: true, preferCanvas: true}}).setView([25, 0], 2);
+  L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom: 10,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(POMAP);
+  drawPorts();
+}}
+// the sources that show this port in use in the chosen period (bit mask), among the sources switched on
+function poShown(p) {{
+  let m = p[4] & poState.src;
+  if (poState.period) {{
+    const [a, b] = poState.period.split('-').map(Number), hit = (f, l) => f && f <= b && l >= a;
+    if ((m & 1) && !(1874 <= b && 1900 >= a)) m &= ~1;
+    if ((m & 2) && !hit(p[6], p[7])) m &= ~2;
+    if ((m & 4) && !hit(p[9], p[10])) m &= ~4;
+  }}
+  return m;
+}}
+function drawPorts() {{
+  if (POLAYER) POLAYER.remove();
+  POLAYER = L.layerGroup().addTo(POMAP);
+  const span = (f, l) => f ? (f === l ? String(f) : f + '–' + l) : '';
+  const shown = PO.map(p => [p, poShown(p)]).filter(x => x[1]);
+  const reg = PO_REGIONS.map(r => [r[0], 0, 0, 0, 0]); let other = [0, 0, 0, 0];
+  for (const [p, m] of shown) {{
+    const many = (m & (m - 1)) !== 0;
+    L.circleMarker([p[1], p[2]], {{radius: many ? 5 : 4, color: '#fff', weight: 1, fillColor: many ? PO_MANY : PO_HUE[m], fillOpacity: 0.85}})
+      .bindTooltip(`<strong>${{esc(p[0])}}</strong>`
+        + ((m & 2) ? `<br>Ship logbooks: ${{span(p[6], p[7]) || 'undated'}}` + (p[8] ? ` (${{p[8]}} ${{p[8] === 1 ? 'year' : 'years'}})` : '') : '')
+        + ((m & 4) ? `<br>Enslaved.org: ${{lmNum(p[11])}} voyages${{p[9] ? ', ' + span(p[9], p[10]) : ''}}` : '')
+        + ((m & 1) ? `<br>Timber Trades Journal: ${{lmNum(p[5])}} shipments, 1874–1900` : ''))
+      .addTo(POLAYER);
+    const r = PO_REGIONS.findIndex(r => p[1] >= r[1] && p[1] <= r[2] && p[2] >= r[3] && p[2] <= r[4]);
+    const row = r < 0 ? other : reg[r], off = r < 0 ? 0 : 1;
+    row[off]++; if (m & 2) row[off + 1]++; if (m & 4) row[off + 2]++; if (m & 1) row[off + 3]++;
+  }}
+  const td = v => `<td style="text-align:right">${{v ? lmNum(v) : '<span style="color:#aaa">0</span>'}}</td>`;
+  document.getElementById('po-regions').innerHTML = reg.map(r => `<tr><td>${{r[0]}}</td>` + r.slice(1).map(td).join('') + '</tr>').join('')
+    + `<tr><td>Elsewhere</td>` + other.map(td).join('') + '</tr>';
+  document.getElementById('po-note').textContent = lmNum(shown.length) + ' ports shown'
+    + (poState.period ? ', in use at some point in ' + poState.period.replace('-', '–') + ' according to a source switched on.' : '.')
+    + ' A port named in the logbooks or by Enslaved.org without a position is not on the map.';
+  const weight = p => p[5] + p[8] * 20 + p[11];
+  const top = shown.slice().sort((a, b) => weight(b[0]) - weight(a[0])).slice(0, 60);
+  document.getElementById('po-table-title').textContent = 'Most attested ports in this selection (60 of ' + lmNum(shown.length) + ')';
+  document.getElementById('po-tbody').innerHTML = top.map(([p, m]) => `<tr><td>${{esc(p[0])}}</td>`
+    + `<td>${{p[3] ? `<a href="https://www.wikidata.org/wiki/${{p[3]}}" target="_blank" rel="noopener">${{p[3]}}</a>` : ''}}</td>`
+    + `<td>${{(p[4] & 2) ? (span(p[6], p[7]) || 'undated') + (p[8] ? ` · ${{p[8]}} ${{p[8] === 1 ? 'year' : 'years'}}` : '') : ''}}</td>`
+    + `<td>${{(p[4] & 4) ? lmNum(p[11]) + (p[9] ? ' · ' + span(p[9], p[10]) : '') : ''}}</td>`
+    + `<td style="text-align:right">${{(p[4] & 1) ? lmNum(p[5]) : ''}}</td></tr>`).join('');
 }}
 
 function renderLedgers() {{
