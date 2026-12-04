@@ -124,5 +124,7 @@ reason per row, and `cust4_origins.tsv` lists every wording with its link and th
 - Totals, "Prize Goods" and similar headings are `not_place`. Wordings too general to place ("British
   Settlements", the Southern Whale Fishery) are `unresolved`.
 
-The website's map is built from these two files. A point stands for the linked place, so a large country sits
+The website's map is built from these two files, and is linked to a treemap of commodities by sector: choosing a
+place shows what came from it, and choosing a commodity shows where it came from. Sizes follow official value
+(real value in 1860) or the number of ledger lines. A point stands for the linked place, so a large country sits
 at its centre and several wordings can share one point; the base map shows present-day borders.
