@@ -1,0 +1,333 @@
+# Hand-curated port links, applied before the rules in scripts/build_port_gazetteer.py.
+# qid and wd_label are checked against the local Wikidata snapshot at build time (never written from memory); qid `none` refuses any link (not a port, or no fitting entry).
+port_name	qid	wd_label	rationale
+Accraw	Q3761	Accra	Accra on the Gold Coast.
+Achean Head, Sumatra	none		Acheen Head, the northern tip of Sumatra; the snapshot has no entry for the headland.
+Adelaide	Q5112	Adelaide	Adelaide, the South Australian port city.
+Afrika	Q15	Africa	Dutch for Africa, a continent-wide destination.
+Akijab	Q738748	Sittwe	Akyab, now Sittwe, the Arakan port; point matches.
+Algoa Baai	Q2879573	Algoa Bay	Dutch for Algoa Bay, South Africa.
+All Saints Bay	Q1310944	Bay of All Saints	The Bay of All Saints at Bahia, Brazil.
+Almerie Aux L'Ille De Terre Neuve Et Retour A Bres	Q48335	Newfoundland	Voyage to the island of Newfoundland and back to Brest; linked to the destination island.
+América Meridional	Q18	South America	Spanish for South America.
+Anjango	none		Variant spelling of Anjengo (Anchuthengu) on the Malabar coast; no snapshot entry found.
+Anjengo	none		Anjengo (Anchuthengu), the English factory on the Malabar coast; no snapshot entry found.
+Anjer Road Java	none		Anjer Roads, the anchorage off Anyer in the Sunda Strait; no entry for the anchorage.
+Annabona	Q728665	Annobón Island	Annobón island in the Gulf of Guinea.
+Ascension	Q46197	Ascension Island	Ascension Island in the South Atlantic, matching the source point.
+Augustine Bay, Madagascar	none		St Augustine's Bay in south-west Madagascar; the snapshot has no entry for the bay.
+Avatscha	Q1137163	Avacha Bay	Avacha Bay, Kamchatka, the harbour of Petropavlovsk; point matches.
+Azores	Q25263	Azores	The Azores archipelago.
+Baai Fals	Q1394912	False Bay	Dutch for False Bay at the Cape.
+Baai Falso	Q1394912	False Bay	False Bay at the Cape.
+Bahia De Todos Los Santos	Q1310944	Bay of All Saints	The Bay of All Saints at Bahia, Brazil, matching the source point.
+Bahía De Cádiz	Q662059	Bay of Cádiz	Bay of Cádiz, the body of water off Cádiz used as an anchorage.
+Baie De Chibouctou-Rochefort	none		A voyage route from Chebucto (Halifax) to Rochefort, not a single place.
+Baie Verte	none		Baie Verte on the Nova Scotia and New Brunswick border; wd_find returns no entry of that name.
+Bali	Q4648	Bali Island	The island of Bali in the Indonesian archipelago.
+Bali (Java)	Q4648	Bali Island	The island of Bali east of Java; the source point is in central Java.
+Bangoewangie	Q4857377	Banyuwangi	Variant Dutch spelling of Banyuwangi, the port on the Bali Strait.
+Bangowangie	Q4857377	Banyuwangi	Variant spelling of Banyuwangi, the port on the Bali Strait.
+Banjoemangie	Q4857377	Banyuwangi	Misspelling of Banjoewangie, i.e. Banyuwangi on the Bali Strait.
+Banjoewangi	Q4857377	Banyuwangi	Dutch spelling of Banyuwangi, the East Java port town.
+Banjoewangie	Q4857377	Banyuwangi	Dutch spelling of Banyuwangi, the port on the Bali Strait; the town (district) entry matches the point.
+Banjouwangie	Q4857377	Banyuwangi	Variant Dutch spelling of Banyuwangi, the port on the Bali Strait.
+Barbadoes	Q244	Barbados	Period spelling of Barbados.
+Batavia (Via St Helena)	none		A voyage route through two places, not a single place.
+Batavia-Soerabaya	none		A route between two ports, Batavia and Surabaya, not a single place.
+Beachy Head	Q812895	Beachy Head	Beachy Head, the Sussex headland.
+Bengal	Q80338	Bengal	The region of Bengal, linked to the historical region entry.
+Bengal Via Maderia	Q80338	Bengal	Voyage to Bengal by way of Madeira; linked to the destination region.
+Bengall	Q80338	Bengal	Spelling of Bengal, the region.
+Benkulen	Q8042	Bengkulu	Benkulen (Bencoolen), the Sumatra port now Bengkulu city.
+Benkulen, Sumatra	Q8042	Bengkulu	Benkulen (Bencoolen) in Sumatra, now Bengkulu city.
+Benkuleu	Q8042	Bengkulu	Bencoolen (Bengkulu), the English settlement on Sumatra; the town entry.
+Benkuleu Via St Helena	Q8042	Bengkulu	Voyage to Bencoolen (Bengkulu) on Sumatra by way of St Helena; linked to the destination.
+Bergen (Norway)	Q26793	Bergen	Bergen, Norway; point matches.
+Bermuda	Q23635	Bermuda	The island colony of Bermuda.
+Blackwall	Q122767	Blackwall	Blackwall on the Thames, the East India shipping dock.
+Bombay Via Johanna	Q1156	Mumbai	Voyage to Bombay by way of Johanna; linked to the destination.
+Bombay, Via False Bay	none		A voyage route through two places, not a single place.
+Bramspunt	none		Braamspunt, the point at the mouth of the Suriname River; the snapshot has no entry.
+Caap De Goede Hoop	Q4092	Cape of Good Hope	Old Dutch spelling of Kaap de Goede Hoop, the Cape of Good Hope.
+Caap Monte	Q1024892	Robertsport	Cape Mount in Liberia, where Robertsport stands, matching the source point.
+Cabo De Goede Hoop	Q4092	Cape of Good Hope	The Cape of Good Hope, matching the source point.
+Cadix	Q15682	Cádiz	French and Dutch spelling of Cádiz, the Spanish port.
+Calcuta	Q1348	Kolkata	Spanish spelling of Calcutta, now Kolkata.
+Calicut	Q28729	Kozhikode	Calicut is Kozhikode, Malabar coast.
+Callao De Lima	Q105037	Callao	Callao, the seaport of Lima; point matches.
+Canton	Q16572	Guangzhou	Canton is Guangzhou, the China trade port; logbook point is at sea in the approaches.
+Canton Via Australia	none		A voyage route through two places, not a single place.
+Cap De Bonne-Espérance	Q4092	Cape of Good Hope	French for the Cape of Good Hope, matching the source point.
+Cape	Q4092	Cape of Good Hope	In logbooks of this period 'the Cape' means the Cape of Good Hope.
+Cape Clear	Q1034392	Cléire	Cape Clear on Cape Clear Island, Ireland, not the Victorian town.
+Cape Good Hope	Q4092	Cape of Good Hope	The Cape of Good Hope.
+Cape Henry	none		Cape Henry, the Virginia headland; the lookup tool returns no entry for it.
+Cape Of Good Hope	Q4092	Cape of Good Hope	The Cape of Good Hope as a logbook port of call; the headland entry rather than the later colony.
+Caribean	Q1247	Caribbean Sea	The Caribbean Sea.
+Carlise Bay	none		Carlisle Bay, the anchorage of Bridgetown, Barbados; no entry for the anchorage.
+Carlise Bay Barbados	none		Misspelt Carlisle Bay, the Bridgetown anchorage in Barbados; wd_find returns no entry for the bay.
+Carlisle Bay	none		Carlisle Bay, the Bridgetown anchorage in Barbados; wd_find returns no entry for the bay.
+Carlisle Bay, Barbados	none		Carlisle Bay, the anchorage of Bridgetown, Barbados; no entry for the anchorage.
+Casserijen	none		Variant of the unidentified Dutch name Kasseraijen; cannot tell what place it means.
+Ceijlon	Q4526612	Sri Lanka	Dutch spelling of Ceylon, linked to the island entry.
+Charillo	Q2321093	Chorrillos District	Probably Chorrillos south of Callao; logbook point lies off the coast south of Lima.
+Charles Town	Q47716	Charleston	Charles Town, the period name of Charleston, South Carolina.
+Chilatjap	Q12478970	Cilacap	Misspelling of Cilacap, the south Java port town.
+China	Q29520	China	China as a country-wide destination.
+Christmas Island	none		Could be the Indian Ocean island or Kiritimati in the Pacific; no point to choose between them.
+Churchill	Q744553	Churchill	Churchill on Hudson Bay (Prince of Wales Fort), the HBC port, not the US namesakes.
+Colombo, Ceylon	Q35381	Colombo	Colombo, the Ceylon port.
+Columbo	Q35381	Colombo	Misspelling of Colombo, the Ceylon port.
+Concepción (Chile)	Q1880	Concepción	Concepción, Chile.
+Costa Patagónica	Q1507	Patagonia	Spanish for the Patagonian coast; linked to Patagonia.
+Cowes Road	none		Cowes Road, the anchorage off Cowes, Isle of Wight; no entry for the roadstead.
+Cox'S Island (Bengal)	none		An island named Cox's off Bengal that cannot be identified in the snapshot.
+Crakatoa	Q82613	Krakatoa	Period spelling of Krakatoa in the Sunda Strait.
+Cuba	Q241	Cuba	The island of Cuba.
+Davilican Baai	none		A bay name that cannot be identified.
+Delgada Bay	none		The roadstead of Ponta Delgada in the Azores; no entry for the anchorage.
+Dellago Bay	Q1134899	Maputo Bay	Delagoa Bay, now Maputo Bay.
+Demerary	Q1185346	Demerara	Demerara, the colony and river district in the Guianas.
+Den Helder	Q9911	Den Helder	Den Helder, the Dutch naval port.
+Desconocido	none		Spanish for 'unknown', not a place.
+Desconocido (Creo Que Acapulco)	Q81398	Acapulco de Juárez	Spanish note 'unknown, I think Acapulco', and the source point is at Acapulco.
+Diamond Harbour, Bengal	Q1264213	Diamond Harbour	Diamond Harbour on the Hooghly in Bengal, the East India Company anchorage.
+Dixcove	none		Dixcove on the Gold Coast; wd_find returns no entry of that name.
+Doboy	none		Doboy Sound, the Georgia timber port; the snapshot has no entry for it.
+Dominios De América	Q828	Americas	Spanish dominions in America, a continent-wide region.
+Downs	Q1238161	The Downs	The Downs roadstead off Deal in Kent, matching the logbook point; the Kansas and Illinois towns are namesakes.
+Downs Uk	Q1238161	The Downs	The Downs roadstead off Kent, the logbook point lies on it.
+Downs Via St Helena	none		A voyage route through two places, not a single place.
+Duins	Q1238161	The Downs	Dutch name (Duins) for The Downs roadstead off Kent.
+Dundalk	Q204956	Dundalk	Irish port of Dundalk, not the Maryland namesake.
+Dungeness	Q911577	Dungeness	Dungeness headland in Kent, not the Washington namesake.
+Dunnose	none		Dunnose headland on the Isle of Wight; no snapshot entry found.
+Easter Island	Q14452	Easter Island	Easter Island in the Pacific.
+El Callao (Lima)	Q105037	Callao	Callao, the port of Lima in Peru, matching the source point.
+El Callao De Lima	Q105037	Callao	Callao, the port of Lima in Peru, matching the source point.
+El Mina	Q968662	Elmina	Elmina on the Gold Coast, the Dutch fort town.
+England	Q21	England	England as a country-wide destination.
+Eppee	none		Probably Epe on the Slave Coast, but no point and the identification is uncertain.
+Equator	none		A note of crossing the equator, not a port or place of call.
+España (Cádiz?)	Q29	Spain	Spain, with an uncertain guess of Cádiz; linked to the certain part, the country.
+Estrecho De Magallanes	Q48365	Strait of Magellan	Spanish for the Strait of Magellan.
+Estrecho De Magellanes	Q48365	Strait of Magellan	Spanish for the Strait of Magellan.
+Europa	Q46	Europe	Spanish and Dutch for Europe, a continent-wide destination.
+Fayal, Azores	Q657187	Faial Island	Fayal island in the Azores.
+Ferdinando Loronho	Q175057	Fernando de Noronha	Fernando de Noronha islands off Brazil, matching the source point.
+Fernando Noronha	Q175057	Fernando de Noronha	The Fernando de Noronha islands off Brazil.
+Filipinas	Q928	Philippines	Spanish for the Philippines.
+Fort Amsterdam	none		Fort Amsterdam in Suriname, per the source point; the snapshot has only namesakes in Ghana, New York and Curaçao.
+Fort St Davids Road	none		The roadstead off Fort St David near Cuddalore; no entry for the anchorage or fort.
+Fort St Francisco	none		Unidentified fort named St Francisco; cannot tell which place without a point.
+Fort St George	Q1438739	Fort St. George	Fort St George, the English fort at Madras.
+Frankrijk	Q142	France	Dutch for France, the country.
+Funchal Road	none		The roads off Funchal, Madeira; the snapshot has no entry for the roadstead.
+Golf Van Guinee	Q41430	Gulf of Guinea	Dutch for the Gulf of Guinea.
+Gravesend Uk	Q676689	Gravesend	Gravesend on the Thames in Kent; the source point is in central London.
+Guinee	Q207887	Guinea	Dutch for Guinea, the West African coastal region, not the modern state.
+Gujana	Q650667	Guyanas	Guiana, the wide region of the Guianas.
+Gulf Of Guinea	Q41430	Gulf of Guinea	The Gulf of Guinea; logbook point lies within the gulf.
+Halifax (Chabukta Harbour)	Q2141	Halifax	Halifax on Chebucto Harbour, Nova Scotia; the logbook point is wrongly at London.
+Hampton Road	Q1011895	Hampton Roads	Hampton Roads, the Virginia roadstead, which has its own entry.
+Hampton Road, Virginia	Q1011895	Hampton Roads	Hampton Roads, the Virginia roadstead, which has its own entry.
+Havanna	Q1563	Havana	Havana, the Cuban port, matching the source point.
+Havannah	Q1563	Havana	Period spelling of Havana.
+Helvoetsluis	Q33444372	Hellevoetsluis	Hellevoetsluis, the Dutch naval port; the logbook point is wrongly off Kent.
+Het Nieuwe Diep	Q9911	Den Helder	Het Nieuwe Diep, the naval harbour of Den Helder.
+Hobart	Q40191	Hobart	Hobart Town, Tasmania.
+Holland	Q102911	Holland	Holland, the Dutch home region named in Dutch logbooks, linked to the region entry.
+Hong Kong	Q1054923	British Hong Kong	Hong Kong in the logbook period was the British colony.
+Hudson Bay Moose	none		Moose Factory, the Hudson's Bay Company post on James Bay; the snapshot has no entry for it.
+Ierland	Q22890	Ireland	Dutch for Ireland, linked to the island entry.
+Ingerlee	none		Ingeli (Hijli) anchorage at the mouth of the Hooghly; no snapshot entry found.
+Isla De Santa Catalina (Santa Catarina-Brasil?)	Q1191273	Santa Catarina Island	Santa Catarina island off southern Brazil.
+Isla Santa Catalina (Brasil)	Q1191273	Santa Catarina Island	Santa Catarina island off southern Brazil.
+Isle D'Aix	Q2061380	Aix Island	Île d'Aix off Rochefort; the island entry, though the logbook point is far out at sea.
+Java (Xmas Island)	none		Unclear whether Java or Christmas Island is meant.
+Java Head Via St Helena	none		Java Head, the western cape of Java, with a via note; the snapshot has no entry for the cape.
+Johanna	Q231324	Anjouan	Johanna is the English name for Anjouan in the Comoros; logbook point lies at the island.
+Kaap De Goede Hoop	Q4092	Cape of Good Hope	Dutch for Cape of Good Hope, the Cape port of call; the logbook point is off the Cape Peninsula.
+Kaap De Goede Hoop Via O. Indie	Q4092	Cape of Good Hope	Voyage to the Cape of Good Hope by way of the East Indies; linked to the destination.
+Kaap Lahoe	Q1102140	Grand-Lahou	Cape Lahou on the Ivory Coast, now Grand-Lahou.
+Kaapstad	Q5465	Cape Town	Dutch name for Cape Town; logbook point lies off the Cape Peninsula.
+Kasseraijen	none		Unidentified Dutch logbook name; cannot tell what place it means.
+Kedgeree	none		Kedgeree (Khejuri), anchorage at the mouth of the Hooghly; no snapshot entry found.
+Kinsale	Q840681	Kinsale	Irish port of Kinsale.
+Kust Van Guinea En Suriname	none		A voyage covering two regions, the Guinea coast and Suriname; no single place.
+L'Ile D'Aix	Q2061380	Aix Island	The Île d'Aix off Rochefort, an anchorage island.
+L'Isle D'Aix	Q2061380	Aix Island	The Île d'Aix off Rochefort, an anchorage island.
+La Martinique	Q17054	Martinique	Martinique, the French Caribbean island, matching the source point.
+La Roche Bernard	Q128241	La Roche-Bernard	La Roche-Bernard, the Breton river port.
+Lagos Bay	none		Lagos Bay off Lagos in Portugal, an anchorage without its own entry.
+Limerick	Q133315	Limerick	Limerick, the Irish port city receiving timber.
+Lissabon	Q597	Lisbon	Dutch name for Lisbon; the source point is off the Portuguese coast.
+Lizard	Q1808092	Lizard Point	The Lizard, the Cornish headland used as a departure point.
+Lombock	Q7564	Lombok Island	Period spelling of Lombok.
+Londen	Q84	London	Dutch spelling of London.
+Long Reach	none		Long Reach, a stretch of the Thames below London used as an anchorage; no snapshot entry found.
+Louisbourg Et Retour A Rochefort	Q540062	Fortress of Louisbourg	Voyage to Louisbourg and back to Rochefort; linked to the destination fortress port.
+Lynn	Q157341	King's Lynn	Timber-list Lynn is King's Lynn, Norfolk.
+Maccao	Q3916279	Portuguese Macau	Macao under Portuguese rule.
+Madagascar	Q7463928	Madagascar	The island of Madagascar, linked to the island entry rather than the modern state.
+Madagasgar	Q7463928	Madagascar	Misspelling of Madagascar, linked to the island entry.
+Madas	Q1352	Chennai	Most likely a misspelling of Madras, now Chennai.
+Madras Via Johanna	Q1352	Chennai	Voyage to Madras by way of Johanna; linked to the destination, which the point matches.
+Mahón	Q49550	Maó	Mahón is Maó, Menorca.
+Malacca Town	Q61089	Malacca	The town of Malacca; point matches.
+Malaysia	Q833	Malaysia	A wide regional name for the Malay lands; linked to the country entry.
+Maldonado, River Plate	Q16258	Maldonado	Maldonado on the River Plate in Uruguay.
+Manilla	Q1461	Manila	Period spelling of Manila, Philippines; point lies off Luzon.
+Mar Pacífico	Q98	Pacific Ocean	Spanish for the Pacific Ocean.
+Marañón	Q42362	Maranhão	Spanish name for Maranhão, Brazil; point lies at São Luís bay.
+Melbourne	Q3141	Melbourne	Melbourne, Victoria, the Port Phillip port; the US and English namesakes are inland.
+Monserrat	Q13353	Montserrat	Montserrat, the Caribbean island.
+Montague Isle	Q2975733	Montague Island	Montague Island in Prince William Sound, Alaska, matching the source point.
+Montevideo Y Vuelta	Q1335	Montevideo	A round trip to Montevideo, linked to Montevideo.
+Moose	none		Moose Factory, the Hudson's Bay Company post on James Bay; no snapshot entry found.
+Motherbank	none		Motherbank anchorage off Ryde, Isle of Wight; the snapshot has no entry for the anchorage.
+Motherwell	none		Motherwell is an inland Scottish town, so likely a garbled Motherbank anchorage, which has no entry.
+Mountsbaai	none		Mount's Bay in Cornwall, an anchorage without its own entry.
+Murrays Anchorage, Bermuda	none		Murray's Anchorage at Bermuda; the snapshot has no entry for the anchorage.
+Mönsterås	Q599114	Mönsterås	Swedish Baltic loading port of Mönsterås.
+Nederlands Indië	Q188161	Dutch East Indies	Dutch for the Dutch East Indies; the source point is in the Netherlands.
+New Castle	none		Could be Newcastle upon Tyne or New Castle, Delaware; no point to choose by.
+New Port	none		Could be Newport in Rhode Island, Wales or the Isle of Wight; no point to choose by.
+Newfoundland	Q48335	Newfoundland	The island of Newfoundland rather than the modern province.
+Nieuw Diep	Q9911	Den Helder	Variant of Nieuwe Diep, the naval harbour of Den Helder.
+Nieuwe Diep	Q9911	Den Helder	Het Nieuwe Diep, the naval harbour of Den Helder; no separate entry for the harbour.
+Nieuwendiep	Q9911	Den Helder	Nieuwediep, the naval harbour of Den Helder, now part of that town.
+Noahiwa	Q21064	Nuku Hiva	Variant of Nuku Hiva, Marquesas; point matches.
+Noorwegen	Q20	Norway	Dutch for Norway, the country.
+Nore	Q1320240	Nore	The Nore, the sandbank and naval anchorage at the mouth of the Thames.
+Northfleet	Q2087380	Northfleet	Northfleet on the Thames in Kent.
+Nouvelle Hollande	Q3960	Australian continent	French for New Holland, the Australian continent.
+Nyhamn	none		Nyhamn (Nyhamnsläge), a small Swedish loading place in Skåne; no snapshot entry found.
+Oost Indie	Q213137	East Indies	Dutch for the East Indies, a wide region.
+Panama	Q3306	Panama City	The port of Panama, i.e. Panama City, as a logbook port of call.
+Panaroekan	Q8167730	Panarukan	Dutch spelling of Panarukan, the East Java port.
+Parimaribo	Q3001	Paramaribo	Misspelling of Paramaribo, capital and port of Suriname.
+Patjitan	Q11111	Pacitan	Dutch spelling of Pacitan on the south Java coast.
+Penang (Via Funchal)	Q1150673	Penang Island	Voyage to Penang by way of Funchal; linked to the destination island.
+Penang Via Funchal And Table Bay	none		A voyage route through several places, not a single place.
+Penang Via Simons Bay	Q1150673	Penang Island	Voyage to Penang by way of Simon's Bay; linked to the destination island.
+Penang Via St Helena	Q1150673	Penang Island	Voyage to Penang (Prince of Wales Island) by way of St Helena; linked to the destination.
+Plymouth Via St Helena	Q43382	Plymouth	Voyage home to Plymouth, Devon, by way of St Helena; linked to the destination.
+Port Des Francais	Q1086178	Lituya Bay	Port des Français, La Pérouse's name for Lituya Bay in Alaska, matching the source point.
+Port Desire	Q923541	Puerto Deseado	Port Desire is Puerto Deseado in Patagonia.
+Port Egmont, Falkland Islands	none		Port Egmont, the British post on Saunders Island in the Falklands; the snapshot has no entry for it.
+Port Jackson	Q54504	Port Jackson	Port Jackson, the natural harbour of Sydney; the harbour entry rather than the city.
+Port Jackson Australia	Q54504	Port Jackson	Port Jackson, the harbour of Sydney; the source point is in central Australia.
+Port Mahon	Q49550	Maó	Port Mahon is Maó, Menorca.
+Port Philip	Q1324526	Port Phillip	Port Phillip bay in Victoria, matching the source point.
+Port Royal Jamaica	Q685357	Port Royal	Port Royal, the naval port of Jamaica.
+Porta Praya	Q3751	Praia	Misspelt Porto Praya, i.e. Praia on Santiago, Cape Verde.
+Porto Praya	Q3751	Praia	Porto Praya is Praia on Santiago, Cape Verde; point matches.
+Portsmouth, Via St Helena	Q72259	Portsmouth	Voyage home to Portsmouth, England, by way of St Helena; linked to the destination.
+Prince Of Wales Island	Q1150673	Penang Island	Prince of Wales Island was the period name of Penang, the East India port.
+Prince Of Wales Island (Penang)	Q1150673	Penang Island	Prince of Wales Island is Penang Island.
+Princes Island	none		Could be Panaitan in the Sunda Strait or Príncipe in the Gulf of Guinea; no point to choose by.
+Puerto De Macao	Q3916279	Portuguese Macau	Port of Macao, then Portuguese Macau; point matches.
+Puerto Reservado	none		A port name that cannot be identified.
+Punto Gale	Q319366	Galle	Point de Galle, the Ceylon port, matching the source point.
+Punto Galle	Q319366	Galle	Point de Galle, the Ceylon port, matching the source point.
+Quiloa East Africa	Q1741475	Kilwa Kisiwani	Quiloa is Kilwa Kisiwani in Tanzania.
+Quilon	Q321475	Kollam	Quilon is Kollam, Malabar coast.
+Québec	Q2145	Quebec City	The port of Quebec City rather than the province.
+Ramekens	none		Rammekens fort and roads at Flushing, Zeeland; no snapshot entry found.
+Richibouctou	Q3431443	Richibucto	Richibucto, the New Brunswick timber port.
+Rio	Q8678	Rio de Janeiro	Logbook shorthand for Rio de Janeiro, not the US villages.
+Rio Berbice	Q2896921	Berbice River	The Berbice River in Guyana, whose mouth the point marks.
+Rio Demerary	Q1185369	Demerara River	The Demerara River in Guyana.
+River Plate	Q35827	Río de la Plata	The River Plate estuary.
+Rodriquez	Q208668	Rodrigues	Misspelt Rodrigues, the Mascarene island.
+Roterdam	Q34370	Rotterdam	Misspelling of Rotterdam.
+San Blas (Nueva España)	Q5482273	San Blas	San Blas, the Spanish naval port in Nayarit, New Spain.
+San Lorenzo De Nuca	Q459810	Nootka Sound	San Lorenzo de Nuca, the Spanish post at Nootka Sound.
+San Salvador	none		Could be Salvador da Bahia, San Salvador in the Bahamas or Central America; no point to choose by.
+San Sebastian	Q945061	Ilhabela	The island of São Sebastião off São Paulo, now Ilhabela, matching the source point.
+San Thomé	Q233124	São Tomé Island	São Tomé island in the Gulf of Guinea.
+Sandy Hook	Q1028611	Sandy Hook	Sandy Hook peninsula at the entrance to New York harbour, not the inland namesakes.
+Santa Catalina	Q1191273	Santa Catarina Island	Spanish name for Santa Catarina Island, Brazil; logbook point lies at the island, not the Philippine or Colombian namesakes.
+Santa Catalina (Brasil)	Q1191273	Santa Catarina Island	Santa Catarina Island off southern Brazil, the anchorage used by ships rounding Cape Horn.
+Santa Catalina Y De Allí A España	none		A voyage route through Santa Catalina and Spain, not a single place.
+Santa Cathalina	Q1191273	Santa Catarina Island	Variant spelling of Santa Catalina, taken as the Brazilian island like the other logbook uses.
+Sauger Roads	none		Saugor Roads, the anchorage off Sagar Island in the Hooghly mouth; no entry for the anchorage.
+Saugor Roads	none		Saugor Roads, the anchorage off Sagar Island in the Hooghly mouth; no entry for the anchorage.
+Schiedam	Q204709	Schiedam	The Dutch port town of Schiedam near Rotterdam.
+Simon'S Bay	none		Simon's Bay, the naval anchorage at the Cape; the snapshot has no entry for the bay itself.
+Simons Bay	none		Simon's Bay, the naval anchorage at the Cape; the snapshot has no entry for the bay itself, only the town.
+Simonsbaai	none		Dutch for Simon's Bay, the anchorage in False Bay; the snapshot has no entry for the bay itself.
+Singapore (Via Anger)	Q334	Singapore	Voyage to Singapore by way of Anyer; linked to the destination.
+Sisirán	none		Probably Sisiran harbour in the Philippines, but no snapshot entry found and the identification is uncertain.
+Soerabaija	Q11462	Surabaya	Dutch spelling of Surabaya, the Java port, matching the source point.
+Soerabaja	Q11462	Surabaya	Dutch spelling of Surabaya, Java; point matches.
+Soerabaya	Q11462	Surabaya	Dutch spelling of Surabaya, the Java port, matching the source point.
+Sourabaija	Q11462	Surabaya	Variant spelling of Surabaya, Java; point matches.
+Sourabaya	Q11462	Surabaya	Spelling of Surabaya, the Java port.
+Spitsbergen	Q21162	Spitsbergen	Spitsbergen, the Arctic whaling grounds island; the source point near Bergen is far from it.
+Spitsbergen, Edinburgh	none		A voyage route through two places, not a single place.
+St Augustine	none		Could be St Augustine in Florida or St Augustine's Bay in Madagascar; no point to choose by.
+St Augustines	none		St Augustine's Bay in south-west Madagascar; the snapshot has no entry for the bay.
+St Augustins Bay, Madagascar	none		St Augustine's Bay in southwest Madagascar; the snapshot has no entry for the bay.
+St Catharine'S (South America)	Q1191273	Santa Catarina Island	St Catherine's in South America is Santa Catarina Island, Brazil.
+St Catherine	Q1191273	Santa Catarina Island	English name for Santa Catarina Island, Brazil; logbook point lies just off it.
+St Domingue	Q861551	Saint-Domingue	The French colony of Saint-Domingue on Hispaniola.
+St Eustacius	Q26180	Sint Eustatius	Period spelling of Sint Eustatius, the Dutch Caribbean island; point matches.
+St George D'Elmina	Q55264655	Elmina Castle	The castle of St George d'Elmina on the Gold Coast, matching the source point.
+St George D'Elminar	Q55264655	Elmina Castle	The castle of St George d'Elmina on the Gold Coast, matching the source point.
+St Helena	Q34497	Saint Helena	The South Atlantic island of St Helena, a regular East India calling point; the source point lies near it.
+St Hellena	Q34497	Saint Helena	Misspelt St Helena, the South Atlantic island; point matches.
+St Jago	Q108448	Santiago	Santiago (St Jago) island in Cape Verde, matching the source point.
+St John'S Newfoundland	Q2082	St. John's	St John's, Newfoundland.
+St Johns	none		Could be St John's, Newfoundland or St John's, Antigua; no point to choose between them.
+St Johns (Nf)	Q2082	St. John's	St John's, Newfoundland.
+St Johns, Newfoundland	Q2082	St. John's	St John's, the port of Newfoundland, named explicitly.
+St Marie, Isle De Rhee	Q910030	Sainte-Marie-de-Ré	Sainte-Marie on the Isle of Ré.
+St Martin	Q25596	Saint Martin	The Leeward island of St Martin; the logbook point is far to the east-south-east, near Barbados.
+St Marys Madagascar	Q1321311	Nosy Boraha	Île Sainte-Marie off Madagascar, now Nosy Boraha.
+St Salvador	Q36947	Salvador	São Salvador da Bahia in Brazil, matching the source point.
+St Thomas (Sao Tome)	Q233124	São Tomé Island	The name itself says São Tomé in the Gulf of Guinea. The logbooks' point for it is in the Virgin Islands, which is the other St Thomas; the name is followed, as for 'St Thomas, Gulf Of Guinea'.
+St Thomas, Gulf Of Guinea	Q233124	São Tomé Island	São Tomé island in the Gulf of Guinea; the source point is at St Thomas in the Virgin Islands.
+St. Augustine Madagascar	none		St Augustine's Bay in southwest Madagascar; the snapshot has no entry for the bay.
+St. Thomee	Q233124	São Tomé Island	São Tomé island in the Gulf of Guinea.
+Sta Catalina Y Montevideo	none		A voyage route through two places, not a single place.
+Sta. Cathalina (Brasil)	Q1191273	Santa Catarina Island	Santa Catarina island off southern Brazil, a Spanish calling point.
+Stockton	Q989418	Stockton-on-Tees	Stockton-on-Tees, the English timber import port.
+Straat Bali	Q604492	Bali Strait	Dutch for the Bali Strait.
+Straat Sunda	Q192790	Sunda Strait	Dutch for the Sunda Strait, matching the source point.
+Sumatra	Q3492	Sumatra	The island of Sumatra.
+Sumba (Off Java)	Q206368	Sumba Island	Sumba Island; the logbook point lies inland in central Java, so it is off.
+Sumbava (E Bali)	Q186367	Sumbawa Island	Sumbawa island east of Bali.
+Sunda Straight	Q192790	Sunda Strait	Misspelt Sunda Strait.
+Sundu Strait Via St Helena	Q192790	Sunda Strait	Misspelt Sunda Strait, with a via note; linked to the strait.
+Suriname Via West Afrika	none		A voyage route through two places, not a single place.
+Tafelbaai	Q531909	Table Bay	Dutch for Table Bay, the Cape Town anchorage.
+Talcaguana	Q41997	Talcahuano	Period spelling of Talcahuano, Chile; point matches.
+Teneriffe	Q40846	Tenerife	Period spelling of Tenerife in the Canary Islands.
+The Netherlands	Q55	Netherlands	The country of the Netherlands as a home destination.
+Tierra Del Fuego	Q82601	Tierra del Fuego	The Tierra del Fuego archipelago.
+Tillicherry	Q367354	Thalassery	Tellicherry, the Malabar coast port now Thalassery, matching the source point.
+Timrå	Q1195439	Timrå	Timrå, the Swedish sawmill port near Sundsvall.
+Tirikunamalaya	Q323873	Trincomalee	Tamil form of Trincomalee, Ceylon; point matches.
+Tjilatjap	Q12478970	Cilacap	Dutch spelling of Cilacap, the south Java port town.
+Torbay	Q1136118	Torbay	Tor Bay in Devon, the fleet anchorage, linked to the Torbay entry that covers the bay.
+Trincomale	Q323873	Trincomalee	Trincomalee, the Ceylon harbour.
+Varberg	Q21168	Varberg	The Swedish Kattegat port of Varberg.
+Vilagarcía de Arousa	Q1442637	Vilagarcía de Arousa	Galician port of Vilagarcía de Arousa.
+Virginia	Q1070529	Colony of Virginia	Virginia as a colony and destination in the period.
+W. C. Africa	Q4412	West Africa	West Coast of Africa, a timber shipping region; linked to West Africa.
+Wampoe	Q1023890	Huangpu District	Dutch spelling of Whampoa, the Canton anchorage; Huangpu District carries the Whampoa alias.
+Waterford	Q183551	Waterford	The port city of Waterford, Ireland, not the county or US namesakes.
+West Africa	Q4412	West Africa	The West African region.
+West Afrika	Q4412	West Africa	Dutch for West Africa, a wide region, linked to the region entry.
+West Bay	none		A Nova Scotia West Bay by the timber-list point; the snapshot entries are namesakes elsewhere.
+West Indies	Q669037	West Indies	The West Indies region of the Caribbean.
+West-Indie	Q669037	West Indies	Dutch for the West Indies, a wide region.
+Whampoa	Q1023890	Huangpu District	Whampoa, the anchorage below Canton; Huangpu District in Guangzhou carries the Whampoa alias.
+Whampoe	Q1023890	Huangpu District	Whampoa, the Canton anchorage, now Huangpu District of Guangzhou.
+Wijnkopers Baai	none		Wijnkoopsbaai (Pelabuhan Ratu bay), south Java; no entry for the bay itself.
+Willemsoord	Q9911	Den Helder	Willemsoord, the naval dockyard at Den Helder; the snapshot's Willemsoord is an inland namesake village.
+Woolwich	Q1006232	Woolwich	Woolwich on the Thames, the London dockyard district, not the Maine or Ontario namesakes.
+York Factory	Q1313314	York Factory	Hudson's Bay Company trading post on Hudson Bay.

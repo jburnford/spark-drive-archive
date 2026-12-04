@@ -16,7 +16,9 @@
     "curated_cust4_abbreviations.tsv": 96,
     "curated_cust4_heading_crosswalk.tsv": 1455,
     "curated_cust4_minted_places.tsv": 2,
-    "curated_cust4_origin_crosswalk.tsv": 515
+    "curated_cust4_origin_crosswalk.tsv": 515,
+    "curated_ttj_term_crosswalk.tsv": 87,
+    "curated_port_links.tsv": 330
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
@@ -129,8 +131,8 @@
       "bytes": 71480
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "fef0f910d627ac260166eaf019b846a2c9c91091ca5b997c363de120280efad2",
-      "bytes": 3923832
+      "sha256": "93afe4aee289cfcff6482a46bb437257c8f864448f9b1d60a963bb2090ff007d",
+      "bytes": 3936066
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
       "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
@@ -173,8 +175,8 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "fef0f910d627ac260166eaf019b846a2c9c91091ca5b997c363de120280efad2",
-      "bytes": 3923832
+      "sha256": "93afe4aee289cfcff6482a46bb437257c8f864448f9b1d60a963bb2090ff007d",
+      "bytes": 3936066
     },
     "docs/data/open-empire.ttl.gz": {
       "sha256": "667e72a572050d0714b8b9aff1c4301775aa926358a0745570de97395adfc993",
@@ -251,6 +253,58 @@
     "layer2_llm/cust4/cust4_units.tsv": {
       "sha256": "3c10e1681a71342c67fbf6cc4bfdd797e4a977bbf7d4944b48489c151aa4d6a4",
       "bytes": 19919
+    },
+    "layer2_llm/ttj/README.md": {
+      "sha256": "84cc9be1521bb8ded9b4ee03151373dd4d93670aba0fab13c2f28dc17279431d",
+      "bytes": 3200
+    },
+    "layer2_llm/ttj/TTJ_INGEST_REPORT.md": {
+      "sha256": "79bc92ef4f29a2ab44aaa84a1d3392efecf3a8683f1891d5ddc42b71ec6accf8",
+      "bytes": 1284
+    },
+    "layer2_llm/ttj/curated_ttj_term_crosswalk.tsv": {
+      "sha256": "c2afe6cc7e43a0f4fbcda37fa1f6a965ef46592729fa6844aeb06b763fb42d57",
+      "bytes": 14126
+    },
+    "layer2_llm/ttj/ttj_port_commodity.tsv": {
+      "sha256": "b5d510c2ca49063b4cde84c88aed11f3d731b652c7472b0aef91e5a981aba2db",
+      "bytes": 6948287
+    },
+    "layer2_llm/ttj/ttj_routes.tsv": {
+      "sha256": "760b7567724fe1af842efbee9e21b4fd4847e3a62514c05eafbda723cd006d6a",
+      "bytes": 3592077
+    },
+    "layer2_llm/ttj/ttj_terms.tsv": {
+      "sha256": "2e9994582d73bee56165854b6dc48bc1cac44996a4d53507c6bba826ebfd3680",
+      "bytes": 5363
+    },
+    "ports/PORT_GAZETTEER_REPORT.md": {
+      "sha256": "2940fc131668a2f7c35d6d1b7a8cfbc05629d1f6b2eeced30a87e741719c72a9",
+      "bytes": 666
+    },
+    "ports/README.md": {
+      "sha256": "5b16e5072ef5af6f00442e0ea6f53d033eb6413f4b064d31fba5e627ce4ed261",
+      "bytes": 2468
+    },
+    "ports/curated_port_links.tsv": {
+      "sha256": "917a7da6736fe4d53877875253b941468ef2d1e4c2f18cc131d3ad052f87c567",
+      "bytes": 30742
+    },
+    "ports/port_gazetteer.tsv": {
+      "sha256": "4dfd8f6af392d3ce3249e5ecd4ffb2859e160d8f29c7503ae633df2034dc7709",
+      "bytes": 221627
+    },
+    "ports/port_review_queue.tsv": {
+      "sha256": "c0b4dc36e0ad47612f46b9c3c90f2a989669e9e4232a3b276f92ceeba9868405",
+      "bytes": 74617
+    },
+    "docs/data/cust4-map.json": {
+      "sha256": "4081be5280d14c4aa4864529e30c1e7c46ff4c292cb2a5cbfc3bca09086bd01e",
+      "bytes": 906273
+    },
+    "docs/data/ttj-timber.json": {
+      "sha256": "b82871536414ede44c357424c7d8c9ab04e9b937d7bdf3cca3f9f54e31d5928e",
+      "bytes": 1199553
     }
   }
 }

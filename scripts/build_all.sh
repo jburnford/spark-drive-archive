@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rebuild every published artifact in dependency order, then write the manifest and verify the result.
 # Needs: python with duckdb + rdflib, the raw sources under human_trade/raw_sources/, and the external data
-# roots (override with OE_WD_SLIM_GLOB, OE_OCR_ROOT, OE_GUTENBERG_ROOT, OE_CUST4_ROOT). Outputs are deterministic.
+# roots (override with OE_WD_SLIM_GLOB, OE_OCR_ROOT, OE_GUTENBERG_ROOT, OE_CUST4_ROOT, OE_TTJ_ROOT, OE_CLIWOC_ROOT). Outputs are deterministic.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY="${PYTHON:-python3}"
@@ -12,6 +12,8 @@ PY="${PYTHON:-python3}"
 "$PY" human_trade/scripts/build_skos_v4.py               # customs vocabulary (+ curated tables)
 "$PY" scripts/build_commodity_gazetteer.py               # document-attested tier, gazetteer, extended vocabulary
 "$PY" scripts/build_cust4_layer.py                       # Layer 2: CUST 4 ledgers (needs OE_CUST4_ROOT)
+"$PY" scripts/build_port_gazetteer.py                    # ports of the timber lists and CLIWOC logbooks (needs OE_TTJ_ROOT, OE_CLIWOC_ROOT)
+"$PY" scripts/build_ttj_layer.py                         # Layer 2: Timber Trades Journal shipments (needs OE_TTJ_ROOT)
 "$PY" scripts/unpack_unenumerated_from_books.py          # catalogue of unenumerated commodities
 "$PY" scripts/build_end_use_network.py                   # end-use network and evidence records
 "$PY" human_trade/scripts/build_skos_html_inspector.py   # HTML inspector and docs/index.html

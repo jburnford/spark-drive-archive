@@ -374,6 +374,47 @@ def main():
         (DOCS_HTML.parent / "data" / "cust4-map.json").write_text(
             json.dumps({"years": map_years, "places": map_places}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+    # ---- Timber Trades Journal layer: ports, routes and product forms (written beside the page)
+    TTJ = BASE.parent / "layer2_llm" / "ttj"
+    ttj_stats = {"shipments": 0, "ports": 0}
+    if (TTJ / "ttj_routes.tsv").exists():
+        with open(BASE.parent / "ports" / "port_gazetteer.tsv", encoding="utf-8", newline="") as fh:
+            gaz = {r["port_id"]: r for r in csv.DictReader(fh, delimiter="\t")}
+        pidx, tports = {}, []
+
+        def pi(pid):
+            if pid not in pidx:
+                g = gaz[pid]
+                if not g["lat"]:
+                    return None
+                pidx[pid] = len(tports)
+                tports.append({"n": g["port_name"], "lat": float(g["lat"]), "lon": float(g["lon"]), "q": g["wikidata_qid"],
+                               "w": g["wd_label"]})
+            return pidx[pid]
+        t_routes, t_pc, forms, fidx, unplaced = [], [], [], {}, 0
+        with open(TTJ / "ttj_routes.tsv", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                o, d, n = pi(r["origin_port_id"]), pi(r["arrival_port_id"]), int(r["shipments"])
+                ttj_stats["shipments"] += n
+                if o is None or d is None:
+                    unplaced += n
+                    continue
+                t_routes.append([o, d, int(r["year"]), n])
+        with open(TTJ / "ttj_port_commodity.tsv", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                i = pi(r["port_id"])
+                if i is None:
+                    continue
+                if r["product_form"] not in fidx:
+                    fidx[r["product_form"]] = len(forms)
+                    forms.append({"f": r["product_form"], "c": r["concept_id"], "l": r["concept_label"]})
+                t_pc.append([i, 0 if r["direction"] == "shipped_from" else 1, fidx[r["product_form"]], int(r["year"]), int(r["shipments"])])
+        ttj_stats["ports"], ttj_stats["unplaced"] = len(tports), unplaced
+        (DOCS_HTML.parent / "data").mkdir(exist_ok=True)
+        (DOCS_HTML.parent / "data" / "ttj-timber.json").write_text(
+            json.dumps({"ports": tports, "forms": forms, "routes": t_routes, "pc": t_pc}, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8")
+
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -584,6 +625,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     <button class="tab" id="btn-industries" onclick="switchTab('industries', this)">Industries / End-Use Network ({len(ind_meta)})</button>
     <button class="tab" id="btn-places" onclick="switchTab('places', this)">Places &amp; Polities (499)</button>
     <button class="tab" id="btn-map" onclick="switchTab('map', this)">Map of Origins ({len(map_places)} places)</button>
+    <button class="tab" id="btn-timber" onclick="switchTab('timber', this)">Timber Trade 1874–1900 ({ttj_stats["ports"]} ports)</button>
     <button class="tab" id="btn-ledgers" onclick="switchTab('ledgers', this)">Customs Ledgers 1809–1860 ({led_tot["lines"]:,} lines)</button>
   </div>
 
@@ -746,6 +788,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     </table>
   </div>
 
+    <div id="lm-tip" style="position:fixed;display:none;pointer-events:none;z-index:2000;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.18);padding:6px 9px;font-size:0.8rem;max-width:300px"></div>
   <!-- TAB: MAP OF LEDGER ORIGINS -->
   <div id="tab-map" class="panel">
     <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
@@ -774,11 +817,48 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
         <div id="tm-legend" style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.76rem;color:var(--muted);margin:6px 0 0 2px"></div>
       </div>
     </div>
-    <div id="lm-tip" style="position:fixed;display:none;pointer-events:none;z-index:2000;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.18);padding:6px 9px;font-size:0.8rem;max-width:300px"></div>
     <h3 id="lm-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
     <table>
       <thead id="lm-thead"></thead>
       <tbody id="lm-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- TAB: TIMBER TRADES JOURNAL -->
+  <div id="tab-timber" class="panel">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
+      <strong>Timber cargoes arriving at British and Irish ports, 1874–1900, port by port.</strong>
+      From the weekly import lists of the <em>Timber Trades Journal</em>: {ttj_stats["shipments"]:,} shipments between {ttj_stats["ports"]} ports.
+      Click a port to see where its cargoes went or came from and what they were; click a product in the treemap to see the ports that shipped and received it.
+      <strong>Figures are numbers of shipments, not quantities</strong>: the quantities in the lists could not be read reliably.
+      Coverage is mostly odd years, because the volumes were photographed every other year. The lists were read by a language model and parsed by rule;
+      ports and products were right about 95% of the time against a hand transcription.
+      <a href="{REPO_URL}/blob/main/layer2_llm/ttj/README.md">About this layer</a> ·
+      <a href="{REPO_URL}/raw/main/layer2_llm/ttj/ttj_routes.tsv">routes (TSV)</a> ·
+      <a href="{REPO_URL}/raw/main/layer2_llm/ttj/ttj_port_commodity.tsv">ports by product (TSV)</a> ·
+      <a href="{REPO_URL}/raw/main/ports/port_gazetteer.tsv">port gazetteer (TSV)</a>
+    </div>
+    <div class="controls" style="align-items:center;flex-wrap:wrap">
+      <label for="tt-year" style="font-size:0.88rem"><strong>Year</strong></label>
+      <select id="tt-year" onchange="ttState.year = this.value; drawTimber()"></select>
+      <span style="font-size:0.82rem;color:var(--muted)">
+        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2a78d6;vertical-align:-1px"></span> port of loading
+        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#eb6834;vertical-align:-1px;margin-left:8px"></span> British or Irish port of arrival
+      </span>
+      <span id="tt-selection" style="font-size:0.88rem"></span>
+    </div>
+    <div id="tt-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
+    <div class="lm-grid">
+      <div id="tt-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
+      <div>
+        <div id="tt-tm-title" style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px"></div>
+        <div id="tt-tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden"></div>
+      </div>
+    </div>
+    <h3 id="tt-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
+    <table>
+      <thead id="tt-thead"></thead>
+      <tbody id="tt-tbody"></tbody>
     </table>
   </div>
 
@@ -1821,6 +1901,7 @@ function switchTab(name, btn) {{
   if (name === 'places') renderPlaces();
   if (name === 'ledgers') renderLedgers();
   if (name === 'map') openMap();
+  if (name === 'timber') openTimber();
 }}
 
 // ---- Linked map and treemap of ledger origins (Leaflet is loaded only when the tab is first opened) ----
@@ -1846,8 +1927,10 @@ async function openMap() {{
   const note = document.getElementById('map-note');
   note.textContent = 'Loading map...';
   try {{
-    await loadOnce('link', {{rel: 'stylesheet', href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'}});
-    await loadOnce('script', {{src: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'}});
+    if (!window.L) {{
+      await loadOnce('link', {{rel: 'stylesheet', href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'}});
+      await loadOnce('script', {{src: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'}});
+    }}
     MAPDATA = await (await fetch('data/cust4-map.json')).json();
   }} catch (e) {{ note.textContent = 'The map could not be loaded (it needs an internet connection).'; return; }}
   // start on the year with the most ledger lines: sums across years mix full and part-transcribed ledgers
@@ -2006,6 +2089,136 @@ function drawLinkedTable() {{
   document.getElementById('lm-table-title').textContent = title + (rows.length > 40 ? ` (largest 40 of ${{lmNum(rows.length)}})` : '');
   document.getElementById('lm-thead').innerHTML = `<tr><th>${{first}}</th><th style="text-align:right">${{st.measure === 'v' ? 'Value (£)' : 'Ledger lines'}}</th><th style="text-align:right">Share</th></tr>`;
   document.getElementById('lm-tbody').innerHTML = rows.slice(0, 40).map(r => `<tr><td>${{r[0]}}</td>` + right(lmNum(r[1])) + right((100 * r[1] / total).toFixed(1) + '%') + '</tr>').join('');
+}}
+
+// ---- Timber Trades Journal: linked port map and treemap (shipment counts) ----
+let TT = null, TTMAP = null, TTLAYER = null;
+const ttState = {{year: '', port: null, form: null}};
+const TT_OUT = '#2a78d6', TT_IN = '#eb6834';
+async function openTimber() {{
+  if (TTMAP) {{ TTMAP.invalidateSize(); return; }}
+  const note = document.getElementById('tt-note');
+  note.textContent = 'Loading map...';
+  try {{
+    if (!window.L) {{
+      await loadOnce('link', {{rel: 'stylesheet', href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'}});
+      await loadOnce('script', {{src: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'}});
+    }}
+    TT = await (await fetch('data/ttj-timber.json')).json();
+  }} catch (e) {{ note.textContent = 'The map could not be loaded (it needs an internet connection).'; return; }}
+  const perYear = {{}};
+  TT.routes.forEach(r => perYear[r[2]] = (perYear[r[2]] || 0) + r[3]);
+  const years = Object.keys(perYear).sort();
+  ttState.year = years.slice().sort((a, b) => perYear[b] - perYear[a])[0];
+  const sel = document.getElementById('tt-year');
+  sel.innerHTML = years.map(y => `<option value="${{y}}">${{y}} (${{lmNum(perYear[y])}})</option>`).join('') + '<option value="">All years</option>';
+  sel.value = ttState.year;
+  TTMAP = L.map('tt-map', {{worldCopyJump: true}}).setView([52, -15], 3);
+  L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom: 10,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(TTMAP);
+  window.addEventListener('resize', () => {{ if (document.getElementById('tab-timber').classList.contains('active')) drawTimberTreemap(); }});
+  drawTimber();
+}}
+const ttYear = y => !ttState.year || String(y) === ttState.year;
+const ttShips = n => lmNum(n) + (n === 1 ? ' shipment' : ' shipments');
+function drawTimber() {{
+  const st = ttState;
+  const chip = (label, clear) => `<span style="display:inline-block;background:var(--accent-soft);border:1px solid var(--border);border-radius:12px;padding:1px 4px 1px 9px;margin-left:6px">${{label}} <button onclick="${{clear}}" title="Clear" style="border:0;background:none;cursor:pointer;color:var(--accent);font-weight:700">×</button></span>`;
+  document.getElementById('tt-selection').innerHTML =
+    (st.port !== null ? chip('Port: <strong>' + esc(TT.ports[st.port].n) + '</strong>', 'ttState.port=null;drawTimber()') : '')
+    + (st.form !== null ? chip('Product: <strong>' + esc(TT.forms[st.form].f) + '</strong>', 'ttState.form=null;drawTimber()') : '');
+  document.getElementById('tt-note').textContent = 'Circle area and box area follow the number of shipments.'
+    + (st.year ? '' : ' All years: mostly odd years, so not an even run.');
+  // per-port totals for the current view
+  const out = new Map(), inn = new Map(), lines = [];
+  const add = (m, k, n) => m.set(k, (m.get(k) || 0) + n);
+  if (st.form !== null) {{
+    for (const r of TT.pc) if (r[2] === st.form && ttYear(r[3])) add(r[1] ? inn : out, r[0], r[4]);
+  }} else if (st.port !== null) {{
+    for (const r of TT.routes) if (ttYear(r[2])) {{
+      if (r[0] === st.port) {{ add(inn, r[1], r[3]); }}
+      else if (r[1] === st.port) {{ add(out, r[0], r[3]); }}
+    }}
+    for (const [k, n] of inn) lines.push([st.port, k, n]);
+    for (const [k, n] of out) lines.push([k, st.port, n]);
+  }} else {{
+    for (const r of TT.routes) if (ttYear(r[2])) {{ add(out, r[0], r[3]); add(inn, r[1], r[3]); }}
+  }}
+  if (TTLAYER) TTLAYER.remove();
+  TTLAYER = L.layerGroup().addTo(TTMAP);
+  const max = Math.max(1, ...out.values(), ...inn.values());
+  if (lines.length) {{
+    const lmax = Math.max(...lines.map(l => l[2])), me = TT.ports[st.port];
+    lines.sort((a, b) => a[2] - b[2]).forEach(([a, b, n]) => {{
+      const o = TT.ports[a], d = TT.ports[b];
+      L.polyline([[o.lat, o.lon], [d.lat, d.lon]], {{color: '#44505c', weight: 0.6 + 4 * Math.sqrt(n / lmax), opacity: 0.35, interactive: false}}).addTo(TTLAYER);
+    }});
+    L.circleMarker([me.lat, me.lon], {{radius: 7, color: '#111', weight: 2.5, fillColor: '#fff', fillOpacity: 1}})
+      .bindTooltip(`<strong>${{esc(me.n)}}</strong> (chosen)`).on('click', () => {{ st.port = null; drawTimber(); }}).addTo(TTLAYER);
+  }}
+  const marks = [];
+  for (const [k, n] of out) marks.push([k, n, TT_OUT, 'loaded']);
+  for (const [k, n] of inn) marks.push([k, n, TT_IN, 'arrived']);
+  marks.sort((a, b) => b[1] - a[1]).forEach(([k, n, hue, word]) => {{
+    const p = TT.ports[k];
+    L.circleMarker([p.lat, p.lon], {{radius: 2.5 + 22 * Math.sqrt(n / max), color: '#fff', weight: 1, fillColor: hue, fillOpacity: 0.72}})
+      .bindTooltip(`<strong>${{ttShips(n)}}</strong> ${{word}}<br>${{esc(p.n)}}` + (p.w && p.w !== p.n ? ` <span style="color:#666">(${{esc(p.w)}})</span>` : ''))
+      .on('click', () => {{ st.port = k; st.form = null; drawTimber(); }})
+      .addTo(TTLAYER);
+  }});
+  drawTimberTreemap(); drawTimberTable(out, inn);
+}}
+function ttFormTotals() {{
+  const st = ttState, tot = new Map();
+  // for one port: every product it shipped or received; otherwise arrivals, so each cargo is counted once
+  for (const r of TT.pc) if (ttYear(r[3]) && (st.port !== null ? r[0] === st.port : r[1] === 1)) tot.set(r[2], (tot.get(r[2]) || 0) + r[4]);
+  return tot;
+}}
+function drawTimberTreemap() {{
+  const st = ttState, box = document.getElementById('tt-tm'), tot = ttFormTotals();
+  const grand = [...tot.values()].reduce((a, b) => a + b, 0);
+  document.getElementById('tt-tm-title').textContent = (st.port !== null ? 'Products at ' + TT.ports[st.port].n : 'Products arriving at all ports')
+    + ', ' + (st.year || 'all years') + (grand ? ' — ' + lmNum(grand) + ' cargo mentions' : '');
+  box.innerHTML = '';
+  if (!grand) {{ box.innerHTML = '<div style="padding:16px;color:var(--muted)">Nothing recorded for this selection.</div>'; return; }}
+  const items = [...tot].map(([f, v]) => ({{f, v}})).sort((a, b) => b.v - a.v);
+  for (const k of squarify(items, 0, 0, box.clientWidth, box.clientHeight)) {{
+    const w = k.w - 2, h = k.h - 2; if (w < 1 || h < 1) continue;
+    const cell = document.createElement('div'), chosen = st.form === k.f, form = TT.forms[k.f];
+    cell.style.cssText = `position:absolute;left:${{k.x + 1}}px;top:${{k.y + 1}}px;width:${{w}}px;height:${{h}}px;box-sizing:border-box;overflow:hidden;cursor:pointer;white-space:pre-line;`
+      + `background:color-mix(in srgb, #008300 ${{st.form !== null && !chosen ? 12 : 30}}%, #fff);outline:${{chosen ? '2.5px solid #111' : 'none'}};outline-offset:-2px;`
+      + 'font-size:10.5px;line-height:1.2;color:#1e242b;padding:2px 3px';
+    if (w > 44 && h > 15) cell.textContent = form.f + (h > 30 ? '\\n' + lmNum(k.v) : '');
+    cell.tabIndex = 0;
+    const tip = `<strong>${{lmNum(k.v)}}</strong> (${{(100 * k.v / grand).toFixed(1)}}%)<br>${{esc(form.f)}}`
+      + (form.l ? `<br><span style="color:#666">Concept: ${{esc(form.l)}}</span>` : '<br><span style="color:#666">No concept yet</span>');
+    cell.onpointermove = ev => {{ cell.style.filter = 'brightness(0.93)'; lmTip(ev, tip); }};
+    cell.onpointerleave = () => {{ cell.style.filter = ''; lmTip(null); }};
+    const pick = () => {{ st.form = chosen ? null : k.f; st.port = null; lmTip(null); drawTimber(); }};
+    cell.onclick = pick; cell.onkeydown = ev => {{ if (ev.key === 'Enter' || ev.key === ' ') {{ ev.preventDefault(); pick(); }} }};
+    cell.setAttribute('aria-label', form.f + ', ' + lmNum(k.v));
+    box.appendChild(cell);
+  }}
+}}
+function drawTimberTable(out, inn) {{
+  const st = ttState, right = v => `<td style="text-align:right">${{v}}</td>`, yr = st.year || 'all years';
+  let title, head, rows;
+  if (st.port === null && st.form === null) {{
+    const tot = ttFormTotals(), g = [...tot.values()].reduce((a, b) => a + b, 0);
+    title = `Products arriving at all ports, ${{yr}}`; head = ['Product', 'Concept in the vocabulary', 'Cargo mentions', 'Share'];
+    rows = [...tot].sort((a, b) => b[1] - a[1]).map(([f, v]) => [esc(TT.forms[f].f),
+      TT.forms[f].c ? `<span class="badge b-comb" style="cursor:pointer" onclick="jumpToConcept('${{TT.forms[f].c}}')">${{TT.forms[f].c}}</span> ${{esc(TT.forms[f].l)}}` : '<span style="color:#888">none yet</span>',
+      lmNum(v), (100 * v / g).toFixed(1) + '%']);
+  }} else {{
+    const what = st.form !== null ? TT.forms[st.form].f : TT.ports[st.port].n;
+    title = st.form !== null ? `Ports shipping and receiving ${{what}}, ${{yr}}` : `Ports trading with ${{what}}, ${{yr}}`;
+    head = ['Port', 'Role', 'Shipments', ''];
+    rows = [...[...out].map(([k, n]) => [k, n, 'port of loading']), ...[...inn].map(([k, n]) => [k, n, 'port of arrival'])]
+      .sort((a, b) => b[1] - a[1]).map(([k, n, role]) => [esc(TT.ports[k].n), role, lmNum(n), '']);
+  }}
+  document.getElementById('tt-table-title').textContent = title + (rows.length > 40 ? ` (largest 40 of ${{lmNum(rows.length)}})` : '');
+  document.getElementById('tt-thead').innerHTML = '<tr>' + head.map((h, i) => `<th${{i > 1 ? ' style="text-align:right"' : ''}}>${{h}}</th>`).join('') + '</tr>';
+  document.getElementById('tt-tbody').innerHTML = rows.slice(0, 40).map(r => `<tr><td>${{r[0]}}</td><td>${{r[1]}}</td>` + right(r[2]) + right(r[3]) + '</tr>').join('');
 }}
 
 function renderLedgers() {{

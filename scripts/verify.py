@@ -108,6 +108,27 @@ def main():
     check(f"every scoped reading points at a registered heading ({len(readings)})",
           all(any(o in concepts for o in ext.objects(r, oe("readingOf"))) for r in readings))
 
+    ttj = ROOT / "layer2_llm" / "ttj" / "ttj_port_commodity.tsv"
+    if ttj.exists():
+        import csv
+        reg_ids = {l.split("\t")[0] for l in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")}
+        with open(ROOT / "ports" / "port_gazetteer.tsv", encoding="utf-8", newline="") as fh:
+            gaz = list(csv.DictReader(fh, delimiter="\t"))
+        port_ids = {r["port_id"] for r in gaz}
+        check(f"port gazetteer: {len(gaz):,} ports, identifiers unique", len(port_ids) == len(gaz))
+        check("port gazetteer: every Wikidata link names its basis, and every point its source",
+              all((not r["wikidata_qid"] or r["link_basis"]) and (not r["lat"] or r["coord_source"]) for r in gaz))
+        with open(ttj, encoding="utf-8", newline="") as fh:
+            trows = list(csv.DictReader(fh, delimiter="\t"))
+        check(f"timber layer: every row is marked llm_extracted and names a port in the gazetteer ({len(trows):,})",
+              all(r["extraction_layer"] == "llm_extracted" and r["port_id"] in port_ids for r in trows))
+        check("timber layer: every linked product form names a registered heading and a relation",
+              all(r["concept_id"] in reg_ids and r["mapping_relation"] for r in trows if r["concept_id"]))
+        with open(ttj.parent / "ttj_routes.tsv", encoding="utf-8", newline="") as fh:
+            rrows = list(csv.DictReader(fh, delimiter="\t"))
+        check(f"timber layer: both ends of every route are ports in the gazetteer ({len(rrows):,})",
+              all(r["origin_port_id"] in port_ids and r["arrival_port_id"] in port_ids for r in rrows))
+
     c4 = ROOT / "layer2_llm" / "cust4" / "cust4_observations.tsv.gz"
     if c4.exists():
         import csv
