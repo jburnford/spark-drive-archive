@@ -1,0 +1,8 @@
+# Ledger shorthand expanded before a goods wording is matched. pattern is a regular expression on the lower-cased wording.
+pattern	replacement	rationale
+\by\.?\s?p\.(?=\s|$)	yellow pine	Glasgow timber ledgers write yellow pine as Y.P.
+\by\.\s?pine\b	yellow pine	Glasgow timber ledgers write yellow pine as Y. Pine.
+\bp\.\s?pine\b	pitch pine	Glasgow timber ledgers write pitch pine as P. Pine.
+\bpc(e)?s\b\.?	pieces	Pces and Pcs are pieces.
+\bbds\b\.?	boards	Bds is boards.
+\bmldgs?\b\.?	mouldings	Mldg is mouldings.

@@ -1,0 +1,894 @@
+# Goods wording -> concept, overriding the automatic matches. goods_key is the wording after abbreviations, lower-cased, letters and digits only.
+match_type	goods_key	goods_example	action	relation	concept_id	concept_label	rationale
+key	rubber	rubber	map	exact	htc:0015	Caoutchouc	Raw rubber; the vocabulary treats India rubber and caoutchouc as one raw commodity and Caoutchouc is the raw-material concept used for Para and other rubbers.
+key	white pieces	White Pces	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	White Pieces are sawn whitewood (spruce) pieces in a timber merchant's ledger. White (spruce/fir) and red (Scots pine) sawn softwood fall under sawn fir in the customs vocabulary.
+key	sawing	Sawing	not_commodity				Sawing is a sawmill service charge.
+key	white battens	White Battens	map	narrower	htc:0131	Battens	Whitewood battens; a kind of Battens.
+key	para rubber	Para rubber	map	narrower	htc:0015	Caoutchouc	Para rubber is Hevea rubber from the Amazon, a kind of raw caoutchouc.
+key	pitch pine pieces	P. Pine Pces	map	narrower	htc:1022	Timber Pine	Pitch pine pieces are sawn pitch pine; the timber crosswalk puts pitch pine under Timber Pine.
+key	bamboo	bamboo	map	exact	htc:2011	Canes Bamboo	Bamboo canes; Canes Bamboo. Doubt: at Kew some mentions are of the living plant.
+key	cinchona febrifuge	cinchona febrifuge	map	narrower	htc:0487	Drugs and Medicine	Cinchona febrifuge is a cheap mixture of cinchona alkaloids sold as a fever drug; no specific concept, so Drugs and Medicine, narrower.
+key	silk	silk	map	broader	htc:0263	Silk Raw	Silk in Kew sericulture files, mostly raw silk; the wording is wider than Silk Raw.
+key	red pieces	Red Pces	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Red Pieces are sawn redwood (Scots pine) pieces in a timber merchant's ledger. White (spruce/fir) and red (Scots pine) sawn softwood fall under sawn fir in the customs vocabulary.
+key	white deals	White Deals	map	narrower	htc:0033	Deals	Whitewood (spruce/fir) deals; a kind of Deals.
+key	cinchona succirubra	Cinchona succirubra	map	narrower	htc:0199	Bark Peruvian	Cinchona succirubra, the red-bark tree is a cinchona species or form grown for its bark; in Kew files the plain meaning is Peruvian (cinchona) bark.
+key	white lining	White Lining	map	narrower	htc:0004	Planks and Boards	White Lining is planed whitewood lining boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	red pine	Red Pine	map	exact	htc:0470	Timber Red Pine	Red pine timber; the timber crosswalk uses Timber Red Pine.
+key	seeds	seeds	map	narrower	htc:1907	Seeds and Plants	Seeds sent and received for cultivation in Kew files; the Seeds and Plants concept covers planting material.
+key	slabs	Slabs	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	Slabs are the rounded outer cuts left from sawing logs, sold cheaply. No specific concept; the wide sawn-or-hewn timber concept, narrower.
+key	birch	Birch	map	exact	htc:0322	Timber Birch	Birch timber; the timber crosswalk uses Timber Birch.
+key	lime	lime	map	narrower	htc:1224	Lemons Limes and Citrons	In Kew files 'lime' is mostly the West Indian lime fruit; the mineral lime is the other reading, less likely here.
+key	white sarking	White Sarking	map	narrower	htc:0004	Planks and Boards	White Sarking is whitewood roof-sarking boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	liberian coffee	Liberian coffee	map	narrower	htc:0076	Coffee	liberian coffee is a kind of coffee (species or origin); Coffee, narrower.
+key	sulphate of quinine	sulphate of quinine	map	exact	htc:0951	Quinine Sulphate of	Sulphate of quinine is the usual pharmaceutical form of quinine.
+key	gold	Gold	not_commodity				In a timber broker's letter books gold is money (payment in gold, the gold standard), not goods shipped.
+key	red bark	red bark	map	narrower	htc:0199	Bark Peruvian	Red bark is the cinchona bark of C. succirubra, a kind of Peruvian bark.
+key	lining	Lining	map	narrower	htc:0004	Planks and Boards	Lining is planed matched boards for wall and ceiling lining. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	yellow pine pieces	Y.P. Pces	map	narrower	htc:1022	Timber Pine	Yellow pine pieces are sawn yellow pine; the timber crosswalk puts yellow pine under Timber Pine.
+key	sarking	Sarking	map	narrower	htc:0004	Planks and Boards	Sarking is boarding laid over roof rafters. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	cinchona officinalis	Cinchona officinalis	map	narrower	htc:0199	Bark Peruvian	Cinchona officinalis, the crown-bark tree is a cinchona species or form grown for its bark; in Kew files the plain meaning is Peruvian (cinchona) bark.
+key	ceara rubber	Ceara rubber	map	narrower	htc:0015	Caoutchouc	Ceara rubber comes from Manihot glaziovii, a kind of raw caoutchouc.
+key	sugar cane	sugar-cane	new_concept_needed				Sugar cane as a crop and mill raw material; no concept for the cane itself (only sugar, molasses and cane juice).
+key	hevea	Hevea	map	narrower	htc:0015	Caoutchouc	Hevea is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	coffee leaf disease	coffee leaf disease	not_commodity				Coffee leaf disease (the fungus Hemileia vastatrix), a plant disease, not a commodity.
+key	red deals	Red Deals	map	narrower	htc:0033	Deals	Redwood (Scots pine) deals; a kind of Deals.
+key	alkaloids	alkaloids	map	narrower	htc:0487	Drugs and Medicine	Cinchona alkaloids (quinine and its sister bases) discussed as drugs in Kew files; Drugs and Medicine, narrower. Doubt: bare 'alkaloids' could be other drug bases, still within this heading.
+key	plants	plants	not_commodity				'plants' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	fibre	fibre	map	broader	htc:0414	Vegetable Substances applicable to the same uses as Hemp or Flax	Vegetable fibre in Kew files; the wording is wider than the hemp/flax-substitute fibre concept.
+key	red battens	Red Battens	map	narrower	htc:0131	Battens	Redwood battens; a kind of Battens.
+key	corn	corn	map	broader	htc:0001	Wheat	British 'corn' in a London firm's accounts means grain, chiefly wheat; wider than Wheat. Doubt: could include oats or barley.
+key	latex	latex	map	narrower	htc:0015	Caoutchouc	The milky juice tapped from rubber trees, the raw form of caoutchouc in Kew rubber files; mapped to Caoutchouc as the gazetteer does.
+key	white pine	White Pine	map	exact	htc:0260	Timber White Pine	White pine timber; the timber crosswalk uses Timber White Pine.
+key	ferns	ferns	not_commodity				'ferns' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	forests	forests	not_commodity				'forests' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	mahogany seed	Mahogany seed	map	narrower	htc:0737	Seeds of all Sorts	Mahogany seed sent for planting; planting material, Seeds and Plants. Seed for planting is filed with the other seed wordings under Seeds of all Sorts.
+key	sugarcane	sugarcane	new_concept_needed				Sugar cane as a crop and mill raw material; no concept for the cane itself (only sugar, molasses and cane juice).
+key	ficus elastica	Ficus elastica	map	narrower	htc:0015	Caoutchouc	Ficus elastica (Assam rubber) is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	ganja	gánjá	new_concept_needed				Ganja, the flowering tops of Indian hemp used as a drug; no cannabis-drug concept.
+key	paper	paper	map	exact	htc:1306	Paper of all Kinds (except Hangings)	Paper as a product.
+key	canary boards	Canary Boards	map	narrower	htc:0004	Planks and Boards	Canary (canary whitewood, American tulip-tree) boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	kauri boards	Kauri Boards	map	narrower	htc:0004	Planks and Boards	Kauri pine boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	hevea brasiliensis	Hevea brasiliensis	map	narrower	htc:0015	Caoutchouc	Hevea brasiliensis is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	cinchona ledgeriana	Cinchona Ledgeriana	map	narrower	htc:doc_calisaya_bark	Calisaya Bark	Cinchona Ledgeriana is the high-quinine form of C. calisaya; its bark is a Calisaya bark.
+key	orchids	orchids	not_commodity				'orchids' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	febrifuge	febrifuge	map	narrower	htc:0487	Drugs and Medicine	In Kew files 'febrifuge' means the cinchona febrifuge, a mixed-alkaloid fever drug; Drugs and Medicine, narrower.
+key	oil	oil	map	broader	htc:0124	Oil Unenumerated	Oil as a generic word in Kew files; wider than Oil Unenumerated.
+key	alum	alum	map	broader	htc:1932	Alum Roach	Alum; the only alum concept is roche (rock) alum, which is narrower than the wording.
+key	paddy	paddy	map	exact	htc:1906	Rice in the Husk	Paddy is rice in the husk.
+key	palms	palms	not_commodity				'palms' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	grass	grass	not_commodity				'grass' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	hemileia	Hemileia	not_commodity				Coffee leaf disease (the fungus Hemileia vastatrix), a plant disease, not a commodity.
+key	cinchonidine	cinchonidine	map	narrower	htc:0487	Drugs and Medicine	Cinchonidine is a cinchona alkaloid made or tested as a drug; no concept for it, so the wide Drugs and Medicine heading, narrower. Not mapped to Quinine, which is a different alkaloid.
+key	pitch pine joists	P. Pine Joists	map	narrower	htc:1372	Joists	Pitch pine joists; Joists, narrower.
+key	oil palm	oil palm	not_commodity				The oil-palm tree as a plant; it yields both palm oil and palm kernels, so the name alone is not a traded good.
+key	pieces	Pces	map	narrower	htc:0784	Wood or Timber Deals Battens Boards (Sawn or Split)	Pieces are short sawn softwood lengths in a timber ledger; the wide sawn deals/battens/boards concept.
+key	grain	grain	new_concept_needed				Grain as a generic class of cereals; no general cereals concept exists.
+key	gum	gum	map	broader	htc:0220	Gum Unenumerated	Gum generically; wider than Gum Unenumerated.
+key	tannin	tannin	map	narrower	htc:0541	Dye Stuffs and Substances used in Tanning Extracts	Tannin, the tanning substance from barks and other plants; tanning extracts concept.
+key	gutta	gutta	map	exact	htc:0696	Gutta Percha	Gutta is the usual short form for gutta percha.
+key	castilloa	Castilloa	map	narrower	htc:0015	Caoutchouc	Castilloa is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	pepper	pepper	map	exact	htc:0149	Pepper (Spice)	Pepper, the spice.
+key	bamboos	bamboos	map	exact	htc:2011	Canes Bamboo	Bamboos as cane material; Canes Bamboo. Doubt: some mentions are living plants.
+key	yellow pine lining	Y.P. Lining	map	narrower	htc:0004	Planks and Boards	Yellow pine lining boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	fibres	fibres	map	broader	htc:0414	Vegetable Substances applicable to the same uses as Hemp or Flax	Vegetable fibres in Kew files; wider than the hemp/flax-substitute fibre concept.
+key	trees	trees	not_commodity				'trees' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	cinchonine	cinchonine	map	narrower	htc:0487	Drugs and Medicine	Cinchonine is a cinchona alkaloid made or tested as a drug; no concept for it, so the wide Drugs and Medicine heading, narrower. Not mapped to Quinine, which is a different alkaloid.
+key	hemileia vastatrix	Hemileia vastatrix	not_commodity				Coffee leaf disease (the fungus Hemileia vastatrix), a plant disease, not a commodity.
+key	cargo	Cargo	not_commodity				Cargo is a generic word for a ship's load.
+key	oak pieces	Oak Pces	map	narrower	htc:0379	Wood and Timber Oak - Sawn or Split, Planed or Dressed	Sawn oak pieces; Oak sawn or split, planed or dressed.
+key	windowwood	Windowwood	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Windowwood is sawn and dressed timber for window frames; sawn wood unenumerated, narrower.
+key	mulberry	mulberry	not_commodity				Mulberry trees grown as silkworm food; a plant, not a traded good as named.
+key	carting	Carting	not_commodity				Carting is a haulage charge.
+key	crown bark	Crown Bark	map	narrower	htc:0199	Bark Peruvian	Crown (Loxa) bark is cinchona bark from C. officinalis, a kind of Peruvian bark.
+key	5 8 sarking	5/8 Sarking	map	narrower	htc:0004	Planks and Boards	5/8 inch sarking boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	cinchona alkaloids	cinchona alkaloids	map	narrower	htc:0487	Drugs and Medicine	Cinchona alkaloids (quinine and its sister bases) discussed as drugs in Kew files; Drugs and Medicine, narrower. Doubt: bare 'alkaloids' could be other drug bases, still within this heading.
+key	resin	resin	map	broader	htc:0220	Gum Unenumerated	Resin generically; customs grouped resins with gums, and no general resin concept exists.
+key	castilloa elastica	Castilloa elastica	map	narrower	htc:0015	Caoutchouc	Castilloa elastica is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	moss	moss	not_commodity				'moss' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	fruit trees	fruit trees	map	narrower	htc:0574	Trees, Shrubs and Plants	Fruit trees supplied as nursery stock; Trees, Shrubs and Plants.
+key	rubber trees	rubber trees	not_commodity				Living rubber trees as plantation or botanical subject, not the traded rubber itself.
+key	rum	rum	map	exact	htc:0098	Spirits Rum	Rum.
+key	camphor	camphor	map	broader	htc:1791	Camphor Unrefined	Camphor; the wording covers both crude and refined, and Kew files mostly discuss the crude product.
+key	walnut	Walnut	map	exact	htc:0133	Timber Walnut	Walnut timber in a timber ledger; the crosswalk uses Timber Walnut.
+key	shoes	Shoes	map	narrower	htc:0213	Boots and Shoes	Shoes; Boots and Shoes.
+key	whitewood	Whitewood	new_concept_needed				Whitewood (spruce/fir or American tulipwood); the timber crosswalk sets it aside as needing a new concept.
+key	deals battens	Deals & Battens	map	narrower	htc:0784	Wood or Timber Deals Battens Boards (Sawn or Split)	Deals and battens together; the sawn deals/battens/boards concept covers both.
+key	cocoons	cocoons	map	narrower	htc:0523	Silk Raw and Waste	Silk cocoons, the raw material of reeled silk. Doubt: no cocoon concept; Silk Raw and Waste is the closest wider heading.
+key	bhang	bhang	new_concept_needed				Bhang, the leaf form of the Indian hemp drug; no cannabis-drug concept.
+key	economic plants	economic plants	not_commodity				'economic plants' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	eucalyptus	Eucalyptus	not_commodity				Eucalyptus trees as planting and forestry subject; the name alone gives no single product (timber, oil, gum).
+key	satinwood	satinwood	new_concept_needed				Satinwood, a fine furniture wood; the timber crosswalk sets it aside as needing a new concept.
+key	acacia catechu	Acacia Catechu	map	narrower	htc:0275	Cutch	Acacia catechu is the tree that yields cutch; in economic botany its plain product is cutch.
+key	goods	Goods	not_commodity				Goods is a generic word.
+key	red joists	Red Joists	map	narrower	htc:1372	Joists	Redwood joists; Joists, narrower.
+key	palm kernels	palm kernels	map	narrower	htc:0223	Nuts and Kernels for expressing Oil	Palm kernels, an oil-bearing kernel.
+key	tamarac	Tamarac	map	exact	htc:0663	Timber Tamarac	Tamarac (larch) timber; Timber Tamarac.
+key	cotton seed	cotton seed	map	exact	htc:0367	Cotton Seeds	Cotton seed, traded as oilseed and for sowing.
+key	lathwood hemlock	Lathwood (Hemlock)	map	narrower	htc:0298	Lathwood	Hemlock lathwood; Lathwood, narrower.
+key	quinidine	quinidine	map	narrower	htc:0487	Drugs and Medicine	Quinidine is a cinchona alkaloid made or tested as a drug; no concept for it, so the wide Drugs and Medicine heading, narrower. Not mapped to Quinine, which is a different alkaloid.
+key	roses	roses	not_commodity				'roses' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	lac	lac	map	exact	htc:0983	Gum Lac	Lac, the resinous insect secretion; Gum Lac.
+key	linseed oil	linseed oil	map	narrower	htc:0790	Seed Oil	Linseed oil, a seed oil.
+key	5 8 lining	5/8 Lining	map	narrower	htc:0004	Planks and Boards	5/8 inch lining boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	cinchona micrantha	Cinchona micrantha	map	narrower	htc:0199	Bark Peruvian	Cinchona micrantha is a cinchona species or form grown for its bark; in Kew files the plain meaning is Peruvian (cinchona) bark.
+key	halmilla	halmilla	map	narrower	htc:0169	Wood and Timber Furniture Woods Hardwoods and Veneers Unenumerated	Halmilla (Berrya cordifolia, Trincomalee wood) is a Ceylon hardwood. No specific concept; hardwoods unenumerated, narrower.
+key	wattle bark	Wattle bark	map	exact	htc:doc_mimosa_bark	Mimosa Bark	Wattle bark is the Australian tanning bark traded as mimosa bark.
+key	yellow pine deals sawing	Y.P. Deals & Sawing	map	narrower	htc:0566	Deals Pine	Yellow pine deals together with a sawing charge; the goods part is pine deals (the sawing is a service).
+key	poppy	poppy	map	narrower	htc:0285	Opium	Poppy in Kew files concerns the opium poppy and its opium. Doubt: poppy seed is another product.
+key	gums	gums	map	broader	htc:0220	Gum Unenumerated	Gums generically; wider than Gum Unenumerated.
+key	cinchona seed	cinchona seed	map	narrower	htc:0737	Seeds of all Sorts	Cinchona seed distributed for planting; planting material, so Seeds and Plants rather than the bark. Seed for planting is filed with the other seed wordings under Seeds of all Sorts.
+key	yellow bark	yellow bark	map	exact	htc:doc_calisaya_bark	Calisaya Bark	Yellow bark is the trade name of Calisaya cinchona bark.
+key	yellow pine finishings	Y.P. Finishings	map	narrower	htc:0004	Planks and Boards	Yellow pine finishing boards; a board product, Planks and Boards as the crosswalk does for flooring.
+key	red white pieces	Red & White Pces	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Red & White Pieces are sawn redwood and whitewood pieces together. White (spruce/fir) and red (Scots pine) sawn softwood fall under sawn fir in the customs vocabulary.
+key	elm quebec rock	Elm (Quebec Rock)	map	narrower	htc:0137	Timber Elm	Quebec rock elm; Timber Elm, narrower.
+key	elm pieces	Elm Pces	map	narrower	htc:0137	Timber Elm	Sawn elm pieces; the crosswalk maps elm to Timber Elm.
+key	seed	seed	map	narrower	htc:1907	Seeds and Plants	Seed sent for cultivation in Kew files; Seeds and Plants, narrower.
+key	red pine quebec	Red Pine (Quebec)	map	narrower	htc:0470	Timber Red Pine	Quebec red pine; Timber Red Pine (crosswalk), narrower.
+key	teak pieces	Teak Pces	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Sawn teak pieces; the only teak concept is hewn teak, so the sawn unenumerated heading is the certain fit.
+key	deafening	Deafening	map	narrower	htc:0004	Planks and Boards	Deafening is rough boarding laid between floor joists for sound-proofing. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	manihot glaziovii	Manihot Glaziovii	map	narrower	htc:0015	Caoutchouc	Manihot glaziovii (Ceara rubber tree) is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	alcohol	alcohol	map	exact	htc:0697	Spirits	Alcohol (spirit) as a product.
+key	cocoanut	cocoanut	map	exact	htc:0843	Cocoa nuts	Coconut; customs 'Cocoa nuts' are coconuts.
+key	deals and battens	Deals and Battens	map	narrower	htc:0784	Wood or Timber Deals Battens Boards (Sawn or Split)	Deals and battens together; the sawn deals/battens/boards concept covers both.
+key	opium poppy	opium poppy	map	narrower	htc:0285	Opium	The opium poppy, grown for opium.
+key	paper stock	paper stock	map	narrower	htc:0550	Paper Making Materials Rags and Other Materials	Paper stock is raw material for paper making.
+key	forestry	forestry	not_commodity				'forestry' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	charas	charas	new_concept_needed				Charas, cannabis resin; no cannabis-drug concept.
+key	dry bark	dry bark	map	narrower	htc:1768	Bark	Dried bark; in Kew pages mostly cinchona bark but the wording does not say so, so the general Bark concept is the safe fit.
+key	pitch pine lining	P. Pine Lining	map	narrower	htc:0004	Planks and Boards	Pitch pine lining boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	boards yellow pine	Boards Yellow Pine	map	narrower	htc:0004	Planks and Boards	Yellow pine boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	egyptian cotton	Egyptian cotton	map	narrower	htc:0141	Cotton Raw	Egyptian raw cotton.
+key	american cotton	American cotton	map	narrower	htc:0141	Cotton Raw	American raw cotton.
+key	white flooring lining	White Flooring & Lining	map	narrower	htc:0004	Planks and Boards	Whitewood flooring and lining boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	landolphia	Landolphia	map	narrower	htc:0015	Caoutchouc	Landolphia (African vine rubber) is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	resins	resins	map	broader	htc:0220	Gum Unenumerated	Resins generically; no general resin concept, so Gum Unenumerated, broader.
+key	dyes	dyes	map	broader	htc:0054	Dye Stuffs Unenumerated	Dyes generically; wider than Dye Stuffs Unenumerated.
+key	grasses	grasses	not_commodity				'grasses' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	gur	gur	map	narrower	htc:0284	Sugar Unrefined Cane and Other Sorts	Gur is Indian unrefined cane (or palm) sugar.
+key	rafting	Rafting	not_commodity				Rafting is a charge for floating timber, a service.
+key	raw silk	raw silk	map	exact	htc:0263	Silk Raw	Raw silk.
+key	red straps	Red Straps	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	Red straps are narrow redwood strips. No specific concept; the wide sawn-or-hewn timber concept, narrower.
+key	red lintels	Red Lintels	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	Redwood lintels. No specific concept; the wide sawn-or-hewn timber concept, narrower.
+key	fungi	fungi	not_commodity				'fungi' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	pitch pine beams	P. Pine Beams	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	Pitch pine beams. No specific concept; the wide sawn-or-hewn timber concept, narrower.
+key	quinine sulphate	quinine sulphate	map	exact	htc:0951	Quinine Sulphate of	Quinine sulphate, the usual pharmaceutical form of quinine.
+key	pitch pine pce	P. Pine Pce	map	narrower	htc:1022	Timber Pine	A sawn pitch pine piece; pitch pine goes to Timber Pine in the timber crosswalk.
+key	sawg	Sawg	not_commodity				Sawg is the abbreviation for sawing, a service charge.
+key	tin	tin	map	broader	htc:0932	Tin Unwrought	Tin; the wording is wider than unwrought tin, the most likely Kew sense (Malayan tin).
+key	date palm	date palm	not_commodity				The date-palm tree as a plant subject, not dates as traded fruit.
+key	economic products	economic products	not_commodity				Economic products is a generic heading.
+key	fuel	fuel	map	broader	htc:0044	Firewood	Fuel in Kew (mostly Indian forest) files, chiefly firewood; wider than Firewood.
+key	fungus	fungus	not_commodity				'fungus' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	forest produce	forest produce	not_commodity				Forest produce is a generic heading.
+key	jaggery	jaggery	map	narrower	htc:0284	Sugar Unrefined Cane and Other Sorts	Jaggery is unrefined cane or palm sugar.
+key	jak	jak	map	narrower	htc:0169	Wood and Timber Furniture Woods Hardwoods and Veneers Unenumerated	Jak (jackwood, Artocarpus) is a Ceylon furniture timber; doubt: it could also mean the jak fruit. No specific concept; hardwoods unenumerated, narrower.
+key	red lining	Red Lining	map	narrower	htc:0004	Planks and Boards	Red Lining is planed redwood lining boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	sawdust	Sawdust	new_concept_needed				Sawdust sold by a sawmill as a by-product; no concept for sawdust or wood waste.
+key	fodder	fodder	map	broader	htc:1168	Cattle and Other Animal Foods Other Sorts unsweetened except Oil Seed Cake and Corn Offals	Fodder generically; the animal-foods heading is the nearest, and the wording is wider.
+key	red sleepers	Red Sleepers	map	narrower	htc:0747	Sleepers	Redwood railway sleepers; Sleepers, narrower.
+key	botanical specimens	botanical specimens	not_commodity				'botanical specimens' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	c succirubra	C. Succirubra	map	narrower	htc:0199	Bark Peruvian	C. succirubra, the red-bark tree is a cinchona species or form grown for its bark; in Kew files the plain meaning is Peruvian (cinchona) bark.
+key	quebec pine deals	Quebec Pine Deals	map	narrower	htc:0566	Deals Pine	Quebec pine deals; Deals Pine, narrower.
+key	kauri pieces	Kauri Pces	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Sawn kauri (New Zealand pine) pieces; no kauri concept, so sawn wood unenumerated.
+key	kickxia africana	Kickxia africana	map	narrower	htc:0015	Caoutchouc	Kickxia africana (Lagos silk rubber, now Funtumia) is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	timber trees	timber trees	not_commodity				'timber trees' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	casuarina	Casuarina	not_commodity				'casuarina' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	catechin	Catechin	new_concept_needed				Catechin, a chemical constituent extracted from catechu; no concept, and Cutch is the raw extract, not this substance.
+key	quebec spruce deals	Quebec Spruce Deals	map	narrower	htc:0248	Deals Spruce and other	Quebec spruce deals; Deals Spruce and other, narrower.
+key	sea island cotton	Sea Island cotton	map	narrower	htc:0141	Cotton Raw	Sea Island long-staple raw cotton.
+key	silkworms	silkworms	not_commodity				'silkworms' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	cannabis sativa	Cannabis sativa	map	narrower	htc:0649	Hemp	Cannabis sativa; the gazetteer ties it to hemp. Doubt: Kew pages on Indian hemp drugs mean ganja and bhang, not fibre.
+key	kola	Kola	map	exact	htc:doc_kola_nuts	Kola Nuts	Kola nuts.
+key	bread	bread	map	narrower	htc:0251	Biscuit and Bread	Bread; Biscuit and Bread.
+key	chicle gum	Chicle Gum	map	exact	htc:doc_chicle	Chicle	Chicle, the gum of the sapodilla used for chewing gum.
+key	cinchona pahudiana	Cinchona Pahudiana	map	narrower	htc:0199	Bark Peruvian	Cinchona pahudiana is a cinchona species or form grown for its bark; in Kew files the plain meaning is Peruvian (cinchona) bark.
+key	sulphate of cinchonidine	sulphate of cinchonidine	map	narrower	htc:0487	Drugs and Medicine	Sulphate of cinchonidine is a cinchona alkaloid made or tested as a drug; no concept for it, so the wide Drugs and Medicine heading, narrower. Not mapped to Quinine, which is a different alkaloid.
+key	waney boardwood	Waney Boardwood	map	narrower	htc:1022	Timber Pine	Waney boardwood is waney-edged pine for cutting boards; the crosswalk puts waney pine under Timber Pine.
+key	white red pieces	White & Red Pces	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	White & Red Pieces are sawn whitewood and redwood pieces together. White (spruce/fir) and red (Scots pine) sawn softwood fall under sawn fir in the customs vocabulary.
+key	cereals	cereals	new_concept_needed				Cereals as a generic class; no general cereals concept exists.
+key	ginger	ginger	map	broader	htc:0591	Ginger Raw	Ginger; covers raw and dry forms, wider than Ginger Raw.
+key	flowers	flowers	not_commodity				'flowers' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	acacia decurrens	Acacia decurrens	map	narrower	htc:doc_mimosa_bark	Mimosa Bark	Acacia decurrens, the black wattle, grown for its tanning bark (mimosa/wattle bark).
+key	cinchona plants	cinchona plants	map	narrower	htc:0574	Trees, Shrubs and Plants	Cinchona plants raised and shipped for plantations; a plants concept exists, so Trees, Shrubs and Plants.
+key	kath	Kath	map	exact	htc:0275	Cutch	Kath is the Indian name for catechu (cutch).
+key	beams	Beams	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	Beams are large sawn or hewn timbers. No specific concept; the wide sawn-or-hewn timber concept, narrower.
+key	beer	beer	map	exact	htc:0262	Beer and Ale	Beer.
+key	coffea liberica	Coffea liberica	map	narrower	htc:0076	Coffee	coffea liberica is a kind of coffee (species or origin); Coffee, narrower.
+key	leaf disease	leaf disease	not_commodity				Coffee leaf disease (the fungus Hemileia vastatrix), a plant disease, not a commodity.
+key	waterage	Waterage	not_commodity				Waterage is a charge for carriage by water.
+key	nutmegs	nutmegs	map	exact	htc:0618	Spices Nutmegs	Nutmegs.
+key	oils	oils	map	broader	htc:0124	Oil Unenumerated	Oils generically; wider than Oil Unenumerated.
+key	vine	vine	not_commodity				'vine' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	carbonate of soda	carbonate of soda	map	narrower	htc:0557	Alkali	Carbonate of soda (soda ash or washing soda); Alkali is the certain wider heading.
+key	cocoanuts	cocoanuts	map	exact	htc:0843	Cocoa nuts	Coconuts; customs 'Cocoa nuts' (the gazetteer uses this concept).
+key	esparto	esparto	map	narrower	htc:0822	Esparto and other Vegetable Fibres for making Paper	Esparto grass for paper making.
+key	milla	milla	map	narrower	htc:0169	Wood and Timber Furniture Woods Hardwoods and Veneers Unenumerated	Milla (Vitex) is a Ceylon hardwood. No specific concept; hardwoods unenumerated, narrower.
+key	rock elm	Rock Elm	map	narrower	htc:0137	Timber Elm	Rock elm, a Canadian elm timber; Timber Elm, narrower.
+key	carolina lining	Carolina Lining	map	narrower	htc:0004	Planks and Boards	Carolina (pine) lining boards. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	cigars	cigars	map	exact	htc:0160	Tobacco Manufactured Cigars	Cigars.
+key	cocoa nut	cocoa-nut	map	exact	htc:0843	Cocoa nuts	Coconut (cocoa-nut); customs 'Cocoa nuts'.
+key	dinners	Dinners	not_commodity				Dinners are a personal or office expense, not a traded good.
+key	new orleans cotton	New Orleans cotton	map	narrower	htc:0141	Cotton Raw	New Orleans raw cotton.
+key	arabian coffee	Arabian coffee	map	narrower	htc:0076	Coffee	arabian coffee is a kind of coffee (species or origin); Coffee, narrower.
+key	carthagena bark	Carthagena bark	map	narrower	htc:0199	Bark Peruvian	Carthagena bark is a Colombian cinchona bark, a kind of Peruvian bark.
+key	crystalline febrifuge	crystalline febrifuge	map	narrower	htc:0487	Drugs and Medicine	A crystallised form of the cinchona febrifuge, a fever drug; Drugs and Medicine, narrower.
+key	manilla hemp	Manilla hemp	map	exact	htc:doc_abaca	Abaca	Manila hemp is abaca fibre.
+key	pieces various	Pces various	map	narrower	htc:0784	Wood or Timber Deals Battens Boards (Sawn or Split)	Various sawn pieces in a timber ledger; sawn deals/battens/boards, narrower.
+key	satin	satin	map	narrower	htc:0465	Silk Manufactures Broad Stuffs of Silk or Satin	Satin is a silk fabric; Silk Manufactures Broad Stuffs of Silk or Satin.
+key	vines	vines	not_commodity				'vines' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	begonias	Begonias	not_commodity				'begonias' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	calisaya	Calisaya	map	exact	htc:doc_calisaya_bark	Calisaya Bark	Calisaya names the yellow Bolivian cinchona bark (and its tree).
+key	chinchona bark	Chinchona bark	map	exact	htc:0199	Bark Peruvian	Cinchona bark (old spelling) is Peruvian bark.
+key	skins	Skins	map	narrower	htc:0100	Furs and skins	Skins in the Banks papers; Furs and skins. Doubt: some may be natural-history specimen skins.
+key	water	water	not_commodity				Water here is a utility supply charge, not a traded good.
+key	hevea braziliensis	Hevea braziliensis	map	narrower	htc:0015	Caoutchouc	Hevea braziliensis (variant spelling) is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	lantana	lantana	not_commodity				'lantana' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	pithecolobium saman	Pithecolobium Saman	not_commodity				'pithecolobium saman' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	silkworm	silkworm	not_commodity				'silkworm' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	coffea arabica	Coffea arabica	map	narrower	htc:0076	Coffee	coffea arabica is a kind of coffee (species or origin); Coffee, narrower.
+key	funtumia elastica	Funtumia elastica	map	narrower	htc:0015	Caoutchouc	Funtumia elastica (Lagos silk rubber) is a rubber-yielding plant; in Kew economic-botany files the plain meaning is its rubber, so Caoutchouc, narrower.
+key	kauri planks	Kauri Planks	map	narrower	htc:0004	Planks and Boards	Kauri pine planks. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	produce	produce	not_commodity				Produce is a generic word.
+key	red beams	Red Beams	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	Redwood beams. No specific concept; the wide sawn-or-hewn timber concept, narrower.
+key	alkaloid	alkaloid	map	narrower	htc:0487	Drugs and Medicine	Cinchona alkaloids (quinine and its sister bases) discussed as drugs in Kew files; Drugs and Medicine, narrower. Doubt: bare 'alkaloids' could be other drug bases, still within this heading.
+key	ash quebec	Ash (Quebec)	map	narrower	htc:0252	Timber Ash	Quebec ash; Timber Ash, narrower.
+key	boots	Boots	map	narrower	htc:0213	Boots and Shoes	Boots; Boots and Shoes.
+key	china tea	China tea	map	narrower	htc:0081	Tea	Tea from China; Tea, narrower.
+key	cloves	Cloves	map	exact	htc:0573	Spices Cloves	Cloves, the spice.
+key	freight	freight	not_commodity				Freight is a carriage charge.
+key	soda	soda	map	narrower	htc:0557	Alkali	Soda (sodium carbonate) in Kew chemical contexts; Alkali.
+key	agave americana	Agave americana	map	narrower	htc:doc_agave	Agave	Agave americana, the century plant, grown for its fibre; Agave.
+key	lintels	Lintels	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	Lintels are timbers spanning door and window openings. No specific concept; the wide sawn-or-hewn timber concept, narrower.
+key	cinchona hybrid	Cinchona Hybrid	map	narrower	htc:0199	Bark Peruvian	A cinchona hybrid is a cinchona species or form grown for its bark; in Kew files the plain meaning is Peruvian (cinchona) bark.
+key	cinchona pubescens	Cinchona pubescens	map	narrower	htc:0199	Bark Peruvian	Cinchona pubescens is a cinchona species or form grown for its bark; in Kew files the plain meaning is Peruvian (cinchona) bark.
+key	foreign animals	Foreign Animals	map	broader	htc:0277	Animals Unenumerated	Foreign Animals at Liverpool, imported live animals (chiefly cattle); wider than Animals Unenumerated. Doubt: may be a wharf or lairage heading.
+key	oak quebec	Oak (Quebec)	map	narrower	htc:0029	Timber Oak	Quebec oak; Timber Oak, narrower.
+key	tannic acid	tannic acid	map	narrower	htc:0541	Dye Stuffs and Substances used in Tanning Extracts	Tannic acid (purified tannin) used in tanning and dyeing; tanning extracts, narrower.
+key	aniline dyes	aniline dyes	map	narrower	htc:0756	Coal Tar Dyes Unenumerated	Aniline dyes are coal-tar dyes.
+key	dry rubber	dry rubber	map	narrower	htc:0015	Caoutchouc	Dried, coagulated raw rubber; a state of caoutchouc.
+key	ornamental plants	ornamental plants	map	narrower	htc:0198	Plants Shrubs Trees and Flower Roots	Ornamental plants as nursery goods; Plants Shrubs Trees and Flower Roots.
+key	sheep	sheep	map	exact	htc:0017	Sheep	Sheep as animals. Doubt: some Kew mentions concern grazing rather than trade.
+key	tamarind	tamarind	map	exact	htc:0597	Tamarinds	Tamarind fruit.
+key	yellow pine board	Y.P. Board	map	narrower	htc:0004	Planks and Boards	Yellow pine board. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	forest	forest	not_commodity				'forest' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	monesia	Monesia	map	narrower	htc:0122	Drugs Unenumerated	Monesia, a South American bark extract used as a drug; Drugs Unenumerated.
+key	prickly pear	prickly-pear	not_commodity				'prickly pear' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	round ganja	round Gánjá	new_concept_needed				Round ganja, a trade form of the cannabis drug; no cannabis-drug concept.
+key	tusser silk	Tusser silk	map	narrower	htc:0263	Silk Raw	Tusser is wild Indian silk; a kind of raw silk.
+key	eucalyptus robusta	Eucalyptus robusta	not_commodity				A eucalyptus species as a planting subject; no single product follows from the name.
+key	nutmeg	nutmeg	map	exact	htc:0618	Spices Nutmegs	Nutmeg.
+key	para rubber hevea brasiliensis	Para rubber (Hevea brasiliensis)	map	narrower	htc:0015	Caoutchouc	Para rubber named with its source tree Hevea brasiliensis; a kind of raw caoutchouc.
+key	plantain fibre	plantain fibre	map	narrower	htc:0414	Vegetable Substances applicable to the same uses as Hemp or Flax	Plantain (Musa) fibre, a hemp-like vegetable fibre.
+key	stock	Stock	not_commodity				Stock is generic (stock in hand, or shares).
+key	chemicals	chemicals	map	exact	htc:0592	Chemical Manufactures and Products	Chemicals generically; Chemical Manufactures and Products.
+key	cloth	cloth	not_commodity				Cloth is too generic to tie to any textile concept.
+key	finishings	Finishings	map	narrower	htc:0004	Planks and Boards	Finishings are planed boards for interior finishing work. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	gas	gas	not_commodity				Gas here is a utility supply charge in a timber merchant's accounts.
+key	herbarium specimens	herbarium specimens	not_commodity				'herbarium specimens' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	pinus longifolia	Pinus longifolia	not_commodity				Chir pine as a tree species; it yields both timber and resin, so no single product can be read from the name.
+key	chocolate	chocolate	map	narrower	htc:2059	Cocoa Prepared or Chocolate of All Kinds	Chocolate.
+key	fibre plants	fibre plants	not_commodity				'fibre plants' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	iroko	Iroko	map	narrower	htc:0169	Wood and Timber Furniture Woods Hardwoods and Veneers Unenumerated	Iroko (African teak) is a West African hardwood. No specific concept; hardwoods unenumerated, narrower.
+key	acacia	Acacia	map	exact	htc:doc_acacia	Acacia	Acacia, matching the existing Acacia concept (tanning group).
+key	amorphous alkaloids	amorphous alkaloids	map	narrower	htc:0487	Drugs and Medicine	Cinchona alkaloids (quinine and its sister bases) discussed as drugs in Kew files; Drugs and Medicine, narrower. Doubt: bare 'alkaloids' could be other drug bases, still within this heading.
+key	beet sugar	beet sugar	map	narrower	htc:0360	Sugar	Beet sugar, a kind of Sugar.
+key	castilloa rubber	Castilloa rubber	map	narrower	htc:0015	Caoutchouc	Castilloa rubber is Central American raw rubber, a kind of caoutchouc.
+key	cinchona seeds	Cinchona seeds	map	narrower	htc:0737	Seeds of all Sorts	Cinchona seeds distributed for planting; Seeds and Plants rather than the bark. Seed for planting is filed with the other seed wordings under Seeds of all Sorts.
+key	gram	gram	map	narrower	htc:1927	Seeds Dhol or Pigeon Pea Gram or Chick Pea	Gram, the chick pea.
+key	mahogany seeds	Mahogany seeds	map	narrower	htc:0737	Seeds of all Sorts	Mahogany seeds sent for planting; planting material, Seeds and Plants. Seed for planting is filed with the other seed wordings under Seeds of all Sorts.
+key	newspapers	Newspapers	map	narrower	htc:0435	Books, Pamphlets, Maps and other	Newspapers as printed matter; Books, Pamphlets, Maps and other.
+key	palu	palu	map	narrower	htc:0169	Wood and Timber Furniture Woods Hardwoods and Veneers Unenumerated	Palu (Mimusops hexandra) is a Ceylon hardwood. No specific concept; hardwoods unenumerated, narrower.
+key	quebec red pine	Quebec Red Pine	map	narrower	htc:0470	Timber Red Pine	Quebec red pine; Timber Red Pine (crosswalk), narrower.
+key	quebec waney boardwood	Quebec Waney Boardwood	map	narrower	htc:1022	Timber Pine	Quebec waney pine boardwood; Timber Pine, narrower (crosswalk for waney pine).
+key	rab	ráb	map	narrower	htc:0284	Sugar Unrefined Cane and Other Sorts	Rab is the semi-solid boiled cane juice of Indian sugar making, an unrefined sugar. Doubt: closer to a syrup than a sugar.
+key	ashes montreal pot pearl	Ashes (Montreal Pot, Pearl)	map	exact	htc:0136	Pearl and Pot Ashes	Montreal pot and pearl ashes; Pearl and Pot Ashes.
+key	c officinalis	C. officinalis	map	narrower	htc:0199	Bark Peruvian	C. officinalis, the crown-bark tree is a cinchona species or form grown for its bark; in Kew files the plain meaning is Peruvian (cinchona) bark.
+key	cane sugar	cane sugar	map	narrower	htc:0360	Sugar	Cane sugar, a kind of Sugar.
+key	cattle manure	cattle manure	map	narrower	htc:0448	Manure Unenumerated	Cattle manure.
+key	caustic soda	caustic soda	map	exact	htc:1365	Soda Caustic	Caustic soda.
+key	forest trees	forest trees	not_commodity				'forest trees' names living plants, animals or a botanical subject in Kew files, not a traded good as named.
+key	jowar	jowar	map	narrower	htc:1068	Millet Seeds	Jowar is sorghum (great millet). Doubt: sorghum is not strictly millet; no sorghum concept.
+key	kauri board	Kauri Board	map	narrower	htc:0004	Planks and Boards	Kauri pine board. A sawn board product; the timber crosswalk sends flooring and boards to Planks and Boards.
+key	minerals	minerals	not_commodity				Minerals is a generic heading.
+key	oak quebec white	Oak (Quebec White)	map	narrower	htc:0029	Timber Oak	Quebec white oak; Timber Oak, narrower.
+key	patchouli	Patchouli	new_concept_needed				Patchouli leaves and oil, a perfume material; no concept.
+key	railway fuel	railway fuel	map	narrower	htc:0335	Wood and Timber Firewood	Firewood supplied to railways from Indian forests.
+key	spices	spices	map	broader	htc:0408	Spices Unenumerated	Spices generically; wider than Spices Unenumerated.
+key	cedar	Cedar	map	exact	htc:0619	Wood and Timber Hardwoods Cedar	Cedar wood; the timber crosswalk maps cedar to Wood and Timber Hardwoods Cedar. Doubt: at Kew it may sometimes be the tree.
+key	chinchonine	chinchonine	map	narrower	htc:0487	Drugs and Medicine	Chinchonine is a cinchona alkaloid made or tested as a drug; no concept for it, so the wide Drugs and Medicine heading, narrower. Not mapped to Quinine, which is a different alkaloid.
+key	flowers of sulphur	flowers of sulphur	map	narrower	htc:1593	Brimstone Refined	Flowers of sulphur is sublimed sulphur, a refined brimstone.
+key	lalang	lalang	not_commodity				Lalang is Imperata grass, a weed of plantations in Malaya and Ceylon; a botanical subject, not a traded good.
+key	mangrove	Mangrove	not_commodity				Bare 'Mangrove' names the trees or swamp forest; only mangrove bark (tanning) would be a commodity, and the wording does not say bark.
+key	quebec red pine deals	Quebec Red Pine Deals	map	narrower	htc:0566	Deals Pine	Deals sawn from Quebec red pine; a kind of pine deal.
+key	red astragals	Red Astragals	map	narrower	htc:0607	Wood Manufactures Mouldings Trimmings and other House Furnishings	Astragals are small glazing-bar mouldings worked from redwood; the vocabulary's mouldings concept is the closest sawn-wood product heading, as the TTJ crosswalk does for mouldings.
+key	cassia florida	Cassia florida	not_commodity				Cassia florida (Senna siamea) is a shade and fuel tree in Ceylon; in the Kew files it is a planting subject, not a traded product.
+key	coco nut trees	coco-nut trees	not_commodity				Living coconut trees, a plantation subject; the nut and oil have their own concepts but the wording names the trees.
+key	cotton seed oil	cotton-seed oil	map	narrower	htc:0790	Seed Oil	Cotton-seed oil is a seed oil; the vocabulary splits it only into refined and unrefined, so the general Seed Oil concept is the certain one.
+key	drugs	drugs	map	exact	htc:0487	Drugs and Medicine	Generic drugs and medicines; the Drugs and Medicine heading is the same scope.
+key	linen	linen	map	exact	htc:0265	Linen Manufactures	Linen cloth and goods, the same as Linen Manufactures.
+key	phylloxera	Phylloxera	not_commodity				Phylloxera is the vine-louse pest, not a good.
+key	raphia vinifera	Raphia vinifera	map	narrower	htc:0869	Piassava Fibre and other Fibres for Brush Making	Raphia vinifera is the West African raffia palm whose leaf-stalk fibre is traded as African piassava (bass) for brush making.
+key	root rubber	root rubber	map	narrower	htc:0015	Caoutchouc	Root rubber is caoutchouc extracted from the roots of African Landolphia and Carpodinus plants; a kind of caoutchouc.
+key	ropes	ropes	map	exact	htc:0278	Cordage Ropes and Twines	Ropes are cordage.
+key	rubber vines	rubber vines	not_commodity				Living rubber-yielding vines (Landolphia etc.) as a planting and survey subject; the rubber itself is mapped separately.
+key	sorgho	sorgho	map	narrower	htc:0421	Grains Unenumerated	Sorgho is sorghum (sugar or grain sorghum); there is no sorghum concept, so it sits under Grains Unenumerated. Doubt: as a sugar-cane substitute it could warrant its own concept.
+key	warichchies	warichchies	not_commodity				Warichchi is the Sinhala term for wattle-and-daub building; a construction method, not a commodity.
+key	white linseed	white linseed	map	narrower	htc:0954	Linseed Seeds	White linseed is a pale-seeded variety of linseed.
+key	yellow pine facings	Y.P. Facings	map	narrower	htc:1022	Timber Pine	Facings are planed boards; here of yellow pine, which the TTJ crosswalk places under Timber Pine.
+key	cinchona calisaya ledgeriana	Cinchona Calisaya Ledgeriana	map	narrower	htc:doc_calisaya_bark	Calisaya Bark	Ledger's variety of Cinchona calisaya, grown for its calisaya (yellow) bark.
+key	cotton cloth	cotton cloth	map	narrower	htc:0159	Cotton Manufactures	Cotton cloth is a cotton manufacture.
+key	grey bark	Grey Bark	map	narrower	htc:0199	Bark Peruvian	Grey bark is the grey (Loxa/Huanuco) grade of Peruvian (cinchona) bark.
+key	log ends	Log ends	map	narrower	htc:0415	Logs Unenumerated	Short ends cut from logs, sold as timber; under the unenumerated logs heading.
+key	para rubber tree	Para rubber tree	not_commodity				The Hevea tree itself as a planting subject; rubber is mapped separately.
+key	provisions	provisions	not_commodity				'Provisions' is a generic word for foodstuffs in a price archive; no single commodity.
+key	red white battens	Red & White Battens	map	narrower	htc:0131	Battens	Battens of redwood and whitewood; kinds of battens.
+key	shrubs	shrubs	map	narrower	htc:0574	Trees, Shrubs and Plants	Shrubs sent as living plants; the vocabulary has a Trees, Shrubs and Plants concept.
+key	sulphate of iron	sulphate of iron	map	exact	htc:2002	Copperas	Sulphate of iron is green vitriol, i.e. copperas.
+key	white battens pieces	White Battens & Pces	map	narrower	htc:0131	Battens	Whitewood (spruce/fir) battens and pieces; sawn battens.
+key	asaftida	Asafœtida	map	exact	htc:1826	Assafoetida	Asafoetida, the gum resin of Ferula, under its customs spelling.
+key	black tea	black tea	map	narrower	htc:0081	Tea	Black (fermented) tea is a kind of tea.
+key	cane juice	cane juice	map	exact	htc:1540	Sugar Cane Juice	Sugar-cane juice.
+key	dates	dates	map	exact	htc:1042	Dates	In the Kew files dates are the date-palm fruit, matching the Dates concept.
+key	deckwood	Deckwood	map	narrower	htc:0004	Planks and Boards	Deckwood is long clear plank (usually pitch pine) for ship decks; a kind of plank.
+key	flat ganja	flat Gánjá	new_concept_needed				Flat ganja is a grade of the Indian hemp drug; the vocabulary's hemp concepts are fibre only, so the narcotic needs its own concept.
+key	indian cotton	Indian cotton	map	narrower	htc:0141	Cotton Raw	Raw cotton grown in India.
+key	indian fibres	Indian fibres	map	broader	htc:0414	Vegetable Substances applicable to the same uses as Hemp or Flax	A collective heading for Indian vegetable fibres; the nearest concept covers fibres used like hemp or flax, which most of them are, but the wording is wider.
+key	landolphia owariensis	Landolphia owariensis	map	narrower	htc:0015	Caoutchouc	Landolphia owariensis is a West African rubber vine; in the Kew files its plain meaning is the caoutchouc it yields.
+key	lead	lead	map	broader	htc:0267	Lead Pig and Sheet	Bare 'lead' in the Kew files is the metal; the closest concept is pig and sheet lead, narrower than the bare word.
+key	mosses	mosses	not_commodity				Mosses as a botanical group, not a traded good.
+key	rafting dues carting	Rafting, Dues & Carting	not_commodity				Charges for rafting, dock dues and carting; services, not goods.
+key	silkworm eggs	silkworm eggs	new_concept_needed				Silkworm eggs (graine) were traded for sericulture; no concept for them in the silk headings.
+key	sorghum	Sorghum	map	narrower	htc:0421	Grains Unenumerated	Sorghum (jowar, durra) grain; no sorghum concept, so Grains Unenumerated. Doubt: could warrant its own concept.
+key	straps	Straps	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	In the Glasgow ledgers 'Straps' (red straps, white straps) are narrow sawn redwood/whitewood pieces; under sawn or planed timber unenumerated.
+key	apocynaceae	Apocynaceae	not_commodity				A plant family name; a botanical category, not a good.
+key	cabbage	cabbage	map	narrower	htc:0085	Vegetables Unenumerated	Cabbage is a vegetable without its own concept.
+key	cinchona pitayensis	Cinchona Pitayensis	map	narrower	htc:0199	Bark Peruvian	Cinchona pitayensis yields pitayo bark, a Peruvian (cinchona) bark.
+key	grevillea robusta	Grevillea robusta	not_commodity				Silky oak, planted as a shade tree on tea and coffee estates; a planting subject.
+key	leaves	leaves	not_commodity				Generic word.
+key	lime juice	lime-juice	map	narrower	htc:0179	Fruit Juice Unenumerated	Lime juice is a fruit juice without its own concept.
+key	rejected cotton	Rejected Cotton	map	narrower	htc:0141	Cotton Raw	Raw cotton rejected on survey or grading; still raw cotton.
+key	wood a c	Wood a/c	map	exact	htc:1864	Wood and Timber Rough Hewn Sawn or Split	'Wood a/c' is the ledger account for wood bought and sold; the goods are timber in general, matching the TTJ crosswalk's mapping of 'wood'.
+key	yellow pine deals boards	Y.P. Deals & Boards	map	narrower	htc:0784	Wood or Timber Deals Battens Boards (Sawn or Split)	Yellow pine deals and boards; covered by the combined deals, battens and boards heading.
+key	5 8 vd lining	5/8 vd Lining	map	narrower	htc:0004	Planks and Boards	5/8-inch V-jointed dressed lining boards; sawn softwood boards, as the crosswalk maps flooring.
+key	cases	Cases	map	narrower	htc:0808	Boxes	Packing cases (Peak Frean biscuit cases); a kind of box.
+key	crown barks	Crown Barks	map	narrower	htc:0199	Bark Peruvian	Crown bark is the Loxa grade of Peruvian (cinchona) bark.
+key	gum resin	gum resin	map	exact	htc:doc_gum_resins	Gum Resins	Gum resin as a class of exudate.
+key	havana tobacco	Havana tobacco	map	narrower	htc:0128	Tobacco	Tobacco from Havana; a kind of tobacco.
+key	hop	hop	map	exact	htc:0056	Hops	Hops.
+key	ivory	ivory	map	exact	htc:0224	Ivory (Elephant Sea Cow Sea Horse or Sea Moose Teeth)	Elephant ivory.
+key	kauri pine	Kauri Pine	new_concept_needed				Kauri (Agathis australis) timber from New Zealand; no kauri timber concept, and it is not a true pine (only the gum is in the vocabulary as Gum Kowrie).
+key	lichens	lichens	not_commodity				Lichens as a botanical group; dye lichens would need the wording to say so.
+key	mats	mats	map	exact	htc:0495	Mats and Matting	Mats and matting.
+key	palm	palm	not_commodity				Bare 'palm' names the plant; no product is stated.
+key	pata de gallinazo	Pata de Gallinazo	map	narrower	htc:0199	Bark Peruvian	'Pata de Gallinazo' is a New Granada trade name for a cinchona bark; a kind of Peruvian bark.
+key	pig iron	Pig-Iron	map	exact	htc:0342	Iron Pig	Pig iron.
+key	sacks	sacks	map	narrower	htc:2026	Bags, Empty	Empty sacks are a kind of bag.
+key	yellow pine pce	Y.P. Pce	map	narrower	htc:1022	Timber Pine	Yellow pine pieces; the crosswalk places yellow pine under Timber Pine.
+key	black pepper	black pepper	map	narrower	htc:0149	Pepper (Spice)	Black pepper is the common form of pepper spice.
+key	cannas	Cannas	not_commodity				Cannas as ornamental garden plants; nothing says canna starch (Queensland arrowroot).
+key	mangoes	Mangoes	map	exact	htc:doc_mango	Mango	Mango fruit.
+key	pitch pine piles	P. Pine Piles	map	narrower	htc:1060	Piling	Piles of pitch pine; a kind of piling.
+key	quinetum	quinetum	map	narrower	htc:0487	Drugs and Medicine	Quinetum is a mixed-alkaloid febrifuge made from cinchona bark; a medicine with no concept of its own.
+key	shade trees	shade trees	not_commodity				Shade trees on estates; a planting subject.
+key	vd lining	vd Lining	map	narrower	htc:0004	Planks and Boards	V-jointed dressed lining boards; sawn softwood boards.
+key	albizzia moluccana	Albizzia moluccana	not_commodity				Albizzia moluccana was planted as a shade and green-manure tree on tea estates; a planting subject.
+key	balata	Balata	map	narrower	htc:0220	Gum Unenumerated	Balata is a gutta-like gum from Mimusops balata; no balata concept, so Gum Unenumerated. Doubt: some returns grouped it with gutta percha, and it may merit its own concept.
+key	bauhinia variegata	Bauhinia variegata	not_commodity				An ornamental flowering tree; botanical subject.
+key	dichopsis gutta	Dichopsis Gutta	map	narrower	htc:0696	Gutta Percha	Dichopsis gutta (Palaquium gutta) is the gutta-percha tree; the plain meaning is gutta percha.
+key	mustard oil	mustard-oil	map	narrower	htc:0790	Seed Oil	Mustard oil is a seed oil.
+key	poppy seed	poppy seed	map	exact	htc:1534	Poppy Seeds	Poppy seeds.
+key	red rust	Red Rust	not_commodity				Red rust is an algal disease of tea; not a good.
+key	red sashwood	Red Sashwood	map	narrower	htc:1022	Timber Pine	Sashwood of redwood (Baltic pine) for window sashes; the crosswalk places redwood under Timber Pine.
+key	whitewood logs	Whitewood Logs	new_concept_needed				Whitewood (spruce/fir) logs; the TTJ crosswalk sets 'whitewood' aside as needing its own concept, followed here.
+key	african bass	African Bass	map	narrower	htc:0869	Piassava Fibre and other Fibres for Brush Making	African bass is West African piassava fibre from Raphia palms, used for brushes.
+key	cotton goods	cotton goods	map	exact	htc:0159	Cotton Manufactures	Cotton goods are cotton manufactures.
+key	euphorbiaceae	Euphorbiaceae	not_commodity				A plant family name.
+key	gluten	gluten	not_commodity				In the Kew files gluten is an analysed constituent of grain and flour, not a consignment.
+key	indian tea	Indian tea	map	narrower	htc:0081	Tea	Tea grown in India.
+key	lettuce	lettuce	map	narrower	htc:0085	Vegetables Unenumerated	Lettuce is a vegetable without its own concept.
+key	mauritius hemp	Mauritius-hemp	map	narrower	htc:0414	Vegetable Substances applicable to the same uses as Hemp or Flax	Mauritius hemp is the leaf fibre of Furcraea gigantea, a hemp substitute.
+key	medicinal plants	medicinal plants	not_commodity				A botanical category, not a named good.
+key	muntz s patent yellow metal sheathing bolts and nails	Muntz's Patent Yellow Metal Sheathing, Bolts, and Nails	map	narrower	htc:1097	Yellow or Mixed Copper Metal Sheathing	Muntz metal (yellow metal) sheathing with its bolts and nails; the vocabulary has yellow metal sheathing.
+key	pine apples	pine-apples	map	narrower	htc:0402	Fruit Raw unenumerated	Pineapples; no pineapple concept, so raw fruit unenumerated.
+key	quebec yellow pine deals	Quebec Yellow Pine Deals	map	narrower	htc:0566	Deals Pine	Deals of Quebec yellow pine; pine deals.
+key	1st yellow pine deals	1st Y.P. Deals	map	narrower	htc:0566	Deals Pine	First-quality yellow pine deals; pine deals.
+key	amorphous alkaloid	amorphous alkaloid	map	narrower	htc:0487	Drugs and Medicine	Amorphous cinchona alkaloid (quinoidine), a cheap febrifuge from the government cinchona factories; a medicine without its own concept.
+key	bourbon cotton	Bourbon cotton	map	narrower	htc:0141	Cotton Raw	Raw cotton of the Bourbon variety.
+key	cargoes	Cargoes	not_commodity				Generic word for ship loads.
+key	cinchona condaminea	Cinchona Condaminea	map	narrower	htc:0199	Bark Peruvian	Cinchona condaminea yields Loxa (crown) bark, a Peruvian bark.
+key	coals best steam and house	Coals (Best Steam and House)	map	narrower	htc:0661	Coals	Steam and house coal; kinds of coal.
+key	d slabs	D. Slabs	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	'D. Slabs' are deafening slabs: rough outer cuts of logs used as sound-deadening boards under floors; rough sawn timber.
+key	electric power	electric power	new_concept_needed				Electricity priced as a supply; a traded good with no concept in the vocabulary.
+key	gambir	Gambir	map	exact	htc:0355	Gambier	Gambier, the Uncaria tanning and chewing extract.
+key	green tea	green tea	map	narrower	htc:0081	Tea	Green (unfermented) tea is a kind of tea.
+key	helopeltis	Helopeltis	not_commodity				Helopeltis is the tea mosquito bug, a pest.
+key	mahogany board	Mahogany Board	map	narrower	htc:0182	Mahogany - Furniture, Hardwoods or Veneers	Mahogany sawn into boards.
+key	narcotine	narcotine	map	narrower	htc:0487	Drugs and Medicine	Narcotine, an opium alkaloid, was made in Bengal and issued as a cheap febrifuge; a medicine without its own concept. Doubt: some mentions may only report it as a constituent of opium.
+key	pitch pine creosd pieces	P. Pine Creosd. Pces	map	narrower	htc:1022	Timber Pine	Creosoted pieces of pitch pine; the crosswalk places pitch pine under Timber Pine.
+key	pitch pine hewn sawn deals	Pitch Pine (Hewn, Sawn, Deals)	map	narrower	htc:1022	Timber Pine	Pitch pine as hewn timber, sawn timber and deals; all pitch pine, under Timber Pine.
+key	quebec yellow pine	Quebec Yellow Pine	map	narrower	htc:1022	Timber Pine	Quebec yellow pine timber; under Timber Pine as in the crosswalk.
+key	railway sleepers	railway sleepers	map	exact	htc:0747	Sleepers	Railway sleepers.
+key	vegetable seeds	Vegetable seeds	map	narrower	htc:0246	Seeds Garden unenumerated	Vegetable seeds are garden seeds.
+key	wattle	Wattle	map	narrower	htc:doc_mimosa_bark	Mimosa Bark	In the Kew files 'wattle' is chiefly the tanning bark of Australian Acacia, sold as mimosa or wattle bark. Doubt: some mentions may be the trees.
+key	1st yellow pine mouldings	1st Y.P. Mldgs	map	narrower	htc:0607	Wood Manufactures Mouldings Trimmings and other House Furnishings	First-quality yellow pine mouldings.
+key	branch bark	branch bark	map	narrower	htc:0199	Bark Peruvian	Cinchona bark stripped from branches; a grade of Peruvian bark.
+key	chur	chúr	new_concept_needed				Chur is broken or loose ganja, a form of the Indian hemp drug; no concept for the narcotic.
+key	hemp narcotics	hemp-narcotics	new_concept_needed				The Indian hemp drugs (ganja, charas, bhang); no concept, the hemp concepts are fibre.
+key	hibiscus	Hibiscus	not_commodity				Bare genus name; could be ornamental or a fibre plant, no product stated.
+key	limes	limes	map	narrower	htc:1224	Lemons Limes and Citrons	Limes, the citrus fruit (Kew context, not the mineral).
+key	munj	munj	map	narrower	htc:0414	Vegetable Substances applicable to the same uses as Hemp or Flax	Munj is the fibre of Saccharum munja, used for rope in India; a hemp-like fibre.
+key	palm nuts	palm nuts	map	narrower	htc:0223	Nuts and Kernels for expressing Oil	Palm nuts (kernels) are crushed for oil.
+key	palm wine	palm wine	new_concept_needed				Palm wine (fermented palm sap) has no concept; the alcoholic concepts are grape wine, beer and spirits.
+key	rock elm pieces	Rock Elm Pieces	map	narrower	htc:0137	Timber Elm	Rock elm pieces; elm timber.
+key	white dressed pieces	White Dressed Pieces	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Dressed (planed) whitewood pieces.
+key	wood ashes	wood ashes	map	narrower	htc:0620	Ashes	Ashes of burnt wood, the raw material of potash.
+key	working flooring	Working Flooring	map	narrower	htc:0004	Planks and Boards	Flooring boards; the crosswalk maps flooring under Planks and Boards.
+key	c calisaya	C. Calisaya	map	narrower	htc:doc_calisaya_bark	Calisaya Bark	Cinchona calisaya, source of calisaya bark.
+key	guinea grass	Guinea grass	not_commodity				Guinea grass (Panicum maximum) as a pasture plant; a planting subject.
+key	mana grass	mana grass	not_commodity				Mana grass is the wild Ceylon Cymbopogon of the patana grasslands; a botanical subject.
+key	palings spruce	Palings (Spruce)	map	narrower	htc:1082	Palings	Spruce palings.
+key	panicum spectabile	Panicum spectabile	not_commodity				A pasture grass; planting subject.
+key	pyinkadoh	Pyinkadoh	map	narrower	htc:doc_iron_wood	Iron Wood	Pyinkado (Xylia) is the Burmese ironwood timber.
+key	quebec oak	Quebec Oak	map	narrower	htc:0029	Timber Oak	Oak timber from Quebec.
+key	rubber milk	rubber milk	map	narrower	htc:0015	Caoutchouc	Rubber milk is the latex from which caoutchouc is coagulated.
+key	sawing sundries	Sawing Sundries	not_commodity				Charges for sawing; a service.
+key	sisal	Sisal	map	exact	htc:doc_sisal_hemp	Sisal Hemp	Sisal fibre, i.e. sisal hemp.
+key	terminalia tomentosa	Terminalia tomentosa	new_concept_needed				Terminalia tomentosa (asna, saj) yields timber and tanning bark; no concept for either and the wording does not say which.
+key	white flooring c	White Flooring, &c	map	narrower	htc:0004	Planks and Boards	Whitewood flooring boards.
+key	wood account	Wood Account	map	exact	htc:1864	Wood and Timber Rough Hewn Sawn or Split	The ledger account for wood; the goods are timber in general, as the crosswalk maps 'wood'.
+key	achras sapota	Achras Sapota	map	narrower	htc:doc_chicle	Chicle	Achras sapota (sapodilla) is the source of chicle; in the Kew economic-botany files that is its plain commodity meaning. Doubt: the gazetteer also links it to Black Bully Wood.
+key	amorphous quinine	amorphous quinine	map	narrower	htc:1685	Quinine and Quinine Salts	Amorphous quinine (quinoidine) is a cinchona alkaloid preparation sold as cheap quinine.
+key	arrack	arrack	map	narrower	htc:0110	Spirits Unenumerated	Arrack is a spirit distilled from palm toddy or rice; spirits unenumerated.
+key	ashes montreal pots pearls	Ashes (Montreal Pots, Pearls)	map	exact	htc:0136	Pearl and Pot Ashes	Montreal pot and pearl ashes.
+key	bombax malabaricum	Bombax malabaricum	map	narrower	htc:doc_silk_cotton	Silk Cotton	Bombax malabaricum is the Indian silk-cotton tree; its floss is silk cotton.
+key	castor cake	castor cake	map	narrower	htc:0323	Oil Seed Cakes	Castor cake is an oil seed cake, used as manure.
+key	cinchona lancifolia	Cinchona lancifolia	map	narrower	htc:0199	Bark Peruvian	Cinchona lancifolia yields Carthagena bark, a Peruvian bark.
+key	cocoanut oil	cocoanut oil	map	exact	htc:0625	Cocoa-nut Oil	Coconut oil.
+key	erythroxylon coca	Erythroxylon Coca	map	narrower	htc:doc_coca	Coca	The coca plant; its traded product is coca leaf.
+key	eucalyptus citriodora	Eucalyptus citriodora	map	narrower	htc:0186	Chemical Essential or Perfumed Oils	Lemon-scented gum, grown for its essential oil. Doubt: some mentions may be forestry planting rather than the oil.
+key	grey barks	Grey Barks	map	narrower	htc:0199	Bark Peruvian	Grey grade of Peruvian (cinchona) bark.
+key	grocery	Grocery	not_commodity				Generic word for shop goods.
+key	gutta taban	Gutta Taban	map	narrower	htc:0696	Gutta Percha	Gutta taban is the Malay name for true gutta percha.
+key	kola acuminata	Kola acuminata	map	narrower	htc:doc_kola_nuts	Kola Nuts	The kola tree; its product is kola nuts.
+key	peach	peach	map	narrower	htc:1307	Apricots and Peaches Raw	Peaches, fresh fruit.
+key	plants and seeds	plants and seeds	map	exact	htc:1907	Seeds and Plants	Plants and seeds sent between gardens; the vocabulary has a Seeds and Plants concept.
+key	plums	plums	map	exact	htc:1014	Plums Raw	Raw plums.
+key	quebec boardwood	Quebec Boardwood	map	narrower	htc:1022	Timber Pine	Boardwood is square pine timber fit for sawing into boards; Quebec pine.
+key	rafters	Rafters	map	narrower	htc:0078	Scantling	Rafters are cut from scantling.
+key	refined sugar	refined sugar	map	exact	htc:0770	Sugar Refined	Refined sugar.
+key	rubber tree	rubber tree	not_commodity				The rubber tree as a planting subject.
+key	strawberries	strawberries	map	exact	htc:1562	Strawberries Raw	Strawberries.
+key	sweet potatoes	sweet potatoes	map	narrower	htc:0085	Vegetables Unenumerated	Sweet potatoes; vegetables without their own concept.
+key	tea plant	tea plant	not_commodity				The tea plant as a botanical and planting subject; tea itself is mapped separately.
+key	tobacco seed	tobacco seed	map	narrower	htc:0737	Seeds of all Sorts	Tobacco seed for sowing; seeds of all sorts.
+key	white deals battens	White Deals & Battens	map	narrower	htc:0784	Wood or Timber Deals Battens Boards (Sawn or Split)	Whitewood deals and battens; the combined deals, battens, boards heading.
+key	agave sisalana	Agave sisalana	map	narrower	htc:doc_sisal_hemp	Sisal Hemp	Agave sisalana is the sisal plant; its product is sisal hemp.
+key	agriculture	agriculture	not_commodity				An abstraction.
+key	albizzia	Albizzia	not_commodity				Albizzia as shade trees on estates; planting subject.
+key	bassia latifolia	Bassia latifolia	new_concept_needed				Bassia latifolia (mahua) yields edible flowers distilled for spirit and mowra seed fat; no concept fits, and Bassia Butter is from B. butyracea.
+key	calf	Calf	map	narrower	htc:0514	Skins Untanned Calf and Kip	In the Indian tanning archive 'Calf' is calf skins for tanning. Doubt: some pages may mean finished calf leather.
+key	chinchonidine	Chinchonidine	map	narrower	htc:0487	Drugs and Medicine	Cinchonidine, a cinchona alkaloid sold as a febrifuge; a medicine without its own concept.
+key	cinchona magnifolia	Cinchona magnifolia	map	narrower	htc:0199	Bark Peruvian	Cinchona magnifolia (C. oblongifolia), a source of Peruvian bark.
+key	cinchonidine sulphate	cinchonidine sulphate	map	narrower	htc:0487	Drugs and Medicine	Sulphate of cinchonidine, a cinchona febrifuge salt; not quinine, so under Drugs and Medicine.
+key	d rinds	D. Rinds	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	'D. Rinds' are deafening rinds: rough outer slabs of logs used for floor deafening; rough sawn timber.
+key	grevillea	Grevillea	not_commodity				Grevillea as shade trees; planting subject.
+key	ire rubber	Ire rubber	map	narrower	htc:0015	Caoutchouc	Ire rubber is the caoutchouc of Funtumia elastica (Lagos silk rubber).
+key	navy biscuits	Navy biscuits	map	narrower	htc:0114	Biscuits	Ship's biscuits for the Navy.
+key	pears	pears	map	exact	htc:0409	Pears Fresh or Raw	Fresh pears.
+key	plantation rubber	plantation rubber	map	narrower	htc:0015	Caoutchouc	Caoutchouc from cultivated trees.
+key	root bark	root bark	map	narrower	htc:0199	Bark Peruvian	Cinchona root bark, a grade of Peruvian bark in the Kew files.
+key	rope	rope	map	exact	htc:0278	Cordage Ropes and Twines	Rope is cordage.
+key	sapu	sapu	new_concept_needed				Sapu is Michelia champaca, a Ceylon timber; no concept for it.
+key	aloe	Aloe	map	narrower	htc:1020	Aloes	Aloe in the Kew files usually means the drug aloes. Doubt: it can also mean aloe fibre or the plant.
+key	asbestos	asbestos	map	exact	htc:0921	Asbestos Raw	Raw asbestos.
+key	begonia	Begonia	not_commodity				Ornamental plant.
+key	cartage	Cartage	not_commodity				Carting charge.
+key	cinchona nitida	Cinchona nitida	map	narrower	htc:0199	Bark Peruvian	Cinchona nitida, a source of Peruvian bark.
+key	conifers	conifers	not_commodity				A botanical group.
+key	deals sawing	Deals & Sawing	map	narrower	htc:0033	Deals	Deals with the charge for sawing them; the goods named are deals.
+key	elm quebec	Elm (Quebec)	map	narrower	htc:0137	Timber Elm	Quebec elm timber.
+key	glass	Glass	map	exact	htc:0391	Glass and Glassware	Glass and glassware.
+key	grain sweet flour wheat white peas indian corn	Grain (Sweet Flour, Wheat, White Peas, Indian Corn)	map	broader	htc:0421	Grains Unenumerated	A combined heading for grain, flour, wheat, peas and maize; no concept covers the mix, so the grains heading with relation broader.
+key	lagos rubber	Lagos rubber	map	narrower	htc:0015	Caoutchouc	Rubber from Lagos (Funtumia and Landolphia).
+key	lower port spruce deals	Lower Port Spruce Deals	map	narrower	htc:0248	Deals Spruce and other	Spruce deals from the Lower Ports of New Brunswick and Nova Scotia.
+key	milla vitex altissima	Milla (Vitex altissima)	new_concept_needed				Milla (Vitex altissima) is a Ceylon timber; no concept for it.
+key	minor produce	Minor Produce	not_commodity				A generic heading.
+key	oregon pine	Oregon Pine	map	narrower	htc:0176	Wood and Timber Hewn Fir (Other than Pit Wood or Pit Props as of 1901)	Oregon pine is Douglas fir timber; British trade counted it as fir.
+key	phosphoric acid	phosphoric acid	not_commodity				In the Kew files phosphoric acid is a nutrient reported in soil and manure analyses, not a consignment.
+key	pine apple	Pine apple	map	narrower	htc:0402	Fruit Raw unenumerated	Pineapple; raw fruit unenumerated.
+key	poppy mould	poppy-mould	new_concept_needed				Poppy mould is the residue left in opium preparation; no concept for it. Doubt: could be argued as Opium narrower.
+key	quartered oak boards	Quartered Oak Boards	map	narrower	htc:0379	Wood and Timber Oak - Sawn or Split, Planed or Dressed	Quarter-sawn oak boards; sawn oak.
+key	rose	rose	not_commodity				The rose as a plant; no product such as attar is named.
+key	spars or poles	Spars or Poles	map	narrower	htc:0418	Wood and Timber Masts Spars and Poles	Spars or poles; masts, spars and poles.
+key	st john and lower port pine deals	St. John and Lower Port Pine Deals	map	narrower	htc:0566	Deals Pine	Pine deals from St John and the Lower Ports.
+key	st john and lower port spruce deals	St. John and Lower Port Spruce Deals	map	narrower	htc:0248	Deals Spruce and other	Spruce deals from St John and the Lower Ports.
+key	tea leaf	tea leaf	map	narrower	htc:0081	Tea	Tea leaf; tea.
+key	tectona grandis	Tectona grandis	map	broader	htc:0394	Wood and Timber Hewn Teak	Tectona grandis is teak; mapped as the TTJ crosswalk maps teak.
+key	7 8 lining	7/8 Lining	map	narrower	htc:0004	Planks and Boards	7/8-inch lining boards.
+key	beamfillings	Beamfillings	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Beam fillings are short sawn pieces fitted between joists.
+key	c micrantha	C. micrantha	map	narrower	htc:0199	Bark Peruvian	Cinchona micrantha, a source of Peruvian bark.
+key	case sills	Case Sills	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Sills for door and window cases; sawn timber.
+key	castings	Castings	map	exact	htc:0337	Castings Unenumerated	Castings (metal) unenumerated.
+key	cellulose	cellulose	not_commodity				In the Kew files cellulose is the analysed constituent of fibres, not a good.
+key	facings	Facings	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Facings are planed boards; sawn or planed timber unenumerated.
+key	flooring lining	Flooring & Lining	map	narrower	htc:0004	Planks and Boards	Flooring and lining boards.
+key	harness	Harness	map	narrower	htc:0274	Leather Manufactures Harness and Saddlery	Harness; leather harness and saddlery.
+key	hemp fibre	hemp fibre	map	exact	htc:0649	Hemp	Hemp fibre.
+key	hevea spruceana	Hevea Spruceana	map	narrower	htc:0015	Caoutchouc	Hevea spruceana, a rubber tree; the plain meaning is its caoutchouc.
+key	horse	Horse	map	exact	htc:0005	Horses	Horses.
+key	medicine	Medicine	map	exact	htc:0487	Drugs and Medicine	Medicine.
+key	mimusops elengi	Mimusops elengi	not_commodity				Mimusops elengi is an ornamental and minor timber tree; planting subject.
+key	minor forest produce	minor forest produce	not_commodity				A generic heading.
+key	native cotton	native cotton	map	narrower	htc:0141	Cotton Raw	Raw cotton of native varieties.
+key	nicotine	nicotine	not_commodity				In the Kew files nicotine is the measured alkaloid content of tobacco, not a consignment.
+key	padi	padi	map	exact	htc:0701	Rice Rough and in the Husk	Padi is rice in the husk.
+key	pulses	pulses	map	broader	htc:0171	Beans and Peas	Pulses are beans, peas, lentils and gram; Beans and Peas is the widest concept, narrower than the word.
+key	quebec elm	Quebec Elm	map	narrower	htc:0137	Timber Elm	Quebec elm timber.
+key	red creosoted pieces	Red Creosoted Pces	map	narrower	htc:1022	Timber Pine	Creosoted pieces of redwood; the crosswalk places redwood under Timber Pine.
+key	seedlings	seedlings	map	narrower	htc:0574	Trees, Shrubs and Plants	Living seedlings sent for planting; Trees, Shrubs and Plants.
+key	small round timber	small round timber	map	exact	htc:1769	Timber Roundwood	Small round timber is roundwood.
+key	sn pitch pine	Sn. P. Pine	map	narrower	htc:1022	Timber Pine	Sawn pitch pine; Timber Pine as in the crosswalk.
+key	sulphate of copper	sulphate of copper	map	exact	htc:doc_blue_vitriol	Blue Vitriol	Sulphate of copper is blue vitriol.
+key	tans	Tans	map	broader	htc:0541	Dye Stuffs and Substances used in Tanning Extracts	'Tans' (as in 'Dyes and Tans') are tanning materials in general.
+key	teak board	Teak Board	map	narrower	htc:0004	Planks and Boards	Teak sawn into boards; a kind of board.
+key	toddy	toddy	new_concept_needed				Toddy (fermented palm sap); no concept for palm drinks.
+key	yellow pine moulding	Yellow Pine Moulding	map	narrower	htc:0607	Wood Manufactures Mouldings Trimmings and other House Furnishings	Yellow pine mouldings.
+key	acacia farnesiana	Acacia Farnesiana	map	narrower	htc:0815	Perfumery and Articles used in the Manufacture thereof except Perfumed Spirits	Acacia farnesiana (cassie) is grown for its scented flowers used in perfumery.
+key	albizzia lebbek	Albizzia lebbek	not_commodity				Albizzia lebbek as a shade and avenue tree; planting subject.
+key	artificial indigo	artificial indigo	map	exact	htc:1196	Synthetic Indigo	Synthetic indigo.
+key	aspergillus	Aspergillus	not_commodity				A mould fungus.
+key	cape sheep	Cape Sheep	map	narrower	htc:0441	Sheep Skins	Cape sheepskins for tanning.
+key	casks	casks	map	exact	htc:1305	Casks Empty	Empty casks.
+key	catechu tannin	Catechu tannin	map	narrower	htc:0275	Cutch	The tannin of catechu (cutch). Doubt: may only be an analysed constituent.
+key	chavannesia esculenta	Chavannesia esculenta	map	narrower	htc:0015	Caoutchouc	Chavannesia esculenta is a Burmese rubber vine; its product is caoutchouc.
+key	crops	crops	not_commodity				Generic word.
+key	dichopsis	Dichopsis	map	narrower	htc:0696	Gutta Percha	Dichopsis is the gutta-percha genus.
+key	do pieces	do Pces	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	'Ditto pieces' in a timber ledger: sawn pieces of the preceding wood.
+key	dues	Dues	not_commodity				A charge.
+key	ebony diospyros ebenum	Ebony (Diospyros Ebenum)	map	exact	htc:1134	Wood and Timber Hardwoods Ebony	Ebony.
+key	gossypium	Gossypium	map	narrower	htc:0141	Cotton Raw	Gossypium is the cotton genus; its plain commodity meaning in the Kew files is raw cotton.
+key	ground nut oil	ground-nut oil	map	exact	htc:doc_arachis_oil	Arachis Oil	Ground-nut oil is arachis oil.
+key	hancornia speciosa	Hancornia speciosa	map	narrower	htc:0015	Caoutchouc	Hancornia speciosa yields Mangabeira rubber.
+key	larch	Larch	map	narrower	htc:0176	Wood and Timber Hewn Fir (Other than Pit Wood or Pit Props as of 1901)	Larch timber, counted under fir in British trade. Doubt: in the Kew files it may be the tree in plantations.
+key	machinery	Machinery	map	exact	htc:0051	Machinery Manufactures	Machinery.
+key	mallotus philippinensis	Mallotus philippinensis	map	narrower	htc:doc_kamala	Kamala	Mallotus philippinensis yields kamala dye and drug.
+key	manihot	Manihot	map	narrower	htc:0015	Caoutchouc	Bare genus Manihot; in the Kew files it is mostly Ceara rubber (M. glaziovii), so mapped to caoutchouc. Doubt: it can mean cassava.
+key	market calf	Market Calf	map	narrower	htc:0514	Skins Untanned Calf and Kip	Calf skins bought at market for tanning.
+key	pan	Pan	map	exact	htc:doc_betel_leaf	Betel Leaf	Pan is betel leaf. Doubt: 'pan' is short and could be other things.
+key	refrigerating machinery	Refrigerating Machinery	map	narrower	htc:1055	Machinery and Millwork not being Steam Engines Other Descriptions	Refrigerating machinery is non-steam machinery.
+key	siddhi	siddhi	new_concept_needed				Siddhi (bhang) is the leaf form of the Indian hemp drug; no concept.
+key	spanish chestnut	Spanish Chestnut	map	narrower	htc:1234	Chesnuts	Spanish chestnuts. Doubt: may be the tree or its timber.
+key	spar	Spar	map	exact	htc:0057	Spars	Spar.
+key	teakwood moulmein	Teakwood (Moulmein)	map	broader	htc:0394	Wood and Timber Hewn Teak	Moulmein teak; mapped as the crosswalk maps teak.
+key	terminalia catappa	Terminalia catappa	new_concept_needed				Terminalia catappa (Indian almond) yields nuts, oil and tanning bark; no concept fits.
+key	theobroma cacao	Theobroma cacao	map	narrower	htc:0138	Cocoa	Theobroma cacao, the cocoa tree; its plain commodity meaning is cocoa.
+key	vegetable products	vegetable products	not_commodity				Generic heading.
+key	white flooring pieces	White Flooring & Pces	map	narrower	htc:0004	Planks and Boards	Whitewood flooring boards and pieces.
+key	7 8 sarking	7/8 Sarking	map	narrower	htc:0004	Planks and Boards	7/8-inch sarking boards for roofs.
+key	ashes pots pearls	Ashes (Pots, Pearls)	map	exact	htc:0136	Pearl and Pot Ashes	Pot and pearl ashes.
+key	assam rubber	Assam rubber	map	narrower	htc:0015	Caoutchouc	Rubber from Ficus elastica in Assam.
+key	astragals	Astragals	map	narrower	htc:0607	Wood Manufactures Mouldings Trimmings and other House Furnishings	Astragals are small glazing-bar mouldings.
+key	botany	Botany	not_commodity				A field of study.
+key	bulbs	bulbs	map	narrower	htc:0198	Plants Shrubs Trees and Flower Roots	Bulbs sent as living plants; Plants Shrubs Trees and Flower Roots.
+key	cacao canker	cacao canker	not_commodity				A disease of cacao.
+key	carrots	carrots	map	narrower	htc:0085	Vegetables Unenumerated	Carrots; vegetables unenumerated.
+key	cryptostegia grandiflora	Cryptostegia grandiflora	map	narrower	htc:0015	Caoutchouc	Cryptostegia grandiflora is the rubber vine yielding Madagascar/India rubber.
+key	cuprea bark	cuprea bark	map	narrower	htc:0199	Bark Peruvian	Cuprea bark (Remijia) was sold as a quinine bark alongside cinchona.
+key	deal	Deal	map	exact	htc:0033	Deals	Deal.
+key	flowering plants	flowering plants	not_commodity				A botanical category.
+key	furniture	Furniture	map	broader	htc:0155	Wood Household Furniture	Furniture; the vocabulary concept is wood household furniture.
+key	gunny bags	gunny-bags	map	narrower	htc:1468	Jute Manufactures other than Cordage Twine and Cable Yarn	Gunny bags are jute sacking.
+key	isonandra	Isonandra	map	narrower	htc:0696	Gutta Percha	Isonandra is the older name for the gutta-percha genus.
+key	kickxia	Kickxia	map	narrower	htc:0015	Caoutchouc	Kickxia (Funtumia) elastica is the Lagos silk rubber tree.
+key	palai	palai	new_concept_needed				Palai is Mimusops (Manilkara) hexandra, a Ceylon and South Indian timber; no concept.
+key	palm leaves	palm leaves	not_commodity				Palm leaves as plant material; no product stated.
+key	pitch pine lintels	P. Pine Lintels	map	narrower	htc:1022	Timber Pine	Lintels of pitch pine; Timber Pine.
+key	red bark cinchona succirubra	Red Bark (Cinchona succirubra)	map	narrower	htc:0199	Bark Peruvian	Red bark of Cinchona succirubra, a Peruvian bark.
+key	red barks	Red Barks	map	narrower	htc:0199	Bark Peruvian	Red cinchona barks.
+key	red w wood	Red w. wood	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	Probably 'red and white wood' (redwood and whitewood) in the Glasgow ledgers; timber in general. Doubt: the abbreviation is unclear.
+key	rubber seed	rubber seed	map	narrower	htc:0737	Seeds of all Sorts	Rubber seed for planting; seeds of all sorts.
+key	saws	Saws	map	narrower	htc:1193	Implements and Tools including parts thereof	Saws are tools.
+key	sikkim febrifuge	Sikkim febrifuge	map	narrower	htc:0487	Drugs and Medicine	Sikkim febrifuge is the mixed cinchona alkaloid made at the Bengal government factory; a medicine.
+key	stationery	Stationery	map	broader	htc:0571	Stationery other than Paper	Stationery; the concept excludes paper so it is narrower than the word.
+key	sugar beet	sugar beet	map	narrower	htc:0085	Vegetables Unenumerated	Sugar beet roots; vegetables unenumerated. Doubt: could merit its own concept.
+key	tea seed	tea seed	map	narrower	htc:0737	Seeds of all Sorts	Tea seed for sowing.
+key	white deals pieces	White Deals & Pces	map	narrower	htc:0033	Deals	Whitewood deals and pieces.
+key	white pieces white pieces	White Pieces (White Pces)	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	White Pieces are short sawn lengths of whitewood (spruce/fir) in a Glasgow timber ledger; a kind of sawn fir under the sawn-fir concept.
+key	yellow pine boards yellow pine boards	Yellow Pine Boards (Y.P. Boards)	map	narrower	htc:0004	Planks and Boards	Sawn boards of yellow (Quebec white) pine; boards go to Planks and Boards as in the TTJ crosswalk.
+key	annuals	annuals	not_commodity				Annual flowering plants as a horticultural subject, not traded goods.
+key	bauhinia megalandra	Bauhinia megalandra	not_commodity				An ornamental/botanical West Indian Bauhinia with no traded product; a botanical subject, not a commodity.
+key	beet	beet	map	narrower	htc:0080	Vegetables	Beet as a root crop in Kew papers; could also mean sugar beet, but the wording names the plant/vegetable rather than beet sugar, so Vegetables.
+key	black wattle	Black wattle	map	narrower	htc:doc_mimosa_bark	Mimosa Bark	Black wattle (Acacia decurrens/mollissima) is grown for wattle (mimosa) tanning bark, the plain meaning in the Kew files.
+key	boards various	Boards various	map	narrower	htc:0004	Planks and Boards	Assorted sawn boards in a timber ledger; boards map to Planks and Boards as in the TTJ crosswalk.
+key	californian wheat	Californian wheat	map	narrower	htc:0001	Wheat	Wheat of Californian origin.
+key	calophyllum inophyllum	Calophyllum inophyllum	map	narrower	htc:doc_domba_oil	Domba Oil	Calophyllum inophyllum yields domba (Ceylon) or ondee (India) seed oil; the Kew file's Ceylon context favours Domba Oil, though Ondee Oil names the same oil.
+key	cinchonine alkaloid	cinchonine alkaloid	map	narrower	htc:0487	Drugs and Medicine	Cinchonine is a cinchona alkaloid sold as a cheap febrifuge; no cinchonine concept, and Quinine concepts are a different alkaloid, so the general drugs heading.
+key	coarse sugar	coarse sugar	map	narrower	htc:0496	Raw Sugar	Coarse sugar is unrefined (raw) sugar such as Indian jaggery/gur.
+key	ganja cannabis sativa	ganja (Cannabis sativa)	new_concept_needed				Ganja, the Indian hemp drug, was a taxed traded drug; Hemp concepts cover only the fibre, so no fitting concept.
+key	gravel	Gravel	map	narrower	htc:0706	Sand and Gravel	Gravel falls under Sand and Gravel.
+key	indian wheat	Indian wheat	map	narrower	htc:0001	Wheat	Wheat grown in India (not Indian corn, which is maize).
+key	limestone	limestone	map	narrower	htc:1264	Building, Free Stone, Limestone, &c	Limestone is named in the building stone concept Building, Free Stone, Limestone, &c.
+key	natural crown bark	natural crown bark	map	narrower	htc:0199	Bark Peruvian	Crown bark is Cinchona officinalis bark from un-renewed (natural) trees; a grade of Peruvian bark.
+key	opium poppy papaver somniferum	opium poppy (Papaver somniferum)	map	narrower	htc:0285	Opium	The opium poppy, discussed in Kew files as the source of opium; mapped to its commodity as the brief directs for economic plants.
+key	pulp	pulp	map	exact	htc:0868	Paper Making Materials Pulp of Wood	In the Price archive (Quebec lumber and paper company) pulp means wood pulp for paper; bare word could be fruit pulp elsewhere.
+key	red pce	Red Pce	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Red Pieces: short sawn lengths of redwood (Scots pine/fir) in a timber ledger; sawn fir.
+key	renewed bark	renewed bark	map	narrower	htc:0199	Bark Peruvian	Renewed bark is cinchona bark regrown on mossed or stripped trees; a grade of Peruvian bark.
+key	renewed red bark	renewed red bark	map	narrower	htc:0199	Bark Peruvian	Renewed bark of Cinchona succirubra (red bark); a grade of Peruvian bark.
+key	rubber plants	rubber plants	map	narrower	htc:0574	Trees, Shrubs and Plants	Living rubber plants sent for cultivation; a plants concept exists (Trees, Shrubs and Plants), so mapped there as the seeds/plants rule directs.
+key	sappan wood	Sappan wood	map	exact	htc:0633	Wood and Timber Dye Woods Sapan Wood	Sappan wood is the dyewood of the Sapan Wood concept.
+key	sawing carting	Sawing & Carting	not_commodity				Charges for sawing and carting timber: a service, not goods.
+key	seed cotton	seed cotton	map	narrower	htc:0141	Cotton Raw	Seed cotton is unginned raw cotton.
+key	shiraz tobacco	Shiraz tobacco	map	narrower	htc:0128	Tobacco	Persian (Shiraz) tobacco, a regional kind of tobacco.
+key	stores	Stores	not_commodity				Generic word (ship's or general stores) without a named commodity.
+key	thespesia populnea	Thespesia populnea	new_concept_needed				Portia tree, worked for timber, fibre and dye in India and Ceylon; a plant with no commodity concept.
+key	tree ferns	tree ferns	not_commodity				Living tree ferns as botanical subjects, not traded goods as named.
+key	urceola elastica	Urceola elastica	map	narrower	htc:0015	Caoutchouc	Urceola elastica is a Bornean rubber vine; the archive names it as a rubber source, so Caoutchouc.
+key	acacias	Acacias	map	exact	htc:doc_acacia	Acacia	Acacias in the Kew files as tanning-bark and gum trees; mapped to the Acacia concept in the vegetable-tannin group. Doubt: the plural may be the trees as a botanical subject.
+key	acorns	Acorns	map	exact	htc:1839	Seeds and Pulse viz Acorns	Acorns have their own customs line, Seeds and Pulse viz Acorns.
+key	aristolochia elegans	Aristolochia elegans	not_commodity				An ornamental climber (calico flower); botanical subject with no traded product.
+key	aroids	Aroids	not_commodity				Aroid plants as a botanical group; not traded goods.
+key	bombyx mori	Bombyx mori	map	narrower	htc:0263	Silk Raw	Bombyx mori is the silkworm; in economic-botany files it stands for sericulture, whose commodity is raw silk.
+key	cassia auriculata	Cassia auriculata	map	narrower	htc:0640	Bark for Tanning Other Sorts	Cassia auriculata yields avaram (tarwar) bark, an Indian tanning bark; Bark for Tanning Other Sorts.
+key	casuarina muricata	Casuarina muricata	new_concept_needed				Casuarina, planted in India for fuel and poles; no casuarina wood concept. Doubt: Firewood could hold it but the wording names the tree.
+key	cinchona alkaloid	cinchona alkaloid	map	narrower	htc:0487	Drugs and Medicine	Cinchona alkaloids as a group (quinine, cinchonine etc.); wider than the quinine concepts, so the general drugs heading.
+key	clover	clover	map	broader	htc:0241	Clover Seeds	Clover in Kew files as a fodder crop; the traded form is clover seed. The wording is wider than the seed concept.
+key	coal tar	coal tar	map	narrower	htc:1261	Coal Products not Dyes	Coal tar is a coal product, not a dye.
+key	coffee tree	Coffee tree	not_commodity				The coffee tree as a cultivated plant and botanical subject, not the traded coffee.
+key	consols	Consols	not_commodity				Consols are government securities, not goods.
+key	crotalaria	Crotalaria	map	narrower	htc:0414	Vegetable Substances applicable to the same uses as Hemp or Flax	Crotalaria (sunn hemp) fibre is a hemp substitute. Doubt: the genus may also appear as a green manure.
+key	cuttings	cuttings	map	narrower	htc:0574	Trees, Shrubs and Plants	Plant cuttings sent for propagation; a plants concept exists.
+key	fodder plants	fodder plants	not_commodity				Fodder plants as an agricultural/botanical subject, not a named traded good.
+key	forastero cacao	Forastero cacao	map	narrower	htc:0138	Cocoa	Forastero is a variety of cacao; a kind of Cocoa.
+key	funtumia	Funtumia	map	narrower	htc:0015	Caoutchouc	Funtumia elastica, Lagos silk rubber; a rubber source.
+key	grain wheat flour peas indian corn	Grain (Wheat, Flour, Peas, Indian Corn)	map	broader	htc:0001	Wheat	A combined grain heading (wheat, flour, peas, maize); no concept covers all four, so tied to Wheat, its first and principal item, as broader.
+key	green manures	green manures	not_commodity				Green manuring is an agricultural practice/subject, not traded goods.
+key	halmilla berrya ammonilla	Halmilla (Berrya Ammonilla)	map	narrower	htc:0216	Timber Unenumerated	Halmilla (Trincomalee wood) is a Ceylon timber with no own concept; Timber Unenumerated.
+key	hemlock	Hemlock	map	broader	htc:0577	Logs Hemlock	Hemlock timber in a Glasgow timber ledger; the only hemlock wood concept is Logs Hemlock, narrower than the wording.
+key	lath	Lath	map	exact	htc:0333	Laths	Lath is the sawn strip sold as Laths.
+key	leguminos	Leguminosæ	not_commodity				Leguminosae, a plant family; botanical subject.
+key	leguminosae	Leguminosae	not_commodity				Leguminosae, a plant family; botanical subject.
+key	palu mimusops hexandra	Palu (Mimusops hexandra)	map	narrower	htc:0216	Timber Unenumerated	Palu is a hard Ceylon timber (Mimusops hexandra) with no own concept; Timber Unenumerated.
+key	para rubber seeds	Para rubber seeds	map	narrower	htc:0737	Seeds of all Sorts	Hevea seeds sent for planting; seed concept Seeds of all Sorts.
+key	peaches	Peaches	map	narrower	htc:1307	Apricots and Peaches Raw	Peaches fall under Apricots and Peaches Raw.
+key	pitch pine hewn sawn planks	Pitch Pine (Hewn, Sawn, Planks)	map	narrower	htc:1022	Timber Pine	Pitch pine in hewn, sawn and plank forms; pitch pine goes to Timber Pine per the TTJ crosswalk.
+key	pitch pine pieces pitch pine pieces	Pitch Pine Pieces (P. Pine Pces)	map	narrower	htc:1022	Timber Pine	Sawn pieces of pitch pine; Pine Plank and Scantling is the sawn pine concept. Filed with the other pitch pine pieces.
+key	power	power	not_commodity				Power (energy/motive power) in the Price archive; not goods.
+key	quebec ash	Quebec Ash	map	narrower	htc:0252	Timber Ash	Ash timber shipped from Quebec.
+key	quicklime	quicklime	map	narrower	htc:0348	Manufactures Lime	Quicklime is burnt lime; the Lime concept.
+key	skirting	Skirting	map	narrower	htc:0607	Wood Manufactures Mouldings Trimmings and other House Furnishings	Skirting boards are dressed mouldings/house trim.
+key	square timber	Square Timber	map	narrower	htc:1448	Wood and Timber Hewn	Square (hewn) timber; squares go to Wood and Timber Hewn as in the TTJ crosswalk.
+key	tanning materials	tanning materials	map	narrower	htc:0541	Dye Stuffs and Substances used in Tanning Extracts	Tanning materials in general; the concept covers substances used in tanning (and dye stuffs).
+key	vateria indica	Vateria indica	map	narrower	htc:doc_dammer	Dammer	Vateria indica yields white dammar (piney resin); a kind of Dammer.
+key	willughbeia	Willughbeia	map	narrower	htc:0015	Caoutchouc	Willughbeia is a Malayan rubber vine; a rubber source.
+key	yards	Yards	not_commodity				A unit of measure, not goods.
+key	yellow pine boards pieces	Y.P. Boards & Pces	map	narrower	htc:0004	Planks and Boards	Yellow pine boards and pieces, sawn; Planks and Boards.
+key	bamboo shoots	bamboo shoots	map	narrower	htc:0080	Vegetables	Bamboo shoots eaten as a vegetable.
+key	cherry	Cherry	map	narrower	htc:1159	Cherries Raw	Cherry in Kew files read as the fruit tree/fruit. Doubt: could be cherry wood.
+key	coals best steam gas	Coals (Best Steam, Gas)	map	narrower	htc:0661	Coals	Steam and gas coal, grades of coal.
+key	common salt	common salt	map	exact	htc:0257	Salt	Common salt is Salt.
+key	dendrocalamus strictus	Dendrocalamus strictus	map	narrower	htc:2011	Canes Bamboo	Dendrocalamus strictus is the male bamboo; its traded form is bamboo canes.
+key	durian	durian	map	narrower	htc:0402	Fruit Raw unenumerated	Durian fruit; no own concept, so Fruit Raw unenumerated.
+key	elaeis guineensis	Elaeis guineensis	map	narrower	htc:0181	Palm Oil	Elaeis guineensis is the oil palm; its principal commodity is palm oil (kernels also, but palm oil is the plain meaning).
+key	files	Files	map	narrower	htc:1193	Implements and Tools including parts thereof	Files (tools) in a timber merchant's ledger, likely saw files. Doubt: could be office files.
+key	flooring machine	Flooring Machine	not_commodity				A machine account in a timber ledger (machining of flooring); equipment/service, not traded goods.
+key	flower seeds	flower seeds	map	narrower	htc:0246	Seeds Garden unenumerated	Flower seeds are garden seeds.
+key	hybrid cinchona	hybrid cinchona	map	narrower	htc:0199	Bark Peruvian	Hybrid cinchona trees grown for bark; Peruvian bark.
+key	irish cattle	Irish Cattle	map	narrower	htc:0027	Horned Cattle	Cattle from Ireland; Horned Cattle.
+key	kauri mouldings	Kauri Mldg	map	narrower	htc:0607	Wood Manufactures Mouldings Trimmings and other House Furnishings	Mouldings made of kauri pine.
+key	kerosine oil	kerosine oil	map	narrower	htc:0840	Oil Mineral Coal and Kerosene Refined	Kerosene, refined mineral oil.
+key	liquor	liquor	map	broader	htc:0697	Spirits	Liquor in Kew files read as alcoholic drink (spirits); wording may include fermented liquors. Doubt: chemical or tanning liquor also possible.
+key	mangosteen	mangosteen	map	narrower	htc:0402	Fruit Raw unenumerated	Mangosteen fruit; Fruit Raw unenumerated.
+key	nankin cotton	Nankin cotton	map	narrower	htc:0141	Cotton Raw	Nankin cotton is a naturally brown raw cotton (not nankeen cloth) in the Kew files.
+key	oak pce	Oak Pce	map	narrower	htc:0379	Wood and Timber Oak - Sawn or Split, Planed or Dressed	Sawn oak pieces.
+key	palm trees	palm trees	not_commodity				Palm trees as plants/botanical subjects.
+key	pineapples	pineapples	map	narrower	htc:0402	Fruit Raw unenumerated	Pineapples; Fruit Raw unenumerated.
+key	ranai	ranai	not_commodity				Ranai is most likely a place name (Natuna islands); no commodity identified.
+key	rattans	rattans	map	exact	htc:1143	Canes Rattans not Ground	Rattan canes.
+key	red case sills	Red Case Sills	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Window case sills cut from redwood (Scots fir); sawn fir.
+key	rinds	Rinds	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Rinds are the bark-side offcuts (slabs) of sawn logs in Scottish timber usage; sawn wood unenumerated.
+key	rust	rust	not_commodity				Rust is a plant disease.
+key	soft white wheat	soft white wheat	map	narrower	htc:0001	Wheat	A grade of wheat.
+key	stocks	Stocks	not_commodity				Stocks are financial securities in the LMA papers.
+key	timber logs	timber logs	map	narrower	htc:1864	Wood and Timber Rough Hewn Sawn or Split	Logs; mapped as the TTJ crosswalk maps logs.
+key	uman sticks	uman sticks	map	narrower	htc:1036	Canes or Sticks Unenumerated	Uman sticks, a kind of walking/cane stick; Canes or Sticks Unenumerated. Doubt: the plant behind uman is not identified.
+key	white deals sawing	White Deals & Sawing	map	narrower	htc:0033	Deals	Whitewood deals (with a sawing charge in the same entry); the goods are Deals.
+key	willow	willow	map	broader	htc:1411	Willows and Rods for making Baskets	Willow in Kew files, grown for basket rods (and cricket bats); the basket-willow concept is narrower than the wording.
+key	5 8 in sarking	5/8 in Sarking	map	narrower	htc:0004	Planks and Boards	Sarking boards, 5/8 inch; sawn softwood boards.
+key	abrus precatorius	Abrus precatorius	new_concept_needed				Abrus precatorius gives jequirity seeds (beads, drug) and Indian liquorice root; no fitting concept.
+key	adenanthera pavonina	Adenanthera pavonina	new_concept_needed				Red bead tree, seeds used as beads/weights, wood as red sandalwood substitute; no fitting concept.
+key	agave vivipara	Agave vivipara	map	narrower	htc:doc_agave	Agave	Agave vivipara is a fibre agave.
+key	arracacha	Arracacha	map	narrower	htc:0080	Vegetables	Arracacha is an Andean root vegetable.
+key	assam tea	Assam tea	map	narrower	htc:0081	Tea	Tea from Assam.
+key	calisaya ledgeriana	Calisaya Ledgeriana	map	narrower	htc:doc_calisaya_bark	Calisaya Bark	Cinchona Calisaya var. Ledgeriana bark; a kind of Calisaya bark.
+key	calotropis	Calotropis	map	narrower	htc:doc_mudar	Mudar	Calotropis is the mudar plant, source of mudar fibre/floss.
+key	carrot	carrot	map	narrower	htc:0080	Vegetables	Carrot as vegetable.
+key	cassia	cassia	map	narrower	htc:0719	Spices Cassia Lignea	Cassia read as cassia bark (cassia lignea). Doubt: in Kew files could be the genus Cassia (senna, avaram).
+key	chinchona succirubra	Chinchona succirubra	map	narrower	htc:0199	Bark Peruvian	Cinchona succirubra, red bark; Peruvian bark.
+key	clay	clay	map	exact	htc:1451	Clay unmanufactured	Clay.
+key	coffee trees	coffee trees	not_commodity				Coffee trees as cultivated plants, not the traded coffee.
+key	dadap	Dadap	not_commodity				Dadap (Erythrina) is a shade tree in Ceylon plantations, not traded goods.
+key	euphorbiace	Euphorbiaceæ	not_commodity				Euphorbiaceae, a plant family.
+key	ficus vogelii	Ficus Vogelii	map	narrower	htc:0015	Caoutchouc	Ficus Vogelii is a West African rubber source.
+key	fodder grass	fodder grass	not_commodity				Fodder grass as a crop subject, not a named traded good.
+key	hora	hora	map	narrower	htc:0216	Timber Unenumerated	Hora (Dipterocarpus zeylanicus) is a Ceylon timber tree with no own concept. Doubt: it also yields a wood oil.
+key	kumbuk	kumbuk	map	narrower	htc:0216	Timber Unenumerated	Kumbuk (Terminalia) is a Ceylon timber; Timber Unenumerated.
+key	lathyrus sativus	Lathyrus sativus	map	narrower	htc:0006	Peas	Lathyrus sativus is the grass pea (khesari), a pulse.
+key	ledgeriana	Ledgeriana	map	narrower	htc:doc_calisaya_bark	Calisaya Bark	Ledgeriana is Cinchona Calisaya var. Ledgeriana; a kind of Calisaya bark.
+key	mulberry leaves	mulberry leaves	not_commodity				Mulberry leaves as silkworm feed in sericulture trials; not traded goods as named.
+key	papaw	Papaw	map	narrower	htc:0402	Fruit Raw unenumerated	Papaw (papaya) fruit.
+key	para rubber seed	Para rubber seed	map	narrower	htc:0737	Seeds of all Sorts	Hevea seed for planting.
+key	pitch pine decks	P. Pine Decks	map	narrower	htc:1968	Pine Plank and Scantling	Pitch pine deck planks; sawn pine plank.
+key	poinciana regia	Poinciana regia	not_commodity				Flamboyant, an ornamental tree.
+key	pomegranate rind	pomegranate rind	map	narrower	htc:doc_pomegranate	Pomegranate	Pomegranate rind (used for tanning, dye and drug) is part of the pomegranate fruit.
+key	renewed crown bark	renewed crown bark	map	narrower	htc:0199	Bark Peruvian	Renewed crown (officinalis) cinchona bark.
+key	river dues	River dues	not_commodity				Harbour/river charges.
+key	sal	sâl	map	narrower	htc:0216	Timber Unenumerated	Sal (Shorea robusta), a major Indian timber with no own concept. Doubt: sal also yields dammar.
+key	sapotaceae	Sapotaceae	not_commodity				Sapotaceae, a plant family.
+key	scrap rubber	scrap rubber	map	narrower	htc:0015	Caoutchouc	Scrap rubber is the low-grade coagulated raw rubber gathered from tapping cuts.
+key	specimens	specimens	not_commodity				Specimens in Kew files are herbarium/museum specimens, not traded goods (the brief sets these aside).
+key	staves quebec pipe w o pun	Staves (Quebec Pipe, W. O. Pun.)	map	narrower	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	Quebec pipe and white-oak puncheon staves; staves concept per the TTJ crosswalk.
+key	stem bark	stem bark	map	narrower	htc:0199	Bark Peruvian	Stem bark of cinchona in the Kew bark files. Doubt: bare phrase could refer to other barks.
+key	virginian tobacco	Virginian tobacco	map	narrower	htc:0128	Tobacco	Tobacco of Virginian type.
+key	white battens c	White Battens, &c	map	narrower	htc:0131	Battens	Whitewood battens.
+key	white red battens	White & Red Battens	map	narrower	htc:0131	Battens	White and red (whitewood and redwood) battens.
+key	yellow pine skirting	Y.P. Skirting	map	narrower	htc:0607	Wood Manufactures Mouldings Trimmings and other House Furnishings	Skirting mouldings of yellow pine.
+key	zizyphus jujuba	Zizyphus Jujuba	map	narrower	htc:0402	Fruit Raw unenumerated	Jujube fruit. Doubt: the tree is also a lac host.
+key	1 2 lining	1/2 Lining	map	narrower	htc:0004	Planks and Boards	Lining boards, half inch; sawn softwood boards.
+key	1st yellow pine boards	1st Y.P. Boards	map	narrower	htc:0004	Planks and Boards	First-quality yellow pine boards.
+key	adansonia digitata	Adansonia digitata	new_concept_needed				Baobab, whose bark fibre was trialled for paper and cordage; no fitting concept.
+key	asparagus	Asparagus	map	narrower	htc:0080	Vegetables	Asparagus vegetable.
+key	bambusa arundinacea	Bambusa arundinacea	map	narrower	htc:2011	Canes Bamboo	Bamboo; traded form is bamboo canes.
+key	battens 7 by 212	Battens (7 by 2½)	map	narrower	htc:0131	Battens	Battens of a stated size.
+key	beads	beads	map	narrower	htc:0607	Wood Manufactures Mouldings Trimmings and other House Furnishings	Beads in a Glasgow timber ledger are bead mouldings. Doubt: elsewhere glass beads.
+key	brassica spp	Brassica spp.	map	broader	htc:0231	Seeds Rape	Brassica species (rape, mustard, toria) as oilseed crops; Rape seed is narrower than the genus.
+key	canary pieces	Canary Pces	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Canary (canary whitewood, American tulip-tree) sawn pieces; no whitewood concept (TTJ crosswalk sets whitewood aside), so sawn wood unenumerated.
+key	caustic lime	caustic lime	map	narrower	htc:0348	Manufactures Lime	Caustic lime is quicklime.
+key	chunam	chunam	map	narrower	htc:0348	Manufactures Lime	Chunam is shell/coral lime plaster in India and Ceylon.
+key	cinchona succirubra red bark	Cinchona succirubra (red bark)	map	narrower	htc:0199	Bark Peruvian	Red cinchona bark.
+key	coral lime	coral lime	map	narrower	htc:0348	Manufactures Lime	Lime burnt from coral.
+key	country spirits	country spirits	map	narrower	htc:0697	Spirits	Locally distilled Indian spirits (arrack).
+key	dadaps	Dadaps	not_commodity				Dadap shade trees.
+key	date	date	map	exact	htc:1042	Dates	Date fruit in Kew files. Doubt: the bare word could also be a calendar date.
+key	deck plank	Deck Plank	map	narrower	htc:0004	Planks and Boards	Deck plank, sawn plank.
+key	dry cinchona bark	dry cinchona bark	map	narrower	htc:0199	Bark Peruvian	Dried cinchona bark.
+key	english wheat	English wheat	map	narrower	htc:0001	Wheat	English-grown wheat.
+key	gum chicle	gum chicle	map	exact	htc:doc_chicle	Chicle	Chicle gum.
+key	hewn pitch pine	Hewn P. Pine	map	narrower	htc:1022	Timber Pine	Hewn pitch pine; Timber Pine per the TTJ crosswalk.
+key	hn pitch pine	Hn. P. Pine	map	narrower	htc:1022	Timber Pine	Hewn pitch pine; Timber Pine per the TTJ crosswalk.
+key	ipoh	Ipoh	not_commodity				Ipoh is a Malayan arrow poison (Antiaris) studied at Kew, not traded goods.
+key	jungle produce	jungle produce	not_commodity				Generic term for forest produce, no named commodity.
+key	kumbuk terminalia glabra	Kumbuk (Terminalia glabra)	map	narrower	htc:0216	Timber Unenumerated	Kumbuk, a Ceylon timber.
+key	lamp oil	lamp oil	map	broader	htc:1633	Petroleum Lamp Oils	Lamp oil; may be petroleum or vegetable oil in Kew files, so the petroleum lamp-oil concept is narrower than the wording.
+key	mixed alkaloids	mixed alkaloids	map	narrower	htc:0487	Drugs and Medicine	Mixed cinchona alkaloids (cinchona febrifuge); general drugs heading.
+key	morinda citrifolia	Morinda citrifolia	map	narrower	htc:doc_morinda	Morinda	Morinda citrifolia root yields the al/morinda red dye.
+key	mossed crown bark	mossed crown bark	map	narrower	htc:0199	Bark Peruvian	Crown cinchona bark from mossed trees.
+key	officinalis	Officinalis	map	narrower	htc:0199	Bark Peruvian	Bare epithet in cinchona files: Cinchona officinalis. Doubt: other officinalis species possible.
+key	olive	Olive	map	exact	htc:1967	Olives	Olive. Doubt: Kew pages may mean the tree or oil.
+key	paper making material	paper-making material	map	exact	htc:0550	Paper Making Materials Rags and Other Materials	Paper-making materials.
+key	pipe staves	Pipe Staves	map	exact	htc:1344	Staves Pipe	Pipe staves.
+key	rubbers	rubbers	map	exact	htc:0015	Caoutchouc	Rubbers (kinds of raw rubber) in Kew files; Caoutchouc rather than India Rubber, as the economic-botany raw material.
+key	sapium	Sapium	map	narrower	htc:0015	Caoutchouc	Sapium (e.g. S. biglandulosum) rubber. Doubt: bare genus.
+key	soma	Soma	not_commodity				Soma, a ritual plant/drink; no traded commodity identified.
+key	strychnos ignatii	Strychnos Ignatii	new_concept_needed				Source of St Ignatius beans, a drug; no concept (Nux Vomica is a different species).
+key	teak tectona grandis	Teak (Tectona grandis)	map	broader	htc:0394	Wood and Timber Hewn Teak	Teak; the TTJ crosswalk maps teak broader to the hewn-teak concept.
+key	xyleborus perforans	Xyleborus perforans	not_commodity				Xyleborus perforans is a boring beetle pest.
+key	yellow pine deals sawg	Y.P. Deals & Sawg	map	narrower	htc:0566	Deals Pine	Yellow pine deals (with sawing). Filed with the other yellow pine deals under Deals Pine.
+key	abba tree	Abba tree	not_commodity				An unidentified tree named as a botanical subject.
+key	aloe fibre	Aloe fibre	map	narrower	htc:doc_agave	Agave	Aloe fibre was the trade name for agave (and Furcraea) leaf fibre.
+key	artocarpus integrifolia	Artocarpus integrifolia	map	narrower	htc:0402	Fruit Raw unenumerated	Jack fruit. Doubt: jak timber is also a Ceylon product.
+key	beer casks	beer casks	map	narrower	htc:1305	Casks Empty	Empty casks.
+key	caesalpinia coriaria	Caesalpinia coriaria	map	narrower	htc:0730	Divi Divi	Caesalpinia coriaria is divi-divi.
+key	canary board	Canary Board	map	narrower	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Canary whitewood boards; no whitewood concept, sawn wood unenumerated.
+key	cassia siamea	Cassia siamea	new_concept_needed				Cassia siamea, planted for fuel and timber; no concept.
+key	ceriops candolleana	Ceriops Candolleana	map	narrower	htc:0640	Bark for Tanning Other Sorts	Mangrove bark for tanning.
+key	chestnut	chestnut	map	exact	htc:1234	Chesnuts	Chestnuts. Doubt: chestnut wood or tanning extract also possible.
+key	cinchona peruviana	Cinchona peruviana	map	narrower	htc:0199	Bark Peruvian	Cinchona; Peruvian bark.
+key	cocos nucifera	Cocos nucifera	map	narrower	htc:0843	Cocoa nuts	The coconut palm; its principal commodity is the coconut (oil, copra and coir also).
+key	coleus	Coleus	not_commodity				Coleus, ornamental plant.
+key	elm pce	Elm Pce	map	narrower	htc:0137	Timber Elm	Elm pieces; Timber Elm.
+key	euphorbia gum	Euphorbia gum	map	exact	htc:doc_euphorbium	Euphorbium	Euphorbium is the gum resin of Euphorbia.
+key	flemingia congesta	Flemingia congesta	not_commodity				Flemingia congesta is a green-manure shrub in Ceylon estates.
+key	ghi	ghi	map	narrower	htc:0002	Butter	Ghi is clarified butter; the gazetteer places ghee under Butter.
+key	grains	grains	not_commodity				Bare grains in Kew files: generic or weight unit (grains of quinine). Doubt: may be cereals.
+key	guinea corn	guinea corn	map	exact	htc:1495	Dari Seeds	Guinea corn is sorghum (durra/dari).
+key	imphee	imphee	new_concept_needed				Imphee is African sweet sorghum grown for syrup and sugar; no fitting concept.
+key	landolphia florida	Landolphia florida	map	narrower	htc:0015	Caoutchouc	Landolphia rubber vine.
+key	lemon grass oil	lemon grass oil	map	exact	htc:doc_lemon_grass	Lemon Grass	Lemon grass oil.
+key	manihot glaziovii ceara rubber	Manihot Glaziovii (Ceara rubber)	map	narrower	htc:0015	Caoutchouc	Ceara rubber.
+key	nitrogen	nitrogen	not_commodity				A chemical element discussed in manuring; not goods.
+key	oganwo	Oganwo	map	narrower	htc:0182	Mahogany - Furniture, Hardwoods or Veneers	Oganwo is the Yoruba name for West African mahogany (Khaya).
+key	oil palms	oil palms	not_commodity				Oil palm trees as plants.
+key	pitayo bark	Pitayo bark	map	narrower	htc:0199	Bark Peruvian	Pitayo bark is a cinchona bark.
+key	pitch pine beam	P. Pine Beam	map	narrower	htc:1022	Timber Pine	Pitch pine beam; Timber Pine.
+key	pitch pine slabs	P. Pine Slabs	map	narrower	htc:1022	Timber Pine	Pitch pine slabs; Timber Pine.
+key	pterocarpus marsupium	Pterocarpus marsupium	map	narrower	htc:doc_kino	Kino	Pterocarpus marsupium yields Malabar kino.
+key	pubescens	Pubescens	map	narrower	htc:0199	Bark Peruvian	Bare epithet in cinchona files: Cinchona pubescens. Doubt: other species possible.
+key	rattan	rattan	map	exact	htc:1143	Canes Rattans not Ground	Rattan canes.
+key	red pieces red pieces	Red Pieces (Red Pces)	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Red Pieces: sawn redwood pieces; sawn fir.
+key	red sills	Red Sills	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Redwood sills; sawn fir.
+key	red window wood	Red window-wood	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Redwood for window frames; sawn fir.
+key	scotch bars and bolts	Scotch Bars and Bolts	map	narrower	htc:1247	Iron Bar Angle Bolt and Rod	Scotch bar iron and bolts.
+key	silica	silica	not_commodity				Silica as a chemical constituent in analyses. Doubt: possibly sand.
+key	snuff	snuff	map	exact	htc:0256	Tobacco Manufactured Snuff	Snuff.
+key	sundries	Sundries	not_commodity				Generic sundries.
+key	teyleah	teyleah	not_commodity				Unidentified term; no commodity recognised.
+key	vateria malabarica	Vateria Malabarica	map	narrower	htc:doc_dammer	Dammer	Vateria yields white dammar.
+key	wallplates	Wallplates	map	narrower	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Wallplates are sawn timber members; sawn fir.
+key	white joists	White Joists	map	narrower	htc:1372	Joists	Whitewood joists.
+key	wild plantain	wild plantain	map	narrower	htc:doc_plantain	Plantain	Wild plantain. Doubt: may be a fibre plant.
+key	yellow pine boards c	Y.P. Boards, &c	map	narrower	htc:0004	Planks and Boards	Yellow pine boards.
+key	animals	Animals	map	broader	htc:0277	Animals Unenumerated	Animals in Merseyside papers; the wording is wider than Animals Unenumerated.
+key	birch pieces	Birch Pces	map	narrower	htc:0322	Timber Birch	Birch pieces; Timber Birch.
+key	biscuit rubber	biscuit rubber	map	narrower	htc:0015	Caoutchouc	Biscuit rubber is a form of raw rubber.
+key	boards boards	Boards (Bds)	map	narrower	htc:0004	Planks and Boards	Boards.
+key	bone dust	bone dust	map	narrower	htc:0189	Bones for manure	Bone dust used as manure.
+key	buranhem	Buranhem	map	narrower	htc:0487	Drugs and Medicine	Buranhem (monesia) bark, a drug bark; no own concept.
+key	cabinet woods	cabinet woods	map	exact	htc:0169	Wood and Timber Furniture Woods Hardwoods and Veneers Unenumerated	Cabinet woods are furniture hardwoods.
+key	cactus	cactus	not_commodity				Cactus, plants.
+key	caffeine	caffeine	map	narrower	htc:0487	Drugs and Medicine	Caffeine, a drug.
+key	calotropis procera	Calotropis procera	map	narrower	htc:doc_mudar	Mudar	Calotropis procera is mudar.
+key	castor oil plant	castor-oil plant	map	exact	htc:doc_ricinus_communis	Ricinus Communis	Castor oil plant is Ricinus communis.
+key	chena	chena	not_commodity				Chena is shifting cultivation in Ceylon.
+key	chewing gum	chewing gum	map	narrower	htc:doc_chicle	Chicle	Chewing gum material (chicle). Doubt: may mean the manufactured confection.
+key	clove	clove	map	exact	htc:0573	Spices Cloves	Cloves.
+key	coals best house and steam	Coals (Best House and Steam)	map	narrower	htc:0661	Coals	Grades of coal.
+key	coco nut	coco-nut	map	exact	htc:0843	Cocoa nuts	Coconuts.
+key	coconut trees	coconut trees	not_commodity				Coconut trees as plants.
+key	coffee seed	coffee seed	map	narrower	htc:0737	Seeds of all Sorts	Coffee seed for planting. Doubt: could mean coffee beans.
+key	crude rubber	crude rubber	map	exact	htc:0015	Caoutchouc	Crude rubber.
+key	cucumbers	Cucumbers	map	narrower	htc:0080	Vegetables	Cucumbers, vegetables.
+key	euphorbia	Euphorbia	not_commodity				Euphorbia as a plant genus. Doubt: could mean euphorbium.
+key	farm yard manure	farm-yard manure	map	narrower	htc:0448	Manure Unenumerated	Farmyard manure.
+key	hats	Hats	map	exact	htc:0340	Hats and Caps	Hats.
+key	larch boards	Larch Boards	map	narrower	htc:0004	Planks and Boards	Larch boards.
+key	lathwood quebec hemlock	Lathwood (Quebec Hemlock)	map	narrower	htc:0298	Lathwood	Hemlock lathwood from Quebec.
+key	loxa bark	Loxa bark	map	narrower	htc:0199	Bark Peruvian	Loxa bark is crown cinchona bark.
+key	lunumidella	lunumidella	map	narrower	htc:0216	Timber Unenumerated	Lunumidella (Melia dubia) is a Ceylon timber.
+key	maragogipe coffee	Maragogipe Coffee	map	narrower	htc:0076	Coffee	Maragogipe is a coffee variety.
+key	marine insurance	marine insurance	not_commodity				A service.
+key	mulberry trees	mulberry trees	not_commodity				Mulberry trees as plants.
+key	musa	Musa	map	broader	htc:1326	Bananas	Musa genus; bananas (also plantain and abaca), wider than Bananas.
+key	na	na	not_commodity				Not a commodity (n/a fragment).
+key	pearl barley	pearl barley	map	narrower	htc:0481	Barley Pot and Pearl	Pearl barley.
+key	piper longum	Piper longum	map	exact	htc:doc_long_pepper	Long Pepper	Long pepper.
+key	plum	Plum	map	exact	htc:1014	Plums Raw	Plums. Doubt: may mean the tree.
+key	pogostemon patchouli	Pogostemon Patchouli	new_concept_needed				Patchouli leaf/oil for perfumery; no concept.
+key	quebec square yellow pine	Quebec Square Yellow Pine	map	narrower	htc:1022	Timber Pine	Square yellow pine from Quebec; Timber Pine.
+key	rhododendron	Rhododendron	not_commodity				Ornamental.
+key	rubber seeds	rubber seeds	map	narrower	htc:0737	Seeds of all Sorts	Rubber seeds for planting.
+key	russian hemp	Russian Hemp	map	narrower	htc:0649	Hemp	Hemp from Russia.
+key	saddlery	saddlery	map	exact	htc:0274	Leather Manufactures Harness and Saddlery	Saddlery.
+key	satinwood chloroxylon swietenia	Satinwood (Chloroxylon Swietenia)	new_concept_needed				Satinwood; the TTJ crosswalk sets satinwood aside as new concept needed.
+key	yellow barks	Yellow Barks	map	exact	htc:doc_calisaya_bark	Calisaya Bark	Yellow cinchona bark is Calisaya bark.
+key	yellow pine deal	Y.P. Deal	map	narrower	htc:0033	Deals	Yellow pine deal.
+key	5 8 chd sarking	5/8 chd Sarking	map	narrower	htc:0004	Planks and Boards	Sarking boards.
+key	acacia glauca	Acacia glauca	not_commodity				Acacia glauca (Leucaena) planted as green manure/shade.
+key	agave rigida var sisalana	Agave rigida var. sisalana	map	narrower	htc:doc_sisal_hemp	Sisal Hemp	Sisal agave; Sisal Hemp.
+key	annatto	Annatto	map	exact	htc:1698	Annotto	Annatto dye.
+key	buchanania latifolia	Buchanania latifolia	new_concept_needed				Chironji nut tree; no concept.
+key	caladiums	Caladiums	not_commodity				Ornamental.
+key	calico	calico	map	narrower	htc:0159	Cotton Manufactures	Calico, plain cotton cloth.
+key	cephaelis ipecacuanha	Cephaelis ipecacuanha	map	narrower	htc:1943	Radix Ipecacoanhoe	Ipecacuanha root.
+key	ceylon tea	Ceylon tea	map	narrower	htc:0081	Tea	Ceylon tea.
+key	cinnamomum zeylanicum	Cinnamomum zeylanicum	map	narrower	htc:0460	Spices Cinnamon	Cinnamon.
+key	clothes	Clothes	map	exact	htc:0177	Manufactures Clothing	Clothing.
+key	crown forests	Crown Forests	not_commodity				Forests as land.
+key	datisca cannabina	Datisca cannabina	new_concept_needed				Yellow dye plant; no concept.
+key	euphorbia tirucalli	Euphorbia Tirucalli	new_concept_needed				Milk-bush latex; no concept.
+key	ficus religiosa	Ficus religiosa	not_commodity				Sacred fig, botanical subject.
+key	fodder grasses	fodder grasses	not_commodity				Crop subject.
+key	green bark	green bark	map	narrower	htc:0199	Bark Peruvian	Green cinchona bark.
+key	gutta singgarip	Gutta Singgarip	map	narrower	htc:0696	Gutta Percha	A Malayan gutta.
+key	gutta sundek	Gutta Sundek	map	narrower	htc:0696	Gutta Percha	Gutta sundek (Payena) is a gutta-percha.
+key	hard red wheat	hard red wheat	map	narrower	htc:0001	Wheat	A grade of wheat.
+key	hevea rubber	Hevea rubber	map	narrower	htc:0015	Caoutchouc	Hevea (Para) rubber.
+key	live stock	live stock	map	broader	htc:0277	Animals Unenumerated	Livestock; the wording is wider than Animals Unenumerated.
+key	mangifera indica	Mangifera indica	map	narrower	htc:doc_mango	Mango	Mango.
+key	mildew	mildew	not_commodity				A plant disease.
+key	palmyra	palmyra	new_concept_needed				Palmyra palm products (fibre, jaggery, timber); no concept.
+key	pineapple fibre	pineapple fibre	map	narrower	htc:0414	Vegetable Substances applicable to the same uses as Hemp or Flax	Pineapple leaf fibre, a hemp/flax substitute.
+key	quinine powders	quinine powders	map	narrower	htc:1685	Quinine and Quinine Salts	Quinine powders.
+key	rafting dues	Rafting & Dues	not_commodity				Charges.
+key	rubiaceae	Rubiaceae	not_commodity				Plant family.
+key	sapotace	Sapotaceæ	not_commodity				Plant family.
+key	sinapis	Sinapis	map	narrower	htc:1950	Mustard	Sinapis is mustard.
