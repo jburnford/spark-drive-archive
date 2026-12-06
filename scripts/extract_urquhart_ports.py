@@ -1,0 +1,456 @@
+#!/usr/bin/env python3
+"""Extract every port described in Urquhart's Dues and Charges on Shipping (14th edition, 1910).
+
+Source: G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed. (London: George
+Philip & Son, 1910), Internet Archive item dueschargesonshi00urqurich. Public domain. The book covers foreign
+and colonial ports only; ports of the United Kingdom are not in it.
+
+Input: $OE_URQUHART_PAGES, a directory of p0001.txt ... files, one per page of the scan: a machine
+transcription of the page images (Gemini, December 2026), not checked by hand. Run by hand.
+
+The book's own index does three jobs here: its entries in capitals give the countries and the page each
+begins on; its other entries say which headings in the body are ports; and "A, or B" entries give each
+port's other names.
+
+Output, all under ports/:
+  urquhart_1910_ports.tsv          one row per port heading, the fields most often wanted
+  urquhart_1910_ports.jsonl        the same ports with everything the book prints about each: the opening
+                                   description and every side heading (Accommodation, Pilotage, Port Charges,
+                                   Pro Forma Charges ...) with its text, in the order printed
+  urquhart_1910_index_names.tsv    every name in the book's index, the page it points to, and the port entry
+                                   it belongs to: about twice as many names as there are port entries
+
+coord_status: read | suspect (reads cleanly but falls outside its continent) | unparsed (printed, but not
+as plain degrees and minutes) | none. Nothing is corrected by hand.
+"""
+import csv
+import difflib
+import json
+import os
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "ports"
+
+PAGE_OFFSET = 52          # page of the scan = printed page + 52, except where the scan repeats or lacks leaves
+FIRST, LAST = 3, 1652     # printed pages of the port descriptions (the appendix starts at 1653)
+PARTS = [(1, "Europe and Mediterranean Sea"), (683, "Africa"), (849, "America"), (1317, "Asia"),
+         (1539, "Australasia")]
+PART_NAMES = {"europe", "africa", "america", "asia", "australasia", "europe mediterranean sea"}
+# Rough limits per Part (lat_min, lat_max, lon_min, lon_max); a point outside them is marked suspect.
+LIMITS = {"Europe and Mediterranean Sea": (25, 82, -75, 62), "Africa": (-48, 38, -30, 75),
+          "America": (-58, 84, -180, -24), "Asia": (-12, 78, 25, 180), "Australasia": (-56, 30, None, None)}
+
+HEADING = re.compile(r"^([A-ZÀ-ÞŒ][A-Za-zÀ-ÿŒœ0-9 .,'’\-()&]{2,70}?)[.,]?$")
+SEE = re.compile(r"^\(?\s*See\s+(.+?)(?:,?\s*p(?:age|p)?\.?\s*(\d+))?[.)\s]*$", re.I)
+COORD = re.compile(r"\blat[.,]*\s*(\d.{0,15}?)\s*([NSEW])\b[.,]*\s*,?\s*(?:and\s+)?long[.,]*\s*(\d.{0,15}?)\s*([EW])\b", re.S)
+CLEAN = re.compile(r"^(\d{1,3})\s?°\s?(?:(\d{1,2})\s?['’′]?)?\s?(?:(\d{1,2})\s?[\"”″])?$")
+LABEL = re.compile(r"^([A-Z][A-Za-z'’]+(?: (?:[A-Za-z'’]+|&)){0,4})\s?[.:]?\s?[—–]+\s*")
+PRO_FORMA = re.compile(r"^(Pro Forma [A-Z][a-z]+)\b\s*")
+SIGNATURE = re.compile(r"^D\.? ?C\.?(?: ?[0-9A-Za-z]{1,4}){0,3}\.?$")      # the printer's sheet marks ("D.C. F")
+RUNNING = re.compile(r"^([A-Z][A-Za-z .,'’()\-]{2,50}?)\s?[—–]\s?(?:(.+?)\s*\((?:continued|contd\.?)\)\.?)?$")
+NOT_A_PORT = re.compile(r"\b(RULES|REGULATIONS|RATES?|DEPTHS?|EXEMPTIONS|TARIFF|CHARGES|DUES|PILOTAGE|SCHEDULE)\b|^(ISLANDS|OUTPORTS)$")
+POSSESSIONS = re.compile(r"\bPOSSESSIONS\b")
+MIN_LABEL_USES = 4        # a run-in side heading used by at least this many entries is a field of its own
+PORT_LABELS = {"Population", "Imports", "Import", "Exports", "Export", "Accommodation", "Pilotage", "Port Charges"}
+
+
+def key(s):
+    s = unicodedata.normalize("NFKD", s.replace("œ", "oe").replace("Œ", "OE").replace("æ", "ae").replace("Æ", "AE"))
+    s = re.sub(r"[^a-z0-9 ]+", " ", s.encode("ascii", "ignore").decode().lower())
+    s = re.sub(r"\b(the|and|including|port|of)\b", " ", s)
+    return re.sub(r"\s+", " ", re.sub(r"\bst\b", "saint", s)).strip()
+
+
+def title(s):
+    return re.sub(r"\b([A-ZÀ-ÞŒ])([A-ZÀ-ÞŒ'’]+)", lambda m: m.group(1) + m.group(2).lower(), s)
+
+
+def tidy(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def load_pages():
+    d = os.environ.get("OE_URQUHART_PAGES")
+    if not d:
+        sys.exit("set OE_URQUHART_PAGES to the directory of page transcriptions")
+    files = {int(f.stem[1:]): f for f in Path(d).glob("p[0-9]*.txt")}
+    return {i: files[i].read_text(encoding="utf-8") for i in files}
+
+
+def by_printed_page(pages):
+    """Scan pages keyed by the page number printed on them.
+
+    The scan repeats some leaves and lacks others, so the printed number is read from the head of each page;
+    a page that opens a chapter carries none and takes the number before its successor's. Of two scans of
+    the same page the first is kept.
+    """
+    number = {}
+    for i in sorted(pages):
+        if i <= PAGE_OFFSET:
+            continue
+        lines = [l.strip() for l in pages[i].splitlines() if l.strip()]
+        n = next((int(l) for l in lines[:2] + lines[-1:] if re.fullmatch(r"\d{1,4}", l)), None)
+        number[i] = n if n is not None and abs(i - PAGE_OFFSET - n) <= 6 else None
+    for i in sorted(number):
+        if number[i] is None:
+            number[i] = number[i + 1] - 1 if number.get(i + 1) else (number.get(i - 1) or i - PAGE_OFFSET - 1) + 1
+    out, scan, repeated = {}, {}, []
+    for i in sorted(number):
+        if number[i] in out:
+            repeated.append(i)
+        else:
+            out[number[i]], scan[number[i]] = pages[i], i
+    return out, scan, repeated
+
+
+def read_index(pages):
+    """The index: countries (entries in capitals) and every other name, with the page each points to."""
+    countries, names, last_caps = [], [], ""
+    for i in sorted(pages):
+        if i > PAGE_OFFSET or not re.search(r"^index\.?$", pages[i], re.I | re.M):
+            continue
+        for line in pages[i].splitlines():
+            m = re.match(r"^(.+?)[\s.]*\t\s*(\d{1,4})\s*$", line)
+            if not m:
+                continue
+            raw, page = tidy(m.group(1)).strip(" ."), int(m.group(2))
+            if raw.startswith((",,", "„", '"', "”", "〃")):
+                raw = (last_caps + " " + raw.lstrip(',„"”〃 ')).strip()
+                countries.append((page, title(raw)))
+                continue
+            bare = re.sub(r"\([^)]*\)", "", raw).strip()
+            if bare and bare == bare.upper() and sum(c.isalpha() for c in bare) >= 3:
+                last_caps = bare
+                if key(raw) not in PART_NAMES:
+                    countries.append((page, title(raw)))
+                continue
+            see = re.search(r"\(\s*see\s+([^)]*)\)?", raw, re.I)
+            head = tidy(raw[:see.start()] if see else raw).strip(" ,.")
+            qual = re.search(r"\(([^)]*)\)\s*$", head)
+            if qual:
+                head = head[:qual.start()].strip(" ,")
+            alts = [a.strip(" ,.") for a in re.split(r",?\s+or\s+|,\s+", head) if a.strip(" ,.")]
+            names.append({"index_name": raw, "names": alts, "qualifier": qual.group(1) if qual else "",
+                          "see": tidy(see.group(1)).strip(" .") if see else "", "page": page})
+    return sorted(set(countries)), names
+
+
+def same(a, b):
+    a, b = key(a), key(b)
+    if not a or not b:
+        return False
+    if a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a))):
+        return True
+    return difflib.SequenceMatcher(None, a, b).ratio() >= 0.85
+
+
+def is_caps(s):
+    """A heading: capitals throughout, apart from a bracketed qualifier ("KINGSTOWN (St. Vincent).")."""
+    bare = re.sub(r"\([^)]*\)?", "", s)
+    return bool(bare.strip(" .,")) and bare == bare.upper() and sum(c.isalpha() for c in bare) >= 3
+
+
+def strip_head(text, head_keys):
+    """Drop the printed page number, the running head and the printer's sheet marks.
+
+    Returns (body lines, country named in the running head). Headings broken over two lines are joined.
+    """
+    out, head_country, seen, drop_next = [], "", 0, False
+    for line in text.splitlines():
+        s = line.strip()
+        if seen < 4 and s:
+            seen += 1
+            if drop_next:
+                drop_next = False
+                if re.search(r"\((?:continued|contd\.?)\)\.?$", s):
+                    continue
+            if re.fullmatch(r"\d{1,4}|[ivxlc]+", s):
+                continue
+            m = RUNNING.match(s) if not is_caps(s) else None
+            if m and (m.group(2) or key(m.group(1)) in head_keys):
+                head_country, drop_next = tidy(m.group(1)), not m.group(2)
+                continue
+            if not is_caps(s) and len(s) < 60 and s.endswith(".") and key(s.rstrip(".")) in head_keys:
+                head_country = s.rstrip(".")
+                continue
+        if SIGNATURE.match(s):
+            continue
+        if out and is_caps(s) and is_caps(out[-1].strip()) and not out[-1].rstrip().endswith((".", ")", ":")) \
+                and len(out[-1]) < 40:
+            out[-1] = out[-1].rstrip() + " " + s
+            continue
+        out.append(line.rstrip())
+    return out, head_country
+
+
+def decimal(figure, hemi, want):
+    m = CLEAN.match(figure.strip())
+    if not m or hemi not in want:
+        return None
+    d, mi, s = int(m.group(1)), int(m.group(2) or 0), int(m.group(3) or 0)
+    if mi > 59 or s > 59 or d > (90 if hemi in "NS" else 180):
+        return None
+    v = d + mi / 60 + s / 3600
+    return round(-v if hemi in "SW" else v, 4)
+
+
+def label_of(line):
+    m = PRO_FORMA.match(line)
+    if m:
+        return re.sub(r"s$", "s", m.group(1)), line
+    m = LABEL.match(line)
+    if m:
+        return m.group(1).strip(), line[m.end():]
+    return None, line
+
+
+def main():
+    pages = load_pages()
+    countries, index_names = read_index(pages)
+    country_keys = {key(n) for _, n in countries}
+    starts = defaultdict(list)
+    for p, n in countries:
+        starts[p].append(n)
+    by_page = defaultdict(list)
+    for e in index_names:
+        by_page[e["page"]].append(e)
+
+    # Pass 1: cut the body into blocks at every heading in capitals. The country comes from the running head
+    # of each page ("France—Rouen (continued).") and from the country headings the index lists; a listed
+    # heading inside another country's chapter (Madras under India) is kept as the section.
+    # The names the running heads use for the chapters ("West Indies (British)", "East Indian Archipelago").
+    heads = Counter()
+    for text in pages.values():
+        for l in [x.strip() for x in text.splitlines() if x.strip()][:4]:
+            m = RUNNING.match(l)
+            if m and m.group(2) and not is_caps(l):
+                heads[tidy(m.group(1))] += 1
+    canon = {}
+    for name, n in heads.most_common():
+        canon.setdefault(key(name), name)
+    head_keys = set(canon) | country_keys
+    first_page = {}
+    for p, n in countries:
+        first_page.setdefault(key(n), p)
+
+    def canonical(name):
+        return canon.get(key(name), name)
+
+    cut = {}
+    body, scan, repeated = by_printed_page(pages)
+    for printed in range(FIRST, LAST + 1):
+        if printed in body:
+            cut[printed] = strip_head(body[printed], head_keys)
+    blocks, cur, country, section, missing = [], None, "", "", []
+    for printed in range(FIRST, LAST + 1):
+        if printed not in cut:
+            missing.append(printed)
+            continue
+        lines, head = cut[printed]
+        if head and key(head) != key(country) and key(canonical(head)) != key(country):
+            country, section = canonical(head), ""
+        pending = list(starts.get(printed, []))
+        for line in lines:
+            s = line.strip()
+            m = HEADING.match(s) if is_caps(s) else None
+            name = tidy(m.group(1)).strip(" .,") if m else ""
+            if m and POSSESSIONS.search(name) and not any(same(n, name) for n in pending):
+                section = title(name)             # "DUTCH POSSESSIONS." inside the East Indian Archipelago
+                cur = {"kind": "country", "name": name, "page": printed, "country": country,
+                       "section": section, "lines": []}
+                blocks.append(cur)
+                continue
+            if m and key(name) in PART_NAMES | {"europe", "mediterranean sea", "page", "index", "contents"}:
+                continue
+            if m and sum(c.isalpha() for c in name) >= 3:
+                hit = [n for n in pending if same(n, name)] or \
+                      [n for n in countries_near(countries, printed) if key(n) == key(name)]
+                again = cur and cur["kind"] == "country" and key(cur["name"]) == key(name)
+                if hit and not again:
+                    if hit[0] in pending:
+                        pending.remove(hit[0])
+                    ahead = next((cut[q][1] for q in range(printed + 1, printed + 4) if q in cut and cut[q][1]), "")
+                    if not ahead or same(ahead, name):
+                        country, section = canonical(ahead) if ahead else hit[0], ""
+                    elif key(canonical(ahead)) == key(country):
+                        section = hit[0]
+                    elif first_page.get(key(canonical(ahead)), 0) > printed:
+                        country, section = hit[0], ""        # a chapter of one page; the next head is the next country's
+                    else:
+                        country, section = canonical(ahead), hit[0]
+                    cur = {"kind": "country", "name": name, "page": printed, "country": country,
+                           "section": section, "lines": []}
+                    blocks.append(cur)
+                    continue
+                cur = {"kind": "heading", "name": name, "page": printed, "country": country,
+                       "section": section, "lines": []}
+                blocks.append(cur)
+            elif cur is not None:
+                cur["lines"].append(line)
+
+    # Pass 2: decide which headings are ports; fold the others (WEIGHTS., SCHEDULE.) into the block before.
+    entries = []
+    for b in blocks:
+        if b["kind"] == "country":
+            entries.append(b)
+            continue
+        body = [l for l in b["lines"] if l.strip()]
+        first = " ".join(body[:6])
+        see = SEE.match(body[0].strip()) if body else None
+        idx = [e for e in by_page.get(b["page"], []) + by_page.get(b["page"] - 1, [])
+               if any(same(a, b["name"]) for a in e["names"])]
+        labels = {label_of(l.strip())[0] for l in body[:12]}
+        if idx or see or (not NOT_A_PORT.search(b["name"]) and (
+                COORD.search(first[:400]) or len({label_of(l.strip())[0] for l in body[:6]} & PORT_LABELS) >= 2)):
+            b["kind"], b["index"], b["see"] = "port", idx, see
+            entries.append(b)
+        elif entries:
+            entries[-1]["lines"] += ["", b["name"] + "."] + b["lines"]
+            entries[-1].setdefault("subheadings", []).append(b["name"])
+
+    # Which run-in side headings are fields: those many entries use.
+    uses = Counter()
+    for e in entries:
+        if e["kind"] == "port":
+            uses.update({label_of(l.strip())[0] for l in e["lines"]} - {None})
+    fields = {l for l, n in uses.items() if n >= MIN_LABEL_USES and key(l) not in country_keys} | PORT_LABELS
+
+    ports, lands, stats, seq = [], [], Counter(), Counter()
+    for e in entries:
+        description, attrs, cur_label = [], [], None
+        for line in e["lines"]:
+            label, rest = label_of(line.strip())
+            if label in fields:
+                cur_label = label
+                attrs.append([label, [rest]])
+            elif cur_label is None:
+                description.append(line)
+            else:
+                attrs[-1][1].append(line)
+        clean = lambda ls: re.sub(r"\n{3,}", "\n\n", "\n".join(ls)).strip()
+        description = clean(description)
+        attributes = [{"label": l, "text": clean(t)} for l, t in attrs]
+        if e["kind"] == "country":
+            lands.append({"heading": title(e["name"]), "country": e["country"], "section": e["section"], "printed_page": e["page"], "description": description,
+                          "attributes": attributes})
+            continue
+        continent = [n for p, n in PARTS if p <= e["page"]][-1]
+        see = e["see"]
+        c = COORD.search(description[:1500]) or (None if see else COORD.search(clean(e["lines"])[:1500]))
+        lat = lon = None
+        if c:
+            lat, lon = decimal(c.group(1), c.group(2), "NS"), decimal(c.group(3), c.group(4), "EW")
+        if c and lat is not None and lon is not None:
+            a, b_, w, x = LIMITS[continent]
+            ok = a <= lat <= b_ and ((lon >= 95 or lon <= -120) if w is None else w <= lon <= x)
+            status = "read" if ok else "suspect"
+        else:
+            status, lat, lon = ("unparsed" if c else "none"), None, None
+        get = lambda *names: next((a["text"] for a in attributes if a["label"] in names), "")
+        pop = re.search(r"\d[\d,]{1,}", get("Population"))
+        alt = []
+        for ie in e["index"]:
+            for a in ie["names"]:
+                if key(a) != key(e["name"]) and a not in alt:
+                    alt.append(a)
+        referred = [ie["index_name"] for ie in index_names
+                    if ie["see"] and ie["page"] in (e["page"], e["page"] + 1) and same(ie["see"], e["name"])]
+        slug = re.sub(r"\s+", "_", key(title(e["name"]))) or "x"
+        seq[slug] += 1
+        uid = "urquhart1910:%s%s" % (slug, "" if seq[slug] == 1 else "_%d" % seq[slug])
+        for ie in e["index"]:
+            ie.setdefault("entry", uid)
+        ports.append({
+            "urquhart_id": uid, "name_as_printed": e["name"], "port_name": title(e["name"]),
+            "other_names": alt, "index_names_referring_here": referred,
+            "continent": continent, "country": e["country"], "section": e["section"], "printed_page": e["page"],
+            "scan_page": scan[e["page"]],
+            "see_also": tidy(see.group(1)).strip(" .") if see else "",
+            "see_also_page": int(see.group(2)) if see and see.group(2) else None,
+            "coord_as_printed": tidy("lat. %s %s, long. %s %s" % c.groups()) if c else "",
+            "lat": lat, "lon": lon, "coord_status": status,
+            "population": int(pop.group(0).replace(",", "")) if pop else None,
+            "population_as_printed": tidy(get("Population")),
+            "imports": tidy(get("Imports", "Import")), "exports": tidy(get("Exports", "Export")),
+            "in_index": bool(e["index"]), "subheadings": e.get("subheadings", []),
+            "description": description, "attributes": attributes,
+        })
+        stats["cross_reference" if see else "coord_" + status] += 1
+
+    # Index names that only point into another port's entry.
+    for ie in index_names:
+        if "entry" in ie:
+            continue
+        cands = [p for p in ports if p["printed_page"] in (ie["page"], ie["page"] - 1, ie["page"] - 2)
+                 or (p["printed_page"] < ie["page"] and False)]
+        target = ie["see"] or ""
+        hit = [p for p in cands if target and same(target, p["name_as_printed"])]
+        if not hit:      # the entry that is running on that page: the last port starting at or before it
+            before = [p for p in ports if p["printed_page"] <= ie["page"]]
+            hit = before[-1:] if before and ie["page"] - before[-1]["printed_page"] <= 40 else []
+            ie["entry_basis"] = "entry_running_on_that_page" if hit else ""
+        else:
+            ie["entry_basis"] = "see_reference"
+        ie["entry"] = hit[0]["urquhart_id"] if hit else ""
+    for ie in index_names:
+        ie.setdefault("entry_basis", "heading")
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    note = ("# G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed. (1910). "
+            "Machine transcription of the page images; not checked by hand.\n")
+    flat = ["urquhart_id", "name_as_printed", "port_name", "other_names", "continent", "country", "section", "printed_page",
+            "see_also", "coord_as_printed", "lat", "lon", "coord_status", "population", "imports", "exports",
+            "fields_printed"]
+    with open(OUT / "urquhart_1910_ports.tsv", "w", encoding="utf-8", newline="") as f:
+        f.write(note)
+        w = csv.DictWriter(f, fieldnames=flat, delimiter="\t", lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        for p in ports:
+            w.writerow({**{k: ("" if v is None else v) for k, v in p.items()},
+                        "other_names": " | ".join(p["other_names"]),
+                        "fields_printed": " | ".join(dict.fromkeys(a["label"] for a in p["attributes"]))})
+    with open(OUT / "urquhart_1910_ports.jsonl", "w", encoding="utf-8") as f:
+        for p in ports:
+            f.write(json.dumps(p, ensure_ascii=False) + "\n")
+    with open(OUT / "urquhart_1910_countries.jsonl", "w", encoding="utf-8") as f:
+        for l in lands:
+            f.write(json.dumps(l, ensure_ascii=False) + "\n")
+    with open(OUT / "urquhart_1910_index_names.tsv", "w", encoding="utf-8", newline="") as f:
+        f.write(note)
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        w.writerow(["index_name", "names", "qualifier", "see", "printed_page", "urquhart_id", "basis"])
+        for ie in index_names:
+            w.writerow([ie["index_name"], " | ".join(ie["names"]), ie["qualifier"], ie["see"], ie["page"],
+                        ie["entry"], ie["entry_basis"]])
+
+    full = [p for p in ports if not p["see_also"]]
+    print("printed pages not in the transcription: %d %s   scan pages that repeat another: %s"
+          % (len(missing), missing[:12], repeated))
+    print("index: %d countries, %d names   country sections found: %d" % (len(countries), len(index_names), len(lands)))
+    print("port headings: %d  (described: %d, cross-references: %d)" % (len(ports), len(full), len(ports) - len(full)))
+    for k, n in stats.most_common():
+        print("  %-18s %d" % (k, n))
+    print("  not in index: %d   index names matched to a heading: %d, to a see-reference: %d, to the running entry: %d, unplaced: %d"
+          % (sum(not p["in_index"] for p in ports),
+             sum(ie["entry_basis"] == "heading" for ie in index_names),
+             sum(ie["entry_basis"] == "see_reference" for ie in index_names),
+             sum(ie["entry_basis"] == "entry_running_on_that_page" for ie in index_names),
+             sum(not ie["entry"] for ie in index_names)))
+    print("  with population: %d  imports: %d  exports: %d  no country: %d"
+          % (sum(p["population"] is not None for p in full), sum(bool(p["imports"]) for p in full),
+             sum(bool(p["exports"]) for p in full), sum(not p["country"] for p in ports)))
+    print("  fields:", ", ".join("%s %d" % (l, uses[l]) for l in sorted(fields, key=lambda l: -uses[l])[:45]))
+    print("  by continent:", dict(Counter(p["continent"] for p in full)))
+
+
+def countries_near(countries, printed):
+    return [n for p, n in countries if abs(p - printed) <= 1]
+
+
+if __name__ == "__main__":
+    main()

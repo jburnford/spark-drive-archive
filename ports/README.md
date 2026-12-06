@@ -1,6 +1,6 @@
 # Port gazetteer
 
-Ports named in the two port-level sources Open Empire draws on, each with a point and, where one fits, a link
+Ports named in the port-level sources Open Empire draws on, each with a point and, where one fits, a link
 to Wikidata. Built by `scripts/build_port_gazetteer.py`.
 
 | Source | Period | What it gives |
@@ -9,6 +9,7 @@ to Wikidata. Built by `scripts/build_port_gazetteer.py`.
 | CLIWOC ship logbooks ([CLIWOC_work](https://github.com/jburnford/CLIWOC_work)) | 1750–1850 | Ports, anchorages, islands and coasts named in Dutch, British, Spanish and French logbooks. Names with at least 20 mentions are taken. |
 | [Enslaved.org](https://enslaved.org) linked open data (Enslaved: Peoples of the Historical Slave Trade, Michigan State University, Matrix) | 1590s–1860s | Places it types as ports, with the number and the first and last year of the voyages, embarkations and disembarkations recorded there. Only places and counts are taken; nothing about any person. |
 | Canadian trade tables (this project's hand-transcribed data) | 1763–1883 | The customs ports of Ontario and Quebec named in the Canadian export and trade tables, with the years they appear and the Wikidata link already made for that data. They are ports of entry, so some are lake, river or border posts and not sea harbours. |
+| G. D. Urquhart, *Dues and Charges on Shipping in Foreign and Colonial Ports*, 14th ed. (machine transcription; see below) | 1910 | The trading ports of the world outside the United Kingdom that the book describes, most with a printed latitude and longitude, and the link to Wikidata made from that position. |
 
 The logbooks are a record of where ships went, chiefly naval and East India Company ships. They are used here
 as dated evidence that a port was in use, not as a record of trade and not as a source of coordinates. For each
@@ -51,4 +52,49 @@ rule applied:
 - `curated`: a row of `curated_port_links.tsv`, drafted with Claude from snapshot lookups and not yet reviewed
   by hand.
 
+- `similar_name_and_within_15_km`, `name_without_port_word_and_within_15_km`,
+  `name_begins_entry_name_and_within_10_km`, `bracketed_name_and_within_15_km`,
+  `vector_search_and_within_20_km`, `…_hemisphere_corrected`: links made for the ports of Urquhart (1910) from
+  the position the book prints, where the plain name rule found nothing. They are weaker in that order; the
+  vector-search links in particular have not been checked one by one.
+
 A port is never linked by name alone. A trial of that rule put "Havre" in Montana.
+
+An entry of Urquhart joins a port already in the gazetteer when one of its names (the book's index gives
+alternates) is that port's name and the two lie within 500 km; otherwise it is a new port. Two entries of the
+book are never joined to each other, so the book's three Nykiöbings stay three ports. Where a port has no
+timber or Enslaved.org point, the link made from the book's printed position is taken before one made from a
+logbook's rough position. Ports of the same place under different names (Cattaro and Kotor) stay separate
+rows, as elsewhere in the gazetteer, and share a Wikidata entry. The gazetteer carries the book's identifier,
+country and page for each port; the description and charges are in `urquhart_1910_ports.jsonl`.
+
+## Urquhart's *Dues and Charges on Shipping* (1910)
+
+The fifth source of `port_gazetteer.tsv`: G. D. Urquhart, *Dues and Charges on Shipping in
+Foreign and Colonial Ports*, 14th ed. (London: George Philip & Son, 1910; Internet Archive
+`dueschargesonshi00urqurich`; public domain). It describes the trading ports of the world outside the United
+Kingdom, country by country, and for most gives a latitude and longitude, the population, the goods imported
+and exported, the harbour, pilotage and the charges on a ship.
+
+The text is a machine transcription of the 1,722 page images (Gemini, December 2026), not checked by hand.
+The scan lacks printed pages 792–793, 820–821 and 930–931 (it repeats neighbouring leaves in their place),
+and the model returned nothing for page 1602, a table of New Zealand light dues.
+
+| File | Contents |
+|---|---|
+| `urquhart_1910_ports.tsv` | One row per port heading: names, country (the chapter's running head) and section, printed page, position as printed and in decimal degrees, population, imports, exports, and which other fields the book prints. |
+| `urquhart_1910_ports.jsonl` | The same ports with everything printed about each: the opening description and every side heading (Accommodation, Pilotage, Port Charges, Pro Forma Charges ...) with its text, in order. |
+| `urquhart_1910_countries.jsonl` | The country and colony chapters' own opening sections (commerce, shipping, currency, weights and measures). |
+| `urquhart_1910_index_names.tsv` | Every name in the book's index, the page it points to and the port entry it belongs to. The index names about 3,400 places, many of them minor landings described inside a larger port's entry. |
+| `urquhart_1910_wikidata_links.tsv` | Each described port and the Wikidata entry linked to it, with the basis and the distance from the printed position. |
+| `urquhart_1910_vector_search.tsv` | What the Wikidata vector search returned for ports the rules did not link: candidates, not links. |
+
+Made by `scripts/extract_urquhart_ports.py`, `scripts/ground_urquhart_ports.py` and
+`scripts/search_urquhart_ports_wikidata.py`. The rule for a link is the gazetteer's: a name and a position
+together, never a name alone. The book's own position does the work the timber project's geocodes do. The
+`link_basis` values are set out at the head of `ground_urquhart_ports.py`; the weaker ones (a near spelling,
+a search result near the point) are named as such. A port the book gives no position for is left unlinked.
+
+`coord_status` is `suspect` where a position reads cleanly but falls outside its continent, which is a wrong
+hemisphere letter in the book or the transcription (Fremantle is printed in north latitude). Nothing is
+corrected in the extraction; the link, where one is made, says `hemisphere_corrected`.

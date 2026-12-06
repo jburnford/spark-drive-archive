@@ -468,12 +468,14 @@ def main():
                 src = r["sources"].split()
                 p_rows.append([r["port_name"], round(float(r["lat"]), 3), round(float(r["lon"]), 3), r["wikidata_qid"],
                                (1 if "timber_trades_journal" in src else 0) + (2 if "cliwoc_logbooks" in src else 0)
-                               + (4 if "enslaved_org" in src else 0) + (8 if "canadian_trade_tables" in src else 0),
+                               + (4 if "enslaved_org" in src else 0) + (8 if "canadian_trade_tables" in src else 0)
+                               + (16 if "urquhart_1910" in src else 0),
                                num(r["ttj_shipments_out"]) + num(r["ttj_shipments_in"]),
                                num(r["cliwoc_first_year"]), num(r["cliwoc_last_year"]), num(r["cliwoc_years_attested"]),
                                num(r.get("enslaved_org_first_year")), num(r.get("enslaved_org_last_year")),
                                num(r.get("enslaved_org_shipping_events")),
-                               num(r.get("canada_first_year")), num(r.get("canada_last_year"))])
+                               num(r.get("canada_first_year")), num(r.get("canada_last_year")),
+                               num(r.get("urquhart_1910_page"))])
         port_stats["mapped"] = len(p_rows)
         (DOCS_HTML.parent / "data").mkdir(exist_ok=True)
         (DOCS_HTML.parent / "data" / "ports.json").write_text(json.dumps(p_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -931,12 +933,13 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
   <div id="tab-ports" class="panel">
     <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
       <strong>Ports, and when a source shows them in use.</strong>
-      {port_stats["ports"]:,} ports named in four sources; the {port_stats["mapped"]:,} with a known position are on the map.
+      {port_stats["ports"]:,} ports named in five sources; the {port_stats["mapped"]:,} with a known position are on the map.
       Ship logbooks (CLIWOC) name a port as the start or end of a voyage, chiefly 1750–1850; Enslaved.org records slave-trade voyages at a port, 1590s–1860s;
       the <em>Timber Trades Journal</em> lists timber cargoes between ports, 1874–1900; the Canadian trade tables name the customs ports of
-      Ontario and Quebec, 1763–1883, some of them lake, river or border posts.
-      <strong>A date shows the port in use; a missing date shows nothing</strong>: each source covers one trade, one period and one part of the world,
-      so Australia, New Zealand, the Pacific, East Asia and the smaller ports of India are thinly covered.
+      Ontario and Quebec, 1763–1883, some of them lake, river or border posts; Urquhart's <em>Dues and Charges on Shipping in Foreign and
+      Colonial Ports</em> describes the trading ports of the world outside the United Kingdom as they stood in 1910 (read by machine, not checked by hand).
+      <strong>A date shows the port in use; a missing date shows nothing</strong>: the first four sources each cover one trade, one period and one
+      part of the world, so before 1910 Australia, New Zealand, the Pacific, East Asia and the smaller ports of India are thinly covered.
       <a href="{REPO_URL}/blob/main/ports/README.md">About the gazetteer</a> ·
       <a href="{REPO_URL}/raw/main/ports/port_gazetteer.tsv">port gazetteer (TSV)</a>
     </div>
@@ -945,13 +948,14 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <select id="po-period" onchange="poState.period = this.value; drawPorts()">
         <option value="">Any date</option><option value="1590-1699">Before 1700</option><option value="1700-1749">1700–1749</option>
         <option value="1750-1799">1750–1799</option><option value="1800-1849">1800–1849</option><option value="1850-1873">1850–1873</option>
-        <option value="1874-1900">1874–1900</option>
+        <option value="1874-1900">1874–1900</option><option value="1901-1945">1901–1945</option>
       </select>
       <span style="font-size:0.85rem">
         <label><input type="checkbox" checked onchange="poState.src ^= 2; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2a78d6;vertical-align:-1px"></span> ship logbooks</label>
         <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 4; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#eb6834;vertical-align:-1px"></span> Enslaved.org</label>
         <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 1; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#008300;vertical-align:-1px"></span> Timber Trades Journal</label>
         <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 8; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#6250d6;vertical-align:-1px"></span> Canadian trade tables</label>
+        <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 16; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#b8327f;vertical-align:-1px"></span> Urquhart 1910</label>
         <span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#3d3d4a;vertical-align:-1px"></span> more than one source</span>
       </span>
     </div>
@@ -960,13 +964,13 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <div id="po-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
       <div>
         <div style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px">Ports on the map, by region</div>
-        <table><thead><tr><th>Region</th><th style="text-align:right">Ports</th><th style="text-align:right">Logbooks</th><th style="text-align:right">Enslaved.org</th><th style="text-align:right">Timber</th><th style="text-align:right">Canadian tables</th></tr></thead>
+        <table><thead><tr><th>Region</th><th style="text-align:right">Ports</th><th style="text-align:right">Logbooks</th><th style="text-align:right">Enslaved.org</th><th style="text-align:right">Timber</th><th style="text-align:right">Canadian tables</th><th style="text-align:right">Urquhart 1910</th></tr></thead>
         <tbody id="po-regions"></tbody></table>
       </div>
     </div>
     <h3 id="po-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
     <table>
-      <thead><tr><th>Port</th><th>Wikidata</th><th>Ship logbooks</th><th>Enslaved.org voyages</th><th>Canadian trade tables</th><th style="text-align:right">Timber shipments 1874–1900</th></tr></thead>
+      <thead><tr><th>Port</th><th>Wikidata</th><th>Ship logbooks</th><th>Enslaved.org voyages</th><th>Canadian trade tables</th><th>Urquhart 1910</th><th style="text-align:right">Timber shipments 1874–1900</th></tr></thead>
       <tbody id="po-tbody"></tbody>
     </table>
   </div>
@@ -2491,8 +2495,8 @@ function drawArchiveTable(placeRows) {{
 
 // ---- Ports: every port with a position, by source and by the years a source shows it in use ----
 let PO = null, POMAP = null, POLAYER = null;
-const poState = {{period: '', src: 15}};
-const PO_HUE = {{1: '#008300', 2: '#2a78d6', 4: '#eb6834', 8: '#6250d6'}}, PO_MANY = '#3d3d4a';
+const poState = {{period: '', src: 31}};
+const PO_HUE = {{1: '#008300', 2: '#2a78d6', 4: '#eb6834', 8: '#6250d6', 16: '#b8327f'}}, PO_MANY = '#3d3d4a';
 const PO_REGIONS = [['British Isles', 49, 61, -11, 2], ['Baltic and Scandinavia', 53, 71, 4, 32], ['Western and southern Europe, Mediterranean', 30, 53, -10, 40],
   ['North America, Atlantic side', 24, 62, -100, -50], ['North America, Pacific side', 30, 62, -170, -115], ['Caribbean and Central America', 7, 24, -93, -58],
   ['South America', -56, 7, -82, -34], ['West and Central Africa', -18, 22, -18, 15], ['Southern and East Africa, Indian Ocean', -36, 12, 15, 60],
@@ -2523,6 +2527,7 @@ function poShown(p) {{
     if ((m & 2) && !hit(p[6], p[7])) m &= ~2;
     if ((m & 4) && !hit(p[9], p[10])) m &= ~4;
     if ((m & 8) && !hit(p[12], p[13])) m &= ~8;
+    if ((m & 16) && !(1910 <= b && 1910 >= a)) m &= ~16;
   }}
   return m;
 }}
@@ -2531,7 +2536,7 @@ function drawPorts() {{
   POLAYER = L.layerGroup().addTo(POMAP);
   const span = (f, l) => f ? (f === l ? String(f) : f + '–' + l) : '';
   const shown = PO.map(p => [p, poShown(p)]).filter(x => x[1]);
-  const reg = PO_REGIONS.map(r => [r[0], 0, 0, 0, 0, 0]); let other = [0, 0, 0, 0, 0];
+  const reg = PO_REGIONS.map(r => [r[0], 0, 0, 0, 0, 0, 0]); let other = [0, 0, 0, 0, 0, 0];
   for (const [p, m] of shown) {{
     const many = (m & (m - 1)) !== 0;
     L.circleMarker([p[1], p[2]], {{radius: many ? 5 : 4, color: '#fff', weight: 1, fillColor: many ? PO_MANY : PO_HUE[m], fillOpacity: 0.85}})
@@ -2539,18 +2544,19 @@ function drawPorts() {{
         + ((m & 2) ? `<br>Ship logbooks: ${{span(p[6], p[7]) || 'undated'}}` + (p[8] ? ` (${{p[8]}} ${{p[8] === 1 ? 'year' : 'years'}})` : '') : '')
         + ((m & 4) ? `<br>Enslaved.org: ${{lmNum(p[11])}} voyages${{p[9] ? ', ' + span(p[9], p[10]) : ''}}` : '')
         + ((m & 8) ? `<br>Canadian trade tables: ${{span(p[12], p[13])}}` : '')
+        + ((m & 16) ? `<br>Urquhart 1910: p. ${{p[14]}}` : '')
         + ((m & 1) ? `<br>Timber Trades Journal: ${{lmNum(p[5])}} shipments, 1874–1900` : ''))
       .addTo(POLAYER);
     const r = PO_REGIONS.findIndex(r => p[1] >= r[1] && p[1] <= r[2] && p[2] >= r[3] && p[2] <= r[4]);
     const row = r < 0 ? other : reg[r], off = r < 0 ? 0 : 1;
-    row[off]++; if (m & 2) row[off + 1]++; if (m & 4) row[off + 2]++; if (m & 1) row[off + 3]++; if (m & 8) row[off + 4]++;
+    row[off]++; if (m & 2) row[off + 1]++; if (m & 4) row[off + 2]++; if (m & 1) row[off + 3]++; if (m & 8) row[off + 4]++; if (m & 16) row[off + 5]++;
   }}
   const td = v => `<td style="text-align:right">${{v ? lmNum(v) : '<span style="color:#aaa">0</span>'}}</td>`;
   document.getElementById('po-regions').innerHTML = reg.map(r => `<tr><td>${{r[0]}}</td>` + r.slice(1).map(td).join('') + '</tr>').join('')
     + `<tr><td>Elsewhere</td>` + other.map(td).join('') + '</tr>';
   document.getElementById('po-note').textContent = lmNum(shown.length) + ' ports shown'
     + (poState.period ? ', in use at some point in ' + poState.period.replace('-', '–') + ' according to a source switched on.' : '.')
-    + ' A port named in the logbooks or by Enslaved.org without a position is not on the map.';
+    + ' A port a source names without a position is not on the map.';
   const weight = p => p[5] + p[8] * 20 + p[11] + (p[13] - p[12]) * 5;
   const top = shown.slice().sort((a, b) => weight(b[0]) - weight(a[0])).slice(0, 60);
   document.getElementById('po-table-title').textContent = 'Most attested ports in this selection (60 of ' + lmNum(shown.length) + ')';
@@ -2559,6 +2565,7 @@ function drawPorts() {{
     + `<td>${{(p[4] & 2) ? (span(p[6], p[7]) || 'undated') + (p[8] ? ` · ${{p[8]}} ${{p[8] === 1 ? 'year' : 'years'}}` : '') : ''}}</td>`
     + `<td>${{(p[4] & 4) ? lmNum(p[11]) + (p[9] ? ' · ' + span(p[9], p[10]) : '') : ''}}</td>`
     + `<td>${{(p[4] & 8) ? span(p[12], p[13]) : ''}}</td>`
+    + `<td>${{(p[4] & 16) ? 'p. ' + p[14] : ''}}</td>`
     + `<td style="text-align:right">${{(p[4] & 1) ? lmNum(p[5]) : ''}}</td></tr>`).join('');
 }}
 

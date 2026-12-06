@@ -1,15 +1,16 @@
 # Port gazetteer report
 
-2,056 ports: 518 from the Timber Trades Journal lists (1874–1900), 1,106 from the CLIWOC logbooks (1750–1850, names with at least 20 mentions), 70 in both.
+3,580 ports: 518 from the Timber Trades Journal lists (1874–1900), 1,106 from the CLIWOC logbooks (1750–1850, names with at least 20 mentions), 70 in both; 1,891 described in Urquhart's *Dues and Charges on Shipping in Foreign and Colonial Ports* (1910), 367 of them also named in another source.
 
-1,054 (51%) are linked to a Wikidata entry; 1,257 have a point.
+2,399 (67%) are linked to a Wikidata entry; 2,722 have a point.
 
 | Source | Ports | Linked to Wikidata | With a point |
 |---|---|---|---|
-| Timber Trades Journal | 518 | 435 | 468 |
-| CLIWOC logbooks | 1,106 | 475 | 480 |
-| Enslaved.org | 557 | 266 | 436 |
+| Timber Trades Journal | 518 | 453 | 482 |
+| CLIWOC logbooks | 1,106 | 496 | 504 |
+| Enslaved.org | 557 | 276 | 441 |
 | Canadian trade tables | 92 | 89 | 89 |
+| Urquhart 1910 | 1,891 | 1,654 | 1,789 |
 
 1,102 of the 1,106 logbook ports carry dates of use: the first and last year a logbook names the port as the start or end of a voyage, and the number of years it is named. The logbooks' positions are not published as port coordinates.
 
@@ -33,12 +34,18 @@
 
 | How linked | Ports |
 |---|---|
-| not_linked | 928 |
-| name_and_within_40_km | 544 |
+| name_and_within_40_km | 1,696 |
+| not_linked | 1,107 |
 | curated | 256 |
-| name_and_within_300_km | 114 |
+| similar_name_and_within_15_km | 106 |
+| vector_search_and_within_20_km | 88 |
 | layer1_trade_place | 88 |
 | curated_no_link | 74 |
+| name_and_within_300_km | 70 |
 | settlement_at_the_point | 52 |
+| name_without_port_word_and_within_15_km | 30 |
+| name_begins_entry_name_and_within_10_km | 9 |
+| bracketed_name_and_within_15_km | 2 |
+| name_and_within_40_km_hemisphere_corrected | 2 |
 
 Unlinked ports, largest first, are in `port_review_queue.tsv`.
