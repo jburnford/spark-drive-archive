@@ -91,6 +91,23 @@ ERA_COLUMNS = {
         "ignored_if_empty": [],
         "whole_pound_values": True,
     },
+    # 1880s and 1890s layout: one quantity and one value for the United Kingdom, with no split by flag and
+    # no official value. The value is the one declared by the importer, which replaced the computed real
+    # value in 1871. It is written in the real-value columns, since both are current-price values and the
+    # official value column must stay empty; each row is flagged `value_is_declared` so the change of
+    # measure is never hidden. The 1890s volumes also say which part of a country's account a line stands in
+    # (`duty_section`: free of duty, liable to duty); that is added to the line's status qualifiers.
+    "era6": {
+        "meta": ["vol_id", "era", "seq_num", "source_file", "year", "tna_ref", "ledger_page_num", "commodity",
+                 "commodity_group", "country", "is_total_row", "row_idx", "unit"],
+        "divisions": {
+            "United Kingdom": (None, None, "quantity", None, None, "declared_value"),
+        },
+        "ignored_if_empty": [],
+        "optional": ["duty_section"],
+        "whole_pound_values": True,
+        "value_flag": "value_is_declared",
+    },
 }
 
 # Compound quantities whose parts can be added: unit_norm -> how many of each part make one of the part before.
@@ -399,10 +416,10 @@ def read_volume(path):
     if len(eras) != 1 or next(iter(eras)) not in ERA_COLUMNS:
         raise SystemExit(f"{path}: unknown ledger era {sorted(eras)}; add its column layout to ERA_COLUMNS")
     spec = ERA_COLUMNS[next(iter(eras))]
-    known = set(spec["meta"]) | set(spec["ignored_if_empty"])
+    known = set(spec["meta"]) | set(spec["ignored_if_empty"]) | set(spec.get("optional", []))
     for div in spec["divisions"].values():
         known |= {c for c in div if c}
-    extra, missing = set(cols) - known, known - set(cols) - set(spec["ignored_if_empty"])
+    extra, missing = set(cols) - known, known - set(cols) - set(spec["ignored_if_empty"]) - set(spec.get("optional", []))
     if extra or missing:
         raise SystemExit(f"{path}: columns changed. unexpected={sorted(extra)} missing={sorted(missing)}")
     for c in spec["ignored_if_empty"]:
@@ -548,6 +565,10 @@ def main():
                            "status_qualifiers": ";".join(info["quals"]), "concept_id": info["concept_id"],
                            "concept_label": reg.get(info["concept_id"], ""), "mapping_basis": info["basis"],
                            "mapping_relation": info["relation"]})
+            # The 1890s ledgers enter each country's goods in two parts, free of duty and liable to duty.
+            section = (r.get("duty_section") or "").strip().replace("_", " ")
+            if section:
+                common["status_qualifiers"] = ";".join(x for x in (common["status_qualifiers"], section) if x)
             heading_rows[hk] += 1
             heading_first.setdefault(hk, (f"{r['tna_ref']} " + (f"p. {r['ledger_page_num']}" if r["ledger_page_num"].strip()
                                                         else f"image {r['seq_num']}")
@@ -563,11 +584,11 @@ def main():
             b = r[bcol].strip() if bcol else ""
             f = r[fcol].strip() if fcol else ""
             t = r[tcol].strip() if tcol else ""
-            v = r[vcol].strip()
+            v = r[vcol].strip() if vcol else ""
             d = r[dcol].strip() if dcol else ""
             if not (b or f or t or v or d or rv):
                 continue
-            qa = []
+            qa = [spec["value_flag"]] if spec.get("value_flag") and rv else []
             if t:
                 amount, basis = t, "total_as_printed"
             elif b and not f:

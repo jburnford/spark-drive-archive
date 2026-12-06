@@ -1454,3 +1454,152 @@ pattern	sugar,? ?unrefined yellow muscovado (and|or) brown clayed or equal in qu
 pattern	sugar,? ?unrefined brown muscovado (or|and) any sugar not equal to yellow muscovado or brown clayed	Sugar Unrefined, Brown Muscovado & any Sugar not equal to Yellow Muscovado or Brown Clayed	map	exact	htc:0626	Sugar Unrefined Brown Muscovado	The lowest grade of unrefined sugar under the duties of 1854; the Annual Statement prints the same grade as 'Brown Muscovado'. First seen in the 1855 ledger (CUST 4/50).
 pattern	sugar (forn pr|fr plantn) clayed	Sugar, Forn Pr Clayed	map	narrower	htc:0704	Sugar Unrefined White Clayed	Clayed sugar of the foreign or French plantations, within unrefined white clayed sugar. First seen in the 1810 ledger (CUST 4/6).
 pattern	sugar (fr plantn|brth pn) not clayed|sugar not clayed returned	Sugar Brth. Pn. not Clayed	map	narrower	htc:0103	Sugar Unrefined Total	Sugar not clayed (muscovado), a part of unrefined sugar, as the plain 'Sugar, not Clayed' line. First seen in the 1809 ledger (CUST 4/5).
+key	apples not dried	Apples, not dried	map	exact	htc:0058	Apples Raw	Fresh apples, as distinct from dried apples.
+key	tobacco manufactured segars	Tobacco, Manufactured, Segars	map	exact	htc:0160	Tobacco Manufactured Cigars	Segars is the ledger spelling of cigars.
+key	official value of imports	Official Value of Imports	not_commodity				A total of the official value of a country's imports, not goods.
+key	europe abstract official value of importations	Europe, Abstract — Official Value of Importations	not_commodity				An abstract of official values by region, not goods.
+key	dock duty	Dock Duty	not_commodity				A charge collected at the docks, entered at the foot of an account; not goods.
+key	america	America	not_commodity				A section heading for a part of the world, entered in the goods column; not goods.
+key	glass phials	Glass, Phials	map	narrower	htc:0452	Glass Bottles	Phials are small glass bottles; the vocabulary has one glass bottles heading.
+key	minerals and fossils unenumerated	Minerals and Fossils unenumerated	map	broader	htc:1905	Minerals Unenumerated	The ledger joins fossils with unenumerated minerals.
+key	minerals and fossils	Minerals and Fossils	map	broader	htc:1905	Minerals Unenumerated	The ledger joins fossils with minerals not otherwise named.
+key	specimens of natural science	Specimens of Natural Science	map	exact	htc:0512	Specimens illustrative of Natural Science	Shorter wording of the same heading.
+key	fish cured unenumerated	Fish, Cured, Unenumerated	map	exact	htc:1088	Fish Cured or Salted Unenumerated	Same heading.
+key	copper manufactures unenumerated	Copper, Manufactures, unenumerated	map	narrower	htc:0393	Copper Manufactures Unenumerated including Copper Coin	Unenumerated manufactures of copper; the customs heading also takes copper coin.
+key	sauces unenumerated	Sauces unenumerated	map	exact	htc:0666	Sauces or Condiments Unenumerated	Unenumerated sauces; the customs heading names condiments with them.
+key	skins sheep undressed	Skins, Sheep, undressed	map	exact	htc:0034	Skins Furs Pelts Sheep Undressed	Undressed sheep skins.
+key	skins furs and c sheep undressed	Skins, Furs, &c., Sheep, undressed	map	exact	htc:0034	Skins Furs Pelts Sheep Undressed	Undressed sheep skins, under the 1860s class heading.
+key	copper old fit only to be re manufactured	Copper, Old, fit only to be re-manufactured	map	exact	htc:0229	Copper Old (fit only to be re-manufactured from 1876 onward)	Same heading.
+key	copper old for remanufacture	Copper, Old for remanufacture	map	exact	htc:0229	Copper Old (fit only to be re-manufactured from 1876 onward)	Earlier wording of the same heading.
+key	bones for manufacturing purposes	Bones, for Manufacturing purposes	map	exact	htc:0517	Bones except Whalebone for Manufacturing	Bones for manufacturing, as distinct from bones for manure.
+key	prints and drawings plain or coloured	Prints and Drawings, Plain or Coloured	map	exact	htc:1024	Prints and Drawings	Plain and coloured prints together, which is the undivided heading.
+key	sugar yellow muscovado and brown clayed	Sugar, Yellow Muscovado & Brown Clayed	map	broader	htc:0615	Sugar Unrefined Yellow Muscovado	The 1860s duty class joins brown clayed sugar with yellow muscovado.
+key	sugar brown muscovado	Sugar, Brown Muscovado	map	exact	htc:0626	Sugar Unrefined Brown Muscovado	The 1860s duty class of unrefined sugar.
+key	sugar not equal to brown muscovado	Sugar, Not equal to Brown Muscovado	map	exact	htc:1092	Sugar Unrefined Not equal to Brown Muscovado	The 1860s duty class of unrefined sugar.
+key	sugar white clayed or equal thereto	Sugar, White Clayed or equal thereto	map	exact	htc:0704	Sugar Unrefined White Clayed	The 1860s duty class of unrefined sugar.
+key	brass manufactures unenumerated	Brass Manufactures unenumerated	map	narrower	htc:0783	Brass Manufactures of	Unenumerated manufactures of brass.
+key	orchal or orchelia	Orchal or Orchelia	map	exact	htc:0471	Orchal	Orchal and orchelia are two spellings of the same dye lichen.
+key	iron bars unwrought	Iron, Bars, unwrought	map	exact	htc:0233	Iron Bars	Bar iron.
+key	tobacco manufactured cavendish	Tobacco, Manufactured, Cavendish	map	exact	htc:0627	Tobacco Manufactured Cavendish or Negrohead	Cavendish tobacco.
+key	hides dry	Hides, Dry	map	exact	htc:0020	Hides Raw Dry	Dry raw hides, 1880s wording.
+key	hides wet	Hides, Wet	map	exact	htc:0026	Hides Raw Wet	Wet raw hides, 1880s wording.
+key	anchors	Anchors	map	narrower	htc:1174	Iron Anchors Grapnels Chains and Cables	Iron anchors; the customs heading takes grapnels, chains and cables with them.
+key	rags and other materials for making paper cotton	Rags and other materials for making paper: Cotton	map	narrower	htc:0711	Paper Making Materials Linen and Cotton Rags	Cotton rags for paper making; the customs heading takes linen and cotton rags together.
+key	rags and other materials for making paper linen	Rags & other Materials for making Paper, Linen	map	narrower	htc:0711	Paper Making Materials Linen and Cotton Rags	Linen rags for paper making; the customs heading takes linen and cotton rags together.
+key	rags and other materials for making paper old ropes junk and c	Rags & other Materials for making Paper, Old Ropes, Junk, &c	map	exact	htc:1175	Old Ropes or Junk for making paper	Old ropes and junk for paper making.
+key	farinaceous substances except sago	Farinaceous Substances, except Sago	map	narrower	htc:0334	Farinaceous Substances and Manufactures thereof	Farinaceous substances with sago entered apart.
+key	horns pieces and hoofs	Horns, Pieces, and Hoofs	map	exact	htc:0195	Horns Tips and Pieces of Horns and Hoofs	Horn tips, pieces and hoofs, 1880s wording.
+key	plants and flower roots	Plants and Flower Roots	map	narrower	htc:0198	Plants Shrubs Trees and Flower Roots	Plants and flower roots; the customs heading names shrubs and trees with them.
+key	wood sawn fir	Wood, Sawn—Fir	map	exact	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Sawn fir, 1880s wording.
+key	wood and timber sawn fir	Wood and Timber, Sawn Fir	map	exact	htc:0314	Wood and Timber Fir - Sawn or Split, Planed or Dressed	Sawn fir.
+key	wood sawn unenumerated	Wood, Sawn—Unenumerated	map	exact	htc:0375	Wood and Timber Sawn or Split, Planed or Dressed Unenumerated	Sawn wood of unenumerated sorts.
+key	wood hewn fir	Wood, Hewn: Fir	map	exact	htc:0176	Wood and Timber Hewn Fir (Other than Pit Wood or Pit Props as of 1901)	Hewn fir.
+key	wood hewn unenumerated	Wood, Hewn—Unenumerated	map	exact	htc:0396	Wood and Timber Hewn Unenumerated	Hewn wood of unenumerated sorts.
+key	wood and timber staves	Wood & Timber, Staves	map	exact	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	Staves, with no length class given.
+key	wood lathwood 5 feet long and upwards	Wood, Lathwood 5 feet long & upwards	map	exact	htc:0754	Timber Lathwood 5ft long or upwards	Same heading.
+key	wood furniture and c unenumerated	Wood, Furniture, &c.—Unenumerated	map	exact	htc:0169	Wood and Timber Furniture Woods Hardwoods and Veneers Unenumerated	Unenumerated furniture woods and hardwoods.
+key	hides raw cow or ox	Hides Raw Cow or Ox	map	narrower	htc:0681	Hides Raw Buffalo Cow or Ox	Raw cow and ox hides; the customs heading takes buffalo hides with them.
+key	articles unenumerated unmanufactured	Articles, unenumerated, Unmanufactured	map	exact	htc:0140	Goods Unenumerated Unmanufactured	Unenumerated unmanufactured goods.
+key	silk manufactures of the east indies china crape shawls scarfs and handkerchiefs and crape in pieces embroidered	Silk Manufactures of the East Indies, China Crape Shawls Scarfs and Handkerchiefs & Crape in pieces, Embroidered	map	narrower	htc:0692	Silk Manufactures China Crape Shawls Scarfs Handkerchiefs etc	The embroidered class of China crape shawls, scarfs and handkerchiefs.
+key	skins unenumerated furs	Skins, Unenumerated, Furs	map	exact	htc:0310	Skins Furs Pelts Furs Unenumerated	Unenumerated furs.
+key	skins unenumerated other sorts undressed	Skins, Unenumerated, other sorts, undressed	map	exact	htc:0545	Skins Furs Pelts Unenumerated Other Sorts Undressed	Same heading.
+key	books bound and unbound	Books, bound and unbound	map	exact	htc:0084	Books	Books of both kinds together, which is the undivided heading.
+key	skins goat undressed	Skins, Goat, undressed	map	exact	htc:0028	Skins Furs Pelts Goat undressed	Undressed goat skins.
+key	skins furs and c goat undressed	Skins, Furs, &c., Goat, undressed	map	exact	htc:0028	Skins Furs Pelts Goat undressed	Undressed goat skins, under the 1860s class heading.
+key	skins furs pelts and tails goat raw or undressed	Skins Furs Pelts and Tails, Goat raw or undressed	map	exact	htc:0028	Skins Furs Pelts Goat undressed	Undressed goat skins, under the 1850s class heading.
+key	spirits cordial water	Spirits Cordial water	map	narrower	htc:0845	Spirits Cordials or Strong Waters	Cordial waters, one of the sorts the customs heading names.
+key	drugs unrated	Drugs Unrated	map	exact	htc:0122	Drugs Unenumerated	Unrated is the earlier customs word for unenumerated.
+key	frames for pictures and mirrors	Frames for Pictures and Mirrors	map	broader	htc:0830	Frames for Pictures	The ledger joins mirror frames with picture frames.
+key	frames for pictures prints and c	Frames for Pictures, Prints, &c	map	exact	htc:0830	Frames for Pictures	Picture frames.
+key	iron and steel wrought or manufactured machinery and other manufactures unenumerated	Iron & Steel wrought or manufactured, Machinery & other manufactures unenumerated	map	narrower	htc:0610	Iron and Steel Wrought or Manufactured	The unenumerated part of wrought iron and steel, machinery included.
+key	iron and steel wrought manufactures unenumerated	Iron & Steel Wrought: Manufactures unenumerated	map	narrower	htc:0610	Iron and Steel Wrought or Manufactured	The unenumerated part of wrought iron and steel.
+key	onions raw	Onions, Raw	map	exact	htc:0154	Onions	Raw onions.
+key	meat salted or fresh	Meat, Salted or Fresh	map	exact	htc:0450	Meat Unenumerated Salted or Fresh	Meat not otherwise named, salted or fresh.
+key	skins furs pelts and tails articles manufactured of furs and skins	Skins, Furs, Pelts, & Tails, Articles manufactured of Furs & Skins	map	exact	htc:0630	Skins Furs and Pelts Articles manufactured of Skins and Furs	Same heading.
+key	paper waste and unenumerated	Paper Waste and unenumerated	map	exact	htc:0889	Paper Brown and Waste Unenumerated	Waste and unenumerated paper; the customs heading names brown paper with them.
+key	spirits perfumed	Spirits, Perfumed	map	exact	htc:0670	Perfumed Spirits and Cologne Water	Perfumed spirits.
+key	vegetables not enumerated	Vegetables, not enumerated	map	exact	htc:0085	Vegetables Unenumerated	Unenumerated vegetables.
+key	earthenware not china	Earthenware, not China	map	exact	htc:0969	Earthenware, not being China or Porcelain Ware	Same heading.
+key	earthenware not china or porcelain	Earthenware (not China or Porcelain)	map	exact	htc:0969	Earthenware, not being China or Porcelain Ware	Same heading.
+key	rags woollen not for manure	Rags, Woollen, not for Manure	map	exact	htc:0473	Rags Woollen applicable to other uses than Manure torn up or not	Woollen rags for uses other than manure.
+key	oil train or blubber	Oil, Train or Blubber	map	exact	htc:0250	Train or Blubber (Whale Oils)	Train oil and blubber.
+key	teeth elephants sea cow and c	Teeth, Elephants', Sea Cow, &c	map	exact	htc:0761	Teeth Elephants Sea Cow and Sea Horses	Same heading.
+key	metal old fit only for re manufacture	Metal, Old, fit only for re-manufacture	map	exact	htc:0413	Metal Old fit only to be re-manufactured	Same heading.
+key	nuts other sorts unenumerated principally fruit	Nuts, other sorts, unenumerated (principally Fruit)	map	exact	htc:0330	Other Nuts used as Fruit	Unenumerated nuts used as fruit.
+key	toys not marbles	Toys, not Marbles	map	narrower	htc:0344	Toys	Toys with marbles entered apart.
+key	corn oats	Corn Oats	map	exact	htc:0003	Oats	Oats, under the class heading Corn.
+key	embroidery and needlework on silk or silk mixed with other materials not being silk net	Embroidery and Needlework, On Silk or Silk mixed with other Materials, not being Silk Net	map	exact	htc:1596	Embroidery and Needlework embroidery on silk not being silk net	Same heading.
+key	embroidery and needlework all other embroidery not enumerated	Embroidery and Needlework, All other Embroidery, not enumerated	map	exact	htc:1069	Embroidery and Needlework Of Other Sorts Unenumerated	Embroidery of other sorts.
+key	arms muskets or guns unenumerated and pistols	Arms, Muskets or Guns, unenumerated, and Pistols	map	exact	htc:0769	Muskets Rifles and Guns of any other Sort and Pistols	Same heading, under the class heading Arms.
+key	skins sheep tanned or dressed	Skins, Sheep, tanned or dressed	map	exact	htc:0287	Skins Furs Pelts Sheep Tanned Tawed or Dressed	Tanned or dressed sheep skins.
+key	stones marble sawn in slabs or otherwise manufactured	Stones, Marble, sawn in Slabs, or otherwise manufactured	map	exact	htc:1711	Stones Marble Sawn	Sawn marble.
+key	animals living oxen and bulls	Animals, Living, Oxen and Bulls	map	exact	htc:0201	Oxen and Bulls	Oxen and bulls, under the class heading Animals.
+key	beads and bugles of glass	Beads and Bugles of Glass	map	broader	htc:0739	Beads of Glass	The ledger joins glass bugles with glass beads.
+key	feathers for beds in beds or otherwise	Feathers for Beds, in Beds or otherwise	map	exact	htc:0243	Feathers for Beds	Bed feathers.
+key	wax bees unmanufactured or unbleached	Wax Bees unmanufactured or Unbleached	map	exact	htc:0456	Wax Bees Unbleached	Unbleached beeswax.
+key	bones except whalefins whether burnt or not or as animal charcoal	Bones (except Whalefins) whether burnt or not or as Animal Charcoal	map	exact	htc:0162	Bones (except Whalefins)	Same heading with its full tariff wording.
+key	skins furs and c unenumerated not furs undressed	Skins, Furs, &c., Unenumerated, Not Furs, undressed	map	narrower	htc:0676	Skins Furs Pelts Unenumerated not being Furs Dressed and Undressed	The undressed part of unenumerated skins that are not furs.
+key	spirits sweetened or mixed perfumed and cologne water	Spirits—Sweetened or Mixed—Perfumed and Cologne Water	map	exact	htc:1149	Spirits Sweetened or Mixed Perfumed Spirits including Water Cologne	Same heading.
+key	earthenware	Earthenware	map	exact	htc:0969	Earthenware, not being China or Porcelain Ware	Earthenware, entered apart from china and porcelain.
+key	iron old broken and old cast iron	Iron, Old broken and Old Cast Iron	map	exact	htc:0489	Iron and Steel Old Broken	Old broken iron; the customs heading names steel with it.
+key	dye stuffs and substances for tanning unenumerated	Dye-stuffs and Substances for Tanning, unenumerated	new_concept_needed				Unenumerated dye and tanning stuffs; the vocabulary has the extracts and the named stuffs but no general unenumerated line.
+key	almonds not jordan nor bitter	Almonds not Jordan nor Bitter	map	exact	htc:1006	Almonds Sweet	Almonds that are neither Jordan nor bitter are the sweet almonds of the later tariff.
+key	books printed since the year 1801	Books printed since the Year 1801	map	exact	htc:0782	Books Printed Since 1801	Same heading.
+key	books printed in or since the year 1801	Books, Printed in or since the Year 1801	map	exact	htc:0782	Books Printed Since 1801	Same heading.
+key	brass and bronze manufactures of	Brass and Bronze, Manufactures of	map	narrower	htc:0531	Brass, Bronze, and Metal, Bronzed or Lacquered	Manufactures of brass and bronze; the customs heading adds bronzed and lacquered metal.
+key	carriages of all sorts	Carriages of all sorts	map	exact	htc:0064	Carriages	Carriages.
+key	cotton raw or cotton wool	Cotton, Raw (or Cotton Wool)	map	exact	htc:0141	Cotton Raw	Raw cotton, with its older name.
+key	metal unenumerated old for re manufacture	Metal, Unenumerated, old, for re-manufacture	map	exact	htc:0892	Metal Old other than Iron or Copper for re-manufacture	Old metal other than iron or copper.
+key	metal old unenumerated	Metal Old unenumerated	map	exact	htc:0892	Metal Old other than Iron or Copper for re-manufacture	Old metal other than iron or copper.
+key	pepper of all sorts	Pepper of all sorts	map	exact	htc:0149	Pepper (Spice)	Pepper.
+key	skins goat tanned or dressed	Skins, Goat, tanned or dressed	map	exact	htc:0346	Skins Furs Pelts Goat Tanned Tawed or Dressed	Tanned or dressed goat skins.
+key	wood lignum vit	Wood, Lignum Vitæ	map	exact	htc:1132	Lignum Vitae	Lignum vitae, under the class heading Wood.
+key	animals living calves	Animals, living, Calves	map	exact	htc:0552	Calves	Calves, under the class heading Animals.
+key	nuts for expressing oil therefrom	Nuts, for expressing Oil therefrom	map	exact	htc:0223	Nuts and Kernels for expressing Oil	Nuts for expressing oil; the customs heading names kernels with them.
+key	rags woollen torn up to be used as wool	Rags, Woollen, torn up, to be used as Wool	map	narrower	htc:0473	Rags Woollen applicable to other uses than Manure torn up or not	Torn-up woollen rags for re-use as wool, one of the uses other than manure.
+key	skins furs and c deer undressed	Skins Furs &c Deer Undressed	map	exact	htc:0703	Skins Furs and Pelts Deer Undressed	Undressed deer skins.
+key	skins furs and c seal	Skins Furs &c, Seal	map	exact	htc:0052	Skins Furs Pelts Seal	Seal skins.
+key	skins furs pelts and tails kid in the hair undressed	Skins Furs Pelts and Tails, Kid in the hair, undressed	map	exact	htc:0356	Skins Furs Pelts Kid Undressed	Undressed kid skins.
+key	wood handspikes 7 feet long and upwards	Wood, Handspikes 7 feet long & upwards	map	exact	htc:0588	Timber Handspikes 7ft long or more	Same heading.
+key	glue clippings or waste	Glue Clippings or Waste	map	exact	htc:0847	Glue Stock and Pieces for Making Glue	Clippings and waste for making glue.
+key	oil spermaceti or head matter	Oil, Spermaceti or Head Matter	map	exact	htc:0849	Spermaceiti or Head Matter (Whale Oils)	Same heading.
+key	prints including photographs on paper	Prints, including Photographs on Paper	map	exact	htc:0687	Prints Engravings and Photographs	Prints with photographs on paper.
+key	arms cannon and mortars mounted and other fire arms unenumerated	Arms, Cannon and Mortars, mounted, and other Fire-arms, unenumerated	map	broader	htc:1605	Cannon and Mortars Mounted or Accompanied with Carriages	The ledger joins unenumerated fire-arms with mounted cannon and mortars.
+key	arms cannon or mortars mounted and other fire arms	Arms, Cannon or Mortars mounted and other fire arms	map	broader	htc:1605	Cannon and Mortars Mounted or Accompanied with Carriages	The ledger joins other fire-arms with mounted cannon and mortars.
+key	corn beans not kidney or french	Corn, Beans (not Kidney or French)	map	exact	htc:1293	Beans not Kidney Haricot Locust or French	Beans other than kidney or French beans, under the class heading Corn.
+key	painters colours unenumerated	Painters' Colours, unenumerated	map	exact	htc:1228	Painters Colours and Pigments Unenumerated	Unenumerated painters' colours.
+key	plated ware	Plated Ware	map	narrower	htc:1098	Plated and Gilt Ware	Plated ware; the customs heading takes gilt ware with it.
+key	brass manufactures of unenumerated	Brass, Manufactures of, Unenumerated	map	narrower	htc:0783	Brass Manufactures of	Unenumerated manufactures of brass.
+key	buttons and studs of metal	Buttons and Studs, of Metal	map	exact	htc:1710	Buttons of Metal	Metal buttons; studs are entered with them.
+key	buttons and studs of other sorts	Buttons and Studs, of other Sorts	map	exact	htc:0546	Buttons and Studs, not of Metal	Buttons and studs not of metal.
+key	hemp jute	Hemp, Jute	map	exact	htc:0529	Jute	Jute, under the class heading Hemp.
+key	iron and steel wrought or manufactured machinery and other manufactures of iron and steel unenumerated	Iron & Steel Wrought or Manufactured, Machinery & other Manufactures of Iron & Steel Unenumerated	map	narrower	htc:0610	Iron and Steel Wrought or Manufactured	The unenumerated part of wrought iron and steel, machinery included.
+key	iron and steel wrought machinery unenumerated	Iron and Steel wrought Machinery unenumerated	map	narrower	htc:0610	Iron and Steel Wrought or Manufactured	Unenumerated machinery of wrought iron and steel.
+key	silk knubs and waste	Silk, Knubs and Waste	map	exact	htc:0281	Silk Knobs or Husks and Waste	Same heading.
+key	skins calf raw	Skins Calf raw	map	narrower	htc:0514	Skins Untanned Calf and Kip	Raw calf skins; the customs heading takes kip skins with them.
+key	wood hewn oak	Wood, Hewn—Oak	map	exact	htc:0417	Wood and Timber Hewn Oak	Hewn oak.
+key	animals horses	Animals, Horses	map	exact	htc:0005	Horses	Horses, under the class heading Animals.
+key	hams of all kinds	Hams of all Kinds	map	exact	htc:0043	Hams	Hams.
+key	leather manufactures gloves of leather habit gloves	Leather Manufactures, Gloves of Leather, Habit Gloves	map	narrower	htc:0115	Leather Manufactures Gloves	Habit gloves, one of the tariff classes of leather gloves.
+key	wood hewn masts spars and poles	Wood, Hewn: Masts, Spars, & Poles	map	exact	htc:0418	Wood and Timber Masts Spars and Poles	Masts, spars and poles.
+key	embroidery unenumerated	Embroidery, Unenumerated	map	exact	htc:1069	Embroidery and Needlework Of Other Sorts Unenumerated	Unenumerated embroidery.
+key	iron rough castings	Iron, Rough Castings	map	narrower	htc:0977	Iron Castings	Rough iron castings.
+key	linen cambrics or french lawns	Linen, Cambrics or French Lawns	map	narrower	htc:0901	Linen Manufactures Cambrics French Lawns Bordered Handkerchiefs	Cambrics and French lawns; the customs heading takes bordered handkerchiefs with them.
+key	seeds unenumerated for expressing oil	Seeds, unenumerated, for expressing Oil	map	exact	htc:0304	Seeds Unenumerated for expressing Oil therefrom	Same heading.
+key	skins dressed kid	Skins, dressed, Kid	map	exact	htc:0567	Skins Furs Pelts Kid Tanned Tawed or Dressed	Dressed kid skins.
+key	skins manufactures of	Skins, Manufactures of	map	exact	htc:0637	Skins Furs and Pelts Manufactures of including Rugs	Manufactures of skins; the customs heading names rugs among them.
+key	animals living unenumerated	Animals, living, Unenumerated	map	exact	htc:0277	Animals Unenumerated	Unenumerated living animals.
+key	tea hyson	Tea, Hyson	map	narrower	htc:0081	Tea	Hyson, a sort of green tea; the vocabulary has one tea heading.
+key	barley pearled	Barley Pearled	new_concept_needed				Pearl barley is a milled product, distinct from barley grain and from barley meal.
+key	squills	Squills	new_concept_needed				Squills, a drug (the bulb of Drimia maritima), has no heading.
+key	albumen	Albumen	new_concept_needed				Albumen has no heading.
+key	ticking	Ticking	new_concept_needed				Ticking, a linen or cotton cloth for bedding, has no heading of its own.
+key	essence of bergamot	Essence of Bergamot	new_concept_needed				Essence of bergamot has no heading; essence of lemons and of spruce are different goods.
+key	cobalt	Cobalt	new_concept_needed				Cobalt as entered in the early ledgers is the prepared mineral (zaffre and smalt are entered apart); the vocabulary has only cobalt ore.
+key	skins undressed leopard	Skins, undressed, Leopard	new_concept_needed				Leopard skins have no heading.
+key	skins undressed tiger	Skins undressed, Tiger	new_concept_needed				Tiger skins from the Old World have no heading; the one tiger line is for American furs.
+key	lucifers of wood	Lucifers of Wood	new_concept_needed				Lucifer matches have no heading.
+key	scoops of wood	Scoops of Wood	new_concept_needed				Wooden scoops have no heading.
+key	cassava powder	Cassava powder	new_concept_needed				Cassava powder has no heading.
+key	juice of lemons limes or oranges	Juice of Lemons, Limes, or Oranges	new_concept_needed				Citrus juice has no heading of its own; the fruit-juice lines are later and wider.
+key	glass broken	Glass, Broken	new_concept_needed				Broken glass (cullet) has no heading.
