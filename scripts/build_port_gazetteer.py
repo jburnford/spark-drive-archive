@@ -20,6 +20,14 @@ Sources (sibling repositories, read-only):
                                   They are ports of entry, so some are inland or border posts, not harbours.
                                   The Wikidata link made for that data is kept.
 
+  Urquhart (1910)                 the ports described in Urquhart's "Dues and Charges on Shipping in Foreign and
+                                  Colonial Ports" (14th edition, 1910), read from ports/urquhart_1910_ports.tsv and
+                                  ports/urquhart_1910_wikidata_links.tsv (scripts/extract_urquhart_ports.py,
+                                  scripts/ground_urquhart_ports.py). The book prints a position for most ports, and
+                                  the link made from that position is kept, with its basis. An entry joins a port
+                                  already here when one of its names is that port's name and the two lie within
+                                  500 km; two entries of the book are never joined to each other.
+
 Output: ports/port_gazetteer.tsv, ports/port_review_queue.tsv, ports/PORT_GAZETTEER_REPORT.md
 
 Linking to Wikidata is by rule, against the local snapshot, never from memory:
@@ -74,7 +82,7 @@ def load_sources():
     ports = {}
 
     def get(key, name):
-        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "name": name, "ttj": None, "cliwoc": None, "enslaved": None, "canada": None})
+        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "name": name, "ttj": None, "cliwoc": None, "enslaved": None, "canada": None, "urquhart": None})
 
     graph = json.loads((TTJ_ROOT / "kg" / "timber_kg.json").read_text(encoding="utf-8"))
     for n in graph["nodes"]:
@@ -157,6 +165,7 @@ def load_sources():
         if e and e["lat"] is not None:
             c["entry"] = e
         p["canada"] = c
+    load_urquhart(ports, get)
     # Dated attestation: every logbook day carries its voyage's two end ports and a year.
     con = duckdb.connect()
     q = f"""select port, Year, Nationality, count(*) from (
@@ -171,6 +180,56 @@ def load_sources():
             if nation:
                 p["cliwoc"].setdefault("nations", set()).add(nation.strip().title())
     return ports
+
+
+def load_urquhart(ports, get):
+    """Add the ports of Urquhart (1910), each with the link and point made for it from its printed position."""
+    src, links = OUT / "urquhart_1910_ports.tsv", OUT / "urquhart_1910_wikidata_links.tsv"
+    if not (src.exists() and links.exists()):
+        return
+    with open(links, encoding="utf-8", newline="") as fh:
+        link_of = {r["urquhart_id"]: r for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")}
+    with open(src, encoding="utf-8", newline="") as fh:
+        book = [r for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t") if r["urquhart_id"] in link_of]
+    uses = defaultdict(int)
+    for r in book:
+        uses[norm(r["port_name"])] += 1
+
+    def point_of(p):
+        for x in (p["ttj"], p["enslaved"], p["urquhart"], p["cliwoc"]):
+            if x and x.get("lat") is not None:
+                return x["lat"], x["lon"]
+        e = p["canada"] and p["canada"]["entry"]
+        return (e["lat"], e["lon"]) if e else None
+
+    for r in book:
+        l = link_of[r["urquhart_id"]]
+        entry = {"qid": l["wikidata_qid"], "label": l["wd_label"], "desc": l["wd_description"],
+                 "sitelinks": int(l["wd_sitelinks"] or 0), "lat": float(l["wd_lat"]), "lon": float(l["wd_lon"])} if l["wikidata_qid"] else None
+        printed = (float(r["lat"]), float(r["lon"])) if r["coord_status"] == "read" and r["lat"] else None
+        here = printed or ((entry["lat"], entry["lon"]) if entry else None)
+        names = [r["port_name"]] + [n.strip() for n in r["other_names"].split("|") if n.strip()]
+        key = None
+        for n in names:
+            other = ports.get(norm(n))
+            if not other or other["urquhart"]:
+                continue
+            there = point_of(other)
+            if (here and there and km(*here, *there) <= SAME_NAME_KM) or (not (here and there) and uses[norm(names[0])] == 1):
+                key = norm(n)
+                break
+        if key is None:
+            key = norm(names[0])
+            if not key:
+                continue
+            if key in ports:   # the name is taken by another place, or by another entry of the book
+                key = f"{key} urquhart 1910 {norm(r['urquhart_id'].split(':', 1)[1])}"
+        p = get(key, names[0])
+        for n in names:
+            p["names"][n] += 1
+        p["urquhart"] = {"id": r["urquhart_id"], "country": r["country"], "page": r["printed_page"],
+                         "lat": printed[0] if printed else None, "lon": printed[1] if printed else None,
+                         "entry": entry, "basis": l["link_basis"], "km": l["km_from_printed_point"]}
 
 
 def load_curated():
@@ -221,7 +280,8 @@ def main():
     rows, queue = [], []
     for key in sorted(ports):
         p = ports[key]
-        t, c, en, ca = p["ttj"], p["cliwoc"], p["enslaved"], p["canada"]
+        t, c, en, ca, u = p["ttj"], p["cliwoc"], p["enslaved"], p["canada"], p["urquhart"]
+        book_link = u and u["entry"] and not (t and t["lat"] is not None) and not (en and en["lat"] is not None)
         src_pt = (t["lat"], t["lon"], "timber_trades_journal", TTJ_KM) if t and t["lat"] is not None else \
                  (en["lat"], en["lon"], "enslaved_org", TTJ_KM) if en and en["lat"] is not None else \
                  (c["lat"], c["lon"], "cliwoc_logbooks", CLIWOC_KM) if c and c["lat"] is not None else None
@@ -231,11 +291,14 @@ def main():
         if cur:
             cur["_used"] = True
             if cur["qid"] != "none":
-                link = by_qid.get(cur["qid"])
+                link = by_qid.get(cur["qid"]) or (u["entry"] if u and u["entry"] and u["entry"]["qid"] == cur["qid"] else None)
                 if not link or link["label"] != cur["wd_label"]:
                     raise SystemExit(f"curated_port_links.tsv: {cur['qid']} is {(link or {}).get('label')!r} in the "
                                      f"snapshot, the row for {cur['port_name']!r} says {cur['wd_label']!r}")
             basis = "curated" if link else "curated_no_link"
+        elif book_link:
+            # The book's printed position is closer than a logbook's, so the link made from it is taken first.
+            link, basis, dist = u["entry"], u["basis"], u["km"]
         elif src_pt:
             near = [(km(src_pt[0], src_pt[1], e["lat"], e["lon"]), e) for e in pool]
             near = [(d, e) for d, e in near if d <= src_pt[3]]
@@ -254,7 +317,9 @@ def main():
                     basis = "settlement_at_the_point"
         if not link and not cur and ca and ca["entry"]:
             link, basis = ca["entry"], "layer1_trade_place"   # the link made for the hand-transcribed trade tables
-        if link and src_pt:
+        if not link and not cur and u and u["entry"]:
+            link, basis, dist = u["entry"], u["basis"], u["km"]
+        if link and src_pt and not (u and link is u["entry"]):
             dist = f"{km(src_pt[0], src_pt[1], link['lat'], link['lon']):.0f}"
         # the point shown: the timber project's own, else the linked entry's. A logbook position is never shown.
         if t and t["lat"] is not None:
@@ -263,6 +328,8 @@ def main():
             lat, lon, coord = link["lat"], link["lon"], "wikidata"
         elif en and en["lat"] is not None:
             lat, lon, coord = en["lat"], en["lon"], "enslaved_org"
+        elif u and u["lat"] is not None:
+            lat, lon, coord = u["lat"], u["lon"], "urquhart_1910"
         else:
             lat = lon = coord = ""
         name = max(p["names"].items(), key=lambda x: (x[1], x[0]))[0]
@@ -273,7 +340,7 @@ def main():
             "wikidata_qid": link["qid"] if link else "", "wd_label": link["label"] if link else "",
             "wd_description": link["desc"] if link else "", "link_basis": basis, "km_from_source_point": dist,
             "sources": " ".join(s for s, x in (("timber_trades_journal", t), ("cliwoc_logbooks", c), ("enslaved_org", en),
-                                                    ("canadian_trade_tables", ca)) if x),
+                                                    ("canadian_trade_tables", ca), ("urquhart_1910", u)) if x),
             "ttj_shipments_out": t["out"] if t else "", "ttj_shipments_in": t["in"] if t else "",
             "cliwoc_mentions": c["mentions"] if c else "",
             "cliwoc_first_year": min(c["years"]) if c and c.get("years") else "",
@@ -287,11 +354,14 @@ def main():
             "canada_table_rows": ca["rows"] if ca else "",
             "canada_first_year": ca["first"] if ca else "",
             "canada_last_year": ca["last"] if ca else "",
+            "urquhart_1910_id": u["id"] if u else "",
+            "urquhart_1910_country": u["country"] if u else "",
+            "urquhart_1910_page": u["page"] if u else "",
             "names_as_recorded": " | ".join(sorted(p["names"])),
         }
         rows.append(row)
         if not link:
-            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0) + (en["events"] if en else 0) + (ca["rows"] if ca else 0)
+            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0) + (en["events"] if en else 0) + (ca["rows"] if ca else 0) + (1 if u else 0)
             why = ("no entry of that name" if not pool else "an entry of that name exists but not near the source's point"
                    if src_pt else "several entries of that name and no point to choose by")
             queue.append((weight, name, row["sources"], row["lat"], row["lon"], why,
@@ -316,6 +386,7 @@ def main():
     both = [r for r in rows if "timber" in r["sources"] and "cliwoc" in r["sources"]]
     ensl = [r for r in rows if "enslaved_org" in r["sources"]]
     cana = [r for r in rows if "canadian_trade_tables" in r["sources"]]
+    urq = [r for r in rows if "urquhart_1910" in r["sources"]]
     linked = [r for r in rows if r["wikidata_qid"]]
     basis = defaultdict(int)
     for r in rows:
@@ -323,13 +394,15 @@ def main():
     rep = [
         "# Port gazetteer report", "",
         f"{n:,} ports: {len(ttj):,} from the Timber Trades Journal lists (1874–1900), {len(cli):,} from the CLIWOC "
-        f"logbooks (1750–1850, names with at least {CLIWOC_MIN_MENTIONS} mentions), {len(both):,} in both.", "",
+        f"logbooks (1750–1850, names with at least {CLIWOC_MIN_MENTIONS} mentions), {len(both):,} in both; "
+        f"{len(urq):,} described in Urquhart's *Dues and Charges on Shipping in Foreign and Colonial Ports* (1910), "
+        f"{sum(1 for r in urq if r['sources'] != 'urquhart_1910'):,} of them also named in another source.", "",
         f"{len(linked):,} ({100 * len(linked) / n:.0f}%) are linked to a Wikidata entry; "
         f"{sum(1 for r in rows if r['lat']):,} have a point.", "",
         "| Source | Ports | Linked to Wikidata | With a point |", "|---|---|---|---|",
     ]
     for label, grp in (("Timber Trades Journal", ttj), ("CLIWOC logbooks", cli), ("Enslaved.org", ensl),
-                       ("Canadian trade tables", cana)):
+                       ("Canadian trade tables", cana), ("Urquhart 1910", urq)):
         rep.append(f"| {label} | {len(grp):,} | {sum(1 for r in grp if r['wikidata_qid']):,} | {sum(1 for r in grp if r['lat']):,} |")
     dated = [r for r in cli if r["cliwoc_first_year"]]
     rep += ["", f"{len(dated):,} of the {len(cli):,} logbook ports carry dates of use: the first and last year a logbook "
