@@ -1,0 +1,19 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<id/led/led_brocade_of_gold_and_silver/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
+    rdfs:label "Brocade of Gold and Silver"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_brocade_of_gold_and_silver" ;
+    skos:prefLabel "Brocade of Gold and Silver"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Brocade of Gold & Silver). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .

@@ -1,0 +1,20 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<id/led/led_pearl_barley/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
+    rdfs:label "Pearl Barley"@en ;
+    skos:altLabel "Barley Pearled"@en ;
+    skos:broader <id/grp/grp_cereals_grains/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_pearl_barley" ;
+    skos:prefLabel "Pearl Barley"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Cereals, Grains, Flour & Meal; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Barley Pearled). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_grain" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" .

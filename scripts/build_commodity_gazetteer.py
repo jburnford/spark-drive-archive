@@ -1056,6 +1056,76 @@ def main():
         for r in doc_concepts:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
+    # 5b. Ledger-attested tier (`htc:led_*`): commodities entered under their own heading in the CUST 4 import
+    #     ledgers (Layer 2, LLM-extracted) that neither the customs vocabulary nor the document tier names.
+    #     Each is a curated row of layer2_llm/cust4/curated_cust4_minted_concepts.tsv, placed in a commodity group.
+    led_concepts = []
+    led_path = ROOT / "layer2_llm" / "cust4" / "curated_cust4_minted_concepts.tsv"
+    if led_path.exists():
+        taken = {c["concept_id"] for c in l1_concepts} | {c["concept_id"] for c in doc_concepts}
+        known_labels = {v4.norm_key(c["skos_prefLabel"]) for c in l1_concepts} | {v4.norm_key(c["skos_prefLabel"]) for c in doc_concepts}
+        domain_mode = {}
+        for g, cnt in Counter((c["ontology"]["group_id"], c["facets"]["ghost_acres_domain"]) for c in l1_concepts).most_common():
+            domain_mode.setdefault(g[0], g[1])
+        with open(led_path, encoding="utf-8", newline="") as fh:
+            led_rows = list(csv.DictReader(fh, delimiter="\t"))
+        for i, r in enumerate(led_rows, 2):
+            cid, lbl, grp = r["concept_id"].strip(), r["pref_label"].strip(), r["group_id"].replace("htc:", "").strip()
+            where = f"curated_cust4_minted_concepts.tsv line {i}"
+            if not re.fullmatch(r"htc:led_[a-z0-9_]+", cid) or cid in taken:
+                raise ValueError(f"{where}: {cid!r} is not a new htc:led_ identifier")
+            if grp not in v4.GROUPS or v4.GROUPS[grp][0] != r["group_label"]:
+                raise ValueError(f"{where}: group guard {r['group_label']!r} does not match {r['group_id']}")
+            if v4.norm_key(lbl) in known_labels:
+                raise ValueError(f"{where}: {lbl!r} is already the label of a concept; map the heading to that concept")
+            if not r["rationale"].strip():
+                raise ValueError(f"{where}: no rationale")
+            taken.add(cid); known_labels.add(v4.norm_key(lbl))
+            sec = v4.GROUPS[grp][1]
+            gd = group_defaults.get(grp, {})
+            alts = [a.strip() for a in r["alt_labels"].split("|") if a.strip()]
+            led_concepts.append({
+                "concept_id": cid,
+                "notation": cid.replace("htc:", ""),
+                "rdf_type": ["skos:Concept", "crm:E55_Type"],
+                "attestation_basis": "ledger_attested",
+                "skos_prefLabel": lbl,
+                "skos_altLabels": alts,
+                "skos_definition": None,
+                "skos_scopeNote": (
+                    "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the "
+                    "United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in "
+                    "the hand-transcribed customs vocabulary or the document-attested tier. "
+                    f"Placed by hand in {v4.GROUPS[grp][0]}; its facets are those shared by that group's customs "
+                    "headings and are not attested for this commodity individually. " + r["rationale"].strip()),
+                "curation": {"action": "minted", "target": "", "rationale": r["rationale"].strip()},
+                "total_rows": 0,
+                "provenance": {"first_attested": None, "last_attested": None, "series": ["TNA CUST 4 (import ledgers)"]},
+                "ontology": {
+                    "sector_id": f"htc:{sec}", "sector_label": v4.SECTORS[sec],
+                    "group_id": f"htc:{grp}", "group_label": v4.GROUPS[grp][0], "broader_id": f"htc:{grp}",
+                },
+                "facets": {
+                    "substance_head": lbl,
+                    "processing_state": "unspecified",
+                    "ghost_acres_domain": domain_mode.get(f"htc:{grp}", "unclassified"),
+                    "land_basis": _UNSET["land_basis"],
+                    "harvest_mode": v4.harvest_mode(_UNSET["land_basis"]),
+                    "theodoridis_category": gd.get("theodoridis_category", _UNSET["theodoridis_category"]),
+                    "sitc_code": gd.get("sitc_code", _UNSET["sitc_code"]),
+                    "is_aggregate": False,
+                    "inherited_from_group": [f for f in ("theodoridis_category", "sitc_code") if f in gd],
+                },
+                "wikidata_anchor": None,
+                "external_lod_anchors": {},
+                "source_taxa": [], "made_of_material": [], "material_concepts": [], "combines_concepts": [],
+                "related_concepts": [],
+                "status": "ledger_attested_local",
+            })
+    with open(GROUND / "ledger_attested_concepts.jsonl", "w", encoding="utf-8") as fh:
+        for r in led_concepts:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+
     # 6. Export Flat Text-Mining Gazetteer (Layer-1 Customs Core + Document-Attested Tier)
     gaz_rows = []
     seen_surface = set()
@@ -1120,6 +1190,14 @@ def main():
             emit_gaz(cid, pref, al, "altLabel", "document_attested", grp_id, sec_id, sub_id, roles, wd_q, taxa, srcs)
         for t in taxa:
             emit_gaz(cid, pref, t, "latin_binomial", "document_attested", grp_id, sec_id, sub_id, roles, wd_q, taxa, srcs)
+
+    for c in led_concepts:
+        cid, pref = c["concept_id"], c["skos_prefLabel"]
+        grp_id, sec_id = c["ontology"]["group_id"], c["ontology"]["sector_id"]
+        srcs = c["provenance"]["series"]
+        emit_gaz(cid, pref, pref, "prefLabel", "ledger_attested", grp_id, sec_id, "", [], "", [], srcs)
+        for al in c["skos_altLabels"]:
+            emit_gaz(cid, pref, al, "altLabel", "ledger_attested", grp_id, sec_id, "", [], "", [], srcs)
 
     # Curated forms: every row must still apply, so a stale row stops the build instead of passing silently.
     built_surface = set(seen_surface)   # forms that came from the vocabulary itself, before any curated add
@@ -1224,6 +1302,27 @@ def main():
 
         base_jld["@graph"].append(node)
 
+    for c in led_concepts:
+        f = c["facets"]
+        node = {
+            "@id": c["concept_id"], "@type": ["skos:Concept", "crm:E55_Type"],
+            "rdfs:label": {"@value": c["skos_prefLabel"], "@language": "en"},
+            "skos:inScheme": {"@id": "htc:scheme"},
+            "skos:notation": c["notation"],
+            "skos:prefLabel": {"@value": c["skos_prefLabel"], "@language": "en"},
+            "skos:broader": {"@id": c["ontology"]["broader_id"]},
+            "oe:attestationBasis": "ledger_attested",
+            "oe:groundingStatus": c["status"],
+            "oe:ghostAcresDomain": f["ghost_acres_domain"],
+            "oe:landBasis": f["land_basis"],
+            "oe:harvestMode": f["harvest_mode"],
+            "oe:sitcCode": f["sitc_code"],
+            "skos:scopeNote": {"@value": c["skos_scopeNote"], "@language": "en"},
+        }
+        if c["skos_altLabels"]:
+            node["skos:altLabel"] = [{"@value": x, "@language": "en"} for x in c["skos_altLabels"]]
+        base_jld["@graph"].append(node)
+
     for tq, (tname, col_id) in sorted(extra_taxa.items()):
         tn = {"@id": f"http://www.wikidata.org/entity/{tq}", "@type": "crm:E55_Type"}
         if tname:
@@ -1251,7 +1350,8 @@ def main():
         "## Coverage Summary",
         f"- **Layer-1 Customs-Enumerated Core (`htc:0001`–`htc:2066`):** **{len(l1_concepts):,}** concepts (enriched with {sum(len(v) for v in l1_extra_alts.values()):,} additional vernacular `altLabel`s from Danika's Drugs Project & 1866 Customs List)",
         f"- **Document-Attested Non-Enumerated Tier (`htc:doc_*`):** **{len(doc_concepts):,}** concepts ({dan_doc:,} from Danika's Drugs / 1866 Customs List + {len(doc_concepts) - dan_doc:,} from the 6 commercial dictionaries; **{wd_doc:,}** grounded to verified Wikidata QIDs; **{tx_doc:,}** with verified CoL/Wikidata Linnaean taxa)",
-        f"- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **{len(l1_concepts) + len(doc_concepts):,}** verbatim + document-attested concepts",
+        f"- **Ledger-Attested Tier (`htc:led_*`):** **{len(led_concepts):,}** concepts for commodities entered under their own heading in the CUST 4 import ledgers (Layer 2) and named by neither tier above (`layer2_llm/cust4/curated_cust4_minted_concepts.tsv`)",
+        f"- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **{len(l1_concepts) + len(doc_concepts) + len(led_concepts):,}** concepts across the three tiers",
         f"- **Total Text-Mining Surface Forms (`commodity_gazetteer.tsv`):** **{len(gaz_rows):,}** form-concept pairs over **{len({g['surface_norm'] for g in gaz_rows}):,}** distinct normalised strings (`prefLabel` + `altLabel` + Latin binomials + curated `text_form` and `source_plant` forms; **{sum(1 for g in gaz_rows if g['ambiguous_alone']):,}** flagged `ambiguous_alone`). A hit is a retrieval candidate, not a classified shipment.",
         "",
         "## Document-Attested Concepts by Subsumed Customs Catch-All",

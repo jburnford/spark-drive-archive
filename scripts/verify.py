@@ -74,6 +74,10 @@ def main():
     n_doc = len(set(ext.subjects(oe("attestationBasis"), Literal("document_attested"))))
     check(f"tier filter: customs_enumerated = registry ({registry})", n_cust == registry, n_cust)
     check(f"tier filter: document_attested = document table ({docs})", n_doc == docs, n_doc)
+    led_file = GROUND / "ledger_attested_concepts.jsonl"
+    leds = sum(1 for l in open(led_file, encoding="utf-8") if l.strip()) if led_file.exists() else 0
+    n_led = len(set(ext.subjects(oe("attestationBasis"), Literal("ledger_attested"))))
+    check(f"tier filter: ledger_attested = ledger table ({leds})", n_led == leds, n_led)
 
     concepts = {s for s in ext.subjects(SKOS.inScheme, scheme) if (s, RDF.type, SKOS.Concept) in ext}
     broader = defaultdict(set)
@@ -157,6 +161,9 @@ def main():
         with gzip.open(c4, "rt", encoding="utf-8", newline="") as fh:
             c4rows = list(csv.DictReader(fh, delimiter="\t"))
         reg_ids = {l.split("\t")[0] for l in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")}
+        for tier in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl"):
+            if (GROUND / tier).exists():
+                reg_ids |= {json.loads(l)["concept_id"] for l in open(GROUND / tier, encoding="utf-8") if l.strip()}
         ids = [r["record_id"] for r in c4rows]
         check(f"CUST 4 layer: {len(c4rows):,} rows, record ids unique", len(ids) == len(set(ids)))
         check("CUST 4 layer: every row is marked llm_extracted and cites a TNA reference and image number",
@@ -164,7 +171,7 @@ def main():
         check("CUST 4 layer: every row without a ledger page number is flagged ledger_page_not_read",
               all(r["ledger_page"] or "ledger_page_not_read" in r["qa_flags"] for r in c4rows))
         mapped = [r for r in c4rows if r["concept_id"]]
-        check(f"CUST 4 layer: every mapped row names a registered heading and a basis ({len(mapped):,})",
+        check(f"CUST 4 layer: every mapped row names a concept of the vocabulary and a basis ({len(mapped):,})",
               all(r["concept_id"] in reg_ids and r["mapping_basis"] and r["mapping_relation"] for r in mapped))
         check("CUST 4 layer: no row is mapped without a recorded basis",
               not [r for r in c4rows if r["mapping_basis"] in ("", "unmapped", "not_commodity", "new_concept_needed") and r["concept_id"]])
