@@ -53,6 +53,12 @@ A new volume needs no code change unless its column layout is new; an unknown la
   `value_pounds` hold the official value (the old fixed-rate valuation); `real_value_as_printed` and
   `real_value_pounds` hold the real value. The two are different measures and must not be added or compared
   as one series. Values in this layout are in whole pounds. The 1860 ledger gives the real value only.
+- **1880 layout (`era6`)**: one quantity and one value for the whole kingdom, with no split by flag, no
+  official value and no duty. The value is the one declared by the importer, which replaced the computed
+  real value in 1871. It is written in `real_value_as_printed` and `real_value_pounds`, and every such row is
+  flagged `value_is_declared`: it is a current-price value like the real value, but not the same measure.
+  The 1899 ledger enters each country's goods in two parts, free of duty and liable to duty; the part a
+  line stands in is added to its `status_qualifiers`.
 
 A line read with no heading at all carries the flag `heading_not_read` and stays unmapped. These are the
 summary of countries at the end of a volume (1840), or the facing page of an opening whose headings were not
