@@ -32,6 +32,8 @@ def main():
     concepts = [json.loads(l) for l in open(GROUND / "commodities_concepts.jsonl", encoding="utf-8") if l.strip()]
     doc_path = GROUND / "document_attested_concepts.jsonl"
     doc_concepts = [json.loads(l) for l in open(doc_path, encoding="utf-8") if l.strip()] if doc_path.exists() else []
+    led_path = GROUND / "ledger_attested_concepts.jsonl"
+    led_concepts = [json.loads(l) for l in open(led_path, encoding="utf-8") if l.strip()] if led_path.exists() else []
     gaz_path = GROUND / "commodity_gazetteer.tsv"
     gaz_cnt = (sum(1 for _ in open(gaz_path, encoding="utf-8")) - 1) if gaz_path.exists() else 0
     end_use_path = GROUND / "end_use_network_links.jsonl"
@@ -208,6 +210,28 @@ def main():
             "b1866": "",
         })
 
+    # Ledger-attested tier (`htc:led_*`): concepts minted from CUST 4 ledger headings; no Layer-1 rows.
+    for c in led_concepts:
+        f, ont, prov = c["facets"], c["ontology"], c.get("provenance") or {}
+        sec_stats[ont["sector_id"]]["doc_cnt"] += 1
+        grp_stats[ont["group_id"]]["doc_cnt"] += 1
+        if not grp_stats[ont["group_id"]]["label"]:
+            grp_stats[ont["group_id"]]["label"] = ont["group_label"]
+            grp_stats[ont["group_id"]]["sector"] = ont["sector_id"]
+        compact.append({
+            "id": c["concept_id"], "basis": "led", "sub": "", "subl": "", "roles": [],
+            "l": c["skos_prefLabel"], "alts": c.get("skos_altLabels") or [], "def": "",
+            "sn": c.get("skos_scopeNote") or "", "dsrc": [], "r": 0,
+            "sec": ont["sector_id"], "secl": ont["sector_label"], "grp": ont["group_id"], "grpl": ont["group_label"],
+            "br": ont.get("broader_id", ont["group_id"]),
+            "h": f["substance_head"], "s": f["processing_state"], "d": f["ghost_acres_domain"], "lb": f["land_basis"],
+            "th": f["theodoridis_category"], "si": f["sitc_code"], "agg": False, "rel": "doc_local",
+            "wd": [], "wdesc": "", "rule": "", "via": "",
+            "ag": [], "agrel": "", "stw": [], "stwrel": "", "aat": [], "aatrel": "", "tx": [],
+            "mat": [], "matc": [], "relc": [], "comb": [], "y0": None, "y1": None,
+            "ser": prov.get("series", []), "b1866": "",
+        })
+
     # Compact places summary
     p_stats = Counter()
     p_men = Counter()
@@ -247,6 +271,7 @@ def main():
         "generated": date.today().isoformat(),
         "total_concepts": len(concepts),
         "doc_concepts": len(doc_concepts),
+        "led_concepts": len(led_concepts),
         "doc_wd_cnt": doc_wd_cnt,
         "doc_tx_cnt": doc_tx_cnt,
         "gazetteer_forms": gaz_cnt,
@@ -662,7 +687,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
 <body>
 <header>
   <h1>Open Empire — 19th-Century Archival Trade SKOS Vocabulary &amp; Text-Mining Gazetteer</h1>
-  <p>4-tier historical commodity SKOS vocabulary (9 Macro-Sectors → 44 Commodity Groups → {len(sub_ids)} Substance Groups → <strong>2,066 Layer-1 customs-enumerated</strong> + <strong>{len(doc_concepts):,} document-attested text-mining</strong> <code>htc:</code> concepts, <strong>{gaz_cnt:,}</strong> gazetteer surface forms; dual-typed as <code>skos:Concept</code> &amp; <code>crm:E55_Type</code> for LINCS / CIDOC CRM compatibility), enriched from 6 19th-century commercial dictionaries, Danika's Drugs Project (<em>British Pharmacopoeia</em> 1867 / Savory 1865 / 1866 Customs List), Wikidata, AGROVOC, STW, Getty AAT, and Catalogue of Life. Generated {date.today().isoformat()}.</p>
+  <p>4-tier historical commodity SKOS vocabulary (9 Macro-Sectors → 44 Commodity Groups → {len(sub_ids)} Substance Groups → <strong>2,066 Layer-1 customs-enumerated</strong> + <strong>{len(doc_concepts):,} document-attested text-mining</strong> + <strong>{len(led_concepts):,} ledger-attested</strong> <code>htc:</code> concepts, <strong>{gaz_cnt:,}</strong> gazetteer surface forms; dual-typed as <code>skos:Concept</code> &amp; <code>crm:E55_Type</code> for LINCS / CIDOC CRM compatibility), enriched from 6 19th-century commercial dictionaries, Danika's Drugs Project (<em>British Pharmacopoeia</em> 1867 / Savory 1865 / 1866 Customs List), Wikidata, AGROVOC, STW, Getty AAT, and Catalogue of Life. Generated {date.today().isoformat()}.</p>
   <p class="about">Vocabulary version {VOCAB_VERSION} · Project lead: Jim Clifford, HGIS Lab, University of Saskatchewan ·
     Public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>); <a href="{REPO_URL}/blob/main/CITATION.cff">please cite</a> ·
     <a href="{REPO_URL}">Code, data &amp; documentation on GitHub</a> ·
@@ -684,7 +709,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
   <div class="kpis" id="kpis"></div>
 
   <div class="tabs">
-    <button class="tab active" id="btn-concepts" onclick="switchTab('concepts', this)">Commodities Browser ({len(concepts) + len(doc_concepts):,})</button>
+    <button class="tab active" id="btn-concepts" onclick="switchTab('concepts', this)">Commodities Browser ({len(concepts) + len(doc_concepts) + len(led_concepts):,})</button>
     <button class="tab" id="btn-vtree" onclick="switchTab('vtree', this)">Visual Tree (Interactive SVG)</button>
     <button class="tab" id="btn-hierarchy" onclick="switchTab('hierarchy', this)">Outline Hierarchy Tree</button>
     <button class="tab" id="btn-industries" onclick="switchTab('industries', this)">Industries / End-Use Network ({len(ind_meta)})</button>
@@ -707,9 +732,10 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     <div class="controls">
       <input type="text" id="q" placeholder="Search htc ID, heading, altLabel (e.g. 'cocaine', 'copal', 'rubber', 'nux vomica'), definition, taxon, QID..." oninput="resetAndRender()">
       <select id="f-basis" onchange="resetAndRender()">
-        <option value="">All Tiers ({len(concepts) + len(doc_concepts):,})</option>
+        <option value="">All Tiers ({len(concepts) + len(doc_concepts) + len(led_concepts):,})</option>
         <option value="customs">Customs-Enumerated Core ({len(concepts):,})</option>
         <option value="doc">Document-Attested Text-Mining ({len(doc_concepts):,})</option>
+        <option value="led">Ledger-Attested, CUST 4 ({len(led_concepts):,})</option>
       </select>
       <select id="f-sec" onchange="resetAndRender()"><option value="">All 9 Macro-Sectors</option></select>
       <select id="f-grp" onchange="resetAndRender()"><option value="">All 44 Commodity Groups</option></select>
@@ -770,7 +796,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <button onclick="vtreeSetDepth(2)">Groups (44)</button>
       <button onclick="vtreeSetDepth(3)">+ Sub-groups</button>
       <label style="font-size:0.83rem;display:flex;align-items:center;gap:4px;cursor:pointer">
-        <input type="checkbox" id="vt-doc" checked onchange="rebuildVTree()"> Include Document-Attested ({len(doc_concepts):,})
+        <input type="checkbox" id="vt-doc" checked onchange="rebuildVTree()"> Include Document- and Ledger-Attested ({len(doc_concepts) + len(led_concepts):,})
       </label>
       <select id="vt-color" onchange="renderVTree()">
         <option value="sector">Color by Macro-Sector</option>
@@ -1101,7 +1127,7 @@ function jumpToConcept(id) {{
 
 function initDashboard() {{
   const kpis = [
-    [fmt(META.total_concepts) + ' + ' + fmt(META.doc_concepts), 'Customs + Text-Mining Tier', fmt(META.gazetteer_forms) + ' normalized gazetteer forms'],
+    [fmt(META.total_concepts) + ' + ' + fmt(META.doc_concepts) + ' + ' + fmt(META.led_concepts), 'Customs + Text-Mining + Ledger Tiers', fmt(META.gazetteer_forms) + ' normalized gazetteer forms'],
     [pct(META.grounded_rows, META.total_comm_rows), 'Layer-1 Wikidata Grounded', fmt(META.grounded_concepts) + ' customs (' + pct(META.grounded_rows + META.residual_rows, META.total_comm_rows) + ' w/ residuals)'],
     [fmt(META.doc_concepts), 'Document-Attested (htc:doc_*)', fmt(META.doc_wd_cnt) + ' WD-grounded · ' + fmt(META.doc_tx_cnt) + ' w/ Linnaean taxa'],
     [fmt(META.def_cnt) + ' / ' + fmt(META.alt_cnt), '19th-c. Defs / altLabels', '6 commercial books + Danika Drugs / 1866'],
@@ -1231,7 +1257,7 @@ function buildTtlSnippet(c) {{
     '    skos:prefLabel ' + JSON.stringify(c.l) + '@en',
     '    skos:inScheme <' + SITE + 'id/scheme/#resource>',
     '    skos:broader ' + concept(c.br),
-    '    ' + term('attestationBasis') + ' ' + JSON.stringify(c.basis === 'doc' ? 'document_attested' : 'customs_enumerated')
+    '    ' + term('attestationBasis') + ' ' + JSON.stringify(c.basis === 'doc' ? 'document_attested' : c.basis === 'led' ? 'ledger_attested' : 'customs_enumerated')
   ];
   for (const [property, value] of [['landBasis', c.lb], ['sitcCode', c.si],
       ...(c.basis === 'customs' ? [['substanceHead', c.h], ['processingState', c.s]] : [])]) {{
@@ -1292,13 +1318,13 @@ function renderTable() {{
         <td class="mono"><a href="${{recordUrl(c.id)}}" onclick="event.stopPropagation()">${{esc(c.id)}}</a></td>
         <td>
           <strong>${{esc(c.l)}}</strong>
-          ${{c.basis === 'doc' ? ' <span class="badge b-doc" title="Document-attested minor 19th-c. commodity for text mining">Doc-Attested</span>' : ''}}
+          ${{c.basis === 'doc' ? ' <span class="badge b-doc" title="Document-attested minor 19th-c. commodity for text mining">Doc-Attested</span>' : c.basis === 'led' ? ' <span class="badge b-doc" title="Entered under its own heading in the CUST 4 import ledgers; read by a language model">Ledger-Attested</span>' : ''}}
           ${{c.agg ? ' <span class="badge b-agg">Aggregate</span>' : ''}}
           ${{c.def ? ' <span class="badge b-tag" title="Has 19th-century dictionary definition">19c def</span>' : ''}}
           ${{altHtml}}
-          <div style="font-size:0.75rem;color:#5c6672">${{c.basis === 'doc' ? ('roles: ' + esc((c.roles||[]).join(', ') || 'minor commodity')) : ('head: ' + esc(c.h))}}</div>
+          <div style="font-size:0.75rem;color:#5c6672">${{c.basis === 'doc' ? ('roles: ' + esc((c.roles||[]).join(', ') || 'minor commodity')) : c.basis === 'led' ? 'heading of the CUST 4 ledgers' : ('head: ' + esc(c.h))}}</div>
         </td>
-        <td style="text-align:right;font-variant-numeric:tabular-nums">${{c.basis === 'doc' ? '<span style="color:#0c6356;font-size:0.74rem">doc</span>' : fmt(c.r)}}</td>
+        <td style="text-align:right;font-variant-numeric:tabular-nums">${{c.basis === 'doc' ? '<span style="color:#0c6356;font-size:0.74rem">doc</span>' : c.basis === 'led' ? '<span style="color:#0c6356;font-size:0.74rem">ledger</span>' : fmt(c.r)}}</td>
         <td>
           <div style="font-weight:600;font-size:0.8rem">${{esc(c.grpl)}}</div>
           <div style="font-size:0.74rem;color:#5c6672">${{esc(c.secl)}}</div>
@@ -1356,7 +1382,7 @@ function renderTable() {{
             </div>
             <div class="detail-box">
               <h4>Archival Provenance &amp; Dictionary Sources</h4>
-              <div><strong>Years:</strong> ${{c.basis === 'doc' ? 'not in the ledgers (dated by its dictionary source)' : (c.y0 || '?') + '–' + (c.y1 || '?')}}</div>
+              <div><strong>Years:</strong> ${{c.basis === 'doc' ? 'not in the ledgers (dated by its dictionary source)' : c.basis === 'led' ? 'see the Ledgers tab for the years it is entered' : (c.y0 || '?') + '–' + (c.y1 || '?')}}</div>
               <div><strong>Series:</strong> ${{esc(c.ser.join('; ') || 'n/a')}}</div>
               <div><strong>Theodoridis Bucket:</strong> <code>${{c.th}}</code></div>
               ${{c.b1866 ? `<div><strong>1866 SKOS Broader:</strong> <code>htc1866:${{esc(c.b1866)}}</code></div>` : ''}}
@@ -1520,14 +1546,14 @@ function buildVTreeData() {{
 
   const bySecGrp = {{}};
   for (const c of CONCEPTS) {{
-    if (!incDoc && c.basis === 'doc') continue;
+    if (!incDoc && c.basis !== 'customs') continue;
     bySecGrp[c.sec] = bySecGrp[c.sec] || {{}};
     (bySecGrp[c.sec][c.grp] = bySecGrp[c.sec][c.grp] || []).push(c);
   }}
 
   const root = {{
     id: 'htc:scheme', label: 'htc:scheme (Archival Trade SKOS)', kind: 'root',
-    rows: META.total_comm_rows, count: META.total_concepts + (incDoc ? META.doc_concepts : 0), sector: '',
+    rows: META.total_comm_rows, count: META.total_concepts + (incDoc ? META.doc_concepts + META.led_concepts : 0), sector: '',
     expanded: true, children: [], parent: null
   }};
   vtNodeMap[root.id] = root;
@@ -1809,10 +1835,10 @@ function renderVTree() {{
     const fill = (hasKids && !n.expanded) ? col : '#ffffff';
     const strokeW = (n.id === vtSelectedId || vtMatchIds.has(n.id)) ? 3 : 2;
     const lblText = n.label.length > 44 ? n.label.slice(0, 42) + '…' : n.label;
-    const countTag = hasKids ? ` (${{n.count}})` : (n.concept && n.concept.basis === 'doc' ? ' · [doc]' : ` · ${{fmt(n.rows)}}`);
+    const countTag = hasKids ? ` (${{n.count}})` : (n.concept && n.concept.basis !== 'customs' ? (n.concept.basis === 'led' ? ' · [ledger]' : ' · [doc]') : ` · ${{fmt(n.rows)}}`);
     const fontW = (n.kind === 'root' || n.kind === 'sector' || vtMatchIds.has(n.id) || n.id === vtSelectedId) ? '700' : (n.kind === 'group' ? '600' : '400');
     const fontS = n.kind === 'root' ? '12.5' : (n.kind === 'sector' ? '12' : (n.kind === 'group' ? '11.2' : '10.6'));
-    const dashAttr = (n.concept && n.concept.basis === 'doc') ? ' stroke-dasharray="2.5 1.5"' : '';
+    const dashAttr = (n.concept && n.concept.basis !== 'customs') ? ' stroke-dasharray="2.5 1.5"' : '';
 
     svgParts.push(`
       <g class="vtree-node" transform="translate(${{n._x}},${{n._y}})" onclick="onVTreeClick('${{esc(n.id)}}')">
@@ -1869,7 +1895,7 @@ function renderVTreeInspector(n) {{
   const relc = c.relc.length ? '<div style="margin:6px 0"><strong>Related:</strong> ' + c.relc.map(id => `<span class="badge b-link" onclick="focusVTreeConcept('${{id}}')">${{id}} ${{esc((BY_ID[id]||{{}}).l||'')}}</span>`).join('') + '</div>' : '';
 
   box.innerHTML = `
-    <span class="mono" style="color:var(--muted)">${{c.id}}</span> · ${{c.basis === 'doc' ? '<span class="badge b-doc">Document-Attested</span>' : (fmt(c.r) + ' rows (' + (c.y0||'?') + '–' + (c.y1||'?') + ')')}}
+    <span class="mono" style="color:var(--muted)">${{c.id}}</span> · ${{c.basis === 'doc' ? '<span class="badge b-doc">Document-Attested</span>' : c.basis === 'led' ? '<span class="badge b-doc">Ledger-Attested</span>' : (fmt(c.r) + ' rows (' + (c.y0||'?') + '–' + (c.y1||'?') + ')')}}
     <h3 style="margin-top:4px">${{esc(c.l)}}</h3>
     ${{c.sub ? `<div style="margin:4px 0"><span class="badge b-sub" onclick="focusVTreeConcept('${{c.sub}}')">subsumed in ${{c.sub}} (${{esc(c.subl)}})</span></div>` : ''}}
     ${{alts}}
@@ -2011,6 +2037,7 @@ function renderIndustries() {{
     for (const r of rlist) {{
       const tierBadge = r.attestation_basis === 'document_attested'
         ? '<span class="badge b-doc">Doc-Attested</span>'
+        : r.attestation_basis === 'ledger_attested' ? '<span class="badge b-doc">Ledger-Attested</span>'
         : `<span class="badge b-close">Layer-1</span><div class="mono" style="color:var(--muted);margin-top:2px">${{fmt(r.layer1_rows)}} rows</div>`;
       const quotesHtml = (r.evidence_quotes || []).map(q => `
         <div class="def-quote" style="margin:0 0 6px 0;padding:6px 10px;font-size:0.81rem">

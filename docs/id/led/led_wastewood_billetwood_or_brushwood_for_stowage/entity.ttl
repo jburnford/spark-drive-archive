@@ -1,0 +1,20 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<id/led/led_wastewood_billetwood_or_brushwood_for_stowage/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
+    rdfs:label "Wastewood, Billetwood or Brushwood for Stowage"@en ;
+    skos:altLabel "Wood and Timber, Wastewood Billet Wood or Brush Wood, for stowage"@en, "Wood and Timber, Wastewood Billetwood or Brushwood used for the purpose of Stowage"@en ;
+    skos:broader <id/grp/grp_wood_pulp_fuel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_wastewood_billetwood_or_brushwood_for_stowage" ;
+    skos:prefLabel "Wastewood, Billetwood or Brushwood for Stowage"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Wood Pulp, Firewood, Charcoal & Cork; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Wood and Timber, Wastewood Billetwood or Brushwood used for the purpose of Stowage; Wood and Timber, Wastewood Billet Wood or Brush Wood, for stowage). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "timber_forestry" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_25_Pulp_and_Waste_Paper" .

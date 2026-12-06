@@ -5,7 +5,7 @@ from itertools import groupby
 
 from rdflib import Graph, Literal, RDF, URIRef
 
-VOCAB_VERSION = "7.0"
+VOCAB_VERSION = "7.1"
 WD_SNAPSHOT = "2026-11-09"
 SITE = "https://jimclifford.ca/spark-drive-archive/"
 NAMESPACES = {"htc": SITE + "id/", "htc1866": SITE + "customs-1866/", "oe": SITE + "ontology/"}

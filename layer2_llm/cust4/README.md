@@ -21,6 +21,8 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `curated_cust4_minted_places.tsv` | Places defined by the project where Wikidata has no fitting entry. |
 | `CUST4_INGEST_REPORT.md` | Coverage, arithmetic checks, and agreement with the hand transcription. Regenerated each build. |
 | `curated_cust4_heading_crosswalk.tsv` | Curated heading-to-concept decisions, each with a rationale. |
+| `curated_cust4_minted_concepts.tsv` | Concepts defined from ledger headings that the vocabulary did not name, each placed in a commodity group with a rationale. |
+| `curated_cust4_class_prefixes.tsv` | Class headings of the ledger and the concept a line under them falls back to. |
 | `curated_cust4_abbreviations.tsv` | Status wording and clerks' abbreviations, as patterns. |
 
 ## How a ledger line is read
@@ -83,13 +85,29 @@ an empty `ledger_page`, carry the flag `ledger_page_not_read`, and are cited by 
 6. `hand_transcription_figures`: the Layer-1 hand transcription of the same ledger has a line for the same
    year and country with the identical value. This records how the hand transcribers filed the heading; the
    relation is `as_hand_transcribed`, and some of those filings are loose (*Boards, Pine* under *Pine Logs*).
-7. `not_commodity`, `new_concept_needed` (curated), or `unmapped`.
+7. `rule_class_prefix`: *Tea, Bohea* has no concept of its own, so it is filed as a kind of *Tea*. The class
+   headings and their concepts are listed in `curated_cust4_class_prefixes.tsv`. The relation is always
+   `narrower`. Where the vocabulary has no general concept for the class (wood, skins, glass, drugs), the
+   line goes to the customs catch-all for that class, such as *Wood Unenumerated*.
+8. `not_commodity`, `new_concept_needed` (curated), or `unmapped`.
 
 `mapping_relation` is `exact`, `narrower` (the ledger heading is narrower than the concept, for example staves
 by length class), `broader`, or `as_hand_transcribed`.
 
-This layer never changes the vocabulary. Headings marked `new_concept_needed` or left `unmapped` are the
-input to a separate, reviewed step.
+## Concepts minted from the ledgers
+
+A heading marked `new_concept_needed` names a commodity that neither the customs vocabulary nor the
+document-attested tier has. The reviewed step that follows is `curated_cust4_minted_concepts.tsv`: one row
+per new concept, with a label, the commodity group it is placed in, and a rationale. These concepts form the
+ledger-attested tier of the extended vocabulary (`htc:led_*`, `oe:attestationBasis "ledger_attested"`), built
+by `scripts/build_commodity_gazetteer.py`. The hand-transcribed customs vocabulary (`htc:0001` to
+`htc:2066`) is not changed by this layer.
+
+- A heading the document-attested tier already names (*Gamboge*, *Squills*) is mapped to that concept
+  instead of minting a new one.
+- Several ledger headings that differ only in kind or wording share one concept (*Furs, Mole* and
+  *Skins, Dog* under one concept for minor furs and skins).
+- A minted concept has no Wikidata link and no facets of its own; it inherits its group's shared facets.
 
 ## The crosswalk table
 

@@ -57979,14 +57979,2013 @@ wd:Q957914 a crm:E55_Type ;
     skos:inScheme <id/scheme/#resource> ;
     skos:prefLabel "Yarns, Cordage, Rope & Twine"@en .
 
-<id/scheme/#resource> dcterms:created "2026-12-04"^^<http://www.w3.org/2001/XMLSchema#date> ;
+<id/led/led_agaric/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Agaric"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_agaric" ;
+    skos:prefLabel "Agaric"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Agaric). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_agates_and_cornelians/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Agates and Cornelians"@en ;
+    skos:altLabel "Agates & Cornelians poled or manufactured"@en, "Agates & Cornelians, Rough"@en, "Agates & Cornelians, Set"@en, "Agates & Cornelians, cut, Manufactured, or Set"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_agates_and_cornelians" ;
+    skos:prefLabel "Agates and Cornelians"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Agates & Cornelians, cut, Manufactured, or Set; Agates & Cornelians, Set; Agates & Cornelians poled or manufactured). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_almond_paste/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Almond Paste"@en ;
+    skos:broader <id/grp/grp_fruits_nuts_vegetables/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_almond_paste" ;
+    skos:prefLabel "Almond Paste"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Fruits, Edible Nuts & Vegetables; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Almond Paste). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_alum/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Alum"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_alum" ;
+    skos:prefLabel "Alum"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Alum). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_angelica/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Angelica"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_angelica" ;
+    skos:prefLabel "Angelica"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Angelica). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_antique_vases_and_magna_graecia_ware/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Antique Vases and Magna Graecia Ware"@en ;
+    skos:altLabel "Magna Græcia Ware"@en, "Vases (not of Earth or Stone)"@en, "Vases Ancient not of Stone"@en, "Vases, Ancient"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_antique_vases_and_magna_graecia_ware" ;
+    skos:prefLabel "Antique Vases and Magna Graecia Ware"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Magna Græcia Ware; Vases Ancient not of Stone; Vases (not of Earth or Stone)). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_apes/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Apes"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_apes" ;
+    skos:prefLabel "Apes"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Apes). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_aquafortis/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Aquafortis"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_aquafortis" ;
+    skos:prefLabel "Aquafortis"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Aquafortis). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_aristolochia/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Aristolochia"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_aristolochia" ;
+    skos:prefLabel "Aristolochia"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Aristolochia). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_asses_and_mules/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Asses and Mules"@en ;
+    skos:altLabel "Asses"@en ;
+    skos:broader <id/grp/grp_draft_animals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_asses_and_mules" ;
+    skos:prefLabel "Asses and Mules"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Draft & Working Animals (Horses & Mules); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Asses). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_animal" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_00_Live_Animals" .
+
+<id/led/led_bandstring_twist/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Bandstring Twist"@en ;
+    skos:broader <id/grp/grp_yarns_cordage/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_bandstring_twist" ;
+    skos:prefLabel "Bandstring Twist"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Yarns, Cordage, Rope & Twine; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Bandstring Twist). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_Textile_Yarn_and_Fabrics" .
+
+<id/led/led_barbadoes_tar/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Barbadoes Tar"@en ;
+    skos:altLabel "Tar Barbadoes"@en ;
+    skos:broader <id/grp/grp_fossil_fuels_mineral_oils/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_barbadoes_tar" ;
+    skos:prefLabel "Barbadoes Tar"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Coal, Coke & Mineral Oils; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Tar Barbadoes). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_32_33_Mineral_Fuels" .
+
+<id/led/led_bleachers_pegs/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Bleachers' Pegs"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_bleachers_pegs" ;
+    skos:prefLabel "Bleachers' Pegs"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Bleachers pegs). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_botargo/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Botargo"@en ;
+    skos:altLabel "Fish, Botargo"@en ;
+    skos:broader <id/grp/grp_fish_seafood/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_botargo" ;
+    skos:prefLabel "Botargo"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Fish & Shellfish; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Fish, Botargo). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fisheries_marine" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_03_Fish_and_Seafood" .
+
+<id/led/led_brocade_of_gold_and_silver/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Brocade of Gold and Silver"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_brocade_of_gold_and_silver" ;
+    skos:prefLabel "Brocade of Gold and Silver"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Brocade of Gold & Silver). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .
+
+<id/led/led_broken_glass/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Broken Glass"@en ;
+    skos:altLabel "Glass, Broken"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_broken_glass" ;
+    skos:prefLabel "Broken Glass"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Glass, Broken). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_calamus_aromaticus/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Calamus Aromaticus"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_calamus_aromaticus" ;
+    skos:prefLabel "Calamus Aromaticus"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Calamus Aromaticus). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_calavances/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Calavances"@en ;
+    skos:altLabel "Callivances"@en ;
+    skos:broader <id/grp/grp_pulses_legumes/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_calavances" ;
+    skos:prefLabel "Calavances"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Pulses & Legumes (Peas & Beans); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Callivances). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_grain" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_cameos/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Cameos"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_cameos" ;
+    skos:prefLabel "Cameos"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Cameos). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_cancrorum_oculi/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Cancrorum Oculi (crabs' eyes)"@en ;
+    skos:altLabel "Cancrorum Oculi"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_cancrorum_oculi" ;
+    skos:prefLabel "Cancrorum Oculi (crabs' eyes)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Cancrorum Oculi). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_candlewick/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Candlewick"@en ;
+    skos:broader <id/grp/grp_yarns_cordage/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_candlewick" ;
+    skos:prefLabel "Candlewick"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Yarns, Cordage, Rope & Twine; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Candlewick). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_Textile_Yarn_and_Fabrics" .
+
+<id/led/led_canella_alba/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Canella Alba"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_canella_alba" ;
+    skos:prefLabel "Canella Alba"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Canella Alba). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_carbonate_of_ammonia/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Carbonate of Ammonia"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_carbonate_of_ammonia" ;
+    skos:prefLabel "Carbonate of Ammonia"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Carbonate of Ammonia). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_carpets/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Carpets"@en ;
+    skos:altLabel "Carpets not otherwise described"@en, "Carpets, East India"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_carpets" ;
+    skos:prefLabel "Carpets"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Carpets not otherwise described; Carpets, East India). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .
+
+<id/led/led_cassava_powder/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Cassava Powder"@en ;
+    skos:broader <id/grp/grp_cereals_grains/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_cassava_powder" ;
+    skos:prefLabel "Cassava Powder"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Cereals, Grains, Flour & Meal; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Cassava powder). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_grain" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" .
+
+<id/led/led_casts_of_busts_statues_or_figures/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Casts of Busts, Statues or Figures"@en ;
+    skos:altLabel "Casts of Bust Statues or Figures"@en, "Casts of Busts, Statues, & Figures"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_casts_of_busts_statues_or_figures" ;
+    skos:prefLabel "Casts of Busts, Statues or Figures"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Casts of Busts Statues or Figures; Casts of Bust Statues or Figures; Casts of Busts, Statues, & Figures). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_catgut_catlings_and_harp_strings/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Catgut, Catlings and Harp Strings"@en ;
+    skos:altLabel "Catgut"@en, "Catlings"@en, "Harp or Lute Strings, Silvered"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_catgut_catlings_and_harp_strings" ;
+    skos:prefLabel "Catgut, Catlings and Harp Strings"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Catlings; Harp or Lute Strings, Silvered; Catgut). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
+<id/led/led_catsup/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Catsup"@en ;
+    skos:broader <id/grp/grp_spices_condiments/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_catsup" ;
+    skos:prefLabel "Catsup"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Spices, Aromatics & Condiments; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Catsup). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_07_Coffee_Tea_Cocoa_Spices" .
+
+<id/led/led_chemical_residuum/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Chemical Residuum"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_chemical_residuum" ;
+    skos:prefLabel "Chemical Residuum"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Chemical Residuum). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_china_root/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "China Root"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_china_root" ;
+    skos:prefLabel "China Root"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (China Root). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_chromate_of_lead/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Chromate of Lead"@en ;
+    skos:broader <id/grp/grp_natural_dyestuffs/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_chromate_of_lead" ;
+    skos:prefLabel "Chromate of Lead"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Natural Dyestuffs, Dyewoods & Pigments; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Chromate of Lead). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_53_Dyeing_Tanning_Colouring" .
+
+<id/led/led_citron_and_peel_preserved_in_salt/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Citron and Peel preserved in Salt"@en ;
+    skos:altLabel "Citron preserved with Salt"@en, "Lemons & Oranges Peel of in Salt & Water"@en ;
+    skos:broader <id/grp/grp_fruits_nuts_vegetables/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_citron_and_peel_preserved_in_salt" ;
+    skos:prefLabel "Citron and Peel preserved in Salt"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Fruits, Edible Nuts & Vegetables; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Citron preserved with Salt; Lemons & Oranges Peel of in Salt & Water). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_columbo_root/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Columbo Root"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_columbo_root" ;
+    skos:prefLabel "Columbo Root"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Columbo Root). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_cowhage/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Cowhage"@en ;
+    skos:altLabel "Couhage"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_cowhage" ;
+    skos:prefLabel "Cowhage"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Couhage). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_crayons/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Crayons"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_crayons" ;
+    skos:prefLabel "Crayons"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Crayons). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_crystal/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Crystal"@en ;
+    skos:altLabel "Crystal Cut or Manufactured except Beads"@en, "Crystal, Cut or manufactured"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_crystal" ;
+    skos:prefLabel "Crystal"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Crystal Cut or Manufactured except Beads; Crystal, Cut or manufactured). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_dice/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Dice"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_dice" ;
+    skos:prefLabel "Dice"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Dice). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_dubbing/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Dubbing"@en ;
+    skos:altLabel "Oil, Dubbing"@en ;
+    skos:broader <id/grp/grp_animal_fats_tallow/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_dubbing" ;
+    skos:prefLabel "Dubbing"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Animal Fats, Tallow, Stearine & Lard; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Oil, Dubbing). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_41_Animal_Oils_and_Fats" .
+
+<id/led/led_dye_stuffs_and_substances_for_tanning_unenumerated/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Dye-stuffs and Substances for Tanning, unenumerated"@en ;
+    skos:broader <id/grp/grp_natural_dyestuffs/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_dye_stuffs_and_substances_for_tanning_unenumerated" ;
+    skos:prefLabel "Dye-stuffs and Substances for Tanning, unenumerated"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Natural Dyestuffs, Dyewoods & Pigments; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Dye-stuffs and Substances for Tanning, unenumerated). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_53_Dyeing_Tanning_Colouring" .
+
+<id/led/led_earth_unrated/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Earth, unrated"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_earth_unrated" ;
+    skos:prefLabel "Earth, unrated"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Earth Unrated). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_enamel/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Enamel"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_enamel" ;
+    skos:prefLabel "Enamel"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Enamel). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_essences_not_otherwise_described/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Essences, not otherwise described"@en ;
+    skos:altLabel "Essence not otherwise described"@en, "Essence unenumerated, not being Oil"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_essences_not_otherwise_described" ;
+    skos:prefLabel "Essences, not otherwise described"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Essence unenumerated, not being Oil; Essence not otherwise described). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_extract_of_nux_vomica/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Extract of Nux Vomica"@en ;
+    skos:altLabel "Nux Vomica, Extract of"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_extract_of_nux_vomica" ;
+    skos:prefLabel "Extract of Nux Vomica"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Nux Vomica, Extract of). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_fans/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Fans"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_fans" ;
+    skos:prefLabel "Fans"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Fans). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_fish_minor_kinds/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Fish, minor kinds (Caplin, Eels, Stockfish)"@en ;
+    skos:altLabel "Fish, Caplin"@en ;
+    skos:broader <id/grp/grp_fish_seafood/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_fish_minor_kinds" ;
+    skos:prefLabel "Fish, minor kinds (Caplin, Eels, Stockfish)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Fish & Shellfish; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Fish, Caplin). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fisheries_marine" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_03_Fish_and_Seafood" .
+
+<id/led/led_flint_stones_for_potters/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Flint Stones for Potters"@en ;
+    skos:altLabel "Stones, Flint for Potters"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_flint_stones_for_potters" ;
+    skos:prefLabel "Flint Stones for Potters"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Stones, Flint for Potters). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_furniture_and_fancy_woods_sundry_kinds/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Furniture and Fancy Woods, sundry kinds"@en ;
+    skos:altLabel "Amboyna Wood"@en, "Dye & Hardwoods Amboyna or Kyabooka Wood"@en, "Hardwood, Beef"@en ;
+    skos:broader <id/grp/grp_hewn_round_timber/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_furniture_and_fancy_woods_sundry_kinds" ;
+    skos:prefLabel "Furniture and Fancy Woods, sundry kinds"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Hewn, Round & Cabinet Timber; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Amboyna Wood; Dye & Hardwoods Amboyna or Kyabooka Wood; Hardwood, Beef). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "timber_forestry" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_24_Cork_and_Wood" .
+
+<id/led/led_furriers_waste/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Furriers' Waste"@en ;
+    skos:broader <id/grp/grp_furs_marine_pelts/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_furriers_waste" ;
+    skos:prefLabel "Furriers' Waste"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Furs & Marine Pelts; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Furriers Waste). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" .
+
+<id/led/led_furs_and_skins_minor_kinds/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Furs and Skins, minor kinds (Dog, Goose, Kangaroo, Mole, Wolf)"@en ;
+    skos:altLabel "Furs, Goose"@en, "Furs, Mole"@en, "Furs, Wolf, tawed"@en, "Skins, Dog"@en ;
+    skos:broader <id/grp/grp_furs_marine_pelts/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_furs_and_skins_minor_kinds" ;
+    skos:prefLabel "Furs and Skins, minor kinds (Dog, Goose, Kangaroo, Mole, Wolf)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Furs & Marine Pelts; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Furs, Goose; Skins, Dog; Furs, Mole). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" .
+
+<id/led/led_galls_of_animals/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Galls of Animals"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_galls_of_animals" ;
+    skos:prefLabel "Galls of Animals"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Galls of Animals). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
+<id/led/led_garnets/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Garnets"@en ;
+    skos:altLabel "Garnets cut"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_garnets" ;
+    skos:prefLabel "Garnets"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Garnets cut). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_gauze_of_thread/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Gauze of Thread"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_gauze_of_thread" ;
+    skos:prefLabel "Gauze of Thread"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Gauze of Thread). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .
+
+<id/led/led_gilt_plated_and_silver_wire/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Gilt, Plated and Silver Wire"@en ;
+    skos:altLabel "Plated & Gilt Wire"@en, "Silver Wire"@en ;
+    skos:broader <id/grp/grp_metal_machinery_hardware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_gilt_plated_and_silver_wire" ;
+    skos:prefLabel "Gilt, Plated and Silver Wire"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Metalwares, Hardware, Machinery, Electrical & Vehicles; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Plated & Gilt Wire; Silver Wire). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_69_7_Metalwares_and_Machinery" .
+
+<id/led/led_globes/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Globes"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_globes" ;
+    skos:prefLabel "Globes"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Globes). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_greaves_for_dogs/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Greaves for Dogs"@en ;
+    skos:broader <id/grp/grp_animal_fats_tallow/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_greaves_for_dogs" ;
+    skos:prefLabel "Greaves for Dogs"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Animal Fats, Tallow, Stearine & Lard; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Greaves for Dogs). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_41_Animal_Oils_and_Fats" .
+
+<id/led/led_haberdashery/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Haberdashery"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_haberdashery" ;
+    skos:prefLabel "Haberdashery"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Haberdashery). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .
+
+<id/led/led_hair_powder_and_tooth_powder/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Hair Powder and Tooth Powder"@en ;
+    skos:altLabel "Hair Powder"@en, "Hair powder, not perfumed"@en, "Tooth Powder"@en ;
+    skos:broader <id/grp/grp_waxes_soap_candles/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_hair_powder_and_tooth_powder" ;
+    skos:prefLabel "Hair Powder and Tooth Powder"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Waxes, Soap & Candles; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Hair powder, not perfumed; Hair Powder; Tooth Powder). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_55_Oils_Perfumes_Cleansing" .
+
+<id/led/led_hares_and_musquash_wool/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Hares' and Musquash Wool"@en ;
+    skos:altLabel "Wool, Hares"@en, "Wool, Musquash"@en ;
+    skos:broader <id/grp/grp_animal_fibres/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_hares_and_musquash_wool" ;
+    skos:prefLabel "Hares' and Musquash Wool"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Wool, Silk & Animal Hair; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Wool, Hares; Wool, Musquash). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" .
+
+<id/led/led_heath_for_brushes/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Heath for Brushes"@en ;
+    skos:broader <id/grp/grp_bast_plant_fibres/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_heath_for_brushes" ;
+    skos:prefLabel "Heath for Brushes"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Plant & Bast Fibres (Cotton, Flax, Hemp, Jute); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Heath for Brushes). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" .
+
+<id/led/led_hog_skins_tanned/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Hog Skins, Tanned"@en ;
+    skos:altLabel "Skins, Hog, tanned"@en ;
+    skos:broader <id/grp/grp_tanned_leather/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_hog_skins_tanned" ;
+    skos:prefLabel "Hog Skins, Tanned"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Tanned & Dressed Leather; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Skins, Hog, tanned). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_61_Leather_and_Dressed_Furskins" .
+
+<id/led/led_hones/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Hones"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_hones" ;
+    skos:prefLabel "Hones"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Hones). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_iron_liquor_and_printing_liquor/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Iron Liquor and Printing Liquor"@en ;
+    skos:altLabel "Iron Liquor"@en, "Printing liquor"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_iron_liquor_and_printing_liquor" ;
+    skos:prefLabel "Iron Liquor and Printing Liquor"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Iron Liquor; Printing liquor). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_jet/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Jet"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_jet" ;
+    skos:prefLabel "Jet"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Jet). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_juice_of_lemons_limes_or_oranges/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Juice of Lemons, Limes or Oranges"@en ;
+    skos:broader <id/grp/grp_fruits_nuts_vegetables/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_juice_of_lemons_limes_or_oranges" ;
+    skos:prefLabel "Juice of Lemons, Limes or Oranges"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Fruits, Edible Nuts & Vegetables; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Juice of Lemons, Limes, or Oranges). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_lapis_lazuli/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Lapis Lazuli"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_lapis_lazuli" ;
+    skos:prefLabel "Lapis Lazuli"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Lapis Lazuli). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_lucifers_of_wood/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Lucifers of Wood"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_lucifers_of_wood" ;
+    skos:prefLabel "Lucifers of Wood"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Lucifers of Wood). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_mangoes/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Mangoes"@en ;
+    skos:broader <id/grp/grp_fruits_nuts_vegetables/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_mangoes" ;
+    skos:prefLabel "Mangoes"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Fruits, Edible Nuts & Vegetables; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Mangoes). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_marrow/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Marrow"@en ;
+    skos:broader <id/grp/grp_animal_fats_tallow/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_marrow" ;
+    skos:prefLabel "Marrow"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Animal Fats, Tallow, Stearine & Lard; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Marrow). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_41_Animal_Oils_and_Fats" .
+
+<id/led/led_medals/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Medals"@en ;
+    skos:altLabel "Medals of any Sort"@en, "Medals, not of gold & silver"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_medals" ;
+    skos:prefLabel "Medals"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Medals of any Sort; Medals, not of gold & silver; Medals). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_medicinal_barks_sundry_kinds/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Medicinal Barks, sundry kinds (Cortex)"@en ;
+    skos:altLabel "Cortex Elutheria"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_medicinal_barks_sundry_kinds" ;
+    skos:prefLabel "Medicinal Barks, sundry kinds (Cortex)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Cortex Elutheria). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_medicinal_roots_sundry_kinds/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Medicinal Roots, sundry kinds (Radix)"@en ;
+    skos:altLabel "Radix Eringii"@en, "Radix Rhataniae"@en, "Radix, Enula Campana"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_medicinal_roots_sundry_kinds" ;
+    skos:prefLabel "Medicinal Roots, sundry kinds (Radix)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Radix, Enula Campana; Radix Rhataniae; Radix Eringii). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_medlars_and_quinces/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Medlars and Quinces"@en ;
+    skos:altLabel "Medlars"@en ;
+    skos:broader <id/grp/grp_fruits_nuts_vegetables/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_medlars_and_quinces" ;
+    skos:prefLabel "Medlars and Quinces"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Fruits, Edible Nuts & Vegetables; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Medlars). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_melting_pots_and_pots_of_stone/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Melting Pots and Pots of Stone"@en ;
+    skos:altLabel "Pots Melting"@en, "Pots of Stone"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_melting_pots_and_pots_of_stone" ;
+    skos:prefLabel "Melting Pots and Pots of Stone"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Pots Melting; Pots of Stone). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_mercury_prepared/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Mercury, Prepared"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_mercury_prepared" ;
+    skos:prefLabel "Mercury, Prepared"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Mercury Prepared). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_millinery/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Millinery"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_millinery" ;
+    skos:prefLabel "Millinery"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Millinery). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .
+
+<id/led/led_models_of_cork_or_wood/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Models of Cork or Wood"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_models_of_cork_or_wood" ;
+    skos:prefLabel "Models of Cork or Wood"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Models of Cork or Wood). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_morels/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Morels"@en ;
+    skos:broader <id/grp/grp_fruits_nuts_vegetables/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_morels" ;
+    skos:prefLabel "Morels"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Fruits, Edible Nuts & Vegetables; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Morels). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_moss/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Moss"@en ;
+    skos:altLabel "Moss not otherwise described"@en ;
+    skos:broader <id/grp/grp_bast_plant_fibres/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_moss" ;
+    skos:prefLabel "Moss"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Plant & Bast Fibres (Cotton, Flax, Hemp, Jute); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Moss not otherwise described). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" .
+
+<id/led/led_mother_of_pearl_manufactured/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Mother of Pearl, Manufactured"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_mother_of_pearl_manufactured" ;
+    skos:prefLabel "Mother of Pearl, Manufactured"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Mother of Pearl manufactured). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_muriate_prussiate_and_sulphate_of_potash/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Muriate, Prussiate and Sulphate of Potash"@en ;
+    skos:altLabel "Muriate of Pot Ash"@en, "Prussiate of Pot Ash"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_muriate_prussiate_and_sulphate_of_potash" ;
+    skos:prefLabel "Muriate, Prussiate and Sulphate of Potash"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Muriate of Pot Ash; Prussiate of Pot Ash). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_oil_of_bay/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Oil of Bay"@en ;
+    skos:altLabel "Oil Bay"@en, "Oil, Chemical & perfumed Bay"@en ;
+    skos:broader <id/grp/grp_vegetable_oils/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_oil_of_bay" ;
+    skos:prefLabel "Oil of Bay"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Vegetable & Nut Oils (Palm, Olive, Coconut, Linseed); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Oil Bay; Oil, Chemical & perfumed Bay). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_42_Fixed_Vegetable_Fats_and_Oils" .
+
+<id/led/led_orange_flower_water/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Orange Flower Water"@en ;
+    skos:altLabel "Orangeflower Water"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_orange_flower_water" ;
+    skos:prefLabel "Orange Flower Water"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Orange Flower Water; Orangeflower Water). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_origanum/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Origanum"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_origanum" ;
+    skos:prefLabel "Origanum"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Origanum). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_orrice_root/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Orrice Root"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_orrice_root" ;
+    skos:prefLabel "Orrice Root"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Orrice Root). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_palmetto_thatch/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Palmetto Thatch"@en ;
+    skos:broader <id/grp/grp_bast_plant_fibres/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_palmetto_thatch" ;
+    skos:prefLabel "Palmetto Thatch"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Plant & Bast Fibres (Cotton, Flax, Hemp, Jute); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Palmetto Thatch). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" .
+
+<id/led/led_parchment/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Parchment"@en ;
+    skos:broader <id/grp/grp_tanned_leather/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_parchment" ;
+    skos:prefLabel "Parchment"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Tanned & Dressed Leather; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Parchment). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_61_Leather_and_Dressed_Furskins" .
+
+<id/led/led_pearl_barley/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Pearl Barley"@en ;
+    skos:altLabel "Barley Pearled"@en ;
+    skos:broader <id/grp/grp_cereals_grains/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_pearl_barley" ;
+    skos:prefLabel "Pearl Barley"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Cereals, Grains, Flour & Meal; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Barley Pearled). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_grain" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" .
+
+<id/led/led_peel_of_oranges_and_lemons/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Peel of Oranges and Lemons"@en ;
+    skos:altLabel "Lemons & Orange peel of, Orange peel"@en, "Oranges and Lemons, Peel of, Lemon Peel"@en ;
+    skos:broader <id/grp/grp_fruits_nuts_vegetables/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_peel_of_oranges_and_lemons" ;
+    skos:prefLabel "Peel of Oranges and Lemons"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Fruits, Edible Nuts & Vegetables; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Oranges and Lemons, Peel of, Lemon Peel; Lemons & Orange peel of, Orange peel). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_pencils/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Pencils"@en ;
+    skos:altLabel "Pencils not Slate"@en, "Pencils, Not of Slate"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_pencils" ;
+    skos:prefLabel "Pencils"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Pencils, Not of Slate; Pencils not Slate). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_pomatum/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Pomatum"@en ;
+    skos:broader <id/grp/grp_waxes_soap_candles/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_pomatum" ;
+    skos:prefLabel "Pomatum"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Waxes, Soap & Candles; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Pomatum). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_55_Oils_Perfumes_Cleansing" .
+
+<id/led/led_pomegranate_peel/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Pomegranate Peel"@en ;
+    skos:altLabel "Pomegranate peels"@en, "Pomegranates, peels of"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_pomegranate_peel" ;
+    skos:prefLabel "Pomegranate Peel"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Pomegranates, peels of; Pomegranate peels). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_provisions_not_otherwise_described/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Provisions, not otherwise described"@en ;
+    skos:altLabel "Provisions"@en ;
+    skos:broader <id/grp/grp_meats_provisions/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_provisions_not_otherwise_described" ;
+    skos:prefLabel "Provisions, not otherwise described"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Meats & Cured Provisions; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Provisions). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_animal" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_01_Meat_and_Preparations" .
+
+<id/led/led_reed_canes/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Reed Canes"@en ;
+    skos:altLabel "Canes Reed"@en ;
+    skos:broader <id/grp/grp_bast_plant_fibres/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_reed_canes" ;
+    skos:prefLabel "Reed Canes"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Plant & Bast Fibres (Cotton, Flax, Hemp, Jute); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Canes Reed). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" .
+
+<id/led/led_regulus_of_antimony/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Regulus of Antimony"@en ;
+    skos:altLabel "Antimony Regulus of"@en ;
+    skos:broader <id/grp/grp_metals_semi_finished/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_regulus_of_antimony" ;
+    skos:prefLabel "Regulus of Antimony"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Smelted & Semi-Finished Metals (Pig/Bar Iron, Copper, Tin, Lead); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Antimony Regulus of). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_67_68_Metals" .
+
+<id/led/led_rennet_and_calves_velves/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Rennet and Calves' Velves"@en ;
+    skos:altLabel "Calves Velves"@en, "Rennett"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_rennet_and_calves_velves" ;
+    skos:prefLabel "Rennet and Calves' Velves"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Calves Velves; Rennett). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
+<id/led/led_rose_leaves/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Rose Leaves"@en ;
+    skos:altLabel "Leaves of Roses"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_rose_leaves" ;
+    skos:prefLabel "Rose Leaves"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Leaves of Roses). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_rushes/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Rushes"@en ;
+    skos:altLabel "Bullrushes"@en, "Bulrushes"@en, "Polishing rushes"@en ;
+    skos:broader <id/grp/grp_bast_plant_fibres/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_rushes" ;
+    skos:prefLabel "Rushes"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Plant & Bast Fibres (Cotton, Flax, Hemp, Jute); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Bullrushes; Bulrushes; Polishing rushes). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" .
+
+<id/led/led_sal_limonum/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Sal Limonum"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_sal_limonum" ;
+    skos:prefLabel "Sal Limonum"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Sal Limonum). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_sal_nixon/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Sal Nixon"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_sal_nixon" ;
+    skos:prefLabel "Sal Nixon"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Sal Nixon). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_salop/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Salop"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_salop" ;
+    skos:prefLabel "Salop"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Salop). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_salts_not_otherwise_described/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Salts, not otherwise described"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_salts_not_otherwise_described" ;
+    skos:prefLabel "Salts, not otherwise described"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Salts, not otherwise described). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_saunders_white_or_yellow/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Saunders, White or Yellow (Sandalwood)"@en ;
+    skos:altLabel "Dye and Hardwoods, Saunders White or Yellow"@en ;
+    skos:broader <id/grp/grp_hewn_round_timber/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_saunders_white_or_yellow" ;
+    skos:prefLabel "Saunders, White or Yellow (Sandalwood)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Hewn, Round & Cabinet Timber; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Dye and Hardwoods, Saunders White or Yellow). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "timber_forestry" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_24_Cork_and_Wood" .
+
+<id/led/led_scoops_of_wood/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Scoops of Wood"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_scoops_of_wood" ;
+    skos:prefLabel "Scoops of Wood"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Scoops of Wood). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_sealing_wax/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Sealing Wax"@en ;
+    skos:altLabel "Wax Sealing"@en ;
+    skos:broader <id/grp/grp_waxes_soap_candles/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_sealing_wax" ;
+    skos:prefLabel "Sealing Wax"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Waxes, Soap & Candles; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Wax Sealing; Sealing Wax). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_55_Oils_Perfumes_Cleansing" .
+
+<id/led/led_shawls/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Shawls"@en ;
+    skos:altLabel "Shawls & manufactures (East India)"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_shawls" ;
+    skos:prefLabel "Shawls"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Shawls & manufactures (East India)). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .
+
+<id/led/led_shruff/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Shruff (old brass)"@en ;
+    skos:altLabel "Shruff"@en ;
+    skos:broader <id/grp/grp_metals_semi_finished/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_shruff" ;
+    skos:prefLabel "Shruff (old brass)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Smelted & Semi-Finished Metals (Pig/Bar Iron, Copper, Tin, Lead); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Shruff). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_67_68_Metals" .
+
+<id/led/led_silkworm_gut/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Silkworm Gut"@en ;
+    skos:altLabel "Silk Worm Gut"@en ;
+    skos:broader <id/grp/grp_animal_fibres/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_silkworm_gut" ;
+    skos:prefLabel "Silkworm Gut"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Wool, Silk & Animal Hair; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Silk Worm Gut; Silkworm Gut). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" .
+
+<id/led/led_silversmiths_sand_and_sweepings/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Silversmiths' Sand and Sweepings"@en ;
+    skos:altLabel "Silversmiths Sand"@en ;
+    skos:broader <id/grp/grp_metallic_ores/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_silversmiths_sand_and_sweepings" ;
+    skos:prefLabel "Silversmiths' Sand and Sweepings"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Metallic Ores & Concentrates; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Silversmiths Sand). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_28_Metalliferous_Ores" .
+
+<id/led/led_singing_birds/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Singing Birds"@en ;
+    skos:altLabel "Birds Singing"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_singing_birds" ;
+    skos:prefLabel "Singing Birds"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Birds Singing). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_skins_and_furs_of_leopard_tiger_lion_and_panther/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Skins and Furs of Leopard, Tiger, Lion and Panther"@en ;
+    skos:altLabel "Furs, Leopard"@en, "Skins Furs Pelts And Tails, Leopard Undressed"@en, "Skins undressed, Tiger"@en, "Skins, Furs, Pelts, and Tails, Tiger"@en, "Skins, undressed, Leopard"@en ;
+    skos:broader <id/grp/grp_furs_marine_pelts/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_skins_and_furs_of_leopard_tiger_lion_and_panther" ;
+    skos:prefLabel "Skins and Furs of Leopard, Tiger, Lion and Panther"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Furs & Marine Pelts; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Skins Furs Pelts And Tails, Leopard Undressed; Skins, Furs, Pelts, and Tails, Tiger; Furs, Leopard). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" .
+
+<id/led/led_slates_in_frames/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Slates in Frames"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_slates_in_frames" ;
+    skos:prefLabel "Slates in Frames"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Slates in frames). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_soapers_salts_and_waste/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Soapers' Salts and Waste"@en ;
+    skos:altLabel "Salts, Soapers"@en, "Soapers Waste"@en ;
+    skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_soapers_salts_and_waste" ;
+    skos:prefLabel "Soapers' Salts and Waste"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Alkalis, Potash, Nitrates & Industrial Chemicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Salts, Soapers; Soapers Waste). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
+
+<id/led/led_spa_ware/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Spa Ware"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_spa_ware" ;
+    skos:prefLabel "Spa Ware"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Spa Ware). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_spectacle_glass/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Spectacle Glass"@en ;
+    skos:altLabel "Glass, Spectacles for Exportation"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_spectacle_glass" ;
+    skos:prefLabel "Spectacle Glass"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Glass, Spectacles for Exportation). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_spoons_of_horn_or_lead/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Spoons of Horn or Lead"@en ;
+    skos:altLabel "Spoons, Horn"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_spoons_of_horn_or_lead" ;
+    skos:prefLabel "Spoons of Horn or Lead"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Spoons, Horn). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_statues_busts_and_figures/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Statues, Busts and Figures"@en ;
+    skos:altLabel "Statues"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_statues_busts_and_figures" ;
+    skos:prefLabel "Statues, Busts and Figures"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Statues). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_stavesacre/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Stavesacre"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_stavesacre" ;
+    skos:prefLabel "Stavesacre"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Stavesacre). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_stones_sundry_kinds/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Stones, sundry kinds"@en ;
+    skos:altLabel "Stone not otherwise described"@en, "Stones Rag"@en, "Stones not otherwise described"@en, "Stones, Curb Stone"@en, "Stones, Grave not marble"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_stones_sundry_kinds" ;
+    skos:prefLabel "Stones, sundry kinds"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Stones, Grave not marble; Stones, Curb Stone; Stones not otherwise described). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_straw_and_grass_for_platting/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Straw and Grass for Platting"@en ;
+    skos:broader <id/grp/grp_bast_plant_fibres/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_straw_and_grass_for_platting" ;
+    skos:prefLabel "Straw and Grass for Platting"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Plant & Bast Fibres (Cotton, Flax, Hemp, Jute); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Straw & Grass for platting). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" .
+
+<id/led/led_sugar_scrapings_and_sweepings/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Sugar Scrapings and Sweepings"@en ;
+    skos:broader <id/grp/grp_sugars_sweeteners/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_sugar_scrapings_and_sweepings" ;
+    skos:prefLabel "Sugar Scrapings and Sweepings"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Sugars, Molasses & Sweeteners; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Sugar Scrapings & Sweepings). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_06_Sugars_and_Honey" .
+
+<id/led/led_sulphur_impressions/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Sulphur Impressions"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_sulphur_impressions" ;
+    skos:prefLabel "Sulphur Impressions"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Sulphur Impressions). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_tanners_waste/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Tanners' Waste"@en ;
+    skos:broader <id/grp/grp_vegetable_tannins/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_tanners_waste" ;
+    skos:prefLabel "Tanners' Waste"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Vegetable Tanning Materials (Bark, Valonia, Cutch, Sumach); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Tanners Waste). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
+<id/led/led_tapes_and_tapestry/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Tapes and Tapestry"@en ;
+    skos:altLabel "Tapes"@en, "Tapestry (not Silk)"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_tapes_and_tapestry" ;
+    skos:prefLabel "Tapes and Tapestry"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Tapes; Tapestry (not Silk)). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .
+
+<id/led/led_tarras/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Tarras"@en ;
+    skos:broader <id/grp/grp_industrial_minerals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_tarras" ;
+    skos:prefLabel "Tarras"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Salt, Graphite, Clay, Stone & Building Minerals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Tarras). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_thread/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Thread"@en ;
+    skos:altLabel "Thread Bruges"@en ;
+    skos:broader <id/grp/grp_yarns_cordage/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_thread" ;
+    skos:prefLabel "Thread"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Yarns, Cordage, Rope & Twine; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Thread Bruges; Thread). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_Textile_Yarn_and_Fabrics" .
+
+<id/led/led_thread_lace/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Thread Lace"@en ;
+    skos:altLabel "Lace, Thread"@en, "Lace, Thread 10s. to 15s. per Yard"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_thread_lace" ;
+    skos:prefLabel "Thread Lace"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Lace, Thread; Lace, Thread 10s. to 15s. per Yard). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .
+
+<id/led/led_ticks_and_ticking/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Ticks and Ticking"@en ;
+    skos:altLabel "Ticking"@en ;
+    skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_ticks_and_ticking" ;
+    skos:prefLabel "Ticks and Ticking"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Woven Textiles, Apparel & Footwear; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Ticks & Ticking; Ticking). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" .
+
+<id/led/led_tinfoil/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Tinfoil"@en ;
+    skos:broader <id/grp/grp_metals_semi_finished/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_tinfoil" ;
+    skos:prefLabel "Tinfoil"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Smelted & Semi-Finished Metals (Pig/Bar Iron, Copper, Tin, Lead); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Tinfoil). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "minerals_metals_energy" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_67_68_Metals" .
+
+<id/led/led_tobacco_manufactured_and_segars/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Tobacco, Manufactured, and Segars"@en ;
+    skos:altLabel "Tobacco Manufactured or Segars"@en ;
+    skos:broader <id/grp/grp_tobacco/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_tobacco_manufactured_and_segars" ;
+    skos:prefLabel "Tobacco, Manufactured, and Segars"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Tobacco, Cigars & Snuff; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Tobacco Manufactured and Segars; Tobacco Manufactured or Segars). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_12_Tobacco" .
+
+<id/led/led_tornsal/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Tornsal (turnsole)"@en ;
+    skos:altLabel "Tornsal"@en ;
+    skos:broader <id/grp/grp_natural_dyestuffs/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_tornsal" ;
+    skos:prefLabel "Tornsal (turnsole)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Natural Dyestuffs, Dyewoods & Pigments; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Tornsal). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_53_Dyeing_Tanning_Colouring" .
+
+<id/led/led_turnery/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Turnery"@en ;
+    skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_turnery" ;
+    skos:prefLabel "Turnery"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Paper, Books, Glass, Ceramics, Woodwares & Sundries; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Turnery). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_ufers/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Ufers"@en ;
+    skos:altLabel "Timber, Ufers under 5 inches Sqr. & above 24 feet long"@en ;
+    skos:broader <id/grp/grp_cooperage_ship_timber/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_ufers" ;
+    skos:prefLabel "Ufers"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Cooperage & Naval Timber (Staves, Masts, Spars); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Timber, Ufers under 5 inches Sqr. & above 24 feet long). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "timber_forestry" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_63_Cork_and_Wood_Manufactures" .
+
+<id/led/led_vellum/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Vellum"@en ;
+    skos:broader <id/grp/grp_tanned_leather/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_vellum" ;
+    skos:prefLabel "Vellum"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Tanned & Dressed Leather; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Vellum). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_61_Leather_and_Dressed_Furskins" .
+
+<id/led/led_verjuice/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Verjuice"@en ;
+    skos:broader <id/grp/grp_spices_condiments/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_verjuice" ;
+    skos:prefLabel "Verjuice"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Spices, Aromatics & Condiments; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Verjuice). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_07_Coffee_Tea_Cocoa_Spices" .
+
+<id/led/led_wafers/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Wafers"@en ;
+    skos:broader <id/grp/grp_cereals_grains/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_wafers" ;
+    skos:prefLabel "Wafers"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Cereals, Grains, Flour & Meal; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Wafers). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "food_grain" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" .
+
+<id/led/led_wastewood_billetwood_or_brushwood_for_stowage/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Wastewood, Billetwood or Brushwood for Stowage"@en ;
+    skos:altLabel "Wood and Timber, Wastewood Billet Wood or Brush Wood, for stowage"@en, "Wood and Timber, Wastewood Billetwood or Brushwood used for the purpose of Stowage"@en ;
+    skos:broader <id/grp/grp_wood_pulp_fuel/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_wastewood_billetwood_or_brushwood_for_stowage" ;
+    skos:prefLabel "Wastewood, Billetwood or Brushwood for Stowage"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Wood Pulp, Firewood, Charcoal & Cork; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Wood and Timber, Wastewood Billetwood or Brushwood used for the purpose of Stowage; Wood and Timber, Wastewood Billet Wood or Brush Wood, for stowage). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "timber_forestry" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_25_Pulp_and_Waste_Paper" .
+
+<id/led/led_yarn_not_otherwise_described/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Yarn, not otherwise described"@en ;
+    skos:broader <id/grp/grp_yarns_cordage/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_yarn_not_otherwise_described" ;
+    skos:prefLabel "Yarn, not otherwise described"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Yarns, Cordage, Rope & Twine; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Yarn Not otherwise described). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_65_Textile_Yarn_and_Fabrics" .
+
+<id/led/led_zedoaria/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Zedoaria"@en ;
+    skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_zedoaria" ;
+    skos:prefLabel "Zedoaria"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Drugs, Alkaloids & Medicinal Botanicals; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Zedoaria). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/scheme/#resource> dcterms:created "2026-12-06"^^<http://www.w3.org/2001/XMLSchema#date> ;
     dcterms:creator "Dr. Jim Clifford & HGIS Lab, University of Saskatchewan"@en ;
     dcterms:description "Four-tier historical archival SKOS vocabulary and thesaurus (9 Macro-Sectors -> 44 Commodity Groups -> Canonical Substance Groups -> 2,066 persistent verbatim British & Canadian customs headings, dual-typed as skos:Concept and crm:E55_Type for LINCS/CIDOC CRM interoperability) enriched with definitions, scopeNotes, synonyms, cross-stage material chains, and verified Linnaean source taxa mined from six 19th-century commercial dictionaries (Simmonds 1892/1854, Mortimer 1823, McCulloch 1880, Watt 1908, Ure) and linked via reversible multi-anchor SKOS mappings to Wikidata (2026-11-09), FAO AGROVOC, ZBW STW Economics, Getty AAT, Catalogue of Life, SITC Rev. 4, and Theodoridis (2018)."@en ;
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
     dcterms:title "Open Empire Layer-1 Human-Transcribed Trade Commodities SKOS Vocabulary (LINCS / CIDOC CRM E55_Type Compatible)"@en ;
     a skos:ConceptScheme ;
     rdfs:label "Open Empire Layer-1 Human-Transcribed Trade Commodities SKOS Vocabulary (LINCS / CIDOC CRM E55_Type Compatible)"@en ;
-    owl:versionInfo "7.0" ;
+    owl:versionInfo "7.1" ;
     skos:hasTopConcept <id/sec/sec_botanicals_dyes_chemicals/#concept>, <id/sec/sec_fibres_textiles/#concept>, <id/sec/sec_food_and_drink/#concept>, <id/sec/sec_forestry_timber/#concept>, <id/sec/sec_hides_skins_tanning/#concept>, <id/sec/sec_livestock_fodder/#concept>, <id/sec/sec_minerals_metals_manufactures/#concept>, <id/sec/sec_oils_fats_waxes/#concept>, <id/sec/sec_unclassified_residuals/#concept> .
 
 <id/sec/sec_botanicals_dyes_chemicals/#concept> a crm:E55_Type, skos:Concept ;

@@ -259,6 +259,44 @@ def load_registry():
     return reg
 
 
+def load_vocabulary_labels(reg):
+    """Labels of every concept a ledger heading may be mapped to: the customs registry, the document-attested
+    tier and the ledger-attested tier (concepts minted from ledger headings)."""
+    import json
+    labels = dict(reg)
+    for name in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl"):
+        path = GROUND / name
+        if path.exists():
+            with open(path, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.strip():
+                        c = json.loads(line)
+                        labels[c["concept_id"]] = c["skos_prefLabel"]
+    return labels
+
+
+def load_class_prefixes(reg):
+    """curated_cust4_class_prefixes.tsv: prefix_key, concept_id, concept_label (guard), rationale.
+    A ledger line 'Tea, Bohea' that nothing else maps is a kind of the class concept named for 'tea'."""
+    path = OUT / "curated_cust4_class_prefixes.tsv"
+    out, problems = {}, []
+    if not path.exists():
+        return out
+    for i, r in enumerate(read_tsv(path), 2):
+        k = r["prefix_key"].strip()
+        if not k or k != norm_key(k) or k in out:
+            problems.append(f"line {i}: prefix_key {k!r} is empty, not normalised or repeated")
+        if reg.get(r["concept_id"]) != r["concept_label"]:
+            problems.append(f"line {i}: label guard {r['concept_label']!r} != registry {reg.get(r['concept_id'])!r}")
+        if not r["rationale"].strip():
+            problems.append(f"line {i}: no rationale")
+        r["_line"], r["_used"] = i, 0
+        out[k] = r
+    if problems:
+        raise SystemExit("curated_cust4_class_prefixes.tsv:\n  " + "\n  ".join(problems))
+    return out
+
+
 def load_crosswalk(reg):
     """curated_cust4_heading_crosswalk.tsv: match_type, heading_key, heading_example, action, relation,
     concept_id, concept_label (guard), rationale.
@@ -437,7 +475,9 @@ def main():
     reg_by_loose = defaultdict(set)
     for cid, lab in reg.items():
         reg_by_loose[loose_key(lab)].add(cid)
-    xw_keys, xw_patterns = load_crosswalk(reg)
+    labels = load_vocabulary_labels(reg)
+    xw_keys, xw_patterns = load_crosswalk(labels)
+    class_prefixes = load_class_prefixes(reg)
     forms = load_gazetteer_forms()
     hand = load_hand_transcription()
 
@@ -525,11 +565,22 @@ def main():
                 cid = reg_by_key.get(norm_key(hname))
                 if cid:
                     return cid, "hand_transcription_figures", "as_hand_transcribed"
+        # "Tea, Bohea": a line under a class heading, with no concept of its own, is a kind of the class concept
+        head = re.split(r"\s*(?:,|—|–|:|\s-\s)\s*", core, maxsplit=1)
+        if len(head) == 2 and head[1].strip():
+            p = class_prefixes.get(norm_key(head[0]))
+            if p:
+                p["_used"] += 1
+                return p["concept_id"], "rule_class_prefix", "narrower"
         return "", "unmapped", ""
 
     for info in heading_info.values():
         info["concept_id"], info["basis"], info["relation"] = map_heading(info)
 
+    stale_prefixes = [r for r in class_prefixes.values() if not r["_used"]]
+    if stale_prefixes and not os.environ.get("OE_LENIENT_FIXES"):
+        raise SystemExit("curated_cust4_class_prefixes.tsv: prefixes that match no ledger heading (stale?): "
+                         + "; ".join(f"line {r['_line']} {r['prefix_key']!r}" for r in stale_prefixes[:20]))
     unused = [r for r in list(xw_keys.values()) + xw_patterns if not r["_used"]]
     if unused:
         msg = ("curated_cust4_heading_crosswalk.tsv: rows that match no ledger heading (stale?): "
@@ -563,7 +614,7 @@ def main():
         else:
             common.update({"heading_full": info["full"], "heading_core": info["core"],
                            "status_qualifiers": ";".join(info["quals"]), "concept_id": info["concept_id"],
-                           "concept_label": reg.get(info["concept_id"], ""), "mapping_basis": info["basis"],
+                           "concept_label": labels.get(info["concept_id"], ""), "mapping_basis": info["basis"],
                            "mapping_relation": info["relation"]})
             # The 1890s ledgers enter each country's goods in two parts, free of duty and liable to duty.
             section = (r.get("duty_section") or "").strip().replace("_", " ")
@@ -680,7 +731,7 @@ def main():
         hrows.append({"ledger_rows": n, "commodity_group_as_printed": hk[0], "commodity_as_printed": hk[1],
                       "heading_core": i["core"], "heading_key": i["key"],
                       "status_qualifiers": ";".join(i["quals"]), "concept_id": i["concept_id"],
-                      "concept_label": reg.get(i["concept_id"], ""), "mapping_basis": i["basis"],
+                      "concept_label": labels.get(i["concept_id"], ""), "mapping_basis": i["basis"],
                       "mapping_relation": i["relation"], "first_seen": heading_first[hk]})
     hrows.sort(key=lambda x: (x["heading_key"], x["commodity_group_as_printed"], x["commodity_as_printed"]))
     with open(OUT / "cust4_headings.tsv", "w", encoding="utf-8", newline="") as fh:
@@ -820,7 +871,7 @@ def main():
             "## How headings reached a concept\n", "| Basis | Headings | Ledger lines | Share of lines |",
             "|---|---|---|---|"]
     order = ["curated_crosswalk", "exact_heading", "rule_class_word_dropped", "rule_same_words_reordered",
-             "gazetteer_form", "hand_transcription_figures", "not_commodity", "new_concept_needed", "unmapped"]
+             "gazetteer_form", "hand_transcription_figures", "rule_class_prefix", "not_commodity", "new_concept_needed", "unmapped"]
     for b in order:
         if basis_names[b]:
             rep.append(f"| {b} | {basis_names[b]:,} | {basis_rows[b]:,} | {100 * basis_rows[b] / n_lines:.1f}% |")
