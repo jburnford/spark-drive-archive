@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
-"""Extract every port described in Urquhart's Dues and Charges on Shipping (14th edition, 1910).
+"""Extract every port described in an edition of Urquhart's Dues and Charges on Shipping.
 
-Source: G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed. (London: George
-Philip & Son, 1910), Internet Archive item dueschargesonshi00urqurich. Public domain. The book covers foreign
-and colonial ports only; ports of the United Kingdom are not in it.
+Editions ($OE_URQUHART_EDITION, default 1910):
+  1910  G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed. (London: George
+        Philip & Son, 1910), Internet Archive item dueschargesonshi00urqurich.
+  1869  G. D. Urquhart, Dues and Charges on Shipping in Foreign Ports (London: George Philip and Son, 1869), the
+        first edition; Internet Archive item duesandchargeso00urqugoog (Oxford copy, scanned by Google).
+Both are public domain. The book covers foreign (and, by 1910, colonial) ports only; ports of the United
+Kingdom are not in it.
 
 Input: $OE_URQUHART_PAGES, a directory of p0001.txt ... files, one per page of the scan: a machine
 transcription of the page images (Gemini, December 2026), not checked by hand. Run by hand.
+
+The 1869 edition has no running heads, so a port's country comes only from the chapter headings the index
+lists; its scan lacks some leaves, so printed page numbers are read with a drifting offset; and it prints
+positions as "lat. 51·2·9 N.", read as degrees, minutes and seconds.
 
 The book's own index does three jobs here: its entries in capitals give the countries and the page each
 begins on; its other entries say which headings in the body are ports; and "A, or B" entries give each
 port's other names.
 
 Output, all under ports/:
-  urquhart_1910_ports.tsv          one row per port heading, the fields most often wanted
-  urquhart_1910_ports.jsonl        the same ports with everything the book prints about each: the opening
+  urquhart_<edition>_ports.tsv     one row per port heading, the fields most often wanted
+  urquhart_<edition>_ports.jsonl   the same ports with everything the book prints about each: the opening
                                    description and every side heading (Accommodation, Pilotage, Port Charges,
                                    Pro Forma Charges ...) with its text, in the order printed
-  urquhart_1910_index_names.tsv    every name in the book's index, the page it points to, and the port entry
+  urquhart_<edition>_index_names.tsv  every name in the book's index, the page it points to, and the port entry
                                    it belongs to: about twice as many names as there are port entries
 
 coord_status: read | suspect (reads cleanly but falls outside its continent) | unparsed (printed, but not
@@ -36,10 +44,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "ports"
 
-PAGE_OFFSET = 52          # page of the scan = printed page + 52, except where the scan repeats or lacks leaves
-FIRST, LAST = 3, 1652     # printed pages of the port descriptions (the appendix starts at 1653)
-PARTS = [(1, "Europe and Mediterranean Sea"), (683, "Africa"), (849, "America"), (1317, "Asia"),
-         (1539, "Australasia")]
+EDITIONS = {
+    "1910": {
+        "offset": 52,          # page of the scan = printed page + 52, except where the scan repeats or lacks leaves
+        "drift": False,
+        "first": 3, "last": 1652,      # printed pages of the port descriptions (the appendix starts at 1653)
+        "parts": [(1, "Europe and Mediterranean Sea"), (683, "Africa"), (849, "America"), (1317, "Asia"),
+                  (1539, "Australasia")],
+        "title": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed. (1910)",
+    },
+    "1869": {
+        "offset": 23,          # at the start; the scan lacks leaves further on, so the offset falls to 13
+        "drift": True,
+        "first": 1, "last": 722,       # publisher's lists follow page 722
+        # the book is not divided into Parts; these are the pages where its chapters pass from one continent to
+        # the next, used only to mark a position far outside its continent as suspect
+        "parts": None,
+        "title": "G. D. Urquhart, Dues and Charges on Shipping in Foreign Ports, 1st ed. (1869)",
+    },
+}
+EDITION = os.environ.get("OE_URQUHART_EDITION", "1910")
+if EDITION not in EDITIONS:
+    sys.exit(f"OE_URQUHART_EDITION must be one of {sorted(EDITIONS)}")
+ED = EDITIONS[EDITION]
+PAGE_OFFSET, FIRST, LAST = ED["offset"], ED["first"], ED["last"]
+PARTS = ED["parts"]
 PART_NAMES = {"europe", "africa", "america", "asia", "australasia", "europe mediterranean sea"}
 # Rough limits per Part (lat_min, lat_max, lon_min, lon_max); a point outside them is marked suspect.
 LIMITS = {"Europe and Mediterranean Sea": (25, 82, -75, 62), "Africa": (-48, 38, -30, 75),
@@ -49,12 +78,14 @@ HEADING = re.compile(r"^([A-ZÀ-ÞŒ][A-Za-zÀ-ÿŒœ0-9 .,'’\-()&]{2,70}?)[.,
 SEE = re.compile(r"^\(?\s*See\s+(.+?)(?:,?\s*p(?:age|p)?\.?\s*(\d+))?[.)\s]*$", re.I)
 COORD = re.compile(r"\blat[.,]*\s*(\d.{0,15}?)\s*([NSEW])\b[.,]*\s*,?\s*(?:and\s+)?long[.,]*\s*(\d.{0,15}?)\s*([EW])\b", re.S)
 CLEAN = re.compile(r"^(\d{1,3})\s?°\s?(?:(\d{1,2})\s?['’′]?)?\s?(?:(\d{1,2})\s?[\"”″])?$")
+DOTTED = re.compile(r"^(\d{1,3})\s?[·•.]\s?(\d{1,2})(?:\s?[·•.]\s?(\d{1,2}))?\.?$")    # 1869: "51·2·9"
 LABEL = re.compile(r"^([A-Z][A-Za-z'’]+(?: (?:[A-Za-z'’]+|&)){0,4})\s?[.:]?\s?[—–]+\s*")
 PRO_FORMA = re.compile(r"^(Pro Forma [A-Z][a-z]+)\b\s*")
 SIGNATURE = re.compile(r"^D\.? ?C\.?(?: ?[0-9A-Za-z]{1,4}){0,3}\.?$")      # the printer's sheet marks ("D.C. F")
 RUNNING = re.compile(r"^([A-Z][A-Za-z .,'’()\-]{2,50}?)\s?[—–]\s?(?:(.+?)\s*\((?:continued|contd\.?)\)\.?)?$")
 NOT_A_PORT = re.compile(r"\b(RULES|REGULATIONS|RATES?|DEPTHS?|EXEMPTIONS|TARIFF|CHARGES|DUES|PILOTAGE|SCHEDULE)\b|^(ISLANDS|OUTPORTS)$")
 POSSESSIONS = re.compile(r"\bPOSSESSIONS\b")
+NOT_COUNTRY = re.compile(r"\b(WEIGHTS|MONEY|MEASURES|COINS?)\b")     # index capitals that head tables, not countries
 MIN_LABEL_USES = 4        # a run-in side heading used by at least this many entries is a field of its own
 PORT_LABELS = {"Population", "Imports", "Import", "Exports", "Export", "Accommodation", "Pilotage", "Port Charges"}
 
@@ -89,13 +120,23 @@ def by_printed_page(pages):
     a page that opens a chapter carries none and takes the number before its successor's. Of two scans of
     the same page the first is kept.
     """
-    number = {}
+    number, off = {}, PAGE_OFFSET
     for i in sorted(pages):
         if i <= PAGE_OFFSET:
             continue
         lines = [l.strip() for l in pages[i].splitlines() if l.strip()]
         n = next((int(l) for l in lines[:2] + lines[-1:] if re.fullmatch(r"\d{1,4}", l)), None)
-        number[i] = n if n is not None and abs(i - PAGE_OFFSET - n) <= 6 else None
+        if not ED["drift"]:
+            number[i] = n if n is not None and abs(i - PAGE_OFFSET - n) <= 6 else None
+            continue
+        # the offset may only fall (leaves missing from the scan) or rise by a leaf repeated; a number far from
+        # the running offset is a misreading (a figure in a table) and is not used
+        ok = n is not None and -2 <= off - (i - n) <= 8 and FIRST <= n <= LAST + 1
+        number[i] = n if ok else None
+        if ok:
+            off = i - n
+    if ED["drift"]:   # pages after the last printed one (the publisher's lists) are not part of the book
+        number = {i: n for i, n in number.items() if i <= max(j for j, m in number.items() if m)}
     for i in sorted(number):
         if number[i] is None:
             number[i] = number[i + 1] - 1 if number.get(i + 1) else (number.get(i - 1) or i - PAGE_OFFSET - 1) + 1
@@ -112,7 +153,7 @@ def read_index(pages):
     """The index: countries (entries in capitals) and every other name, with the page each points to."""
     countries, names, last_caps = [], [], ""
     for i in sorted(pages):
-        if i > PAGE_OFFSET or not re.search(r"^index\.?$", pages[i], re.I | re.M):
+        if i > PAGE_OFFSET or not re.search(r"^(?:[ivxlc]+\.?\s+)?index\.?(?:\s+[ivxlc]+\.?)?$", pages[i], re.I | re.M):
             continue
         for line in pages[i].splitlines():
             m = re.match(r"^(.+?)[\s.]*\t\s*(\d{1,4})\s*$", line)
@@ -121,12 +162,13 @@ def read_index(pages):
             raw, page = tidy(m.group(1)).strip(" ."), int(m.group(2))
             if raw.startswith((",,", "„", '"', "”", "〃")):
                 raw = (last_caps + " " + raw.lstrip(',„"”〃 ')).strip()
-                countries.append((page, title(raw)))
+                if EDITION == "1910" or not NOT_COUNTRY.search(raw.upper()):
+                    countries.append((page, title(raw)))
                 continue
             bare = re.sub(r"\([^)]*\)", "", raw).strip()
             if bare and bare == bare.upper() and sum(c.isalpha() for c in bare) >= 3:
                 last_caps = bare
-                if key(raw) not in PART_NAMES:
+                if key(raw) not in PART_NAMES and not NOT_COUNTRY.search(bare):
                     countries.append((page, title(raw)))
                 continue
             see = re.search(r"\(\s*see\s+([^)]*)\)?", raw, re.I)
@@ -147,6 +189,14 @@ def same(a, b):
     if a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a))):
         return True
     return difflib.SequenceMatcher(None, a, b).ratio() >= 0.85
+
+
+def clipped(country, heading):
+    """1869: a chapter heading that has lost its first letters at the gutter ("'ORTUGAL & COLONIES.")."""
+    if EDITION != "1869":
+        return False
+    c, h = key(country), key(heading).split(" ")[0]
+    return len(h) >= 4 and any(c[k:].startswith(h) for k in (1, 2))
 
 
 def is_caps(s):
@@ -180,6 +230,12 @@ def strip_head(text, head_keys):
                 continue
         if SIGNATURE.match(s):
             continue
+        if EDITION == "1869" and re.fullmatch(r"(?:[A-Z] ){2,}[A-Z] ?\.?", s):     # "E G Y P T." -> "EGYPT."
+            s = s.replace(" ", "")
+            line = s
+        if EDITION == "1869" and re.match(r"^['‘’\".,]+[A-Z]", s) and is_caps(s):   # a stray mark at the gutter
+            s = s.lstrip("'‘’\".,")
+            line = s
         if out and is_caps(s) and is_caps(out[-1].strip()) and not out[-1].rstrip().endswith((".", ")", ":")) \
                 and len(out[-1]) < 40:
             out[-1] = out[-1].rstrip() + " " + s
@@ -189,10 +245,16 @@ def strip_head(text, head_keys):
 
 
 def decimal(figure, hemi, want):
-    m = CLEAN.match(figure.strip())
-    if not m or hemi not in want:
+    frac = 0
+    if EDITION == "1869":
+        figure = re.sub(r"([°'’′])\s*,", r"\1", figure)            # "57°, 27', 3"" -> "57° 27' 3""
+        f = re.search(r"(\d)([½¼¾])", figure)
+        if f:
+            frac, figure = {"½": 30, "¼": 15, "¾": 45}[f.group(2)], figure.replace(f.group(2), "")
+    m = CLEAN.match(figure.strip()) or (DOTTED.match(figure.strip()) if EDITION == "1869" else None)
+    if not m or hemi not in want or (frac and m.group(3)):
         return None
-    d, mi, s = int(m.group(1)), int(m.group(2) or 0), int(m.group(3) or 0)
+    d, mi, s = int(m.group(1)), int(m.group(2) or 0), int(m.group(3) or 0) + frac
     if mi > 59 or s > 59 or d > (90 if hemi in "NS" else 180):
         return None
     v = d + mi / 60 + s / 3600
@@ -269,7 +331,7 @@ def main():
             if m and key(name) in PART_NAMES | {"europe", "mediterranean sea", "page", "index", "contents"}:
                 continue
             if m and sum(c.isalpha() for c in name) >= 3:
-                hit = [n for n in pending if same(n, name)] or \
+                hit = [n for n in pending if same(n, name) or clipped(n, name)] or \
                       [n for n in countries_near(countries, printed) if key(n) == key(name)]
                 again = cur and cur["kind"] == "country" and key(cur["name"]) == key(name)
                 if hit and not again:
@@ -288,6 +350,9 @@ def main():
                            "section": section, "lines": []}
                     blocks.append(cur)
                     continue
+                if EDITION == "1869" and cur and cur["kind"] == "heading" and key(cur["name"]) == key(name) \
+                        and printed - cur["page"] <= 1 and len(cur["lines"]) < 8:
+                    continue      # the heading printed again after a short note ("DUNKIRK." ... "DUNKIRK.")
                 cur = {"kind": "heading", "name": name, "page": printed, "country": country,
                        "section": section, "lines": []}
                 blocks.append(cur)
@@ -306,11 +371,14 @@ def main():
         idx = [e for e in by_page.get(b["page"], []) + by_page.get(b["page"] - 1, [])
                if any(same(a, b["name"]) for a in e["names"])]
         labels = {label_of(l.strip())[0] for l in body[:12]}
-        if idx or see or (not NOT_A_PORT.search(b["name"]) and (
+        if EDITION == "1869" and NOT_COUNTRY.search(b["name"]):
+            idx = see = None      # a table (MONEY., WEIGHTS.), not a port
+        elif idx or see or (not NOT_A_PORT.search(b["name"]) and (
                 COORD.search(first[:400]) or len({label_of(l.strip())[0] for l in body[:6]} & PORT_LABELS) >= 2)):
             b["kind"], b["index"], b["see"] = "port", idx, see
             entries.append(b)
-        elif entries:
+            continue
+        if entries:
             entries[-1]["lines"] += ["", b["name"] + "."] + b["lines"]
             entries[-1].setdefault("subheadings", []).append(b["name"])
 
@@ -340,15 +408,14 @@ def main():
             lands.append({"heading": title(e["name"]), "country": e["country"], "section": e["section"], "printed_page": e["page"], "description": description,
                           "attributes": attributes})
             continue
-        continent = [n for p, n in PARTS if p <= e["page"]][-1]
+        continent = [n for p, n in PARTS if p <= e["page"]][-1] if PARTS else ""
         see = e["see"]
         c = COORD.search(description[:1500]) or (None if see else COORD.search(clean(e["lines"])[:1500]))
         lat = lon = None
         if c:
             lat, lon = decimal(c.group(1), c.group(2), "NS"), decimal(c.group(3), c.group(4), "EW")
         if c and lat is not None and lon is not None:
-            a, b_, w, x = LIMITS[continent]
-            ok = a <= lat <= b_ and ((lon >= 95 or lon <= -120) if w is None else w <= lon <= x)
+            ok = in_limits(continent, lat, lon)
             status = "read" if ok else "suspect"
         else:
             status, lat, lon = ("unparsed" if c else "none"), None, None
@@ -363,7 +430,7 @@ def main():
                     if ie["see"] and ie["page"] in (e["page"], e["page"] + 1) and same(ie["see"], e["name"])]
         slug = re.sub(r"\s+", "_", key(title(e["name"]))) or "x"
         seq[slug] += 1
-        uid = "urquhart1910:%s%s" % (slug, "" if seq[slug] == 1 else "_%d" % seq[slug])
+        uid = "urquhart%s:%s%s" % (EDITION, slug, "" if seq[slug] == 1 else "_%d" % seq[slug])
         for ie in e["index"]:
             ie.setdefault("entry", uid)
         ports.append({
@@ -377,7 +444,7 @@ def main():
             "lat": lat, "lon": lon, "coord_status": status,
             "population": int(pop.group(0).replace(",", "")) if pop else None,
             "population_as_printed": tidy(get("Population")),
-            "imports": tidy(get("Imports", "Import")), "exports": tidy(get("Exports", "Export")),
+            "imports": trade(attributes, "Import"), "exports": trade(attributes, "Export"),
             "in_index": bool(e["index"]), "subheadings": e.get("subheadings", []),
             "description": description, "attributes": attributes,
         })
@@ -417,15 +484,14 @@ def main():
                 taken.add(key(name))
                 break
     for ie, name, pg, para, c, lat, lon, attrs, host in run_in:
-        continent = [n for p, n in PARTS if p <= pg][-1]
-        a, b_, w, x = LIMITS[continent]
-        ok = a <= lat <= b_ and ((lon >= 95 or lon <= -120) if w is None else w <= lon <= x)
+        continent = [n for p, n in PARTS if p <= pg][-1] if PARTS else ""
+        ok = in_limits(continent, lat, lon)
         head = [l.strip() for l in page_text[pg].splitlines() if l.strip()][:4]
         m = next((RUNNING.match(l) for l in head if RUNNING.match(l)), None)
         get = lambda *names: next((t["text"] for t in attrs if t["label"] in names), "")
         slug = re.sub(r"\s+", "_", key(name)) or "x"
         seq[slug] += 1
-        uid = "urquhart1910:%s%s" % (slug, "" if seq[slug] == 1 else "_%d" % seq[slug])
+        uid = "urquhart%s:%s%s" % (EDITION, slug, "" if seq[slug] == 1 else "_%d" % seq[slug])
         ie["entry"], ie["entry_basis"] = uid, "described_in_running_text"
         ports.append({
             "urquhart_id": uid, "name_as_printed": name, "port_name": name,
@@ -462,12 +528,11 @@ def main():
         ie.setdefault("entry_basis", "heading")
 
     OUT.mkdir(parents=True, exist_ok=True)
-    note = ("# G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed. (1910). "
-            "Machine transcription of the page images; not checked by hand.\n")
+    note = "# %s. Machine transcription of the page images; not checked by hand.\n" % ED["title"]
     flat = ["urquhart_id", "name_as_printed", "port_name", "other_names", "continent", "country", "section", "printed_page",
             "see_also", "coord_as_printed", "lat", "lon", "coord_status", "population", "imports", "exports",
             "fields_printed"]
-    with open(OUT / "urquhart_1910_ports.tsv", "w", encoding="utf-8", newline="") as f:
+    with open(OUT / ("urquhart_%s_ports.tsv" % EDITION), "w", encoding="utf-8", newline="") as f:
         f.write(note)
         w = csv.DictWriter(f, fieldnames=flat, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         w.writeheader()
@@ -475,13 +540,13 @@ def main():
             w.writerow({**{k: ("" if v is None else v) for k, v in p.items()},
                         "other_names": " | ".join(p["other_names"]),
                         "fields_printed": " | ".join(dict.fromkeys(a["label"] for a in p["attributes"]))})
-    with open(OUT / "urquhart_1910_ports.jsonl", "w", encoding="utf-8") as f:
+    with open(OUT / ("urquhart_%s_ports.jsonl" % EDITION), "w", encoding="utf-8") as f:
         for p in ports:
             f.write(json.dumps(p, ensure_ascii=False) + "\n")
-    with open(OUT / "urquhart_1910_countries.jsonl", "w", encoding="utf-8") as f:
+    with open(OUT / ("urquhart_%s_countries.jsonl" % EDITION), "w", encoding="utf-8") as f:
         for l in lands:
             f.write(json.dumps(l, ensure_ascii=False) + "\n")
-    with open(OUT / "urquhart_1910_index_names.tsv", "w", encoding="utf-8", newline="") as f:
+    with open(OUT / ("urquhart_%s_index_names.tsv" % EDITION), "w", encoding="utf-8", newline="") as f:
         f.write(note)
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(["index_name", "names", "qualifier", "see", "printed_page", "urquhart_id", "basis"])
@@ -507,6 +572,29 @@ def main():
              sum(bool(p["exports"]) for p in full), sum(not p["country"] for p in ports)))
     print("  fields:", ", ".join("%s %d" % (l, uses[l]) for l in sorted(fields, key=lambda l: -uses[l])[:45]))
     print("  by continent:", dict(Counter(p["continent"] for p in full)))
+
+
+def trade(attributes, which):
+    """The list of imports or of exports printed for a port."""
+    if EDITION == "1910":
+        return tidy(next((a["text"] for a in attributes if a["label"] in (which + "s", which)), ""))
+    want = re.compile(r"^(?:the )?(?:principal |chief )?%ss?(?: are)?$" % which.lower())
+    for a in attributes:
+        if want.match(a["label"].lower()):
+            return tidy(a["text"])
+        m = re.search(r"(?:^|\.\s+)(?:the )?(?:principal |chief )?%ss?(?: are)?\s?[.:]?\s?[—–]+\s*(.+)" % which,
+                      a["text"], re.I)
+        if a["label"].lower().rstrip("s").endswith(("import", "export")) and m:   # run into the other list
+            return tidy(m.group(1))
+    return ""
+
+
+def in_limits(continent, lat, lon):
+    """A position inside its continent's rough limits; with no continent (1869), any valid position."""
+    if not continent:
+        return True
+    a, b_, w, x = LIMITS[continent]
+    return a <= lat <= b_ and ((lon >= 95 or lon <= -120) if w is None else w <= lon <= x)
 
 
 def countries_near(countries, printed):
