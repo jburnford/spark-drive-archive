@@ -139,15 +139,16 @@ Ledger lines with a commodity: **294,608** under **69,593** distinct headings (1
 
 | Basis | Headings | Ledger lines | Share of lines |
 |---|---|---|---|
-| curated_crosswalk | 30,156 | 96,733 | 32.8% |
-| exact_heading | 8,383 | 97,733 | 33.2% |
+| curated_crosswalk | 30,335 | 97,929 | 33.2% |
+| exact_heading | 8,281 | 96,675 | 32.8% |
 | rule_class_word_dropped | 273 | 2,986 | 1.0% |
-| rule_same_words_reordered | 3,214 | 22,687 | 7.7% |
+| rule_same_words_reordered | 3,210 | 22,664 | 7.7% |
 | gazetteer_form | 108 | 2,168 | 0.7% |
-| hand_transcription_figures | 1,965 | 10,934 | 3.7% |
-| rule_class_prefix | 12,351 | 25,812 | 8.8% |
+| hand_transcription_figures | 1,964 | 10,933 | 3.7% |
+| rule_class_prefix_remainder | 199 | 1,458 | 0.5% |
+| rule_class_prefix | 12,111 | 24,278 | 8.2% |
 | not_commodity | 89 | 2,625 | 0.9% |
-| unmapped | 13,054 | 32,930 | 11.2% |
+| unmapped | 13,023 | 32,892 | 11.2% |
 
 ## Coverage by year
 
@@ -155,24 +156,24 @@ Ledger lines with a commodity: **294,608** under **69,593** distinct headings (1
 |---|---|---|---|---|---|
 | 1809 | 5,731 | 5,256 (91.7%) | 122 | 0 | 353 (6.2%) |
 | 1810 | 6,635 | 6,062 (91.4%) | 126 | 0 | 447 (6.7%) |
-| 1811 | 5,555 | 4,879 (87.8%) | 121 | 0 | 555 (10.0%) |
-| 1812 | 6,030 | 4,954 (82.2%) | 105 | 0 | 971 (16.1%) |
+| 1811 | 5,555 | 4,880 (87.8%) | 121 | 0 | 554 (10.0%) |
+| 1812 | 6,030 | 4,956 (82.2%) | 105 | 0 | 969 (16.1%) |
 | 1815 | 12,140 | 5,545 (45.7%) | 305 | 0 | 6,290 (51.8%) |
 | 1820 | 9,256 | 6,378 (68.9%) | 238 | 0 | 2,640 (28.5%) |
 | 1823 | 7,427 | 7,262 (97.8%) | 117 | 0 | 48 (0.6%) |
 | 1824 | 8,089 | 7,930 (98.0%) | 104 | 0 | 55 (0.7%) |
 | 1825 | 8,976 | 7,876 (87.7%) | 11 | 0 | 1,089 (12.1%) |
-| 1830 | 8,412 | 7,745 (92.1%) | 114 | 0 | 553 (6.6%) |
-| 1832 | 7,890 | 7,188 (91.1%) | 18 | 0 | 684 (8.7%) |
+| 1830 | 8,412 | 7,769 (92.4%) | 114 | 0 | 529 (6.3%) |
+| 1832 | 7,890 | 7,192 (91.2%) | 18 | 0 | 680 (8.6%) |
 | 1835 | 9,015 | 8,674 (96.2%) | 16 | 0 | 325 (3.6%) |
-| 1837 | 9,342 | 8,990 (96.2%) | 20 | 0 | 332 (3.6%) |
+| 1837 | 9,342 | 8,991 (96.2%) | 20 | 0 | 331 (3.5%) |
 | 1840 | 9,471 | 9,315 (98.4%) | 22 | 0 | 134 (1.4%) |
 | 1841 | 1,255 | 1,241 (98.9%) | 0 | 0 | 14 (1.1%) |
 | 1842 | 10,482 | 9,301 (88.7%) | 16 | 0 | 1,165 (11.1%) |
 | 1845 | 10,874 | 10,240 (94.2%) | 13 | 0 | 621 (5.7%) |
 | 1847 | 5,741 | 5,231 (91.1%) | 3 | 0 | 507 (8.8%) |
 | 1850 | 11,299 | 11,163 (98.8%) | 12 | 0 | 124 (1.1%) |
-| 1855 | 11,027 | 10,086 (91.5%) | 12 | 0 | 929 (8.4%) |
+| 1855 | 11,027 | 10,092 (91.5%) | 12 | 0 | 923 (8.4%) |
 | 1857 | 11,923 | 10,607 (89.0%) | 13 | 0 | 1,303 (10.9%) |
 | 1860 | 11,645 | 10,322 (88.6%) | 6 | 0 | 1,317 (11.3%) |
 | 1862 | 12,354 | 10,107 (81.8%) | 13 | 0 | 2,234 (18.1%) |
@@ -300,10 +301,16 @@ The last column tests this layer's figure against the ledger's own sums on that 
 - `british_and_foreign_without_total`: 589
 - `duty_lsd_out_of_range`: 2
 - `duty_not_lsd`: 483
+- `figure_corrected_near_total`: 1
+- `figure_corrected_near_total_hand`: 1
+- `figure_corrected_to_total`: 66
+- `figure_corrected_to_total_hand`: 6
 - `heading_not_read`: 11,503
 - `ledger_page_not_read`: 142,837
+- `line_entered_twice`: 16
 - `qty_british_plus_foreign_ne_total`: 192
 - `real_value_not_lsd`: 629
+- `unheaded_line_equals_country_sum`: 591
 - `value_england_plus_scotland_ne_gb`: 40
 - `value_is_declared`: 61,220
 - `value_london_plus_outports_ne_england`: 22
@@ -312,4 +319,4 @@ The last column tests this layer's figure against the ledger's own sums on that 
 
 ## Review queue
 
-7,071 heading keys (32,930 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.
+7,052 heading keys (32,892 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.
