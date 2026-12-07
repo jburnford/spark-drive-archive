@@ -35,7 +35,11 @@
     "curated_archive_collections.tsv": 17,
     "curated_archive_goods_crosswalk.tsv": 892,
     "curated_archive_place_crosswalk.tsv": 265,
-    "curated_archive_qualifiers.tsv": 9
+    "curated_archive_qualifiers.tsv": 9,
+    "curated_cust4_port_fixes.tsv": 5,
+    "curated_cust4_regions.tsv": 118,
+    "curated_urquhart_trade_crosswalk.tsv": 287,
+    "curated_urquhart_trade_lists.tsv": 4
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
@@ -152,8 +156,8 @@
       "bytes": 309652
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "feed7b602b7218aa3b55e7b6503c96602fc8112d11338c0786d7b738daa984fd",
-      "bytes": 4339458
+      "sha256": "d41c1ce5ef31ff51938394756039b813d5a71ef8423b73993f97dfcc67b931a2",
+      "bytes": 4346901
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
       "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
@@ -196,8 +200,8 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "feed7b602b7218aa3b55e7b6503c96602fc8112d11338c0786d7b738daa984fd",
-      "bytes": 4339458
+      "sha256": "d41c1ce5ef31ff51938394756039b813d5a71ef8423b73993f97dfcc67b931a2",
+      "bytes": 4346901
     },
     "docs/data/open-empire.ttl.gz": {
       "sha256": "79ef948327bf71f7aad250e10a01841bafeffd0a772d47cfd18df0b55d0a570c",
@@ -395,13 +399,61 @@
       "sha256": "4a3aea76566be7f3925c2a4ce8ec09f778c28c20bf14670e258aaaa9271c9a34",
       "bytes": 600
     },
+    "layer2_llm/urquhart_1910/CUST4_1899_PORTS_REPORT.md": {
+      "sha256": "2bc3b84051b914744b8651ef1f6ca303497a244953773e0002548182080f9a4b",
+      "bytes": 12032
+    },
+    "layer2_llm/urquhart_1910/README.md": {
+      "sha256": "5e95c68332ba64b37d46614ec36cb6092c2b30abf45ba5d792a0152c681e86b0",
+      "bytes": 12669
+    },
+    "layer2_llm/urquhart_1910/URQUHART_TRADE_REPORT.md": {
+      "sha256": "527c3a3f7c44c0089ac9bca5cbc4016685bb7645e09ef551d40d60d654a628c2",
+      "bytes": 6362
+    },
+    "layer2_llm/urquhart_1910/curated_cust4_port_fixes.tsv": {
+      "sha256": "ead10fbbf97dda2fdbae61b11de28888780e65ed1bd1877eb8bc94167fe0f3f1",
+      "bytes": 939
+    },
+    "layer2_llm/urquhart_1910/curated_cust4_regions.tsv": {
+      "sha256": "8609609668e255410c5a63c94c3e005e55d1898535751f8dbd631d20594dc944",
+      "bytes": 9216
+    },
+    "layer2_llm/urquhart_1910/curated_urquhart_trade_crosswalk.tsv": {
+      "sha256": "c50a899f11830b2c51f62dfa5ba3f0eaf69c1c38e6bea9bd36788b0109db188c",
+      "bytes": 33894
+    },
+    "layer2_llm/urquhart_1910/curated_urquhart_trade_lists.tsv": {
+      "sha256": "c15dc819567e411da5259d595d720adc2a0f5366a52392c46510b7027fa7e020",
+      "bytes": 1024
+    },
+    "layer2_llm/urquhart_1910/cust4_1899_flows.tsv": {
+      "sha256": "e59c00f81d6f3d02c338f5956dee9fa4caf6d9d4cb2daa87942b617776d1e1b2",
+      "bytes": 1447824
+    },
+    "layer2_llm/urquhart_1910/cust4_1899_supplying_ports.tsv": {
+      "sha256": "b21f27720e364d33f21f9dc4fa4256280fcfc8fa7423eebc25cb7d63b1d46c52",
+      "bytes": 4704592
+    },
+    "layer2_llm/urquhart_1910/urquhart_trade_items.tsv": {
+      "sha256": "e92a5b4263d81a2a520eca06a1b0a4a39724c73b652c713c2fa31913a69a2cd6",
+      "bytes": 4643975
+    },
+    "layer2_llm/urquhart_1910/urquhart_trade_review_queue.tsv": {
+      "sha256": "ff1a24e41848398924ca600d23025bf022d6bfee4f5ff999a8daf041e37eb61c",
+      "bytes": 125502
+    },
+    "layer2_llm/urquhart_1910/urquhart_trade_terms.tsv": {
+      "sha256": "6a3f6c6af5e30d4f95c4dbf340fe593098b75d1a9b49ef531ad9ce62701abf9b",
+      "bytes": 113196
+    },
     "ports/PORT_GAZETTEER_REPORT.md": {
       "sha256": "9b1e52537a29de2b2b0d5e134465d16851e36b1bb21be1896109b6f7beda39f5",
       "bytes": 2473
     },
     "ports/README.md": {
-      "sha256": "ffb7233877b8345330c6dd1d760b324f5e51bf9c12bad3d9bc655535ac80aa5c",
-      "bytes": 17830
+      "sha256": "4d64a8a4c4d4090b3ec2f5c3790ef5d3111808e99a3f65f85a692d861a6ebf76",
+      "bytes": 17948
     },
     "ports/curated_lloyds_1830s_new_ports.tsv": {
       "sha256": "7d5739203de94f0da04197a26b490debdecfb08b1b38bd2a77d9c6c211798ba0",
@@ -474,6 +526,10 @@
     "docs/data/cust4-map.json": {
       "sha256": "f6654c9a7e3caf8d359dfc79d24f04d8e429afbc2200b6c19cc6f472e3d3cd18",
       "bytes": 7299649
+    },
+    "docs/data/cust4-supplying-ports.json": {
+      "sha256": "5596467593ac65580bca64cc0fdaeb38a058c2437dc80ff65ca2f98c3d179353",
+      "bytes": 558873
     },
     "docs/data/ports.json": {
       "sha256": "f1f9151232e774d3693cfc6b458aacbca4a2a8ac40efb1d2e8a435411a976546",

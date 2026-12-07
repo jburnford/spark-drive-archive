@@ -1,0 +1,119 @@
+origin_pattern	urquhart_country	urquhart_section	coast_rule	rationale
+(united states of america )?(ports )?on the atlantic|united states of america ports on the atlantic	The United States	*	lon>-105	The ledgers' Atlantic ports of the United States include the Gulf of Mexico; Urquhart's chapter holds both coasts, so its ports east of 105°W.
+united states of america ports on the pacific|united states of america on the pacific	The United States	*	lon<-105	Pacific ports of the United States: Urquhart's ports west of 105°W (including Alaska).
+canada ports on the atlantic|british north america dominion of canada on the atlantic	Canada	*	lon>-105	Canada on the Atlantic, with the St. Lawrence and the Lakes: Urquhart's Canadian ports east of 105°W.
+canada ports on the pacific|british north america dominion of canada on the pacific	Canada	*	lon<-105	Canada on the Pacific: Urquhart's Canadian ports west of 105°W (British Columbia).
+newfoundland and the coast of labrador	Newfoundland	*		Newfoundland and Labrador.
+france	France	*		France, with Corsica.
+germany	Germany	*		Germany.
+holland	Holland	*		Holland.
+belgium	Belgium	*		Belgium.
+spain	Spain	*		Spain, with the Balearic Islands; the Canaries are entered apart in both sources.
+portugal	Portugal	-		Portugal; the Azores and Madeira are entered apart in the ledger, and the Azores have their own section in Urquhart.
+azores	Portugal	Azores		The Azores.
+italy	Italy	*		Italy.
+austrian territories	Austria-Hungary	*		Austria-Hungary.
+greece	Greece	*		Greece.
+roumania	Roumania	*		Roumania.
+bulgaria	Bulgaria	*		Bulgaria.
+european turkey|turkish dominions european turkey	Turkey	*		Turkey in Europe.
+asiatic turkey|turkish dominions asiatic turkey.*	Turkey in Asia	*		Turkey in Asia.
+crete	Crete	*		Crete.
+cyprus	Cyprus	*		Cyprus.
+malta and gozo	Malta	*		Malta.
+russia northern ports	Russia	*	lat>50	Russia's northern ports: the Baltic (with Finland, which the ledgers count with Russia) and the White Sea; Urquhart's Russian ports north of 50°N.
+russia southern ports	Russia	-	lat<50	Russia's southern ports: the Black Sea and the Sea of Azov; Urquhart's Russian ports south of 50°N.
+sweden	Sweden	*		Sweden.
+norway	Norway	*		Norway.
+denmark including iceland and greenland	Denmark	*		Denmark with the Faroes and Iceland, as the ledger's heading has it.
+egypt	Egypt	*		Egypt.
+tripoli	Tripoli	*		Tripoli.
+tunis	Tunis	*		Tunis.
+algeria	Algeria	*		Algeria.
+morocco	Morocco	*		Morocco.
+canary islands	Canary Islands	*		The Canary Islands.
+western coast of africa lagos	Nigeria	*		Lagos, in Urquhart's chapter on Nigeria (Southern Nigeria absorbed Lagos in 1906).
+western coast of africa niger protectorate	Nigeria	*		The Niger Coast and Niger Protectorates, Southern Nigeria in Urquhart.
+western coast of africa the gold coast	Gold Coast	*		The Gold Coast.
+western coast of africa sierra leone	Sierra Leone	*		Sierra Leone.
+western coast of africa gambia british possession	Gambia	*		The Gambia.
+liberia	Liberia	*		Liberia.
+french possessions in western africa	Senegal	*		French West Africa: Senegal.
+french possessions in western africa	Guinea (French)	*		French West Africa: French Guinea.
+french possessions in western africa	Ivory Coast	*		French West Africa: the Ivory Coast.
+french possessions in western africa	Dahomey	*		French West Africa: Dahomey.
+french possessions in western africa	Congo (French), The	*		French West Africa: the French Congo.
+portuguese possessions in western africa	Angola	*		Portuguese West Africa: Angola.
+portuguese possessions in western africa	Guinea (Portuguese)	*		Portuguese West Africa: Portuguese Guinea.
+portuguese possessions in western africa	Cape Verde Islands	*		Portuguese West Africa: the Cape Verde Islands.
+german possessions in western africa	Kamerun Protectorate	*		German West Africa: the Kamerun.
+german possessions in western africa	Togoland	*		German West Africa: Togoland.
+congo free state	Congo Colony	*		The Congo Free State, the Belgian Congo by 1910.
+(british possessions in south africa )?cape of good hope	Cape Colony	*		Cape Colony.
+(british possessions in south africa )?natal	Natal	*		Natal.
+(east|eastern) coast of africa portuguese possessions	East Africa (Portuguese)	*		Portuguese East Africa.
+(east|eastern) coast of africa (the )?protectorate of zanzibar and pemba	East Africa (British)	*		Zanzibar and Pemba, in Urquhart's chapter on British East Africa.
+(east|eastern) coast of africa other territories under british influence	East Africa (British)	*		British East Africa.
+mauritius and dependencies	Mauritius	*		Mauritius.
+bourbon reunion	Reunion Island	*		Réunion.
+madagascar	Madagascar	*		Madagascar.
+aden and dependencies	Aden and Perim	*		Aden.
+persia	Persia	*		Persia.
+(india british possessions )?bengal	India	Bengal		Bengal.
+(india british possessions )?bombay	India	Bombay Presidency		Bombay.
+(india british possessions )?madras	India	Madras		Madras.
+(india british possessions )?burmah	India	Burma		Burma.
+(india british possessions )?ceylon	Ceylon	*		Ceylon.
+(india british possessions )?straits settlements	The Straits Settlements	*		The Straits Settlements.
+india french possessions	India (French)	*		French India.
+((possessions in the )?indian seas )?(dutch possessions in the indian seas )?(dutch )?java|dutch possessions in the indian seas java	East Indian Archipelago	Dutch Possessions		Java, in Urquhart's section on the Dutch possessions.
+((possessions in the )?indian seas )?dutch possessions in borneo	East Indian Archipelago	Dutch Possessions		Dutch Borneo, in Urquhart's section on the Dutch possessions.
+((possessions in the )?indian seas )?other dutch possessions (in the indian seas )?except borneo and new guinea	East Indian Archipelago	Dutch Possessions		The other Dutch islands, in Urquhart's section on the Dutch possessions.
+((possessions in the )?indian seas )?borneo british	East Indian Archipelago	Borneo (North)		British North Borneo.
+((possessions in the )?indian seas )?borneo british	East Indian Archipelago	Sarawak		Sarawak, under British protection.
+((possessions in the )?indian seas )?borneo british	East Indian Archipelago	Brunei		Brunei, under British protection.
+((possessions in the )?indian seas )?philippine and ladrone islands	East Indian Archipelago	Philippine Islands		The Philippines.
+french indo china including cochin china camboja annam and tonquin	French Indo-China	*		French Indo-China.
+siam	Siam	*		Siam.
+china	China	*		China.
+hong kong	China (British Possessions)	*		Hong Kong.
+macao	East Indian Archipelago	China (Portuguese)		Macao, in Urquhart's section on Portuguese China.
+japan including formosa	Japan	*		Japan, with Formosa (Keelung and Tamsui are in Urquhart's chapter on Japan).
+(australasia )?new south wales	New South Wales	*		New South Wales.
+(australasia )?victoria	Victoria	*		Victoria.
+(australasia )?queensland	Queensland	*		Queensland.
+(australasia )?south australia including northern territory	South Australia	*		South Australia with the Northern Territory (Port Darwin is in Urquhart's chapter on South Australia).
+(australasia )?west australia	Western Australia	*		Western Australia.
+(australasia )?tasmania	Tasmania	*		Tasmania.
+(australasia )?new zealand	New Zealand	*		New Zealand.
+islands in the pacific	Polynesia (British Possessions)	*		The ledger's Pacific islands not otherwise named; all of Urquhart's Polynesia chapters.
+islands in the pacific	Polynesia (French Possessions)	*		The ledger's Pacific islands not otherwise named; all of Urquhart's Polynesia chapters.
+islands in the pacific	Polynesia (German Possessions)	*		The ledger's Pacific islands not otherwise named; all of Urquhart's Polynesia chapters.
+islands in the pacific	Polynesia (U. S. A. Possessions)	*		The ledger's Pacific islands not otherwise named; all of Urquhart's Polynesia chapters.
+argentine republic including the atlantic coast of patagonia	Argentina	*		Argentina, with the Parana River ports.
+uruguay	Uruguay	*		Uruguay.
+brazil	Brazil	*		Brazil.
+chile including the pacific coast of patagonia	Chile	*		Chile.
+peru	Peru	*		Peru.
+ecuador	Ecuador	*		Ecuador.
+republic of colombia	Colombia	*		Colombia (with Panama until 1903; Urquhart's Panama is apart).
+republic of colombia	Panama (Republic of)	*		Panama was part of Colombia in 1899.
+venezuela	Venezuela	*		Venezuela.
+mexico	Mexico	*		Mexico.
+central america costa rica	Costa Rica	*		Costa Rica.
+central america guatemala	Guatemala	*		Guatemala.
+central america san salvador	Salvador	*		Salvador.
+central america nicaragua	Nicaragua	*		Nicaragua.
+central america honduras not british	Honduras	*		Honduras.
+british honduras	Honduras (British)	*		British Honduras.
+british guiana	Guiana (British)	*		British Guiana.
+dutch guiana	Guiana (Dutch)	*		Dutch Guiana.
+british west india islands	West Indies (British)	*		The British West Indies.
+dutch west india islands	West Indies (Dutch)	*		The Dutch West Indies.
+french west india islands	West Indies (French)	*		The French West Indies.
+danish west india islands	West Indies (Danish)	*		The Danish West Indies.
+cuba	Cuba	*		Cuba.
+puerto rico	Porto Rico	*		Puerto Rico.
+hayti and san domingo	Haiti	*		Haiti.
+hayti and san domingo	Santo Domingo	*		Santo Domingo.
+falkland islands	Falkland Islands	*		The Falkland Islands.
