@@ -95,3 +95,4 @@ word	\bnethds\b\.?	Netherlands	1823 and 1824 linen lines
 word	\btang\.	tanning	1823 and 1824 bark lines: for tang. or dyeing
 word	^\s*(seeds|corn|rags|apparel)\s*,?\s*&c\b\.?\s*,?	\1,	1823 and 1824 class headings written 'Seeds &c.', 'Corn &c.': the '&c' belongs to the class heading, not to the goods on the line
 word	\bclayd\b\.?	clayed	1809 to 1811 sugar lines: clayd, not clayd
+qualifier	^\s*irish\s+products?\s+(?:and|&)\s+manufactures?\s*,?	irish_produce	1810: the produce and manufactures of Ireland are entered as a section of their own, under the margin heading "Irish Products and Manufactures" (Butter, Beef, Linen...). The section is a status of the goods, not a class: the line beneath is the article

@@ -493,6 +493,31 @@ def main():
             pl["y"] = dict(sorted(pl["y"].items()))
             if pl is not unplaced:
                 map_places.append(pl)
+        # Places joined by present-day country (curated_cust4_place_groups.tsv), for the chart over time: one country
+        # entered under several historical places (Hanover, the Hanseatic Towns, Germany) becomes one series. The map
+        # keeps the places as printed. A row with no group documents a place left as printed, and why.
+        place_ids = {pl["q"] for pl in map_places}
+        groups = {}
+        for i, r in enumerate(csv.DictReader(open(CUST4 / "curated_cust4_place_groups.tsv", encoding="utf-8", newline=""),
+                                             delimiter="\t"), 2):
+            if r["place_id"] not in place_ids or r["place_id"] in groups or not r["rationale"].strip() \
+                    or bool(r["group_qid"]) != bool(r["group_label"]):
+                raise SystemExit(f"curated_cust4_place_groups.tsv line {i}: unknown or repeated place, "
+                                 "no rationale, or a group without its label")
+            groups[r["place_id"]] = (r["group_qid"], r["group_label"])
+        labels = {}
+        for gq, gl in groups.values():
+            if gq and labels.setdefault(gq, gl) != gl:
+                raise SystemExit(f"curated_cust4_place_groups.tsv: {gq} has two labels")
+        for q in place_ids:  # a place that is itself the group's entity (Canada) belongs to it without a row
+            if q in labels and q not in groups:
+                groups[q] = (q, labels[q])
+        members = Counter(gq for gq, _ in groups.values() if gq)
+        if lonely := [q for q, n in members.items() if n < 2]:
+            raise SystemExit(f"curated_cust4_place_groups.tsv: groups with one place only: {lonely}")
+        for pl in map_places:
+            if groups.get(pl["q"], ("",))[0]:
+                pl["g"] = list(groups[pl["q"]])
         map_years = sorted({y for pl in map_places for y in pl["y"]})
         # substance-group labels, so the chart over time can follow a commodity across ledgers that word it differently
         sub_labels = {f"htc:{m.group(1)}": m.group(2).removesuffix(" (substance group)") for m in re.finditer(
@@ -1091,6 +1116,10 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <select id="ot-level" aria-label="Commodity level for the chart over time" onchange="otLevel = this.value; drawOverTime()">
         <option value="sub">All headings for the substance</option>
         <option value="heading">The chosen heading only</option>
+      </select>
+      <select id="ot-join" aria-label="Places in the chart over time" onchange="otJoin = this.value === 'join'; drawOverTime()">
+        <option value="join">Places joined by present-day country</option>
+        <option value="print">Places as printed</option>
       </select>
       <span id="map-selection" style="font-size:0.88rem"></span>
     </div>
@@ -2487,6 +2516,9 @@ function drawTreemap() {{
 // A commodity chosen: its sources by place. Only a place chosen: what came from it, by sector. Neither: all goods
 // by place. The top seven series take the categorical hues in fixed order; the rest fold into "Other places".
 let otScale = 'share', otLevel = 'sub', otMeasure = 'q', otUnit = '';
+// joined: places that are one present-day country under several historical names make one series
+// (curated_cust4_place_groups.tsv); the map always shows the places as printed
+let otJoin = true;
 // the measure in use (q, v or n) and, for quantity, the unit family; set by otSeries on each draw
 let otM = 'v', otFam = '', otYearFam = null;  // otYearFam: in the share view, each year's own unit family
 // quantities arrive in each family's base unit (lb, bushel, gallon, cubic foot, number...); the chart shows the
@@ -2572,7 +2604,8 @@ function otSeries() {{
     list.forEach(r => r.color = SECTOR_HUE[r.key] || SECTOR_HUE[UNLINKED]);
     return {{list, kind: 'sector', fams}};
   }}
-  for (const p of MAPDATA.places) for (const [y, d] of Object.entries(p.y)) add(p.q, p.l, y, otMeasureOf(d, st.concept, set, y));
+  for (const p of MAPDATA.places) {{ const g = otJoin && p.g;
+    for (const [y, d] of Object.entries(p.y)) add(g ? g[0] : p.q, g ? g[1] : p.l, y, otMeasureOf(d, st.concept, set, y)); }}
   const totals = {{}};
   for (const y of years) totals[y] = [...rows.values()].reduce((a, r) => a + (r.vals[y] || 0), 0)
     + otMeasureOf(MAPDATA.unplaced[y] || {{c: [], n: 0, u: 0, uv: 0}}, st.concept, set, y);
@@ -2659,6 +2692,11 @@ function drawOverTime() {{
   if (anyThin) sub += 'Dashed outlines are years with almost none of it in the transcribed pages (under 2% of the middle year), '
     + 'where its main trade is on pages not yet transcribed or was not entered in that ledger: their shares would mislead. ';
   const wh = Object.keys(MAPDATA.withheld || {{}});
+  if (kind === 'place') sub += otJoin
+    ? 'Places are joined by the present-day country that holds their main ports (Hanover, Hamburg and the Hanseatic Towns '
+      + 'with Germany; Bengal, Bombay, Madras and the Company’s territories as India); a heading that spans several countries today '
+      + '(Prussia, the Ottoman Empire, East Indies and China) stays as printed. Point at a name to see what it joins. '
+    : 'Places are shown as the ledgers name them, so one country can appear under several names over time. ';
   sub += 'Only years transcribed in full have a bar' + (wh.length ? ` (${{wh.join(', ')}} are partly transcribed and left out for now)` : '') + '.'
     + (v ? ' The measure of value changes in 1857 and 1875 (marked above the bars).' : '')
     + (kind === 'place' ? ' Click a bar to show that year on the map; click a name to select the place.' : ' Click a bar to show that year.');
@@ -2671,7 +2709,10 @@ function drawOverTime() {{
     const sw = document.createElement('span');
     sw.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;background:${{r.color}}`;
     s.appendChild(sw); s.appendChild(document.createTextNode(r.label));
-    const pl = kind === 'place' && MAPDATA.places.find(p => p.q === r.key);
+    // a joined country is several places: its name selects none of them (choose one on the map)
+    const mem = kind === 'place' && otJoin ? MAPDATA.places.filter(p => p.g && p.g[0] === r.key) : [];
+    const pl = kind === 'place' && !mem.length && MAPDATA.places.find(p => p.q === r.key);
+    if (mem.length) s.title = 'Joined: ' + [...new Set(mem.map(p => p.l))].join(', ');
     if (pl) {{ s.style.cursor = 'pointer'; s.title = 'Select this place';
       if (st.place && st.place.q === r.key) s.style.fontWeight = '700';
       s.onclick = () => {{ st.place = st.place && st.place.q === r.key ? null : pl; drawLinked(); }}; }}
