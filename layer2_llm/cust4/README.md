@@ -267,6 +267,31 @@ corrections: where the two differ and the ledger can test the line (by British +
 at the year's rate), the ledger supports the layer. That series' British Guiana column is greenheart and other
 ship-building woods, not teak. The layer has no West African teak line in 1820, where the series has 4,411 loads.
 
+## Checks against published series
+
+Series that others compiled from the same ledgers, or from the Annual Statements printed from them, test both the
+transcription and the mapping:
+
+- **Palm oil from West Africa** (Lynn 1997, as carried in the African Commodity Trade Database, ACTD 2.0, Frankema and
+  Meier zu Selhausen 2026). The layer equals Lynn's figure to the hundredweight in 1823, 1824, 1832, 1835, 1840, 1842,
+  1845, 1875, 1880, 1885 and 1887, and in 1830 with Lynn's 27 cwt from Tripoli, Barbary and Morocco counted. Where they
+  differ: 1837 (Lynn 3,000 cwt more) and 1825 (10 more), where the line's official value, at £1 a hundredweight, gives
+  the layer's figure; 1882 (Lynn 3,000 more), where the layer's countries add up to the ledger's total for all
+  countries; 1890 (30 more) and 1895 (70 fewer), where Lynn equals that total less the other countries; and 1899, where
+  the layer is about 14,800 cwt short of the ledger's own total for all countries, so a line, probably Gambia, has not
+  been read. ACTD's figures for 1850-1869 are its own estimates of a regional share, not ledger totals, and do not
+  test the layer. The comparison found the 1880 and 1890 headings that name the colony in brackets ("Oils, Palm
+  (Gambia)") had not reached Palm Oil; they now do.
+- **Pepper from Sierra Leone** (the Annual Statement, as carried in the ACTD): the quantities are the same in all six
+  shared years (1855, 1857, 1860, 1885, 1895, 1899), and the values in all but 1855, where the ledger gives the
+  official value.
+- **Catechu and gambier, 1823-1842** (a hand-compiled series): the same in 1824, 1835 (East India), 1837, 1840
+  (Singapore) and 1842. In 1835 (Singapore, 13,410 cwt against 10,410) and 1840 (East India, 1,622 tons against
+  1,522) the line's value at the year's rate gives the layer's figure. 1832 (East India) is open: the quantity read,
+  469.0.25 cwt, and the series' 463 cwt both disagree with the line's value at the year's rate, about 459.6 cwt.
+  "Terra Japonica, or Cutch" and the long form of "Dye-stuffs ... Cutch and Gambier" now map to Cutch and to Cutch and
+  Gambier.
+
 ## Checks against the ledgers' totals
 
 From 1870 each ledger closes with an abstract: the total of every article over all countries, entered under "United

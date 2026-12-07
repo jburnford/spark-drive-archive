@@ -139,16 +139,16 @@ Ledger lines with a commodity: **294,608** under **69,593** distinct headings (1
 
 | Basis | Headings | Ledger lines | Share of lines |
 |---|---|---|---|
-| curated_crosswalk | 30,488 | 98,187 | 33.3% |
+| curated_crosswalk | 30,504 | 98,274 | 33.4% |
 | exact_heading | 8,337 | 96,741 | 32.8% |
 | rule_class_word_dropped | 279 | 2,992 | 1.0% |
 | rule_same_words_reordered | 3,226 | 22,681 | 7.7% |
 | gazetteer_form | 109 | 2,169 | 0.7% |
 | hand_transcription_figures | 1,978 | 10,947 | 3.7% |
 | rule_class_prefix_remainder | 199 | 1,458 | 0.5% |
-| rule_class_prefix | 12,073 | 24,154 | 8.2% |
+| rule_class_prefix | 12,067 | 24,079 | 8.2% |
 | not_commodity | 89 | 2,625 | 0.9% |
-| unmapped | 12,815 | 32,654 | 11.1% |
+| unmapped | 12,805 | 32,642 | 11.1% |
 
 ## Coverage by year
 
@@ -169,8 +169,8 @@ Ledger lines with a commodity: **294,608** under **69,593** distinct headings (1
 | 1837 | 9,342 | 8,991 (96.2%) | 20 | 0 | 331 (3.5%) |
 | 1840 | 9,471 | 9,315 (98.4%) | 22 | 0 | 134 (1.4%) |
 | 1841 | 1,255 | 1,241 (98.9%) | 0 | 0 | 14 (1.1%) |
-| 1842 | 10,482 | 9,312 (88.8%) | 16 | 0 | 1,154 (11.0%) |
-| 1845 | 10,874 | 10,240 (94.2%) | 13 | 0 | 621 (5.7%) |
+| 1842 | 10,482 | 9,317 (88.9%) | 16 | 0 | 1,149 (11.0%) |
+| 1845 | 10,874 | 10,245 (94.2%) | 13 | 0 | 616 (5.7%) |
 | 1847 | 5,741 | 5,231 (91.1%) | 3 | 0 | 507 (8.8%) |
 | 1850 | 11,299 | 11,163 (98.8%) | 12 | 0 | 124 (1.1%) |
 | 1855 | 11,027 | 10,092 (91.5%) | 12 | 0 | 923 (8.4%) |
@@ -182,9 +182,9 @@ Ledger lines with a commodity: **294,608** under **69,593** distinct headings (1
 | 1870 | 14,431 | 12,219 (84.7%) | 500 | 0 | 1,712 (11.9%) |
 | 1875 | 7,120 | 5,901 (82.9%) | 102 | 0 | 1,117 (15.7%) |
 | 1880 | 7,309 | 6,750 (92.4%) | 3 | 0 | 556 (7.6%) |
-| 1882 | 7,488 | 6,832 (91.2%) | 110 | 0 | 546 (7.3%) |
+| 1882 | 7,488 | 6,833 (91.3%) | 110 | 0 | 545 (7.3%) |
 | 1885 | 7,332 | 6,751 (92.1%) | 0 | 0 | 581 (7.9%) |
-| 1887 | 5,107 | 4,672 (91.5%) | 1 | 0 | 434 (8.5%) |
+| 1887 | 5,107 | 4,673 (91.5%) | 1 | 0 | 433 (8.5%) |
 | 1890 | 7,601 | 6,862 (90.3%) | 0 | 0 | 739 (9.7%) |
 | 1895 | 7,675 | 6,838 (89.1%) | 9 | 0 | 828 (10.8%) |
 | 1899 | 8,448 | 7,093 (84.0%) | 324 | 0 | 1,031 (12.2%) |
@@ -323,4 +323,4 @@ The last column tests this layer's figure against the ledger's own sums on that 
 
 ## Review queue
 
-6,827 heading keys (32,654 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.
+6,823 heading keys (32,642 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.
