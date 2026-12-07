@@ -11435,8 +11435,8 @@
       "oe:processingState/#resource": "unspecified",
       "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
       "oe:attestationBasis/#resource": "customs_enumerated",
-      "oe:landBasis/#resource": "mineral",
-      "oe:harvestMode/#resource": "mineral_extraction",
+      "oe:landBasis/#resource": "terrestrial_forest",
+      "oe:harvestMode/#resource": "forest_harvest",
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_51_52_Chemicals",
       "oe:isAggregate/#resource": false,
@@ -11447,6 +11447,16 @@
         },
         {
           "@value": "potash",
+          "@language": "en"
+        }
+      ],
+      "skos:scopeNote": {
+        "@value": "Kept among the alkalis and chemicals, where the trade used it, but its land basis is the forest: for the years this heading is attested, potash is boiled down from the ashes of burnt hardwood. Potash salts from mines and chemical works are separate concepts.",
+        "@language": "en"
+      },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated classification (land_basis=terrestrial_forest): Pot and pearl ashes were made by leaching and boiling down the ashes of hardwood burnt in clearing and logging, so through the years this heading is attested they are a product of the forest, not of mines or chemical works. Potash from mined salts (Stassfurt) and factory alkali displace them only late in the nineteenth century. Group left as chemicals and the forest recorded as land basis at the curator's direction, 6 December 2026. Layer-1 observations: 443 rows, 1837–1875. Series: CSP_Canadian Trade and Navigation ×6; CSP_Canadian_Exports_BlankSeries (inferred, series not printed) ×437. Units: Barrels ×442; CWTS (Hundredweights) ×1. Top routes: Montreal QC → Great Britain ×17; Montreal QC → All Countries ×16; Coaticook QC → United States ×14; Coaticook QC → All Countries ×14.",
           "@language": "en"
         }
       ],
@@ -16797,11 +16807,21 @@
       "oe:processingState/#resource": "unspecified",
       "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
       "oe:attestationBasis/#resource": "customs_enumerated",
-      "oe:landBasis/#resource": "mineral",
-      "oe:harvestMode/#resource": "mineral_extraction",
+      "oe:landBasis/#resource": "terrestrial_forest",
+      "oe:harvestMode/#resource": "forest_harvest",
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_51_52_Chemicals",
       "oe:isAggregate/#resource": false,
+      "skos:scopeNote": {
+        "@value": "Kept among the alkalis and chemicals, where the trade used it, but its land basis is the forest: for the years this heading is attested, potash is boiled down from the ashes of burnt hardwood. Potash salts from mines and chemical works are separate concepts.",
+        "@language": "en"
+      },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated classification (land_basis=terrestrial_forest): Pot and pearl ashes were made by leaching and boiling down the ashes of hardwood burnt in clearing and logging, so through the years this heading is attested they are a product of the forest, not of mines or chemical works. Potash from mined salts (Stassfurt) and factory alkali displace them only late in the nineteenth century. Group left as chemicals and the forest recorded as land basis at the curator's direction, 6 December 2026. Layer-1 observations: 247 rows, 1800–1897. Series: KEW_CUST 4 ×115; HCPP_Annual Statement of Trade ×18; CSP_Canadian Trade and Navigation ×13; KEW_CUST 5 ×12; CSP_Canadian_Exports_BlankSeries (inferred, series not printed) ×89. Units: Hundredweights.Quarters.Pounds ×116; Barrels ×97; CWTS (Hundredweights) ×30; (no unit) ×4. Top routes: Canada → England ×48; Canada → Great Britain ×25; Canada → Scotland ×21; Quebec → All Countries ×18.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1898,
       "prov:hadPrimarySource": [
@@ -17831,8 +17851,8 @@
       "oe:processingState/#resource": "unspecified",
       "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
       "oe:attestationBasis/#resource": "customs_enumerated",
-      "oe:landBasis/#resource": "mineral",
-      "oe:harvestMode/#resource": "mineral_extraction",
+      "oe:landBasis/#resource": "terrestrial_forest",
+      "oe:harvestMode/#resource": "forest_harvest",
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_51_52_Chemicals",
       "oe:isAggregate/#resource": false,
@@ -17850,6 +17870,16 @@
         "@value": "(GER. *Perlasche*. DU. *Paereläsch*. SW. *Perlaska*. DA. *Perleske*. FR. *Perleasse*, *Cendres de perle*. IT. *Ceneri di perla*. SP. *Centizas de perlas*. PORT. *Canza de perolis*,) a kind of fixed alkaline salt. It is prepared by mixing the ashes of burnt wood with water, evaporating the clear ley, and calcining them for a considerable time in an oven moderately hot. The goodness of pearl-ashes is distinguished by their strong body, and an uniform white appearance: and their value decreases in proportion, as they assume a blue cast. This article being subject to an adulteration, by the addition of common salt, the fraud can be discovered, by taking a small quantity of the suspected matter, and letting it lie to soften in the air, and then putting it in a shovel over the fire; [Thomas Mortimer (rev. Dickinson), A General Commercial Dictionary (1823), scan p. 740]",
         "@language": "en"
       },
+      "skos:scopeNote": {
+        "@value": "Kept among the alkalis and chemicals, where the trade used it, but its land basis is the forest: for the years this heading is attested, potash is boiled down from the ashes of burnt hardwood. Potash salts from mines and chemical works are separate concepts.",
+        "@language": "en"
+      },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated classification (land_basis=terrestrial_forest): Pot and pearl ashes were made by leaching and boiling down the ashes of hardwood burnt in clearing and logging, so through the years this heading is attested they are a product of the forest, not of mines or chemical works. Potash from mined salts (Stassfurt) and factory alkali displace them only late in the nineteenth century. Group left as chemicals and the forest recorded as land basis at the curator's direction, 6 December 2026. Layer-1 observations: 225 rows, 1837–1895. Series: CSP_Canadian Trade and Navigation ×3; CSP_Canadian_Exports_BlankSeries (inferred, series not printed) ×222. Units: Barrels ×224; CWTS (Hundredweights) ×1. Top routes: Montreal QC → All Countries ×16; Quebec QC → All Countries ×15; Montreal QC → Great Britain ×15; Quebec QC → Great Britain ×13.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/generalcommercia00mort/page/n740"
@@ -46046,11 +46076,17 @@
       "oe:processingState/#resource": "unspecified",
       "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
       "oe:attestationBasis/#resource": "customs_enumerated",
-      "oe:landBasis/#resource": "mineral",
-      "oe:harvestMode/#resource": "mineral_extraction",
+      "oe:landBasis/#resource": "terrestrial_forest",
+      "oe:harvestMode/#resource": "forest_harvest",
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_51_52_Chemicals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated classification (land_basis=terrestrial_forest): Leached ashes are the spent wood ashes left from making potash, exported from Canada as a manure; their land basis is the forest, like pot and pearl ashes. Group left as chemicals and the forest recorded as land basis at the curator's direction, 6 December 2026. Layer-1 observations: 59 rows, 1851–1897. Series: CSP_Canadian Trade and Navigation ×7; CSP_Canadian_Exports_BlankSeries (inferred, series not printed) ×52. Units: (no unit) ×57; Barrels ×2. Top routes: Quebec → All Countries ×15; Quebec → United States ×13; Canada → United States ×4; Canada → All Countries ×4.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1851,
       "oe:lastAttested/#resource": 1898,
       "prov:hadPrimarySource": [
@@ -47021,8 +47057,8 @@
       "oe:processingState/#resource": "unspecified",
       "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
       "oe:attestationBasis/#resource": "customs_enumerated",
-      "oe:landBasis/#resource": "mineral",
-      "oe:harvestMode/#resource": "mineral_extraction",
+      "oe:landBasis/#resource": "terrestrial_forest",
+      "oe:harvestMode/#resource": "forest_harvest",
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_51_52_Chemicals",
       "oe:isAggregate/#resource": false,
@@ -47030,6 +47066,12 @@
         "@value": "the saline and earthy particles of burnt substances; the principal commercial ashes are bone ash, potash, and pearlash, for medicine and manufacturers, and coal ashes for manure. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 28]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated classification (land_basis=terrestrial_forest): The heading is used in the Parliamentary returns of 1807-1853 for pot and pearl ashes together; given the same forest land basis. Group left as chemicals and the forest recorded as land basis at the curator's direction, 6 December 2026. Layer-1 observations: 57 rows, 1807–1852. Series: HCPP_Other ×29; CSP_Canadian_Exports_BlankSeries (inferred, series not printed) ×28. Units: CWTS (Hundredweights) ×29; Barrels ×16; (no unit) ×10; Tons ×2. Top routes: Quebec QC → Great Britain ×20; World → United Kingdom ×4; British North America → United Kingdom ×4; Russia → United Kingdom ×4.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n28"

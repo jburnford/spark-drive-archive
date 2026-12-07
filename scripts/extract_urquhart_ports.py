@@ -243,6 +243,7 @@ def main():
 
     cut = {}
     body, scan, repeated = by_printed_page(pages)
+    page_text = dict(body)
     for printed in range(FIRST, LAST + 1):
         if printed in body:
             cut[printed] = strip_head(body[printed], head_keys)
@@ -381,6 +382,66 @@ def main():
             "description": description, "attributes": attributes,
         })
         stats["cross_reference" if see else "coord_" + status] += 1
+
+    # Ports described in running text inside another entry. An island group's entry (Fiji Islands, New
+    # Caledonia, Samoa) names its ports in paragraphs that open "Suva, in lat. 18°2' S., long. 178°24' E., is
+    # ...", with no heading of their own. One is taken as a port when the index lists the name for that page
+    # and the paragraph opens with the name and a position that reads cleanly.
+    taken = {key(p["port_name"]) for p in ports} | {key(a) for p in ports for a in p["other_names"]}
+    run_in = []
+    for ie in index_names:
+        if "entry" in ie or ie["see"] or not (FIRST <= ie["page"] <= LAST):
+            continue
+        for name in ie["names"]:
+            if key(name) in taken or len(key(name)) < 3:
+                continue
+            for pg in (ie["page"], ie["page"] + 1):
+                paras = [tidy(x) for x in re.split(r"\n\s*\n", page_text.get(pg, ""))]
+                at = next((i for i, x in enumerate(paras) if x.lower().startswith(name.lower() + ", in lat")), None)
+                if at is None:
+                    continue
+                c = COORD.search(paras[at][:300])
+                lat = c and decimal(c.group(1), c.group(2), "NS")
+                lon = c and decimal(c.group(3), c.group(4), "EW")
+                if lat is None or lon is None:
+                    continue
+                attrs = []
+                for x in paras[at + 1:]:
+                    if re.match(r"^[A-Z][^,]{2,40}, in lat", x) or RUNNING.match(x):
+                        break
+                    m = LABEL.match(x)
+                    if m and m.group(1) in PORT_LABELS:
+                        attrs.append({"label": m.group(1), "text": x[m.end():].strip()})
+                host = [p for p in ports if p["printed_page"] <= pg]
+                run_in.append((ie, name, pg, paras[at], c, lat, lon, attrs, host[-1] if host else None))
+                taken.add(key(name))
+                break
+    for ie, name, pg, para, c, lat, lon, attrs, host in run_in:
+        continent = [n for p, n in PARTS if p <= pg][-1]
+        a, b_, w, x = LIMITS[continent]
+        ok = a <= lat <= b_ and ((lon >= 95 or lon <= -120) if w is None else w <= lon <= x)
+        head = [l.strip() for l in page_text[pg].splitlines() if l.strip()][:4]
+        m = next((RUNNING.match(l) for l in head if RUNNING.match(l)), None)
+        get = lambda *names: next((t["text"] for t in attrs if t["label"] in names), "")
+        slug = re.sub(r"\s+", "_", key(name)) or "x"
+        seq[slug] += 1
+        uid = "urquhart1910:%s%s" % (slug, "" if seq[slug] == 1 else "_%d" % seq[slug])
+        ie["entry"], ie["entry_basis"] = uid, "described_in_running_text"
+        ports.append({
+            "urquhart_id": uid, "name_as_printed": name, "port_name": name,
+            "other_names": [n for n in ie["names"] if key(n) != key(name)], "index_names_referring_here": [],
+            "continent": continent, "country": tidy(m.group(1)) if m else (host["country"] if host else ""),
+            "section": host["section"] if host and m and key(host["country"]) == key(m.group(1)) else "", "printed_page": pg, "scan_page": scan[pg],
+            "see_also": "", "see_also_page": None,
+            "coord_as_printed": tidy("lat. %s %s, long. %s %s" % c.groups()),
+            "lat": lat if ok else None, "lon": lon if ok else None, "coord_status": "read" if ok else "suspect",
+            "population": None, "population_as_printed": "",
+            "imports": tidy(get("Imports", "Import")), "exports": tidy(get("Exports", "Export")),
+            "in_index": True, "subheadings": [], "description": para, "attributes": attrs,
+            "described_within": host["urquhart_id"] if host else "",
+        })
+        stats["described_in_running_text"] += 1
+    ports.sort(key=lambda p: p["printed_page"])      # stable: run-in ports follow the entry they sit in
 
     # Index names that only point into another port's entry.
     for ie in index_names:
