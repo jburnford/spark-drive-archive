@@ -17,7 +17,8 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `cust4_review_queue.tsv` | Headings with no concept yet, largest first, with candidate concepts. |
 | `cust4_units.tsv` | Every unit spelling and its normalised key. |
 | `cust4_repeated_images.tsv` | Page images transcribed twice: each image left out of the layer, the image of the same page that is kept, and how many of their lines are the same. Regenerated on every build. |
-| `cust4_figure_corrections.tsv` | Figures corrected because the countries of an article did not add up to its total, with the figure as read, the one used, the slip, and the total checked against. Regenerated on every build; see *Checks against the ledgers' totals*. |
+| `cust4_figure_corrections.tsv` | Every figure corrected: against the ledger's totals (the countries of an article did not add up to it) or against a hand transcription, with the figure as read, the one used, the slip, and the total or source checked against. Regenerated on every build; see *Checks against the ledgers' totals*. |
+| `curated_cust4_hand_checked_figures.tsv` | Figures read here that a hand transcription of the same page reads otherwise, where a second check (the line's rate, the ledger's own sums, or the abstract) agrees with the hand reading; with the evidence for each. A row whose figure is no longer the one read stops the build. |
 | `cust4_origins.tsv` | Every printed country or place of origin, the place it is linked to, and the years it appears in. |
 | `curated_cust4_origin_crosswalk.tsv` | The curated link from each printed origin to a place, with a reason per row. |
 | `curated_cust4_minted_places.tsv` | Places defined by the project where Wikidata has no fitting entry. |
@@ -259,4 +260,36 @@ to within 0.5%; Russia matches to the ton.
 
 A check of official values was tried and left out: the official rate of a heading from a given origin is fixed, but
 Scotland's rates differ from England's, several headings mix sorts with different rates, and the "Great Britain"
-column mixes both, so too many lines depart from the rate for good reason.
+column mixes both, so too many lines depart from the rate for good reason. Tested against the hand transcription of
+Canada (1809-1852), a rule that corrected any line whose value per unit a one-digit change brought back to its
+heading's rate was right in 2 of 8 cases; the rate is used below only as a second check, never alone.
+
+### Quantities against the abstracts
+
+The abstracts give each article's quantity too. Checked against a hand transcription of the timber accounts
+(1875-1899), the abstracts' quantities agree in 61 of 63 figures, and the two that differ were misread here. Where the
+countries' quantities of an article, in one unit, do not add up to the abstract, one line's quantity is corrected
+(`exact_quantity`, flag `quantity_corrected_to_total`) when one slip on one line, and no other, makes them add up to
+within one unit, **and** the line's value per unit then lies within 1.5 times the median of the other countries' (at
+least three) and nearer to it than before. Without the second test, a digit added to a small line too often fills a
+gap left by missing lines and gives the line a tenth of every other country's price. The build corrects 8
+quantities this way, among them stearine candles from Belgium in 1875 (149,877 cwt read for 49,877) and slates from
+Portugal in 1895 (1,777,320 read for 1,177,320). The figure as read stays in `amount_as_printed` and
+`amount_numeric`; the corrected one is in `amount_corrected`, which the chart's quantity mode uses.
+
+### Figures checked against hand transcriptions
+
+`curated_cust4_hand_checked_figures.tsv` corrects 14 figures (12 quantities, 2 values) where a hand transcription of
+the same page reads the figure otherwise **and** a second check agrees with the hand reading: the line's own rate
+(1820: Canada deals into London, £3,919 13s read for £5,919 13s, which is the Out Ports' rate on the same line), the
+ledger's own sums, or the countries adding up to the abstract (1875: Canada hewn fir 235,310 read for 256,310 and
+the abstract 1,506,357 for 1,508,357). The hand transcriptions used are Layer 1's CUST 4 series for Canada
+(1809-1852) and two timber workbooks (London timber imports 1809-1852; British North American timber by colony,
+1825-1899). A disagreement with a hand transcription is not enough by itself. Where the ledger's own sums
+(London + Out Ports = England, England + Scotland = Great Britain) can test it (34 of the disagreements with the
+Canada series listed in `CUST4_INGEST_REPORT.md`), this layer's reading holds every time, so many of those
+disagreements are slips in the hand transcription. The colonial timber workbook agrees with this layer in 655 of 784
+figures that can be compared (a further 39 within 2%). Of the rest, some are its own slips (1835 New Brunswick
+lathwood 43,007 for 4,307; 1855 Prince Edward Island timber, where the line's value is exactly £4 4s a load at this
+layer's figure), some are sums of headings this layer divides differently (1842 is entered under two tariffs), and
+some are a slip on one side or the other that no second check settles; these are left as read.
