@@ -2131,6 +2131,26 @@
        }
       ]
      }
+    },
+    {
+     "toponym": "Aden",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
     }
    ],
    "types": [
@@ -2153,7 +2173,7 @@
        "in": "1800"
       },
       "end": {
-       "in": "1802"
+       "in": "1910"
       }
      }
     ]
@@ -8528,8 +8548,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     13.5,
-     -9.0505
+     17.35,
+     -12.35
     ]
    },
    "when": {
@@ -8547,7 +8567,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q541858"
+     "identifier": "wd:Q2826232"
     }
    ],
    "descriptions": [
@@ -16669,27 +16689,6 @@
      "toponym": "BALTIMORE",
      "citations": [
       {
-       "label": "CLIWOC ship logbooks, release 2.1",
-       "@id": "https://github.com/jburnford/CLIWOC_work"
-      }
-     ],
-     "when": {
-      "timespans": [
-       {
-        "start": {
-         "in": "1783"
-        },
-        "end": {
-         "in": "1783"
-        }
-       }
-      ]
-     }
-    },
-    {
-     "toponym": "BALTIMORE",
-     "citations": [
-      {
        "label": "Timber Trades Journal import lists, 1874-1900",
        "@id": "https://github.com/jburnford/timber-data"
       }
@@ -16783,7 +16782,7 @@
     "timespans": [
      {
       "start": {
-       "in": "1783"
+       "in": "1816"
       },
       "end": {
        "in": "1910"
@@ -16803,6 +16802,55 @@
      "lang": "en"
     }
    ]
+  },
+  {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_baltimore_cliwoc_logbooks",
+   "type": "Feature",
+   "properties": {
+    "title": "Baltimore"
+   },
+   "names": [
+    {
+     "toponym": "BALTIMORE",
+     "citations": [
+      {
+       "label": "CLIWOC ship logbooks, release 2.1",
+       "@id": "https://github.com/jburnford/CLIWOC_work"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1783"
+        },
+        "end": {
+         "in": "1783"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": null,
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1783"
+      },
+      "end": {
+       "in": "1783"
+      }
+     }
+    ]
+   }
   },
   {
    "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_baltimore_harbour",
@@ -20349,6 +20397,26 @@
      }
     },
     {
+     "toponym": "Basse Terre",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
      "toponym": "Basse-Terre",
      "citations": [
       {
@@ -20356,46 +20424,6 @@
        "@id": "https://enslaved.org"
       }
      ]
-    },
-    {
-     "toponym": "Basse-Terre",
-     "citations": [
-      {
-       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
-      }
-     ],
-     "when": {
-      "timespans": [
-       {
-        "start": {
-         "in": "1910"
-        },
-        "end": {
-         "in": "1910"
-        }
-       }
-      ]
-     }
-    },
-    {
-     "toponym": "Basse-Terre (St. Kitts)",
-     "citations": [
-      {
-       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
-      }
-     ],
-     "when": {
-      "timespans": [
-       {
-        "start": {
-         "in": "1910"
-        },
-        "end": {
-         "in": "1910"
-        }
-       }
-      ]
-     }
     }
    ],
    "types": [
@@ -20486,14 +20514,34 @@
    }
   },
   {
-   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_basse_terre_urquhart_1910_basse_terre",
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_basse_terre_st_kitts",
    "type": "Feature",
    "properties": {
-    "title": "Basse Terre"
+    "title": "Basse-Terre (St. Kitts)"
    },
    "names": [
     {
-     "toponym": "Basse Terre",
+     "toponym": "Basse-Terre",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Basse-Terre (St. Kitts)",
      "citations": [
       {
        "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
@@ -20522,8 +20570,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -61.7328,
-     15.9969
+     -62.7342,
+     17.2983
     ]
    },
    "when": {
@@ -20541,7 +20589,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q167024"
+     "identifier": "wd:Q41295"
     }
    ],
    "descriptions": [
@@ -29913,6 +29961,46 @@
        "@id": "https://github.com/jburnford/timber-data"
       }
      ]
+    },
+    {
+     "toponym": "Bordeaux",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Bordeaux and Pauillac",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
     }
    ],
    "types": [
@@ -29935,7 +30023,7 @@
        "in": "1686"
       },
       "end": {
-       "in": "1900"
+       "in": "1910"
       }
      }
     ]
@@ -30590,7 +30678,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q172455"
+     "identifier": "wd:Q81997"
     }
    ],
    "descriptions": [
@@ -40891,6 +40979,92 @@
    ]
   },
   {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_candia_or_megalo_kastro",
+   "type": "Feature",
+   "properties": {
+    "title": "Candia or Megalo Kastro"
+   },
+   "names": [
+    {
+     "toponym": "Candia",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Candia or Megalo Kastro",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1344,
+     35.3403
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1910"
+      },
+      "end": {
+       "in": "1910"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q160544"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Point taken from: wikidata.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
    "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_canea",
    "type": "Feature",
    "properties": {
@@ -41573,8 +41747,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -72.1947,
-     19.7331
+     -72.2,
+     19.75
     ]
    },
    "when": {
@@ -41592,7 +41766,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q2286957"
+     "identifier": "wd:Q216835"
     }
    ],
    "descriptions": [
@@ -50032,6 +50206,152 @@
    ]
   },
   {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_chalkis_and_euripo_straits",
+   "type": "Feature",
+   "properties": {
+    "title": "Khalkis"
+   },
+   "names": [
+    {
+     "toponym": "Chalcis",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Chalkis",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Chalkis and Euripo Straits",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Euripo",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Khalkis",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.595,
+     38.4625
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1910"
+      },
+      "end": {
+       "in": "1910"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q200133"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Point taken from: wikidata.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
    "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_chama",
    "type": "Feature",
    "properties": {
@@ -55953,7 +56273,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q2631512"
+     "identifier": "wd:Q110011"
     }
    ],
    "descriptions": [
@@ -95604,6 +95924,92 @@
    ]
   },
   {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_guantanamo_or_cumberland_harbour",
+   "type": "Feature",
+   "properties": {
+    "title": "Guantanamo or Cumberland Harbour"
+   },
+   "names": [
+    {
+     "toponym": "Guantanamo",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Guantanamo or Cumberland Harbour",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -75.2061,
+     20.1383
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1910"
+      },
+      "end": {
+       "in": "1910"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q185156"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Point taken from: wikidata.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
    "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_guatemala",
    "type": "Feature",
    "properties": {
@@ -100444,7 +100850,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q1431464"
+     "identifier": "wd:Q10518562"
     }
    ],
    "descriptions": [
@@ -122101,7 +122507,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q762039"
+     "identifier": "wd:Q3362082"
     }
    ],
    "descriptions": [
@@ -149054,6 +149460,26 @@
      }
     },
     {
+     "toponym": "Messina",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
      "toponym": "Messina 1838",
      "citations": [
       {
@@ -149094,7 +149520,7 @@
        "in": "1833"
       },
       "end": {
-       "in": "1890"
+       "in": "1910"
       }
      }
     ]
@@ -151995,7 +152421,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q1618505"
+     "identifier": "wd:Q10587563"
     }
    ],
    "descriptions": [
@@ -158069,7 +158495,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q3499438"
+     "identifier": "wd:Q6962086"
     }
    ],
    "descriptions": [
@@ -163880,8 +164306,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -71.3133,
-     41.49
+     -71.3119,
+     41.4917
     ]
    },
    "when": {
@@ -163896,9 +164322,15 @@
      }
     ]
    },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q54264"
+    }
+   ],
    "descriptions": [
     {
-     "value": "Point taken from: enslaved org.",
+     "value": "Point taken from: wikidata.",
      "lang": "en"
     }
    ]
@@ -174100,8 +174532,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -76.2,
-     38.7
+     -76.1708,
+     38.6867
     ]
    },
    "when": {
@@ -174116,9 +174548,15 @@
      }
     ]
    },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q753781"
+    }
+   ],
    "descriptions": [
     {
-     "value": "Point taken from: enslaved org.",
+     "value": "Point taken from: wikidata.",
      "lang": "en"
     }
    ]
@@ -189483,8 +189921,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -3.3559,
-     47.7084
+     -3.3533,
+     47.7067
     ]
    },
    "when": {
@@ -189499,9 +189937,15 @@
      }
     ]
    },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q128223"
+    }
+   ],
    "descriptions": [
     {
-     "value": "Point taken from: enslaved org.",
+     "value": "Point taken from: wikidata.",
      "lang": "en"
     }
    ]
@@ -191161,27 +191605,6 @@
    },
    "names": [
     {
-     "toponym": "PORT ROYAL",
-     "citations": [
-      {
-       "label": "CLIWOC ship logbooks, release 2.1",
-       "@id": "https://github.com/jburnford/CLIWOC_work"
-      }
-     ],
-     "when": {
-      "timespans": [
-       {
-        "start": {
-         "in": "1753"
-        },
-        "end": {
-         "in": "1802"
-        }
-       }
-      ]
-     }
-    },
-    {
      "toponym": "Port Royal",
      "citations": [
       {
@@ -191228,7 +191651,7 @@
     "timespans": [
      {
       "start": {
-       "in": "1753"
+       "in": "1874"
       },
       "end": {
        "in": "1910"
@@ -191245,6 +191668,73 @@
    "descriptions": [
     {
      "value": "Point taken from: timber trades journal.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_port_royal_cliwoc_logbooks",
+   "type": "Feature",
+   "properties": {
+    "title": "Port Royal"
+   },
+   "names": [
+    {
+     "toponym": "PORT ROYAL",
+     "citations": [
+      {
+       "label": "CLIWOC ship logbooks, release 2.1",
+       "@id": "https://github.com/jburnford/CLIWOC_work"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1753"
+        },
+        "end": {
+         "in": "1802"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -76.8414,
+     17.9375
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1753"
+      },
+      "end": {
+       "in": "1802"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q685357"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Point taken from: wikidata.",
      "lang": "en"
     }
    ]
@@ -191287,8 +191777,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -76.92,
-     17.9333
+     -76.8414,
+     17.9375
     ]
    },
    "when": {
@@ -191303,9 +191793,15 @@
      }
     ]
    },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q685357"
+    }
+   ],
    "descriptions": [
     {
-     "value": "Point taken from: enslaved org.",
+     "value": "Point taken from: wikidata.",
      "lang": "en"
     }
    ]
@@ -204330,6 +204826,92 @@
    ]
   },
   {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_reggio_calabria",
+   "type": "Feature",
+   "properties": {
+    "title": "Reggio (Calabria)"
+   },
+   "names": [
+    {
+     "toponym": "Reggio",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Reggio (Calabria)",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.65,
+     38.1144
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1910"
+      },
+      "end": {
+       "in": "1910"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q8471"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Point taken from: wikidata.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
    "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_rejang_river",
    "type": "Feature",
    "properties": {
@@ -206099,26 +206681,6 @@
      }
     },
     {
-     "toponym": "Rio",
-     "citations": [
-      {
-       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
-      }
-     ],
-     "when": {
-      "timespans": [
-       {
-        "start": {
-         "in": "1910"
-        },
-        "end": {
-         "in": "1910"
-        }
-       }
-      ]
-     }
-    },
-    {
      "toponym": "Rio Janeiro",
      "citations": [
       {
@@ -206133,26 +206695,6 @@
         },
         "end": {
          "in": "1834"
-        }
-       }
-      ]
-     }
-    },
-    {
-     "toponym": "Rio Marina",
-     "citations": [
-      {
-       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
-      }
-     ],
-     "when": {
-      "timespans": [
-       {
-        "start": {
-         "in": "1910"
-        },
-        "end": {
-         "in": "1910"
         }
        }
       ]
@@ -206199,7 +206741,7 @@
        "in": "1771"
       },
       "end": {
-       "in": "1910"
+       "in": "1890"
       }
      }
     ]
@@ -207504,6 +208046,92 @@
     {
      "type": "closeMatch",
      "identifier": "wd:Q826566"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Point taken from: wikidata.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_rio_marina",
+   "type": "Feature",
+   "properties": {
+    "title": "Rio Marina"
+   },
+   "names": [
+    {
+     "toponym": "Rio",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "Rio Marina",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4167,
+     42.8167
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1910"
+      },
+      "end": {
+       "in": "1910"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q157861"
     }
    ],
    "descriptions": [
@@ -214491,8 +215119,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -61.1667,
-     14.7333
+     -61.1753,
+     14.7431
     ]
    },
    "when": {
@@ -214507,9 +215135,15 @@
      }
     ]
    },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q589980"
+    }
+   ],
    "descriptions": [
     {
-     "value": "Point taken from: enslaved org.",
+     "value": "Point taken from: wikidata.",
      "lang": "en"
     }
    ]
@@ -241421,6 +242055,66 @@
    }
   },
   {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_st_pierre_urquhart_1910_saint_pierre_2",
+   "type": "Feature",
+   "properties": {
+    "title": "St. Pierre"
+   },
+   "names": [
+    {
+     "toponym": "St. Pierre",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -56.2333,
+     47.7333
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1910"
+      },
+      "end": {
+       "in": "1910"
+      }
+     }
+    ]
+   },
+   "descriptions": [
+    {
+     "value": "Point taken from: urquhart 1910.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
    "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_st_raphael",
    "type": "Feature",
    "properties": {
@@ -241816,30 +242510,9 @@
    "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_st_thomas",
    "type": "Feature",
    "properties": {
-    "title": "St Thomas"
+    "title": "St. Thomas"
    },
    "names": [
-    {
-     "toponym": "ST THOMAS",
-     "citations": [
-      {
-       "label": "CLIWOC ship logbooks, release 2.1",
-       "@id": "https://github.com/jburnford/CLIWOC_work"
-      }
-     ],
-     "when": {
-      "timespans": [
-       {
-        "start": {
-         "in": "1752"
-        },
-        "end": {
-         "in": "1851"
-        }
-       }
-      ]
-     }
-    },
     {
      "toponym": "St. Thomas",
      "citations": [
@@ -241907,7 +242580,7 @@
     "timespans": [
      {
       "start": {
-       "in": "1752"
+       "in": "1874"
       },
       "end": {
        "in": "1910"
@@ -241918,12 +242591,185 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q3463443"
+     "identifier": "wd:Q141946"
     }
    ],
    "descriptions": [
     {
      "value": "Point taken from: timber trades journal.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_st_thomas_and_prince_s_islands",
+   "type": "Feature",
+   "properties": {
+    "title": "St. Thomas and Prince's Islands"
+   },
+   "names": [
+    {
+     "toponym": "SAN THOMÉ ISLAND",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "ST. THOMAS",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "toponym": "St. Thomas and Prince's Islands",
+     "citations": [
+      {
+       "label": "G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1910"
+        },
+        "end": {
+         "in": "1910"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.61,
+     0.22
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1910"
+      },
+      "end": {
+       "in": "1910"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q233124"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Point taken from: wikidata.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_st_thomas_cliwoc_logbooks",
+   "type": "Feature",
+   "properties": {
+    "title": "St Thomas"
+   },
+   "names": [
+    {
+     "toponym": "ST THOMAS",
+     "citations": [
+      {
+       "label": "CLIWOC ship logbooks, release 2.1",
+       "@id": "https://github.com/jburnford/CLIWOC_work"
+      }
+     ],
+     "when": {
+      "timespans": [
+       {
+        "start": {
+         "in": "1752"
+        },
+        "end": {
+         "in": "1851"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -64.9167,
+     18.3333
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1752"
+      },
+      "end": {
+       "in": "1851"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q463937"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Point taken from: wikidata.",
      "lang": "en"
     }
    ]
@@ -241966,8 +242812,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -64.94,
-     18.3414
+     -64.9167,
+     18.3333
     ]
    },
    "when": {
@@ -241982,9 +242828,15 @@
      }
     ]
    },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q463937"
+    }
+   ],
    "descriptions": [
     {
-     "value": "Point taken from: enslaved org.",
+     "value": "Point taken from: wikidata.",
      "lang": "en"
     }
    ]
@@ -242677,7 +243529,53 @@
        }
       ]
      }
-    },
+    }
+   ],
+   "types": [
+    {
+     "label": "port",
+     "sourceLabel": "port"
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -61.2,
+     13.25
+    ]
+   },
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "in": "1763"
+      },
+      "end": {
+       "in": "1838"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q379656"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Point taken from: wikidata.",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "@id": "https://jimclifford.ca/spark-drive-archive/ports/port_st_vincent_urquhart_1910_saint_vincent",
+   "type": "Feature",
+   "properties": {
+    "title": "St. Vincent"
+   },
+   "names": [
     {
      "toponym": "St. Vincent",
      "citations": [
@@ -242708,15 +243606,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -61.2,
-     13.25
+     -24.988,
+     16.8914
     ]
    },
    "when": {
     "timespans": [
      {
       "start": {
-       "in": "1763"
+       "in": "1910"
       },
       "end": {
        "in": "1910"
@@ -242727,7 +243625,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q757"
+     "identifier": "wd:Q495547"
     }
    ],
    "descriptions": [

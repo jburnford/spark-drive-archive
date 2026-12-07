@@ -5363,7 +5363,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1879	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1879	17
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1879	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1879	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_george	St. George	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1879	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1879	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1879	94
@@ -5375,6 +5374,7 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_malo	St. Ma
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1879	8
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	lathwood	htc:0298	Lathwood	curated_crosswalk	exact	1879	8
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	sleepers	htc:0747	Sleepers	curated_crosswalk	exact	1879	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1879	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	logs	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	narrower	1879	5
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	pit props	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1879	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	sleepers	htc:0747	Sleepers	curated_crosswalk	exact	1879	1
@@ -8349,8 +8349,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	splits			new_concept_needed		1881	9
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1881	3
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1881	14
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1881	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1881	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_george	St. George	shipped_from	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1881	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1881	35
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	blocks			new_concept_needed		1881	2
@@ -8385,6 +8383,8 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	rickers	htc:0585	Hop Hoop Telegraph and other Poles	curated_crosswalk	narrower	1881	17
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1881	4
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1881	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1881	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1881	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	pit props	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1881	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1881	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1881	2
@@ -11626,11 +11626,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1883	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1883	17
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood pulp	htc:0868	Paper Making Materials Pulp of Wood	curated_crosswalk	exact	1883	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1883	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deal ends	htc:0067	Deal Ends	curated_crosswalk	exact	1883	2
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1883	3
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1883	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	firewood	htc:0044	Firewood	curated_crosswalk	exact	1883	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	batten ends	htc:0580	Timber Batten Ends	curated_crosswalk	exact	1883	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1883	50
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	blocks			new_concept_needed		1883	2
@@ -11670,6 +11665,11 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	squares	htc:1448	Wood and Timber Hewn	curated_crosswalk	narrower	1883	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1883	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1883	2
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1883	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deal ends	htc:0067	Deal Ends	curated_crosswalk	exact	1883	2
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1883	3
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1883	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	firewood	htc:0044	Firewood	curated_crosswalk	exact	1883	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1883	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1883	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	balks	htc:0961	Wood Balks	curated_crosswalk	exact	1883	2
@@ -15231,7 +15231,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1885	11
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1885	3
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1885	9
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1885	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1885	61
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1885	31
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	deal ends	htc:0067	Deal Ends	curated_crosswalk	exact	1885	47
@@ -15268,6 +15267,7 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	rickers	htc:0585	Hop Hoop Telegraph and other Poles	curated_crosswalk	narrower	1885	7
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1885	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1885	3
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1885	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	oars	htc:0093	Oars	curated_crosswalk	exact	1885	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	sleepers	htc:0747	Sleepers	curated_crosswalk	exact	1885	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1885	2
@@ -18360,8 +18360,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	spars	htc:0057	Spars	curated_crosswalk	exact	1887	3
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1887	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1887	2
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1887	3
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1887	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1887	55
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1887	25
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	deal ends	htc:0067	Deal Ends	curated_crosswalk	exact	1887	36
@@ -18397,6 +18395,8 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	rickers	htc:0585	Hop Hoop Telegraph and other Poles	curated_crosswalk	narrower	1887	89
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	squares	htc:1448	Wood and Timber Hewn	curated_crosswalk	narrower	1887	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1887	19
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1887	3
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1887	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1887	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1887	3
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	firewood	htc:0044	Firewood	curated_crosswalk	exact	1887	4
@@ -21939,10 +21939,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	sleepers	htc:0747	Sleepers	curated_crosswalk	exact	1889	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	spars	htc:0057	Spars	curated_crosswalk	exact	1889	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1889	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1889	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1889	5
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1889	3
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1889	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	pit props	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1889	3
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	pitwood	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1889	4
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	batten ends	htc:0580	Timber Batten Ends	curated_crosswalk	exact	1889	1
@@ -21994,6 +21990,10 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	spars	htc:0057	Spars	curated_crosswalk	exact	1889	3
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1889	3
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1889	11
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1889	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1889	5
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1889	3
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1889	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1889	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	blocks			new_concept_needed		1889	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1889	2
@@ -25678,8 +25678,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	splits			new_concept_needed		1891	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1891	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1891	3
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1891	3
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1891	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	pitwood	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1891	4
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1891	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1891	38
@@ -25719,6 +25717,8 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	sleepers	htc:0747	Sleepers	curated_crosswalk	exact	1891	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1891	10
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	woodware	htc:0108	Wood Manufactures	curated_crosswalk	narrower	1891	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1891	3
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1891	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1891	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1891	4
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	blocks			new_concept_needed		1891	1
@@ -29271,7 +29271,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1893	4
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_helens	St Helens	arrived_at	lumber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	narrower	1893	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_helens	St Helens	arrived_at	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1893	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1893	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1893	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	pit props	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1893	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	pitwood	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1893	3
@@ -29319,6 +29318,7 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	splits			new_concept_needed		1893	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	trellis	htc:0108	Wood Manufactures	curated_crosswalk	narrower	1893	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1893	10
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1893	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1893	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1893	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1893	3
@@ -32371,10 +32371,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	spars	htc:0057	Spars	curated_crosswalk	exact	1895	5
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1895	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1895	6
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1895	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1895	5
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1895	3
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	sleepers	htc:0747	Sleepers	curated_crosswalk	exact	1895	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	pitwood	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1895	3
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1895	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1895	33
@@ -32416,6 +32412,10 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	squares	htc:1448	Wood and Timber Hewn	curated_crosswalk	narrower	1895	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1895	3
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1895	8
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1895	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1895	5
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1895	3
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	sleepers	htc:0747	Sleepers	curated_crosswalk	exact	1895	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	balks	htc:0961	Wood Balks	curated_crosswalk	exact	1895	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1895	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1895	1
@@ -35976,13 +35976,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	splits			new_concept_needed		1897	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1897	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1897	8
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1897	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deal ends	htc:0067	Deal Ends	curated_crosswalk	exact	1897	2
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1897	5
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1897	4
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	firewood	htc:0044	Firewood	curated_crosswalk	exact	1897	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	planks	htc:0004	Planks and Boards	curated_crosswalk	narrower	1897	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1897	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	pitwood	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1897	4
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1897	35
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1897	37
@@ -36028,6 +36021,13 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	spars	htc:0057	Spars	curated_crosswalk	exact	1897	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	staves	htc:0089	Wood and Timber Staves - Sawn or Split, Planed or Dressed	curated_crosswalk	exact	1897	4
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1897	22
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1897	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deal ends	htc:0067	Deal Ends	curated_crosswalk	exact	1897	2
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1897	5
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1897	4
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	firewood	htc:0044	Firewood	curated_crosswalk	exact	1897	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	planks	htc:0004	Planks and Boards	curated_crosswalk	narrower	1897	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1897	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stavanger	Stavanger	shipped_from	pitwood	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1897	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1897	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1897	6
@@ -39597,11 +39597,6 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	So
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	sleepers	htc:0747	Sleepers	curated_crosswalk	exact	1899	5
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	spars	htc:0057	Spars	curated_crosswalk	exact	1899	8
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_southampton	Southampton	arrived_at	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1899	3
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1899	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1899	2
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deal ends	htc:0067	Deal Ends	curated_crosswalk	exact	1899	1
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1899	5
-llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1899	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	pit props	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1899	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_estephe	St. Estephe	shipped_from	pitwood	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	curated_crosswalk	exact	1899	8
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_john	St. John	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1899	22
@@ -39647,6 +39642,11 @@ llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	timber	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1899	2
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	wood	htc:1864	Wood and Timber Rough Hewn Sawn or Split	curated_crosswalk	exact	1899	15
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_petersburg	St. Petersburg	shipped_from	woodware	htc:0108	Wood Manufactures	curated_crosswalk	narrower	1899	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	battens	htc:0131	Battens	curated_crosswalk	exact	1899	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1899	2
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deal ends	htc:0067	Deal Ends	curated_crosswalk	exact	1899	1
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	deals	htc:0033	Deals	curated_crosswalk	exact	1899	5
+llm_extracted	Timber Trades Journal, weekly import lists	oep:port_st_thomas	St. Thomas	shipped_from	ends	htc:0432	Timber Deals and Deal ends	curated_crosswalk	narrower	1899	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	balks	htc:0961	Wood Balks	curated_crosswalk	exact	1899	1
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	boards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1899	7
 llm_extracted	Timber Trades Journal, weekly import lists	oep:port_stettin	Stettin	shipped_from	boxboards	htc:0004	Planks and Boards	curated_crosswalk	narrower	1899	3
