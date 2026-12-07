@@ -12,7 +12,8 @@ Output: layer2_llm/cust4/
   (row_kind: entry; country_total, the ledger's own total of a country; origin_total, a combined account whose
    parts are also entered that year, see curated_cust4_origin_totals.tsv; other_account,
    a section that is a different account, see curated_cust4_other_accounts.tsv; repeated_line, a line
-   entered twice, see cust4_figure_corrections.tsv; listed_no_entry)
+   entered twice, see cust4_figure_corrections.tsv; listed_no_entry. amount_corrected: a quantity corrected
+   against a hand transcription or the ledger's abstract, the figure as read staying in amount_as_printed)
           cust4_origins.tsv           every printed country or place of origin and the place it is linked to
           cust4_review_queue.tsv      headings with no concept, largest first, with candidate concepts
           CUST4_INGEST_REPORT.md
@@ -150,7 +151,7 @@ OBS_COLUMNS = [
     "record_id", "extraction_layer", "source_file", "vol_id", "tna_ref", "image_seq", "ledger_page", "row_idx",
     "series_name", "year", "commodity_group_as_printed", "commodity_as_printed", "heading_full", "heading_core",
     "status_qualifiers", "origin_as_printed", "destination", "row_kind", "qty_british_bottoms",
-    "qty_foreign_bottoms", "qty_total_as_printed", "amount_as_printed", "amount_basis", "amount_numeric",
+    "qty_foreign_bottoms", "qty_total_as_printed", "amount_as_printed", "amount_basis", "amount_numeric", "amount_corrected",
     "unit_as_printed", "unit_norm", "value_as_printed", "value_pounds", "real_value_as_printed",
     "real_value_pounds", "duty_as_printed", "duty_pounds",
     "concept_id", "concept_label", "mapping_basis", "mapping_relation", "qa_flags",
@@ -606,6 +607,139 @@ def one_edit_variants(digits):
     return {t: e for t, e in out.items() if len(t) >= 3 and t[0] != "0"}
 
 
+def apply_hand_checked_figures(obs, flags_count):
+    """curated_cust4_hand_checked_figures.tsv: record_id, field (amount or value), as_read, corrected, hand_source,
+    evidence. A figure read from the ledger that a hand transcription of the same page reads otherwise, where a
+    second, independent check agrees with the hand reading: the ledger's own rate on the line (official values
+    were a fixed rate per unit), its own sums (England + Scotland = Great Britain), or the countries adding up to
+    the ledger's abstract. A disagreement with the hand transcription alone is not enough: where the ledger's own
+    sums can be tested they mostly hold for this layer's reading. What the ledger shows as read is kept; an amount
+    is corrected in amount_corrected, a value in value_pounds (or real_value_pounds). Every row must name a record
+    whose figure is still the one read, so that a change in the layer stops the build rather than a wrong fix."""
+    path = OUT / "curated_cust4_hand_checked_figures.tsv"
+    by_id = {r["record_id"]: r for r in obs}
+    fixes, problems = [], []
+    for i, x in enumerate(read_tsv(path), 2):
+        r = by_id.get(x["record_id"].strip())
+        field, old, new = x["field"].strip(), x["as_read"].strip(), x["corrected"].strip()
+        if r is None:
+            problems.append(f"line {i}: no record {x['record_id']!r}")
+            continue
+        if not x["evidence"].strip() or not x["hand_source"].strip():
+            problems.append(f"line {i}: no evidence or hand source")
+        if field == "amount":
+            if r["amount_as_printed"].strip() != old:
+                problems.append(f"line {i}: amount read is {r['amount_as_printed']!r}, not {old!r}")
+                continue
+            r["amount_corrected"] = new
+            before, after = old, new
+        elif field == "value":
+            pf = "value_pounds" if r.get("value_pounds") else "real_value_pounds"
+            af = pf.replace("_pounds", "_as_printed")
+            p, flag = lsd_to_pounds(new, pf == "real_value_pounds" and "." not in new)
+            if r[af].strip() != old or flag or not p:
+                problems.append(f"line {i}: {af} read is {r[af]!r}, not {old!r} (or {new!r} is not a sum of money)")
+                continue
+            before, after = r[pf], p
+            r[pf] = p
+            field = pf
+        else:
+            problems.append(f"line {i}: field must be amount or value, not {field!r}")
+            continue
+        r["qa_flags"] = ";".join(f for f in (r["qa_flags"], "figure_corrected_hand_checked") if f)
+        flags_count["figure_corrected_hand_checked"] += 1
+        fixes.append({"year": r["year"], "record_id": r["record_id"], "source_file": r["source_file"],
+                      "image_seq": r["image_seq"], "row_idx": r["row_idx"], "destination": r["destination"],
+                      "origin_as_printed": r["origin_as_printed"], "heading_full": r["heading_full"],
+                      "concept_id": r["concept_id"], "field": field, "as_printed": old, "figure_before": before,
+                      "figure_after": after, "rule": "hand_checked", "slip": "", "countries_minus_total": "",
+                      "total": "", "total_source": x["hand_source"].strip()})
+    if problems:
+        raise SystemExit("curated_cust4_hand_checked_figures.tsv:\n  " + "\n  ".join(problems))
+    return fixes
+
+
+QTY_RATE_FACTOR = 1.5  # a corrected quantity must bring the line's value per unit within this factor of the others
+
+
+def reconcile_quantities_with_abstracts(obs, origin_xw, flags_count):
+    """The abstracts give each article's quantity as well as its value (1870 on). Checked against the hand
+    transcription of timber (1875-1899), the abstracts' quantities agree with it in 61 of 63 figures, so they are a
+    sound total. Where the countries of an article, in one unit, add up to more or less than the abstract's
+    quantity, one line's quantity is corrected when (1) one figure, one slip away from the printed one (see
+    one_edit_variants), makes the countries add up to the abstract to within one unit, and no other line or slip
+    does; and (2) the line's own value supports the new figure: with it, the line's value per unit is within
+    QTY_RATE_FACTOR of the median of the other countries' (at least three of them) and nearer to it than before.
+    The second test is needed for quantities: without it a digit added to a small line too often makes up a gap
+    left by lines missing or mapped elsewhere, giving a line a price one tenth of every other country's.
+    Only plain whole-number quantities are tested. The figure as read stays in amount_as_printed and
+    amount_numeric; the corrected one is written to amount_corrected."""
+    def unit_key(u):
+        return re.sub(r"s$", "", (u or "").strip())
+
+    def qty(r):
+        return float(r.get("amount_corrected") or r["amount_numeric"])
+
+    def pounds(r):
+        v = r.get("value_pounds") or r.get("real_value_pounds")
+        return float(v) if v else None
+
+    cty, ab = defaultdict(list), defaultdict(float)
+    for rec in obs:
+        if (rec["row_kind"] != "entry" or not rec.get("concept_id") or rec.get("mapping_basis") == "not_commodity"
+                or int(rec["year"]) < 1870 or not re.fullmatch(r"\d+", rec.get("amount_corrected") or rec["amount_numeric"] or "")):
+            continue
+        ok = norm_key(rec["origin_as_printed"])
+        is_ab = (origin_xw.get(ok, {}).get("action") == "not_place"
+                 and re.search(r"\b(united kingdom|abstract|all countries)\b", ok) is not None)
+        k = (rec["year"], rec["destination"], rec["concept_id"], unit_key(rec["unit_norm"]))
+        if is_ab:
+            ab[k] += qty(rec)
+        else:
+            cty[k].append(rec)
+    fixes = []
+    for k, a in sorted(ab.items()):
+        lines = cty.get(k, [])
+        if not lines or a <= 0:
+            continue
+        d = sum(qty(r) for r in lines) - a
+        if abs(d) <= 1.0:
+            continue
+        exact = []
+        for r in lines:
+            if r.get("amount_corrected"):
+                continue
+            digits, v = r["amount_numeric"], qty(r)
+            if len(digits) < 3:
+                continue
+            for t, how in one_edit_variants(digits).items():
+                if abs(d - (v - float(t))) <= 1.0:
+                    exact.append((r, t, how))
+        if len(exact) != 1:
+            continue
+        r, t, how = exact[0]
+        p, q0, q1 = pounds(r), qty(r), float(t)
+        rates = [pounds(x) / qty(x) for x in lines if x is not r and pounds(x) and qty(x) > 0]
+        if not p or len(rates) < 3:
+            continue
+        rates.sort()
+        med = rates[len(rates) // 2] if len(rates) % 2 else (rates[len(rates) // 2 - 1] + rates[len(rates) // 2]) / 2
+        far0, far1 = max(p / q0 / med, med * q0 / p), max(p / q1 / med, med * q1 / p)
+        if not (far1 <= QTY_RATE_FACTOR and far1 < far0):
+            continue
+        r["amount_corrected"] = t
+        r["qa_flags"] = ";".join(f for f in (r["qa_flags"], "quantity_corrected_to_total") if f)
+        flags_count["quantity_corrected_to_total"] += 1
+        fixes.append({"year": r["year"], "record_id": r["record_id"], "source_file": r["source_file"],
+                      "image_seq": r["image_seq"], "row_idx": r["row_idx"], "destination": r["destination"],
+                      "origin_as_printed": r["origin_as_printed"], "heading_full": r["heading_full"],
+                      "concept_id": r["concept_id"], "field": "amount", "as_printed": r["amount_as_printed"],
+                      "figure_before": r["amount_numeric"], "figure_after": t, "rule": "exact_quantity",
+                      "slip": how, "countries_minus_total": f"{d:.0f}", "total": f"{a:.0f}",
+                      "total_source": "abstract"})
+    return fixes
+
+
 def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
     """The later ledgers (and a few earlier pages) give, beside the countries, the ledger's own total of each article
     (an abstract, entered under "United Kingdom", "Abstract" or "All Countries", from 1870; other origins marked
@@ -681,7 +815,7 @@ def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
                       "image_seq": r["image_seq"], "row_idx": r["row_idx"], "destination": r["destination"],
                       "origin_as_printed": r["origin_as_printed"], "heading_full": r["heading_full"],
                       "concept_id": r["concept_id"], "field": f, "as_printed": r.get(k[3] + "_as_printed", ""),
-                      "pounds_before": pounds_str(before), "pounds_after": pounds_str(nv) if rule != "doubled" else "",
+                      "figure_before": pounds_str(before), "figure_after": pounds_str(nv) if rule != "doubled" else "",
                       "rule": rule, "slip": how, "countries_minus_total": f"{d:.0f}", "total": f"{a:.0f}",
                       "total_source": source})
         flag = {"exact": "figure_corrected_to_total", "near": "figure_corrected_near_total",
@@ -1073,8 +1207,12 @@ def main():
             unheaded[rec["year"]] += 1
     print("unheaded lines read as country totals:", dict(sorted(unheaded.items())))
 
-    fixes = reconcile_with_abstracts(obs, load_origin_crosswalk(), flags_count, load_hand_totals(reg))
-    print("figures corrected against totals:", dict(Counter((x["total_source"], x["rule"]) for x in fixes)))
+    for rec in obs:
+        rec.setdefault("amount_corrected", "")
+    fixes = apply_hand_checked_figures(obs, flags_count)
+    fixes += reconcile_with_abstracts(obs, load_origin_crosswalk(), flags_count, load_hand_totals(reg))
+    fixes += reconcile_quantities_with_abstracts(obs, load_origin_crosswalk(), flags_count)
+    print("figures corrected:", dict(Counter((x["field"].split("_")[0], x["rule"]) for x in fixes)))
 
     OUT.mkdir(parents=True, exist_ok=True)
     with gzip.GzipFile(OUT / "cust4_observations.tsv.gz", "wb", mtime=0) as gz:
@@ -1109,7 +1247,7 @@ def main():
         w.writerows(repeated)
 
     fix_cols = ["year", "record_id", "source_file", "image_seq", "row_idx", "destination", "origin_as_printed",
-                "heading_full", "concept_id", "field", "as_printed", "pounds_before", "pounds_after", "rule", "slip",
+                "heading_full", "concept_id", "field", "as_printed", "figure_before", "figure_after", "rule", "slip",
                 "countries_minus_total", "total", "total_source"]
     with open(OUT / "cust4_figure_corrections.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fix_cols, delimiter="\t", lineterminator="\n")

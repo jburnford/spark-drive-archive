@@ -415,7 +415,8 @@ def main():
                 l = lines.setdefault(key, {"o": okey(r["origin_as_printed"]), "y": r["year"], "c": r["concept_id"], "v": {},
                                            "q": {}})
                 unit_seen.add(r["unit_norm"])
-                q = line_qty(r["amount_as_printed"], r["unit_norm"])
+                # a quantity corrected against a hand transcription or the ledger's abstract (cust4_figure_corrections.tsv)
+                q = line_qty(r.get("amount_corrected") or r["amount_as_printed"], r["unit_norm"])
                 if q:
                     l["q"][r["destination"]] = q
                 val = r["value_pounds"] or r["real_value_pounds"]

@@ -301,6 +301,7 @@ The last column tests this layer's figure against the ledger's own sums on that 
 - `british_and_foreign_without_total`: 589
 - `duty_lsd_out_of_range`: 2
 - `duty_not_lsd`: 483
+- `figure_corrected_hand_checked`: 14
 - `figure_corrected_near_total`: 1
 - `figure_corrected_near_total_hand`: 1
 - `figure_corrected_to_total`: 66
@@ -309,6 +310,7 @@ The last column tests this layer's figure against the ledger's own sums on that 
 - `ledger_page_not_read`: 142,837
 - `line_entered_twice`: 16
 - `qty_british_plus_foreign_ne_total`: 192
+- `quantity_corrected_to_total`: 8
 - `real_value_not_lsd`: 629
 - `unheaded_line_equals_country_sum`: 591
 - `value_england_plus_scotland_ne_gb`: 40
