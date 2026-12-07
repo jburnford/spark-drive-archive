@@ -32,7 +32,7 @@ ANSWERS = Path(os.environ.get("OE_CHECK_ANSWERS",
                               "/mnt/data/jic823/oe_trial/check_answers/two_readings_answers.jsonl"))
 IMAGES = Path(os.environ.get("OE_CUST4_IMAGES", "/mnt/data/jic823/tna_cust_ledgers/page_images"))
 CHOICES = ["1", "2", "neither", "both", "illegible", "not found"]
-ANSWER_FIELDS = ["which_is_right", "figure_on_page", "notes"]
+ANSWER_FIELDS = ["which_is_right", "unsure", "figure_on_page", "notes"]
 # What the page shows of a row (record_id is sent only as part of the key).
 SHOWN = ["check_no", "year", "tna_ref", "ledger_page", "line_on_image", "line_above", "line_below", "origin",
          "heading", "division", "field", "unit", "reading_1", "reading_2"]
@@ -50,6 +50,9 @@ def read_sheet(path):
 
 
 def write_sheet(path, cols, rows):
+    if "unsure" not in cols:  # sheets written before the not-sure mark
+        cols = list(cols)
+        cols.insert(cols.index("which_is_right") + 1, "unsure")
     buf = io.StringIO()
     w = csv.DictWriter(buf, cols, lineterminator="\n")
     w.writeheader()
@@ -144,6 +147,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, '{"error": "not JSON"}')
         which = (a.get("which_is_right") or "").strip()
         fig, notes = (a.get("figure_on_page") or "").strip(), (a.get("notes") or "").strip()
+        unsure = "yes" if a.get("unsure") and which else ""
         if which not in CHOICES + [""]:
             return self.send(400, json.dumps({"error": f"which_is_right must be one of {CHOICES} or empty"}))
         if which == "neither" and not fig:
@@ -153,11 +157,12 @@ class Handler(BaseHTTPRequestHandler):
             row = next((r for r in rows if key(r) == a.get("key")), None)
             if not row:
                 return self.send(409, '{"error": "row no longer on the sheet; reload"}')
-            row.update({"which_is_right": which, "figure_on_page": fig, "notes": notes})
+            row.update({"which_is_right": which, "unsure": unsure, "figure_on_page": fig, "notes": notes})
             write_sheet(self.sheet, cols, rows)
             ANSWERS.parent.mkdir(parents=True, exist_ok=True)
             with open(ANSWERS, "a", encoding="utf-8") as fh:
-                fh.write(json.dumps({"key": key(row), "which_is_right": which, "figure_on_page": fig, "notes": notes,
+                fh.write(json.dumps({"key": key(row), "which_is_right": which, "unsure": unsure,
+                                     "figure_on_page": fig, "notes": notes,
                                      "at": datetime.datetime.now().isoformat(timespec="seconds")}) + "\n")
         self.send(200, '{"ok": true}')
 
@@ -245,6 +250,10 @@ textarea { height:58px; resize:vertical; }
     <button data-a="not found">Line not found <kbd>X</kbd></button>
     <button data-a="">Clear</button>
   </div>
+  <div class="choices">
+    <button id="unsure" title="Both readings look possible; your choice is the more plausible">Not sure <kbd>S</kbd></button>
+    <span style="color:var(--muted); font-size:12px; align-self:center">set before choosing, or after: it is saved with the answer</span>
+  </div>
   <label for="fig">Figure on the page (needed for "neither")</label>
   <input id="fig" autocomplete="off">
   <label for="notes">Notes</label>
@@ -258,7 +267,8 @@ textarea { height:58px; resize:vertical; }
   on this image; use the lines above and below to find it. Scroll to zoom, drag to move; the zoom and
   the columns in view are kept for the next row.
   Choosing 1, 2, both, illegible or not found saves and moves on; for "neither", type the figure and press
-  Enter. Arrow keys move between rows. Answers are saved to the sheet at once.</div>
+  Enter. Where both readings look possible, choose the more plausible and mark it Not sure (S): it still
+  counts, and the report also gives the result without such answers. Arrow keys move between rows. Answers are saved to the sheet at once.</div>
 </aside>
 <script>
 let rows = [], i = 0, view = {s: 1, x: 0, y: 0}, band = true;
@@ -302,7 +312,7 @@ function show(k) {
     <div class="where">below: ${esc(r.line_below) || "&mdash;"}</div>`;
   $("r1").textContent = r.reading_1; $("r2").textContent = r.reading_2;
   $("fig").value = r.figure_on_page || ""; $("notes").value = r.notes || "";
-  mark(r.which_is_right);
+  mark(r.which_is_right); $("unsure").classList.toggle("on", !!r.unsure);
   $("status").textContent = r.which_is_right ? "Answered: " + r.which_is_right : ""; $("status").className = "";
   progress();
   const img = $("img");
@@ -348,14 +358,16 @@ function zoomAt(factor, cx, cy) {
 }
 async function answer(a) {
   const r = rows[i], fig = $("fig").value.trim(), notes = $("notes").value.trim();
+  const unsure = $("unsure").classList.contains("on") && a !== "";
   if (a === "neither" && !fig) { mark("neither"); $("fig").focus();
     $("status").textContent = "Type the figure on the page, then press Enter."; $("status").className = ""; return false; }
   const res = await fetch("/api/answer", {method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({key: r.key, which_is_right: a, figure_on_page: fig, notes})});
+    body: JSON.stringify({key: r.key, which_is_right: a, unsure, figure_on_page: fig, notes})});
   const out = await res.json();
   if (!res.ok) { $("status").textContent = out.error || "Not saved."; $("status").className = "err"; return false; }
-  Object.assign(r, {which_is_right: a, figure_on_page: fig, notes}); mark(a); progress();
-  $("status").innerHTML = '<span class="saved">Saved.</span>';
+  Object.assign(r, {which_is_right: a, unsure: unsure ? "yes" : "", figure_on_page: fig, notes}); mark(a); progress();
+  $("unsure").classList.toggle("on", unsure);
+  $("status").innerHTML = '<span class="saved">Saved' + (unsure ? " (not sure)" : "") + '.</span>';
   return true;
 }
 function nextOpen(from) {
@@ -375,6 +387,11 @@ async function answerAndMove(a) {
     else $("status").innerHTML = '<span class="saved">Saved. Every row is answered.</span>'; }
 }
 document.querySelectorAll("[data-a]").forEach(el => el.addEventListener("click", () => answerAndMove(el.dataset.a)));
+$("unsure").onclick = async () => {
+  $("unsure").classList.toggle("on");
+  const r = rows[i];
+  if (r.which_is_right) await answer(r.which_is_right);  // already answered: save the mark with it, stay here
+};
 $("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
 $("next-open").onclick = () => { const j = nextOpen(i); if (j >= 0) show(j); };
 $("z-fit").onclick = () => { fit(); keep = {z: 1, fx: 0}; }; $("z-line").onclick = zoomLine;
@@ -397,7 +414,7 @@ document.addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   if (map[k] !== undefined) { e.preventDefault(); answerAndMove(map[k]); }
   else if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1);
-  else if (k === "u") $("next-open").click(); else if (k === "l") zoomLine(); else if (k === "f") fit();
+  else if (k === "u") $("next-open").click(); else if (k === "s") $("unsure").click(); else if (k === "l") zoomLine(); else if (k === "f") fit();
   else if (k === "h") $("t-band").click();
 });
 window.addEventListener("resize", zoomLine);

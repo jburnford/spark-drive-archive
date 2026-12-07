@@ -408,7 +408,9 @@ checked on the page images with `cust4_two_readings_to_check.csv`.
 **Answering the check sheet.** `scripts/check_two_readings_app.py` runs on spark (the images stay there) and
 shows each row's page image beside the two readings, with the line's place on the page marked roughly and the lines
 above and below named. Keys 1 and 2 pick a reading, N neither (type the figure on the page), B both, I illegible,
-X line not found; each answer is saved to the sheet at once and moves to the next open row. From your own machine:
+X line not found; where both readings look possible, choose the more plausible and mark it Not sure (S), which
+the report also leaves out to show whether such answers move the result. Each answer is saved to the sheet at once
+and moves to the next open row. From your own machine:
 
 ```bash
 ssh -L 8765:localhost:8765 spark

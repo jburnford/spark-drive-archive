@@ -514,7 +514,7 @@ def check_sheet_rows():
         for r in rows:
             a = log.get("|".join((r["record_id"], r["field"], r["reading_1"], r["reading_2"])))
             if a:
-                for f in ("which_is_right", "figure_on_page", "notes"):
+                for f in ("which_is_right", "unsure", "figure_on_page", "notes"):
                     r[f] = a.get(f, "")
     return rows
 
@@ -533,7 +533,7 @@ def load_curated():
                              "illegible or not found")
         out[(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"])))] = (
             "image:" + a, r["reading_1"], r["reading_2"], (r.get("figure_on_page") or "").strip(),
-            (r.get("notes") or "").strip())
+            (r.get("notes") or "").strip(), (r.get("unsure") or "").strip().lower() in ("yes", "1", "true"))
     if VERDICTS.exists():
         for i, r in enumerate(read_tsv(VERDICTS), 2):
             v = r["verdict"].strip()
@@ -862,12 +862,13 @@ def compare_timber(curated, used_curated, hand_checked):
         if cv:
             used_curated.add((ln["record_id"], "amount"))
             if cv[0].startswith("image:"):
-                ans, r1, r2, on_page, cnote = cv
+                ans, r1, r2, on_page, cnote, unsure = cv
                 right = {"1": r1, "2": r2}.get(ans[6:])
                 verdict = ("hand" if right == ln["amount"] else "layer" if right == hand_reading else
                            "both" if ans[6:] == "neither" else "same_on_page" if ans[6:] == "both" else None)
-                basis, strength = "page_image", "strong"
-                note = f"checked on the page image: {ans[6:]}" + (f", the page reads {on_page}" if on_page else "")
+                basis, strength = "page_image", ("not sure" if unsure else "strong")
+                note = f"checked on the page image: {ans[6:]}" + (" (not sure)" if unsure else "") + \
+                    (f", the page reads {on_page}" if on_page else "")
             else:
                 verdict, note = cv
                 basis, strength = "curated", "strong"
@@ -971,7 +972,7 @@ def main():
                     cv = curated[ck]
                     used_curated.add(ck)
                     if cv[0].startswith("image:"):
-                        ans, r1, r2, on_page, cnote = cv
+                        ans, r1, r2, on_page, cnote, unsure = cv
                         ans = ans[6:]
                         right = {"1": r1, "2": r2}.get(ans)
                         if ans in ("1", "2"):
@@ -982,9 +983,9 @@ def main():
                             verdict = None  # the page bears both readings out: a notation the comparison missed
                         else:
                             verdict = None
-                        basis, strength = "page_image", "strong"
-                        note = f"checked on the page image: {ans}" + (f", the page reads {on_page}" if on_page else "") + \
-                            (f"; {cnote}" if cnote else "")
+                        basis, strength = "page_image", ("not sure" if unsure else "strong")
+                        note = f"checked on the page image: {ans}" + (" (not sure)" if unsure else "") + \
+                            (f", the page reads {on_page}" if on_page else "") + (f"; {cnote}" if cnote else "")
                         if ans == "both":
                             verdict, note = "same_on_page", note
                     else:
@@ -1078,7 +1079,7 @@ def write_check_sheet(rows):
     old = {(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"]))): r for r in check_sheet_rows()}
     cols = ["check_no", "year", "tna_ref", "ledger_page", "image_on_spark", "line_on_image", "line_above",
             "line_below", "origin", "heading", "division", "field", "unit", "reading_1", "reading_2",
-            "which_is_right", "figure_on_page", "notes", "record_id"]
+            "which_is_right", "unsure", "figure_on_page", "notes", "record_id"]
     out, seen = [], set()
     for r in rows:
         key = (r["record_id"], r["field"], frozenset((r["machine_reading"], r["hand_reading"])))
@@ -1098,7 +1099,8 @@ def write_check_sheet(rows):
                     "line_below": PAGE[(l["vol"], l["image"])].get(rows_on[i + 1], "") if 0 <= i < len(rows_on) - 1 else "",
                     "origin": r["origin"], "heading": r["heading"], "division": r["division"], "field": r["field"],
                     "unit": r["unit"], "reading_1": r1, "reading_2": r2,
-                    "which_is_right": prev.get("which_is_right", ""), "figure_on_page": prev.get("figure_on_page", ""),
+                    "which_is_right": prev.get("which_is_right", ""), "unsure": prev.get("unsure", ""),
+                    "figure_on_page": prev.get("figure_on_page", ""),
                     "notes": prev.get("notes", ""), "record_id": r["record_id"]})
     out.sort(key=lambda x: (x["year"], x["tna_ref"], x["image_on_spark"], x["line_on_image"], x["division"], x["field"]))
     for n, x in enumerate(out, 1):
@@ -1110,6 +1112,22 @@ def write_check_sheet(rows):
 
 
 TIMBER_PERIODS = [("1825-1829", 1825, 1829), ("1830-1852", 1830, 1852), ("1853-1899", 1853, 1899)]
+
+
+def without_unsure(rows_in, other, ratio_bound):
+    """The test again without the page answers marked not sure, to show whether they move the result."""
+    unsure = [r for r in rows_in if r["strength"] == "not sure" and r["misread_by"] in ("layer", "hand")]
+    if not unsure:
+        return []
+    L = sum(r["misread_by"] == "layer" for r in rows_in if r not in unsure)
+    H = sum(r["misread_by"] == "hand" for r in rows_in if r not in unsure)
+    u = Counter(r["misread_by"] for r in unsure)
+    tail = (f"this layer misread {L:,} and {other} {H:,}: the chance of this layer losing {L:,} or fewer if both "
+            f"erred equally often is {binom_tail(L, L + H):.2g}, its error rate at most "
+            f"{ratio_bound(L, L + H):.2f} times {other}'s (95%)" if L + H else "no disagreement is decided")
+    return [f"**Without the answers marked not sure.** {len(unsure):,} page-image answers were marked not sure "
+            f"(the better of two plausible readings; {u['layer']:,} against this layer, {u['hand']:,} against "
+            f"{other}). Without them, {tail}.\n"]
 
 
 def prf_table(N, L, H, B, U, X, hand_label):
@@ -1183,6 +1201,7 @@ def timber_section(trows, counts, pct, ci, ratio_bound):
         out.append(f"**Test.** Of {dec:,} decided disagreements this layer misread {L:,} and the workbook {H:,}: the "
                    f"chance of this layer losing {L:,} or fewer if both erred equally often is {binom_tail(L, dec):.2g}; "
                    f"its error rate is at most **{ratio_bound(L, dec):.2f} times** the workbook's (95%).\n")
+    out += without_unsure(rin, "the workbook", ratio_bound)
     out += ["| Period | This layer misread | Workbook misread | Undecided | Not legible |", "|---|---|---|---|---|"]
     for name, _, _ in TIMBER_PERIODS:
         c = per[name]
@@ -1266,6 +1285,7 @@ def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_cou
            f"{1 - binom_tail(L - 1, dec) if L else 1:.2g}. The share this layer loses is {pct(L, dec)} "
            f"(95% interval {ci(L, dec)}), so its error rate is at most **{ratio_bound(L, dec):.2f} times** the hand "
            f"transcription's (95%).\n",
+           *without_unsure(rows_in, "the hand transcription", ratio_bound),
            f"**By line** (figures on one line are not independent): of {len(by_line):,} lines with a disagreement, "
            f"{only_l:,} have only figures this layer misread and {only_h:,} only figures the hand misread "
            f"({lines_with['undecided']:,} have an undecided one). The same test on lines: chance of this layer losing "
