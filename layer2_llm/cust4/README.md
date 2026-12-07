@@ -37,7 +37,7 @@ that could not be read; the rates are close to those of the parts admitted befor
   43% of its lines are flagged `heading_not_read` and stay unmapped, though their country and figures are kept.
 - A second transcription of `CUST 4/40` part 5 (`1845_CUST_4-40_5`) repeats the pages of `1845_CUST-4-40_5` and is
   left out.
-- 525 printed origins are not yet linked to a place (`link = not_yet_linked` in `cust4_origins.tsv`), and their
+- 518 printed origins are not yet linked to a place (`link = not_yet_linked` in `cust4_origins.tsv`), and their
   lines are not on the map. Most years have 88% or more of their lines on the map; 1862, 1867, 1870, 1875 and 1882 to
   1899 have between 61% and 79%, because the later ledgers word their countries differently ("Australasia:
   Victoria", "British India: Bombay").
@@ -167,11 +167,13 @@ reason per row, and `cust4_origins.tsv` lists every wording with its link and th
   reason in `curated_cust4_minted_places.tsv`. There are two: the Hanseatic Towns, and the Southern Whale
   Fishery, whose point is nominal.
 - A wording may differ from the hand-transcribed data's link only if its reason names that link and says why.
-- Totals, "Prize Goods" and similar headings are `not_place`. Wordings too general to place ("British
+- Totals, the abstracts at the end of a volume ("All Countries", "Abstract United Kingdom"), "Prize Goods" and
+  similar headings are `not_place`. Wordings too general to place ("British
   Settlements", the Southern Whale Fishery) are `unresolved`.
 
 The website's map is built from these two files, and is linked to a treemap of commodities by sector: choosing a
-place shows what came from it, and choosing a commodity shows where it came from. Sizes follow value or the number of ledger lines.
+place shows what came from it, and choosing a commodity shows where it came from. Lines marked `not_commodity` (country
+totals, shipping returns, the abstracts at the end of a volume) are left off the map, since they would count goods twice. Sizes follow value or the number of ledger lines.
 The value is the one the ledger gives for the year, and the measure changes: official value at fixed rates to 1855,
 computed real value from 1857 to 1870, value declared by importers from 1875. The map says which applies to the
 year shown, and the sum over all years mixes the three. A point stands for the linked place, so a large country sits
