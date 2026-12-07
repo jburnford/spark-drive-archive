@@ -394,7 +394,10 @@ is run by hand (it is not part of the build) and writes `cust4_two_readings.tsv`
   each reader in turn.
 - **Scoring.** Each reader's error rate on the same figures with a 95% interval; a sign test on the decided
   disagreements (if both erred equally often, each would lose half); the upper bound of this layer's error rate as a
-  multiple of the hand's; the same by line, since figures on one line are not independent; and by ledger layout.
+  multiple of the hand's; the same by line, since figures on one line are not independent; by ledger layout; and
+  each reader's precision, recall and F on the matched figures, as ranges (a figure this layer marked not legible is
+  an abstention, lowering its recall but not its precision). Precision and recall of whole lines (lines left out,
+  added, or misread so they cannot be paired) are not measured here; that needs a full check of sampled pages.
 
 The two hand sources are scored apart, since they overlap for Canada's timber in 1825-1852. See
 `CUST4_TWO_READINGS_REPORT.md` for the current figures. The decided disagreements so far go both ways in about equal

@@ -1093,6 +1093,31 @@ def write_check_sheet(rows):
 TIMBER_PERIODS = [("1825-1829", 1825, 1829), ("1830-1852", 1830, 1852), ("1853-1899", 1853, 1899)]
 
 
+def prf_table(N, L, H, B, U, X, hand_label):
+    """Precision, recall and F of each reader on the matched figures, as ranges. On lines matched one to one a
+    misreading costs precision and recall alike; a figure this layer marked not legible is an abstention, which
+    costs recall only. With no reading taken as right, the low end counts every undecided disagreement (and, for the
+    hand, every figure this layer could not read) as that reader's error, the high end none of them."""
+    def f(p, r):
+        return 2 * p * r / (p + r) if p + r else 0.0
+
+    def row(label, given, wrong, open_):
+        p_lo, p_hi = (given - wrong - open_) / given, (given - wrong) / given
+        r_lo, r_hi = (given - wrong - open_) / N, (given - wrong) / N
+        return (f"| {label} | {given:,} | {100 * p_lo:.1f}-{100 * p_hi:.1f}% | {100 * r_lo:.1f}-{100 * r_hi:.1f}% | "
+                f"{100 * f(p_lo, r_lo):.1f}-{100 * f(p_hi, r_hi):.1f}% |")
+    if not N:
+        return []
+    return ["**Precision, recall and F** on these figures (ranges: low end with every undecided disagreement counted "
+            "as that reader's error, high end with none; a figure this layer marked not legible is an abstention, "
+            "which lowers its recall but not its precision, and is undecided for the other reader). They narrow to "
+            "single figures as the check sheet is answered. Lines that either reader left out, added, or could not "
+            "be paired are not in them.\n",
+            "| Reader | Figures given a reading | Precision | Recall | F |", "|---|---|---|---|---|",
+            row("This layer (machine reading)", N - X, L + B, U),
+            row(hand_label, N, H + B, U + X), ""]
+
+
 def timber_section(trows, counts, pct, ci, ratio_bound):
     """The report's section on the colonial timber workbook: scored apart from Layer 1, since the two hand
     sources overlap (Canada's timber, 1825-1852) and a figure must not be counted twice."""
@@ -1134,7 +1159,7 @@ def timber_section(trows, counts, pct, ci, ratio_bound):
            f"| Differ: no check decides | {U:,} | {pct(U, N)} |", "",
            "| Reader | Decided misreadings | Rate | 95% interval | Undecided counted against it |", "|---|---|---|---|---|",
            f"| This layer | {L + B:,} | {pct(L + B, N)} | {ci(L + B, N)} | {pct(L + B + U, N)} |",
-           f"| Workbook | {H + B:,} | {pct(H + B, N)} | {ci(H + B, N)} | {pct(H + B + U, N)} |", ""]
+           f"| Workbook | {H + B:,} | {pct(H + B, N)} | {ci(H + B, N)} | {pct(H + B + U, N)} |", ""] + prf_table(N, L, H, B, U, X, "Workbook")
     if dec:
         out.append(f"**Test.** Of {dec:,} decided disagreements this layer misread {L:,} and the workbook {H:,}: the "
                    f"chance of this layer losing {L:,} or fewer if both erred equally often is {binom_tail(L, dec):.2g}; "
@@ -1215,6 +1240,7 @@ def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_cou
            "|---|---|---|---|---|",
            f"| This layer (machine reading) | {L + B:,} | {pct(L + B, N)} | {ci(L + B, N)} | {pct(L + B + U, N)} |",
            f"| Hand transcription | {H + B:,} | {pct(H + B, N)} | {ci(H + B, N)} | {pct(H + B + U, N)} |", "",
+           *prf_table(N, L, H, B, U, X, "Hand transcription"),
            f"**Test.** Of the {dec:,} disagreements a check decides for one reader, this layer misread {L:,} and the "
            f"hand transcription {H:,}. If the two erred equally often, each would go either way with even odds: the "
            f"chance of this layer losing {L:,} or fewer is {binom_tail(L, dec):.2g}, and of losing {L:,} or more "

@@ -26,6 +26,13 @@ Error rate of each reader on the same figures (95% interval on the decided count
 | This layer (machine reading) | 17 | 0.41% | 0.26-0.66% | 4.17% |
 | Hand transcription | 24 | 0.58% | 0.39-0.87% | 4.34% |
 
+**Precision, recall and F** on these figures (ranges: low end with every undecided disagreement counted as that reader's error, high end with none; a figure this layer marked not legible is an abstention, which lowers its recall but not its precision, and is undecided for the other reader). They narrow to single figures as the check sheet is answered. Lines that either reader left out, added, or could not be paired are not in them.
+
+| Reader | Figures given a reading | Precision | Recall | F |
+|---|---|---|---|---|
+| This layer (machine reading) | 4,086 | 95.8-99.6% | 95.4-99.1% | 95.6-99.4% |
+| Hand transcription | 4,104 | 95.2-99.4% | 95.2-99.4% | 95.2-99.4% |
+
 **Test.** Of the 41 disagreements a check decides for one reader, this layer misread 17 and the hand transcription 24. If the two erred equally often, each would go either way with even odds: the chance of this layer losing 17 or fewer is 0.17, and of losing 17 or more 0.89. The share this layer loses is 41.46% (95% interval 27.76-56.63%), so its error rate is at most **1.31 times** the hand transcription's (95%).
 
 **By line** (figures on one line are not independent): of 152 lines with a disagreement, 16 have only figures this layer misread and 19 only figures the hand misread (117 have an undecided one). The same test on lines: chance of this layer losing 16 or fewer of 35 if both erred equally often 0.37; its error rate at most 1.62 times the hand's (95%).
@@ -68,6 +75,13 @@ A hand transcription of the ledgers' timber lines for each British North America
 |---|---|---|---|---|
 | This layer | 4 | 0.92% | 0.36-2.33% | 7.80% |
 | Workbook | 3 | 0.69% | 0.23-2.00% | 7.57% |
+
+**Precision, recall and F** on these figures (ranges: low end with every undecided disagreement counted as that reader's error, high end with none; a figure this layer marked not legible is an abstention, which lowers its recall but not its precision, and is undecided for the other reader). They narrow to single figures as the check sheet is answered. Lines that either reader left out, added, or could not be paired are not in them.
+
+| Reader | Figures given a reading | Precision | Recall | F |
+|---|---|---|---|---|
+| This layer (machine reading) | 436 | 92.2-99.1% | 92.2-99.1% | 92.2-99.1% |
+| Workbook | 436 | 92.4-99.3% | 92.4-99.3% | 92.4-99.3% |
 
 **Test.** Of 7 decided disagreements this layer misread 4 and the workbook 3: the chance of this layer losing 4 or fewer if both erred equally often is 0.77; its error rate is at most **5.32 times** the workbook's (95%).
 
