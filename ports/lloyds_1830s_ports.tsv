@@ -2,7 +2,7 @@
 # PROVISIONAL: one machine reading (Chandra OCR) of four volumes, not checked by hand; more volumes are expected to correct it.
 # The registers contract most names (Sndrlnd, Liverp'l). link_basis says how a printed form was read; the registers print no positions.
 place_as_printed	home_port_entries	destination_entries	built_entries	volumes	link_basis	gazetteer_port_id	wikidata_qid	linked_name	wd_description	lat	lon
-London	3656	1164	110	1830 1833 1834 1838	curated_port	oep:port_london		London			
+London	3611	1050	110	1830 1833 1834 1838	curated_port	oep:port_london		London			
 Coastr	0	3327	0	1830 1833 1834 1838	curated_trade			coasting trade			
 Coast.	0	2607	0	1830 1833 1834 1838	curated_trade			coasting trade			
 Sndrld	234	36	1853	1830 1833 1834 1838	curated_port	oep:port_sunderland		Sunderland			
@@ -60,7 +60,6 @@ Chestr	1	3	256	1830 1833 1834 1838	vowels_dropped	oep:port_chester		Chester
 Blythe	35	2	222	1830 1833 1834 1838	curated_port	oep:port_blyth		Blyth			
 Gr'nock	243	7	7	1834 1838	apostrophe	oep:port_greenock		Greenock			
 Liverpl	113	131	12	1833 1834 1838	vowels_dropped	oep:port_liverpool		Liverpool			
-Mlypt	85	85	86	1838	curated_port	oep:port_maryport		Maryport			
 Whtvn	1	3	251	1830 1833 1834 1838	curated_port	oep:port_whitehaven		Whitehaven			
 Wrktn	2	1	252	1830 1833 1834 1838	curated_port	oep:port_workington		Workington			
 Drtmh	17	2	233	1830 1833 1834 1838	curated_port	oep:port_dartmouth		Dartmouth			
@@ -98,7 +97,6 @@ Swedn	0	10	181	1830 1833 1834 1838	curated_region			Sweden
 Drtm'th	183	5	0	1834 1838	vowels_dropped	oep:port_dartmouth		Dartmouth			
 Bremn	0	44	140	1830 1833 1834 1838	vowels_dropped	oep:port_bremen		Bremen			
 Scot'l'd	0	3	181	1830 1833 1834 1838	curated_region			Scotland			
-Lisbon	2	167	8	1830 1833 1834 1838	exact	oep:port_lisbon		Lisbon			
 Plymth	58	16	102	1830 1833 1834 1838	vowels_dropped	oep:port_plymouth		Plymouth			
 Bilboa	25	52	97	1830 1833 1834 1838	curated_port	oep:port_bilbao		Bilbao			
 Medit.	0	166	6	1830 1833 1834 1838	curated_region			Mediterranean			
@@ -135,6 +133,7 @@ Sndlnd	0	0	134	1830 1834 1838	curated_port	oep:port_sunderland		Sunderland
 Cardiff	57	28	46	1830 1833 1834 1838	exact	oep:port_cardiff		Cardiff			
 Dantz.	0	39	92	1830 1833 1838	curated_port	oep:port_danzig		Danzig			
 Bidifd	0	0	130	1830 1834 1838	curated_port	oep:port_bideford		Bideford			
+Lisbon	2	120	8	1830 1833 1834 1838	exact	oep:port_lisbon		Lisbon			
 St Jhns	1	25	104	1830 1833 1834 1838	vowels_dropped	oep:port_st_johns_nf		St Johns (Nf)			
 Selby	0	7	122	1830 1833 1834 1838	curated_new_port		Q527846	Selby	town and civil parish in North Yorkshire, England	53.7818	-1.0703
 Grnoc	0	2	125	1833	curated_port	oep:port_greenock		Greenock			
@@ -223,7 +222,6 @@ Scrbro'	2	0	80	1833 1834 1838	vowels_dropped	oep:port_scarborough		Scarborough
 NSW.	0	81	0	1833 1834 1838	curated_region			New South Wales			
 Bidefd	17	1	62	1834 1838	curated_port	oep:port_bideford		Bideford			
 Gtnbg	0	54	26	1830 1833 1834 1838	curated_port	oep:port_gothenburg		Gothenburg			
-Mont	0	0	80	1838	curated_not_a_place						
 Chester	66	11	2	1834 1838	exact	oep:port_chester		Chester			
 Ncastl	0	25	54	1834 1838	curated_port	oep:port_newcastle_upon_tyne		Newcastle upon Tyne			
 Abrd'n	2	0	76	1834 1838	vowels_dropped	oep:port_aberdeen		Aberdeen			
@@ -244,7 +242,6 @@ Oprto	0	70	3	1830 1833 1834	vowels_dropped	oep:port_oporto		Oporto
 Havan	0	71	1	1830 1833 1838	vowels_dropped	oep:port_havana		Havana			
 Scilly	36	4	30	1830 1833 1834 1838	exact	oep:port_scilly		Scilly			
 Sligo	21	48	1	1830 1833 1834 1838	exact	oep:port_sligo		Sligo			
-Woolwich	70	0	0	1838	exact	oep:port_woolwich		Woolwich			
 Mrmc	0	60	9	1830 1833	curated_port	oep:port_miramichi		Miramichi			
 Bltmre	0	28	40	1833	vowels_dropped	oep:port_baltimore		Baltimore			
 Brmth	0	3	65	1830 1833 1834 1838	curated_new_port		Q672545	Barmouth	town and community in Gwynedd, Wales	52.722	-4.055
@@ -322,11 +319,9 @@ S.Seas	0	50	0	1830 1833 1838	curated_region			South Seas
 Sudrld	0	0	50	1830 1834	curated_port	oep:port_sunderland		Sunderland			
 Grnsey	32	6	11	1830 1834 1838	vowels_dropped	oep:port_guernsey		Guernsey			
 Konin.	0	1	48	1830 1833 1834	curated_port	oep:port_konigsberg		Konigsberg			
-Mamel	0	49	0	1838	curated_port	oep:port_memel		Memel			
 North	0	49	0	1830 1833 1838	curated_region						
 Prusia	0	1	48	1830 1838	curated_region			Prussia			
 StUbs	0	49	0	1830 1833	curated_port	oep:port_setubal		Setubal			
-2nd	0	0	48	1838	curated_not_a_place						
 Antwrp	25	22	1	1834 1838	vowels_dropped	oep:port_antwerp		Antwerp			
 Arkng	0	47	1	1833 1834 1838	curated_port	oep:port_archangel		Archangel			
 Glsgw	1	24	23	1833 1834 1838	vowels_dropped	oep:port_glasgow		Glasgow			
@@ -342,7 +337,6 @@ N York	1	25	21	1830 1833 1834 1838	curated_port	oep:port_new_york		New York
 P. E. Isl	0	3	44	1830 1834 1838	curated_region			Prince Edward Island			
 StJhns	0	16	31	1830 1833 1838	vowels_dropped	oep:port_st_johns_nf		St Johns (Nf)			
 Vlprso	0	47	0	1830 1833 1834 1838	vowels_dropped	oep:port_valparaiso		Valparaiso			
-Alaska	0	0	46	1838	curated_not_a_place						
 Anstru	2	0	44	1830 1833 1834 1838	curated_new_port		Q570401	Anstruther	town in Fife, Scotland, UK	56.2234	-2.7027
 Barth	9	4	33	1830 1833 1834 1838	exact	oep:port_barth		Barth			
 Berwick	42	2	2	1834 1838	exact	oep:port_berwick		Berwick			
@@ -771,7 +765,6 @@ Revel	3	12	0	1830 1833 1834 1838	exact	oep:port_reval		Reval
 Shmtu	0	1	14	1830 1838	curated_port	oep:port_southampton		Southampton			
 St. Johns	8	7	0	1834 1838	exact	oep:port_st_johns_nf		St Johns (Nf)			
 St. Vin	0	15	0	1830 1834 1838	curated_port	oep:port_st_vincent		St Vincent			
-Stature	15	0	0	1838	curated_not_a_place						
 Tonin	0	12	3	1833	curated_port	oep:port_tonning		Tönning			
 Ukrmd	3	1	11	1830 1833 1838	curated_port	oep:port_ueckermunde		Ueckermünde			
 B Ayres	1	13	0	1834 1838	curated_port	oep:port_buenos_aires		Buenos Aires			
@@ -980,6 +973,7 @@ Grnd.	0	7	0	1833	vowels_dropped	oep:port_grenada		Grenada
 Hayle	1	0	6	1838	exact	oep:port_hayle		Hayle			
 Kinsle	0	0	7	1833	vowels_dropped	oep:port_kinsale		Kinsale			
 Livr'pl	0	0	7	1834 1838	vowels_dropped	oep:port_liverpool		Liverpool			
+Mlypt	2	2	3	1838	curated_port	oep:port_maryport		Maryport			
 N'wcstl	5	2	0	1834 1838	vowels_dropped	oep:port_newcastle_upon_tyne		Newcastle upon Tyne			
 Newp't	1	6	0	1834 1838	apostrophe	oep:port_newport		Newport			
 Newport	2	5	0	1834 1838	exact	oep:port_newport		Newport			
@@ -1389,12 +1383,14 @@ Lubck	0	1	1	1833 1838	vowels_dropped	oep:port_lubeck		Lübeck
 M' laga	0	2	0	1834 1838	exact	oep:port_malaga		Malaga			
 M'ssina	0	2	0	1834 1838	vowels_dropped	oep:port_messina		Messina			
 Malmö	1	0	1	1830 1838	exact	oep:port_malmo		Malmo			
+Mamel	0	2	0	1838	curated_port	oep:port_memel		Memel			
 Manilla	1	1	0	1834 1838	exact	oep:port_manilla		Manilla			
 Massa,	0	0	2	1830	exact	oep:port_massa		Massa			
 Mdeira	0	2	0	1834 1838	vowels_dropped	oep:port_madeira		Madeira			
 Mem	0	2	0	1830	exact	oep:port_mem		Mem			
 Mgdr	0	2	0	1833	vowels_dropped	oep:port_mogador		Mogador			
 Mlag	0	2	0	1830 1833	vowels_dropped	oep:port_malaga		Malaga			
+Mont	0	0	2	1838	curated_not_a_place						
 Montreal	0	2	0	1834 1838	exact	oep:port_montreal		Montreal QC			
 Morl'x	0	2	0	1833	apostrophe	oep:port_morlaix		Morlaix			
 Mrtnq	0	2	0	1833	vowels_dropped	oep:port_la_martinique		La Martinique			
@@ -1448,6 +1444,7 @@ St.Johns	1	1	0	1834	exact	oep:port_st_johns_nf		St Johns (Nf)
 St.Mal.	0	1	1	1830 1834	cut_short	oep:port_saint_malo		Saint-Malo			
 StHel.	0	2	0	1833	cut_short	oep:port_st_helens		St Helens			
 StLuc.	0	2	0	1833	cut_short	oep:port_st_lucia		St Lucia			
+Stature	2	0	0	1838	curated_not_a_place						
 Stck tn	0	0	2	1830	vowels_dropped	oep:port_stockton		Stockton			
 Stkh'l m	1	1	0	1838	apostrophe	oep:port_stockholm		Stockholm			
 Stkh'm	1	1	0	1838	apostrophe	oep:port_stockholm		Stockholm			
@@ -1508,6 +1505,7 @@ trp. 38	0	0	2	1838	curated_not_a_place
 1837 s 6mo	1	0	0	1838	vowels_dropped	oep:port_simo		Simo			
 1838 Smo	1	0	0	1838	vowels_dropped	oep:port_simo		Simo			
 2 London	1	0	0	1838	exact	oep:port_londen		Londen			
+2nd	0	0	1	1838	curated_not_a_place						
 34 Sndrlnd	1	0	0	1834	vowels_dropped	oep:port_sunderland		Sunderland			
 36 Sndrlnd	0	0	1	1838	vowels_dropped	oep:port_sunderland		Sunderland			
 36 Whitby	1	0	0	1838	exact	oep:port_whitby		Whitby			
@@ -1531,6 +1529,7 @@ Abrdn.	0	0	1	1833	vowels_dropped	oep:port_aberdeen		Aberdeen
 Abrdv	0	0	1	1833	vowels_dropped	oep:port_aberdovey		Aberdovey			
 Abryst'	1	0	0	1838	apostrophe	oep:port_aberystwyth		Aberystwyth			
 Adra	0	1	0	1833	exact	oep:port_adra		Adra			
+Alaska	0	0	1	1838	curated_not_a_place						
 Alcnt	0	1	0	1830	vowels_dropped	oep:port_alicante		Alicante			
 Alex.	0	1	0	1833	cut_short	oep:port_alexandria		Alexandria			
 Alexandria	0	1	0	1838	exact	oep:port_alexandria		Alexandria			
@@ -2367,6 +2366,7 @@ Whtb	0	0	1	1838	vowels_dropped	oep:port_whitby		Whitby
 Whtb.	0	1	0	1833	vowels_dropped	oep:port_whitby		Whitby			
 Wick.	1	0	0	1838	exact	oep:port_wick		Wick			
 Wind	0	1	0	1838	vowels_dropped	oep:port_windau		Windau			
+Woolwich	1	0	0	1838	exact	oep:port_woolwich		Woolwich			
 Wsmr 29	0	1	0	1833	vowels_dropped	oep:port_wismar		Wismar			
 Wtrford	0	1	0	1838	vowels_dropped	oep:port_waterford		Waterford			
 Wtrfrd 1833	0	0	1	1838	vowels_dropped	oep:port_waterford		Waterford			
