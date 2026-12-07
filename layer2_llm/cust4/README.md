@@ -45,8 +45,13 @@ that could not be read; the rates are close to those of the parts admitted befor
   holds a second digitisation of `CUST 4/5` in two files (`CUST-4-5_01`, `_02`), which is not transcribed.
 - The 1809 to 1811 ledgers have no account for the East Indies and China; it first appears in 1812. Tea and other
   East India goods are therefore almost absent from those years.
-- In `1820b_CUST_4-15`, as in 1815, the headings were not carried across to the facing page of many openings:
-  43% of its lines are flagged `heading_not_read` and stay unmapped, though their country and figures are kept.
+- In `1815_CUST_4-10` and `1820b_CUST_4-15` the right-hand page of an opening carries England, Scotland and Great
+  Britain for the lines whose headings, London and Out Ports are on the left-hand page (the previous image). The
+  right-hand lines are the same ledger lines again: kept with `row_kind = facing_page` (flag
+  `facing_page_of_previous_image`) and not counted (115 pages in 1815, 42 in 1820b). Counted, they added £32M to
+  1815 and £13M to 1820. A page is read as a facing page when at least 30% of its England figures equal London plus
+  Out Ports of a line on the previous image (on most pages 80% or more do). Joining each right-hand line to its
+  left-hand line, which would add the Scotland figures, is not done yet.
 - A second transcription of `CUST 4/40` part 5 (`1845_CUST_4-40_5`) repeats the pages of `1845_CUST-4-40_5` and is
   left out.
 - Some pages were photographed twice, as the next image or the one after, or again at the start of the next part
@@ -65,6 +70,14 @@ that could not be read; the rates are close to those of the parts admitted befor
 - Lines with no heading and no quantity whose value equals the sum of the other lines of their country (same year and
   division, possibly in the next part file) are the ledger's own total of that country, read as a line. They are kept
   as `country_total` (flag `unheaded_line_equals_country_sum`) and not counted: 1812 alone has 267, worth £42M.
+- The summary of countries at the end of a volume (1812, 1823, 1824, 1840, 1857, 1860, 1862, 1880) gives one line
+  per country for all its goods, in the United Kingdom column only, so most of its lines escape the test above. A
+  page with no commodity heading, no quantity and a different country on at least 80% of its lines is read as such a
+  summary: its lines are `country_total` (flag `summary_of_countries_page`) and not counted. Counted, the 1880
+  summary alone added £532M to the year.
+- The account totals entered under a heading are marked `not_commodity` in the heading crosswalk: the 1870
+  "Foreign, Year" and "British Possessions, Year" lines (with the quarters), the 1880 "Foreign and Colonial Produce
+  and Manufactures" line closing each country's account, and the 1820 "Official Value of Imports" summary lines.
 
 ## How a ledger line is read
 
@@ -108,9 +121,9 @@ that could not be read; the rates are close to those of the parts admitted befor
   The 1899 ledger enters each country's goods in two parts, free of duty and liable to duty; the part a
   line stands in is added to its `status_qualifiers`.
 
-A line read with no heading at all carries the flag `heading_not_read` and stays unmapped. These are the
-summary of countries at the end of a volume (1840), or the facing page of an opening whose headings were not
-carried across (1815).
+A line read with no heading at all carries the flag `heading_not_read`. Most are the summary of countries at the
+end of a volume or the facing page of an opening (1815, 1820b); both are marked and not counted (see above). The
+rest stay unmapped.
 
 In 1823 and 1824 the summary of countries is entered under its region ("Foreign Kingdoms and States",
 "British America, Islands of"). Those lines are read, and marked `not_commodity`: each is one country's total

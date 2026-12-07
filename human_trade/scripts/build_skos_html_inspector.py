@@ -318,7 +318,7 @@ def main():
         with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 key = (r["vol_id"], r["image_seq"], r["row_idx"])
-                if r["row_kind"] in ("country_total", "origin_total", "other_account", "repeated_line"):  # the ledger's own totals are not commodity lines
+                if r["row_kind"] in ("country_total", "origin_total", "other_account", "repeated_line", "facing_page"):  # the ledger's own totals are not commodity lines
                     continue
                 if key in seen:
                     continue
