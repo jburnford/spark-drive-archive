@@ -196,7 +196,12 @@ reason per row, and `cust4_origins.tsv` lists every wording with its link and th
 - The 1870 ledger has an account of the imports into Ireland ("Ireland", "Ireland (From all Parts)", "From British
   Possessions", "From Other Parts"), with the origin in the heading ("Corn: Wheat, Russia Black Sea"). It is a
   destination account, not imports from Ireland, and is kept as `other_account` (`curated_cust4_other_accounts.tsv`);
-  "Ireland" in the earlier ledgers is a true origin.
+  "Ireland" in the earlier ledgers is a true origin. In 1810 Ireland's own produce is entered as a section under the
+  margin heading "Irish Products and Manufactures" (butter, beef, pork, linen); the heading is read as a status of
+  the goods (`irish_produce`), so each line reaches its article. Before, the section's 257 lines reached no concept
+  and the 1810 charts left out Irish butter, nine tenths of that year's butter.
+- "United Netherlands" (1830 only) is the United Kingdom of the Netherlands of 1815-1839 (present Netherlands and
+  Belgium), not the Netherlands of other years; the chart over time shows it as a place of its own.
 - Totals, the abstracts at the end of a volume ("All Countries", "Abstract United Kingdom"), "Prize Goods" and
   similar headings are `not_place`. Wordings too general to place ("British
   Settlements", the Southern Whale Fishery) are `unresolved`.
