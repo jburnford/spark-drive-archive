@@ -461,6 +461,7 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
       The register prints a port's name and no position, so a port known only from it was placed by its name and the flag of its ships: the port is real, but
       the place on the map may be another of the same name, and such ports are marked "placed by name".
       A faint dot is a place only Enslaved.org names, from one or two shipping events (Kendal, 1800): it may record where a ship was registered or owned, not a port.
+      Click a port that Urquhart (1910) describes to read what the book prints about it: its position, trade, harbour and charges.
       <strong>A date shows the port in use; a missing date shows nothing</strong>: the first four sources each cover one trade, one period and one
       part of the world, so before 1889 Australia, New Zealand, the Pacific, East Asia and the smaller ports of India are thinly covered.
       <a href="https://github.com/jburnford/spark-drive-archive/blob/main/ports/README.md">About the gazetteer</a> ·
@@ -2057,6 +2058,28 @@ function poShown(p) {
   }
   return m;
 }
+// what Urquhart's Dues and Charges on Shipping (1910) prints about a port, shown when the port is clicked
+let POU = null;
+async function poUrquhart(p, marker) {
+  if (!marker.getPopup()) {
+    try { POU = POU || await (await fetch('data/urquhart-ports.json')).json(); } catch (e) { return; }
+    const u = POU[p[18]]; if (!u) return;
+    const para = t => esc(t).replace(/\n+/g, '<br>');
+    const open = new Set(['Population', 'Imports', 'Import', 'Exports', 'Export']);
+    const short = u[8].filter(a => open.has(a[0]) && a[1].length < 400), long = u[8].filter(a => !short.includes(a));
+    marker.bindPopup(`<div style="max-height:340px;overflow-y:auto;font-size:0.82rem;line-height:1.4">`
+      + `<strong style="font-size:0.95rem">${esc(u[0])}</strong><br><span style="color:#666">${esc(u[1])}`
+      + (u[6].length ? ' · also ' + esc(u[6].join(', ')) : '') + `</span>`
+      + (u[7] ? `<p style="margin:6px 0">${para(u[7])}</p>` : '')
+      + (u[5] && !short.some(a => a[0] === 'Population') ? `<p style="margin:4px 0"><strong>Population.</strong> ${esc(u[5])}</p>` : '')
+      + short.map(a => `<p style="margin:4px 0"><strong>${esc(a[0])}.</strong> ${para(a[1])}</p>`).join('')
+      + long.map(a => `<details style="margin:3px 0"><summary style="cursor:pointer"><strong>${esc(a[0])}</strong></summary><div style="margin:3px 0 6px 0">${para(a[1])}</div></details>`).join('')
+      + `<p style="margin:8px 0 0;color:#666">G. D. Urquhart, <em>Dues and Charges on Shipping in Foreign and Colonial Ports</em> (1910), `
+      + `<a href="https://archive.org/details/dueschargesonshi00urqurich/page/n${u[3] - 1}/mode/1up" target="_blank" rel="noopener">p. ${u[2]}</a>. `
+      + `Machine transcription, not checked by hand.</p></div>`, {maxWidth: 440, minWidth: 300});
+  }
+  marker.openPopup();
+}
 function drawPorts() {
   if (POLAYER) POLAYER.remove();
   POLAYER = L.layerGroup().addTo(POMAP);
@@ -2073,9 +2096,10 @@ function drawPorts() {
         + ((m & 2) ? `<br>Ship logbooks: ${span(p[6], p[7]) || 'undated'}` + (p[8] ? ` (${p[8]} ${p[8] === 1 ? 'year' : 'years'})` : '') : '')
         + ((m & 4) ? `<br>Enslaved.org: ${lmNum(p[11])} ${p[11] === 1 ? 'voyage' : 'voyages'}${p[9] ? ', ' + span(p[9], p[10]) : ''}` + (p[17] ? ' — the only record of this place as a port' : '') : '')
         + ((m & 8) ? `<br>Canadian trade tables: ${span(p[12], p[13])}` : '')
-        + ((m & 16) ? `<br>Urquhart 1910: p. ${p[14]}` : '')
+        + ((m & 16) ? `<br>Urquhart 1910: p. ${p[14]}` + (p[18] ? ' — click for its description' : '') : '')
         + ((m & 32) ? `<br>Lloyd's Register 1889–90: ${lmNum(p[15])} ${p[15] === 1 ? 'ship' : 'ships'} registered` + (p[16] ? ' (placed by name)' : '') : '')
         + ((m & 1) ? `<br>Timber Trades Journal: ${lmNum(p[5])} shipments, 1874–1900` : ''))
+      .on('click', e => { if (p[18]) poUrquhart(p, e.target); })
       .addTo(POLAYER);
     const r = PO_REGIONS.findIndex(r => p[1] >= r[1] && p[1] <= r[2] && p[2] >= r[3] && p[2] <= r[4]);
     const row = r < 0 ? other : reg[r], off = r < 0 ? 0 : 1;
