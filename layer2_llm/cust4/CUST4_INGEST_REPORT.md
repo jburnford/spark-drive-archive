@@ -12,28 +12,44 @@ Layer-2 (`llm_extracted`) rows from the TNA CUST 4 import ledgers, built by `scr
 | 1812_CUST_4-8 | CUST 4/8 | 1812 | 6,212 |
 | 1815_CUST_4-10 | CUST 4/10 | 1815 | 12,629 |
 | 1820a_CUST_4-15 | CUST 4/15 | 1820 | 4,884 |
+| 1820b_CUST_4-15 | CUST 4/15 | 1820 | 4,847 |
 | 1823_CUST-4-18_1 | CUST 4/18 | 1823 | 4,477 |
 | 1823_CUST-4-18_2 | CUST 4/18 | 1823 | 3,519 |
 | 1824_CUST-4-19_1 | CUST 4/19 | 1824 | 4,419 |
 | 1824_CUST-4-19_2 | CUST 4/19 | 1824 | 3,847 |
+| 1825_CUST-4-20_1 | CUST 4/20 | 1825 | 2,588 |
+| 1825_CUST-4-20_2 | CUST 4/20 | 1825 | 2,343 |
+| 1825_CUST-4-20_3 | CUST 4/20 | 1825 | 2,999 |
+| 1825_CUST-4-20_4 | CUST 4/20 | 1825 | 2,280 |
 | 1830_CUST-4-25_2 | CUST 4/25 | 1830 | 2,321 |
 | 1830_CUST-4-25_3 | CUST 4/25 | 1830 | 2,228 |
 | 1830_CUST-4-25_4 | CUST 4/25 | 1830 | 1,918 |
 | 1830_CUST_4-25 | CUST 4/25 | 1830 | 3,963 |
 | 1830_CUST_4-25 | CUST/4/25 | 1830 | 36 |
+| 1832_CUST-4-27_01 | CUST 4/27 | 1832 | 2,958 |
+| 1832_CUST-4-27_02 | CUST 4/27 | 1832 | 2,807 |
+| 1832_CUST-4-27_03 | CUST 4/27 | 1832 | 2,314 |
 | 1835_CUST_4-30 | CUST 4/30 | 1835 | 9,458 |
+| 1837_CUST-4-32_01 | CUST 4/32 | 1837 | 3,523 |
+| 1837_CUST-4-32_02 | CUST 4/32 | 1837 | 3,272 |
+| 1837_CUST-4-32_03 | CUST 4/32 | 1837 | 2,925 |
 | 1840_CUST-4-35_01 | CUST 4/35 | 1840 | 2,086 |
 | 1840_CUST-4-35_02 | CUST 4/35 | 1840 | 2,137 |
 | 1840_CUST-4-35_03 | CUST 4/35 | 1840 | 1,960 |
 | 1840_CUST-4-35_04 | CUST 4/35 | 1840 | 2,069 |
 | 1840_CUST-4-35_05 | CUST 4/35 | 1840 | 1,815 |
 | 1841_CUST-4-36_01 | CUST 4/36 | 1841 | 1,264 |
+| 1842_CUST-4-37_01 | CUST 4/37 | 1842 | 3,788 |
+| 1842_CUST-4-37_02 | CUST 4/37 | 1842 | 3,638 |
+| 1842_CUST-4-37_03 | CUST 4/37 | 1842 | 3,165 |
 | 1845_CUST-4-40_01 | CUST 4/40 | 1845 | 2,107 |
 | 1845_CUST-4-40_02 | CUST 4/40 | 1845 | 2,095 |
 | 1845_CUST-4-40_03 | CUST 4/40 | 1845 | 1,932 |
 | 1845_CUST-4-40_04 | CUST 4/40 | 1845 | 1,973 |
 | 1845_CUST-4-40_06 | CUST 4/40 | 1845 | 1,626 |
 | 1845_CUST-4-40_5 | CUST 4/40 | 1845 | 2,052 |
+| 1847_CUST-4-42_01 | CUST 4/42 | 1847 | 2,866 |
+| 1847_CUST-4-42_02 | CUST 4/42 | 1847 | 2,988 |
 | 1850_CUST-4-45_01 | CUST 4/45 | 1850 | 1,953 |
 | 1850_CUST-4-45_02 | CUST 4/45 | 1850 | 1,693 |
 | 1850_CUST-4-45_03 | CUST 4/45 | 1850 | 1,572 |
@@ -51,6 +67,9 @@ Layer-2 (`llm_extracted`) rows from the TNA CUST 4 import ledgers, built by `scr
 | 1855_CUST-4-50_07 | CUST 4/50 | 1855 | 1,229 |
 | 1855_CUST-4-50_08 | CUST 4/50 | 1855 | 1,368 |
 | 1857_CUST-4-52_01 | CUST 4/52 | 1857 | 3,480 |
+| 1857_CUST-4-52_02 | CUST 4/52 | 1857 | 3,170 |
+| 1857_CUST-4-52_03 | CUST 4/52 | 1857 | 2,786 |
+| 1857_CUST-4-52_04 | CUST 4/52 | 1857 | 2,612 |
 | 1860_CUST-4-55_01 | CUST 4/55 | 1860 | 1,925 |
 | 1860_CUST-4-55_02 | CUST 4/55 | 1860 | 2,073 |
 | 1860_CUST-4-55_03 | CUST 4/55 | 1860 | 1,895 |
@@ -58,6 +77,11 @@ Layer-2 (`llm_extracted`) rows from the TNA CUST 4 import ledgers, built by `scr
 | 1860_CUST-4-55_05 | CUST 4/55 | 1860 | 1,698 |
 | 1860_CUST-4-55_06 | CUST 4/55 | 1860 | 1,477 |
 | 1860_CUST-4-55_07 | CUST 4/55 | 1860 | 1,578 |
+| 1862_CUST-4-57_01 | CUST 4/57 | 1862 | 2,898 |
+| 1862_CUST-4-57_02 | CUST 4/57 | 1862 | 2,819 |
+| 1862_CUST-4-57_03 | CUST 4/57 | 1862 | 2,529 |
+| 1862_CUST-4-57_04 | CUST 4/57 | 1862 | 2,284 |
+| 1862_CUST-4-57_05 | CUST 4/57 | 1862 | 2,178 |
 | 1865_CUST-4-60_01 | CUST 4/60 | 1865 | 2,059 |
 | 1865_CUST-4-60_02 | CUST 4/60 | 1865 | 1,965 |
 | 1865_CUST-4-60_03 | CUST 4/60 | 1865 | 1,995 |
@@ -65,39 +89,65 @@ Layer-2 (`llm_extracted`) rows from the TNA CUST 4 import ledgers, built by `scr
 | 1865_CUST-4-60_05 | CUST 4/60 | 1865 | 1,794 |
 | 1865_CUST-4-60_06 | CUST 4/60 | 1865 | 1,828 |
 | 1865_CUST-4-60_07 | CUST 4/60 | 1865 | 1,652 |
+| 1867_CUST-4-62_01 | CUST 4/62 | 1867 | 3,344 |
+| 1867_CUST-4-62_02 | CUST 4/62 | 1867 | 3,402 |
+| 1867_CUST-4-62_03 | CUST 4/62 | 1867 | 2,786 |
+| 1870_CUST-4-65_01 | CUST 4/65 | 1870 | 2,165 |
+| 1870_CUST-4-65_02 | CUST 4/65 | 1870 | 3,725 |
+| 1870_CUST-4-65_03 | CUST 4/65 | 1870 | 1,596 |
+| 1870_CUST-4-65_04 | CUST 4/65 | 1870 | 1,744 |
+| 1870_CUST-4-65_05 | CUST 4/65 | 1870 | 1,563 |
+| 1870_CUST-4-65_06 | CUST 4/65 | 1870 | 1,134 |
+| 1870_CUST-4-65_07 | CUST 4/65 | 1870 | 915 |
+| 1870_CUST-4-65_08 | CUST 4/65 | 1870 | 1,377 |
+| 1870_CUST-4-65_09 | CUST 4/65 | 1870 | 2,436 |
+| 1875_CUST-4-70_01 | CUST 4/70 | 1875 | 2,918 |
+| 1875_CUST-4-70_02 | CUST 4/70 | 1875 | 2,428 |
+| 1875_CUST-4-70_03 | CUST 4/70 | 1875 | 2,164 |
 | 1880_CUST-4-75_01 | CUST 4/75 | 1880 | 2,633 |
 | 1880_CUST-4-75_02 | CUST 4/75 | 1880 | 1,337 |
 | 1880_CUST-4-75_03 | CUST 4/75 | 1880 | 1,326 |
 | 1880_CUST-4-75_04 | CUST 4/75 | 1880 | 1,491 |
 | 1880_CUST-4-75_05 | CUST 4/75 | 1880 | 1,463 |
+| 1882_CUST-4-77_01 | CUST 4/77 | 1882 | 2,817 |
+| 1882_CUST-4-77_02 | CUST 4/77 | 1882 | 1,457 |
+| 1882_CUST-4-77_03 | CUST 4/77 | 1882 | 1,865 |
+| 1882_CUST-4-77_04 | CUST 4/77 | 1882 | 1,718 |
 | 1885_CUST-4-80_01 | CUST 4/80 | 1885 | 3,065 |
 | 1885_CUST-4-80_02 | CUST 4/80 | 1885 | 1,297 |
 | 1885_CUST-4-80_03 | CUST 4/80 | 1885 | 1,728 |
 | 1885_CUST-4-80_04 | CUST 4/80 | 1885 | 1,936 |
+| 1887_CUST-4-82_01 | CUST 4/82 | 1887 | 3,514 |
+| 1887_CUST-4-82_02 | CUST 4/82 | 1887 | 1,830 |
 | 1890_CUST-4-85_01 | CUST 4/85 | 1890 | 3,076 |
 | 1890_CUST-4-85_02 | CUST 4/85 | 1890 | 1,343 |
 | 1890_CUST-4-85_03 | CUST 4/85 | 1890 | 1,733 |
 | 1890_CUST-4-85_04 | CUST 4/85 | 1890 | 1,932 |
+| 1895_CUST-4-90_1 | CUST 4/90 | 1895 | 2,916 |
+| 1895_CUST-4-90_2 | CUST 4/90 | 1895 | 1,078 |
+| 1895_CUST-4-90_3 | CUST 4/90 | 1895 | 1,371 |
+| 1895_CUST-4-90_4 | CUST 4/90 | 1895 | 1,056 |
+| 1895_CUST-4-90_5 | CUST 4/90 | 1895 | 1,813 |
 | 1899_CUST-4-94_01 | CUST 4/94 | 1899 | 3,756 |
 | 1899_CUST-4-94_02 | CUST 4/94 | 1899 | 1,379 |
 | 1899_CUST-4-94_03 | CUST 4/94 | 1899 | 1,582 |
 | 1899_CUST-4-94_04 | CUST 4/94 | 1899 | 2,495 |
 
-Ledger lines with a commodity: **183,329** under **47,536** distinct headings (12,195 after status wording and abbreviations are read). Observation rows written: **256,016**.
+Ledger lines with a commodity: **304,576** under **70,498** distinct headings (18,189 after status wording and abbreviations are read). Observation rows written: **395,066**.
 
 ## How headings reached a concept
 
 | Basis | Headings | Ledger lines | Share of lines |
 |---|---|---|---|
-| curated_crosswalk | 22,745 | 65,745 | 35.9% |
-| exact_heading | 6,228 | 58,858 | 32.1% |
-| rule_class_word_dropped | 209 | 1,864 | 1.0% |
-| rule_same_words_reordered | 1,998 | 12,579 | 6.9% |
-| gazetteer_form | 81 | 1,284 | 0.7% |
-| hand_transcription_figures | 1,607 | 8,174 | 4.5% |
-| rule_class_prefix | 7,716 | 14,624 | 8.0% |
-| not_commodity | 35 | 1,209 | 0.7% |
-| unmapped | 6,917 | 18,992 | 10.4% |
+| curated_crosswalk | 30,626 | 100,280 | 32.9% |
+| exact_heading | 8,413 | 100,868 | 33.1% |
+| rule_class_word_dropped | 273 | 3,076 | 1.0% |
+| rule_same_words_reordered | 3,237 | 23,422 | 7.7% |
+| gazetteer_form | 108 | 2,271 | 0.7% |
+| hand_transcription_figures | 2,008 | 11,311 | 3.7% |
+| rule_class_prefix | 12,493 | 26,503 | 8.7% |
+| not_commodity | 38 | 1,428 | 0.5% |
+| unmapped | 13,302 | 35,417 | 11.6% |
 
 ## Coverage by year
 
@@ -108,36 +158,48 @@ Ledger lines with a commodity: **183,329** under **47,536** distinct headings (1
 | 1811 | 5,555 | 4,869 (87.7%) | 121 | 0 | 565 (10.2%) |
 | 1812 | 6,102 | 4,996 (81.9%) | 101 | 0 | 1,005 (16.5%) |
 | 1815 | 12,406 | 5,684 (45.8%) | 298 | 0 | 6,424 (51.8%) |
-| 1820 | 4,832 | 4,260 (88.2%) | 27 | 0 | 545 (11.3%) |
+| 1820 | 9,559 | 6,574 (68.8%) | 79 | 0 | 2,906 (30.4%) |
 | 1823 | 7,857 | 7,691 (97.9%) | 118 | 0 | 48 (0.6%) |
 | 1824 | 8,132 | 7,972 (98.0%) | 104 | 0 | 56 (0.7%) |
+| 1825 | 9,660 | 8,485 (87.8%) | 13 | 0 | 1,162 (12.0%) |
 | 1830 | 10,344 | 9,536 (92.2%) | 73 | 0 | 735 (7.1%) |
+| 1832 | 7,976 | 7,269 (91.1%) | 18 | 0 | 689 (8.6%) |
 | 1835 | 9,353 | 9,001 (96.2%) | 16 | 0 | 336 (3.6%) |
+| 1837 | 9,613 | 9,248 (96.2%) | 21 | 0 | 344 (3.6%) |
 | 1840 | 9,947 | 9,785 (98.4%) | 24 | 0 | 138 (1.4%) |
 | 1841 | 1,255 | 1,241 (98.9%) | 0 | 0 | 14 (1.1%) |
+| 1842 | 10,482 | 9,289 (88.6%) | 16 | 0 | 1,177 (11.2%) |
 | 1845 | 11,663 | 10,965 (94.0%) | 15 | 0 | 683 (5.9%) |
+| 1847 | 5,816 | 5,294 (91.0%) | 3 | 0 | 519 (8.9%) |
 | 1850 | 12,174 | 12,022 (98.8%) | 12 | 0 | 140 (1.1%) |
 | 1855 | 11,635 | 10,633 (91.4%) | 12 | 0 | 990 (8.5%) |
-| 1857 | 3,466 | 3,106 (89.6%) | 0 | 0 | 360 (10.4%) |
+| 1857 | 11,923 | 10,587 (88.8%) | 13 | 0 | 1,323 (11.1%) |
 | 1860 | 12,165 | 10,748 (88.4%) | 8 | 0 | 1,409 (11.6%) |
+| 1862 | 12,443 | 10,151 (81.6%) | 13 | 0 | 2,279 (18.3%) |
 | 1865 | 12,610 | 11,200 (88.8%) | 29 | 0 | 1,381 (11.0%) |
+| 1867 | 9,390 | 7,947 (84.6%) | 21 | 0 | 1,422 (15.1%) |
+| 1870 | 14,899 | 12,583 (84.5%) | 22 | 0 | 2,294 (15.4%) |
+| 1875 | 7,337 | 6,060 (82.6%) | 9 | 0 | 1,268 (17.3%) |
 | 1880 | 7,771 | 7,167 (92.2%) | 3 | 0 | 601 (7.7%) |
+| 1882 | 7,488 | 6,821 (91.1%) | 9 | 0 | 658 (8.8%) |
 | 1885 | 7,393 | 6,801 (92.0%) | 0 | 0 | 592 (8.0%) |
+| 1887 | 5,107 | 4,667 (91.4%) | 0 | 0 | 440 (8.6%) |
 | 1890 | 7,720 | 6,962 (90.2%) | 0 | 0 | 758 (9.8%) |
+| 1895 | 7,852 | 6,994 (89.1%) | 9 | 0 | 849 (10.8%) |
 | 1899 | 8,558 | 7,177 (83.9%) | 0 | 0 | 1,381 (16.1%) |
 
 ## Status wording read out of headings
 
 | Qualifier | Ledger lines |
 |---|---|
-| british_plantation | 952 |
-| british_possessions | 1,361 |
-| british_taking | 298 |
-| foreign_plantation | 711 |
-| foreign_taking | 255 |
+| british_plantation | 1,076 |
+| british_possessions | 1,792 |
+| british_taking | 449 |
+| foreign_plantation | 822 |
+| foreign_taking | 335 |
 | free | 127 |
-| not_british_possessions | 2,169 |
-| warehoused | 3,707 |
+| not_british_possessions | 3,058 |
+| warehoused | 3,708 |
 
 ## Arithmetic the ledger should satisfy
 
@@ -145,15 +207,15 @@ Values are tested to the penny. Quantities by British and foreign ships are test
 
 | Check | Holds | Fails |
 |---|---|---|
-| london+outports=england | 8,191 | 4 |
-| england+scotland=gb | 7,354 | 7 |
-| british+foreign=total | 18,902 | 121 |
+| london+outports=england | 8,333 | 6 |
+| england+scotland=gb | 9,257 | 11 |
+| british+foreign=total | 28,834 | 200 |
 
 ## Agreement with the hand transcription
 
 Compared only where one ledger line and one hand-transcribed line reach the same concept for the same year and country (the hand transcription renamed headings and summed duty lines, so other lines cannot be compared one to one).
 
-- Values identical: **1,062**; different: **51**
+- Values identical: **1,289**; different: **74**
 
 The last column tests this layer's figure against the ledger's own sums on that line (London + Out Ports = England; England + Scotland = Great Britain).
 
@@ -202,18 +264,19 @@ The last column tests this layer's figure against the ledger's own sums on that 
 
 ## Flags on observation rows
 
-- `british_and_foreign_without_total`: 587
-- `duty_not_lsd`: 251
-- `heading_not_read`: 8,381
-- `ledger_page_not_read`: 84,955
-- `qty_british_plus_foreign_ne_total`: 121
-- `real_value_not_lsd`: 97
-- `value_england_plus_scotland_ne_gb`: 28
-- `value_is_declared`: 33,533
-- `value_london_plus_outports_ne_england`: 12
+- `british_and_foreign_without_total`: 598
+- `duty_lsd_out_of_range`: 2
+- `duty_not_lsd`: 495
+- `heading_not_read`: 11,743
+- `ledger_page_not_read`: 147,831
+- `qty_british_plus_foreign_ne_total`: 200
+- `real_value_not_lsd`: 645
+- `value_england_plus_scotland_ne_gb`: 40
+- `value_is_declared`: 62,421
+- `value_london_plus_outports_ne_england`: 22
 - `value_lsd_out_of_range`: 1
-- `value_not_lsd`: 11
+- `value_not_lsd`: 136
 
 ## Review queue
 
-3,979 heading keys (18,992 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.
+7,182 heading keys (35,417 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.

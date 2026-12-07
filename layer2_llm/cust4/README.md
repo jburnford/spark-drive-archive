@@ -25,6 +25,23 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `curated_cust4_class_prefixes.tsv` | Class headings of the ledger and the concept a line under them falls back to. |
 | `curated_cust4_abbreviations.tsv` | Status wording and clerks' abbreviations, as patterns. |
 
+## Parts in the build
+
+125 ledger parts covering 34 years, 1809 to 1899. `CUST4_INGEST_REPORT.md` lists them with their line counts. A part
+is admitted when every page has been transcribed, after a per-part check of the ledger's own sums and of figures
+that could not be read; the rates are close to those of the parts admitted before, era by era.
+
+- `1841_CUST-4-36_01` is partial (44 of 98 pages); the rest of 1841 is not yet transcribed.
+- `1809_CUST_4-5` has no entry in the transcription run log; it is kept as read.
+- In `1820b_CUST_4-15`, as in 1815, the headings were not carried across to the facing page of many openings:
+  43% of its lines are flagged `heading_not_read` and stay unmapped, though their country and figures are kept.
+- A second transcription of `CUST 4/40` part 5 (`1845_CUST_4-40_5`) repeats the pages of `1845_CUST-4-40_5` and is
+  left out.
+- 525 printed origins are not yet linked to a place (`link = not_yet_linked` in `cust4_origins.tsv`), and their
+  lines are not on the map. Most years have 88% or more of their lines on the map; 1862, 1867, 1870, 1875 and 1882 to
+  1899 have between 61% and 79%, because the later ledgers word their countries differently ("Australasia:
+  Victoria", "British India: Bombay").
+
 ## How a ledger line is read
 
 - **Verbatim wording is kept** in `commodity_as_printed` and `commodity_group_as_printed` (the class heading
@@ -55,7 +72,12 @@ A new volume needs no code change unless its column layout is new; an unknown la
   `value_pounds` hold the official value (the old fixed-rate valuation); `real_value_as_printed` and
   `real_value_pounds` hold the real value. The two are different measures and must not be added or compared
   as one series. Values in this layout are in whole pounds. The 1860 ledger gives the real value only.
-- **1880 layout (`era6`)**: one quantity and one value for the whole kingdom, with no split by flag, no
+- **1870 layout (`era5`)**: one value for the whole kingdom, the computed real value in whole pounds, and nothing
+  else: no quantity, no split by flag, no official value and no duty. It is the same measure as the real value of
+  1855 to 1867, so it is written in `real_value_as_printed` and `real_value_pounds` without a flag. About 3% of
+  values carry the transcriber's `[?]` mark for an uncertain figure (`1[?]6`); they are kept as read, flagged
+  `real_value_not_lsd`, and have no value in pounds.
+- **1875 to 1899 layout (`era6`)**: one quantity and one value for the whole kingdom, with no split by flag, no
   official value and no duty. The value is the one declared by the importer, which replaced the computed
   real value in 1871. It is written in `real_value_as_printed` and `real_value_pounds`, and every such row is
   flagged `value_is_declared`: it is a current-price value like the real value, but not the same measure.
@@ -127,7 +149,7 @@ with a test of which one satisfies the ledger's own sums.
 
 ## Origins and the map
 
-The ledgers enter goods under the country or place they came from, as the clerks wrote it: 493 different
+The ledgers enter goods under the country or place they came from, as the clerks wrote it: 1,262 different
 wordings in the parts read so far. `curated_cust4_origin_crosswalk.tsv` links each wording to a place, with a
 reason per row, and `cust4_origins.tsv` lists every wording with its link and the years it appears in.
 
@@ -149,6 +171,8 @@ reason per row, and `cust4_origins.tsv` lists every wording with its link and th
   Settlements", the Southern Whale Fishery) are `unresolved`.
 
 The website's map is built from these two files, and is linked to a treemap of commodities by sector: choosing a
-place shows what came from it, and choosing a commodity shows where it came from. Sizes follow official value
-(real value in 1860) or the number of ledger lines. A point stands for the linked place, so a large country sits
+place shows what came from it, and choosing a commodity shows where it came from. Sizes follow value or the number of ledger lines.
+The value is the one the ledger gives for the year, and the measure changes: official value at fixed rates to 1855,
+computed real value from 1857 to 1870, value declared by importers from 1875. The map says which applies to the
+year shown, and the sum over all years mixes the three. A point stands for the linked place, so a large country sits
 at its centre and several wordings can share one point; the base map shows present-day borders.
