@@ -98,3 +98,47 @@ a search result near the point) are named as such. A port the book gives no posi
 `coord_status` is `suspect` where a position reads cleanly but falls outside its continent, which is a wrong
 hemisphere letter in the book or the transcription (Fremantle is printed in north latitude). Nothing is
 corrected in the extraction; the link, where one is made, says `hemisphere_corrected`.
+
+## Spellings of each port's name
+
+`port_name_variants.tsv` has one row for each way a source writes a port's name: the port, the spelling as the
+source has it, the source, how often the source writes it that way (`occurrences`, counted in shipments,
+logbook days, shipping events, table rows or entries, as `counted_in` says) and the years.
+
+`years_are` says what the years mean. `attested` means the spelling itself is found in those years: the first
+and last logbook year that writes the name that way, the years of the voyages Enslaved.org records there, the
+years of the Canadian tables, 1910 for Urquhart. `source_span` means only the period the source covers is
+known, which is the case for the *Timber Trades Journal* lists (1874–1900). A blank means the source gives no
+year for that name.
+
+Capitals are kept as the source has them, so `GOTHENBURG` and `Gothenburg` are separate rows.
+
+## Linked Places export
+
+`port_gazetteer_linked_places.json` is the gazetteer in [Linked Places format](https://github.com/LinkedPasts/linked-places-format),
+the form the [World Historical Gazetteer](https://whgazetteer.org) takes, written by
+`scripts/export_linked_places.py`. Each port is one feature with its point, its Wikidata link (`closeMatch`,
+because the entry is the place the port is at, often a town or an island and not the harbour) and each spelling
+with a citation to its source. A spelling carries a date only when its years are `attested`. The port
+identifiers in the file do not yet resolve to pages on the website.
+
+## Coast, lake, river or neither
+
+`port_water_setting.tsv` says where each port with a point lies, measured against
+[Natural Earth](https://www.naturalearthdata.com) 1:10m coastlines, lakes and rivers by
+`scripts/flag_inland_ports.py`:
+
+| `setting` | Meaning |
+|---|---|
+| `coast` | within 15 km of the sea |
+| `lake` | further from the sea and within 10 km of a lake, named in `water_name` (the Great Lakes ports, the IJsselmeer) |
+| `river` | further from the sea and within 10 km of a river the map shows, named in `water_name`. `river_rank` is Natural Earth's: 0 to 5 are the world's great rivers, higher numbers smaller ones |
+| `no_mapped_water` | none of these |
+
+`km_to_sea` is given for every port up to 150 km, so another threshold can be applied.
+
+The measure is taken from the port's point, which is usually the centre of the town it is linked to, and the
+map is coarse, so it is good to a few kilometres only. `no_mapped_water` between 15 and 30 km from the sea is
+usually a port up an estuary or on a river the map leaves out (Glasgow, Lübeck, Brisbane). Further inland it
+is a canal town, a wrong point or link, or a name that is not a port at all (a country, the middle of an
+island): those rows are the ones to check.

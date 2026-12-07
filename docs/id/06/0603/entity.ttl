@@ -7,6 +7,7 @@
 <id/06/0603/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Leached Ashes"@en ;
     skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:editorialNote "Curated classification (land_basis=terrestrial_forest): Leached ashes are the spent wood ashes left from making potash, exported from Canada as a manure; their land basis is the forest, like pot and pearl ashes. Group left as chemicals and the forest recorded as land basis at the curator's direction, 6 December 2026. Layer-1 observations: 59 rows, 1851–1897. Series: CSP_Canadian Trade and Navigation ×7; CSP_Canadian_Exports_BlankSeries (inferred, series not printed) ×52. Units: (no unit) ×57; Barrels ×2. Top routes: Quebec → All Countries ×15; Quebec → United States ×13; Canada → United States ×4; Canada → All Countries ×4."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0603" ;
     skos:prefLabel "Leached Ashes"@en ;
@@ -15,10 +16,10 @@
     <ontology/firstAttested/#resource> "1851"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
     <ontology/groundingStatus/#resource> "local_concept_only" ;
-    <ontology/harvestMode/#resource> "mineral_extraction" ;
+    <ontology/harvestMode/#resource> "forest_harvest" ;
     <ontology/inferredPrimarySource/#resource> <ontology/series_csp_canadian_exports_blankseries/#resource> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
-    <ontology/landBasis/#resource> "mineral" ;
+    <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1898"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "59"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;

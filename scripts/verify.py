@@ -122,6 +122,13 @@ def main():
         check(f"port gazetteer: {len(gaz):,} ports, identifiers unique", len(port_ids) == len(gaz))
         check("port gazetteer: every Wikidata link names its basis, and every point its source",
               all((not r["wikidata_qid"] or r["link_basis"]) and (not r["lat"] or r["coord_source"]) for r in gaz))
+        with open(ROOT / "ports" / "port_name_variants.tsv", encoding="utf-8", newline="") as fh:
+            var = list(csv.DictReader(fh, delimiter="\t"))
+        names_of = {}
+        for v in var:
+            names_of.setdefault(v["port_id"], set()).add(v["name_as_recorded"])
+        check(f"port name variants: every spelling names its source, and the spellings of each port are those the gazetteer lists ({len(var):,})",
+              all(v["source"] for v in var) and all(names_of.get(r["port_id"], set()) == set(r["names_as_recorded"].split(" | ")) for r in gaz))
         with open(ttj, encoding="utf-8", newline="") as fh:
             trows = list(csv.DictReader(fh, delimiter="\t"))
         check(f"timber layer: every row is marked llm_extracted and names a port in the gazetteer ({len(trows):,})",

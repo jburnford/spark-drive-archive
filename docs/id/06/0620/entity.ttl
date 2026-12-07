@@ -9,6 +9,7 @@
     skos:broadMatch <http://vocab.getty.edu/aat/300183873>, <http://www.wikidata.org/entity/Q10564271> ;
     skos:broader <id/sub/sub_industrial_wd_q10564271/#concept> ;
     skos:definition "the saline and earthy particles of burnt substances; the principal commercial ashes are bone ash, potash, and pearlash, for medicine and manufacturers, and coal ashes for manure. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 28]"@en ;
+    skos:editorialNote "Curated classification (land_basis=terrestrial_forest): The heading is used in the Parliamentary returns of 1807-1853 for pot and pearl ashes together; given the same forest land basis. Group left as chemicals and the forest recorded as land basis at the curator's direction, 6 December 2026. Layer-1 observations: 57 rows, 1807–1852. Series: HCPP_Other ×29; CSP_Canadian_Exports_BlankSeries (inferred, series not printed) ×28. Units: CWTS (Hundredweights) ×29; Barrels ×16; (no unit) ×10; Tons ×2. Top routes: Quebec QC → Great Britain ×20; World → United Kingdom ×4; British North America → United Kingdom ×4; Russia → United Kingdom ×4."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0620" ;
     skos:prefLabel "Ashes"@en ;
@@ -18,10 +19,10 @@
     <ontology/firstAttested/#resource> "1807"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
     <ontology/groundingStatus/#resource> "grounded_wikidata_v4" ;
-    <ontology/harvestMode/#resource> "mineral_extraction" ;
+    <ontology/harvestMode/#resource> "forest_harvest" ;
     <ontology/inferredPrimarySource/#resource> <ontology/series_csp_canadian_exports_blankseries/#resource> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
-    <ontology/landBasis/#resource> "mineral" ;
+    <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1853"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "57"^^<http://www.w3.org/2001/XMLSchema#integer> ;

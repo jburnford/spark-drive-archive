@@ -13,6 +13,8 @@ PY="${PYTHON:-python3}"
 "$PY" scripts/build_commodity_gazetteer.py               # document-attested tier, gazetteer, extended vocabulary
 "$PY" scripts/build_cust4_layer.py                       # Layer 2: CUST 4 ledgers (needs OE_CUST4_ROOT)
 "$PY" scripts/build_port_gazetteer.py                    # ports of the timber lists and CLIWOC logbooks (needs OE_TTJ_ROOT, OE_CLIWOC_ROOT)
+"$PY" scripts/flag_inland_ports.py                       # coast, lake, river or neither for each port (needs OE_NATURAL_EARTH_ROOT)
+"$PY" scripts/export_linked_places.py                    # port gazetteer in Linked Places format (for the World Historical Gazetteer)
 "$PY" scripts/build_ttj_layer.py                         # Layer 2: Timber Trades Journal shipments (needs OE_TTJ_ROOT)
 "$PY" scripts/build_archive_layer.py                     # Layer 2: archive page mentions (needs OE_ARCHIVE_ROOT; private input, counts only)
 "$PY" scripts/unpack_unenumerated_from_books.py          # catalogue of unenumerated commodities

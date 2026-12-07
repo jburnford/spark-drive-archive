@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Write the port gazetteer in Linked Places format, the form the World Historical Gazetteer takes.
+
+One feature for each port: its point (when it has one), its Wikidata link, and every spelling of its name with
+the source that writes it that way and the years. Reads ports/port_gazetteer.tsv and
+ports/port_name_variants.tsv; writes ports/port_gazetteer_linked_places.json.
+
+Lloyd's Register shortens names to fit its column ("W.Hartlepl.", "Philad'lphia") and adds regions
+("Windsor,N.S."); those forms are kept in the variants table and left out here, since nobody wrote the name
+that way outside the register.
+
+Years: a spelling's `when` is given only when the years are those the spelling itself is found in. For the
+Timber Trades Journal only the period the lists cover is known, and it is given as the citation's year range,
+not as a `when`. A port's own `when` runs from the first to the last year any source attests it.
+
+The link to Wikidata is `closeMatch`: the entry is the place the port is at, which is often a town or an
+island, not the harbour. The identifiers do not yet resolve to pages on the site.
+"""
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "human_trade" / "scripts"))
+from public_rdf import SITE  # noqa: E402
+
+PORTS = ROOT / "ports"
+SOURCES = {
+    "timber_trades_journal": ("Timber Trades Journal import lists, 1874-1900", "https://github.com/jburnford/timber-data"),
+    "cliwoc_logbooks": ("CLIWOC ship logbooks, release 2.1", "https://github.com/jburnford/CLIWOC_work"),
+    "enslaved_org": ("Enslaved: Peoples of the Historical Slave Trade", "https://enslaved.org"),
+    "canadian_trade_tables": ("Canadian trade and navigation tables, 1763-1883 (Open Empire transcription)", SITE),
+    "lloyds_register_1889_90": ("Lloyd's Register of British and Foreign Shipping, 1889-90 (port of registry)", ""),
+    "urquhart_1910": ("G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910", ""),
+}
+
+
+def span(first, last):
+    return {"timespans": [{"start": {"in": str(first)}, "end": {"in": str(last)}}]}
+
+
+def main():
+    with open(PORTS / "port_gazetteer.tsv", encoding="utf-8", newline="") as fh:
+        ports = list(csv.DictReader(fh, delimiter="\t"))
+    variants = defaultdict(list)
+    with open(PORTS / "port_name_variants.tsv", encoding="utf-8", newline="") as fh:
+        for v in csv.DictReader(fh, delimiter="\t"):
+            variants[v["port_id"]].append(v)
+    unknown = {v["source"] for vs in variants.values() for v in vs} - set(SOURCES)
+    if unknown:
+        raise SystemExit("port_name_variants.tsv names a source with no citation here: " + ", ".join(sorted(unknown)))
+    features = []
+    for p in ports:
+        names, years = [], []
+        for v in variants[p["port_id"]]:
+            if v["name_form"] != "as_recorded" and v["name_form"] != "as_printed":
+                continue      # a printer's shortening or a name with its region attached is not a toponym
+            label, url = SOURCES[v["source"]]
+            cite = {"label": label}
+            if url:
+                cite["@id"] = url
+            name = {"toponym": v["name_as_recorded"], "citations": [cite]}
+            if v["years_are"] == "attested":
+                name["when"] = span(v["first_year"], v["last_year"])
+                years += [int(v["first_year"]), int(v["last_year"])]
+            elif v["first_year"]:
+                years += [int(v["first_year"]), int(v["last_year"])]
+            names.append(name)
+        f = {"@id": SITE + "ports/" + p["port_id"].split(":", 1)[1], "type": "Feature",
+             "properties": {"title": p["port_name"]}, "names": names,
+             "types": [{"label": "port", "sourceLabel": "port"}],
+             "geometry": {"type": "Point", "coordinates": [float(p["lon"]), float(p["lat"])]} if p["lat"] else None}
+        if years:
+            f["when"] = span(min(years), max(years))
+        if p["wikidata_qid"]:
+            f["links"] = [{"type": "closeMatch", "identifier": "wd:" + p["wikidata_qid"]}]
+        if p["coord_source"]:
+            f["descriptions"] = [{"value": "Point taken from: " + p["coord_source"].replace("_", " ") + ".", "lang": "en"}]
+        features.append(f)
+    out = {"type": "FeatureCollection", "@context": "https://raw.githubusercontent.com/LinkedPasts/linked-places/master/linkedplaces-context-v1.1.jsonld",
+           "features": features}
+    path = PORTS / "port_gazetteer_linked_places.json"
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(features):,} ports | {sum(len(f['names']) for f in features):,} names | "
+          f"{sum(1 for f in features if f['geometry']):,} with a point | {sum(1 for f in features if 'links' in f):,} linked | "
+          f"{sum(1 for f in features if 'when' in f):,} dated -> {path.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

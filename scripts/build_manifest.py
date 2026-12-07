@@ -27,7 +27,7 @@ PUBLISHED = (
     + sorted(p for p in (ROOT / "layer2_llm" / "cust4").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
     + sorted(p for p in (ROOT / "layer2_llm" / "ttj").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
     + sorted(p for p in (ROOT / "layer2_llm" / "archive").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
-    + sorted(p for p in (ROOT / "ports").glob("*") if p.suffix in (".tsv", ".md"))
+    + sorted(p for p in (ROOT / "ports").glob("*") if p.suffix in (".tsv", ".md", ".json"))
     + sorted((DOCS / "data").glob("*.json"))
 )
 
