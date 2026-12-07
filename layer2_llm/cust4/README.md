@@ -21,6 +21,7 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `curated_cust4_hand_checked_figures.tsv` | Figures read here that a hand transcription of the same page reads otherwise, where a second check (the line's rate, the ledger's own sums, or the abstract) agrees with the hand reading; with the evidence for each. A row whose figure is no longer the one read stops the build. |
 | `cust4_origins.tsv` | Every printed country or place of origin, the place it is linked to, and the years it appears in. |
 | `curated_cust4_origin_crosswalk.tsv` | The curated link from each printed origin to a place, with a reason per row. |
+| `curated_cust4_place_groups.tsv` | For the chart over time: the places joined as one present-day country (Hanover, the Hanseatic Towns and Germany as Germany), with a reason per row; rows with no group record places deliberately left as printed. |
 | `curated_cust4_minted_places.tsv` | Places defined by the project where Wikidata has no fitting entry. |
 | `curated_cust4_origin_totals.tsv` | Per year, a combined account entered alongside its parts (1825: the East Indies and China, also entered by their parts). Its lines are kept as `origin_total` and not counted. |
 | `curated_cust4_other_accounts.tsv` | Per year, sections of a ledger that are a different account rather than imports from that origin (1870: the imports into Ireland, under "Ireland" headings). Their lines are kept as `other_account` and not counted. |
@@ -201,7 +202,8 @@ reason per row, and `cust4_origins.tsv` lists every wording with its link and th
   the goods (`irish_produce`), so each line reaches its article. Before, the section's 257 lines reached no concept
   and the 1810 charts left out Irish butter, nine tenths of that year's butter.
 - "United Netherlands" (1830 only) is the United Kingdom of the Netherlands of 1815-1839 (present Netherlands and
-  Belgium), not the Netherlands of other years; the chart over time shows it as a place of its own.
+  Belgium), not the Netherlands of other years; the chart over time shows it as a place of its own, even when places
+  are joined by country (below).
 - Totals, the abstracts at the end of a volume ("All Countries", "Abstract United Kingdom"), "Prize Goods" and
   similar headings are `not_place`. Wordings too general to place ("British
   Settlements", the Southern Whale Fishery) are `unresolved`.
@@ -233,6 +235,22 @@ counted by weight in some years and by grain measure in others (wheat, for insta
 with a picker for the other. Amounts in other units, or that cannot be read down the chain, are left out, and the
 subtitle gives the share of the commodity's lines that were counted and the years with no amount in the unit. The 1870
 ledger gives values only, and units that are sums of money are not in the table.
+
+The ledgers enter one country under different places as its borders and their own headings change: India is "East
+India Company's Territories" to 1860, "British Possessions" in 1860-1865 and Bengal, Bombay and Madras after; Germany
+is Prussia, Hanover, Mecklenburg, Oldenburg and the Hanseatic Towns before it is Germany; Argentina is Buenos Ayres,
+then the States of the Rio de la Plata, then the Argentine Republic. Charted place by place, such a country breaks into
+short series that each rank low. By default the chart therefore joins places by the present-day country or territory
+that holds their main ports (`curated_cust4_place_groups.tsv`: 149 rows, 38 countries, each with its reason); a
+picker shows the places as printed instead, and the map always does. The rule is about ports, so Bengal joins India
+though Bengal also takes in present-day Bangladesh, and the Straits Settlements join Singapore though Penang and Malacca
+are in Malaysia. A place whose ports are now in several countries is left as printed, with a row saying why: Prussia
+(Danzig, Königsberg, Memel and Stettin are now in Poland, Russia, Lithuania and Germany), the Austrian Territories, the
+Ottoman Empire, "East Indies and China" (1812-1824), the "United Netherlands" (1830), the Channel Islands, the British
+West India Islands, and Ireland. Danzig and Stettin, where the ledgers name them, join Poland. Dependencies that are
+territories of their own today (Hong Kong, Puerto Rico, Martinique, Jersey) are not joined to the country that holds
+them. The build stops if a row names a place not on the map, gives a country two labels, or leaves a country with one
+place.
 
 ## Checks against the ledgers' totals
 
