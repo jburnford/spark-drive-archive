@@ -146,8 +146,8 @@ spelling, Mogadore / Mogador) is the weakest automatic one. Of the 453 ports, 41
 Hakodadi for Hakodate), island or river headings whose text names their port (Madeira: "Funchal ... is the only
 port of entry"), and two misprinted positions (Acre's longitude, Dominica's latitude). 37 ports are left
 unlinked by hand, with a reason: islands, rivers and countries described as a whole (Cuba, the Loire, New
-Granada), and ports the 1910 edition or its extraction lacks (Omoa, Realejo, Ascension; Bordeaux and Messina
-are in the 1910 book but not yet in its extraction).
+Granada), and ports the 1910 edition or its extraction lacks (Omoa, Realejo, Ascension; Acapulco falls in
+the pages missing from the 1910 scan; Bordeaux and Messina are in the 1910 book but not yet in its extraction).
 
 ## Names that are not ports
 
