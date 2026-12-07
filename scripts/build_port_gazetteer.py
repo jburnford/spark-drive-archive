@@ -71,6 +71,7 @@ SETTLEMENT = re.compile(r"\b(city|town|village|municipality|commune|port|capital
 CLIWOC_MIN_MENTIONS = 20
 SAME_NAME_KM = 500.0     # two sources' points for one name further apart than this are two ports
 # Words in the logbook port column that are not ports
+THIN_EVENTS = 2           # an Enslaved.org-only port with no more shipping events than this is marked thin_evidence
 NOT_A_PORT = re.compile(r"\b(cruis|coastal|fishing grounds|at sea|unknown|convoy|patrol|station)\w*", re.I)
 
 
@@ -440,6 +441,10 @@ def main():
             "urquhart_1910_country": u["country"] if u else "",
             "urquhart_1910_page": u["page"] if u else "",
             "lloyds_1889_90_ships": ll["ships"] if ll else "",
+            # known from Enslaved.org alone, and from no more than two of its shipping events: the record may be of
+            # a ship's registration or owner at the place, not of a voyage from it
+            "thin_evidence": f"only in Enslaved.org, {en['events']} shipping event{'' if en['events'] == 1 else 's'}"
+                             if en and not (t or c or ca or u or ll) and en["events"] <= THIN_EVENTS else "",
             "names_as_recorded": " | ".join(sorted({n for n, _ in p["attested"]})),   # a new Lloyd's port may be named by its linked entry, which no source prints
         }
         if row["port_id"] in not_ports:
@@ -525,6 +530,8 @@ def main():
     rep += ["", "| How linked | Ports |", "|---|---|"] + [f"| {k} | {v:,} |" for k, v in sorted(basis.items(), key=lambda x: -x[1])]
     rep += ["", f"{len(variants):,} recorded spellings, each with its source and years, are in `port_name_variants.tsv`; "
             f"{sum(1 for k in multi.values() if k > 1):,} ports are written more than one way.", ""]
+    rep += ["", f"{sum(1 for r in rows if r['thin_evidence']):,} ports are marked `thin_evidence`: named by Enslaved.org alone, "
+            f"with no more than {THIN_EVENTS} shipping events there (Kendal, two events in 1800).", ""]
     rep += ["", "Unlinked ports, largest first, are in `port_review_queue.tsv`.", ""]
     (OUT / "PORT_GAZETTEER_REPORT.md").write_text("\n".join(rep), encoding="utf-8")
     print(f"ports {n:,} | linked {len(linked):,} | with a point {sum(1 for r in rows if r['lat']):,} | review queue {len(queue):,}")

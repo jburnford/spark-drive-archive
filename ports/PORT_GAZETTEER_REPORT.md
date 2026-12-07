@@ -57,4 +57,7 @@
 6,422 recorded spellings, each with its source and years, are in `port_name_variants.tsv`; 1,021 ports are written more than one way.
 
 
+119 ports are marked `thin_evidence`: named by Enslaved.org alone, with no more than 2 shipping events there (Kendal, two events in 1800).
+
+
 Unlinked ports, largest first, are in `port_review_queue.tsv`.
