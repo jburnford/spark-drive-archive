@@ -351,7 +351,8 @@ def main():
         lines, measures = {}, defaultdict(Counter)
         with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
-                if r["row_kind"] != "entry":
+                # the ledger's own totals, shipping returns and abstracts are not goods: they would count twice
+                if r["row_kind"] != "entry" or r["mapping_basis"] == "not_commodity":
                     continue
                 key = (r["vol_id"], r["image_seq"], r["row_idx"])
                 l = lines.setdefault(key, {"o": okey(r["origin_as_printed"]), "y": r["year"], "c": r["concept_id"], "v": {}})
