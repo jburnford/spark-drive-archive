@@ -124,6 +124,9 @@ This is provisional. It rests on one machine reading (Chandra OCR) of four volum
 the OCR is known to misread and sometimes to invent text. More volumes will be added, and a ship's entry
 repeats from year to year, so agreement across years is expected to correct it.
 
+On faint pages the OCR sometimes repeats one row many times; three or more identical rows running are counted
+once (537 rows left out, all in the 1838 volume).
+
 The registers contract most names (Sndrlnd, Liverp'l, Qubc) and print no positions. A printed form is linked
 to a port only when exactly one port fits, by the same name, by vowels left out, by an apostrophe standing
 for missing letters, or by a form cut short with a full stop; or by a decision in
