@@ -223,3 +223,36 @@ map is coarse, so it is good to a few kilometres only. `no_mapped_water` between
 usually a port up an estuary or on a river the map leaves out (Glasgow, Lübeck, Brisbane). Further inland it
 is a canal town, a wrong point or link, or a name that is not a port at all (a country, the middle of an
 island): those rows are the ones to check.
+
+## Encyclopaedia Britannica, 1771–1860
+
+`britannica_port_articles.tsv` links the ports of the gazetteer to the articles about them in the ten editions
+and supplements of the *Encyclopaedia Britannica* digitised by the National Library of Scotland (first edition
+1771 to eighth edition 1860), one row per article per edition, so that what the encyclopedia said about a port
+can be followed from one edition to the next. The articles are those parsed and linked to Wikidata in the
+`encyclopedia2-26` project (its `grounding/README.md` describes how: candidates from the same Wikidata snapshot,
+rules, then a language-model check of the doubtful ones, each article carrying the rule that linked it);
+`article_url` opens the article on the [Britannica wiki](https://jimclifford.ca/britannica-wiki/). Made by
+`scripts/extract_britannica_port_articles.py` after the gazetteer is built.
+
+The encyclopedia is not a source of ports here: it adds no port to the gazetteer and does not count towards
+`sources` or `thin_evidence`. An article says what was written about the place in that year, not that ships used
+its harbour. `calls_it_port` records whether the opening of that edition's article calls the place a port,
+sea-port, haven or harbour; `place_type_word` is the word the opening uses ("town", "city", "island").
+
+| `link_basis` | The article is linked when |
+|---|---|
+| `same_wikidata_entry` | the article's Wikidata entry is the port's |
+| `same_name_within_25_km` | the headword is one of the port's names, the article's entry lies within 25 km of the port's point, the article describes a town, an island or a place of no stated type, and its entry is not a larger or different unit (arrondissement, province, county, district, bay, waterway, river, fortress). This catches ports without a Wikidata link (Lyme, Mandavee, Segna, Port Royal) and ports linked to a municipality or district where the article's entry is the town (Batavia, Calcutta) |
+
+Four links of the name rule (Old Aberdeen, Newton-on-Ayr, Crete for Candia, the Aeolian Islands for Lipari) and
+four grounding errors in `encyclopedia2-26` (ALCINOUS, a mythical king, put at Corfu; BERWICK#3, the Duke of
+Berwick; FREDERICKSHALL, which is Halden, put at Fredrikstad; BADELONA, which is Badalona, put at Barcelona) were
+found by reading and are refused in the script.
+
+Of 3,671 ports, 1,125 have at least one article: 5,707 rows (EB.1 517, EB.4 605, EB.5 660, EB.9 693, EB.10 717,
+EB.11 700, EB.15 809, EB.16 957, supplements 49). 499 of them have an article in the first edition of 1771, and
+379 first appear in 1842 or 1860. 306 have an article in each of 1771, 1797, 1842 and 1860. For 168 ports a
+later edition is the first to call the place a port (87 of them in 1860: Aden, Colombo, Cork, Danzig, Drammen,
+Trondheim ...), which may reflect a change in the place, in the encyclopedia's interests, or only in how much its
+articles say. In a hand-read sample of 30 links by Wikidata entry, all 30 were right.
