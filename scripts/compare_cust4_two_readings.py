@@ -494,23 +494,46 @@ def load_hand_checked():
     return {(r["record_id"].strip(), r["field"].strip()): r["evidence"].strip() for r in read_tsv(HAND_CHECKED)}
 
 
+CHECK_ANSWERS = Path(os.environ.get("OE_CHECK_ANSWERS",
+                                   "/mnt/data/jic823/oe_trial/check_answers/two_readings_answers.jsonl"))
+
+
+def check_sheet_rows():
+    """The check sheet's rows, with the answers logged by scripts/check_two_readings_app.py laid over them (the
+    log is kept outside the repository copy, so answers survive a sync that overwrites the sheet)."""
+    if not CHECK_SHEET.exists():
+        return []
+    with open(CHECK_SHEET, encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    if CHECK_ANSWERS.is_file():
+        log = {}
+        for line in CHECK_ANSWERS.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                a = json.loads(line)
+                log[a["key"]] = a
+        for r in rows:
+            a = log.get("|".join((r["record_id"], r["field"], r["reading_1"], r["reading_2"])))
+            if a:
+                for f in ("which_is_right", "figure_on_page", "notes"):
+                    r[f] = a.get(f, "")
+    return rows
+
+
 def load_curated():
     """Verdicts decided outside the sums and rates: the answers on the page-image check sheet, and
     curated_cust4_two_reading_verdicts.tsv (record_id, field, verdict 'layer' / 'hand' / 'both' / 'not_same_line',
     evidence), which must look for both readers' errors alike."""
     out = {}
-    if CHECK_SHEET.exists():
-        with open(CHECK_SHEET, encoding="utf-8", newline="") as fh:
-            for i, r in enumerate(csv.DictReader(fh), 2):
-                a = (r.get("which_is_right") or "").strip().lower()
-                if not a:
-                    continue
-                if a not in {"1", "2", "neither", "both", "illegible", "not found"}:
-                    raise SystemExit(f"{CHECK_SHEET.name} line {i}: which_is_right must be 1, 2, neither, both, "
-                                     "illegible or not found")
-                out[(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"])))] = (
-                    "image:" + a, r["reading_1"], r["reading_2"], (r.get("figure_on_page") or "").strip(),
-                    (r.get("notes") or "").strip())
+    for i, r in enumerate(check_sheet_rows(), 2):
+        a = (r.get("which_is_right") or "").strip().lower()
+        if not a:
+            continue
+        if a not in {"1", "2", "neither", "both", "illegible", "not found"}:
+            raise SystemExit(f"{CHECK_SHEET.name} line {i}: which_is_right must be 1, 2, neither, both, "
+                             "illegible or not found")
+        out[(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"])))] = (
+            "image:" + a, r["reading_1"], r["reading_2"], (r.get("figure_on_page") or "").strip(),
+            (r.get("notes") or "").strip())
     if VERDICTS.exists():
         for i, r in enumerate(read_tsv(VERDICTS), 2):
             v = r["verdict"].strip()
@@ -1052,11 +1075,7 @@ def write_check_sheet(rows):
     not by reader, so the checker does not know which is the machine's. Answers already given are kept when the
     sheet is rewritten. which_is_right: 1, 2, neither (give figure_on_page), both (the page bears both out: a
     notation), illegible, or not found."""
-    old = {}
-    if CHECK_SHEET.exists():
-        with open(CHECK_SHEET, encoding="utf-8", newline="") as fh:
-            for r in csv.DictReader(fh):
-                old[(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"])))] = r
+    old = {(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"]))): r for r in check_sheet_rows()}
     cols = ["check_no", "year", "tna_ref", "ledger_page", "image_on_spark", "line_on_image", "line_above",
             "line_below", "origin", "heading", "division", "field", "unit", "reading_1", "reading_2",
             "which_is_right", "figure_on_page", "notes", "record_id"]
