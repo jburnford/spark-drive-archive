@@ -133,32 +133,32 @@ Layer-2 (`llm_extracted`) rows from the TNA CUST 4 import ledgers, built by `scr
 | 1899_CUST-4-94_03 | CUST 4/94 | 1899 | 1,582 |
 | 1899_CUST-4-94_04 | CUST 4/94 | 1899 | 2,495 |
 
-Ledger lines with a commodity: **294,608** under **69,593** distinct headings (18,077 after status wording and abbreviations are read). Observation rows written: **383,101**.
+Ledger lines with a commodity: **294,608** under **69,593** distinct headings (17,867 after status wording and abbreviations are read). Observation rows written: **383,101**.
 
 ## How headings reached a concept
 
 | Basis | Headings | Ledger lines | Share of lines |
 |---|---|---|---|
-| curated_crosswalk | 30,335 | 97,929 | 33.2% |
-| exact_heading | 8,281 | 96,675 | 32.8% |
-| rule_class_word_dropped | 273 | 2,986 | 1.0% |
-| rule_same_words_reordered | 3,210 | 22,664 | 7.7% |
-| gazetteer_form | 108 | 2,168 | 0.7% |
-| hand_transcription_figures | 1,964 | 10,933 | 3.7% |
+| curated_crosswalk | 30,421 | 98,025 | 33.3% |
+| exact_heading | 8,338 | 96,742 | 32.8% |
+| rule_class_word_dropped | 279 | 2,992 | 1.0% |
+| rule_same_words_reordered | 3,226 | 22,681 | 7.7% |
+| gazetteer_form | 109 | 2,169 | 0.7% |
+| hand_transcription_figures | 1,978 | 10,947 | 3.7% |
 | rule_class_prefix_remainder | 199 | 1,458 | 0.5% |
-| rule_class_prefix | 12,111 | 24,278 | 8.2% |
+| rule_class_prefix | 12,119 | 24,287 | 8.2% |
 | not_commodity | 89 | 2,625 | 0.9% |
-| unmapped | 13,023 | 32,892 | 11.2% |
+| unmapped | 12,835 | 32,682 | 11.1% |
 
 ## Coverage by year
 
 | Year | Ledger lines | Mapped | Not a commodity | New concept needed | Unmapped |
 |---|---|---|---|---|---|
 | 1809 | 5,731 | 5,256 (91.7%) | 122 | 0 | 353 (6.2%) |
-| 1810 | 6,635 | 6,062 (91.4%) | 126 | 0 | 447 (6.7%) |
+| 1810 | 6,635 | 6,086 (91.7%) | 126 | 0 | 423 (6.4%) |
 | 1811 | 5,555 | 4,880 (87.8%) | 121 | 0 | 554 (10.0%) |
 | 1812 | 6,030 | 4,956 (82.2%) | 105 | 0 | 969 (16.1%) |
-| 1815 | 12,140 | 5,545 (45.7%) | 305 | 0 | 6,290 (51.8%) |
+| 1815 | 12,140 | 5,731 (47.2%) | 305 | 0 | 6,104 (50.3%) |
 | 1820 | 9,256 | 6,378 (68.9%) | 238 | 0 | 2,640 (28.5%) |
 | 1823 | 7,427 | 7,262 (97.8%) | 117 | 0 | 48 (0.6%) |
 | 1824 | 8,089 | 7,930 (98.0%) | 104 | 0 | 55 (0.7%) |
@@ -232,6 +232,7 @@ Some pages were photographed twice and both images transcribed. Images are compa
 | foreign_plantation | 806 |
 | foreign_taking | 313 |
 | free | 127 |
+| irish_produce | 257 |
 | not_british_possessions | 2,936 |
 | warehoused | 3,683 |
 
@@ -321,4 +322,4 @@ The last column tests this layer's figure against the ledger's own sums on that 
 
 ## Review queue
 
-7,052 heading keys (32,892 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.
+6,841 heading keys (32,682 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.
