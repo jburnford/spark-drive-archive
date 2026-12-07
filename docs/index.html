@@ -460,6 +460,7 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
       <em>Lloyd's Register of British and Foreign Shipping</em> for 1889–90 gives the port where each ship was registered (read by machine, not checked by hand).
       The register prints a port's name and no position, so a port known only from it was placed by its name and the flag of its ships: the port is real, but
       the place on the map may be another of the same name, and such ports are marked "placed by name".
+      A faint dot is a place only Enslaved.org names, from one or two shipping events (Kendal, 1800): it may record where a ship was registered or owned, not a port.
       <strong>A date shows the port in use; a missing date shows nothing</strong>: the first four sources each cover one trade, one period and one
       part of the world, so before 1889 Australia, New Zealand, the Pacific, East Asia and the smaller ports of India are thinly covered.
       <a href="https://github.com/jburnford/spark-drive-archive/blob/main/ports/README.md">About the gazetteer</a> ·
@@ -2064,10 +2065,10 @@ function drawPorts() {
   const reg = PO_REGIONS.map(r => [r[0], 0, 0, 0, 0, 0, 0, 0]); let other = [0, 0, 0, 0, 0, 0, 0];
   for (const [p, m] of shown) {
     const many = (m & (m - 1)) !== 0;
-    L.circleMarker([p[1], p[2]], {radius: many ? 5 : 4, color: '#fff', weight: 1, fillColor: many ? PO_MANY : PO_HUE[m], fillOpacity: 0.85})
+    L.circleMarker([p[1], p[2]], {radius: many ? 5 : 4, color: '#fff', weight: 1, fillColor: many ? PO_MANY : PO_HUE[m], fillOpacity: p[17] ? 0.3 : 0.85})
       .bindTooltip(`<strong>${esc(p[0])}</strong>`
         + ((m & 2) ? `<br>Ship logbooks: ${span(p[6], p[7]) || 'undated'}` + (p[8] ? ` (${p[8]} ${p[8] === 1 ? 'year' : 'years'})` : '') : '')
-        + ((m & 4) ? `<br>Enslaved.org: ${lmNum(p[11])} voyages${p[9] ? ', ' + span(p[9], p[10]) : ''}` : '')
+        + ((m & 4) ? `<br>Enslaved.org: ${lmNum(p[11])} ${p[11] === 1 ? 'voyage' : 'voyages'}${p[9] ? ', ' + span(p[9], p[10]) : ''}` + (p[17] ? ' — the only record of this place as a port' : '') : '')
         + ((m & 8) ? `<br>Canadian trade tables: ${span(p[12], p[13])}` : '')
         + ((m & 16) ? `<br>Urquhart 1910: p. ${p[14]}` : '')
         + ((m & 32) ? `<br>Lloyd's Register 1889–90: ${lmNum(p[15])} ${p[15] === 1 ? 'ship' : 'ships'} registered` + (p[16] ? ' (placed by name)' : '') : '')
@@ -2089,7 +2090,7 @@ function drawPorts() {
   document.getElementById('po-tbody').innerHTML = top.map(([p, m]) => `<tr><td>${esc(p[0])}</td>`
     + `<td>${p[3] ? `<a href="https://www.wikidata.org/wiki/${p[3]}" target="_blank" rel="noopener">${p[3]}</a>` : ''}</td>`
     + `<td>${(p[4] & 2) ? (span(p[6], p[7]) || 'undated') + (p[8] ? ` · ${p[8]} ${p[8] === 1 ? 'year' : 'years'}` : '') : ''}</td>`
-    + `<td>${(p[4] & 4) ? lmNum(p[11]) + (p[9] ? ' · ' + span(p[9], p[10]) : '') : ''}</td>`
+    + `<td>${(p[4] & 4) ? lmNum(p[11]) + (p[9] ? ' · ' + span(p[9], p[10]) : '') + (p[17] ? ' · thin' : '') : ''}</td>`
     + `<td>${(p[4] & 8) ? span(p[12], p[13]) : ''}</td>`
     + `<td>${(p[4] & 16) ? 'p. ' + p[14] : ''}</td>`
     + `<td style="text-align:right">${(p[4] & 32) ? lmNum(p[15]) + (p[16] ? ' · placed by name' : '') : ''}</td>`

@@ -111,6 +111,13 @@ and carry their kind in the Linked Places export. An island colony whose name st
 or port and every unlinked logbook name. Bays, roads and anchorages are left as ports, and so are capes that
 were trading places (the Cape of Good Hope, Cape Palmas). It will not be complete.
 
+## Thin evidence
+
+`thin_evidence` marks a port that only Enslaved.org names, and from no more than two shipping events (Kendal:
+two events, both in 1800). Enslaved.org types the place as a port, and that is all that is known here; the
+events may record where a ship was registered or owned, not a voyage from the place. These ports are kept and
+shown as faint dots on the website's map.
+
 ## Lloyd's Register, 1889-90
 
 `lloyds_1889_90_ports.tsv` lists every port of registry printed in *Lloyd's Register of British and Foreign
