@@ -13,6 +13,7 @@ import gzip
 import json
 from collections import Counter, defaultdict
 from datetime import date
+from fractions import Fraction
 from pathlib import Path
 
 from public_rdf import SITE, VOCAB_VERSION, public_id
@@ -361,6 +362,45 @@ def main():
             return re.sub(r"\s+", " ", x).strip()
         with open(origins_path, encoding="utf-8", newline="") as fh:
             origin = {r["origin_key"]: r for r in csv.DictReader(fh, delimiter="\t")}
+        # Quantities on one scale per family of units (curated_cust4_unit_scales.tsv). Each family is a chain of
+        # parts, largest first, with the size of each part in the family's base unit; a compound figure such as
+        # 12.3.14 (cwt, qr, lb) is read down the chain from the unit the ledger names.
+        unit_chains = {
+            "weight": [("ton", 2240), ("cwt", 112), ("qr", 28), ("lb", 1), ("oz", Fraction(1, 16))],  # base: lb
+            "grain": [("qr", 8), ("bush", 1)],                                                         # base: bushel
+            "liquid": [("tun", 252), ("hhd", 63), ("gal", 1)],                                       # base: gallon
+            "proof_gallons": [("gal", 1)], "timber_cubic": [("load", 50), ("ft", 1)],                # base: cubic ft
+            "count": [("doz", 12), ("no", 1)], "pairs": [("pair", 1)], "pieces": [("piece", 1)],
+            "length_yards": [("yd", 1)], "area_square_yards": [("sqyd", 1)],
+        }
+        unit_scale = {}
+        for i, r in enumerate(csv.DictReader(open(CUST4 / "curated_cust4_unit_scales.tsv", encoding="utf-8", newline=""),
+                                             delimiter="\t"), 2):
+            chain = unit_chains.get(r["family"], [])
+            lead = [n for n, _ in chain].index(r["lead_part"]) if r["lead_part"] in [n for n, _ in chain] else -1
+            if lead < 0 or not r["rationale"].strip() or not 1 <= int(r["max_parts"]) <= len(chain) - lead:
+                raise SystemExit(f"curated_cust4_unit_scales.tsv line {i}: bad family, lead part, parts or rationale")
+            unit_scale[r["unit_norm"]] = (r["family"], chain[lead:lead + int(r["max_parts"])])
+        unit_seen = set()
+
+        def line_qty(amount, unit):
+            """(family, quantity in base units) for a printed amount, or None when it cannot be read with certainty."""
+            sc = unit_scale.get(unit)
+            m = re.fullmatch(r"(\d+(?:\.\d+)*)?(?:\s*(\d+)/(\d+))?", (amount or "").strip())
+            if not sc or not m or not (m.group(1) or m.group(2)) or (m.group(3) and int(m.group(3)) == 0):
+                return None
+            fam, chain = sc
+            parts = [int(x) for x in m.group(1).split(".")] if m.group(1) else [0]
+            if len(parts) > len(chain):
+                return None
+            for k in range(1, len(parts)):  # each lower part must be smaller than one of the part above it
+                if parts[k] * chain[k][1] >= chain[k - 1][1]:
+                    return None
+            q = sum(Fraction(v) * chain[k][1] for k, v in enumerate(parts))
+            if m.group(2):
+                q += Fraction(int(m.group(2)), int(m.group(3))) * chain[len(parts) - 1][1]
+            return fam, float(q)
+
         lines, measures = {}, defaultdict(Counter)
         with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
@@ -368,7 +408,12 @@ def main():
                 if r["row_kind"] != "entry" or r["mapping_basis"] == "not_commodity":
                     continue
                 key = (r["vol_id"], r["image_seq"], r["row_idx"])
-                l = lines.setdefault(key, {"o": okey(r["origin_as_printed"]), "y": r["year"], "c": r["concept_id"], "v": {}})
+                l = lines.setdefault(key, {"o": okey(r["origin_as_printed"]), "y": r["year"], "c": r["concept_id"], "v": {},
+                                           "q": {}})
+                unit_seen.add(r["unit_norm"])
+                q = line_qty(r["amount_as_printed"], r["unit_norm"])
+                if q:
+                    l["q"][r["destination"]] = q
                 val = r["value_pounds"] or r["real_value_pounds"]
                 if val:
                     l["v"][r["destination"]] = float(val)
@@ -383,6 +428,19 @@ def main():
             if "England" in v:
                 return v["England"] + v.get("Scotland", 0.0)
             return v.get("London", 0.0) + v.get("Out Ports", 0.0) + v.get("Scotland", 0.0)
+
+        stale_units = sorted(set(unit_scale) - unit_seen)
+        if stale_units:
+            raise SystemExit(f"curated_cust4_unit_scales.tsv: units that match no ledger line (stale?): {stale_units}")
+
+        def line_quantity(q):  # the widest division, as for values; divisions in different units are not added
+            for d in ("United Kingdom", "Great Britain"):
+                if d in q:
+                    return q[d]
+            parts = [q[d] for d in (("England", "Scotland") if "England" in q else ("London", "Out Ports", "Scotland")) if d in q]
+            if not parts or len({f for f, _ in parts}) > 1:
+                return None
+            return parts[0][0], sum(x for _, x in parts)
 
         places = {}
         # lines whose printed origin is not (yet) linked to a place: kept for the chart over time, so that the shares
@@ -405,9 +463,14 @@ def main():
             yr = pl["y"].setdefault(l["y"], {"n": 0, "u": 0, "c": {}})
             yr["n"] += 1
             if l["c"]:
-                c = yr["c"].setdefault(l["c"], [0, 0.0])
+                c = yr["c"].setdefault(l["c"], [0, 0.0, {}])
                 c[0] += 1
                 c[1] += line_value(l["v"])
+                lq = line_quantity(l["q"])
+                if lq:
+                    fq = c[2].setdefault(lq[0], [0, 0.0])
+                    fq[0] += 1
+                    fq[1] += lq[1]
             else:
                 yr["u"] += 1
                 yr["uv"] = yr.get("uv", 0.0) + line_value(l["v"])
@@ -416,7 +479,9 @@ def main():
                 pl["names"] = [n for n, _ in pl["names"].most_common(6)]
             for yr in pl["y"].values():
                 yr["uv"] = round(yr.get("uv", 0.0))
-                yr["c"] = sorted(([cid, n, round(v)] for cid, (n, v) in yr["c"].items()), key=lambda x: (-x[2], -x[1], x[0]))
+                # [concept, lines, value, {unit family: [lines with a quantity read, quantity in the family's base unit]}]
+                yr["c"] = sorted(([cid, n, round(v)] + ([{f: [k, round(x, 2)] for f, (k, x) in sorted(fq.items())}] if fq else [])
+                                  for cid, (n, v, fq) in yr["c"].items()), key=lambda x: (-x[2], -x[1], x[0]))
             pl["y"] = dict(sorted(pl["y"].items()))
             if pl is not unplaced:
                 map_places.append(pl)
@@ -956,6 +1021,12 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
         <option value="share">Share of each year</option>
         <option value="amount">Amount</option>
       </select>
+      <select id="ot-measure" aria-label="Measure for the chart over time" onchange="otMeasure = this.value; drawOverTime()">
+        <option value="q">Quantity</option>
+        <option value="v">Value (£)</option>
+        <option value="n">Ledger lines</option>
+      </select>
+      <select id="ot-unit" aria-label="Unit of quantity for the chart over time" onchange="otUnit = this.value; drawOverTime()" style="display:none"></select>
       <select id="ot-level" aria-label="Commodity level for the chart over time" onchange="otLevel = this.value; drawOverTime()">
         <option value="sub">All headings for the substance</option>
         <option value="heading">The chosen heading only</option>
@@ -2337,7 +2408,33 @@ function drawTreemap() {{
 // ---- Change over time: one stacked bar per transcribed year, on a true time axis ----
 // A commodity chosen: its sources by place. Only a place chosen: what came from it, by sector. Neither: all goods
 // by place. The top seven series take the categorical hues in fixed order; the rest fold into "Other places".
-let otScale = 'share', otLevel = 'sub';
+let otScale = 'share', otLevel = 'sub', otMeasure = 'q', otUnit = '';
+// the measure in use (q, v or n) and, for quantity, the unit family; set by otSeries on each draw
+let otM = 'v', otFam = '';
+// quantities arrive in each family's base unit (lb, bushel, gallon, cubic foot, number...); the chart shows the
+// largest listed unit in which the biggest year still comes to ten or more
+const OT_UNITS = {{
+  weight: [['tons', 2240], ['cwt', 112], ['lb', 1]], grain: [['quarters', 8], ['bushels', 1]],
+  liquid: [['gallons', 1]], proof_gallons: [['proof gallons', 1]], timber_cubic: [['loads', 50], ['cubic feet', 1]],
+  count: [['number', 1]], pairs: [['pairs', 1]], pieces: [['pieces', 1]],
+  length_yards: [['yards', 1]], area_square_yards: [['square yards', 1]],
+}};
+const OT_FAM = {{weight: 'Weight', grain: 'Grain measure', liquid: 'Liquid measure', proof_gallons: 'Proof spirit',
+  timber_cubic: 'Timber measure', count: 'Number', pairs: 'Pairs', pieces: 'Pieces', length_yards: 'Length', area_square_yards: 'Area'}};
+// every year-slice of the map data: the placed origins and the lines whose origin is not yet placed
+function otSlices() {{
+  const out = [];
+  for (const p of MAPDATA.places) for (const [y, d] of Object.entries(p.y)) out.push([y, d]);
+  for (const [y, d] of Object.entries(MAPDATA.unplaced)) out.push([y, d]);
+  return out;
+}}
+// the unit families the chosen commodity's lines are counted in, most lines first
+function otFamilies(set) {{
+  const f = {{}};
+  for (const [, d] of otSlices()) for (const c of d.c) if (set.has(c[0]) && c[3])
+    for (const [k, [n]] of Object.entries(c[3])) f[k] = (f[k] || 0) + n;
+  return Object.entries(f).sort((a, b) => b[1] - a[1]);
+}}
 // the concepts a chosen commodity stands for: its substance group (all its headings) or the one heading
 function otConcepts(cid) {{
   if (!cid || cid === UNLINKED) return null;
@@ -2353,7 +2450,8 @@ const OT_HUES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17
 const OT_OTHER = '#9aa0a6', OT_UNPLACED = '#d5d8dc';
 const OT_ERA = {{official: 'Official values (fixed rates)', real: 'Real values (computed)', declared: 'Declared values'}};
 function otMeasureOf(d, cid, set) {{  // one year of one place (or of the not-yet-placed lines)
-  const v = mapState.measure === 'v';
+  const v = otM === 'v';
+  if (otM === 'q') return d.c.reduce((a, c) => a + (set.has(c[0]) && c[3] && c[3][otFam] ? c[3][otFam][1] : 0), 0);
   if (cid === UNLINKED) return v ? (d.uv || 0) : (d.u || 0);
   if (set) return d.c.reduce((a, c) => a + (set.has(c[0]) ? (v ? c[2] : c[1]) : 0), 0);
   return v ? d.c.reduce((a, c) => a + c[2], 0) + (d.uv || 0) : d.n;
@@ -2362,16 +2460,20 @@ function otSeries() {{
   const st = mapState, years = MAPDATA.years, rows = new Map();  // key -> {{label, vals: {{year: x}}}}
   const add = (key, label, y, x) => {{ if (!x) return; if (!rows.has(key)) rows.set(key, {{key, label, vals: {{}}}});
     const r = rows.get(key); r.vals[y] = (r.vals[y] || 0) + x; }};
+  const set = otConcepts(st.concept);
+  // quantity only makes sense for one commodity; without one the chart counts value or lines
+  const fams = set && otMeasure === 'q' ? otFamilies(set) : [];
+  otM = otMeasure === 'q' ? (fams.length ? 'q' : 'v') : otMeasure;
+  otFam = otM === 'q' ? (fams.find(f => f[0] === otUnit) || fams[0])[0] : '';
   if (st.place && !st.concept) {{
     for (const p of MAPDATA.places) if (p.q === st.place.q) for (const [y, d] of Object.entries(p.y)) {{
-      for (const c of d.c) {{ const [sid, sl] = lmSector(c[0]); add(sid, sl, y, mapState.measure === 'v' ? c[2] : c[1]); }}
-      add(UNLINKED, 'Not yet linked to a commodity', y, mapState.measure === 'v' ? (d.uv || 0) : (d.u || 0));
+      for (const c of d.c) {{ const [sid, sl] = lmSector(c[0]); add(sid, sl, y, otM === 'v' ? c[2] : c[1]); }}
+      add(UNLINKED, 'Not yet linked to a commodity', y, otM === 'v' ? (d.uv || 0) : (d.u || 0));
     }}
     const list = [...rows.values()].sort((a, b) => a.key === UNLINKED ? 1 : b.key === UNLINKED ? -1 : a.label.localeCompare(b.label));
     list.forEach(r => r.color = SECTOR_HUE[r.key] || SECTOR_HUE[UNLINKED]);
-    return {{list, kind: 'sector'}};
+    return {{list, kind: 'sector', fams}};
   }}
-  const set = otConcepts(st.concept);
   for (const p of MAPDATA.places) for (const [y, d] of Object.entries(p.y)) add(p.q, p.l, y, otMeasureOf(d, st.concept, set));
   const totals = {{}};
   for (const y of years) totals[y] = [...rows.values()].reduce((a, r) => a + (r.vals[y] || 0), 0)
@@ -2390,25 +2492,58 @@ function otSeries() {{
   const u = {{key: '_unplaced', label: 'Origin not yet placed', vals: {{}}, color: OT_UNPLACED}};
   for (const [y, d] of Object.entries(MAPDATA.unplaced)) {{ const x = otMeasureOf(d, st.concept, set); if (x) u.vals[y] = x; }}
   if (Object.keys(u.vals).length) list.push(u);
-  return {{list, kind: 'place'}};
+  // for quantity: per year, the commodity's lines and how many of them have an amount in the chosen unit
+  const cover = {{}};
+  if (otM === 'q') for (const [y, d] of otSlices()) for (const c of d.c) if (set.has(c[0])) {{
+    const k = cover[y] || (cover[y] = [0, 0]);
+    k[1] += c[1]; if (c[3] && c[3][otFam]) k[0] += c[3][otFam][0];
+  }}
+  return {{list, kind: 'place', fams, cover}};
 }}
 function drawOverTime() {{
   const box = document.getElementById('ot-chart');
   if (!MAPDATA || !box) return;
-  const st = mapState, v = st.measure === 'v', share = otScale === 'share';
-  const {{list, kind}} = otSeries();
+  const st = mapState, share = otScale === 'share';
+  const {{list, kind, fams, cover}} = otSeries();
+  const v = otM === 'v', q = otM === 'q';
   const years = MAPDATA.years, partial = MAPDATA.partial || {{}}, measures = MAPDATA.measures || {{}};
+  // the unit picker: shown only when quantities are charted, listing the commodity's unit families
+  const usel = document.getElementById('ot-unit');
+  usel.style.display = q ? '' : 'none';
+  usel.innerHTML = fams.map(([f, n]) => `<option value="${{f}}">${{OT_FAM[f] || f}} (${{lmNum(n)}} lines)</option>`).join('');
+  if (q) usel.value = otFam;
   const tot = {{}};
   years.forEach(y => tot[y] = list.reduce((a, r) => a + (r.vals[y] || 0), 0));
+  // quantities: rescale from the base unit to the largest unit in which the biggest year still comes to ten or more
+  let unit = '';
+  if (q) {{
+    const big = Math.max(0, ...years.map(y => tot[y]));
+    const [name, div] = OT_UNITS[otFam].find(([, d]) => big / d >= 10) || OT_UNITS[otFam][OT_UNITS[otFam].length - 1];
+    unit = name;
+    for (const r of list) for (const y of Object.keys(r.vals)) r.vals[y] /= div;
+    years.forEach(y => tot[y] /= div);
+  }}
   const what = st.concept ? otWhat(st.concept) : 'all goods';
   document.getElementById('ot-title').textContent = kind === 'sector'
     ? `What came from ${{st.place.l}}, by sector, over time`
     : `Where ${{st.concept ? otWhat(st.concept) : 'imports'}} came from, over time` + (st.concept ? '' : ' (all goods)');
-  document.getElementById('ot-sub').textContent = (share ? `Each bar is one year: the share of its ${{v ? 'value' : 'ledger lines'}} from each ${{kind === 'sector' ? 'sector' : 'place'}}. `
-      : `Each bar is one year, in ${{v ? 'pounds' : 'ledger lines'}}. `)
-    + 'Only transcribed years have a bar. Lighter bars are years only partly transcribed, where some countries are missing.'
+  const mname = q ? `quantity (${{unit}})` : v ? 'value' : 'ledger lines';
+  let sub = (share ? `Each bar is one year: the share of its ${{mname}} from each ${{kind === 'sector' ? 'sector' : 'place'}}. `
+      : `Each bar is one year, in ${{q ? unit : v ? 'pounds' : 'ledger lines'}}. `);
+  if (q) {{
+    const all = Object.values(cover).reduce((a, k) => a + k[1], 0), inu = Object.values(cover).reduce((a, k) => a + k[0], 0);
+    const none = years.filter(y => cover[y] && cover[y][1] && !cover[y][0]);
+    sub += `${{(100 * inu / all).toFixed(0)}}% of this commodity's ledger lines give an amount by ${{(OT_FAM[otFam] || otFam).toLowerCase()}}; `
+      + 'lines in other units or with an amount that could not be read are left out' + (fams.length > 1 ? ' (choose another unit above)' : '') + '. '
+      + (none.length ? `No amounts in this unit for ${{none.join(', ')}}${{none.includes('1870') ? ' (the 1870 ledger gives values only)' : ''}}. ` : '');
+  }} else if (otMeasure === 'q') {{
+    sub += st.concept ? 'This commodity has no amounts in a unit the chart can add up, so it is shown by value. '
+      : 'Quantities can only be added up for one commodity: choose one to see them. Until then the chart shows value. ';
+  }}
+  sub += 'Only transcribed years have a bar. Lighter bars are years only partly transcribed, where some countries are missing.'
     + (v ? ' The measure of value changes in 1857 and 1875 (marked above the bars).' : '')
     + (kind === 'place' ? ' Click a bar to show that year on the map; click a name to select the place.' : ' Click a bar to show that year.');
+  document.getElementById('ot-sub').textContent = sub;
   // legend: names in stack order, bottom first
   const leg = document.getElementById('ot-legend');
   leg.innerHTML = '';
@@ -2440,7 +2575,8 @@ function drawOverTime() {{
   const Y = x => M.t + ph - x / top * ph;
   const compact = n => n >= 1e6 ? (n / 1e6).toLocaleString('en-GB', {{maximumFractionDigits: 1}}) + 'M'
     : n >= 1e4 ? (n / 1e3).toLocaleString('en-GB', {{maximumFractionDigits: 0}}) + 'K' : n.toLocaleString('en-GB');
-  const fmtAmt = n => v ? '£' + lmNum(n) : lmNum(n) + (Math.round(n) === 1 ? ' line' : ' lines');
+  const fnum = n => q && n < 100 ? n.toLocaleString('en-GB', {{maximumFractionDigits: 1}}) : lmNum(n);
+  const fmtAmt = n => q ? fnum(n) + ' ' + unit : v ? '£' + lmNum(n) : lmNum(n) + (Math.round(n) === 1 ? ' line' : ' lines');
   let svg = `<svg width="${{W}}" height="${{H}}" role="img" aria-label="${{esc(document.getElementById('ot-title').textContent)}}" style="display:block;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">`;
   // gridlines and y ticks
   for (let i = 0; i <= nTicks; i++) {{
@@ -2491,7 +2627,8 @@ function drawOverTime() {{
     const t = tot[y], rows = list.filter(r => r.vals[y] > 0).slice().reverse();
     const head = `<strong>${{y}}</strong> · ${{esc(what)}} · ${{fmtAmt(t)}}`
       + (v && measures[y] ? `<br><span style="color:#666">${{esc(OT_ERA[measures[y]])}}</span>` : '')
-      + (partial[y] ? `<br><span style="color:#666">Only ${{partial[y][0]}} of ${{partial[y][1]}} parts of this ledger transcribed</span>` : '');
+      + (partial[y] ? `<br><span style="color:#666">Only ${{partial[y][0]}} of ${{partial[y][1]}} parts of this ledger transcribed</span>` : '')
+      + (q && cover[y] && cover[y][0] < cover[y][1] ? `<br><span style="color:#666">${{lmNum(cover[y][0])}} of ${{lmNum(cover[y][1])}} lines give an amount in this unit</span>` : '');
     return head + '<br>' + rows.map(r => `<span style="display:inline-block;width:10px;height:2px;background:${{r.color}};vertical-align:3px;margin-right:5px"></span>`
       + `<strong>${{share ? (100 * r.vals[y] / t).toFixed(1) + '%' : fmtAmt(r.vals[y])}}</strong> ${{esc(r.label)}}`).join('<br>');
   }};
@@ -2508,9 +2645,9 @@ function drawOverTime() {{
   // the same figures as a table
   const tb = document.getElementById('ot-table');
   tb.innerHTML = '<thead><tr><th>Year</th>' + list.map(r => `<th style="text-align:right">${{esc(r.label)}}</th>`).join('')
-    + `<th style="text-align:right">Total</th></tr></thead><tbody>` + years.filter(y => tot[y]).map(y => `<tr><td>${{y}}${{partial[y] ? ' (part)' : ''}}</td>`
-    + list.map(r => `<td style="text-align:right">${{r.vals[y] ? (share ? (100 * r.vals[y] / tot[y]).toFixed(1) + '%' : lmNum(r.vals[y])) : ''}}</td>`).join('')
-    + `<td style="text-align:right">${{v ? '£' : ''}}${{lmNum(tot[y])}}</td></tr>`).join('') + '</tbody>';
+    + `<th style="text-align:right">Total${{q ? ' (' + unit + ')' : ''}}</th></tr></thead><tbody>` + years.filter(y => tot[y]).map(y => `<tr><td>${{y}}${{partial[y] ? ' (part)' : ''}}</td>`
+    + list.map(r => `<td style="text-align:right">${{r.vals[y] ? (share ? (100 * r.vals[y] / tot[y]).toFixed(1) + '%' : fnum(r.vals[y])) : ''}}</td>`).join('')
+    + `<td style="text-align:right">${{v ? '£' : ''}}${{fnum(tot[y])}}</td></tr>`).join('') + '</tbody>';
 }}
 // The same figures as a table: places for a chosen commodity, otherwise commodities for the chosen place
 function drawLinkedTable() {{

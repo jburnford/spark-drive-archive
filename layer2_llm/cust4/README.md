@@ -24,6 +24,7 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `curated_cust4_minted_concepts.tsv` | Concepts defined from ledger headings that the vocabulary did not name, each placed in a commodity group with a rationale. |
 | `curated_cust4_class_prefixes.tsv` | Class headings of the ledger and the concept a line under them falls back to. |
 | `curated_cust4_ledger_files.tsv` | How many image files each year's ledger is held in. A year with fewer parts in the build is partly transcribed; the chart over time draws it lighter. |
+| `curated_cust4_unit_scales.tsv` | For each normalised unit, the family it measures (weight, grain measure, liquid measure, timber measure, number...), the part its first figure stands for, and how many parts a reading may have. The chart over time uses it to turn amounts such as `12.3.14` cwt into one quantity. A unit not in the table is not added up, and a new unit in the data stops the build until it is placed or left out on purpose. |
 | `curated_cust4_abbreviations.tsv` | Status wording and clerks' abbreviations, as patterns. |
 
 ## Parts in the build
@@ -188,3 +189,12 @@ since the measure of value changes and coverage varies; the amount can be shown 
 (`curated_cust4_ledger_files.tsv`) are drawn lighter, and lines whose origin is not yet linked to a place are kept as
 their own band so that the shares are shares of the whole year. "United Kingdom" as a printed origin is the abstract
 at the end of a volume, not a place, and is left out.
+
+For a chosen commodity the chart can count quantity instead of value, and does so by default, since the values are
+official, computed or declared by turns while the amounts are what the clerks counted. An amount is read down its
+unit's chain (tons, hundredweights, quarters, pounds; quarters and bushels; loads and cubic feet, a load being 50 cubic
+feet) as `curated_cust4_unit_scales.tsv` sets out, and only amounts in one unit family are added together: a commodity
+counted by weight in some years and by grain measure in others (wheat, for instance) is charted in one family at a time,
+with a picker for the other. Amounts in other units, or that cannot be read down the chain, are left out, and the
+subtitle gives the share of the commodity's lines that were counted and the years with no amount in the unit. The 1870
+ledger gives values only, and units that are sums of money are not in the table.
