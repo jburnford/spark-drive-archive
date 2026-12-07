@@ -21,7 +21,10 @@ proves nothing: the logbooks are a sample, thin before 1750, and London itself i
 The logbooks' positions come from ships at sea or at anchor and can be far from the port (Rotterdam's falls in
 the English Channel). They are never published as a port's point. A logbook port has a point only when it is
 linked to a Wikidata entry, and then the point is that entry's. The logbook position is used for one thing:
-telling apart places of the same name when choosing the entry.
+telling apart places of the same name, when choosing the entry and when the timber lists name a port the same
+way. A logbook name joins the timber port of that name only when the two points lie within 500 km (the logbooks'
+St Thomas, in the Virgin Islands, is kept apart from the timber lists' St Thomas in Quebec). Where either has no
+point (London, Portland, Sydney) nothing can be checked: the join is kept and listed in `port_review_queue.tsv`.
 
 Enslaved.org's points are deliberate geocodes of each port, so they are used like the timber project's: to
 choose the Wikidata entry (same name, within 40 km) and, where no entry is linked, as the port's point. Where
@@ -34,8 +37,8 @@ the two are kept as separate ports. `enslaved_org_ports.tsv` is the extract the 
 | File | Contents |
 |---|---|
 | `port_gazetteer.tsv` | One row per port: identifier, name, point and its source, Wikidata entry, how it was linked, the names as recorded. |
-| `curated_port_links.tsv` | Hand-curated links, applied before the rules: a chosen entry, or `none` to refuse a link. |
-| `port_review_queue.tsv` | Ports with no link, largest first, with entries of the same name. |
+| `curated_port_links.tsv` | Hand-curated links, applied before the rules: a chosen entry, or `none` to refuse a link. A row keyed `urquhart1910:<id>` keeps that entry of Urquhart (1910) as its own port. |
+| `port_review_queue.tsv` | Ports with no link, and joins of two sources made by name alone because one has no point, largest first, with entries of the same name. |
 | `PORT_GAZETTEER_REPORT.md` | Counts. Regenerated each build. |
 
 ## How a port is linked
@@ -61,8 +64,12 @@ rule applied:
 A port is never linked by name alone. A trial of that rule put "Havre" in Montana.
 
 An entry of Urquhart joins a port already in the gazetteer when one of its names (the book's index gives
-alternates) is that port's name and the two lie within 500 km; otherwise it is a new port. Two entries of the
-book are never joined to each other, so the book's three Nykiöbings stay three ports. Where a port has no
+alternates) is that port's name and the two lie within 500 km; otherwise it is a new port. A port with no
+point of its own is placed for this test by its curated link (the logbooks' Rio is Rio de Janeiro, so the book's
+Rio Marina on Elba stays apart). Where the book or the port has no point at all, the entry joins by name alone
+only if the book uses that name once, and the join is listed in `port_review_queue.tsv`. Some entries are kept
+apart by hand because a port 200 km away shares the name (Basse-Terre of St Kitts, not of Guadeloupe). Two
+entries of the book are never joined to each other, so the book's three Nykiöbings stay three ports. Where a port has no
 timber or Enslaved.org point, the link made from the book's printed position is taken before one made from a
 logbook's rough position. Ports of the same place under different names (Cattaro and Kotor) stay separate
 rows, as elsewhere in the gazetteer, and share a Wikidata entry. The gazetteer carries the book's identifier,
