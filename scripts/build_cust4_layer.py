@@ -9,6 +9,10 @@ Output: layer2_llm/cust4/
           cust4_headings.tsv          every distinct heading, how it was read, which concept it maps to and why
           cust4_units.tsv             every unit spelling and its normalised key
           cust4_repeated_images.tsv   page images transcribed twice, and the copy left out of the layer
+  (row_kind: entry; country_total, the ledger's own total of a country; origin_total, a combined account whose
+   parts are also entered that year, see curated_cust4_origin_totals.tsv; other_account,
+   a section that is a different account, see curated_cust4_other_accounts.tsv; repeated_line, a line
+   entered twice, see cust4_figure_corrections.tsv; listed_no_entry)
           cust4_origins.tsv           every printed country or place of origin and the place it is linked to
           cust4_review_queue.tsv      headings with no concept, largest first, with candidate concepts
           CUST4_INGEST_REPORT.md
@@ -310,6 +314,30 @@ def load_class_prefixes(reg):
     return out
 
 
+def load_class_remainders(reg):
+    """curated_cust4_class_remainders.tsv: prefix_key, concept_id, concept_label (guard), action, rationale.
+    When the words after a class name a concept of their own ('Fruit, Almonds'), the line could go to that concept
+    or stay with the class ('Wool, Sheep' is sheep's wool, not sheep). Each such pair is decided here: action
+    'remainder' takes the named concept, 'class' keeps the class concept. An undecided pair stops the build."""
+    path = OUT / "curated_cust4_class_remainders.tsv"
+    out, problems = {}, []
+    for i, r in enumerate(read_tsv(path), 2):
+        k = (r["prefix_key"].strip(), r["concept_id"].strip())
+        if not k[0] or k[0] != norm_key(k[0]) or k in out:
+            problems.append(f"line {i}: prefix_key {k[0]!r} is empty, not normalised or repeated with {k[1]}")
+        if reg.get(k[1]) != r["concept_label"]:
+            problems.append(f"line {i}: label guard {r['concept_label']!r} != registry {reg.get(k[1])!r}")
+        if r["action"] not in ("remainder", "class"):
+            problems.append(f"line {i}: action {r['action']!r} is not 'remainder' or 'class'")
+        if not r["rationale"].strip():
+            problems.append(f"line {i}: no rationale")
+        r["_line"], r["_used"] = i, 0
+        out[k] = r
+    if problems:
+        raise SystemExit("curated_cust4_class_remainders.tsv:\n  " + "\n  ".join(problems))
+    return out
+
+
 def load_crosswalk(reg):
     """curated_cust4_heading_crosswalk.tsv: match_type, heading_key, heading_example, action, relation,
     concept_id, concept_label (guard), rationale.
@@ -482,6 +510,191 @@ def read_volume(path):
 REPEAT_MIN_SHARE, REPEAT_MIN_LINES, REPEAT_MIN_DIGITS = 0.4, 3, 5
 
 
+def load_origin_totals(ledger):
+    """curated_cust4_origin_totals.tsv: year, origin_key, parts (origin keys, ';'), rationale. In some years an
+    account is entered both by its parts and as a combined total under a wider origin (1825: the East Indies). The
+    combined lines are kept with row_kind 'origin_total' and not counted. The table is per year because the same
+    wording can be the only account in another year. Every row must name an origin and parts present that year."""
+    path = OUT / "curated_cust4_origin_totals.tsv"
+    present = defaultdict(set)
+    for r in ledger:
+        present[r["year"]].add(norm_key(r["country"]))
+    out, problems = set(), []
+    for i, r in enumerate(read_tsv(path), 2):
+        y, k = r["year"].strip(), r["origin_key"].strip()
+        parts = [p.strip() for p in r["parts"].split(";") if p.strip()]
+        if k not in present[y]:
+            problems.append(f"line {i}: {k!r} does not occur in {y}")
+        missing = [p for p in parts if p not in present[y]]
+        if not parts or missing:
+            problems.append(f"line {i}: parts missing in {y}: {missing or 'none given'}")
+        if not r["rationale"].strip():
+            problems.append(f"line {i}: no rationale")
+        out.add((y, k))
+    if problems:
+        raise SystemExit("curated_cust4_origin_totals.tsv:\n  " + "\n  ".join(problems))
+    return out
+
+
+def load_other_accounts(ledger):
+    """curated_cust4_other_accounts.tsv: year, origin_key, rationale. Sections of a ledger that are a different
+    account, not imports from that origin (1870: the imports into Ireland, entered under 'Ireland' headings). Their
+    lines are kept with row_kind 'other_account' and not counted. Per year, because plain 'Ireland' is a true origin
+    in the earlier ledgers. Every row must name an origin present that year."""
+    path = OUT / "curated_cust4_other_accounts.tsv"
+    present = defaultdict(set)
+    for r in ledger:
+        present[r["year"]].add(norm_key(r["country"]))
+    out, problems = set(), []
+    for i, r in enumerate(read_tsv(path), 2):
+        y, k = r["year"].strip(), r["origin_key"].strip()
+        if k not in present[y]:
+            problems.append(f"line {i}: {k!r} does not occur in {y}")
+        if not r["rationale"].strip():
+            problems.append(f"line {i}: no rationale")
+        out.add((y, k))
+    if problems:
+        raise SystemExit("curated_cust4_other_accounts.tsv:\n  " + "\n  ".join(problems))
+    return out
+
+
+def load_hand_totals(reg):
+    """The import totals of each article in Layer 1's hand transcription of the Annual Statements (HCPP), for the
+    ledger years 1855-1869, which have no abstract of their own: (year, 'United Kingdom', concept, 'real_value') ->
+    pounds. An article with more than one total row in a year is left out (Layer 1 enters some totals twice)."""
+    by_name = {}
+    for cid, name in reg.items():
+        by_name.setdefault(name, cid)
+    tot, n = defaultdict(float), Counter()
+    with gzip.open(HUMAN_OBS, "rt", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            if (r["row_kind"] != "import_total" or r["destination_as_printed"] != "United Kingdom"
+                    or not r["series_name"].startswith("HCPP") or not ("1855" <= r["year_start"] <= "1869")):
+                continue
+            cid = by_name.get(r["commodity_as_printed"])
+            try:
+                v = float(r["value_numeric"])
+            except ValueError:
+                continue
+            if cid:
+                k = (r["year_start"], "United Kingdom", cid, "real_value")
+                tot[k] += v
+                n[k] += 1
+    return {k: v for k, v in tot.items() if n[k] == 1}
+
+
+def pounds_str(x):
+    """A figure in pounds as text, in full (no exponent): whole pounds without decimals."""
+    return str(int(x)) if x == int(x) else f"{x:.6f}".rstrip("0").rstrip(".")
+
+
+def one_edit_variants(digits):
+    """Every figure one slip away from a printed figure: a digit misread, a digit left out, an extra digit, or two
+    neighbouring digits swapped. Figures of fewer than three digits are not used: too many small numbers are one
+    slip from a gap by chance."""
+    out = {}
+    for i in range(len(digits)):
+        for ch in "0123456789":
+            out.setdefault(digits[:i] + ch + digits[i + 1:], "digit_misread")
+            out.setdefault(digits[:i] + ch + digits[i:], "digit_left_out")
+        out.setdefault(digits[:i] + digits[i + 1:], "extra_digit")
+        if i + 1 < len(digits):
+            out.setdefault(digits[:i] + digits[i + 1] + digits[i] + digits[i + 2:], "digits_swapped")
+    for ch in "0123456789":
+        out.setdefault(digits + ch, "digit_left_out")
+    out.pop(digits, None)
+    return {t: e for t, e in out.items() if len(t) >= 3 and t[0] != "0"}
+
+
+def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
+    """The later ledgers (and a few earlier pages) give, beside the countries, the ledger's own total of each article
+    (an abstract, entered under "United Kingdom", "Abstract" or "All Countries", from 1870; other origins marked
+    not_place, such as prize goods, are not totals). Where the countries of an article add up to more or less
+    than that total, one line may have been misread. A line is corrected only when the evidence points to it alone:
+      exact    one figure, one slip away from the printed one (see one_edit_variants), makes the countries add up
+               to the abstract to within a pound, and no other line or slip does;
+      near     the countries exceed the abstract by at least 10,000 pounds and 2% of it, and one slip that lowers one
+               line (and no other) removes 98% of the excess (other small slips remain);
+      doubled  the excess is one line entered twice (same origin and figure): the second is kept as repeated_line.
+    Only the figures in pounds are changed; what the ledger shows as read (the *_as_printed columns) is kept, and
+    every change is listed in cust4_figure_corrections.tsv. For 1855-1869, which have no abstracts, the totals of
+    Layer 1's hand transcription of the Annual Statements stand in for them (load_hand_totals). The countries falling short of the abstract is not taken
+    as evidence by itself: lines that are missing or mapped to another article do that."""
+    cty, ab = defaultdict(list), defaultdict(float)
+    for rec in obs:
+        if rec["row_kind"] != "entry" or not rec.get("concept_id") or rec.get("mapping_basis") == "not_commodity":
+            continue
+        ok = norm_key(rec["origin_as_printed"])
+        is_ab = (origin_xw.get(ok, {}).get("action") == "not_place" and int(rec["year"]) >= 1870
+                 and re.search(r"\b(united kingdom|abstract|all countries)\b", ok) is not None)
+        for f in ("value", "real_value"):
+            v = rec.get(f + "_pounds")
+            if not v:
+                continue
+            k = (rec["year"], rec["destination"], rec["concept_id"], f)
+            if is_ab:
+                ab[k] += float(v)
+            else:
+                cty[k].append(rec)
+    targets = {k: (a, "abstract") for k, a in ab.items()}
+    for k, a in hand_totals.items():  # 1855-1869: the hand-transcribed Annual Statement total, where it can be used
+        if k not in targets and k in cty:
+            targets[k] = (a, "hand_total")
+    fixes = []
+    for k, (a, source) in sorted(targets.items()):
+        f = k[3] + "_pounds"
+        lines = cty.get(k, [])
+        d = sum(float(r[f]) for r in lines) - a
+        if not lines or abs(d) <= 1.0 or a <= 0:
+            continue
+        exact, near = [], []
+        for r in lines:
+            v = float(r[f])
+            digits = (r.get(k[3] + "_as_printed") or "").split(".")[0].replace(",", "")
+            if not digits.isdigit() or len(digits) < 3 or int(digits) != int(v):
+                continue
+            for t, how in one_edit_variants(digits).items():
+                nv = float(t) + (v - int(v))
+                resid = d - (v - nv)
+                if abs(resid) <= 1.0:
+                    exact.append((r, nv, how))
+                elif d >= 10000 and d >= 0.02 * a and nv < v and abs(resid) <= 0.02 * d:
+                    near.append((r, nv, how))
+        twins = defaultdict(list)
+        for r in lines:
+            twins[norm_key(r["origin_as_printed"]), float(r[f])].append(r)
+        dup = [g for (o, v), g in twins.items() if len(g) == 2 and v >= 100 and d > 0
+               and abs(v - d) <= (max(1.0, 0.02 * d) if d >= 10000 else 1.0)]
+        pick = None
+        if len(exact) == 1 and not dup:
+            pick = ("exact",) + exact[0]
+        elif len(dup) == 1 and not exact:
+            pair = sorted(dup[0], key=lambda r: (r["source_file"], int(r["image_seq"] or 0), int(r["row_idx"] or 0)))
+            pick = ("doubled", pair[1], 0.0, "line_entered_twice")
+        elif not exact and not dup and len(near) == 1:
+            pick = ("near",) + near[0]
+        if not pick:
+            continue
+        rule, r, nv, how = pick
+        before = float(r[f])
+        fixes.append({"year": r["year"], "record_id": r["record_id"], "source_file": r["source_file"],
+                      "image_seq": r["image_seq"], "row_idx": r["row_idx"], "destination": r["destination"],
+                      "origin_as_printed": r["origin_as_printed"], "heading_full": r["heading_full"],
+                      "concept_id": r["concept_id"], "field": f, "as_printed": r.get(k[3] + "_as_printed", ""),
+                      "pounds_before": pounds_str(before), "pounds_after": pounds_str(nv) if rule != "doubled" else "",
+                      "rule": rule, "slip": how, "countries_minus_total": f"{d:.0f}", "total": f"{a:.0f}",
+                      "total_source": source})
+        flag = {"exact": "figure_corrected_to_total", "near": "figure_corrected_near_total",
+                "doubled": "line_entered_twice"}[rule] + ("_hand" if source == "hand_total" else "")
+        if rule == "doubled":
+            r["row_kind"] = "repeated_line"
+        else:
+            r[f] = pounds_str(nv)
+        r["qa_flags"] = ";".join(x for x in (r["qa_flags"], flag) if x)
+        flags_count[flag] += 1
+    return fixes
+
+
 def drop_repeated_images(ledger):
     """Some ledger pages were photographed twice (the next image or the one after, or the opening images of the
     next part file), and both images were transcribed. Lines are compared by their figures alone, since the two
@@ -574,6 +787,8 @@ def main():
     labels = load_vocabulary_labels(reg)
     xw_keys, xw_patterns = load_crosswalk(labels)
     class_prefixes = load_class_prefixes(reg)
+    class_remainders = load_class_remainders(reg)
+    undecided_remainders = Counter()
     forms = load_gazetteer_forms()
     hand = load_hand_transcription()
 
@@ -589,6 +804,8 @@ def main():
             ledger.append(r)
 
     ledger, repeated = drop_repeated_images(ledger)
+    origin_totals = load_origin_totals(ledger)
+    other_accounts = load_other_accounts(ledger)
 
     # ---- headings: read once per distinct (group, commodity) ----
     heading_info = {}
@@ -669,12 +886,33 @@ def main():
             p = class_prefixes.get(norm_key(head[0]))
             if p:
                 p["_used"] += 1
+                # the words after the class may name a concept of their own: decided pair by pair
+                rk = norm_key(head[1])
+                named = reg_by_key.get(rk)
+                if not named and len(rk.split()) > 1:
+                    c = reg_by_loose.get(loose_key(head[1]), set())
+                    named = next(iter(c)) if len(c) == 1 else None
+                if named and named != p["concept_id"]:
+                    d = class_remainders.get((norm_key(head[0]), named))
+                    if d is None:
+                        undecided_remainders[(norm_key(head[0]), named, core)] += 1
+                    else:
+                        d["_used"] += 1
+                        if d["action"] == "remainder":
+                            return named, "rule_class_prefix_remainder", "exact"
                 return p["concept_id"], "rule_class_prefix", "narrower"
         return "", "unmapped", ""
 
     for info in heading_info.values():
         info["concept_id"], info["basis"], info["relation"] = map_heading(info)
 
+    if undecided_remainders:
+        raise SystemExit("curated_cust4_class_remainders.tsv: undecided class + named concept pairs (add a row for each): "
+                         + "; ".join(f"{k[0]!r} + {k[1]} {reg[k[1]]!r} (e.g. {k[2]!r})" for k in list(undecided_remainders)[:20]))
+    stale_rem = [r for r in class_remainders.values() if not r["_used"]]
+    if stale_rem and not os.environ.get("OE_LENIENT_FIXES"):
+        raise SystemExit("curated_cust4_class_remainders.tsv: rows that match no ledger heading (stale?): "
+                         + "; ".join(f"line {r['_line']} {r['prefix_key']!r} {r['concept_id']}" for r in stale_rem[:20]))
     stale_prefixes = [r for r in class_prefixes.values() if not r["_used"]]
     if stale_prefixes and not os.environ.get("OE_LENIENT_FIXES"):
         raise SystemExit("curated_cust4_class_prefixes.tsv: prefixes that match no ledger heading (stale?): "
@@ -771,7 +1009,9 @@ def main():
             rec = dict(common)
             rec.update({
                 "record_id": f"{base_id}_{norm_key(div).replace(' ', '')}", "destination": div,
-                "row_kind": "country_total" if is_total else "entry",
+                "row_kind": ("country_total" if is_total else "origin_total"
+                             if (r["year"], norm_key(r["country"])) in origin_totals else "other_account"
+                             if (r["year"], norm_key(r["country"])) in other_accounts else "entry"),
                 "qty_british_bottoms": b, "qty_foreign_bottoms": f, "qty_total_as_printed": t if bcol else "",
                 "amount_as_printed": amount, "amount_basis": basis, "amount_numeric": plain_number(amount),
                 "value_as_printed": v, "value_pounds": vp,
@@ -812,6 +1052,30 @@ def main():
             for x in fl:
                 flags_count[x] += 1
 
+    # ---- unheaded totals: a line with no heading and no quantity whose value equals the sum of the other lines of
+    # its country (same year and division; the total can fall in the next part file) is the ledger's own total of that country, read as a line.
+    # Counted, it would double the country (1812: £42M; 1857: £52M).
+    acct = defaultdict(float)
+    for rec in obs:
+        if rec["row_kind"] == "entry" and (rec["heading_full"] or rec["amount_as_printed"]):
+            acct[rec["year"], norm_key(rec["origin_as_printed"]), rec["destination"]] += float(
+                rec.get("value_pounds") or rec.get("real_value_pounds") or 0)
+    unheaded = Counter()
+    for rec in obs:
+        if rec["row_kind"] != "entry" or rec["heading_full"] or rec["amount_as_printed"]:
+            continue
+        v = float(rec.get("value_pounds") or rec.get("real_value_pounds") or 0)
+        rest = acct[rec["year"], norm_key(rec["origin_as_printed"]), rec["destination"]]
+        if v > 0 and rest > 0 and abs(v - rest) <= max(2.0, 0.02 * rest):
+            rec["row_kind"] = "country_total"
+            rec["qa_flags"] = ";".join(x for x in (rec["qa_flags"], "unheaded_line_equals_country_sum") if x)
+            flags_count["unheaded_line_equals_country_sum"] += 1
+            unheaded[rec["year"]] += 1
+    print("unheaded lines read as country totals:", dict(sorted(unheaded.items())))
+
+    fixes = reconcile_with_abstracts(obs, load_origin_crosswalk(), flags_count, load_hand_totals(reg))
+    print("figures corrected against totals:", dict(Counter((x["total_source"], x["rule"]) for x in fixes)))
+
     OUT.mkdir(parents=True, exist_ok=True)
     with gzip.GzipFile(OUT / "cust4_observations.tsv.gz", "wb", mtime=0) as gz:
         import io
@@ -843,6 +1107,14 @@ def main():
         w = csv.DictWriter(fh, fieldnames=rep_cols, delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(repeated)
+
+    fix_cols = ["year", "record_id", "source_file", "image_seq", "row_idx", "destination", "origin_as_printed",
+                "heading_full", "concept_id", "field", "as_printed", "pounds_before", "pounds_after", "rule", "slip",
+                "countries_minus_total", "total", "total_source"]
+    with open(OUT / "cust4_figure_corrections.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fix_cols, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(fixes)
 
     with open(OUT / "cust4_units.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
@@ -976,7 +1248,7 @@ def main():
             "## How headings reached a concept\n", "| Basis | Headings | Ledger lines | Share of lines |",
             "|---|---|---|---|"]
     order = ["curated_crosswalk", "exact_heading", "rule_class_word_dropped", "rule_same_words_reordered",
-             "gazetteer_form", "hand_transcription_figures", "rule_class_prefix", "not_commodity", "new_concept_needed", "unmapped"]
+             "gazetteer_form", "hand_transcription_figures", "rule_class_prefix_remainder", "rule_class_prefix", "not_commodity", "new_concept_needed", "unmapped"]
     for b in order:
         if basis_names[b]:
             rep.append(f"| {b} | {basis_names[b]:,} | {basis_rows[b]:,} | {100 * basis_rows[b] / n_lines:.1f}% |")

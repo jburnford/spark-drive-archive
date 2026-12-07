@@ -316,7 +316,7 @@ def main():
         with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 key = (r["vol_id"], r["image_seq"], r["row_idx"])
-                if r["row_kind"] == "country_total":  # the ledger's own totals are not commodity lines
+                if r["row_kind"] in ("country_total", "origin_total", "other_account", "repeated_line"):  # the ledger's own totals are not commodity lines
                     continue
                 if key in seen:
                     continue
@@ -407,6 +407,10 @@ def main():
                 # the ledger's own totals, shipping returns and abstracts are not goods: they would count twice
                 if r["row_kind"] != "entry" or r["mapping_basis"] == "not_commodity":
                     continue
+                # years only partly transcribed are kept out of the map and the chart for now: missing countries
+                # would make their shares and totals mislead
+                if r["year"] in led_partial:
+                    continue
                 key = (r["vol_id"], r["image_seq"], r["row_idx"])
                 l = lines.setdefault(key, {"o": okey(r["origin_as_printed"]), "y": r["year"], "c": r["concept_id"], "v": {},
                                            "q": {}})
@@ -495,7 +499,7 @@ def main():
         (DOCS_HTML.parent / "data").mkdir(exist_ok=True)
         (DOCS_HTML.parent / "data" / "cust4-map.json").write_text(
             json.dumps({"years": map_years, "places": map_places, "unplaced": unplaced["y"], "subs": sub_labels,
-                        "partial": {y: v for y, v in led_partial.items() if y in map_years},
+                        "withheld": led_partial,
                         "measures": {y: measures[y].most_common(1)[0][0] for y in map_years if measures[y]}},
                        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -2321,9 +2325,11 @@ function drawLinked() {{
     + (st.concept ? chip('Commodity: <strong>' + esc(lmLabel(st.concept)) + '</strong>', 'mapState.concept=null;drawLinked()') : '');
   document.getElementById('map-note').textContent =
     (st.measure === 'v' ? (st.year ? (MEASURE_NOTE[(MAPDATA.measures || {{}})[st.year]] || '')
-        : 'All years: the sum of the years transcribed so far, some only in part. The measure of value changes: official values '
+        : 'All years: the sum of the years transcribed in full so far. The measure of value changes: official values '
           + 'at fixed historic rates to 1855, computed real values from 1857 to 1870, values declared by importers from 1875. ') : '')
-    + 'Circle area and box area follow the chosen measure.';
+    + 'Circle area and box area follow the chosen measure.'
+    + (Object.keys(MAPDATA.withheld || {{}}).length ? ' Years only partly transcribed are left out for now: '
+       + Object.entries(MAPDATA.withheld).map(([y, [a, b]]) => `${{y}} (${{a}} of ${{b}} parts)`).join(', ') + '.' : '');
   drawMapCircles(); drawTreemap(); drawOverTime(); drawLinkedTable();
 }}
 function drawMapCircles() {{
@@ -2527,7 +2533,7 @@ function drawOverTime() {{
   const st = mapState, share = otScale === 'share';
   const {{list, kind, fams, cover, thin: thinAll}} = otSeries();
   const v = otM === 'v', q = otM === 'q';
-  const years = MAPDATA.years, partial = MAPDATA.partial || {{}}, measures = MAPDATA.measures || {{}};
+  const years = MAPDATA.years, partial = {{}}, measures = MAPDATA.measures || {{}};
   // the unit picker: shown only when quantities are charted, listing the commodity's unit families
   const usel = document.getElementById('ot-unit');
   usel.style.display = q && !otYearFam ? '' : 'none';
@@ -2580,7 +2586,8 @@ function drawOverTime() {{
   }}
   if (anyThin) sub += 'Dashed outlines are years with almost none of it in the transcribed pages (under 2% of the middle year), '
     + 'where its main trade is on pages not yet transcribed or was not entered in that ledger: their shares would mislead. ';
-  sub += 'Only transcribed years have a bar. Lighter bars are years only partly transcribed, where some countries are missing.'
+  const wh = Object.keys(MAPDATA.withheld || {{}});
+  sub += 'Only years transcribed in full have a bar' + (wh.length ? ` (${{wh.join(', ')}} are partly transcribed and left out for now)` : '') + '.'
     + (v ? ' The measure of value changes in 1857 and 1875 (marked above the bars).' : '')
     + (kind === 'place' ? ' Click a bar to show that year on the map; click a name to select the place.' : ' Click a bar to show that year.');
   document.getElementById('ot-sub').textContent = sub;
@@ -2598,9 +2605,6 @@ function drawOverTime() {{
       s.onclick = () => {{ st.place = st.place && st.place.q === r.key ? null : pl; drawLinked(); }}; }}
     leg.appendChild(s);
   }});
-  const pt = document.createElement('span');
-  pt.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;background:#257de0;margin-right:1px"></span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;background:#257de0;opacity:0.4"></span>Lighter bar: year partly transcribed';
-  pt.style.color = '#666'; leg.appendChild(pt);
   if (anyThin) {{
     const tk = document.createElement('span');
     tk.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px dashed #9aa0a6;box-sizing:border-box"></span>Dashed: too little of it that year to share out';
