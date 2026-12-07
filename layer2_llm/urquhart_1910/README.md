@@ -145,10 +145,10 @@ Channel Islands, Gibraltar, Madeira, the whale fisheries) have no link.
 | match_level | Meaning | Example |
 |---|---|---|
 | `same_concept` | Urquhart's term reaches the ledger's concept. | Bengal *Jute*: Chittagong "jute". |
-| `term_covers_group` | Urquhart's term reaches the commodity group the ledger's concept is in. | US Atlantic *Indian Corn or Maize*: New Orleans "grain". |
-| `same_group` | Urquhart's term reaches another concept of the same group. | Egypt *Cotton Raw*: Alexandria "cotton". |
+| `term_covers_group` | Urquhart's term names the whole commodity group the ledger's concept is in. | US Atlantic *Wheat*: New York "bread-stuffs". |
+| `same_group` | Urquhart's term reaches another concept of the same group, or names only part of the group (a term the crosswalk links to the group as `narrower`: *grain*, *paper*). | Egypt *Cotton Raw*: Alexandria "cotton"; US Atlantic *Indian Corn or Maize*: New Orleans "corn". |
 | `term_covers_sector` | Urquhart's term reaches the ledger concept's sector. Weak. | US Atlantic *Paraffin* (a wax): New Orleans "cotton-seed products", placed by the crosswalk only in the sector of oils, fats and waxes. A coincidence of this kind is why the level is weak. |
-| `residual_heading_in_group` | The ledger line's own heading is a customs catch-all (*Goods Unenumerated Manufactured*) and Urquhart's term is in its group. Weak: the catch-all does not say which goods. | |
+| `residual_heading_in_group` | The ledger line's own heading is a customs catch-all (*Fruit Raw Unenumerated*, *Goods Unenumerated Manufactured*) and Urquhart's term names another good of its group (*oranges*), which the ledger enters under its own heading. Weak. A term that names the class itself (*fruit*, *gum*, *ore*) is evidence for the catch-all and keeps its level. *Other sorts* does not make a catch-all: *Sugar Unrefined Cane and Other Sorts* is a heading of its own. | |
 
 The first three are counted as strong evidence in the report. Each port is listed once per flow, at its strongest
 match. `cust4_1899_flows.tsv` gives `link_status`: `ports_found`; `no_port_exports_it` (the origin has ports in
@@ -162,6 +162,6 @@ origin of the commodity with its value and its ports. Clicking a port opens Urqu
 `docs/data/cust4-supplying-ports.json`, written by `human_trade/scripts/build_skos_html_inspector.py` from the two
 tables above; ports with no printed position are listed in the table but not drawn.
 
-In the current build about 84% of the 1899 import value (mapped to a commodity) has at least one port with strong
+In the current build about 85% of the 1899 import value (mapped to a commodity) has at least one port with strong
 evidence; `CUST4_1899_PORTS_REPORT.md` has the figures. The ledger year can be changed with
 `OE_CUST4_LINK_YEAR`, but the curated regions were written for the wordings of 1899.

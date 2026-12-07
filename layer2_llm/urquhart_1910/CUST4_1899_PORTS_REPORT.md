@@ -17,10 +17,10 @@ The 1899 ledger, lines mapped to a commodity, without the abstract for all count
 | strongest match | value | share |
 |---|---:|---:|
 | same_concept | £145,483,679 | 32.7% |
-| term_covers_group | £100,064,321 | 22.5% |
-| same_group | £129,876,912 | 29.2% |
-| term_covers_sector | £17,333,233 | 3.9% |
-| residual_heading_in_group | £25,246,352 | 5.7% |
+| term_covers_group | £52,587,088 | 11.8% |
+| same_group | £182,386,381 | 41.0% |
+| term_covers_sector | £16,259,116 | 3.7% |
+| residual_heading_in_group | £21,288,233 | 4.8% |
 | none | £26,663,345 | 6.0% |
 
 Origins with no port in Urquhart: Channel Islands (£1,519,505); Madeira (£64,442); Gibraltar (£48,793); Whale Fisheries:- Northern (£28,924); Western coast of Africa not particularly designated (£11,316); Western Coast of Africa not particularly designated (£4,139); Spanish Possessions in Western Africa (Including Fernando Po) (£2,113); St. Helena (£246)
@@ -42,7 +42,7 @@ The fifty largest flows by declared value, with the ports Urquhart names as expo
 | United States of America: Ports on the Atlantic | Beef Fresh | £5,711,525 | 78% | same_group | Boston | Buffalo | New York | Philadelphia |
 | Australasia: New South Wales | Wool Sheep and Lambs | £5,692,949 | 24% | same_group | Newcastle | Norfolk Island | Sydney |
 | United States of America: Ports on the Atlantic | Oxen and Bulls | £5,522,666 | 65% | term_covers_group | Boston | Mobile | New York | Portland (Maine) |
-| France | Woollen Manufactures | £5,480,979 | 67% | term_covers_group | Boulogne | Calais | Dieppe | Havre |
+| France | Woollen Manufactures | £5,480,979 | 67% | same_group | Boulogne | Calais | Dieppe | Havre |
 | Bengal | Tea | £5,400,385 | 51% | same_concept | Calcutta | Chittagong |
 | Spain | Iron Ore Including Chrome | £4,598,636 | 86% | same_concept | Agua Amarga | Aguilas | Almeria | Cartagena | Castro Urdiales | Corunna | Garrucha | Gijon | Huelva | Marbella | Mazarron | Motril | Málaga | Parazuelos | Pasag |
 | Sweden | Wood and Timber Fir - Sawn or Split, Planed or Dressed | £4,399,748 | 28% | term_covers_group | Falkenburg | Figeholm | Gefle | Halmstad | Hernosand | Hudiksvall | Kalmar | Karlstad | Ljusne | Neder Calix | Norrköping | Norrtelje | Ornskoldsvik | Pataholm  |
@@ -62,7 +62,7 @@ The fifty largest flows by declared value, with the ports Urquhart names as expo
 | United States of America: Ports on the Atlantic | Lard | £2,909,122 | 95% | same_concept | Boston | Brunswick | Buffalo | New Orleans | Norfolk |
 | United States of America: Ports on the Atlantic | Petroleum Illuminating | £2,707,892 | 76% | same_group | Boston | Buffalo | Mobile | New York | Newport News | Norfolk | Pensacola | Perth Amboy | Philadelphia | Texas City |
 | Germany | Sugar Unrefined Beetroot | £2,522,393 | 54% | same_group | Brake | Bremen | Danzig | Hamburg | Itzehoe | Königsberg | Lübeck | Stettin | Stralsund | Wismar |
-| Australasia: New Zealand | Mutton Fresh | £2,491,404 | 46% | term_covers_group | Auckland | Bluff Harbour | Dunedin | Gisborne | Napier | Oamaru | Patea | Picton | Port Lyttelton | Tauranga | Timaru | Waitara Harbour | Wanganui | Wellington |
+| Australasia: New Zealand | Mutton Fresh | £2,491,404 | 46% | same_group | Auckland | Bluff Harbour | Dunedin | Gisborne | Napier | Oamaru | Patea | Picton | Port Lyttelton | Tauranga | Timaru | Waitara Harbour | Wanganui | Wellington |
 | Cape of Good Hope | Wool Sheep and Lambs | £2,426,183 | 10% | same_group | Cape Town (Table Bay) | East London | Hondeklip Bay | Mossel Bay | Port Alfred | Port Elizabeth (Algoa Bay) | Port St. Johns |
 | Straits Settlements | Tin in Blocks Ingots Bars or Slabs | £2,409,615 | 73% | same_concept | Penang | Singapore |
 | France | Goods Unenumerated Manufactured | £2,284,972 | 25% | term_covers_sector |  |
@@ -76,11 +76,11 @@ The fifty largest flows by declared value, with the ports Urquhart names as expo
 | France | Butter | £1,908,848 | 11% | same_concept | Boulogne | Carentan | Cherbourg | Dieppe | Honfleur | Isigny | Landerneau | Morlaix | Rouen | St. Malo And St. Servan | St. Nazaire | St. Vaast |
 | United States of America: Ports on the Atlantic | Oats | £1,841,347 | 44% | term_covers_group | Baltimore | Boston | Buffalo | Chicago | Galveston | Mobile | New Orleans | New York | Newport News | Norfolk | Pensacola | Philadelphia | Port Arthur | Portlan |
 | Egypt | Cotton Seeds | £1,839,921 | 90% | same_concept | Alexandria | Port Said | Port Sudan |
-| Canada: Ports on the Atlantic | Wheat | £1,801,953 | 8% | term_covers_group | Halifax | Montreal | Quebec |
+| Canada: Ports on the Atlantic | Wheat | £1,801,953 | 8% | same_group | Halifax | Montreal | Quebec |
 | Bengal | Flaxseed and Linseed | £1,688,072 | 50% | same_group | Calcutta |
 | Russia: Northern Ports | Flax Dressed or Undressed | £1,679,135 | 64% | same_group | Archangel | Libau | Pernau | Reval | Riga | Windau |
-| Argentine Republic (including the Atlantic Coast of Patagonia) | Indian Corn or Maize | £1,593,022 | 12% | term_covers_group | Bahia Blanca | Baradero | Buenos Aires | Campana | Colastiné | Diamante | Parana | Port Madryn | Rosario De Santa Fé | San Lorenzo And Puerto San Martin | San N |
-| Roumania | Indian Corn or Maize | £1,585,347 | 12% | term_covers_group | Braila, Or Ibraila | Constantza | Galatz | Ismail | Sulina |
+| Argentine Republic (including the Atlantic Coast of Patagonia) | Indian Corn or Maize | £1,593,022 | 12% | same_group | Bahia Blanca | Baradero | Buenos Aires | Campana | Colastiné | Diamante | Parana | Port Madryn | Rosario De Santa Fé | San Lorenzo And Puerto San Martin | San N |
+| Roumania | Indian Corn or Maize | £1,585,347 | 12% | same_group | Braila, Or Ibraila | Constantza | Galatz | Ismail | Sulina |
 
 ## Commodities
 

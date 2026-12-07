@@ -52,8 +52,11 @@ UQ = ROOT / "layer2_llm" / "urquhart_1910"
 CUST4 = ROOT / "layer2_llm" / "cust4" / "cust4_observations.tsv.gz"
 YEAR = os.environ.get("OE_CUST4_LINK_YEAR", "1899")
 LEVELS = ["same_concept", "term_covers_group", "same_group", "term_covers_sector", "residual_heading_in_group"]
-# a customs catch-all ('Goods Unenumerated Manufactured') says nothing about which goods of its group it holds
-RESIDUAL = re.compile(r"\bunenumerated\b|\bn\.?\s?e\.?\s?s\b|not otherwise|other sorts", re.I)
+# A customs catch-all ('Fruit Raw Unenumerated') holds the goods of its group the ledger does not enter by name, so
+# a port that exports another named good of the group (oranges) is no evidence for it; a port whose list names the
+# class itself (fruit) is. "Other sorts" is not a catch-all: "Sugar Unrefined Cane and Other Sorts" is a heading of
+# its own (cane sugar and the other unrefined sorts), and the catch-alls that say "other sorts" also say "unenumerated".
+RESIDUAL = re.compile(r"\bunenumerated\b|\bn\.?\s?e\.?\s?s\b|not otherwise", re.I)
 STRONG = set(LEVELS[:3])
 
 
@@ -159,30 +162,32 @@ def main():
                          + "; ".join(f"line {r['_line']} {r['origin_pattern']!r}" for r in stale[:20]))
 
     # ---- what each Urquhart port exports, as vocabulary targets ----
-    exports = defaultdict(list)   # urquhart id -> [(target id, term as read)]
+    exports = defaultdict(list)   # urquhart id -> [(target id, term as read, relation of term to target)]
     with open(UQ / "urquhart_trade_items.tsv", encoding="utf-8") as fh:
         for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"):
             if r["direction"] == "export" and r["target_id"]:
-                exports[r["urquhart_id"]].append((r["target_id"], r["term_as_read"]))
+                exports[r["urquhart_id"]].append((r["target_id"], r["term_as_read"], r["mapping_relation"]))
 
     def concept_place(cid):
         v = targets.get(cid, {})
         return v.get("group", ""), v.get("sector", "")
 
-    def match(cid, tid, filing):
+    def match(cid, tid, rel, filing):
         if tid == cid:
             return "same_concept"
-        lv = group_match(cid, tid)
-        if (lv in {"term_covers_group", "same_group"} and filing == "own_heading"
+        lv = group_match(cid, tid, rel)
+        if (lv == "same_group" and filing == "own_heading"
                 and RESIDUAL.search(targets.get(cid, {}).get("label", ""))):
             return "residual_heading_in_group"
         return lv
 
-    def group_match(cid, tid):
+    def group_match(cid, tid, rel):
         g, s = concept_place(cid)
         t = targets.get(tid, {})
         if t.get("level") == "group" and tid == g:
-            return "term_covers_group"
+            # a term linked to the group as narrower names one part of it ("paper" in the group that also holds
+            # glass and pottery), so it is another good of the group, not the group itself
+            return "same_group" if rel == "narrower" else "term_covers_group"
         if t.get("level") == "concept" and g and t.get("group") == g:
             return "same_group"
         if t.get("level") == "sector" and tid == s:
@@ -195,8 +200,8 @@ def main():
         g, s = concept_place(cid)
         best = {}
         for uid in ports_of.get(ok, ()):
-            for tid, term in exports.get(uid, ()):
-                lv = match(cid, tid, filing)
+            for tid, term, rel in exports.get(uid, ()):
+                lv = match(cid, tid, rel, filing)
                 if lv and (uid not in best or LEVELS.index(lv) < LEVELS.index(best[uid][0])):
                     best[uid] = (lv, term, tid)
         for uid, (lv, term, tid) in sorted(best.items(), key=lambda x: (LEVELS.index(x[1][0]), ports[x[0]]["port_name"])):
