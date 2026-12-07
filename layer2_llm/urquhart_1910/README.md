@@ -155,6 +155,13 @@ match. `cust4_1899_flows.tsv` gives `link_status`: `ports_found`; `no_port_expor
 Urquhart, but none lists these goods); `ports_without_export_lists`; `no_urquhart_ports`. Port rows carry the port
 gazetteer's `port_id` and Wikidata link, so flows can be mapped to ports.
 
+**On the website.** In the *Map of Origins* tab, choose 1899 and click a commodity in the treemap: the ports linked to
+it are drawn over the ledger's origins (filled black where the port's list names the commodity, hollow where it names
+the commodity's class or related goods; the weak levels only when asked for), and a table below the map lists each
+origin of the commodity with its value and its ports. Clicking a port opens Urquhart's entry. The page reads
+`docs/data/cust4-supplying-ports.json`, written by `human_trade/scripts/build_skos_html_inspector.py` from the two
+tables above; ports with no printed position are listed in the table but not drawn.
+
 In the current build about 84% of the 1899 import value (mapped to a commodity) has at least one port with strong
 evidence; `CUST4_1899_PORTS_REPORT.md` has the figures. The ledger year can be changed with
 `OE_CUST4_LINK_YEAR`, but the curated regions were written for the wordings of 1899.

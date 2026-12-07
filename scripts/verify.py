@@ -224,6 +224,15 @@ def main():
         check(f"CUST 4 1899 supplying ports: every link belongs to a ledger flow, and every flow is listed once ({len(frows):,})",
               all((r["origin_key"], r["concept_id"], r["ledger_filing"]) in flow_keys for r in srows)
               and len(flow_keys) == len(frows))
+        web = ROOT / "docs" / "data" / "cust4-supplying-ports.json"
+        if web.exists():   # the website's copy: built from these two tables, so it must say the same
+            w = json.loads(web.read_text(encoding="utf-8"))
+            w_links = [(cid, o, w["ports"][p][0]) for cid, ls in w["links"].items() for o, p, _, _ in ls]
+            t_links = {(r["concept_id"], r["origin_key"], r["urquhart_id"].replace("urquhart1910:", "")) for r in srows}
+            check(f"CUST 4 1899 supplying ports: the website's copy matches the tables ({len(w_links):,} links)",
+                  w["year"] == frows[0]["year"] and len(set(w_links)) == len(w_links) == len(t_links)
+                  and {(c, p) for c, _, p in w_links} == {(c, p) for c, _, p in t_links}
+                  and sum(len(f) for f in w["flows"].values()) == len({(r["origin_key"], r["concept_id"]) for r in frows}))
 
     from verify_entity_pages import verify_pages
     verify_pages(man, ext, net, check)

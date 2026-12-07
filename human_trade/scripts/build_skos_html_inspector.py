@@ -25,6 +25,8 @@ RAW_URL = REPO_URL + "/raw/main/human_trade/layer1_human/grounding"
 GROUND = BASE / "layer1_human" / "grounding"
 CUST4 = BASE.parent / "layer2_llm" / "cust4"
 CUST4_URL = REPO_URL + "/raw/main/layer2_llm/cust4"
+UQ_DIR = BASE.parent / "layer2_llm" / "urquhart_1910"
+UQ_URL = REPO_URL + "/raw/main/layer2_llm/urquhart_1910"
 OUT_HTML = GROUND / "open_empire_layer1_skos_v4.html"
 DOCS_HTML = REPO_ROOT / "docs" / "index.html"
 
@@ -355,6 +357,7 @@ def main():
 
     # ---- Map of ledger origins: commodities entered under each linked place, by year (written beside the page)
     map_places, map_years, map_stats = [], [], {"lines": 0, "placed": 0}
+    sp_stats = {"year": ""}
     origins_path = CUST4 / "cust4_origins.tsv"
     if obs_path.exists() and origins_path.exists():
         def okey(x):
@@ -502,6 +505,59 @@ def main():
                         "withheld": led_partial,
                         "measures": {y: measures[y].most_common(1)[0][0] for y in map_years if measures[y]}},
                        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+        # ---- Supplying ports: for one ledger year, the ports of each origin that Urquhart (1910) lists as exporting
+        # the same goods (layer2_llm/urquhart_1910, scripts/link_cust4_urquhart_ports.py). Evidence of capacity, not
+        # of shipment. Fetched by the page only when that year and a commodity are chosen.
+        sp_flows, sp_links = UQ_DIR / "cust4_1899_flows.tsv", UQ_DIR / "cust4_1899_supplying_ports.tsv"
+        if sp_flows.exists() and sp_links.exists():
+            def read_uq(p):
+                with open(p, encoding="utf-8", newline="") as fh:
+                    next(fh)  # the first line is a comment on what the table is
+                    return list(csv.DictReader(fh, delimiter="\t"))
+            levels = ["same_concept", "term_covers_group", "same_group", "term_covers_sector", "residual_heading_in_group"]
+            statuses = ["ports_found", "no_port_exports_it", "ports_without_export_lists", "no_urquhart_ports",
+                        "region_without_ports"]
+            s_orig, s_oidx, s_ports, s_pidx = [], {}, [], {}
+            flow_rows, link_rows = read_uq(sp_flows), read_uq(sp_links)
+            wordings = defaultdict(Counter)   # an origin is printed in several ways ("Australasia : Victoria")
+            for r in flow_rows + link_rows:
+                wordings[r["origin_key"]][r["origin_as_printed"]] += 1
+
+            def oi(r):  # one entry per ledger origin: its commonest wording and the map place it is drawn at, if placed
+                k = r["origin_key"]
+                if k not in s_oidx:
+                    placed = [o for w in wordings[k] if (o := origin.get(okey(w))) and o["link"] == "place"]
+                    s_oidx[k] = len(s_orig)
+                    s_orig.append([wordings[k].most_common(1)[0][0], placed[0]["place_id"] if placed else ""])
+                return s_oidx[k]
+            s_flow = defaultdict(lambda: [0.0, 9, 9])   # (concept, origin) -> [value, best status, best match]
+            for r in flow_rows:
+                sp_stats["year"] = r["year"]
+                f = s_flow[(r["concept_id"], oi(r))]
+                f[0] += float(r["value_pounds"] or 0)
+                f[1] = min(f[1], statuses.index(r["link_status"]))
+                if r["strongest_match"] in levels:
+                    f[2] = min(f[2], levels.index(r["strongest_match"]))
+            s_link = {}                                  # (concept, origin, port) -> [level, Urquhart's term]
+            for r in link_rows:
+                if r["urquhart_id"] not in s_pidx:   # a port with no printed position is listed but not drawn
+                    s_pidx[r["urquhart_id"]] = len(s_ports)
+                    s_ports.append([r["urquhart_id"].replace("urquhart1910:", ""), r["port_name"],
+                                    round(float(r["lat"]), 3) if r["lat"] else None, round(float(r["lon"]), 3) if r["lon"] else None])
+                k, lv = (r["concept_id"], oi(r), s_pidx[r["urquhart_id"]]), levels.index(r["match_level"])
+                if k not in s_link or lv < s_link[k][0]:
+                    s_link[k] = [lv, r["urquhart_term"]]
+            sp_c, sp_f = defaultdict(list), defaultdict(list)
+            for (cid, o, p), (lv, term) in sorted(s_link.items()):
+                sp_c[cid].append([o, p, lv, term])
+            for (cid, o), (v, stt, lv) in sorted(s_flow.items()):
+                sp_f[cid].append([o, round(v), stt, lv if lv < 9 else -1])
+            sp_stats.update(flows=len(s_flow), links=len(s_link), ports=len(s_ports))
+            (DOCS_HTML.parent / "data" / "cust4-supplying-ports.json").write_text(
+                json.dumps({"year": sp_stats["year"], "levels": levels, "statuses": statuses, "origins": s_orig,
+                            "ports": s_ports, "links": sp_c, "flows": sp_f}, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8")
 
     # ---- Timber Trades Journal layer: ports, routes and product forms (written beside the page)
     TTJ = BASE.parent / "layer2_llm" / "ttj"
@@ -1038,6 +1094,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <span id="map-selection" style="font-size:0.88rem"></span>
     </div>
     <div id="map-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
+    <div id="sp-bar" style="display:none;font-size:0.82rem;color:#444;margin:-2px 0 8px 2px;line-height:1.5"></div>
     <div class="lm-grid">
       <div id="map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
       <div>
@@ -1059,6 +1116,19 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <thead id="lm-thead"></thead>
       <tbody id="lm-tbody"></tbody>
     </table>
+    <div id="sp-section" style="display:none">
+      <h3 id="sp-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 2px 0"></h3>
+      <div style="font-size:0.82rem;color:var(--muted);margin:0 0 6px 0">Each country or region the ledger enters the goods under,
+        and the ports in it that G. D. Urquhart's <em>Dues and Charges on Shipping</em> (1910) lists as exporting them. Urquhart wrote
+        eleven years after the ledger and gives no quantities: this is evidence that a port handled the goods, not a record that the
+        goods came through it. In bold, ports whose list names the commodity; in plain type, ports that name its class or related
+        goods; in grey, weak matches. <a href="{REPO_URL}/blob/main/layer2_llm/urquhart_1910/README.md#supplying-ports-the-1899-cust-4-ledger-and-urquhart">How the link is made</a> ·
+        <a href="{UQ_URL}/cust4_1899_flows.tsv">flows (TSV)</a> · <a href="{UQ_URL}/cust4_1899_supplying_ports.tsv">ports of each flow (TSV)</a></div>
+      <table>
+        <thead><tr><th>Ledger origin</th><th style="text-align:right">Value (£)</th><th style="text-align:right">Share</th><th>Ports listing the goods (Urquhart 1910)</th></tr></thead>
+        <tbody id="sp-tbody"></tbody>
+      </table>
+    </div>
   </div>
 
   <!-- TAB: TIMBER TRADES JOURNAL -->
@@ -2278,6 +2348,7 @@ async function openMap() {{
   sel.innerHTML = MAPDATA.years.map(y => `<option>${{y}}</option>`).join('') + '<option value="">All years</option>';
   sel.value = mapState.year;
   LMAP = L.map('map', {{worldCopyJump: true}}).setView([25, -10], 2);
+  LMAP.createPane('spPorts').style.zIndex = 450;   // Urquhart's ports above the ledger's origin circles
   L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom: 8,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(LMAP);
   window.addEventListener('resize', () => {{ if (document.getElementById('tab-map').classList.contains('active')) {{ drawTreemap(); drawOverTime(); }} }});
@@ -2330,7 +2401,7 @@ function drawLinked() {{
     + 'Circle area and box area follow the chosen measure.'
     + (Object.keys(MAPDATA.withheld || {{}}).length ? ' Years only partly transcribed are left out for now: '
        + Object.entries(MAPDATA.withheld).map(([y, [a, b]]) => `${{y}} (${{a}} of ${{b}} parts)`).join(', ') + '.' : '');
-  drawMapCircles(); drawTreemap(); drawOverTime(); drawLinkedTable();
+  drawMapCircles(); drawTreemap(); drawOverTime(); drawLinkedTable(); drawSupply();
 }}
 function drawMapCircles() {{
   const st = mapState;
@@ -2721,6 +2792,77 @@ function drawLinkedTable() {{
   document.getElementById('lm-tbody').innerHTML = rows.slice(0, 40).map(r => `<tr><td>${{r[0]}}</td>` + right(lmNum(r[1])) + right((100 * r[1] / total).toFixed(1) + '%') + '</tr>').join('');
 }}
 
+// ---- Supplying ports: for the ledger year linked to Urquhart (1910), the ports of each origin that Urquhart lists as
+// exporting the chosen commodity. Loaded only when that year and a commodity are chosen.
+const SP_YEAR = '{sp_stats["year"]}';
+let SP = null, SPLOAD = null, SPLAYER = null, spWeak = false, spTok = 0;
+const SP_STRONG = 3;   // match levels 0-2 are strong evidence; 3 and 4 are weak
+const SP_LEVEL = ['names this commodity', 'names the class of goods it belongs to', 'names other goods of the same class',
+  'names goods of the same broad sector only (weak)', "names goods the ledger's catch-all heading may include (weak)"];
+const SP_STATUS = ['', 'No port of this origin in Urquhart lists these goods.', 'Urquhart prints no export lists for its ports.',
+  'No ports of this origin in Urquhart.', 'No ports of this origin in Urquhart.'];
+const spDot = lv => lv === 0 ? {{radius: 4.5, color: '#111', weight: 1.2, fillColor: '#111', fillOpacity: 1}}
+  : lv < SP_STRONG ? {{radius: 4.5, color: '#111', weight: 1.8, fillColor: '#fff', fillOpacity: 1}}
+  : {{radius: 3.5, color: '#777', weight: 1.2, fillColor: '#fff', fillOpacity: 0.7, dashArray: '2 2'}};
+const spKey = lv => `<svg width="11" height="11" style="vertical-align:-1px"><circle cx="5.5" cy="5.5" r="${{lv < SP_STRONG ? 4 : 3.5}}" fill="${{spDot(lv).fillColor}}" stroke="${{spDot(lv).color}}" stroke-width="${{spDot(lv).weight}}"${{lv >= SP_STRONG ? ' stroke-dasharray="2 2"' : ''}}/></svg>`;
+async function drawSupply() {{
+  const st = mapState, bar = document.getElementById('sp-bar'), sec = document.getElementById('sp-section'), tok = ++spTok;
+  if (SPLAYER) {{ SPLAYER.remove(); SPLAYER = null; }}
+  if (!SP_YEAR || st.year !== SP_YEAR) {{ bar.style.display = 'none'; sec.style.display = 'none'; return; }}
+  bar.style.display = '';
+  if (!st.concept || st.concept === UNLINKED) {{
+    sec.style.display = 'none';
+    bar.innerHTML = `<strong>Ports, ${{SP_YEAR}}:</strong> choose a commodity in the treemap to see the ports of each origin that Urquhart's <em>Dues and Charges on Shipping</em> (1910) lists as exporting it.`;
+    return;
+  }}
+  if (!SP) {{
+    bar.textContent = 'Loading ports...';
+    try {{ SP = await (SPLOAD = SPLOAD || fetch('data/cust4-supplying-ports.json').then(r => r.json())); }}
+    catch (e) {{ SPLOAD = null; bar.textContent = 'The ports could not be loaded.'; return; }}
+  }}
+  if (tok !== spTok) return;   // the selection changed while loading
+  const inPlace = o => !st.place || SP.origins[o][1] === st.place.q;
+  const links = (SP.links[st.concept] || []).filter(l => inPlace(l[0]));
+  // one dot per port, at its strongest match
+  const best = new Map();
+  for (const [o, p, lv, term] of links) {{ const b = best.get(p); if (!b || lv < b.lv) best.set(p, {{lv, term, o}}); }}
+  const count = [0, 0, 0];
+  for (const b of best.values()) count[b.lv === 0 ? 0 : b.lv < SP_STRONG ? 1 : 2]++;
+  SPLAYER = L.layerGroup().addTo(LMAP);
+  [...best].filter(([p, b]) => SP.ports[p][2] !== null && (spWeak || b.lv < SP_STRONG))
+    .sort((a, b) => b[1].lv - a[1].lv).forEach(([p, b]) => {{
+      const port = SP.ports[p];
+      L.circleMarker([port[2], port[3]], {{...spDot(b.lv), pane: 'spPorts'}})
+        .bindTooltip(`<strong>${{esc(port[1])}}</strong><br>Urquhart (1910) lists “${{esc(b.term)}}” among its exports, which ${{SP_LEVEL[b.lv]}}.`
+          + `<br><span style="color:#666">Ledger origin: ${{esc(SP.origins[b.o][0])}}<br>Click for Urquhart's entry</span>`)
+        .on('click', e => poUrquhart(port[0], e.target))
+        .addTo(SPLAYER);
+    }});
+  const label = esc(lmLabel(st.concept));
+  bar.innerHTML = `<strong>Ports, from Urquhart (1910):</strong> `
+    + `${{spKey(0)}} names ${{label}} (${{count[0]}}) &nbsp; ${{spKey(1)}} names its class or related goods (${{count[1]}}) &nbsp; `
+    + `<label style="cursor:pointer">${{spKey(3)}} <input type="checkbox" ${{spWeak ? 'checked' : ''}} onchange="spWeak = this.checked; drawSupply()" style="vertical-align:-2px"> weak matches (${{count[2]}})</label>`
+    + ` · Evidence that a port handled such goods in 1910, not a record of the ${{SP_YEAR}} cargoes. Click a port for Urquhart's entry.`;
+  // the table: every ledger origin of the commodity, with its ports
+  const flows = SP.flows[st.concept] || [], total = flows.reduce((a, f) => a + f[1], 0);
+  const byOrigin = new Map();
+  for (const [o, p, lv] of links) {{ const m = byOrigin.get(o) || new Map(); if (!m.has(p) || lv < m.get(p)) m.set(p, lv); byOrigin.set(o, m); }}
+  const rows = flows.filter(f => inPlace(f[0])).sort((a, b) => b[1] - a[1]);
+  document.getElementById('sp-title').textContent = `Ports that may have supplied ${{lmLabel(st.concept)}}, ${{SP_YEAR}}`
+    + (st.place ? ' — ' + st.place.l : '');
+  document.getElementById('sp-tbody').innerHTML = rows.map(([o, v, stt]) => {{
+    const ports = [...(byOrigin.get(o) || [])].filter(([p, lv]) => spWeak || lv < SP_STRONG)
+      .sort((a, b) => a[1] - b[1] || SP.ports[a[0]][1].localeCompare(SP.ports[b[0]][1]));
+    const weakOnly = !ports.length && [...(byOrigin.get(o) || [])].length;
+    const cell = ports.length ? ports.map(([p, lv]) => lv === 0 ? `<strong>${{esc(SP.ports[p][1])}}</strong>`
+        : lv < SP_STRONG ? esc(SP.ports[p][1]) : `<span style="color:#888">${{esc(SP.ports[p][1])}}</span>`).join(', ')
+      : `<span style="color:#888">${{weakOnly ? 'Weak matches only (tick “weak matches” above to show them).' : SP_STATUS[stt] || ''}}</span>`;
+    return `<tr><td>${{esc(SP.origins[o][0])}}</td><td style="text-align:right">${{lmNum(v)}}</td>`
+      + `<td style="text-align:right">${{total ? (100 * v / total).toFixed(1) + '%' : ''}}</td><td>${{cell}}</td></tr>`;
+  }}).join('') || '<tr><td colspan="4" style="color:#888">No ledger origin of this commodity in this selection.</td></tr>';
+  sec.style.display = '';
+}}
+
 // ---- Timber Trades Journal: linked port map and treemap (shipment counts) ----
 let TT = null, TTMAP = null, TTLAYER = null;
 const ttState = {{year: '', port: null, form: null}};
@@ -3013,10 +3155,10 @@ function poShown(p) {{
 }}
 // what Urquhart's Dues and Charges on Shipping (1910) prints about a port, shown when the port is clicked
 let POU = null;
-async function poUrquhart(p, marker) {{
+async function poUrquhart(uid, marker) {{
   if (!marker.getPopup()) {{
     try {{ POU = POU || await (await fetch('data/urquhart-ports.json')).json(); }} catch (e) {{ return; }}
-    const u = POU[p[18]]; if (!u) return;
+    const u = POU[uid]; if (!u) return;
     const para = t => esc(t).replace(/\\n+/g, '<br>');
     const open = new Set(['Population', 'Imports', 'Import', 'Exports', 'Export']);
     const short = u[8].filter(a => open.has(a[0]) && a[1].length < 400), long = u[8].filter(a => !short.includes(a));
@@ -3053,7 +3195,7 @@ function drawPorts() {{
         + ((m & 32) ? `<br>Lloyd's Register 1889–90: ${{lmNum(p[15])}} ${{p[15] === 1 ? 'ship' : 'ships'}} registered` + (p[16] ? ' (placed by name)' : '') : '')
         + ((m & 64) ? `<br>Lloyd's Register 1830s (provisional): home port of ${{lmNum(p[19])}}, voyage of ${{lmNum(p[20])}}, building place of ${{lmNum(p[21])}} ship entries` + (p[16] && !(p[4] & 32) ? ' (placed by name)' : '') : '')
         + ((m & 1) ? `<br>Timber Trades Journal: ${{lmNum(p[5])}} shipments, 1874–1900` : ''))
-      .on('click', e => {{ if (p[18]) poUrquhart(p, e.target); }})
+      .on('click', e => {{ if (p[18]) poUrquhart(p[18], e.target); }})
       .addTo(POLAYER);
     const r = PO_REGIONS.findIndex(r => p[1] >= r[1] && p[1] <= r[2] && p[2] >= r[3] && p[2] <= r[4]);
     const row = r < 0 ? other : reg[r], off = r < 0 ? 0 : 1;
