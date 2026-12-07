@@ -1,6 +1,6 @@
 port_id	port_name	place_kind	lat	lon	coord_source	wikidata_qid	wd_label	wd_description	link_basis	km_from_source_point	sources	ttj_shipments_out	ttj_shipments_in	cliwoc_mentions	cliwoc_first_year	cliwoc_last_year	cliwoc_years_attested	cliwoc_flags	enslaved_org_id	enslaved_org_shipping_events	enslaved_org_first_year	enslaved_org_last_year	canada_table_rows	canada_first_year	canada_last_year	urquhart_1910_id	urquhart_1910_country	urquhart_1910_page	lloyds_1889_90_ships	names_as_recorded
 oep:port_a_coruna	A Coruña	port	43.3623	-8.4115	timber_trades_journal	Q8757	A Coruña	city and municipality in the province of A Coruña, Galicia, Spain	name_and_within_40_km	2	timber_trades_journal	146	0																	A Coruña
-oep:port_a_la_mar_cadiz	A La Mar ? Cádiz?	port									cliwoc_logbooks			20	1779	1779	1	Spanish												A LA MAR ? CÁDIZ?
+oep:port_a_la_mar_cadiz	A La Mar ? Cádiz?	at_sea									cliwoc_logbooks			20	1779	1779	1	Spanish												A LA MAR ? CÁDIZ?
 oep:port_aalborg	Aalborg	port	57.0507	9.9156	timber_trades_journal	Q25410	Aalborg	city in Denmark	name_and_within_40_km	0	timber_trades_journal urquhart_1910 lloyds_register_1889_90	25	0													urquhart1910:aalborg	Denmark	55	11	Aalborg
 oep:port_aalesund	Aalesund	port	62.4712	6.1542	wikidata	Q62266	Ålesund Municipality	municipality in Møre og Romsdal, Norway	name_and_within_40_km	1	urquhart_1910 lloyds_register_1889_90															urquhart1910:aalesund	Norway	384	6	Aalesund
 oep:port_aarhus	Aarhus	port									timber_trades_journal	12	0																	Aarhus
@@ -94,9 +94,9 @@ oep:port_amboyna	Amboyna	port									cliwoc_logbooks			93	1802	1803	2	British		
 oep:port_ambriz	Ambriz	port	-7.8500	13.1167	wikidata	Q458731	Ambriz	commune of Angola	name_and_within_40_km	0	enslaved_org urquhart_1910								Q10000	166	1775	1859				urquhart1910:ambriz	Angola	778		Ambriz
 oep:port_ambrizette	Ambrizette	port	-7.3333	12.8333	urquhart_1910						urquhart_1910															urquhart1910:ambrizette	Angola	779		Ambriz | Ambrizette
 oep:port_amelia_island	Amelia Island	port	30.6078	-81.4600	wikidata	Q461578	Amelia Island	island in Nassau County, Florida, United States	name_and_within_40_km	9	enslaved_org								Q14204	1	1817	1817								Amelia Island
-oep:port_america	América	port									cliwoc_logbooks			37	1782	1789	2	Spanish												AMÉRICA
+oep:port_america	América	continent									cliwoc_logbooks			37	1782	1789	2	Spanish												AMÉRICA
 oep:port_america_meridional	América Meridional	continent	-21.0000	-59.0000	wikidata	Q18	South America	continent located mainly in the southwestern quadrant of the Earth	curated		cliwoc_logbooks			140	1776	1777	2	Spanish												AMÉRICA MERIDIONAL
-oep:port_america_septentrional_noka	América Septentrional(Noka)	port									cliwoc_logbooks			51	1792	1792	1	Spanish												AMÉRICA SEPTENTRIONAL(NOKA)
+oep:port_america_septentrional_noka	América Septentrional(Noka)	continent									cliwoc_logbooks			51	1792	1792	1	Spanish												AMÉRICA SEPTENTRIONAL(NOKA)
 oep:port_americas	Americas	port									enslaved_org								Q14483	15	1714	1807								Americas
 oep:port_amherst	Amherst	port	16.0000	97.6333	urquhart_1910						urquhart_1910															urquhart1910:amherst	India	1437		Amherst
 oep:port_amherst_lloyds_1889_q470594	Amherst	port	45.8333	-64.2131	wikidata	Q470594	Amherst	shire town of Cumberland County, Nova Scotia, Canada	lloyds_name_and_printed_region		lloyds_register_1889_90																		3	Amherst,N.S.
@@ -192,7 +192,7 @@ oep:port_audierne	Audierne	port	48.0237	-4.5399	timber_trades_journal	Q221683	Au
 oep:port_augusta	Augusta	port	37.2303	15.2194	wikidata	Q194005	Augusta	Italian comune	name_and_within_40_km	0	urquhart_1910															urquhart1910:augusta	Italy	324		Augusta
 oep:port_augustine_bay_madagascar	Augustine Bay, Madagascar	port							curated_no_link		cliwoc_logbooks			209	1758	1759	2	British												AUGUSTINE BAY, MADAGASCAR
 oep:port_auray	Auray	port	47.6667	-2.9817	timber_trades_journal	Q62958	Auray	French commune in Morbihan, Brittany	name_and_within_40_km	0	timber_trades_journal lloyds_register_1889_90	465	0																10	Auray
-oep:port_australie	Australie	port									cliwoc_logbooks			37	1853	1853	1	Dutch												AUSTRALIE
+oep:port_australie	Australie	continent									cliwoc_logbooks			37	1853	1853	1	Dutch												AUSTRALIE
 oep:port_aux_cayes	Aux Cayes	port	18.2000	-73.7500	wikidata	Q984786	Les Cayes	city in Haiti	vector_search_and_within_20_km	9	urquhart_1910															urquhart1910:aux_cayes	Haiti	1159		Aux Cayes
 oep:port_avatscha	Avatscha	port	52.9333	158.6000	wikidata	Q1137163	Avacha Bay	Pacific Ocean bay on the southeastern coast of the Kamchatka Peninsula; inner part of Avacha Gulf	curated	30	cliwoc_logbooks			154	1787	1788	2	French												AVATSCHA
 oep:port_aveiro	Aveiro	port	40.6389	-8.6553	wikidata	Q485581	Aveiro	municipality in Portugal	name_and_within_40_km	3	urquhart_1910 lloyds_register_1889_90															urquhart1910:aveiro	Portugal	425	6	Aveiro
@@ -203,16 +203,16 @@ oep:port_axim_fort	Axim Fort	port									cliwoc_logbooks			25	1753	1753	1	Briti
 oep:port_axmar	Axmar	port	60.9993	17.1272	timber_trades_journal						timber_trades_journal	6	0																	Axmar
 oep:port_ayas_bay	Ayas Bay	port	36.7678	35.7922	wikidata	Q939243	Yumurtalık	town in Yumurtalık District, Adana Province, Turkey	name_without_port_word_and_within_15_km	4	urquhart_1910															urquhart1910:ayas_bay	Turkey in Asia	1517		Ayas Bay
 oep:port_ayr	Ayr	port	55.4704	-4.6376	timber_trades_journal	Q654216	Ayr	town, port and former Royal Burgh situated on the west coast of Ayrshire in Scotland	name_and_within_40_km	1	timber_trades_journal lloyds_register_1889_90	1	345																11	Ayr
-oep:port_azoren	Azoren	port									cliwoc_logbooks			83	1783	1783	1	Dutch												AZOREN
-oep:port_azores	Azores	port	38.6240	-28.0310	wikidata	Q25263	Azores	Atlantic Ocean archipelago and autonomous region of Portugal	curated		cliwoc_logbooks enslaved_org			151	1750	1805	3	British Spanish	Q14368	2										AZORES | Azores
-oep:port_azores_and_back	Azores And Back	port									cliwoc_logbooks			30	1793	1793	1	British												AZORES AND BACK
+oep:port_azoren	Azoren	region									cliwoc_logbooks			83	1783	1783	1	Dutch												AZOREN
+oep:port_azores	Azores	region	38.6240	-28.0310	wikidata	Q25263	Azores	Atlantic Ocean archipelago and autonomous region of Portugal	curated		cliwoc_logbooks enslaved_org			151	1750	1805	3	British Spanish	Q14368	2										AZORES | Azores
+oep:port_azores_and_back	Azores And Back	at_sea									cliwoc_logbooks			30	1793	1793	1	British												AZORES AND BACK
 oep:port_baai_fals	Baai Fals	port	-34.2167	18.6333	wikidata	Q1394912	False Bay	bay of the Atlantic Ocean adjacent to Cape Town, South Africa; so called because sailors confused Cape Point and Cape Hangklip	curated		cliwoc_logbooks			126	1792	1793	2	Dutch												BAAI FALS
 oep:port_baai_falso	Baai Falso	port	-34.2167	18.6333	wikidata	Q1394912	False Bay	bay of the Atlantic Ocean adjacent to Cape Town, South Africa; so called because sailors confused Cape Point and Cape Hangklip	curated		cliwoc_logbooks			123	1789	1789	1	Dutch												BAAI FALSO
 oep:port_baaij_falso	Baaij Falso	port									cliwoc_logbooks			77	1789	1789	1	Dutch												BAAIJ FALSO
 oep:port_baarn	Baarn	port	52.2125	5.2861	wikidata	Q10027	Baarn	municipality in the Netherlands	lloyds_name_and_flag_country		lloyds_register_1889_90																		2	Baarn
 oep:port_back_bay_trincomalee	Back Bay, Trincomalee	port									cliwoc_logbooks			75	1803	1804	2	British												BACK BAY, TRINCOMALEE
 oep:port_badagry	Badagry	port	6.4167	2.8833	wikidata	Q798812	Badagry	town and local government area in Nigeria	name_and_within_40_km	18	enslaved_org urquhart_1910								Q9979	113	1731	1845				urquhart1910:badagry	Nigeria	804		Badagry
-oep:port_bahamas	Bahamas	port	26.5333	-78.7000	enslaved_org						cliwoc_logbooks enslaved_org			36	1756	1756	1	British	Q9952	35	1787	1810								BAHAMAS | Bahamas
+oep:port_bahamas	Bahamas	region	26.5333	-78.7000	enslaved_org						cliwoc_logbooks enslaved_org			36	1756	1756	1	British	Q9952	35	1787	1810								BAHAMAS | Bahamas
 oep:port_bahia	Bahia	port	-12.9550	-38.5050	timber_trades_journal	Q36947	Salvador	municipality of Bahia state, Brazil	name_and_within_40_km	3	timber_trades_journal cliwoc_logbooks enslaved_org urquhart_1910 lloyds_register_1889_90	57	0	68	1795	1795	1	British	Q10075	2522	1650	1851				urquhart1910:bahia	Brazil	1215	29	BAHIA | Bahia
 oep:port_bahia_blanca	Bahia Blanca	port	-38.7182	-62.2673	wikidata	Q54108	Bahía Blanca	city in Argentina	name_and_within_40_km	11	urquhart_1910															urquhart1910:bahia_blanca	Argentina	1181		Bahia Blanca
 oep:port_bahia_de_cadiz	Bahía De Cádiz	port	36.4942	-6.2169	wikidata	Q662059	Bay of Cádiz	body of water in the province of Cádiz, Spain	curated		cliwoc_logbooks			619	1778	1825	3	Spanish												BAHÍA DE CÁDIZ
@@ -228,7 +228,7 @@ oep:port_baie_verte	Baie Verte	port							curated_no_link		timber_trades_journal
 oep:port_baij_van_dilagoa	Baij Van Dilagoa	port									cliwoc_logbooks			105	1772	1772	1	Dutch												BAIJ VAN DILAGOA
 oep:port_baker_island	Baker Island	port	0.1947	-176.4794	wikidata	Q46879	Baker Island	uninhabited Pacific atoll administered by the United States of America	name_and_within_40_km	12	urquhart_1910															urquhart1910:baker_island	Polynesia (British Possessions)	1632		Baker Island
 oep:port_balasore	Balasore	port	21.5033	86.9250	wikidata	Q641098	Balasore	town in Odisha, India	name_and_within_40_km	16	urquhart_1910															urquhart1910:balasore	India	1405		Balasor | Balasore
-oep:port_bali	Bali	port	-8.3564	115.0719	wikidata	Q4648	Bali Island	island in Bali Province, Indonesia	curated		cliwoc_logbooks			333	1779	1834	3	British Dutch												BALI
+oep:port_bali	Bali	large_island	-8.3564	115.0719	wikidata	Q4648	Bali Island	island in Bali Province, Indonesia	curated		cliwoc_logbooks			333	1779	1834	3	British Dutch												BALI
 oep:port_bali_java	Bali (Java)	port	-8.3564	115.0719	wikidata	Q4648	Bali Island	island in Bali Province, Indonesia	curated	567	cliwoc_logbooks			127	1760	1760	1	British												BALI (JAVA)
 oep:port_balik_papan	Ballik Pappan	port	-1.2379	116.8563	wikidata	Q14492	Balikpapan	city in East Kalimantan Province, Indonesia	name_and_within_40_km	3	urquhart_1910															urquhart1910:balik_papan	East Indian Archipelago	1370		Balik Papan | Ballik Pappan
 oep:port_baljik	Baljik	port	43.4102	28.1662	wikidata	Q329437	Balchik	city in Balchik municipality, Dobrich oblast, Bulgaria	name_and_within_40_km	4	urquhart_1910															urquhart1910:baljik	Bulgaria	39		Baljik
@@ -308,7 +308,7 @@ oep:port_bayfield	Bayfield	port	46.1369	-63.8175	wikidata	Q2892245	Bayfield	loca
 oep:port_bayfield_on	Bayfield ON	port	43.5600	-81.6992	wikidata	Q4874500	Bayfield	community in Huron Country, Ontario, Canada	layer1_trade_place		canadian_trade_tables												16	1856	1862					Bayfield ON
 oep:port_bayonne	Bayonne	port	43.4930	-1.4748	timber_trades_journal	Q134674	Bayonne	commune in Pyrénées-Atlantiques, France	name_and_within_40_km	0	timber_trades_journal enslaved_org urquhart_1910 lloyds_register_1889_90	1068	0						Q14109	21	1741	1826				urquhart1910:bayonne	France	102	7	Bayonne
 oep:port_beachport	Beachport	port	-37.4794	140.0103	wikidata	Q4875881	Beachport	town in South Australia	name_and_within_40_km	17	urquhart_1910															urquhart1910:beachport	South Australia	1565		Beachport
-oep:port_beachy_head	Beachy Head	port	50.7375	0.2475	wikidata	Q812895	Beachy Head	chalk headland in East Sussex, England	curated		cliwoc_logbooks			210	1750	1754	3	British												BEACHY HEAD
+oep:port_beachy_head	Beachy Head	landfall	50.7375	0.2475	wikidata	Q812895	Beachy Head	chalk headland in East Sussex, England	curated		cliwoc_logbooks			210	1750	1754	3	British												BEACHY HEAD
 oep:port_beauce_qc	Beauce QC	port	46.2000	-70.7833	wikidata	Q139422	Beauceville	town in Quebec, Canada	layer1_trade_place		canadian_trade_tables												62	1850	1858					Beauce QC
 oep:port_beaufort	Beaufort	port	32.4319	-80.6894	wikidata	Q813376	Beaufort	city in Beaufort County, South Carolina, United States	name_and_within_40_km	2	enslaved_org urquhart_1910								Q14178	4	1735	1806				urquhart1910:beaufort_south_carolina	The United States	982		Beaufort | Beaufort (South Carolina)
 oep:port_beaufort_north_carolina	Beaufort (North Carolina)	port	34.7182	-76.6638	wikidata	Q813374	Beaufort	town in Carteret County, North Carolina, United States of America	name_and_within_40_km	3	urquhart_1910															urquhart1910:beaufort_north_carolina	The United States	982		Beaufort | Beaufort (North Carolina)
@@ -328,7 +328,7 @@ oep:port_bembridge	Bembridge	port									cliwoc_logbooks			37	1794	1794	1	Briti
 oep:port_bencoolen	Bencoolen	port	-3.8209	102.2841	wikidata	Q1890	Bengkulu	province of Indonesia	name_and_within_40_km	9	cliwoc_logbooks urquhart_1910			127	1764	1786	2	British								urquhart1910:bencoolen	East Indian Archipelago	1374		BENCOOLEN | Bencoolen | Benkulen
 oep:port_bengal	Bengal	port	23.9888	88.7311	wikidata	Q80338	Bengal	historical and geographical region in the east region of the Indian subcontinent	curated	15064	cliwoc_logbooks enslaved_org			2541	1755	1827	25	British Dutch	Q14488	1										BENGAL | Bengal
 oep:port_bengal_via_maderia	Bengal Via Maderia	port	23.9888	88.7311	wikidata	Q80338	Bengal	historical and geographical region in the east region of the Indian subcontinent	curated		cliwoc_logbooks			127	1809	1809	1	British												BENGAL VIA MADERIA
-oep:port_bengalen	Bengalen	port									cliwoc_logbooks			50	1755	1767	2	Dutch												BENGALEN
+oep:port_bengalen	Bengalen	country									cliwoc_logbooks			50	1755	1767	2	Dutch												BENGALEN
 oep:port_bengall	Bengall	port	23.9888	88.7311	wikidata	Q80338	Bengal	historical and geographical region in the east region of the Indian subcontinent	curated		cliwoc_logbooks			107	1750	1751	2	British												BENGALL
 oep:port_benghazi	Benghazi	port	32.1167	20.0667	wikidata	Q40816	Benghazi	second largest city in Libya	name_and_within_40_km	0	urquhart_1910															urquhart1910:benghazi	Tripoli	722		Bengazi | Benghazi
 oep:port_benguela	Benguela	port									enslaved_org								Q14452	355	1654	1841								Benguela
@@ -390,7 +390,7 @@ oep:port_bluff_harbour	Bluff Harbour	port	-46.5917	168.3330	wikidata	Q19460586	B
 oep:port_blyth	Blyth	port	55.1355	-1.5223	timber_trades_journal	Q886899	Blyth	town and civil parish in southeast Northumberland, England	name_and_within_40_km	1	timber_trades_journal lloyds_register_1889_90	1	253																1	BLYTH | Blyth
 oep:port_bo_ness	Bo'ness	port	56.0140	-3.6080	timber_trades_journal	Q896424	Bo'ness	town in the Falkirk council area of Scotland, UK	name_and_within_40_km	0	timber_trades_journal lloyds_register_1889_90	0	151																1	Bo'ness
 oep:port_boary	Boary	port									enslaved_org								Q14451	12	1660	1766								Boary
-oep:port_bocht_van_guinee	Bocht Van Guinee	port									cliwoc_logbooks			23	1751	1751	1	Dutch												BOCHT VAN GUINEE
+oep:port_bocht_van_guinee	Bocht Van Guinee	sea_or_strait									cliwoc_logbooks			23	1751	1751	1	Dutch												BOCHT VAN GUINEE
 oep:port_bodo	Bodo	port	67.2831	14.3831	wikidata	Q221119	Bodø Municipality	municipality in Nordland, Norway	name_and_within_40_km	1	urquhart_1910 lloyds_register_1889_90															urquhart1910:bodo	Norway	387	6	Bodo | Bodö
 oep:port_boekzeteler_fehn	Boekzeteler Fehn	port	53.3307	7.5117	wikidata	Q890243	Boekzetelerfehn	human settlement in Germany	lloyds_name_and_flag_country		lloyds_register_1889_90																		3	Boekzeteler Fehn | Boekzeteler-Fhn. | Boekzetelerfehn
 oep:port_boelecomba	Boelecomba	port	-5.4667	120.2000	urquhart_1910						urquhart_1910															urquhart1910:boelecomba	East Indian Archipelago	1374		Boelecomba
@@ -572,7 +572,7 @@ oep:port_canton_river_china	Canton River, China	port									cliwoc_logbooks			4
 oep:port_canton_via_australia	Canton Via Australia	port							curated_no_link		cliwoc_logbooks			178	1794	1794	1	British												CANTON VIA AUSTRALIA
 oep:port_cap	Cap	port	19.7331	-72.1947	wikidata	Q2286957	Cap-Haitien International Airport	an airport serving Cap-Haïtien	name_and_within_300_km	1	cliwoc_logbooks			500	1759	1788	10	French												CAP
 oep:port_cap_de_bonne_esperance	Cap De Bonne-Espérance	port	-34.3581	18.4719	wikidata	Q4092	Cape of Good Hope	headland of Cape Peninsula, South Africa	curated	55	cliwoc_logbooks			161	1791	1792	2	French												CAP DE BONNE-ESPÉRANCE
-oep:port_cap_de_diemen	Cap De Diemen	port									cliwoc_logbooks			26	1793	1793	1	French												CAP DE DIEMEN
+oep:port_cap_de_diemen	Cap De Diemen	landfall									cliwoc_logbooks			26	1793	1793	1	French												CAP DE DIEMEN
 oep:port_cap_francais	Cap Francais	port	19.7500	-72.2000	wikidata	Q216835	Cap-Haïtien	city in Haiti	name_and_within_40_km	0	cliwoc_logbooks enslaved_org			53	1788	1788	1	French	Q14284	945	1686	1792								CAP FRANCAIS | Cap Francais
 oep:port_cap_francaise	Cap Francaise	port									cliwoc_logbooks			67	1787	1788	2	French												CAP FRANCAISE
 oep:port_cap_francois	Cap Francois	port									cliwoc_logbooks			56	1787	1788	2	French												CAP FRANCOIS
@@ -580,56 +580,56 @@ oep:port_cap_haitien	Cape Haiti	port	19.7500	-72.2000	wikidata	Q216835	Cap-Haït
 oep:port_cap_lopez	Cap Lopez	port	-0.6254	8.7116	enslaved_org						enslaved_org								Q9994	85	1644	1847								Cap Lopez
 oep:port_cap_lopez_and_cabo_santa_catarina	Cap Lopez And Cabo Santa Catarina	port									enslaved_org								Q14425	1	1762	1762								Cap Lopez And Cabo Santa Catarina
 oep:port_cape	Cape	port	-34.3581	18.4719	wikidata	Q4092	Cape of Good Hope	headland of Cape Peninsula, South Africa	curated		cliwoc_logbooks			401	1754	1806	7	British												CAPE
-oep:port_cape_agullas	Cape Agullas	port									cliwoc_logbooks			24	1762	1762	1	British												CAPE AGULLAS
+oep:port_cape_agullas	Cape Agullas	landfall									cliwoc_logbooks			24	1762	1762	1	British												CAPE AGULLAS
 oep:port_cape_baxos	Cape Baxos	port									enslaved_org								Q14435	1	1797	1797								Cape Baxos
 oep:port_cape_caravella	Cape Caravella	port									cliwoc_logbooks			74	1794	1794	1	British												CAPE CARAVELLA
 oep:port_cape_charles	Cape Charles	port	37.2675	-76.0139	wikidata	Q1376790	Cape Charles	town in Virginia, United States	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	CapeCharles
 oep:port_cape_clear	Cape Clear	port	51.4333	-9.5000	wikidata	Q1034392	Cléire	island	curated		cliwoc_logbooks			110	1751	1762	3	British												CAPE CLEAR
 oep:port_cape_coast	Cape Coast	port	5.1000	-1.2500	wikidata	Q221283	Cape Coast	capital city of Central Region in Ghana	name_and_within_300_km	0	cliwoc_logbooks			351	1753	1789	10	British												CAPE COAST
 oep:port_cape_coast_castle	Cape Coast Castle	port	5.1036	-1.2412	wikidata	Q1254826	Cape Coast Castle	former fortified colonial trading post in Ghana	name_and_within_40_km	16	enslaved_org								Q10024	577	1678	1811								Cape Coast Castle
-oep:port_cape_comerin	Cape Comerin	port									cliwoc_logbooks			72	1764	1764	1	British												CAPE COMERIN
+oep:port_cape_comerin	Cape Comerin	landfall									cliwoc_logbooks			72	1764	1764	1	British												CAPE COMERIN
 oep:port_cape_cross	Cape Cross	port	-21.7728	13.9508	wikidata	Q858128	Cape Cross	protected area	name_and_within_40_km	8	urquhart_1910															urquhart1910:cape_cross	Natal	777		Cape Cross
 oep:port_cape_de_verde	Cape De Verde	port									cliwoc_logbooks			45	1763	1763	1	British												CAPE DE VERDE
 oep:port_cape_delgada	Cape Delgada	port									cliwoc_logbooks			28	1799	1799	1	British												CAPE DELGADA
 oep:port_cape_fear	Cape Fear	port									cliwoc_logbooks			27	1750	1776	2	British												CAPE FEAR
-oep:port_cape_florida	Cape Florida	port									cliwoc_logbooks			39	1763	1763	1	British												CAPE FLORIDA
+oep:port_cape_florida	Cape Florida	landfall									cliwoc_logbooks			39	1763	1763	1	British												CAPE FLORIDA
 oep:port_cape_francois_harbour	Cape Francois Harbour	port									cliwoc_logbooks			28	1792	1792	1	British												CAPE FRANCOIS HARBOUR
 oep:port_cape_francois_harbour_hispanola	Cape Francois Harbour, Hispanola	port									cliwoc_logbooks			26	1791	1791	1	British												CAPE FRANCOIS HARBOUR, HISPANOLA
 oep:port_cape_good_hope	Cape Good Hope	port	-34.3581	18.4719	wikidata	Q4092	Cape of Good Hope	headland of Cape Peninsula, South Africa	curated		cliwoc_logbooks			132	1787	1806	2	British												CAPE GOOD HOPE
 oep:port_cape_gracias_a_dios	Cape Gracias A Dios	port	15.0065	-83.1301	wikidata	Q1024890	Cabo Gracias a Dios	cape in Central America	similar_name_and_within_15_km	6	urquhart_1910															urquhart1910:cape_gracias_a_dios	Nicaragua	1083		Cape Gracias A Dios
-oep:port_cape_henlopen	Cape Henlopen	port									cliwoc_logbooks			39	1777	1778	2	British												CAPE HENLOPEN
-oep:port_cape_henry	Cape Henry	port							curated_no_link		cliwoc_logbooks			156	1755	1765	5	British												CAPE HENRY
-oep:port_cape_lagulas	Cape Lagulas	port									cliwoc_logbooks			21	1768	1768	1	British												CAPE LAGULAS
-oep:port_cape_lagullas	Cape Lagullas	port									cliwoc_logbooks			59	1760	1760	1	British												CAPE LAGULLAS
+oep:port_cape_henlopen	Cape Henlopen	landfall									cliwoc_logbooks			39	1777	1778	2	British												CAPE HENLOPEN
+oep:port_cape_henry	Cape Henry	landfall							curated_no_link		cliwoc_logbooks			156	1755	1765	5	British												CAPE HENRY
+oep:port_cape_lagulas	Cape Lagulas	landfall									cliwoc_logbooks			21	1768	1768	1	British												CAPE LAGULAS
+oep:port_cape_lagullas	Cape Lagullas	landfall									cliwoc_logbooks			59	1760	1760	1	British												CAPE LAGULLAS
 oep:port_cape_lahou	Cape Lahou	port	5.1367	-5.0242	enslaved_org						enslaved_org								Q14364	92	1709	1807								Cape Lahou
-oep:port_cape_land	Cape Land	port									cliwoc_logbooks			32	1751	1751	1	British												CAPE LAND
+oep:port_cape_land	Cape Land	region									cliwoc_logbooks			32	1751	1751	1	British												CAPE LAND
 oep:port_cape_lopez	Cape Lopez	port	-0.6244	8.7081	wikidata	Q129030	Cape Lopez	headland on the coast of Gabon, west central Africa	name_and_within_40_km	7	cliwoc_logbooks urquhart_1910			29	1776	1776	1	British								urquhart1910:cape_lopez	Congo Colony	784		CAPE LOPEZ | Cape Lopez
 oep:port_cape_lopez_and_annobon	Cape Lopez and Annobon	port									enslaved_org								Q14437	4	1653	1658								Cape Lopez and Annobon
 oep:port_cape_lougan	Cape Lougan	port									cliwoc_logbooks			39	1750	1750	1	British												CAPE LOUGAN
 oep:port_cape_mount_cape_grand_mount	Cape Mount Cape Grand Mount	port	6.7041	-11.3090	enslaved_org						enslaved_org								Q9968	200	1733	1826								Cape Mount Cape Grand Mount
 oep:port_cape_nicholas	Cape Nicholas	port									cliwoc_logbooks			81	1797	1798	2	British												CAPE NICHOLAS
 oep:port_cape_nicholas_san_domingo	Cape Nicholas, San Domingo	port									cliwoc_logbooks			30	1795	1795	1	British												CAPE NICHOLAS, SAN DOMINGO
-oep:port_cape_of_florida	Cape Of Florida	port									cliwoc_logbooks			42	1796	1796	1	British												CAPE OF FLORIDA
+oep:port_cape_of_florida	Cape Of Florida	landfall									cliwoc_logbooks			42	1796	1796	1	British												CAPE OF FLORIDA
 oep:port_cape_of_good_hope	Cape Of Good Hope	port	-34.3581	18.4719	wikidata	Q4092	Cape of Good Hope	headland of Cape Peninsula, South Africa	curated		cliwoc_logbooks enslaved_org			1600	1750	1824	21	British	Q14456	88	1657	1820								CAPE OF GOOD HOPE | Cape of Good Hope
 oep:port_cape_padroon	Cape Padroon	port									enslaved_org								Q14458	1										Cape Padroon
-oep:port_cape_pallisser_new_zealand	Cape Pallisser New Zealand	port									cliwoc_logbooks			105	1773	1774	2	British												CAPE PALLISSER NEW ZEALAND
+oep:port_cape_pallisser_new_zealand	Cape Pallisser New Zealand	landfall									cliwoc_logbooks			105	1773	1774	2	British												CAPE PALLISSER NEW ZEALAND
 oep:port_cape_palmas	Cape Palmas	port	4.3761	-7.7169	wikidata	Q1034489	Cape Palmas	cape in Liberia	name_and_within_40_km	15	urquhart_1910															urquhart1910:cape_palmas	Liberia	802		Cape Palmas
 oep:port_cape_petit_mount	Cape Petit Mount	port	6.6470	-11.1777	enslaved_org						enslaved_org								Q14369	3	1763	1801								Cape Petit Mount
-oep:port_cape_ray_newfoundland	Cape Ray (Newfoundland)	port									cliwoc_logbooks			20	1760	1760	1	British												CAPE RAY (NEWFOUNDLAND)
+oep:port_cape_ray_newfoundland	Cape Ray (Newfoundland)	landfall									cliwoc_logbooks			20	1760	1760	1	British												CAPE RAY (NEWFOUNDLAND)
 oep:port_cape_sambrough	Cape Sambrough	port									cliwoc_logbooks			25	1752	1752	1	British												CAPE SAMBROUGH
 oep:port_cape_serra_lion	Cape Serra Lion	port									cliwoc_logbooks			48	1753	1754	2	British												CAPE SERRA LION
 oep:port_cape_sierra_leone	Cape Sierra Leone	port									cliwoc_logbooks			31	1764	1777	2	British												CAPE SIERRA LEONE
-oep:port_cape_spartel	Cape Spartel	port									cliwoc_logbooks			23	1771	1771	1	British												CAPE SPARTEL
+oep:port_cape_spartel	Cape Spartel	landfall									cliwoc_logbooks			23	1771	1771	1	British												CAPE SPARTEL
 oep:port_cape_st_ignace	Cape St. Ignace	port	47.0333	-70.4667	wikidata	Q2936964	Cap-Saint-Ignace	municipality in Quebec, Canada	similar_name_and_within_15_km	4	urquhart_1910															urquhart1910:cape_saint_ignace	Canada	862		Cape St. Ignace
 oep:port_cape_st_mary	Cape St Mary	port									cliwoc_logbooks			33	1798	1798	1	British												CAPE ST MARY
 oep:port_cape_st_nicholas	Cape St Nicholas	port									cliwoc_logbooks			89	1779	1780	2	British												CAPE ST NICHOLAS
-oep:port_cape_st_vincent	Cape St Vincent	port									cliwoc_logbooks			58	1763	1805	4	British												CAPE ST VINCENT
+oep:port_cape_st_vincent	Cape St Vincent	landfall									cliwoc_logbooks			58	1763	1805	4	British												CAPE ST VINCENT
 oep:port_cape_tormentine	Cape Tormentine	port									urquhart_1910															urquhart1910:cape_tormentine	Canada	862		Cape Tormentine
 oep:port_cape_town	Cape Town	port	-33.9253	18.4239	wikidata	Q5465	Cape Town	city in the Western Cape, South Africa	name_and_within_40_km	9	cliwoc_logbooks urquhart_1910 lloyds_register_1889_90			62	1768	1768	1	British								urquhart1910:cape_town_table_bay	Cape Colony	749	8	CAPE TOWN | Cape Town | Cape Town (Table Bay) | CapeTown
 oep:port_cape_verde	Cape Verde	region	15.3000	-23.7000	wikidata	Q1011	Cape Verde	sovereign state comprising ten islands off the Western coast of Africa	name_and_within_300_km	40	cliwoc_logbooks			22	1759	1759	1	British												CAPE VERDE
 oep:port_cape_verde_dakar	Cape Verde (Dakar)	port									cliwoc_logbooks			77	1779	1779	1	British												CAPE VERDE (DAKAR)
 oep:port_cape_verde_islands	Cape Verde Islands	port	16.1018	-22.9387	enslaved_org						enslaved_org								Q10082	184	1593	1839								Cape Verde Islands
-oep:port_cape_virgin	Cape Virgin	port									cliwoc_logbooks			32	1764	1765	2	British												CAPE VIRGIN
+oep:port_cape_virgin	Cape Virgin	landfall									cliwoc_logbooks			32	1764	1765	2	British												CAPE VIRGIN
 oep:port_capetown	Capetown	port									cliwoc_logbooks			103	1837	1837	1	French												CAPETOWN
 oep:port_capodistria	Capodistria	port	45.5475	13.7307	wikidata	Q1015	Koper	city in southwest Slovenia	name_and_within_40_km	9	urquhart_1910 lloyds_register_1889_90															urquhart1910:capodistria	Austria-Hungary	6	2	Capod'Istria | Capodistria
 oep:port_carabane	Karabane	port	12.5590	-16.6987	wikidata	Q948468	Carabane	village of Senegal	name_and_within_40_km	8	urquhart_1910															urquhart1910:carabane	Senegal	809		Carabane | Karabane
@@ -641,7 +641,7 @@ oep:port_cardenas	Cardenas	port	23.0428	-81.2036	wikidata	Q986387	Cárdenas	city
 oep:port_cardiff	Cardiff	port	51.4816	-3.1791	timber_trades_journal	Q10690	Cardiff	capital city of Wales, United Kingdom	name_and_within_40_km	0	timber_trades_journal cliwoc_logbooks lloyds_register_1889_90	6	7775	120	1848	1850	2	Dutch											145	CARDIFF | Cardiff
 oep:port_cardigan	Cardigan	port	52.0837	-4.6609	timber_trades_journal	Q779813	Cardigan	town and community in Ceredigion, Wales	name_and_within_40_km	0	timber_trades_journal lloyds_register_1889_90	0	19																6	CARDIGAN | Cardigan
 oep:port_carentan	Carentan	port	49.3033	-1.2483	wikidata	Q242091	Carentan	former commune in Manche, France	name_and_within_40_km	0	urquhart_1910															urquhart1910:carentan	France	120		Carentan
-oep:port_caribe	Caribe	port									cliwoc_logbooks			49	1777	1777	1	French												CARIBE
+oep:port_caribe	Caribe	sea_or_strait									cliwoc_logbooks			49	1777	1777	1	French												CARIBE
 oep:port_caribean	Caribean	sea_or_strait	15.0000	-75.0000	wikidata	Q1247	Caribbean Sea	marginal tropical sea of the Atlantic Ocean, located east of Central America, south of the Greater Antilles and north of South America	curated		cliwoc_logbooks			236	1772	1853	5	Dutch French												CARIBEAN
 oep:port_carlise_bay	Carlise Bay	port							curated_no_link		cliwoc_logbooks			168	1750	1801	5	British												CARLISE BAY
 oep:port_carlise_bay_barbadoes	Carlise Bay Barbadoes	port									cliwoc_logbooks			86	1761	1762	2	British												CARLISE BAY BARBADOES
@@ -655,7 +655,7 @@ oep:port_carlisle_bay_falkland_islands	Carlisle Bay Falkland Islands	port							
 oep:port_carloforte	Carloforte	port	39.1450	8.3054	wikidata	Q120399	Carloforte	Italian comune	name_and_within_40_km	4	urquhart_1910															urquhart1910:carloforte	Italy	328		Carloforte
 oep:port_carmen_de_patagones_and_viedma	Carmen de Patagones	port	-41.0667	-62.8500	wikidata	Q9368695	Viedma	meteorite	name_and_within_40_km	8	urquhart_1910															urquhart1910:carmen_de_patagones_viedma	Argentina	1191		Carmen De Patagones And Viedma | Carmen de Patagones
 oep:port_carnarvon	Carnarvon	port	-24.8839	113.6569	wikidata	Q1021880	Carnarvon	town in Western Australia	name_and_within_40_km	18	urquhart_1910															urquhart1910:carnarvon	Western Australia	1592		Carnarvon
-oep:port_carolina	Carolina	port									cliwoc_logbooks			57	1757	1757	1	British												CAROLINA
+oep:port_carolina	Carolina	country									cliwoc_logbooks			57	1757	1757	1	British												CAROLINA
 oep:port_carolinas	Carolinas	port	32.7810	-79.9355	enslaved_org						enslaved_org								Q14198	1										Carolinas
 oep:port_carrick_road	Carrick Road	port									cliwoc_logbooks			69	1757	1763	2	British												CARRICK ROAD
 oep:port_carril	Carril	port	42.6105	-8.7697	timber_trades_journal	Q1442637	Vilagarcía de Arousa	municipality of Spain	settlement_at_the_point	3	timber_trades_journal urquhart_1910 lloyds_register_1889_90	90	0													urquhart1910:carril	Spain	548	14	Carril | Villagarcia
@@ -699,7 +699,7 @@ oep:port_ceserijen	Ceserijen	port									cliwoc_logbooks			44	1755	1755	1	Dutch
 oep:port_cess	Cess	port	5.3566	-9.4829	enslaved_org						enslaved_org								Q14367	11	1709	1749								Cess
 oep:port_cette	Cette	port	43.4044	3.6967	wikidata	Q191141	Sète	commune in Hérault, France	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:cette	France	121	8	Cette
 oep:port_ceuta	Ceuta	port	35.8867	-5.3000	wikidata	Q5823	Ceuta	Spanish autonomous city in northwestern Africa	name_and_within_40_km	5	urquhart_1910															urquhart1910:ceuta	Morocco	714		Ceuta
-oep:port_ceylon	Ceylon	port	6.9167	79.8333	wikidata	Q918153	British Ceylon	Sri Lankan British Crown colony	name_and_within_300_km	250	cliwoc_logbooks			1664	1753	1790	15	British Dutch												CEYLON
+oep:port_ceylon	Ceylon	large_island	6.9167	79.8333	wikidata	Q918153	British Ceylon	Sri Lankan British Crown colony	name_and_within_300_km	250	cliwoc_logbooks			1664	1753	1790	15	British Dutch												CEYLON
 oep:port_chagres	Chagres	port	9.2361	-80.0861	wikidata	Q2786644	Chagres District	district in Colón Province, Panama	name_and_within_40_km	12	urquhart_1910															urquhart1910:chagres	Panama (Republic of)	1086		Chagres
 oep:port_chalestown	Chalestown	port									cliwoc_logbooks			41	1775	1776	2	British												CHALESTOWN
 oep:port_chalkis	Chalkis	port	38.4625	23.5950	wikidata	Q200133	Chalkída	Greek city in Central Greece region	lloyds_name_and_flag_country		lloyds_register_1889_90																		2	Chalkis
@@ -739,7 +739,7 @@ oep:port_chiavari	Chiavari	port	44.3164	9.3237	wikidata	Q266941	Chiavari	Italian
 oep:port_chicago	Chicago	port	41.8819	-87.6278	wikidata	Q1297	Chicago	city and county seat of Cook County, and largest city in State of Illinois, United States of America	name_and_within_40_km	6	urquhart_1910 lloyds_register_1889_90															urquhart1910:chicago	The United States	992	1	Chicago
 oep:port_chicoutimi	Chicoutimi	port	48.4278	-71.0592	wikidata	Q952269	Chicoutimi	borough in Saguenay, Quebec, Canada, former city	name_and_within_40_km	3	timber_trades_journal urquhart_1910	28	0													urquhart1910:chicoutimi	Canada	866		Chicoutimi
 oep:port_chilatjap	Chilatjap	port	-7.7167	109.0170	wikidata	Q12478970	Cilacap	subdistrict in Cilacap Regency, Central Java, Indonesia	curated		cliwoc_logbooks			124	1846	1847	2	Dutch												CHILATJAP
-oep:port_chiloe	Chiloé	port									cliwoc_logbooks lloyds_register_1889_90			102	1770	1771	2	Spanish											1	CHILOÉ | Chiloe
+oep:port_chiloe	Chiloé	large_island									cliwoc_logbooks lloyds_register_1889_90			102	1770	1771	2	Spanish											1	CHILOÉ | Chiloe
 oep:port_chiltepec	Chiltepec	port	18.4311	-93.0850	wikidata	Q5694289	Chiltepec	village of Tabasco State, Mexico	name_and_within_40_km	24	urquhart_1910															urquhart1910:chiltepec	Mexico	933		Chiltepec
 oep:port_chimbote	Chimbote	port	-9.0745	-78.5936	wikidata	Q518431	Chimbote	city in Ancash, Peru	name_and_within_40_km	10	urquhart_1910															urquhart1910:chimbote	Peru	1295		Chimbote
 oep:port_chin_wang_tao	Chin-wang	port	39.9398	119.5881	wikidata	Q58560	Qinhuangdao	prefecture-level city in Hebei, China	similar_name_and_within_15_km	14	urquhart_1910															urquhart1910:chin_wang_tao	China	1338		Chin-Wang-Tao | Chin-wang
@@ -800,7 +800,7 @@ oep:port_concepcion_del_uruguay	Concepcion Del Uruguay	port	-32.4833	-58.2333	wi
 oep:port_congo_french_the	The	port									urquhart_1910															urquhart1910:congo_french	Congo Colony	784		CONGO | Congo (French), The | The
 oep:port_congo_north	Congo North	port	-3.1547	10.3800	enslaved_org						enslaved_org								Q10002	118	1675	1861								Congo North
 oep:port_congo_river	Congo River	port	-5.8946	12.9711	enslaved_org						enslaved_org								Q10003	226	1598	1862								Congo River
-oep:port_connecticutt	Connecticutt	port									cliwoc_logbooks			52	1755	1755	1	British												CONNECTICUTT
+oep:port_connecticutt	Connecticutt	country									cliwoc_logbooks			52	1755	1755	1	British												CONNECTICUTT
 oep:port_constantinople	Stambul	port	41.0100	28.9603	wikidata	Q406	Istanbul	largest city in Turkey	name_and_within_40_km	6	urquhart_1910 lloyds_register_1889_90															urquhart1910:constantinople	Turkey	671	168	Cnstntinpl. | Cnstntinple. | Cnstntnple. | Const'ntiple | Constanple. | Constant'pl. | Constantinople | Constantpl. | Consti'nople | Constnti'ple | Constntnopl | Constntnpl | Constntnple | Istambul | Stambul
 oep:port_constantza	Constantza	port	44.1767	28.6508	wikidata	Q79808	Constanța	capital of the county of Constanța, Romania	name_and_within_40_km	1	urquhart_1910															urquhart1910:constantza	Roumania	453		Constanta | Constantza
 oep:port_constitucion	Constitucion	port	-35.3333	-72.4167	wikidata	Q3862	Constitución	Chilean city and commune	name_and_within_40_km	20	urquhart_1910 lloyds_register_1889_90															urquhart1910:constitucion	Chile	1250	3	Constituci'n | Constitucion
@@ -824,7 +824,7 @@ oep:port_cork_western_approaches	Cork (Western Approaches)	port									cliwoc_l
 oep:port_cormantijn	Cormantijn	port									cliwoc_logbooks			59	1763	1763	1	Dutch												CORMANTIJN
 oep:port_cornwall_on	Cornwall ON	port	45.0275	-74.7400	wikidata	Q956690	Cornwall	city in Ontario, Canada	layer1_trade_place		canadian_trade_tables												204	1850	1866					Cornwall ON
 oep:port_coro	Coro	port	11.3950	-69.6816	wikidata	Q1134454	Coro	capital of Falcón State, Venezuela	name_and_within_40_km	13	urquhart_1910															urquhart1910:coro	Venezuela	1312		Coro
-oep:port_coromandel	Coromandel	port									cliwoc_logbooks			104	1753	1853	2	Dutch												COROMANDEL
+oep:port_coromandel	Coromandel	region									cliwoc_logbooks			104	1753	1853	2	Dutch												COROMANDEL
 oep:port_coronel	Coronel	port	-37.0167	-73.1333	wikidata	Q3873	Coronel	Chilean city	name_and_within_40_km	5	urquhart_1910 lloyds_register_1889_90															urquhart1910:coronel	Chile	1252	3	Coronel
 oep:port_corrientes	Corrientes	port	-27.4833	-58.8167	wikidata	Q44211	Corrientes	capital of the province of Corrientes, Argentina	name_and_within_40_km	11	urquhart_1910															urquhart1910:corrientes	Argentina	1204		Corrientes
 oep:port_coruna	Coruña	port	43.3711	-8.3961	wikidata	Q8757	A Coruña	city and municipality in the province of A Coruña, Galicia, Spain	name_and_within_40_km	4	cliwoc_logbooks urquhart_1910 lloyds_register_1889_90			31	1772	1772	1	Spanish								urquhart1910:corunna	Spain	552	15	CORUÑA | Corunna | Coruña | La Coruña
@@ -833,7 +833,7 @@ oep:port_cosire	Cosire	port	26.1333	34.1667	urquhart_1910						urquhart_1910				
 oep:port_cossack_port_walcott	Cossack (Port Walcott)	port	-20.6785	117.1873	wikidata	Q3695229	Cossack	ghost town in Western Australia	name_and_within_40_km	22	urquhart_1910															urquhart1910:cossack_walcott	Western Australia	1592		Cossack | Cossack (Port Walcott)
 oep:port_costa_da_mina	Costa da Mina	port									enslaved_org								Q14411	468	1721	1817								Costa da Mina
 oep:port_costa_de_africa_mainland_coast_around_s_tome_principe	Costa de Africa mainland coast around S Tome,Principe	port									enslaved_org								Q14433	6	1738	1775								Costa de Africa mainland coast around S Tome,Principe
-oep:port_costa_firme_de_la_america	Costa Firme De La América	port									cliwoc_logbooks			48	1815	1815	1	Spanish												COSTA FIRME DE LA AMÉRICA
+oep:port_costa_firme_de_la_america	Costa Firme De La América	region									cliwoc_logbooks			48	1815	1815	1	Spanish												COSTA FIRME DE LA AMÉRICA
 oep:port_costa_leste_occidental	Costa Leste Occidental	port									enslaved_org								Q14459	1										Costa Leste Occidental
 oep:port_costa_patagonica	Costa Patagónica	region	-41.8102	-68.9063	wikidata	Q1507	Patagonia	region located at the southern end of South America	curated		cliwoc_logbooks			111	1786	1786	1	Spanish												COSTA PATAGÓNICA
 oep:port_costrena	Costrena	port	45.3000	14.5000	wikidata	Q2296605	Kostrena	municipality and settlement in Primorje-Gorski Kotar County, Croatia	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Costrena
@@ -908,7 +908,7 @@ oep:port_dedeagh_or_dedeagatch	Dedéagatch	port	40.8500	25.8667	wikidata	Q190847
 oep:port_deer_isle	Deer Isle	port	44.2239	-68.6775	wikidata	Q3450616	Deer Isle	town in Hancock County, Maine, United States	lloyds_name_and_printed_region		lloyds_register_1889_90																		5	Deer Isle,Me.
 oep:port_delagoa	Delagoa	port									enslaved_org								Q14384	1	1766	1766								Delagoa
 oep:port_delagoa_bay	Delagoa Bay	port	-26.0000	32.7500	wikidata	Q1134899	Maputo Bay	bay	name_and_within_40_km	15	urquhart_1910															urquhart1910:delagoa_bay	East Africa (Portuguese)	737		Delagoa Bay
-oep:port_delaware	Delaware	port									cliwoc_logbooks			45	1759	1777	2	British												DELAWARE
+oep:port_delaware	Delaware	country									cliwoc_logbooks			45	1759	1777	2	British												DELAWARE
 oep:port_delaware_river	Delaware River	port	39.4203	-75.5197	enslaved_org						enslaved_org								Q14164	2										Delaware River
 oep:port_delfzyl	Delfzyl	port	53.3333	6.9167	wikidata	Q322986	Delfzijl	city in Eemsdelta, Netherlands	name_and_within_40_km	1	urquhart_1910 lloyds_register_1889_90															urquhart1910:delfzyl	Holland	300	11	Delfzijl | Delfzyl
 oep:port_delgada_bay	Delgada Bay	port							curated_no_link		cliwoc_logbooks			110	1809	1809	1	British												DELGADA BAY
@@ -927,9 +927,9 @@ oep:port_derby	Derby	port	52.9225	-1.4746	timber_trades_journal	Q43475	Derby	cit
 oep:port_derby_urquhart_1910_derby	Derby	port	-17.3111	123.6349	wikidata	Q1018373	Derby	town in Kimberley region of Western Australia	name_and_within_40_km	14	urquhart_1910															urquhart1910:derby	Western Australia	1593		Derby
 oep:port_derindji	Derinji	port	40.7506	29.8348	wikidata	Q32791998	Port of Derince	port in Kocaeli, Turkey	vector_search_and_within_20_km	10	urquhart_1910															urquhart1910:derindji	Turkey in Asia	1520		Derindji | Derinji
 oep:port_derna	Derna	port	32.7636	22.6361	wikidata	Q211866	Derna	city in Libya	name_and_within_40_km	5	urquhart_1910															urquhart1910:derna	Tripoli	723		Derna
-oep:port_desconocido	Desconocido	port							curated_no_link		cliwoc_logbooks			107	1776	1794	5	Spanish												DESCONOCIDO
+oep:port_desconocido	Desconocido	at_sea							curated_no_link		cliwoc_logbooks			107	1776	1794	5	Spanish												DESCONOCIDO
 oep:port_desconocido_creo_que_acapulco	Desconocido (Creo Que Acapulco)	port	16.8629	-99.8870	wikidata	Q81398	Acapulco de Juárez	municipal seat of Acapulco, State of Guerrero, Mexico	curated	2	cliwoc_logbooks			118	1790	1790	1	Spanish												DESCONOCIDO (CREO QUE ACAPULCO)
-oep:port_desconocido_mares_de_nicaragua	Desconocido (Mares De Nicaragua)	port									cliwoc_logbooks			31	1791	1791	1	Spanish												DESCONOCIDO (MARES DE NICARAGUA)
+oep:port_desconocido_mares_de_nicaragua	Desconocido (Mares De Nicaragua)	at_sea									cliwoc_logbooks			31	1791	1791	1	Spanish												DESCONOCIDO (MARES DE NICARAGUA)
 oep:port_deseada	Deseada	port									cliwoc_logbooks			92	1794	1800	2	British												DESEADA
 oep:port_desterro	Desterro	port	-27.5933	-48.5530	wikidata	Q132997	Florianópolis	municipality of Santa Catarina state, Brazil	lloyds_curated		lloyds_register_1889_90																		4	Desterro
 oep:port_devonport	Devonport	port	-41.1800	146.3503	wikidata	Q705705	Devonport	city in Tasmania, Australia	name_and_within_40_km	8	urquhart_1910															urquhart1910:devonport	Tasmania	1576		Devonport
@@ -995,11 +995,11 @@ oep:port_dundas_on	Dundas ON	port	43.2642	-79.9532	wikidata	Q620726	Dundas	forme
 oep:port_dundee	Dundee	port	56.4612	-2.9677	timber_trades_journal	Q123709	Dundee	city in Scotland, UK	name_and_within_40_km	0	timber_trades_journal lloyds_register_1889_90	2	1845																117	Dundee
 oep:port_dundee_qc	Dundee QC	port	45.0000	-74.5000	wikidata	Q29386618	Dundee	human settlement in Akwesasne 15, Quebec, Canada	layer1_trade_place		canadian_trade_tables												483	1850	1866					Dundee QC
 oep:port_dunedin	Dunedin	port	-45.8742	170.5036	wikidata	Q133073	Dunedin	city in New Zealand's South Island	name_and_within_40_km	1	urquhart_1910 lloyds_register_1889_90															urquhart1910:dunedin	New Zealand	1607	43	Dunedin | Dunedin,N.Z.
-oep:port_dungeness	Dungeness	port	50.9167	0.9667	wikidata	Q911577	Dungeness	headland in Kent	curated		cliwoc_logbooks			136	1760	1774	2	British												DUNGENESS
+oep:port_dungeness	Dungeness	landfall	50.9167	0.9667	wikidata	Q911577	Dungeness	headland in Kent	curated		cliwoc_logbooks			136	1760	1774	2	British												DUNGENESS
 oep:port_dunkerque	Dunkerque	port	51.0378	2.3764	wikidata	Q45797	Dunkirk	commune in Nord, France	name_and_within_40_km	2	enslaved_org lloyds_register_1889_90								Q14088	42	1713	1819							87	Dunkerque | Dunkirk
 oep:port_dunkirk	Dunkirk	port	51.0343	2.3768	timber_trades_journal	Q45797	Dunkirk	commune in Nord, France	name_and_within_40_km	0	timber_trades_journal urquhart_1910	44	0													urquhart1910:dunkirk	France	129		Dunkerque | Dunkirk
-oep:port_dunnose	Dunnose	port							curated_no_link		cliwoc_logbooks			108	1788	1788	1	British												DUNNOSE
-oep:port_dunnoze	Dunnoze	port									cliwoc_logbooks			59	1757	1758	2	British												DUNNOZE
+oep:port_dunnose	Dunnose	landfall							curated_no_link		cliwoc_logbooks			108	1788	1788	1	British												DUNNOSE
+oep:port_dunnoze	Dunnoze	landfall									cliwoc_logbooks			59	1757	1758	2	British												DUNNOZE
 oep:port_dunville_on	Dunville ON	port	42.9068	-79.6168	wikidata	Q5315628	Dunnville	unincorporated community in Ontario, Canada	layer1_trade_place		canadian_trade_tables												462	1850	1883					Dunville ON
 oep:port_durazzo	Durazzo	port	41.3083	19.4542	wikidata	Q3303198	Port of Durrës	largest sea port of Albania, on the Adriatic Sea near the Strait of Otranto	vector_search_and_within_20_km	4	urquhart_1910															urquhart1910:durazzo	Turkey	678		Durazzo
 oep:port_dusseldorf	Düsseldorf	port	51.2256	6.7767	wikidata	Q1718	Düsseldorf	capital city of the German federated state of North Rhine-Westphalia	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Düsseldorf
@@ -1052,7 +1052,7 @@ oep:port_enkhuizen	Enkhuizen	port	52.7000	5.2833	wikidata	Q9918	Enkhuizen	city a
 oep:port_enos	Enos	port	40.7242	26.0805	wikidata	Q14800358	Aenus	ancient city of Thrace in modern-day Turkey	similar_name_and_within_15_km	5	urquhart_1910 lloyds_register_1889_90															urquhart1910:enos	Turkey	679	4	Arnos | Enos
 oep:port_epe	Epe	port	6.4167	2.8833	enslaved_org						enslaved_org								Q14359	66	1737	1785								Epe
 oep:port_eppee	Eppee	port							curated_no_link		cliwoc_logbooks			110	1751	1752	2	Dutch												EPPEE
-oep:port_equator	Equator	port							curated_no_link		cliwoc_logbooks			143	1763	1794	3	British												EQUATOR
+oep:port_equator	Equator	at_sea							curated_no_link		cliwoc_logbooks			143	1763	1794	3	British												EQUATOR
 oep:port_eritrea	Eritrea	port									urquhart_1910															urquhart1910:eritrea	East Africa (Portuguese)	743		ERYTHREA | Eritrea
 oep:port_erqui	Erqui	port	48.6317	-2.4642	wikidata	Q868650	Erquy	commune in Côtes-d'Armor, France	vector_search_and_within_20_km	2	urquhart_1910															urquhart1910:erqui	France	134		Erqui
 oep:port_esbjerg	Esbjerg	port	55.4708	8.4514	wikidata	Q26234	Esbjerg	town in Denmark	name_and_within_40_km	2	urquhart_1910															urquhart1910:esbjerg	Denmark	63		Esbjerg
@@ -1068,8 +1068,8 @@ oep:port_essvik	Essvik	port									timber_trades_journal	11	0																	E
 oep:port_estepona	Estepona	port	36.4244	-5.1494	wikidata	Q492748	Estepona	municipality in the comarca of the Costa del Sol, Spain	name_and_within_40_km	6	urquhart_1910															urquhart1910:estepona	Spain	555		Estepona
 oep:port_estrecho_de_magallanes	Estrecho De Magallanes	sea_or_strait	-54.0000	-71.0000	wikidata	Q48365	Strait of Magellan	body of water in Chile connecting Atlantic and Pacific Oceans	curated		cliwoc_logbooks			460	1785	1789	4	Spanish												ESTRECHO DE MAGALLANES
 oep:port_estrecho_de_magellanes	Estrecho De Magellanes	sea_or_strait	-54.0000	-71.0000	wikidata	Q48365	Strait of Magellan	body of water in Chile connecting Atlantic and Pacific Oceans	curated		cliwoc_logbooks			219	1788	1789	2	Spanish												ESTRECHO DE MAGELLANES
-oep:port_estrecho_de_san_bernardino	Estrecho De San Bernardino	port									cliwoc_logbooks			98	1797	1798	2	Spanish												ESTRECHO DE SAN BERNARDINO
-oep:port_estrecho_san_bernardino	Estrecho San Bernardino	port									cliwoc_logbooks			37	1828	1829	2	Spanish												ESTRECHO SAN BERNARDINO
+oep:port_estrecho_de_san_bernardino	Estrecho De San Bernardino	sea_or_strait									cliwoc_logbooks			98	1797	1798	2	Spanish												ESTRECHO DE SAN BERNARDINO
+oep:port_estrecho_san_bernardino	Estrecho San Bernardino	sea_or_strait									cliwoc_logbooks			37	1828	1829	2	Spanish												ESTRECHO SAN BERNARDINO
 oep:port_etaples	Ètaples	port	50.5178	1.6406	wikidata	Q273522	Étaples	French commune in Pas-de-Calais, Hauts-de-France	name_and_within_40_km	2	urquhart_1910															urquhart1910:etaples	France	134		Ètaples
 oep:port_eten	Eten	port	-6.9109	-79.8632	wikidata	Q5405199	Eten District	district in Lambayeque, Peru	name_and_within_40_km	12	urquhart_1910															urquhart1910:eten	Peru	1295		Eten
 oep:port_eupatoria	Koslov	port	45.2000	33.3583	wikidata	Q33345	Yevpatoriya	city in Crimea, Ukraine	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:eupatoria	Russia	471	8	Eupatoria | Koslov
@@ -1117,7 +1117,7 @@ oep:port_ferro	Ferro	port									cliwoc_logbooks			60	1752	1752	1	British						
 oep:port_ferrol	Ferrol	port	43.4870	-8.2275	timber_trades_journal	Q485329	Ferrol	municipality of Galicia, Spain, in the La Coruña province	name_and_within_40_km	1	timber_trades_journal cliwoc_logbooks urquhart_1910	88	0	411	1768	1803	10	Dutch French Spanish								urquhart1910:ferrol	Spain	555		FERROL | FERROL? | Ferrol
 oep:port_figeholm	Figeholm	port	57.3713	16.5499	timber_trades_journal	Q2664011	Figeholm	urban area in Oskarshamn Municipality, Sweden	name_and_within_40_km	0	timber_trades_journal urquhart_1910 lloyds_register_1889_90	90	0													urquhart1910:figeholm	Sweden	607	3	Figeholm
 oep:port_figueira	Figueira	port	40.1508	-8.8618	wikidata	Q428459	Figueira da Foz	municipality in Portugal	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:figueira	Portugal	426	3	Figueira
-oep:port_filipinas	Filipinas	port	12.0000	123.0000	wikidata	Q928	Philippines	archipelagic country in Southeast Asia	curated		cliwoc_logbooks			110	1835	1836	2	Spanish												FILIPINAS
+oep:port_filipinas	Filipinas	country	12.0000	123.0000	wikidata	Q928	Philippines	archipelagic country in Southeast Asia	curated		cliwoc_logbooks			110	1835	1836	2	Spanish												FILIPINAS
 oep:port_finby	Finby	port	60.1139	22.9500	wikidata	Q1852674	Särkisalo	former municipality of Finland, now part of Salo	lloyds_name_and_flag_country		lloyds_register_1889_90																		4	Finby
 oep:port_finika	Phineka	port	36.3017	30.1455	wikidata	Q1012894	Finike	district and town in Antalya, Turkey	similar_name_and_within_15_km	3	urquhart_1910															urquhart1910:finika	Turkey in Asia	1521		Finika | Phineka
 oep:port_finnklippan	Finnklippan	port	65.4834	22.7499	timber_trades_journal						timber_trades_journal	43	0																	FINNKLIPPAN | Finnklippan
@@ -1125,14 +1125,14 @@ oep:port_finstrom	Finström	port	60.2292	19.9889	wikidata	Q51914	Finström	munic
 oep:port_fiskebackskil	Fiskebäckskil	port	58.2447	11.4595	wikidata	Q2572542	Fiskebäckskil	urban area in Lysekil Municipality, Sweden	lloyds_name_and_flag_country		lloyds_register_1889_90																		11	Fiskebäckskil
 oep:port_fiume	Fiume	port	45.3333	14.4333	wikidata	Q1647	Rijeka	city and settlement in Primorje-Gorski Kotar County, Croatia	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:fiume	Austria-Hungary	7	67	Fiume
 oep:port_fiumicino	Fiumicino	port	41.2667	12.2500	urquhart_1910						urquhart_1910															urquhart1910:fiumicino	Italy	333		Fiumicino
-oep:port_flat_point	Flat Point	port									cliwoc_logbooks			45	1751	1751	1	British												FLAT POINT
+oep:port_flat_point	Flat Point	landfall									cliwoc_logbooks			45	1751	1751	1	British												FLAT POINT
 oep:port_fleetwood	Fleetwood	port	53.9154	-3.0133	timber_trades_journal	Q1012507	Fleetwood	town in Lancashire, England, UK	name_and_within_40_km	1	timber_trades_journal lloyds_register_1889_90	0	598																25	Fleetwood
 oep:port_flekkefjord	Flekkefjord	port	58.2860	6.6640	timber_trades_journal	Q10496636	Flekkefjord	settlement in Flekkefjord Municipality, Norway	name_and_within_40_km	1	timber_trades_journal urquhart_1910 lloyds_register_1889_90	2	0													urquhart1910:flekkefiord	Norway	397	17	Flekkefiord | Flekkefjord
 oep:port_flensburg	Flensburg	port	54.7819	9.4367	wikidata	Q3798	Flensburg	town in Schleswig-Holstein, Germany	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:flensburg	Germany	221	39	Flensborg | Flensburg
 oep:port_flinders_bay	Flinders Bay	port	-34.3500	115.3333	wikidata	Q3746612	Flinders Bay	bay and former port in south west Western Australia	name_and_within_40_km	23	urquhart_1910															urquhart1910:flinders_bay	Western Australia	1593		Flinders Bay
-oep:port_flores	Flores	port	39.4667	-31.2167	wikidata	Q216752	Flores Island	island of the Azores	name_and_within_40_km	6	urquhart_1910															urquhart1910:flores	Portugal	444		Flores
+oep:port_flores	Flores	large_island	39.4667	-31.2167	wikidata	Q216752	Flores Island	island of the Azores	name_and_within_40_km	6	urquhart_1910															urquhart1910:flores	Portugal	444		Flores
 oep:port_florida	Florida	port	29.8944	-81.3147	enslaved_org						enslaved_org								Q14192	16	1717	1800								Florida
-oep:port_florida_keys	Florida Keys	port									cliwoc_logbooks			67	1759	1760	2	British												FLORIDA KEYS
+oep:port_florida_keys	Florida Keys	region									cliwoc_logbooks			67	1759	1760	2	British												FLORIDA KEYS
 oep:port_flushing	Vlissengen	port	51.4500	3.5833	wikidata	Q10084	Vlissingen	municipality in Zeeland, the Netherlands	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:flushing	Holland	302	9	Flushing | Vlissengen
 oep:port_fockey	Fockey	port									enslaved_org								Q14423	2	1792	1797								Fockey
 oep:port_foglo	Föglö	port	60.0306	20.3875	wikidata	Q179722	Föglö	municipality of Åland, Finland	lloyds_name_and_flag_country		lloyds_register_1889_90																		6	Föglö
@@ -1191,14 +1191,14 @@ oep:port_french_africa_goree_or_senegal	French Africa Goree or Senegal	port	15.3
 oep:port_friedrichstadt	Friedrichstadt	port	54.3770	9.0925	wikidata	Q21065	Friedrichstadt	town in the district of Nordfriesland, in Schleswig-Holstein, Germany	name_and_within_40_km	3	urquhart_1910															urquhart1910:friedrichstadt	Germany	222		Friederichstadt | Friedrichstadt
 oep:port_fritze	Fritzøe	port									timber_trades_journal	7	0																	Fritzøe
 oep:port_frontera	Frontera	port	18.5301	-92.6522	wikidata	Q2448297	Frontera	municipal seat of Centla, State of Tabasco, Mexico	name_and_within_40_km	6	timber_trades_journal urquhart_1910 lloyds_register_1889_90	6	0													urquhart1910:frontera	Mexico	933	3	Frontera
-oep:port_froward_point_england	Froward Point (England)	port									cliwoc_logbooks			20	1755	1756	2	British												FROWARD POINT (ENGLAND)
+oep:port_froward_point_england	Froward Point (England)	landfall									cliwoc_logbooks			20	1755	1756	2	British												FROWARD POINT (ENGLAND)
 oep:port_fruxillo	Fruxillo	port									cliwoc_logbooks			29	1827	1827	1	Dutch												FRUXILLO
 oep:port_fukuyama	Fukuyama	port	34.4859	133.3623	wikidata	Q661038	Fukuyama	city in Hiroshima Prefecture, Japan	lloyds_name_and_flag_country		lloyds_register_1889_90																		2	Fukuyama
 oep:port_funchal	Funchal	port	32.6500	-16.9167	wikidata	Q25444	Funchal	municipality in Madeira, Portugal	curated	4	cliwoc_logbooks urquhart_1910 lloyds_register_1889_90			446	1768	1841	12	British Dutch								urquhart1910:funchal	Madagascar	831	3	FUNCHAL | Funchal
 oep:port_funchal_road	Funchal Road	port							curated_no_link		cliwoc_logbooks			245	1756	1763	3	British												FUNCHAL ROAD
 oep:port_funchal_road_madeira	Funchal Road (Madeira)	port									cliwoc_logbooks			54	1754	1755	2	British												FUNCHAL ROAD (MADEIRA)
 oep:port_funchal_roads	Funchal Roads	port									cliwoc_logbooks			26	1758	1758	1	British												FUNCHAL ROADS
-oep:port_funchal_towards_azores_and_back	Funchal Towards Azores And Back	port									cliwoc_logbooks			59	1799	1799	1	British												FUNCHAL TOWARDS AZORES AND BACK
+oep:port_funchal_towards_azores_and_back	Funchal Towards Azores And Back	at_sea									cliwoc_logbooks			59	1799	1799	1	British												FUNCHAL TOWARDS AZORES AND BACK
 oep:port_fusan	Fusan	port	35.1039	129.0789	wikidata	Q626262	Pusan Newport International Terminal	port in Busan, South Korea	vector_search_and_within_20_km	9	urquhart_1910															urquhart1910:fusan	Korea	1494		Fusan
 oep:port_fushiki	Fushiki	port	36.7966	137.0619	wikidata	Q11381051	Fushiki	dissolved municipality in Imizu district, Toyama prefecture, Japan	name_and_within_40_km	1	urquhart_1910 lloyds_register_1889_90															urquhart1910:fushiki	Japan	1475	1	Fushigi | Fushiki
 oep:port_fyall	Fyall	port									cliwoc_logbooks			45	1763	1763	1	British												FYALL
@@ -1243,7 +1243,7 @@ oep:port_georgetown_grand_cayman	Georgetown (Grand Cayman)	port	19.2964	-81.3817
 oep:port_georgetown_lloyds_1889_q603389	Georgetown	port	33.3675	-79.2939	wikidata	Q603389	Georgetown	town in and county seat of Georgetown County, South Carolina, United States	lloyds_name_and_printed_region		lloyds_register_1889_90																		1	Georgetown,s.c.
 oep:port_georgetown_urquhart_1910_georgetown_2	Georgetown	port	6.8058	-58.1508	wikidata	Q10717	Georgetown	capital city of Guyana	name_and_within_40_km	13	urquhart_1910 lloyds_register_1889_90															urquhart1910:georgetown_2	Guiana (British)	1282	6	George Town | Georget'wn,Dem. | Georgetn,Dem. | Georgetown | Georgetown, Dem. | Georgetown, Demerara | Georgetown,Dem | Georgtn,Dm
 oep:port_georgeville_qc	Georgeville QC	port	45.0833	-72.0833	wikidata	Q63244614	Stanstead	township in Quebec, Canada	layer1_trade_place		canadian_trade_tables												106	1854	1863					Georgeville QC
-oep:port_georgia	Georgia	port	32.0833	-81.1000	enslaved_org						enslaved_org								Q14197	18	1754	1858								Georgia
+oep:port_georgia	Georgia	country	32.0833	-81.1000	enslaved_org						enslaved_org								Q14197	18	1754	1858								Georgia
 oep:port_geraldton	Geraldton	port	-28.7792	114.6144	wikidata	Q605267	Geraldton	city in Western Australia	name_and_within_40_km	14	urquhart_1910															urquhart1910:geraldton	Western Australia	1597		Geraldton
 oep:port_geta	Geta	port	60.3743	19.8458	wikidata	Q134675	Geta	municipality of Åland, Finland	lloyds_name_and_flag_country		lloyds_register_1889_90																		5	Geta
 oep:port_geversdorf	Geversdorf	port	53.8000	9.0833	wikidata	Q509318	Geversdorf	district of Cadenberge, Germany	name_and_within_40_km	7	urquhart_1910															urquhart1910:geversdorf	Germany	224		Geversdorf
@@ -1313,7 +1313,7 @@ oep:port_gravelines	Gravelines	port	50.9864	2.1275	wikidata	Q323399	Gravelines	c
 oep:port_gravesend	Gravesend	port	51.4429	0.3820	timber_trades_journal	Q676689	Gravesend	town in Kent, England	name_and_within_40_km	1	timber_trades_journal cliwoc_logbooks	1	48	3352	1752	1825	43	British												GRAVESEND | Gravesend
 oep:port_gravesend_uk	Gravesend Uk	port	51.4417	0.3686	wikidata	Q676689	Gravesend	town in Kent, England	curated	33	cliwoc_logbooks			205	1751	1752	2	British												GRAVESEND UK
 oep:port_gray_s_harbour	Gray's Harbour	port	46.9408	-124.0458	wikidata	Q1544076	Grays Harbor	estuary and bay of the Pacific Ocean in Grays Harbor County, Washington, United States of America	similar_name_and_within_15_km	7	urquhart_1910															urquhart1910:gray_s_harbour	The United States	999		Gray's Harbour
-oep:port_great_britain	Great Britain	port	51.5000	-0.1333	wikidata	Q161885	Kingdom of Great Britain	constitutional monarchy in Western Europe (1707–1800)	name_and_within_40_km	1	enslaved_org								Q14049	5	1739	1802								Great Britain
+oep:port_great_britain	Great Britain	country	51.5000	-0.1333	wikidata	Q161885	Kingdom of Great Britain	constitutional monarchy in Western Europe (1707–1800)	name_and_within_40_km	1	enslaved_org								Q14049	5	1739	1802								Great Britain
 oep:port_great_inagua	Great Inagua	port	21.0833	-73.3000	wikidata	Q3115958	Great Inagua	island in The Bahamas	name_and_within_40_km	21	urquhart_1910															urquhart1910:great_inagua	West Indies (British)	1092		Great Inagua
 oep:port_great_st_lawrence_harbour	Great St Lawrence Harbour	port									cliwoc_logbooks			25	1765	1765	1	British												GREAT ST LAWRENCE HARBOUR
 oep:port_great_yarmouth_lloyds_1889_q237253	Yarmouth	port	52.6078	1.7331	wikidata	Q237253	Great Yarmouth	town in Norfolk, England, UK	lloyds_curated		lloyds_register_1889_90																		18	Yarmouth
@@ -1347,17 +1347,17 @@ oep:port_guayaquil	Guayaquil	port	-2.1900	-79.8875	wikidata	Q43509	Guayaquil	cit
 oep:port_guaymas	Guaymas	port	27.9192	-110.8975	wikidata	Q985521	Heroica Guaymas	municipal seat of Guaymas, State of Sonora, Mexico	name_and_within_40_km	12	urquhart_1910 lloyds_register_1889_90															urquhart1910:guaymas	Mexico	934	1	Guaymas | Guymas
 oep:port_guelph_on	Guelph ON	port	43.5500	-80.2500	wikidata	Q504114	Guelph	city in Ontario, Canada	layer1_trade_place		canadian_trade_tables												236	1857	1866					Guelph ON
 oep:port_guernsey	Guernsey	port	49.4500	-2.5833	wikidata	Q25230	Guernsey	one of the British Crown Dependencies in the Channel Islands	name_and_within_40_km	4	cliwoc_logbooks enslaved_org lloyds_register_1889_90			77	1773	1786	2	British	Q14067	11	1741	1797							57	GUERNSEY | Guernsey
-oep:port_guiana	Guiana	port	5.9586	-55.6760	enslaved_org						cliwoc_logbooks enslaved_org			93	1759	1759	1	Dutch	Q14210	2	1773	1785								GUIANA | Guiana
+oep:port_guiana	Guiana	region	5.9586	-55.6760	enslaved_org						cliwoc_logbooks enslaved_org			93	1759	1759	1	Dutch	Q14210	2	1773	1785								GUIANA | Guiana
 oep:port_guinea	Guinea	country	10.0000	-11.0000	wikidata	Q1006	Guinea	sovereign state in West Africa	name_and_within_300_km	110	cliwoc_logbooks			1331	1750	1788	17	Dutch												GUINEA
 oep:port_guinee	Guinee	country	6.5968	1.2430	wikidata	Q207887	Guinea	traditional name for the coastal region of West Africa along the Gulf of Guinea, encompassing moist tropical forest and savanna zones bordering the Sahel to the north	curated		cliwoc_logbooks			298	1750	1838	4	Dutch												GUINEE
-oep:port_guinnee	Guinnee	port									cliwoc_logbooks			50	1778	1778	1	Dutch												GUINNEE
+oep:port_guinnee	Guinnee	region									cliwoc_logbooks			50	1778	1778	1	Dutch												GUINNEE
 oep:port_guinnee_kaap_axim	Guinnee (Kaap Axim)	port									cliwoc_logbooks			70	1779	1779	1	Dutch												GUINNEE (KAAP AXIM)
 oep:port_gujana	Gujana	region	4.3201	-56.0767	wikidata	Q650667	Guyanas	region in northeastern South America	curated		cliwoc_logbooks			150	1783	1785	3	Dutch												GUJANA
 oep:port_guldsmedvik	Guldsmedvik	port	66.3333	14.0000	urquhart_1910						urquhart_1910															urquhart1910:guldsmedvik	Norway	400		Guldsmedvik
-oep:port_gulf_of_aden	Gulf Of Aden	port									cliwoc_logbooks			96	1776	1799	3	British												GULF OF ADEN
+oep:port_gulf_of_aden	Gulf Of Aden	sea_or_strait									cliwoc_logbooks			96	1776	1799	3	British												GULF OF ADEN
 oep:port_gulf_of_guinea	Gulf Of Guinea	sea_or_strait	1.0000	4.0000	wikidata	Q41430	Gulf of Guinea	gulf on the west coast of Africa	curated	401	cliwoc_logbooks			1064	1751	1771	15	Dutch												GULF OF GUINEA
-oep:port_gulf_of_guinee	Gulf Of Guinee	port									cliwoc_logbooks			62	1787	1838	2	Dutch												GULF OF GUINEE
-oep:port_gulf_of_maine	Gulf Of Maine	port									cliwoc_logbooks			25	1761	1761	1	British												GULF OF MAINE
+oep:port_gulf_of_guinee	Gulf Of Guinee	sea_or_strait									cliwoc_logbooks			62	1787	1838	2	Dutch												GULF OF GUINEE
+oep:port_gulf_of_maine	Gulf Of Maine	sea_or_strait									cliwoc_logbooks			25	1761	1761	1	British												GULF OF MAINE
 oep:port_gulfport	Gulfport	port	30.3674	-89.0928	wikidata	Q490587	Gulfport	city in Mississippi, USA	name_and_within_40_km	1	urquhart_1910															urquhart1910:gulfport	The United States	1000		Gulfport
 oep:port_gustavia_st_barthelemy	Gustavia St Barthelemy	port	17.8986	-62.8492	wikidata	Q34112	Gustavia	main settlement and capital city of St. Barthélemy	name_and_within_40_km	5	enslaved_org urquhart_1910								Q10073	6	1792	1799				urquhart1910:gustavia_saint_barthelemy	West Indies (French)	1130		Gustavia | Gustavia (St. Barthélemy) | Gustavia St Barthelemy
 oep:port_guyane_francaise	Guyane francaise	port									enslaved_org								Q14289	1	1677	1677								Guyane francaise
@@ -1470,7 +1470,7 @@ oep:port_huanillo	Huanillo	port	-22.4167	-70.2000	urquhart_1910						urquhart_19
 oep:port_huasco	Huasco	port	-28.4500	-71.2167	wikidata	Q14422	Huasco	Chilean city and commune	name_and_within_40_km	28	urquhart_1910															urquhart1910:huasco	Chile	1254		Huasco
 oep:port_hudiksvall	Hudiksvall	port	61.7273	17.1057	timber_trades_journal	Q642964	Hudiksvall	urban area in Hudiksvall Municipality, Sweden	name_and_within_40_km	0	timber_trades_journal urquhart_1910 lloyds_register_1889_90	54	0													urquhart1910:hudiksvall	Sweden	619	2	HUDIKSVALL | Hudiksvall
 oep:port_hudikswall	Hudikswall	port	61.7261	17.1114	timber_trades_journal	Q642964	Hudiksvall	urban area in Hudiksvall Municipality, Sweden	settlement_at_the_point	0	timber_trades_journal	776	0																	HUDIKSWALL | Hudikswall
-oep:port_hudson_bay	Hudson Bay	port									cliwoc_logbooks			58	1760	1760	1	British												HUDSON BAY
+oep:port_hudson_bay	Hudson Bay	sea_or_strait									cliwoc_logbooks			58	1760	1760	1	British												HUDSON BAY
 oep:port_hudson_bay_churchill	Hudson Bay Churchill	port									cliwoc_logbooks			45	1765	1765	1	British												HUDSON BAY CHURCHILL
 oep:port_hudson_bay_moose	Hudson Bay Moose	port							curated_no_link		cliwoc_logbooks			221	1761	1764	4	British												HUDSON BAY MOOSE
 oep:port_huelva	Huelva	port	37.2500	-6.9500	wikidata	Q12246	Huelva	municipality and capital city of the Province of Huelva, Spain	name_and_within_40_km	4	urquhart_1910															urquhart1910:huelva	Spain	559		Huelva
@@ -1486,10 +1486,10 @@ oep:port_hyeres_road	Hyères Road	port	43.1189	6.1286	wikidata	Q192574	Hyères	c
 oep:port_i_del_cuervo	I. Del Cuervo	port									cliwoc_logbooks			20	1778	1778	1	Spanish												I. DEL CUERVO
 oep:port_i_santa_catalina	I. Santa Catalina	port									cliwoc_logbooks			99	1776	1777	2	Spanish												I. SANTA CATALINA
 oep:port_ibo	Ibo	port	-12.3397	40.6009	wikidata	Q1655945	Ibo	island in Mozambique	name_and_within_40_km	13	enslaved_org urquhart_1910								Q14465	4	1784	1797				urquhart1910:ibo	East Africa (Portuguese)	739		Ibo
-oep:port_iceland	Iceland	port									cliwoc_logbooks			76	1772	1786	2	Dutch French												ICELAND
+oep:port_iceland	Iceland	large_island									cliwoc_logbooks			76	1772	1786	2	Dutch French												ICELAND
 oep:port_ichabo_island	Ichabo Island	port	-26.2889	14.9365	wikidata	Q1656369	Ichaboe Island	island in Namibia	similar_name_and_within_15_km	2	urquhart_1910															urquhart1910:ichabo_island	Cape Colony	758		Ichabo Island
 oep:port_idefjord	Idefjord	port	59.0501	11.3984	timber_trades_journal						timber_trades_journal	1	0																	Idefjord
-oep:port_ierland	Ierland	port	53.3510	-7.9210	wikidata	Q22890	Ireland	island in the North Atlantic Ocean	curated		cliwoc_logbooks			144	1795	1795	1	British Dutch												IERLAND
+oep:port_ierland	Ierland	country	53.3510	-7.9210	wikidata	Q22890	Ireland	island in the North Atlantic Ocean	curated		cliwoc_logbooks			144	1795	1795	1	British Dutch												IERLAND
 oep:port_iggesund	Iggesund	port	61.6425	17.0749	timber_trades_journal	Q68971	Iggesund	urban area in Hudiksvall Municipality, Sweden	name_and_within_40_km	1	timber_trades_journal lloyds_register_1889_90	162	0																1	IGGESUND | Iggesund
 oep:port_ile_a_vache	Ile a Vache	port	18.0714	-73.6300	wikidata	Q292606	Île à Vache	island	name_and_within_40_km	2	enslaved_org								Q14296	1	1758	1758								Ile a Vache
 oep:port_ile_d_aix	Ile D'Aix	port	46.0150	-1.1750	wikidata	Q214568	Île-d'Aix	French commune in Charente-Maritime, New Aquitaine	name_and_within_300_km	45	cliwoc_logbooks			84	1753	1754	2	French												ILE D'AIX
@@ -1507,7 +1507,7 @@ oep:port_ilha_grande	Ilha Grande	port									enslaved_org								Q14348	10	1838
 oep:port_ilho_do_fayal	Ilho do Fayal	port	38.5667	-28.7000	enslaved_org						enslaved_org								Q14050	1										Ilho do Fayal
 oep:port_imbetibe	Imbetibe	port	-22.3833	-41.7500	urquhart_1910						urquhart_1910															urquhart1910:imbetibe	Brazil	1218		Imbetibe
 oep:port_imbituba	Imbituba	port	-28.2400	-48.6700	wikidata	Q986545	Imbituba	municipality of Santa Catarina state, Brazil	name_and_within_40_km	13	urquhart_1910															urquhart1910:imbituba	Brazil	1219		Imbituba
-oep:port_indische_zee	Indische Zee	port									cliwoc_logbooks			65	1819	1820	2	Dutch												INDISCHE ZEE
+oep:port_indische_zee	Indische Zee	sea_or_strait									cliwoc_logbooks			65	1819	1820	2	Dutch												INDISCHE ZEE
 oep:port_indramayoe	Indramayoe	port									urquhart_1910															urquhart1910:indramayoe	East Indian Archipelago	1375		Inderamayu | Indramayoe
 oep:port_inga	Ingå	port	60.0458	24.0056	wikidata	Q986331	Ingå	municipality in the region of Uusimaa in Finland	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Ingå
 oep:port_ingelee	Ingelee	port									cliwoc_logbooks			58	1750	1750	1	British												INGELEE
@@ -1538,7 +1538,7 @@ oep:port_isla_santa_catalina	Isla Santa Catalina	port									cliwoc_logbooks			
 oep:port_isla_santa_catalina_brasil	Isla Santa Catalina (Brasil)	port	-27.5517	-48.4789	wikidata	Q1191273	Santa Catarina Island	island in Brazil	curated		cliwoc_logbooks			250	1776	1778	3	Spanish												ISLA SANTA CATALINA (BRASIL)
 oep:port_isla_santa_catalina_brasil_y_vuelta	Isla Santa Catalina (Brasil) Y Vuelta	port									cliwoc_logbooks			46	1777	1777	1	Spanish												ISLA SANTA CATALINA (BRASIL) Y VUELTA
 oep:port_island_of_bourbon	Island Of Bourbon	port									cliwoc_logbooks			23	1753	1753	1	British												ISLAND OF BOURBON
-oep:port_islas_de_barlovento	Islas De Barlovento	port									cliwoc_logbooks			37	1792	1792	1	Spanish												ISLAS DE BARLOVENTO
+oep:port_islas_de_barlovento	Islas De Barlovento	region									cliwoc_logbooks			37	1792	1792	1	Spanish												ISLAS DE BARLOVENTO
 oep:port_islas_malvinas	Islas Malvinas	port									cliwoc_logbooks			23	1768	1768	1	Spanish												ISLAS MALVINAS
 oep:port_islay	Islay	port	-17.0198	-72.0161	wikidata	Q1779688	Islay Province	province of Arequipa Region, Peru	name_and_within_40_km	14	urquhart_1910															urquhart1910:islay	Peru	1296		Islay
 oep:port_isle_d_aix	Isle D'Aix	port	46.0128	-1.1725	wikidata	Q2061380	Aix Island	French island in Charente-Maritime, Nouvelle-Aquitaine	curated	276	cliwoc_logbooks			240	1753	1773	5	French												ISLE D'AIX | ISLE D´AIX
@@ -1554,7 +1554,7 @@ oep:port_itapemirim	Itapemirim	port	-21.0108	-40.8339	wikidata	Q1806710	Itapemir
 oep:port_ithaca	Ithaca	port	38.4167	20.6667	wikidata	Q187471	Ithaca	Greek island in the Ionian Sea	lloyds_name_and_flag_country		lloyds_register_1889_90																		20	Ithaca
 oep:port_itzehoe	Itzehoe	port	53.9250	9.5164	wikidata	Q16073	Itzehoe	town in Schleswig-Holstein, Germany	name_and_within_40_km	1	urquhart_1910 lloyds_register_1889_90															urquhart1910:itzehoe	Germany	238	1	Itzehoe
 oep:port_iviza_island	Iviza Island	port									urquhart_1910															urquhart1910:iviza_island	Spain	596		Ibiza Island | Iviza | Iviza Island
-oep:port_ivoorkust	Ivoorkust	port									cliwoc_logbooks			59	1764	1764	1	Dutch												IVOORKUST
+oep:port_ivoorkust	Ivoorkust	region									cliwoc_logbooks			59	1764	1764	1	Dutch												IVOORKUST
 oep:port_ivory_coast	Ivory Coast	port	5.1659	-4.8800	enslaved_org						enslaved_org								Q10022	15	1700	1751								Ivory Coast
 oep:port_izabal	Izabal	port	15.3500	-89.1833	urquhart_1910						urquhart_1910															urquhart1910:izabal	Guatemala	1076		Isabel | Izabal
 oep:port_jacksonville	Jacksonville	port	30.3750	-81.5590	timber_trades_journal	Q16568	Jacksonville	city in Duval County, and largest city in State of Florida, United States	name_and_within_40_km	11	timber_trades_journal urquhart_1910 lloyds_register_1889_90	3	0													urquhart1910:jacksonville_florida	The United States	1002	2	Jacksonville | Jacksonville (Florida) | Jacksonville,Fla | Jacksonville,Fla.
@@ -1569,7 +1569,7 @@ oep:port_jamaica_port_royal	Jamaica Port Royal	port									cliwoc_logbooks			25
 oep:port_james_fort	James Fort	port	13.3064	-16.3910	enslaved_org						enslaved_org								Q14301	5	1730	1761								James Fort
 oep:port_jarvis_islands	Jarvis Islands	port	-0.3721	-159.9970	wikidata	Q62218	Jarvis Island	coral island located in the South Pacific Ocean	name_without_port_word_and_within_15_km	10	urquhart_1910															urquhart1910:jarvis_islands	New Zealand	1631		Jarvis Islands
 oep:port_java	Java	large_island	-7.3117	109.4183	wikidata	Q3757	Java	island of Indonesia	name_and_within_300_km	67	cliwoc_logbooks			4192	1750	1852	30	British Dutch												JAVA
-oep:port_java_head	Java Head	port	-6.7542	105.2190	wikidata	Q7683424	Cape Layar	cape at the west of Java, at the entrance to the Sunda Strait	name_and_within_300_km	2	cliwoc_logbooks			5578	1750	1829	42	British												JAVA HEAD
+oep:port_java_head	Java Head	landfall	-6.7542	105.2190	wikidata	Q7683424	Cape Layar	cape at the west of Java, at the entrance to the Sunda Strait	name_and_within_300_km	2	cliwoc_logbooks			5578	1750	1829	42	British												JAVA HEAD
 oep:port_java_head_via_st_helena	Java Head Via St Helena	port							curated_no_link		cliwoc_logbooks			126	1815	1815	1	British												JAVA HEAD VIA ST HELENA
 oep:port_java_xmas_island	Java (Xmas Island)	port							curated_no_link		cliwoc_logbooks			115	1793	1793	1	British												JAVA (XMAS ISLAND)
 oep:port_javea	Javea	port	38.7892	0.1631	wikidata	Q851020	Xàbia	municipality in Spain	name_and_within_40_km	2	urquhart_1910															urquhart1910:javea	Spain	562		Javea
@@ -1716,9 +1716,9 @@ oep:port_kungsbacka	Kungsbacka	port	57.4875	12.0764	wikidata	Q28374	Kungsbacka	u
 oep:port_kuopio	Kuopio	port	62.8925	27.6783	wikidata	Q162279	Kuopio	city in the region of Northern Savonia in Finland	lloyds_name_and_flag_country		lloyds_register_1889_90																		2	Kuopio
 oep:port_kupang	Kupang	port	-10.1633	123.5778	wikidata	Q14155	Kupang	city in East Nusa Tenggara Province, Indonesia	name_and_within_40_km	10	urquhart_1910															urquhart1910:kupang	East Indian Archipelago	1375		Koepang | Koupang | Kupang
 oep:port_kushiro	Kushiro	port	42.9849	144.3817	wikidata	Q271917	Kushiro	city in Hokkaidō, Japan	name_and_within_40_km	2	urquhart_1910															urquhart1910:kushiro	Japan	1479		Kushiro
-oep:port_kust_van_afrika	Kust Van Afrika	port									cliwoc_logbooks			70	1791	1791	1	Dutch												KUST VAN AFRIKA
-oep:port_kust_van_guinea	Kust Van Guinea	port									cliwoc_logbooks			72	1854	1854	1	Dutch												KUST VAN GUINEA
-oep:port_kust_van_guinea_en_suriname	Kust Van Guinea En Suriname	port							curated_no_link		cliwoc_logbooks			183	1783	1785	3	Dutch												KUST VAN GUINEA EN SURINAME
+oep:port_kust_van_afrika	Kust Van Afrika	region									cliwoc_logbooks			70	1791	1791	1	Dutch												KUST VAN AFRIKA
+oep:port_kust_van_guinea	Kust Van Guinea	region									cliwoc_logbooks			72	1854	1854	1	Dutch												KUST VAN GUINEA
+oep:port_kust_van_guinea_en_suriname	Kust Van Guinea En Suriname	region							curated_no_link		cliwoc_logbooks			183	1783	1785	3	Dutch												KUST VAN GUINEA EN SURINAME
 oep:port_kylorn	Kylorn	port	63.5381	19.7619	wikidata	Q10551376	Kylören	settlement in Umeå Municipality,Sweden	similar_name_and_within_15_km	4	urquhart_1910															urquhart1910:kylorn	Sweden	625		Kyloom | Kylorn
 oep:port_kymi	Kymi	port	38.6343	24.1038	wikidata	Q1235455	Kými	town on the island of Euboea, Greece	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Kymi
 oep:port_kyrenia	Kyrenia	port	35.3403	33.3192	wikidata	Q206760	Kyrenia	place in Kyrenia District, Northern Cyprus	name_and_within_40_km	4	urquhart_1910															urquhart1910:kyrenia	Cyprus	46		Kyrenia
@@ -1736,7 +1736,7 @@ oep:port_la_ceiba	La Ceiba	port									urquhart_1910															urquhart1910
 oep:port_la_ciotat	La Ciotat	port	43.1761	5.6081	wikidata	Q231554	La Ciotat	commune in Bouches-du-Rhône, France	name_and_within_40_km	1	urquhart_1910															urquhart1910:la_ciotat	France	151		La Ciotat
 oep:port_la_concepcion_de_chile	La Concepción De Chile	port									cliwoc_logbooks			103	1769	1770	2	Spanish												LA CONCEPCIÓN DE CHILE
 oep:port_la_coruna	La Coruña	port	43.3711	-8.3961	wikidata	Q8757	A Coruña	city and municipality in the province of A Coruña, Galicia, Spain	name_and_within_40_km	1	cliwoc_logbooks enslaved_org			31144	1764	1799	36	Spanish	Q14051	3	1704	1721								LA CORUÑA | La Coruna
-oep:port_la_cote_de_chine	La Côte De Chine	port									cliwoc_logbooks			101	1786	1787	2	French												LA CÔTE DE CHINE
+oep:port_la_cote_de_chine	La Côte De Chine	region									cliwoc_logbooks			101	1786	1787	2	French												LA CÔTE DE CHINE
 oep:port_la_guadeloupe	La Guadeloupe	port	16.2500	-61.5000	wikidata	Q17012	Guadeloupe	overseas region and department of France, and archipelago in the Caribbean	name_and_within_300_km	78	cliwoc_logbooks			83	1765	1765	1	French												LA GUADELOUPE
 oep:port_la_guaijra	La Guaijra	port									cliwoc_logbooks			40	1847	1849	2	Dutch												LA GUAIJRA
 oep:port_la_guaira	La Guaira	port	10.6000	-66.9331	wikidata	Q873405	La Guaira	city in Vargas state, Venezuela	name_and_within_40_km	0	cliwoc_logbooks enslaved_org			28	1830	1830	1	Dutch	Q14324	29	1619	1787								LA GUAIRA | La Guaira
@@ -1794,7 +1794,7 @@ oep:port_le_havre	Le Havre	port	49.4944	0.1079	timber_trades_journal	Q42810	Le H
 oep:port_le_moule	Le Moule	port	16.3311	-61.3436	wikidata	Q845039	Le Moule	commune in Guadeloupe, France	name_and_within_40_km	1	urquhart_1910															urquhart1910:le_moule	West Indies (French)	1131		Le Moule
 oep:port_lebu	Lebu	port	-37.6103	-73.6561	wikidata	Q14488	Lebu	city in Chile	name_and_within_40_km	12	urquhart_1910															urquhart1910:lebu	Chile	1257		Lebu
 oep:port_leer	Leer	port	53.2308	7.4528	wikidata	Q15984	Leer	town in Lower Saxony, Germany	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:leer	Germany	243	17	Leer
-oep:port_leeward_islands	Leeward Islands	port									cliwoc_logbooks			21	1758	1759	2	British												LEEWARD ISLANDS
+oep:port_leeward_islands	Leeward Islands	region									cliwoc_logbooks			21	1758	1759	2	British												LEEWARD ISLANDS
 oep:port_legas	Legas	port									enslaved_org								Q14402	2	1791	1791								Legas
 oep:port_leicester	Leicester	port	52.6369	-1.1398	timber_trades_journal	Q83065	Leicester	city in Leicestershire, East Midlands, England	name_and_within_40_km	0	timber_trades_journal	0	4																	LEICESTER
 oep:port_leith	Leith	port	55.9766	-3.1661	timber_trades_journal	Q1018540	Leith	suburb of Edinburgh and former municipal burgh in Scotland	name_and_within_40_km	0	timber_trades_journal cliwoc_logbooks enslaved_org lloyds_register_1889_90	1	4531	75	1781	1781	1	British	Q14092	2	1764	1764							99	LEITH | Leith
@@ -1813,7 +1813,7 @@ oep:port_lerwich	Lerwich	port									cliwoc_logbooks			42	1793	1793	1	Dutch				
 oep:port_lerwick	Lerwick	port	60.1550	-1.1450	timber_trades_journal	Q213485	Lerwick	town and port on Shetland, and capital of the Shetland Islands, Scotland, UK	name_and_within_40_km	0	timber_trades_journal cliwoc_logbooks lloyds_register_1889_90	0	82	37	1846	1846	1	Dutch											3	LERWICK | Lerwick
 oep:port_les_sables	Les Sables	port	47.0628	-1.9823	enslaved_org						enslaved_org								Q14110	1	1824	1824								Les Sables
 oep:port_levanger	Levanger	port	63.7458	11.2999	wikidata	Q216430	Levanger Municipality	municipality in Trøndelag, Norway	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Levanger
-oep:port_levante_espanol	Levante Español	port									cliwoc_logbooks			35	1781	1781	1	Spanish												LEVANTE ESPAÑOL
+oep:port_levante_espanol	Levante Español	region									cliwoc_logbooks			35	1781	1781	1	Spanish												LEVANTE ESPAÑOL
 oep:port_levuka	Levuka	port	-17.6840	178.8401	wikidata	Q26692	Levuka	town in Fiji	name_and_within_40_km	10	urquhart_1910															urquhart1910:levuka	Polynesia (British Possessions)	1634		Levuka
 oep:port_libau	Libau	port	56.5500	23.0333	urquhart_1910						urquhart_1910 lloyds_register_1889_90															urquhart1910:libau	Russia	475	3	Libau
 oep:port_libelits	Libelits	port	62.5319	29.3847	wikidata	Q608803	Liperi	municipality in the region of North Karelia in Finland	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Libelits
@@ -1851,7 +1851,7 @@ oep:port_liverpool_river	Liverpool River	port									enslaved_org								Q14448
 oep:port_liverpool_urquhart_1910_liverpool	Liverpool	port	44.0400	-64.7200	wikidata	Q1866453	Liverpool	town in Nova Scotia, Canada	name_and_within_40_km	3	urquhart_1910 lloyds_register_1889_90															urquhart1910:liverpool	Canada	875	7	Liverpool | Liverpool,N.S.
 oep:port_livingston	Livingston	port	15.8300	-88.7500	wikidata	Q1192713	Livingston	municipality of Izabal Departament, Guatemala	name_and_within_40_km	13	urquhart_1910															urquhart1910:livingston	Guatemala	1076		Livingston
 oep:port_livorno	Livorno	port	43.5500	10.3167	wikidata	Q6761	Livorno	city in Tuscany, Central Italy	name_and_within_40_km	0	timber_trades_journal urquhart_1910 lloyds_register_1889_90	24	0													urquhart1910:leghorn	Italy	342	65	Leghorn | Livorno
-oep:port_lizard	Lizard	port	49.9661	-5.2019	wikidata	Q1808092	Lizard Point	headland in Cornwall, southernmost point on mainland Great Britain	curated		cliwoc_logbooks			428	1750	1793	12	British												LIZARD
+oep:port_lizard	Lizard	landfall	49.9661	-5.2019	wikidata	Q1808092	Lizard Point	headland in Cornwall, southernmost point on mainland Great Britain	curated		cliwoc_logbooks			428	1750	1793	12	British												LIZARD
 oep:port_ljusne	Ljusne	port	61.2076	17.1271	timber_trades_journal	Q145648	Ljusne	urban area in Söderhamn Municipality, Sweden	name_and_within_40_km	1	timber_trades_journal urquhart_1910 lloyds_register_1889_90	429	0													urquhart1910:ljusne	Sweden	626	2	LJUSNE | Liusne | Ljusne
 oep:port_llanelli	Llanelli	port	51.6809	-4.1602	timber_trades_journal	Q990125	Llanelli	town in Carmarthenshire, Wales	name_and_within_40_km	1	timber_trades_journal lloyds_register_1889_90	0	519																20	Llanelli | Llanelly
 oep:port_llico	Llico	port	-34.7652	-72.0781	wikidata	Q5977823	Llico		name_and_within_40_km	11	urquhart_1910															urquhart1910:llico	Chile	1257		Llico
@@ -1864,7 +1864,7 @@ oep:port_loctudy	Loctudy	port	47.8336	-4.1692	wikidata	Q383352	Loctudy	commune i
 oep:port_lodingen	Lödingen	port	68.4139	15.9950	wikidata	Q17582142	Lødingen	village in Lødingen municipality, Norway	name_and_within_40_km	2	urquhart_1910															urquhart1910:lodingen	Norway	407		Lödingen
 oep:port_lohals	Lohals	port									urquhart_1910															urquhart1910:lohals	Denmark	75		Lohals
 oep:port_lokken	Lökken	port	57.3706	9.7167	wikidata	Q1021910	Løkken	human settlement	name_and_within_40_km	2	urquhart_1910															urquhart1910:lokken	Denmark	75		Lökken
-oep:port_lombock	Lombock	port	-8.6312	116.3176	wikidata	Q7564	Lombok Island	island in West Nusa Tenggara Province, Indonesia	curated		cliwoc_logbooks			130	1797	1798	2	British												LOMBOCK
+oep:port_lombock	Lombock	large_island	-8.6312	116.3176	wikidata	Q7564	Lombok Island	island in West Nusa Tenggara Province, Indonesia	curated		cliwoc_logbooks			130	1797	1798	2	British												LOMBOCK
 oep:port_lombock_nr_bali	Lombock (Nr Bali)	port									cliwoc_logbooks			74	1794	1794	1	British												LOMBOCK (NR BALI)
 oep:port_londen	Londen	port	51.5072	-0.1275	wikidata	Q84	London	capital and largest city of England and the United Kingdom	curated		cliwoc_logbooks lloyds_register_1889_90			454	1847	1854	3	Dutch											1133	LONDEN | London
 oep:port_london	London	port	51.5074	-0.1278	timber_trades_journal	Q84	London	capital and largest city of England and the United Kingdom	name_and_within_40_km	0	timber_trades_journal cliwoc_logbooks enslaved_org	27	17792	1262	1764	1854	11	British Dutch	Q14094	2399	1645	1864								LONDON | London
@@ -1877,10 +1877,10 @@ oep:port_london_tilbury_docks	London (Tilbury Docks)	port									timber_trades_
 oep:port_londonderry	Londonderry	port	55.0114	-7.3004	timber_trades_journal	Q163584	Derry	city in Northern Ireland	name_and_within_40_km	3	timber_trades_journal lloyds_register_1889_90	1	208																7	Lond'nderry | Londnderry | Londonderry
 oep:port_londontowne	Londontowne	port	38.9361	-76.5542	wikidata	Q755886	Londontowne	unincorporated area in Anne Arundel County, Maryland, United States	name_and_within_40_km	0	enslaved_org								Q14136	4	1717	1759								Londontowne
 oep:port_long_bay_jamaica	Long Bay Jamaica	port									cliwoc_logbooks			60	1795	1795	1	British												LONG BAY JAMAICA
-oep:port_long_island	Long Island	port									cliwoc_logbooks			40	1780	1780	1	British												LONG ISLAND
+oep:port_long_island	Long Island	large_island									cliwoc_logbooks			40	1780	1780	1	British												LONG ISLAND
 oep:port_long_reach	Long Reach	port							curated_no_link		cliwoc_logbooks			344	1791	1805	2	British												LONG REACH
 oep:port_longone	Longone	port	42.7650	10.4024	wikidata	Q3748572	Forte Longone	fort in Porto Azzurro, Italy	vector_search_and_within_20_km	2	urquhart_1910															urquhart1910:longone	Italy	345		Longone
-oep:port_lops_head_ireland	Lops Head Ireland	port									cliwoc_logbooks			62	1756	1756	1	British												LOPS HEAD IRELAND
+oep:port_lops_head_ireland	Lops Head Ireland	landfall									cliwoc_logbooks			62	1756	1756	1	British												LOPS HEAD IRELAND
 oep:port_lorient	Lorient	port	47.7500	-3.3600	timber_trades_journal	Q71724	Lorient	commune in Morbihan, France	name_and_within_40_km	1	timber_trades_journal cliwoc_logbooks enslaved_org urquhart_1910 lloyds_register_1889_90	336	0	44	1783	1783	1	French	Q14089	122	1713	1790				urquhart1910:lorient	France	156	6	LORIENT | Lorient
 oep:port_lota	Lota	port	-37.0944	-73.1563	wikidata	Q16911	Lota	city in Chile	name_and_within_40_km	12	urquhart_1910 lloyds_register_1889_90															urquhart1910:lota	Chile	1257	4	Lota
 oep:port_louisbourg	Louisbourg	port	45.9199	-59.9728	wikidata	Q3263622	Louisbourg	unincorporated town in Nova Scotia, Canada	name_and_within_300_km	62	cliwoc_logbooks			912	1750	1768	10	British French												LOUISBOURG
@@ -2013,7 +2013,7 @@ oep:port_marigot_st_martin	Marigot (St. Martin)	port	18.0667	-63.0847	wikidata	Q
 oep:port_marin_port_of_pontevedra	Marin (Port of Pontevedra)	port	42.3928	-8.6989	wikidata	Q634078	Marín	municipality of Pontevedra, Spain	name_and_within_40_km	3	urquhart_1910															urquhart1910:marin_pontevedra	Spain	565		Marin | Marin (Port of Pontevedra)
 oep:port_mariupol	Mariupol	port	47.1306	37.5639	wikidata	Q37133	Mariupol	city and seaport in Donetsk Oblast, Ukraine	name_and_within_40_km	7	urquhart_1910															urquhart1910:mariupol	Russia	476		Mariupol
 oep:port_marmarice	Marmarice	port	36.8564	28.2711	wikidata	Q209908	Marmaris	district and town of Muğla Province, Turkey	similar_name_and_within_15_km	6	urquhart_1910															urquhart1910:marmarice	Turkey in Asia	1527		Marmarice
-oep:port_marquesas	Marquesas	port									cliwoc_logbooks			29	1774	1774	1	British												MARQUESAS
+oep:port_marquesas	Marquesas	region									cliwoc_logbooks			29	1774	1774	1	British												MARQUESAS
 oep:port_marsala	Marsala	port	37.7981	12.4342	wikidata	Q481514	Marsala	Italian comune in Sicily	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:marsala	Italy	349	2	Marsala
 oep:port_marseille	Marseille	port	43.2960	5.3700	timber_trades_journal	Q23482	Marseille	French commune	name_and_within_40_km	1	timber_trades_journal cliwoc_logbooks enslaved_org lloyds_register_1889_90	47	0	46	1780	1836	2	Dutch	Q14076	80	1728	1822							3	MARSEILLE | Marseille
 oep:port_marseilles	Marseilles	port	43.2969	5.3811	timber_trades_journal	Q23482	Marseille	French commune	settlement_at_the_point	0	timber_trades_journal cliwoc_logbooks urquhart_1910 lloyds_register_1889_90	100	0	72	1837	1837	1	French								urquhart1910:marseilles	France	157	195	MARSEILLES | Marseille | Marseilles
@@ -2060,8 +2060,8 @@ oep:port_mazulipatnam	Mazulipatnam	port									cliwoc_logbooks			30	1753	1753	1
 oep:port_mazzara	Mazzara	port	37.6167	12.5833	urquhart_1910						urquhart_1910															urquhart1910:mazzara	Italy	349		Mazighan | Mazzara
 oep:port_medemblik	Medemblik	port									cliwoc_logbooks			66	1825	1825	1	Dutch												MEDEMBLIK
 oep:port_medemblik_texel	Medemblik/Texel	port									cliwoc_logbooks			48	1817	1817	1	Dutch												MEDEMBLIK/TEXEL
-oep:port_mediteranee	Mediteranee	port									cliwoc_logbooks			65	1752	1752	1	French												MEDITERANEE
-oep:port_mediterranean	Mediterranean	port									cliwoc_logbooks			71	1788	1788	1	French												MEDITERRANEAN
+oep:port_mediteranee	Mediteranee	sea_or_strait									cliwoc_logbooks			65	1752	1752	1	French												MEDITERANEE
+oep:port_mediterranean	Mediterranean	sea_or_strait									cliwoc_logbooks			71	1788	1788	1	French												MEDITERRANEAN
 oep:port_meeden	Meeden	port	53.1389	6.9275	wikidata	Q534822	Meeden	village in Midden-Groningen, Netherlands	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Meeden
 oep:port_meeuwebaai	Meeuwebaai	port									cliwoc_logbooks			102	1816	1816	1	Dutch												MEEUWEBAAI
 oep:port_mehediah	Mehediah	port	35.5000	11.0833	urquhart_1910						urquhart_1910															urquhart1910:mehediah	Tunis	726		Mehediah
@@ -2085,7 +2085,7 @@ oep:port_mexillones	Mexillones del Sur	port									urquhart_1910															
 oep:port_mezen	Mezen	port	65.8500	44.2333	wikidata	Q158775	Mezen'	town in Russia	name_and_within_40_km	17	urquhart_1910															urquhart1910:mezen	Russia	477		Mezen
 oep:port_middelburg	Middelburg	port	51.4997	3.6136	wikidata	Q52101	Middelburg	capital city of Zeeland, the Netherlands	name_and_within_40_km	0	cliwoc_logbooks enslaved_org urquhart_1910 lloyds_register_1889_90			5623	1750	1848	41	Dutch	Q14123	47	1693	1790				urquhart1910:middelburg	Holland	307	4	MIDDELBURG | Middelburg
 oep:port_middelfart	Middelfart	port	55.5000	9.7500	wikidata	Q21140	Middelfart Municipality	municipality in Denmark	name_and_within_40_km	3	urquhart_1910															urquhart1910:middelfart	Denmark	75		Middelfart
-oep:port_middellandse_zee	Middellandse Zee	port									cliwoc_logbooks			54	1816	1844	2	Dutch												MIDDELLANDSE ZEE
+oep:port_middellandse_zee	Middellandse Zee	sea_or_strait									cliwoc_logbooks			54	1816	1844	2	Dutch												MIDDELLANDSE ZEE
 oep:port_middlesbrough	Middlesbrough	port	54.5742	-1.2350	timber_trades_journal	Q171866	Middlesbrough	town in North Yorkshire, north-east England	name_and_within_40_km	0	timber_trades_journal lloyds_register_1889_90	1	1222																58	Middlesbro | Middlesbro' | Middlesbrough
 oep:port_milazzo	Milazzo	port	38.2170	15.2370	wikidata	Q487929	Milazzo	Italian urban comune	name_and_within_40_km	3	urquhart_1910 lloyds_register_1889_90															urquhart1910:milazzo	Italy	351	2	Milazzo
 oep:port_milford_haven	Milford Haven	port	51.7143	-5.0427	timber_trades_journal	Q991055	Milford Haven	town and community in Pembrokeshire, Wales	name_and_within_40_km	0	timber_trades_journal cliwoc_logbooks enslaved_org lloyds_register_1889_90	2	113	53	1795	1795	1	British	Q14070	2	1704	1804							17	MILFORD HAVEN | Milford | Milford Haven
@@ -2225,8 +2225,8 @@ oep:port_navarino	Pylos	port	36.9139	21.6964	wikidata	Q7263152	Pylos	town in Mes
 oep:port_navassa	Navassa	port	18.4027	-75.0126	wikidata	Q25359	Navassa Island	island in the Caribbean	name_and_within_40_km	10	urquhart_1910															urquhart1910:navassa	Haiti	1163		Navassa
 oep:port_naxos_island	Naxos Island	port	37.0833	25.4667	wikidata	Q188527	Naxos Island	Greek island in the Aegean Sea	name_and_within_40_km	5	urquhart_1910															urquhart1910:naxos_island	Greece	283		Naxos Island
 oep:port_nazareth	Nazareth	port									cliwoc_logbooks			34	1753	1753	1	Dutch												NAZARETH
-oep:port_near_equator	Near Equator	port									cliwoc_logbooks			87	1794	1794	1	British												NEAR EQUATOR
-oep:port_near_madeira	Near Madeira	port									cliwoc_logbooks			30	1805	1805	1	British												NEAR MADEIRA
+oep:port_near_equator	Near Equator	at_sea									cliwoc_logbooks			87	1794	1794	1	British												NEAR EQUATOR
+oep:port_near_madeira	Near Madeira	at_sea									cliwoc_logbooks			30	1805	1805	1	British												NEAR MADEIRA
 oep:port_neder_calix	Nedir Calix	port	65.8491	23.1777	wikidata	Q83681	Kalix	urban area in Kalix Municipality, Sweden	vector_search_and_within_20_km	3	urquhart_1910															urquhart1910:neder_calix	Sweden	630		Neder Calix | Neder Kalix | Nedir Calix
 oep:port_nederkalix	Nederkalix	port	65.8542	23.1325	timber_trades_journal	Q117091	Kalix Municipality	municipality in Norrbotten County, Sweden	settlement_at_the_point	2	timber_trades_journal	399	0																	Nederkalix
 oep:port_nederland	Nederland	port	52.3167	5.5500	wikidata	Q55	Netherlands	one of the four autonomous countries of the Kingdom of the Netherlands; with territories in the Caribbean	name_and_within_300_km	51	cliwoc_logbooks			16792	1751	1855	62	Dutch												NEDERLAND
@@ -2306,8 +2306,8 @@ oep:port_noahiwa	Noahiwa	port	-8.8667	-140.1000	wikidata	Q21064	Nuku Hiva	island
 oep:port_noirmoutier	Noirmoutier	port	47.0014	-2.2433	wikidata	Q656458	Noirmoutier-en-l'Île	commune in Vendée, France	name_and_within_40_km	3	urquhart_1910															urquhart1910:noirmoutier	France	167		Noirmoutier
 oep:port_noka	Noka	port									cliwoc_logbooks			45	1792	1792	1	Spanish												NOKA
 oep:port_noki	Noqui	port									urquhart_1910															urquhart1910:noki	Congo Colony	783		Noki | Noqui
-oep:port_noord_amerika	Noord Amerika	port									cliwoc_logbooks			41	1846	1846	1	Dutch												NOORD AMERIKA
-oep:port_noordkust_java	Noordkust Java	port									cliwoc_logbooks			61	1837	1837	1	Dutch												NOORDKUST JAVA
+oep:port_noord_amerika	Noord Amerika	continent									cliwoc_logbooks			41	1846	1846	1	Dutch												NOORD AMERIKA
+oep:port_noordkust_java	Noordkust Java	region									cliwoc_logbooks			61	1837	1837	1	Dutch												NOORDKUST JAVA
 oep:port_noorwegen	Noorwegen	country	59.9333	10.6833	wikidata	Q20	Norway	country in Northern Europe	curated		cliwoc_logbooks			120	1795	1795	1	Dutch												NOORWEGEN
 oep:port_nordby	Nordby	port	55.4489	8.4057	wikidata	Q2533977	Nordby	town in Denmark	lloyds_curated		lloyds_register_1889_90																		16	Nordby,Fanø
 oep:port_norden	Norden	port	53.5967	7.2056	wikidata	Q492366	Norden	municipality in Aurich district, Lower Saxony, Germany	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:norden	Germany	250	1	Norden
@@ -2322,7 +2322,7 @@ oep:port_normanton	Normanton	port	-17.6760	141.0840	wikidata	Q1021888	Normanton	
 oep:port_norrkoping	Norrkoping	port	58.5882	16.1907	timber_trades_journal	Q25724	Norrköping	urban area in Norrköping Municipality, Sweden	name_and_within_40_km	3	timber_trades_journal urquhart_1910 lloyds_register_1889_90	284	0													urquhart1910:norrkoping	Sweden	631	8	NORRKOPING | Norrkoping | Norrköping
 oep:port_norrsundet	Norrsundet	port	60.9311	17.1461	timber_trades_journal	Q2280716	Norrsundet	urban area in Gävle Municipality, Sweden	name_and_within_40_km	1	timber_trades_journal	17	0																	Norrsundet
 oep:port_norrtelje	Norrtelje	port	59.7580	18.7050	wikidata	Q3588743	Norrtälje	urban area in Norrtälje Municipality, Sweden	similar_name_and_within_15_km	4	urquhart_1910 lloyds_register_1889_90															urquhart1910:norrtelje	Sweden	632	7	Norrtelje
-oep:port_norte_de_nueva_espana	Norte De Nueva España	port									cliwoc_logbooks			38	1773	1773	1	Spanish												NORTE DE NUEVA ESPAÑA
+oep:port_norte_de_nueva_espana	Norte De Nueva España	region									cliwoc_logbooks			38	1773	1773	1	Spanish												NORTE DE NUEVA ESPAÑA
 oep:port_north_carolina	North Carolina	port	35.8837	-75.6495	enslaved_org						enslaved_org								Q14172	8	1755	1773								North Carolina
 oep:port_north_haven	North Haven	port	44.1281	-68.8742	wikidata	Q259043	North Haven	town in Maine, USA	lloyds_name_and_printed_region		lloyds_register_1889_90																		1	NorthHaven,Me
 oep:port_north_kingston	North Kingston	port	41.5540	-71.4680	enslaved_org						enslaved_org								Q14144	1										North Kingston
@@ -2335,10 +2335,10 @@ oep:port_nossi_be	Nossi-Bé	port	-13.0000	48.6000	urquhart_1910						urquhart_19
 oep:port_noumea	Noumea	port	-22.2667	166.4500	wikidata	Q9733	Nouméa	capital city of the French special collectivity of New Caledonia	name_and_within_40_km	17	urquhart_1910 lloyds_register_1889_90															urquhart1910:noumea	Polynesia (British Possessions)	1639	1	Noumea
 oep:port_nouvelle_calledonie	Nouvelle Calledonië	port									cliwoc_logbooks			99	1793	1793	1	French												NOUVELLE CALLEDONIË
 oep:port_nouvelle_hollande	Nouvelle Hollande	continent	-26.0000	141.0000	wikidata	Q3960	Australian continent	continent in the Earth's Southern Hemisphere	curated		cliwoc_logbooks			116	1787	1788	2	French												NOUVELLE HOLLANDE
-oep:port_nouvelle_irlande	Nouvelle Irlande	port	-3.3300	152.0000	wikidata	Q215089	New Ireland	island of the Bismarck Archipelago in the Pacific Ocean	name_and_within_300_km	172	cliwoc_logbooks			101	1792	1792	1	French												NOUVELLE IRLANDE
+oep:port_nouvelle_irlande	Nouvelle Irlande	large_island	-3.3300	152.0000	wikidata	Q215089	New Ireland	island of the Bismarck Archipelago in the Pacific Ocean	name_and_within_300_km	172	cliwoc_logbooks			101	1792	1792	1	French												NOUVELLE IRLANDE
 oep:port_nova_goa_or_panjim	Nova Goa, Or Panjim	port									urquhart_1910															urquhart1910:nova_goa_or_panjim	India (Portuguese)	1466		New Goa | Nova Goa | Nova Goa, Or Panjim
 oep:port_nova_redonda	Nova Redonda	port	-11.2000	13.8333	enslaved_org						enslaved_org								Q10006	20	1797	1839								Nova Redonda
-oep:port_nova_scotia	Nova Scotia	port									cliwoc_logbooks			84	1777	1784	3	British												NOVA SCOTIA
+oep:port_nova_scotia	Nova Scotia	country									cliwoc_logbooks			84	1777	1784	3	British												NOVA SCOTIA
 oep:port_nova_zeelandia_wild_coast	Nova Zeelandia Wild Coast	port	5.9586	-55.6760	enslaved_org						enslaved_org								Q14196	1	1664	1664								Nova Zeelandia Wild Coast
 oep:port_novorossiisk	Novorossiisk	port	44.7167	37.7667	wikidata	Q15760	Novorossiysk	city in Krasnodar Krai, Russia	name_and_within_40_km	2	urquhart_1910															urquhart1910:novorossiisk	Russia	479		Novorossiisk
 oep:port_nrsness	Nœrsness	port	59.7600	10.5100	wikidata	Q1780698	Nærsnes	settlement in Asker Municipality, Norway	similar_name_and_within_15_km	7	urquhart_1910															urquhart1910:noersness	Norway	412		Nœrsness
@@ -2367,10 +2367,10 @@ oep:port_ocracoke	Ocracoke	port	35.1128	-75.9758	wikidata	Q954241	Ocracoke	censu
 oep:port_odense	Odense	port	55.4041	10.3839	timber_trades_journal	Q25331	Odense	main city of the island of Funen, Denmark	name_and_within_40_km	0	timber_trades_journal urquhart_1910 lloyds_register_1889_90	19	0													urquhart1910:odense	Denmark	78	15	Odense
 oep:port_odessa	Odessa	port	46.4758	30.7419	timber_trades_journal	Q1874	Odesa	city in southwestern Ukraine, administrative center of Odesa Oblast and Odesa Raion	name_and_within_40_km	1	timber_trades_journal enslaved_org urquhart_1910 lloyds_register_1889_90	187	0						Q14140	1						urquhart1910:odessa	Russia	481	72	ODESSA | Odessa
 oep:port_oere	Oere	port	5.7500	5.0800	enslaved_org						enslaved_org								Q9985	2	1810	1810								Oere
-oep:port_off_cadiz	Off Cadiz	port									cliwoc_logbooks			63	1805	1805	1	British												OFF CADIZ
-oep:port_off_newfoundland	Off Newfoundland	port									cliwoc_logbooks			37	1758	1782	3	British												OFF NEWFOUNDLAND
-oep:port_off_shore	Off Shore	port									cliwoc_logbooks			33	1795	1795	1	British												OFF SHORE
-oep:port_offshore_guyana	Offshore Guyana	port									cliwoc_logbooks			49	1801	1801	1	British												OFFSHORE GUYANA
+oep:port_off_cadiz	Off Cadiz	at_sea									cliwoc_logbooks			63	1805	1805	1	British												OFF CADIZ
+oep:port_off_newfoundland	Off Newfoundland	at_sea									cliwoc_logbooks			37	1758	1782	3	British												OFF NEWFOUNDLAND
+oep:port_off_shore	Off Shore	at_sea									cliwoc_logbooks			33	1795	1795	1	British												OFF SHORE
+oep:port_offshore_guyana	Offshore Guyana	at_sea									cliwoc_logbooks			49	1801	1801	1	British												OFFSHORE GUYANA
 oep:port_okinawa	Okinawa	port	26.3343	127.8057	wikidata	Q328615	Okinawa	city in Okinawa Prefecture, Japan	lloyds_name_and_flag_country		lloyds_register_1889_90																		2	Okinawa
 oep:port_old_calabar	Old Calabar	port	4.9580	8.3220	timber_trades_journal	Q844091	Calabar	city in Nigeria	name_and_within_40_km	1	timber_trades_journal	38	0																	Old Calabar
 oep:port_old_harbour	Old Harbour	port	17.9333	-77.1167	wikidata	Q771267	Old Harbour	city in Jamaica	name_and_within_40_km	11	urquhart_1910															urquhart1910:old_harbour	West Indies (British)	1103		Old Harbour
@@ -2396,7 +2396,7 @@ oep:port_orebich	Orebich	port	42.9744	17.1786	wikidata	Q994320	Orebić	municipal
 oep:port_oregrund	Oregrund	port	60.3304	18.4456	wikidata	Q297790	Öregrund	urban area in Östhammar Municipality, Sweden	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:oregrund	Sweden	633	4	Oregrund | Öregrund
 oep:port_orinoko	Orinoko	port	8.8634	-60.5400	enslaved_org						enslaved_org								Q14312	1	1801	1801								Orinoko
 oep:port_oristano	Oristano	port	39.9058	8.5916	wikidata	Q13652	Oristano	Italian comune	name_and_within_40_km	2	urquhart_1910															urquhart1910:oristano	Italy	354		Oristano
-oep:port_orkneys	Orkneys	port									cliwoc_logbooks			31	1782	1782	1	British												ORKNEYS
+oep:port_orkneys	Orkneys	region									cliwoc_logbooks			31	1782	1782	1	British												ORKNEYS
 oep:port_orland	Orland	port	44.5703	-68.7358	wikidata	Q3447949	Orland	human settlement in Hancock County, Maine, United States of America	lloyds_name_and_printed_region		lloyds_register_1889_90																		1	Orland,Me.
 oep:port_ornskjoldsvik	Ornskjoldsvik	port	63.2893	18.7203	timber_trades_journal	Q298003	Örnsköldsvik Municipality	municipality in Västernorrland County, Sweden	settlement_at_the_point	1	timber_trades_journal	216	0																	Ornskjoldsvik
 oep:port_ornskoldsvik	Ornskoldsvik	port	63.2655	18.6762	wikidata	Q28327	Örnsköldsvik	urban area in Örnsköldsvik Municipality, Sweden	name_and_within_40_km	6	urquhart_1910															urquhart1910:ornskoldsvik	Sweden	634		Ornskoldsvik
@@ -2424,8 +2424,8 @@ oep:port_oxford_enslaved_org_q14170	Oxford	port	38.7000	-76.2000	enslaved_org			
 oep:port_oyapock	Oyapock	port	3.9000	-51.8000	enslaved_org						enslaved_org								Q14288	1	1776	1776								Oyapock
 oep:port_pabellon_de_pica	Pabellon De Pica	port	-20.9167	-70.1333	wikidata	Q22461977	Pabellón de Pica	1.5  km south of Chanabaya village, Iquique Province	name_and_within_40_km	0	urquhart_1910															urquhart1910:pabellon_de_pica	Chile	1258		Pabellon De Pica
 oep:port_pacasmayo	Pacasmayo	port	-7.4003	-79.5700	wikidata	Q1279608	Pacasmayo	city	name_and_within_40_km	13	urquhart_1910															urquhart1910:pacasmayo	Peru	1299		Pacasmayo
-oep:port_pacifico	Pacífico	port									cliwoc_logbooks			85	1827	1829	3	Spanish												PACÍFICO
-oep:port_pacifico_mar_del_sur	Pacífico(Mar Del Sur)	port									cliwoc_logbooks			77	1764	1765	2	Spanish												PACÍFICO(MAR DEL SUR)
+oep:port_pacifico	Pacífico	sea_or_strait									cliwoc_logbooks			85	1827	1829	3	Spanish												PACÍFICO
+oep:port_pacifico_mar_del_sur	Pacífico(Mar Del Sur)	sea_or_strait									cliwoc_logbooks			77	1764	1765	2	Spanish												PACÍFICO(MAR DEL SUR)
 oep:port_pacocha	Pacocha	port									cliwoc_logbooks			25	1800	1800	1	Spanish												PACOCHA
 oep:port_padang	Padang	port	-0.9556	100.3606	wikidata	Q7253	Padang	city in West Sumatra Province, Indonesia	name_and_within_40_km	1	cliwoc_logbooks urquhart_1910			1457	1833	1854	14	Dutch								urquhart1910:padang	East Indian Archipelago	1377		PADANG | Padang
 oep:port_padstow	Padstow	port	50.5421	-4.9390	timber_trades_journal	Q943931	Padstow	town and civil parish in Cornwall, England, UK	name_and_within_40_km	0	timber_trades_journal lloyds_register_1889_90	0	18																23	PADSTOW | Padstow
@@ -2703,7 +2703,7 @@ oep:port_porto_praya	Porto Praya	port	14.9177	-23.5092	wikidata	Q3751	Praia	capi
 oep:port_porto_re	Porto Rè	port	45.2741	14.5683	wikidata	Q396555	Kraljevica	town and settlement in Primorje-Gorski Kotar County, Croatia	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Porto Rè
 oep:port_porto_re_and_buccari	Porto Ré And Buccari	port	45.3167	14.5333	wikidata	Q740324	Bakar	town and settlement in Primorje-Gorski Kotar County, Croatia	name_and_within_40_km	5	urquhart_1910 lloyds_register_1889_90															urquhart1910:porto_re_buccari	Austria-Hungary	10	18	Buccari | Porto Ré And Buccari
 oep:port_porto_recanati	Porto Recanati	port	43.4299	13.6649	wikidata	Q83355	Porto Recanati	Italian comune	name_and_within_40_km	9	urquhart_1910															urquhart1910:porto_recanati	Italy	358		Porto Recanati
-oep:port_porto_rico	Porto Rico	port									cliwoc_logbooks			27	1823	1823	1	Dutch												PORTO RICO
+oep:port_porto_rico	Porto Rico	large_island									cliwoc_logbooks			27	1823	1823	1	Dutch												PORTO RICO
 oep:port_porto_san_stefano	Santo Stefano	port	42.4353	11.1175	wikidata	Q1431610	Porto Santo Stefano	village in Tuscany, Italy	similar_name_and_within_15_km	3	urquhart_1910															urquhart1910:porto_san_stefano	Italy	358		Porto San Stefano | Santo Stefano
 oep:port_porto_seguro	Porto Seguro	port									enslaved_org								Q14311	1										Porto Seguro
 oep:port_porto_seguro_urquhart_1910_porto_seguro	Porto Seguro	port	6.2000	-1.5000	urquhart_1910						urquhart_1910															urquhart1910:porto_seguro	Togoland	815		Porto Seguro
@@ -2722,7 +2722,7 @@ oep:port_portsmouth_virginia	Portsmouth (Virginia)	port	36.8354	-76.2983	wikidat
 oep:port_portudal	Portudal	port	14.4383	-17.0125	enslaved_org						enslaved_org								Q14343	7	1659	1775								Portudal
 oep:port_portugal	Portugal	country	38.7000	-9.1833	wikidata	Q45	Portugal	country in Southwestern Europe	name_and_within_40_km	5	cliwoc_logbooks enslaved_org			93	1845	1845	1	Dutch	Q14047	5	1599	1599								PORTUGAL | Portugal
 oep:port_portugalete_and_bilbao	Portugalete And Bilbao	port	43.2631	-2.9350	wikidata	Q8692	Bilbao	municipality and city in Spain	name_and_within_40_km	14	urquhart_1910															urquhart1910:portugalete_bilbao	Spain	571		Portugalete | Portugalete And Bilbao
-oep:port_portuguese_guinea	Portuguese Guinea	port	12.2479	-15.8011	enslaved_org						enslaved_org								Q14353	122	1587	1636								Portuguese Guinea
+oep:port_portuguese_guinea	Portuguese Guinea	country	12.2479	-15.8011	enslaved_org						enslaved_org								Q14353	122	1587	1636								Portuguese Guinea
 oep:port_poti	Poti	port	42.1500	41.6667	wikidata	Q185345	Poti	city in Georgia	name_and_within_40_km	4	urquhart_1910 lloyds_register_1889_90															urquhart1910:poti	Russia	487	1	Poti
 oep:port_potomac_river	Potomac river	port	37.9187	-76.2700	enslaved_org						enslaved_org								Q14177	1	1759	1759								Potomac river
 oep:port_potton_qc	Potton QC	port	45.0833	-72.5833	wikidata	Q63244485	Potton	township in Quebec, Canada	layer1_trade_place		canadian_trade_tables												49	1853	1866					Potton QC
@@ -2786,7 +2786,7 @@ oep:port_puerto_paita	Puerto Paita	port									cliwoc_logbooks			37	1783	1783	1
 oep:port_puerto_plata	Puerto Plata	port									timber_trades_journal	10	0																	Puerto Plata
 oep:port_puerto_ponce	Puerto Ponce	port	18.0108	-66.6136	wikidata	Q864024	Ponce	city and municipality in the southern part of Puerto Rico	name_without_port_word_and_within_15_km	3	urquhart_1910															urquhart1910:puerto_ponce	Porto Rico	1170		Puerto Ponce
 oep:port_puerto_reservado	Puerto Reservado	port							curated_no_link		cliwoc_logbooks			133	1776	1777	2	Spanish												PUERTO RESERVADO
-oep:port_puerto_rico	Puerto Rico	port	18.2500	-66.5000	wikidata	Q1183	Puerto Rico	unincorporated territory of the United States of America	name_and_within_300_km	47	cliwoc_logbooks enslaved_org			363	1793	1794	2	Spanish	Q10064	73	1596	1845								PUERTO RICO | Puerto Rico
+oep:port_puerto_rico	Puerto Rico	large_island	18.2500	-66.5000	wikidata	Q1183	Puerto Rico	unincorporated territory of the United States of America	name_and_within_300_km	47	cliwoc_logbooks enslaved_org			363	1793	1794	2	Spanish	Q10064	73	1596	1845								PUERTO RICO | Puerto Rico
 oep:port_pugwash	Pugwash	port	45.8507	-63.6600	timber_trades_journal	Q374857	Pugwash	town in Nova Scotia, Canada	name_and_within_40_km	0	timber_trades_journal urquhart_1910 lloyds_register_1889_90	141	0													urquhart1910:pugwash	Canada	891	2	Pugwash | Pugwash,N.S.
 oep:port_pulicat	Pulicat	port	13.4167	80.3167	wikidata	Q2117793	Pulicat	town in Tamil Nadu, India	name_and_within_40_km	11	urquhart_1910															urquhart1910:pulicat	India	1460		Pulicat
 oep:port_pulo_pinang	Pulo Pinang	port									cliwoc_logbooks			28	1795	1795	1	British												PULO PINANG
@@ -2876,7 +2876,7 @@ oep:port_rio_de_janeiro_brasil	Río De Janeiro (Brasil)	port									cliwoc_logb
 oep:port_rio_de_janeiro_sao_paulo_santa_catarina	Rio de Janeiro, Sao Paulo, Santa Catarina	port									enslaved_org								Q14338	41	1849	1849								Rio de Janeiro, Sao Paulo, Santa Catarina
 oep:port_rio_de_janero	Rio De Janero	port									cliwoc_logbooks			31	1764	1764	1	British												RIO DE JANERO
 oep:port_rio_de_la_hacha	Rio de la Hacha	port	11.5442	-72.9069	wikidata	Q826566	Riohacha	capital of the Colombian department of La Guajira	name_and_within_40_km	0	enslaved_org lloyds_register_1889_90								Q14334	16	1595	1661							1	Rio Hacha | Rio de la Hacha
-oep:port_rio_de_la_plata	Rio De La Plata	port	-34.8831	-56.7136	wikidata	Q35827	Río de la Plata	estuary formed by the confluence of the Uruguay River and the Paraná River on the border between Argentina and Uruguay	name_and_within_300_km	177	cliwoc_logbooks enslaved_org			306	1774	1845	6	British Dutch Spanish	Q14307	2										RIO DE LA PLATA | Rio de la Plata
+oep:port_rio_de_la_plata	Rio De La Plata	sea_or_strait	-34.8831	-56.7136	wikidata	Q35827	Río de la Plata	estuary formed by the confluence of the Uruguay River and the Paraná River on the border between Argentina and Uruguay	name_and_within_300_km	177	cliwoc_logbooks enslaved_org			306	1774	1845	6	British Dutch Spanish	Q14307	2										RIO DE LA PLATA | Rio de la Plata
 oep:port_rio_del_rey	Rio Del Rey	port	4.5167	8.7500	wikidata	Q18210894	Rio del Rey	watercourse in Cameroon	name_and_within_40_km	39	urquhart_1910															urquhart1910:rio_del_rey	Kamerun Protectorate	801		Rio Del Rey
 oep:port_rio_demerary	Rio Demerary	port	6.8113	-58.1722	wikidata	Q1185369	Demerara River	river in Guyana	curated		cliwoc_logbooks			116	1786	1787	2	Dutch												RIO DEMERARY
 oep:port_rio_demmerary	Rio Demmerary	port									cliwoc_logbooks			73	1779	1779	1	Dutch												RIO DEMMERARY
@@ -2905,7 +2905,7 @@ oep:port_river_del_rey	River del Rey	port	4.7333	8.6500	enslaved_org						enslav
 oep:port_river_gambia	River Gambia	port									cliwoc_logbooks			45	1752	1752	1	British												RIVER GAMBIA
 oep:port_river_kissey	River Kissey	port	8.5001	-13.1204	enslaved_org						enslaved_org								Q14370	2	1768	1770								River Kissey
 oep:port_river_of_st_lawrence	River Of St Lawrence	port									cliwoc_logbooks			20	1777	1777	1	British												RIVER OF ST LAWRENCE
-oep:port_river_plate	River Plate	port	-34.8831	-56.7136	wikidata	Q35827	Río de la Plata	estuary formed by the confluence of the Uruguay River and the Paraná River on the border between Argentina and Uruguay	curated		cliwoc_logbooks			370	1781	1808	7	British												RIVER PLATE
+oep:port_river_plate	River Plate	sea_or_strait	-34.8831	-56.7136	wikidata	Q35827	Río de la Plata	estuary formed by the confluence of the Uruguay River and the Paraná River on the border between Argentina and Uruguay	curated		cliwoc_logbooks			370	1781	1808	7	British												RIVER PLATE
 oep:port_river_serralione	River Serralione	port									cliwoc_logbooks			21	1752	1752	1	British												RIVER SERRALIONE
 oep:port_river_shannon	River Shannon	port									cliwoc_logbooks			105	1799	1799	1	British												RIVER SHANNON
 oep:port_rivier_kommewijne	Rivier Kommewijne	port									cliwoc_logbooks			43	1820	1820	1	Dutch												RIVIER KOMMEWIJNE
@@ -3127,7 +3127,7 @@ oep:port_scotland	Scotland	country	56.7804	-4.0100	enslaved_org						enslaved_or
 oep:port_scutari	Scutari	port	42.0681	19.5121	wikidata	Q131638	Shkodër	city in northwestern Albania	name_and_within_40_km	4	urquhart_1910 lloyds_register_1889_90															urquhart1910:scutari	Turkey	682	2	Iskudar | Scutari
 oep:port_seabeck	Seabeck	port	47.6394	-122.8290	wikidata	Q5404291	Seabeck	Ghost town in Kitsap County, Washington, USA	lloyds_name_and_printed_region		lloyds_register_1889_90																		1	Seabeck,Wash.
 oep:port_seaford	Seaford	port	38.6447	-75.6161	wikidata	Q755663	Seaford	city in Delaware, United States	lloyds_name_and_printed_region		lloyds_register_1889_90																		1	Seaford,Del.
-oep:port_searching_for_an_island	Searching For An Island	port									cliwoc_logbooks			45	1751	1751	1	British												SEARCHING FOR AN ISLAND
+oep:port_searching_for_an_island	Searching For An Island	at_sea									cliwoc_logbooks			45	1751	1751	1	British												SEARCHING FOR AN ISLAND
 oep:port_searsport	Searsport	port	44.4584	-68.9242	wikidata	Q3242161	Searsport	town in Maine, United States	lloyds_name_and_flag_country		lloyds_register_1889_90																		19	Searsport | Searsport,Me.
 oep:port_seattle	Seattle	port	47.6050	-122.3300	wikidata	Q5083	Seattle	city in and county seat of King County, State of Washington, United States	name_and_within_40_km	20	urquhart_1910															urquhart1910:seattle	The United States	1061		Seattle
 oep:port_sebastopol	Sebastopol	port	44.6050	33.5225	wikidata	Q7525	Sevastopol	port city in Crimea, disputed between Ukraine and Russia	lloyds_name_and_flag_country		lloyds_register_1889_90																		4	Sebastopol
@@ -3255,7 +3255,7 @@ oep:port_spectacle_island_boston	Spectacle Island (Boston)	port									cliwoc_l
 oep:port_spezia	Spezia	port	44.1080	9.8289	wikidata	Q8611	La Spezia	Italian comune	name_and_within_40_km	4	urquhart_1910 lloyds_register_1889_90															urquhart1910:spezia	Italy	365	69	La Spezia | Spezia
 oep:port_spithead	Spithead	port	50.7514	-1.1367	wikidata	Q1783560	Spithead	strait in England, UK, to the northeast of the Isle of Wight	name_and_within_300_km	25	cliwoc_logbooks			16866	1750	1825	67	British Dutch												SPITHEAD
 oep:port_spithead_via_fyal	Spithead (Via Fyal)	port									cliwoc_logbooks			66	1800	1800	1	British												SPITHEAD (VIA FYAL)
-oep:port_spitsbergen	Spitsbergen	port	78.7500	16.0000	wikidata	Q21162	Spitsbergen	largest island of the Svalbard archipelago in northern Norway	curated	2075	cliwoc_logbooks			1875	1769	1794	14	Dutch												SPITSBERGEN
+oep:port_spitsbergen	Spitsbergen	large_island	78.7500	16.0000	wikidata	Q21162	Spitsbergen	largest island of the Svalbard archipelago in northern Norway	curated	2075	cliwoc_logbooks			1875	1769	1794	14	Dutch												SPITSBERGEN
 oep:port_spitsbergen_edinburgh	Spitsbergen, Edinburgh	port							curated_no_link		cliwoc_logbooks			124	1798	1798	1	Dutch												SPITSBERGEN, EDINBURGH
 oep:port_st_andrew	St. Andrew	port	45.0740	-67.0521	wikidata	Q957700	St. Andrews	town in Charlotte County, New Brunswick, Canada	name_and_within_40_km	9	urquhart_1910 lloyds_register_1889_90															urquhart1910:saint_andrew	Canada	898	4	St. Andrew | St.Andrew's,N.B | St.Andrews,N.B.
 oep:port_st_andrew_s	St. Andrew's	port	30.1522	-85.6911	wikidata	Q7586928	St. Andrews Bay	69,000-acre estuary located in northwest Florida	similar_name_and_within_15_km	3	urquhart_1910															urquhart1910:saint_andrew_s	The United States	1042		St. Andrew's
@@ -3394,9 +3394,9 @@ oep:port_stanley	Stanley	port	-51.6939	-57.8496	wikidata	Q12245	Stanley	capital 
 oep:port_stanley_harbour	Stanley Harbour	port	-40.7625	145.2917	wikidata	Q187313	Stanley	town in Tasmania, Australia	name_without_port_word_and_within_15_km	10	urquhart_1910															urquhart1910:stanley_harbour	Tasmania	1579		Stanley Harbour
 oep:port_stanley_on	Stanley ON	port	42.6638	-81.2129	wikidata	Q7230953	Port Stanley	community in Elgin County, Ontario, Canada	layer1_trade_place		canadian_trade_tables												453	1850	1866					Stanley ON
 oep:port_stanstead_qc	Stanstead QC	port	45.0833	-72.0833	wikidata	Q63244614	Stanstead	township in Quebec, Canada	layer1_trade_place		canadian_trade_tables												662	1763	1866					Stanstead QC
-oep:port_start	Start	port									cliwoc_logbooks			21	1760	1779	3	British												START
-oep:port_start_point	Start Point	port									cliwoc_logbooks			103	1750	1765	4	British												START POINT
-oep:port_start_point_uk	Start Point Uk	port									cliwoc_logbooks			42	1758	1758	1	British												START POINT UK
+oep:port_start	Start	landfall									cliwoc_logbooks			21	1760	1779	3	British												START
+oep:port_start_point	Start Point	landfall									cliwoc_logbooks			103	1750	1765	4	British												START POINT
+oep:port_start_point_uk	Start Point Uk	landfall									cliwoc_logbooks			42	1758	1758	1	British												START POINT UK
 oep:port_stavanger	Stavanger	port	58.9711	5.7306	timber_trades_journal	Q25416	Stavanger	municipality in Rogaland, Norway	name_and_within_40_km	0	timber_trades_journal urquhart_1910 lloyds_register_1889_90	13	0													urquhart1910:stavanger	Norway	417	157	Stavanger
 oep:port_ste_anne	Ste. Anne	port	16.2256	-61.3861	wikidata	Q386243	Sainte-Anne	commune in Guadeloupe, France	similar_name_and_within_15_km	3	urquhart_1910															urquhart1910:ste_anne	West Indies (French)	1133		Ste. Anne
 oep:port_ste_marie	Ste. Marie	port	16.0833	-61.5833	urquhart_1910						urquhart_1910															urquhart1910:ste_marie	West Indies (French)	1134		Ste. Marie
@@ -3416,8 +3416,8 @@ oep:port_stora	Stora	port	36.8500	6.8833	urquhart_1910						urquhart_1910							
 oep:port_storfors	Storfors	port	65.3027	21.4153	timber_trades_journal	Q21169	Piteå	locality and the seat of Piteå Municipality in Norrbotten County, Sweden	settlement_at_the_point	3	timber_trades_journal	9	0																	STORFORS | Storfors
 oep:port_stornoway	Stornoway	port	58.2094	-6.3887	timber_trades_journal	Q165845	Stornoway	town and district on the Isle of Lewis, in the Outer Hebrides, Scotland, UK	name_and_within_40_km	0	timber_trades_journal	0	143																	STORNOWAY
 oep:port_straat_bali	Straat Bali	port	-8.1000	114.4250	wikidata	Q604492	Bali Strait	stretch of water separating Java and Bali	curated		cliwoc_logbooks			133	1840	1841	2	Dutch												STRAAT BALI
-oep:port_straat_banka	Straat Banka	port									cliwoc_logbooks			23	1784	1784	1	Dutch												STRAAT BANKA
-oep:port_straat_sunda	Straat Sunda	port	-5.9703	105.7697	wikidata	Q192790	Sunda Strait	strait between the Indonesian islands of Java and Sumatra	curated	15	cliwoc_logbooks			175	1785	1837	3	Dutch												STRAAT SUNDA
+oep:port_straat_banka	Straat Banka	sea_or_strait									cliwoc_logbooks			23	1784	1784	1	Dutch												STRAAT BANKA
+oep:port_straat_sunda	Straat Sunda	sea_or_strait	-5.9703	105.7697	wikidata	Q192790	Sunda Strait	strait between the Indonesian islands of Java and Sumatra	curated	15	cliwoc_logbooks			175	1785	1837	3	Dutch												STRAAT SUNDA
 oep:port_strahan	Strahan	port	-42.1500	145.3167	wikidata	Q574085	Strahan	port and town in Western Tasmania, Australia	name_and_within_40_km	14	urquhart_1910															urquhart1910:strahan	Tasmania	1580		Strahan
 oep:port_stralsund	Stralsund	port	54.3092	13.0819	wikidata	Q4065	Stralsund	town in Mecklenburg-Vorpommern, Germany	name_and_within_40_km	1	urquhart_1910 lloyds_register_1889_90															urquhart1910:stralsund	Germany	259	33	Stralsund
 oep:port_stranraer	Stranraer	port	54.9057	-5.0176	timber_trades_journal	Q1001935	Stranraer	town in Wigtownshire, Dumfries and Galloway, Scotland, UK	name_and_within_40_km	1	timber_trades_journal lloyds_register_1889_90	0	20																2	STRANRAER | Stranraer
@@ -3442,12 +3442,12 @@ oep:port_sumbava_e_bali	Sumbava (E Bali)	port	-8.8168	117.9515	wikidata	Q186367	
 oep:port_summerside	Summerside	port	46.4000	-63.7833	wikidata	Q863058	Summerside	city in Prince Edward Island, Canada	name_and_within_40_km	3	urquhart_1910															urquhart1910:summerside	Canada	907		Summerside
 oep:port_summerville	Summerville	port	45.0965	-64.1639	wikidata	Q7637712	Summerville	human settlement in Hants County, Nova Scotia, Canada	name_and_within_40_km	4	urquhart_1910															urquhart1910:summerville	Canada	907		Summerville
 oep:port_sund	Sund	port	60.2236	20.1694	wikidata	Q176201	Sund	municipality of Åland, Finland	lloyds_name_and_flag_country		lloyds_register_1889_90																		4	Sund
-oep:port_sunda_straight	Sunda Straight	port	-5.9703	105.7697	wikidata	Q192790	Sunda Strait	strait between the Indonesian islands of Java and Sumatra	curated		cliwoc_logbooks			114	1823	1823	1	British												SUNDA STRAIGHT
-oep:port_sunda_strait	Sunda Strait	port									cliwoc_logbooks			98	1823	1823	1	British												SUNDA STRAIT
+oep:port_sunda_straight	Sunda Straight	sea_or_strait	-5.9703	105.7697	wikidata	Q192790	Sunda Strait	strait between the Indonesian islands of Java and Sumatra	curated		cliwoc_logbooks			114	1823	1823	1	British												SUNDA STRAIGHT
+oep:port_sunda_strait	Sunda Strait	sea_or_strait									cliwoc_logbooks			98	1823	1823	1	British												SUNDA STRAIT
 oep:port_sunderland	Sunderland	port	54.9069	-1.3838	timber_trades_journal	Q188304	Sunderland	city in Tyne and Wear, North East England	name_and_within_40_km	0	timber_trades_journal lloyds_register_1889_90	8	4209																194	Sunderland | Sunderlnd
 oep:port_sundsvall	Sundsvall	port	62.3955	17.2860	wikidata	Q26476	Sundsvall	urban area in Sundsvall Municipality, Sweden	name_and_within_40_km	2	urquhart_1910 lloyds_register_1889_90															urquhart1910:sundsvall	Sweden	650	28	Sundsvall
 oep:port_sundswall	Sundswall	port	62.3891	17.3063	timber_trades_journal	Q26476	Sundsvall	urban area in Sundsvall Municipality, Sweden	name_and_within_40_km	1	timber_trades_journal lloyds_register_1889_90	3432	0																1	Sundswall
-oep:port_sundu_strait_via_st_helena	Sundu Strait Via St Helena	port	-5.9703	105.7697	wikidata	Q192790	Sunda Strait	strait between the Indonesian islands of Java and Sumatra	curated		cliwoc_logbooks			118	1816	1816	1	British												SUNDU STRAIT VIA ST HELENA
+oep:port_sundu_strait_via_st_helena	Sundu Strait Via St Helena	sea_or_strait	-5.9703	105.7697	wikidata	Q192790	Sunda Strait	strait between the Indonesian islands of Java and Sumatra	curated		cliwoc_logbooks			118	1816	1816	1	British												SUNDU STRAIT VIA ST HELENA
 oep:port_sunium_bay	Sunium Bay	port	37.6490	24.0301	wikidata	Q1136637	Sounion	cape and archaeological site in Lavreotiki municipality, Attica, Greece	name_without_port_word_and_within_15_km	2	urquhart_1910															urquhart1910:sunium_bay	Greece	286		Colonna | Sunium Bay
 oep:port_surabaya	Surabaya	port	-7.2463	112.7378	wikidata	Q11462	Surabaya	city in East Java Province, Indonesia	name_and_within_300_km	79	cliwoc_logbooks			20	1793	1793	1	French												SURABAYA
 oep:port_surat	Surat	port	21.2050	72.8400	wikidata	Q4629	Surat	city in Gujarat, India	name_and_within_40_km	4	cliwoc_logbooks urquhart_1910			60	1773	1800	3	British								urquhart1910:surat	India	1429		SURAT | Surat
@@ -3531,7 +3531,7 @@ oep:port_ternatten	Ternatten	port									cliwoc_logbooks			29	1834	1834	1	Dutch
 oep:port_terneuzen	Terneuzen	port	51.2931	3.8339	wikidata	Q10081	Terneuzen	municipality in the Netherlands	name_and_within_40_km	6	cliwoc_logbooks urquhart_1910			102	1853	1853	1	Dutch								urquhart1910:terneuzen	Holland	313		TERNEUZEN | Terneuse | Terneuzen
 oep:port_terranova_sardinia	Terranova Pausania	port	40.9167	9.5000	wikidata	Q13630	Olbia	Italian commune in Sardinia	similar_name_and_within_15_km	2	urquhart_1910															urquhart1910:terranova_sardinia	Italy	367		Terranova | Terranova (Sardinia) | Terranova Pausania
 oep:port_terranova_sicily	Terranova Pausania	port	37.0500	14.3000	urquhart_1910						urquhart_1910															urquhart1910:terranova_sicily	Italy	368		Terranova | Terranova (Sicily) | Terranova Pausania
-oep:port_terre_neuve	Terre Neuve	port									cliwoc_logbooks			84	1788	1788	1	French												TERRE NEUVE
+oep:port_terre_neuve	Terre Neuve	large_island									cliwoc_logbooks			84	1788	1788	1	French												TERRE NEUVE
 oep:port_territory_of_papua_british_new_guinea	Territory of	port									urquhart_1910															urquhart1910:territory_papua_british_new_guinea	Polynesia (British Possessions)	1636		PAPUA | Territory Of Papua (British New Guinea) | Territory of
 oep:port_terschelling	Terschelling	port	53.4011	5.3314	wikidata	Q204412	Terschelling	island and municipality in Friesland, the Netherlands	name_and_within_40_km	2	urquhart_1910															urquhart1910:terschelling	Holland	314		Terschelling
 oep:port_terveur	Terveur	port									cliwoc_logbooks			45	1783	1784	2	Dutch												TERVEUR
@@ -3547,7 +3547,7 @@ oep:port_the_kaiser_wilhelm_canal	The Kaiser Wilhelm Canal	port									urquhart
 oep:port_the_mannan	The Mannan	port									cliwoc_logbooks			25	1755	1755	1	British												THE MANNAN
 oep:port_the_netherlands	The Netherlands	country	52.3167	5.5500	wikidata	Q55	Netherlands	one of the four autonomous countries of the Kingdom of the Netherlands; with territories in the Caribbean	curated		cliwoc_logbooks			1016	1757	1853	15	Dutch												THE NETHERLANDS
 oep:port_the_nore	The Nore	port									cliwoc_logbooks			64	1776	1806	2	British												THE NORE
-oep:port_the_ramhead	The Ramhead	port									cliwoc_logbooks			50	1756	1756	1	British												THE RAMHEAD
+oep:port_the_ramhead	The Ramhead	landfall									cliwoc_logbooks			50	1756	1756	1	British												THE RAMHEAD
 oep:port_the_straits_settlements	The Straits Settlements	port									urquhart_1910															urquhart1910:straits_settlements	Siam	1506		The | The Straits Settlements
 oep:port_theodosia	Theodosia	port	45.0489	35.3792	wikidata	Q158491	Feodosiia	port and resort in Crimea, Ukraine	name_and_within_40_km	4	urquhart_1910															urquhart1910:theodosia	Russia	499		Kaffa | Theodosia
 oep:port_thio	Thio	port	-21.6167	166.2167	wikidata	Q9754	Thio	commune in New Caledonia, France	name_and_within_40_km	11	urquhart_1910															urquhart1910:thio	Polynesia (British Possessions)	1639		Thio
@@ -3570,7 +3570,7 @@ oep:port_timaru	Timaru	port	-44.3931	171.2508	wikidata	Q1016574	Timaru	town in N
 oep:port_timbeys	Timbeys	port									enslaved_org								Q14439	1	1791	1791								Timbeys
 oep:port_timmel	Timmel	port	53.3661	7.5239	wikidata	Q1515396	Timmel	human settlement in Germany	lloyds_name_and_flag_country		lloyds_register_1889_90																		2	Timmel
 oep:port_timmernabben	Timmernabben	port	56.9740	16.4374	timber_trades_journal	Q2557336	Timmernabben	urban area in Mönsterås Municipality, Sweden	name_and_within_40_km	1	timber_trades_journal lloyds_register_1889_90	38	0																2	Timmernabben
-oep:port_timor	Timor	port	-9.0833	125.0833	wikidata	Q83067	Timor	island bordering the south of maritime Southeast Asia and the north of the Australian continental plate	name_and_within_300_km	79	cliwoc_logbooks			170	1798	1838	2	British Dutch												TIMOR
+oep:port_timor	Timor	large_island	-9.0833	125.0833	wikidata	Q83067	Timor	island bordering the south of maritime Southeast Asia and the north of the Australian continental plate	name_and_within_300_km	79	cliwoc_logbooks			170	1798	1838	2	British Dutch												TIMOR
 oep:port_timra	Timrå	port	62.4959	17.3478	wikidata	Q1195439	Timrå	urban area in Timrå Municipality, Sweden	curated		timber_trades_journal lloyds_register_1889_90	167	0																2	Timrå
 oep:port_tina_mayor	Tina Mayor	port	43.3933	-4.5126	wikidata	Q1551613	Ría de Tina Mayor	Ria of Spain	vector_search_and_within_20_km	2	urquhart_1910															urquhart1910:tina_mayor	Spain	587		Tina Mayor
 oep:port_tirikunamalaya	Tirikunamalaya	port	8.5667	81.2333	wikidata	Q323873	Trincomalee	city in Sri Lanka	curated	2	cliwoc_logbooks lloyds_register_1889_90			115	1785	1785	1	Dutch											1	TIRIKUNAMALAYA | Trincomalee
@@ -3585,7 +3585,7 @@ oep:port_tokio	Tokio	port	35.6894	139.6917	wikidata	Q1490	Tokyo	capital and larg
 oep:port_toko_toseki_makyu_and_kakoko	Tungkang	port									urquhart_1910															urquhart1910:toko_toseki_makyu_kakoko	Japan	1487		Toko | Toko, Toseki, Makyu, And Kakoko | Tungkang
 oep:port_tonala_bay_atlantic_coast	Tonala Bay (Atlantic Coast)	port	18.2069	-94.1414	wikidata	Q61239748	Tonalá	town in Agua Dulce Municipality, State of Veracruz, Mexico	name_without_port_word_and_within_15_km	11	urquhart_1910															urquhart1910:tonala_bay_atlantic_coast	Mexico	946		Tonala Bay | Tonala Bay (Atlantic Coast)
 oep:port_tonala_pacific_coast	Tonala (Pacific Coast)	port	15.9833	-93.6667	wikidata	Q2636407	Tonalá Municipality	municipality in the State of Chiapas, Mexico	name_and_within_40_km	7	urquhart_1910															urquhart1910:tonala_pacific_coast	Mexico	947		Tonala | Tonala (Pacific Coast)
-oep:port_tonga	Tonga	port									cliwoc_logbooks			30	1773	1774	2	British												TONGA
+oep:port_tonga	Tonga	region									cliwoc_logbooks			30	1773	1774	2	British												TONGA
 oep:port_tongatabou	Tongatabou	port									cliwoc_logbooks			38	1793	1793	1	French												TONGATABOU
 oep:port_tonnay_charente	Tonnay-Charente	port	45.9436	-0.8914	wikidata	Q390905	Tonnay-Charente	commune in Charente-Maritime, France	name_and_within_40_km	2	urquhart_1910															urquhart1910:tonnay_charente	France	190		Tonnay-Charente
 oep:port_tonning	Tönning	port	54.3172	8.9428	wikidata	Q21018	Tönning	town in Schleswig-Holstein, Germany	name_and_within_40_km	3	urquhart_1910 lloyds_register_1889_90															urquhart1910:tonning	Germany	262	5	Tönning
@@ -3608,7 +3608,7 @@ oep:port_tou	Tou	port	58.9667	4.6667	urquhart_1910						urquhart_1910											
 oep:port_toulon	Toulon	port	43.1250	5.9306	wikidata	Q44160	Toulon	commune of France	name_and_within_40_km	3	cliwoc_logbooks urquhart_1910			210	1751	1784	3	Dutch French								urquhart1910:toulon	France	190		TOULON | Toulon
 oep:port_toultcha	Tulcha	port	45.1775	28.8036	wikidata	Q11585	Tulcea	capital of the county of Tulcea, Romania	similar_name_and_within_15_km	5	urquhart_1910															urquhart1910:toultcha	Roumania	457		Toultcha | Tulcha
 oep:port_tourane	Turan	port	16.0694	108.2097	wikidata	Q25282	Da Nang	Municipality of Vietnam	name_and_within_40_km	9	urquhart_1910															urquhart1910:tourane	French Indo-China	1470		Tourane | Turan
-oep:port_towards_cape_horn	Towards Cape Horn	port									cliwoc_logbooks			35	1774	1774	1	British												TOWARDS CAPE HORN
+oep:port_towards_cape_horn	Towards Cape Horn	at_sea									cliwoc_logbooks			35	1774	1774	1	British												TOWARDS CAPE HORN
 oep:port_townsville	Townsville	port	-19.2622	146.8158	wikidata	Q190021	Townsville	city in Queensland, Australia	name_and_within_40_km	8	urquhart_1910															urquhart1910:townsville	Queensland	1563		Townsville
 oep:port_trade_town	Trade Town	port	5.8000	-9.8500	enslaved_org						enslaved_org								Q9974	2	1819	1819								Trade Town
 oep:port_tralee	Tralee	port									timber_trades_journal	0	49																	Tralee
@@ -3687,7 +3687,7 @@ oep:port_urk	Urk	port									cliwoc_logbooks			46	1778	1778	1	Dutch												
 oep:port_ursviken	Ursviken	port									timber_trades_journal	4	0																	Ursviken
 oep:port_urvoiken	Urvoiken	port	68.3433	15.4633	timber_trades_journal						timber_trades_journal	1	0																	Urvoiken
 oep:port_usa	Usa	port	32.7810	-79.9355	enslaved_org						enslaved_org								Q10063	9	1710	1817								USA
-oep:port_ushant	Ushant	port									cliwoc_logbooks			60	1758	1758	1	British												USHANT
+oep:port_ushant	Ushant	landfall									cliwoc_logbooks			60	1758	1758	1	British												USHANT
 oep:port_vaasa	Vaasa	port	63.0960	21.6158	timber_trades_journal	Q125080	Vaasa	city in the region of Ostrobothnia in Finland	name_and_within_40_km	0	timber_trades_journal lloyds_register_1889_90	63	0																10	Nikolaistad | Vaasa
 oep:port_vaddo	Väddö	port	59.9500	18.8500	wikidata	Q3233931	Väddö	island in Sweden	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Väddö
 oep:port_vadso	Vadso	port	70.0733	29.7497	wikidata	Q104379	Vadsø	municipality in Finnmark, Norway	name_and_within_40_km	6	urquhart_1910 lloyds_register_1889_90															urquhart1910:vadso	Norway	420	1	Vadso | Vadsö
@@ -3807,7 +3807,7 @@ oep:port_west_hartlepool	West Hartlepool	port	54.6889	-1.2250	wikidata	Q7985314	
 oep:port_west_indie	West-Indie	region	21.9833	-79.0333	wikidata	Q669037	West Indies	island region in the Caribbean	curated		cliwoc_logbooks			294	1754	1819	5	Dutch												WEST INDIE | WEST-INDIE
 oep:port_west_indies	West Indies	region	21.9833	-79.0333	wikidata	Q669037	West Indies	island region in the Caribbean	curated		cliwoc_logbooks			316	1760	1801	9	British Dutch French												WEST INDIES
 oep:port_westanfjerd	Westanfjerd	port	60.0500	22.6667	wikidata	Q1641638	Västanfjärd	former municipality of Finland, now part of Kimitoön	lloyds_curated		lloyds_register_1889_90																		5	Westanfjerd
-oep:port_westereilanden	Westereilanden	port									cliwoc_logbooks			96	1851	1851	1	Dutch												WESTEREILANDEN
+oep:port_westereilanden	Westereilanden	region									cliwoc_logbooks			96	1851	1851	1	Dutch												WESTEREILANDEN
 oep:port_westport	Westport	port	44.2651	-66.3505	wikidata	Q7989577	Westport	village in Nova Scotia, Canada	name_and_within_40_km	16	urquhart_1910															urquhart1910:westport	Canada	915		Westport
 oep:port_westport_urquhart_1910_westport_2	Westport	port	-41.7550	171.5990	wikidata	Q1349217	Westport	town in New Zealand	name_and_within_40_km	8	urquhart_1910															urquhart1910:westport_2	New Zealand	1627		Westport
 oep:port_wexford	Wexford	port	52.3387	-6.4565	timber_trades_journal	Q184599	County Wexford	county in Ireland	name_and_within_40_km	23	timber_trades_journal lloyds_register_1889_90	3	70																11	Wexford
@@ -3885,13 +3885,13 @@ oep:port_zarate	Zarate	port	-34.0833	-59.0333	wikidata	Q246956	Zárate	city in B
 oep:port_zaverda	Zaverda	port	38.7809	20.8785	wikidata	Q981081	Palairos	Greek village in western Greece, human settlement	name_and_within_40_km	3	urquhart_1910															urquhart1910:zaverda	Greece	290		Zaverda
 oep:port_zea_island	Zea Island	port	37.6125	24.3400	wikidata	Q214109	Kea	island in the Cyclades, Greece	vector_search_and_within_20_km	3	urquhart_1910															urquhart1910:zea_island	Greece	290		Zea Island
 oep:port_zee_brugge_and_bruges	Zee-Brugge And Bruges	port	51.2089	3.2242	wikidata	Q12994	Bruges	city in West Flanders, Belgium	name_and_within_40_km	14	urquhart_1910															urquhart1910:zee_brugge_bruges	Belgium	35		Zee-Brugge And Bruges
-oep:port_zeeland	Zeeland	port	51.5667	3.7500	wikidata	Q705	Zeeland	province of the Netherlands	name_and_within_40_km	8	enslaved_org								Q14142	158	1663	1802								Zeeland
+oep:port_zeeland	Zeeland	region	51.5667	3.7500	wikidata	Q705	Zeeland	province of the Netherlands	name_and_within_40_km	8	enslaved_org								Q14142	158	1663	1802								Zeeland
 oep:port_zeila	Zeila	port	11.3539	43.4739	wikidata	Q157800	Zeila	town in Awdal, Somaliland	name_and_within_40_km	2	urquhart_1910															urquhart1910:zeila	Somaliland (British)	744		Zaila | Zeila
 oep:port_zeitoun	Zituni	port	38.8972	22.4311	wikidata	Q192980	Lamia	city in central Greece	name_and_within_40_km	35	urquhart_1910															urquhart1910:zeitoun	Greece	291		Lamia | Zeitoun | Zituni
-oep:port_ziam	Ziam	port									cliwoc_logbooks			28	1756	1756	1	Dutch												ZIAM
+oep:port_ziam	Ziam	country									cliwoc_logbooks			28	1756	1756	1	Dutch												ZIAM
 oep:port_zierikzee	Zierikzee	port	51.6497	3.9164	wikidata	Q81076	Zierikzee	city in Schouwen-Duiveland, Netherlands	name_and_within_40_km	2	cliwoc_logbooks urquhart_1910			771	1843	1853	8	Dutch								urquhart1910:zierikzee	Holland	316		ZIERIKZEE | Zierikzee
-oep:port_zuider_zee	Zuider Zee	port	52.7000	5.4000	wikidata	Q228655	Zuiderzee	former bay of the North Sea in the Netherlands, now a separate inland sea or artificial lake divided among the Wadden Sea, Ijsselmeer, and Markermeer	name_and_within_40_km	19	enslaved_org								Q14112	1										Zuider Zee
+oep:port_zuider_zee	Zuider Zee	sea_or_strait	52.7000	5.4000	wikidata	Q228655	Zuiderzee	former bay of the North Sea in the Netherlands, now a separate inland sea or artificial lake divided among the Wadden Sea, Ijsselmeer, and Markermeer	name_and_within_40_km	19	enslaved_org								Q14112	1										Zuider Zee
 oep:port_zuurdijk	Zuurdijk	port	53.3372	6.3772	wikidata	Q2422860	Zuurdijk	hamlet in Het Hogeland, Netherlands	lloyds_name_and_flag_country		lloyds_register_1889_90																		1	Zuurdijk
 oep:port_zwartsluis	Zwartsluis	port	52.6419	6.0703	wikidata	Q2196318	Zwartsluis	village and former municipality in Overijssel, the Netherlands	name_and_within_40_km	1	urquhart_1910															urquhart1910:zwartsluis	Holland	317		Zwartsluis
-oep:port_zweden	Zweden	port									cliwoc_logbooks			33	1772	1772	1	French												ZWEDEN
+oep:port_zweden	Zweden	country									cliwoc_logbooks			33	1772	1772	1	French												ZWEDEN
 oep:port_zwolle	Zwolle	port	52.5167	6.1000	wikidata	Q793	Zwolle	municipality in Overijssel, the Netherlands	name_and_within_40_km	1	urquhart_1910															urquhart1910:zwolle	Holland	317		Zwolle

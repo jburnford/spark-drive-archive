@@ -103,12 +103,13 @@ corrected in the extraction; the link, where one is made, says `hemisphere_corre
 
 A logbook gives "China", "Afrika" or "Nouvelle Hollande" as where a voyage began or ended, and the gazetteer
 takes every such name. `place_kind` says what each entry is: `port`, or for the names in
-`curated_not_ports.tsv` a `continent`, `country`, `region`, `large_island` or `sea_or_strait`. Those entries are
+`curated_not_ports.tsv` a `continent`, `country`, `region`, `large_island`, `sea_or_strait`, `landfall` (a headland a
+logbook takes its departure from, such as the Lizard) or `at_sea` ("Off Cadiz", "Searching For An Island"). Those entries are
 kept, because that is what the source says, but they are not counted as ports, are left off the website's map,
 and carry their kind in the Linked Places export. An island colony whose name stood for its one harbour
-(Barbados, Malta, Mauritius, Hong Kong, Sierra Leone) is left as a port. The list was made by hand from the
-entries whose linked Wikidata entry is a country, region or sea, and those lying far from any water; it is not
-complete.
+(Barbados, Malta, Mauritius, Hong Kong, Sierra Leone) is left as a port. The list was made by hand, reading every entry whose linked Wikidata entry is not described as a settlement
+or port and every unlinked logbook name. Bays, roads and anchorages are left as ports, and so are capes that
+were trading places (the Cape of Good Hope, Cape Palmas). It will not be complete.
 
 ## Lloyd's Register, 1889-90
 
