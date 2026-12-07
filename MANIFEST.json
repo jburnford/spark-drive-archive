@@ -16,10 +16,13 @@
     "curated_cust4_abbreviations.tsv": 96,
     "curated_cust4_class_prefixes.tsv": 75,
     "curated_cust4_heading_crosswalk.tsv": 1651,
+    "curated_cust4_ledger_files.tsv": 90,
     "curated_cust4_minted_concepts.tsv": 138,
     "curated_cust4_minted_places.tsv": 2,
     "curated_cust4_origin_crosswalk.tsv": 767,
     "curated_ttj_term_crosswalk.tsv": 87,
+    "curated_lloyds_1830s_new_ports.tsv": 30,
+    "curated_lloyds_1830s_places.tsv": 490,
     "curated_not_ports.tsv": 255,
     "curated_port_links.tsv": 332,
     "curated_archive_abbreviations.tsv": 6,
@@ -143,8 +146,8 @@
       "bytes": 309652
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "829520f26eaedc8c3621cc23af01fa217823a149c05def910281def8e1fc8442",
-      "bytes": 4311580
+      "sha256": "7fc4f94e1b4615f35d2311abd51ea18e1749787a17ed47d538551054f341edbb",
+      "bytes": 4312820
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
       "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
@@ -187,8 +190,8 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "829520f26eaedc8c3621cc23af01fa217823a149c05def910281def8e1fc8442",
-      "bytes": 4311580
+      "sha256": "7fc4f94e1b4615f35d2311abd51ea18e1749787a17ed47d538551054f341edbb",
+      "bytes": 4312820
     },
     "docs/data/open-empire.ttl.gz": {
       "sha256": "79ef948327bf71f7aad250e10a01841bafeffd0a772d47cfd18df0b55d0a570c",
@@ -241,6 +244,10 @@
     "layer2_llm/cust4/curated_cust4_heading_crosswalk.tsv": {
       "sha256": "d4a73b2308a57807383d0a8160f7f97d0ee3b1ae79963c9c66962a7f8f4fa06f",
       "bytes": 397286
+    },
+    "layer2_llm/cust4/curated_cust4_ledger_files.tsv": {
+      "sha256": "b8f12650103a74f9f5e90ff6690a4a5cf139c370a014850e5376ff6498c531e9",
+      "bytes": 20946
     },
     "layer2_llm/cust4/curated_cust4_minted_concepts.tsv": {
       "sha256": "fc80b17843ff0b699097e6db502ce012790b6ac6411afa68f866c2295de4a8a0",
@@ -351,12 +358,20 @@
       "bytes": 600
     },
     "ports/PORT_GAZETTEER_REPORT.md": {
-      "sha256": "a9d56d74e4e19cb6acb176375f6a0c0acf056c178e449fa5997be63c34542ea3",
-      "bytes": 2384
+      "sha256": "9b1e52537a29de2b2b0d5e134465d16851e36b1bb21be1896109b6f7beda39f5",
+      "bytes": 2473
     },
     "ports/README.md": {
-      "sha256": "19a5a81bee6624850d41ffa4e50ad80e3c9b0f167d957ceba3d967d6e80bd5b8",
-      "bytes": 15892
+      "sha256": "75acc053237c262781d70e6641bdd36f166cca981e311481c1558998f7319598",
+      "bytes": 17669
+    },
+    "ports/curated_lloyds_1830s_new_ports.tsv": {
+      "sha256": "7d5739203de94f0da04197a26b490debdecfb08b1b38bd2a77d9c6c211798ba0",
+      "bytes": 7483
+    },
+    "ports/curated_lloyds_1830s_places.tsv": {
+      "sha256": "5b457f941ce59b1c7c9804f09fbf2e7388c751a035ccca4bf36c43cd98f81192",
+      "bytes": 62634
     },
     "ports/curated_not_ports.tsv": {
       "sha256": "b55dd098d2ddb195af249b152d1605a69e5e1c761f9e01225854c478984b3533",
@@ -370,29 +385,33 @@
       "sha256": "3364e0ba1a82a9488cea0f5e29a81b3a015aabf5d0f7d917edc3637447841489",
       "bytes": 31952
     },
+    "ports/lloyds_1830s_ports.tsv": {
+      "sha256": "21ade7cddf73bbbc03b6946e701838c9f48b6cf864bf6264965f45c5cd23325d",
+      "bytes": 164044
+    },
     "ports/lloyds_1889_90_ports.tsv": {
       "sha256": "5ac6d351fbddbbaafd2fc853e640d38f7baf35ce8fad66388c474d75d9467748",
       "bytes": 362243
     },
     "ports/port_gazetteer.tsv": {
-      "sha256": "9754452180076da6d236f63c88e32188e79cb576734dad9bcca1c7899855a6ad",
-      "bytes": 798830
+      "sha256": "b18a9c18d23fb604849956d49d0dbf7e91d37b9396819ca57fc52f7c041b9f56",
+      "bytes": 846680
     },
     "ports/port_gazetteer_linked_places.json": {
-      "sha256": "2b218a753b0c74a8be3031801e9e3205055012e7cee82d606e767ea1a61d2438",
-      "bytes": 4471285
+      "sha256": "2de22daac299f5e72ec951cf9d2a8eaa0c1c3cd7ec377db067072250d3b4910a",
+      "bytes": 4638673
     },
     "ports/port_name_variants.tsv": {
-      "sha256": "601b9424e1dac4a6e8da36c96d1b6b8a7971844c0c3c82a2a6d9c36570d34621",
-      "bytes": 684451
+      "sha256": "582f3be54f3bc6c4e14767b181c18e617bbbd377f4f0c74a10d522ff616c4265",
+      "bytes": 895916
     },
     "ports/port_review_queue.tsv": {
-      "sha256": "6f4a8b5ce96bb0321fc31b73c38b710bad32d3942ca8172d5656987e991b73d2",
-      "bytes": 125354
+      "sha256": "c9582287b7b193dff935faeb263295df5e73a9ff7fe8dc11676c12db049974a2",
+      "bytes": 126266
     },
     "ports/port_water_setting.tsv": {
-      "sha256": "5dccd554f09ac7bb0334082714268731af2a8890cb4303d15a8f28f261c67532",
-      "bytes": 181135
+      "sha256": "313b11eaf53c13e93605183728bb4a92b0e5fad959fbfe1d28a0a3f337510ab0",
+      "bytes": 182776
     },
     "ports/urquhart_1910_index_names.tsv": {
       "sha256": "7364efffc5d7ce8c41cc4cb0187c3bcc423e1d1b434c663bee5ca3ce0a641a11",
@@ -419,8 +438,8 @@
       "bytes": 4035742
     },
     "docs/data/ports.json": {
-      "sha256": "16de957f6bb0b333bb40e0bd02df92af1d1fd04840013ca8f4b06f030d50998b",
-      "bytes": 229669
+      "sha256": "77a38334ea273bd8143c2c51a112628fc60bc87e26bc146a80c56576557495ed",
+      "bytes": 250337
     },
     "docs/data/ttj-timber.json": {
       "sha256": "73bab226fcc103ebcdcd87672c0815f5570d6e905c048c84c54d694a47e773a8",
