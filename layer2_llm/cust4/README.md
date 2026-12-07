@@ -16,13 +16,20 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `cust4_headings.tsv` | Every distinct heading: how it was read, the concept it maps to, and on what basis. |
 | `cust4_review_queue.tsv` | Headings with no concept yet, largest first, with candidate concepts. |
 | `cust4_units.tsv` | Every unit spelling and its normalised key. |
+| `cust4_repeated_images.tsv` | Page images transcribed twice: each image left out of the layer, the image of the same page that is kept, and how many of their lines are the same. Regenerated on every build. |
+| `cust4_figure_corrections.tsv` | Figures corrected because the countries of an article did not add up to its total, with the figure as read, the one used, the slip, and the total checked against. Regenerated on every build; see *Checks against the ledgers' totals*. |
 | `cust4_origins.tsv` | Every printed country or place of origin, the place it is linked to, and the years it appears in. |
 | `curated_cust4_origin_crosswalk.tsv` | The curated link from each printed origin to a place, with a reason per row. |
 | `curated_cust4_minted_places.tsv` | Places defined by the project where Wikidata has no fitting entry. |
+| `curated_cust4_origin_totals.tsv` | Per year, a combined account entered alongside its parts (1825: the East Indies and China, also entered by their parts). Its lines are kept as `origin_total` and not counted. |
+| `curated_cust4_other_accounts.tsv` | Per year, sections of a ledger that are a different account rather than imports from that origin (1870: the imports into Ireland, under "Ireland" headings). Their lines are kept as `other_account` and not counted. |
 | `CUST4_INGEST_REPORT.md` | Coverage, arithmetic checks, and agreement with the hand transcription. Regenerated each build. |
 | `curated_cust4_heading_crosswalk.tsv` | Curated heading-to-concept decisions, each with a rationale. |
 | `curated_cust4_minted_concepts.tsv` | Concepts defined from ledger headings that the vocabulary did not name, each placed in a commodity group with a rationale. |
 | `curated_cust4_class_prefixes.tsv` | Class headings of the ledger and the concept a line under them falls back to. |
+| `curated_cust4_class_remainders.tsv` | For a class heading followed by words that name a concept of their own (*Fruit, Oranges*; *Oils, Linseed*), whether the line goes to that concept (`remainder`) or stays with the class (`class`, as for *Oil, Linseed*, which is linseed oil, not linseed). A pair not in the table stops the build. |
+| `curated_cust4_ledger_files.tsv` | How many image files each year's ledger is held in. A year with fewer parts in the build is partly transcribed, and is left off the map and the chart over time for now. |
+| `curated_cust4_unit_scales.tsv` | For each normalised unit, the family it measures (weight, grain measure, liquid measure, timber measure, number...), the part its first figure stands for, and how many parts a reading may have. The chart over time uses it to turn amounts such as `12.3.14` cwt into one quantity. A unit not in the table is not added up, and a new unit in the data stops the build until it is placed or left out on purpose. |
 | `curated_cust4_abbreviations.tsv` | Status wording and clerks' abbreviations, as patterns. |
 
 ## Parts in the build
@@ -32,15 +39,30 @@ is admitted when every page has been transcribed, after a per-part check of the 
 that could not be read; the rates are close to those of the parts admitted before, era by era.
 
 - `1841_CUST-4-36_01` is partial (44 of 98 pages); the rest of 1841 is not yet transcribed.
-- `1809_CUST_4-5` has no entry in the transcription run log; it is kept as read.
+- `1809_CUST_4-5` has no entry in the transcription run log; it is kept as read. It is the whole 1809 ledger: spark also
+  holds a second digitisation of `CUST 4/5` in two files (`CUST-4-5_01`, `_02`), which is not transcribed.
+- The 1809 to 1811 ledgers have no account for the East Indies and China; it first appears in 1812. Tea and other
+  East India goods are therefore almost absent from those years.
 - In `1820b_CUST_4-15`, as in 1815, the headings were not carried across to the facing page of many openings:
   43% of its lines are flagged `heading_not_read` and stay unmapped, though their country and figures are kept.
 - A second transcription of `CUST 4/40` part 5 (`1845_CUST_4-40_5`) repeats the pages of `1845_CUST-4-40_5` and is
   left out.
-- 518 printed origins are not yet linked to a place (`link = not_yet_linked` in `cust4_origins.tsv`), and their
-  lines are not on the map. Most years have 88% or more of their lines on the map; 1862, 1867, 1870, 1875 and 1882 to
-  1899 have between 61% and 79%, because the later ledgers word their countries differently ("Australasia:
-  Victoria", "British India: Bombay").
+- Some pages were photographed twice, as the next image or the one after, or again at the start of the next part
+  file (images 1 to 52 of the second 1830 part repeat images 71 to 122 of the first), and both images were
+  transcribed. The build compares images of a volume by the figures on their lines, ignoring the heading and origin
+  wording, which the two readings often give differently. Only lines with at least five digits count, so that small
+  sums do not match by chance. Two images are one page when at least 40% of the lines on each are the same: true
+  repeats share 46% or more, chance matches 16% or less. The image with more lines is kept and the others are left
+  out: 331 images and 10,269 lines in all, most in 1830 (1,951 lines), 1850, 1845 and 1825.
+  `cust4_repeated_images.tsv` lists them. Where the ledger has its own abstract (1870 to 1899), the countries' lines
+  now agree with it far more often. In 1880, for instance, 243 of 310 commodities agree to within 0.5%, against 140
+  before. Wheat in 1880 sums to 55,261,994 cwt against the abstract's 55,261,924.
+- 397 printed origins, mostly rare wordings, are not yet linked to a place (`link = not_yet_linked` in
+  `cust4_origins.tsv`), and their lines are not on the map. Every year has 90% or more of its lines on the map except
+  1862 and 1870 (85%).
+- Lines with no heading and no quantity whose value equals the sum of the other lines of their country (same year and
+  division, possibly in the next part file) are the ledger's own total of that country, read as a line. They are kept
+  as `country_total` (flag `unheaded_line_equals_country_sum`) and not counted: 1812 alone has 267, worth £42M.
 
 ## How a ledger line is read
 
@@ -111,6 +133,9 @@ an empty `ledger_page`, carry the flag `ledger_page_not_read`, and are cited by 
    headings and their concepts are listed in `curated_cust4_class_prefixes.tsv`. The relation is always
    `narrower`. Where the vocabulary has no general concept for the class (wood, skins, glass, drugs), the
    line goes to the customs catch-all for that class, such as *Wood Unenumerated*.
+   Where the words after the class name a concept of their own, `curated_cust4_class_remainders.tsv` decides:
+   `rule_class_prefix_remainder` sends *Fruit, Oranges* to *Oranges*; a `class` row keeps *Wool, Cotton* (cotton
+   wool, not sheep's wool) or *Oil, Linseed* with the class.
 8. `not_commodity`, `new_concept_needed` (curated), or `unmapped`.
 
 `mapping_relation` is `exact`, `narrower` (the ledger heading is narrower than the concept, for example staves
@@ -167,6 +192,10 @@ reason per row, and `cust4_origins.tsv` lists every wording with its link and th
   reason in `curated_cust4_minted_places.tsv`. There are two: the Hanseatic Towns, and the Southern Whale
   Fishery, whose point is nominal.
 - A wording may differ from the hand-transcribed data's link only if its reason names that link and says why.
+- The 1870 ledger has an account of the imports into Ireland ("Ireland", "Ireland (From all Parts)", "From British
+  Possessions", "From Other Parts"), with the origin in the heading ("Corn: Wheat, Russia Black Sea"). It is a
+  destination account, not imports from Ireland, and is kept as `other_account` (`curated_cust4_other_accounts.tsv`);
+  "Ireland" in the earlier ledgers is a true origin.
 - Totals, the abstracts at the end of a volume ("All Countries", "Abstract United Kingdom"), "Prize Goods" and
   similar headings are `not_place`. Wordings too general to place ("British
   Settlements", the Southern Whale Fishery) are `unresolved`.
@@ -178,3 +207,56 @@ The value is the one the ledger gives for the year, and the measure changes: off
 computed real value from 1857 to 1870, value declared by importers from 1875. The map says which applies to the
 year shown, and the sum over all years mixes the three. A point stands for the linked place, so a large country sits
 at its centre and several wordings can share one point; the base map shows present-day borders.
+
+Below the map, a chart over time draws one stacked bar per transcribed year. With a commodity chosen it shows the places
+it came from; the commodity is followed through its substance group (all "Sugar" headings together, for instance),
+because each ledger words its headings differently and a single heading would chart its wording rather than the
+trade. With only a place chosen it shows what came from that place, by sector. Bars show each year's shares by default,
+since the measure of value changes and coverage varies; the amount can be shown instead. Years only partly transcribed
+(`curated_cust4_ledger_files.tsv`: 1841, 1847, 1867 and 1887 at present) are left off the map and the chart for now,
+since their missing countries would make the shares and totals mislead; the map and the chart name them. A year whose
+amount is under 2% of the commodity's median year is drawn as a dashed outline and left out of the ranking. Lines whose origin is not yet linked to a place are kept as
+their own band so that the shares are shares of the whole year. "United Kingdom" as a printed origin is the abstract
+at the end of a volume, not a place, and is left out.
+
+For a chosen commodity the chart can count quantity instead of value, and does so by default, since the values are
+official, computed or declared by turns while the amounts are what the clerks counted. An amount is read down its
+unit's chain (tons, hundredweights, quarters, pounds; quarters and bushels; loads and cubic feet, a load being 50 cubic
+feet) as `curated_cust4_unit_scales.tsv` sets out, and only amounts in one unit family are added together: a commodity
+counted by weight in some years and by grain measure in others (wheat, for instance) is charted in one family at a time,
+with a picker for the other. Amounts in other units, or that cannot be read down the chain, are left out, and the
+subtitle gives the share of the commodity's lines that were counted and the years with no amount in the unit. The 1870
+ledger gives values only, and units that are sums of money are not in the table.
+
+## Checks against the ledgers' totals
+
+From 1870 each ledger closes with an abstract: the total of every article over all countries, entered under "United
+Kingdom", "Abstract" or "All Countries". Where the countries of an article do not add up to it, a line has usually
+been misread, and the build corrects a line only when the evidence points to that line alone:
+
+- `exact`: one figure, one slip away from the figure as read (a digit misread, left out, added, or two digits
+  swapped), makes the countries add up to the total to within a pound, and no other line or slip does. Figures of
+  fewer than three digits are not used, since too many small numbers are one slip from a gap by chance.
+- `near`: the countries exceed the total by at least £10,000 and 2% of it, and one slip that lowers one line (and no
+  other) removes 98% of the excess, other small slips remaining.
+- `doubled`: the excess is one line entered twice (same origin and figure); the second is kept as `repeated_line`.
+
+The countries falling short of the total is not taken as evidence on its own, since lines missing or mapped to another
+article do that. Only the figures in pounds change: the `*_as_printed` columns keep what was read, the line carries a
+flag (`figure_corrected_to_total`, `figure_corrected_near_total`, `line_entered_twice`), and every change is listed in
+`cust4_figure_corrections.tsv`. For 1855 to 1869, which have no abstracts, the import totals of Layer 1's hand
+transcription of the Annual Statements stand in where an article has one total for the year (flags ending `_hand`).
+The build corrects 74 figures, 67 against the abstracts and 7 against the hand totals, and sets aside 16 doubled
+lines. Most
+articles that still disagree do so because the abstract's heading and the countries' headings reach different
+concepts, or because several slips fall in one article.
+
+Tallow, checked against the hand transcription (the Annual Statements from 1853; CUST-based accounts before), now
+agrees to within 1% in every year transcribed in full except 1882 (two slips in one article, 0.97) and 1890 (Russia
+North read as 99,219 against about 9,929, 1.05). The quantities of 1810, 1812, 1820 and 1824, with England and
+Scotland added, agree with the parliamentary accounts of tallow imported into Great Britain (1825 and 1828 returns)
+to within 0.5%; Russia matches to the ton.
+
+A check of official values was tried and left out: the official rate of a heading from a given origin is fixed, but
+Scotland's rates differ from England's, several headings mix sorts with different rates, and the "Great Britain"
+column mixes both, so too many lines depart from the rate for good reason.

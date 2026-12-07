@@ -1,0 +1,50 @@
+unit_norm	family	lead_part	max_parts	rationale
+lb	weight	lb	2	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz. Two parts are lb and oz.
+lb oz	weight	lb	2	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+lb & oz	weight	lb	2	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+cwt	weight	cwt	3	"Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz. Clerks often head a column ""Cwt"" and write cwt, qr and lb in it (2,437 lines), so the parts are read down from cwt."
+cwts	weight	cwt	3	"Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz. As ""Cwt""."
+cwt qr lb	weight	cwt	3	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+cwt q lb	weight	cwt	3	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+cwts qr lb	weight	cwt	3	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+cwts q lb	weight	cwt	3	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+c qr lb	weight	cwt	3	"Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz. Here ""C"" is the hundredweight."
+c q lb	weight	cwt	3	"Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz. Here ""C"" is the hundredweight."
+cts q lb	weight	cwt	3	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+ton	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz. Parts are read down from tons.
+tons	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz. Parts are read down from tons.
+ton cwt	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+tons cwt qr lb	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+tons cwt q lb	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+ton cwt qr lb	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+ton cwt q lb	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+tons cwts qr lb	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+tons c q lb	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+t c q lb	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+t c qr lb	weight	ton	4	Avoirdupois weight: 1 ton = 20 cwt, 1 cwt = 4 qr = 112 lb, 1 qr = 28 lb, 1 lb = 16 oz.
+bush	grain	bush	1	Grain and seed measure: 1 quarter = 8 bushels. Read as bushels.
+qr bush	grain	qr	2	Grain and seed measure: 1 quarter = 8 bushels. Read as bushels.
+quarters	grain	qr	2	Grain and seed measure: 1 quarter = 8 bushels. Read as bushels. The lines are seeds and malt, measured in quarters.
+quarter	grain	qr	2	"Grain and seed measure: 1 quarter = 8 bushels. Read as bushels. As ""Quarters""."
+qr	grain	qr	2	Grain and seed measure: 1 quarter = 8 bushels. Read as bushels. Used alone for seeds (linseed, rape, tares, hemp), measured in quarters.
+gal	liquid	gal	1	Wine and spirit measure: 1 tun = 4 hogsheads, 1 hogshead = 63 gallons. Read as gallons. A figure in two parts (gallons and quarts or pints, not stated) is not read.
+tun hhd gal	liquid	tun	3	Wine and spirit measure: 1 tun = 4 hogsheads, 1 hogshead = 63 gallons. Read as gallons.
+t h g	liquid	tun	3	Wine and spirit measure: 1 tun = 4 hogsheads, 1 hogshead = 63 gallons. Read as gallons. T, H, G: tuns, hogsheads, gallons.
+tun	liquid	tun	3	Wine and spirit measure: 1 tun = 4 hogsheads, 1 hogshead = 63 gallons. Read as gallons.
+proof gal	proof_gallons	gal	1	Proof gallons: spirits measured at proof strength, a different quantity from bulk gallons, so kept apart.
+pf gal	proof_gallons	gal	1	"Proof gallons, as ""Proof gal""."
+gal (including overproof)	proof_gallons	gal	1	"Gallons including overproof: proof gallons, as ""Proof gal""."
+load ft	timber_cubic	load	2	Timber: the customs load is 50 cubic feet (the unit timber duties were charged on). Read as cubic feet.
+load & ft	timber_cubic	load	2	Timber: the customs load is 50 cubic feet (the unit timber duties were charged on). Read as cubic feet.
+ld ft	timber_cubic	load	2	Timber: the customs load is 50 cubic feet (the unit timber duties were charged on). Read as cubic feet.
+load	timber_cubic	load	2	Timber: the customs load is 50 cubic feet (the unit timber duties were charged on). Read as cubic feet.
+cubic ft	timber_cubic	ft	1	Timber: the customs load is 50 cubic feet (the unit timber duties were charged on). Read as cubic feet.
+number	count	no	1	A count of items.
+no	count	no	1	A count of items.
+doz no	count	doz	2	Dozens and single items: 1 dozen = 12.
+pairs	pairs	pair	1	A count of pairs (boots, shoes, gloves), kept apart from single items.
+pair	pairs	pair	1	"As ""Pairs""."
+pieces	pieces	piece	1	A count of pieces (of cloth and the like), kept apart from other counts because a piece is not a fixed size.
+yd	length_yards	yd	1	Linear yards.
+sq yd	area_square_yards	sqyd	1	Square yards.
+square yd	area_square_yards	sqyd	1	Square yards.

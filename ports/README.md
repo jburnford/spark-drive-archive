@@ -114,6 +114,32 @@ and carry their kind in the Linked Places export. An island colony whose name st
 or port and every unlinked logbook name. Bays, roads and anchorages are left as ports, and so are capes that
 were trading places (the Cape of Good Hope, Cape Palmas). It will not be complete.
 
+## Lloyd's Register, 1830s (provisional)
+
+`lloyds_1830s_ports.tsv` lists the places named in the Lloyd's Registers of 1830 (Shipowners' book), 1833
+(Underwriters' book), 1834 and 1838, about 57,000 ship entries. A register names a place in three roles: the
+port a ship belongs to (from 1834), its destined voyage, and where it was built. The gazetteer carries the
+three counts per port (`lloyds_1830s_home_port_entries`, `_destination_entries`, `_built_entries`) and the
+source tag `lloyds_register_1830s`.
+
+This is provisional. It rests on one machine reading (Chandra OCR) of four volumes, not checked by hand, and
+the OCR is known to misread and sometimes to invent text. More volumes will be added, and a ship's entry
+repeats from year to year, so agreement across years is expected to correct it.
+
+On faint pages the OCR sometimes repeats one row many times; three or more identical rows running are counted
+once (537 rows left out, all in the 1838 volume).
+
+The registers contract most names (Sndrlnd, Liverp'l, Qubc) and print no positions. A printed form is linked
+to a port only when exactly one port fits, by the same name, by vowels left out, by an apostrophe standing
+for missing letters, or by a form cut short with a full stop; or by a decision in
+`curated_lloyds_1830s_places.tsv` (`curated_port`), which also marks the names that are countries, provinces,
+seas or trades ("Coastr", "Baltic", "Wales"). Thirty British and Baltic ports the registers name were in no
+other source; they are new ports with a Wikidata entry chosen by name and description from the snapshot
+(`curated_lloyds_1830s_new_ports.tsv`, `link_basis` `lloyds_1830s_curated`). Forms linked only by looser
+rules, and unlinked forms, are not in the table. The contracted spellings are in `port_name_variants.tsv`
+with `name_form` `contraction`, and are left out of the Linked Places export. The parsing and linking
+scripts are not yet in this repository.
+
 ## Thin evidence
 
 `thin_evidence` marks a port that only Enslaved.org names, and from no more than two shipping events (Kendal:

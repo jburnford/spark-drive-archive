@@ -102,7 +102,7 @@ def load_sources():
     ports = {}
 
     def get(key, name):
-        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "attested": {}, "also": {}, "lloyds": None, "name": name, "ttj": None, "cliwoc": None, "enslaved": None, "canada": None, "urquhart": None})
+        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "attested": {}, "also": {}, "lloyds": None, "lloyds30": None, "name": name, "ttj": None, "cliwoc": None, "enslaved": None, "canada": None, "urquhart": None})
 
     graph = json.loads((TTJ_ROOT / "kg" / "timber_kg.json").read_text(encoding="utf-8"))
     for n in graph["nodes"]:
@@ -192,6 +192,7 @@ def load_sources():
         p["canada"] = c
     load_urquhart(ports, get)
     load_lloyds(ports, get)
+    load_lloyds_1830s(ports, get)
     # Dated attestation: every logbook day carries its voyage's two end ports and a year.
     con = duckdb.connect()
     q = f"""select port, Year, Nationality, count(*) from (
@@ -308,6 +309,54 @@ def load_lloyds(ports, get):
             attest(p, r["port_as_printed"], "lloyds_register_1889_90", int(r["ships"]), 1889, 1890, "attested", "ships registered", r["name_form"])
 
 
+def load_lloyds_1830s(ports, get):
+    """Add the places named in the Lloyd's Registers of 1830, 1833, 1834 and 1838 (ports/lloyds_1830s_ports.tsv).
+
+    PROVISIONAL: one machine reading of four volumes. The registers name a place as the port a ship belongs to,
+    as its destined voyage, and as where it was built, mostly in contracted form (Sndrlnd, Liverp'l), and print
+    no positions. Only forms linked by an exact name, a plain contraction or a curated decision are in the table.
+    A form linked to a port already here adds its counts and its spelling to that port and never changes that
+    port's link, point or name. A curated port no source here had named becomes a new port with the Wikidata
+    entry the table gives, marked `lloyds_1830s_curated`.
+    """
+    src = OUT / "lloyds_1830s_ports.tsv"
+    if not src.exists():
+        return
+    by_id = {"oep:port_" + k.replace(" ", "_"): p for k, p in ports.items()}
+    with open(src, encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")
+                if r["link_basis"] in ("exact", "vowels_dropped", "apostrophe", "cut_short", "curated_port", "curated_new_port")]
+
+    def add(p, r):
+        d = p["lloyds30"] = p["lloyds30"] or {"home": 0, "dest": 0, "built": 0, "entry": None}
+        d["home"] += int(r["home_port_entries"]); d["dest"] += int(r["destination_entries"]); d["built"] += int(r["built_entries"])
+        form = "as_printed" if r["link_basis"] == "exact" else "contraction"
+        p["also"][r["place_as_printed"]] = form
+        attest(p, r["place_as_printed"], "lloyds_register_1830s", int(r["home_port_entries"]) + int(r["destination_entries"]) + int(r["built_entries"]),
+               int(r["volumes"].split()[0]), int(r["volumes"].split()[-1]), "attested", "ship entries", form)
+
+    new = defaultdict(list)
+    for r in rows:
+        if r["link_basis"] == "curated_new_port":
+            new[r["wikidata_qid"]].append(r)
+            continue
+        p = by_id.get(r["gazetteer_port_id"])
+        if p is None:
+            raise SystemExit(f"lloyds_1830s_ports.tsv: {r['place_as_printed']!r} names a port that is not in the gazetteer (stale?): {r['gazetteer_port_id']}")
+        add(p, r)
+    for qid, rs in sorted(new.items()):
+        best = rs[0]
+        name, key = best["linked_name"], norm(best["linked_name"])
+        if not key or key in ports:
+            key = f"{key} lloyds 1830s {qid.lower()}"
+        p = get(key, name)
+        for r in rs:
+            add(p, r)
+        p["names"][name] += 1
+        p["lloyds30"]["entry"] = {"qid": qid, "label": best["linked_name"], "desc": best["wd_description"], "sitelinks": 0,
+                                  "lat": float(best["lat"]), "lon": float(best["lon"])}
+
+
 def load_curated():
     path, out = OUT / "curated_port_links.tsv", {}
     if not path.exists():
@@ -361,6 +410,7 @@ def main():
     for key in sorted(ports):
         p = ports[key]
         t, c, en, ca, u, ll = p["ttj"], p["cliwoc"], p["enslaved"], p["canada"], p["urquhart"], p["lloyds"]
+        l3 = p["lloyds30"]
         book_link = u and u["entry"] and not (t and t["lat"] is not None) and not (en and en["lat"] is not None)
         src_pt = (t["lat"], t["lon"], "timber_trades_journal", TTJ_KM) if t and t["lat"] is not None else \
                  (en["lat"], en["lon"], "enslaved_org", TTJ_KM) if en and en["lat"] is not None else \
@@ -401,6 +451,8 @@ def main():
             link, basis, dist = u["entry"], u["basis"], u["km"]
         if not link and not cur and ll and ll["entry"]:
             link, basis = ll["entry"], ll["basis"]             # by name and flag or printed region: no position to check
+        if not link and not cur and l3 and l3["entry"]:
+            link, basis = l3["entry"], "lloyds_1830s_curated"  # a British port chosen by name from a contracted form: no position to check
         if link and src_pt and not (u and link is u["entry"]):
             dist = f"{km(src_pt[0], src_pt[1], link['lat'], link['lon']):.0f}"
         # the point shown: the timber project's own, else the linked entry's. A logbook position is never shown.
@@ -423,7 +475,8 @@ def main():
             "wikidata_qid": link["qid"] if link else "", "wd_label": link["label"] if link else "",
             "wd_description": link["desc"] if link else "", "link_basis": basis, "km_from_source_point": dist,
             "sources": " ".join(s for s, x in (("timber_trades_journal", t), ("cliwoc_logbooks", c), ("enslaved_org", en),
-                                                    ("canadian_trade_tables", ca), ("urquhart_1910", u), ("lloyds_register_1889_90", ll)) if x),
+                                                    ("canadian_trade_tables", ca), ("urquhart_1910", u), ("lloyds_register_1889_90", ll),
+                                                    ("lloyds_register_1830s", l3)) if x),
             "ttj_shipments_out": t["out"] if t else "", "ttj_shipments_in": t["in"] if t else "",
             "cliwoc_mentions": c["mentions"] if c else "",
             "cliwoc_first_year": min(c["years"]) if c and c.get("years") else "",
@@ -441,10 +494,13 @@ def main():
             "urquhart_1910_country": u["country"] if u else "",
             "urquhart_1910_page": u["page"] if u else "",
             "lloyds_1889_90_ships": ll["ships"] if ll else "",
+            "lloyds_1830s_home_port_entries": l3["home"] if l3 else "",
+            "lloyds_1830s_destination_entries": l3["dest"] if l3 else "",
+            "lloyds_1830s_built_entries": l3["built"] if l3 else "",
             # known from Enslaved.org alone, and from no more than two of its shipping events: the record may be of
             # a ship's registration or owner at the place, not of a voyage from it
             "thin_evidence": f"only in Enslaved.org, {en['events']} shipping event{'' if en['events'] == 1 else 's'}"
-                             if en and not (t or c or ca or u or ll) and en["events"] <= THIN_EVENTS else "",
+                             if en and not (t or c or ca or u or ll or l3) and en["events"] <= THIN_EVENTS else "",
             "names_as_recorded": " | ".join(sorted({n for n, _ in p["attested"]})),   # a new Lloyd's port may be named by its linked entry, which no source prints
         }
         if row["port_id"] in not_ports:
@@ -459,7 +515,7 @@ def main():
                              "years_are": a["dated"] if a["first"] else "", "occurrences": a["n"], "counted_in": a["unit"],
                              "name_form": a["form"]})
         if not link:
-            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0) + (en["events"] if en else 0) + (ca["rows"] if ca else 0) + (1 if u else 0) + (ll["ships"] if ll else 0)
+            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0) + (en["events"] if en else 0) + (ca["rows"] if ca else 0) + (1 if u else 0) + (ll["ships"] if ll else 0) + (l3["home"] + l3["dest"] + l3["built"] if l3 else 0)
             why = ("no entry of that name" if not pool else "an entry of that name exists but not near the source's point"
                    if src_pt else "several entries of that name and no point to choose by")
             queue.append((weight, name, row["sources"], row["lat"], row["lon"], why,
@@ -517,7 +573,8 @@ def main():
     ]
     for label, grp in (("Timber Trades Journal", ttj), ("CLIWOC logbooks", cli), ("Enslaved.org", ensl),
                        ("Canadian trade tables", cana), ("Urquhart 1910", urq),
-                       ("Lloyd's Register 1889-90", [r for r in rows if "lloyds" in r["sources"]])):
+                       ("Lloyd's Register 1889-90", [r for r in rows if "lloyds_register_1889_90" in r["sources"].split()]),
+                       ("Lloyd's Register 1830s (provisional)", [r for r in rows if "lloyds_register_1830s" in r["sources"].split()])):
         rep.append(f"| {label} | {len(grp):,} | {sum(1 for r in grp if r['wikidata_qid']):,} | {sum(1 for r in grp if r['lat']):,} |")
     dated = [r for r in cli if r["cliwoc_first_year"]]
     rep += ["", f"{len(dated):,} of the {len(cli):,} logbook ports carry dates of use: the first and last year a logbook "
