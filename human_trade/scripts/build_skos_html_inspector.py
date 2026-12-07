@@ -503,7 +503,7 @@ def main():
                 p_rows.append([r["port_name"], round(float(r["lat"]), 3), round(float(r["lon"]), 3), r["wikidata_qid"],
                                (1 if "timber_trades_journal" in src else 0) + (2 if "cliwoc_logbooks" in src else 0)
                                + (4 if "enslaved_org" in src else 0) + (8 if "canadian_trade_tables" in src else 0)
-                               + (16 if "urquhart_1910" in src else 0) + (32 if "lloyds_register_1889_90" in src else 0),
+                               + (16 if "urquhart_1910" in src else 0) + (32 if "lloyds_register_1889_90" in src else 0) + (64 if "lloyds_register_1830s" in src else 0),
                                num(r["ttj_shipments_out"]) + num(r["ttj_shipments_in"]),
                                num(r["cliwoc_first_year"]), num(r["cliwoc_last_year"]), num(r["cliwoc_years_attested"]),
                                num(r.get("enslaved_org_first_year")), num(r.get("enslaved_org_last_year")),
@@ -511,7 +511,9 @@ def main():
                                num(r.get("canada_first_year")), num(r.get("canada_last_year")),
                                num(r.get("urquhart_1910_page")), num(r.get("lloyds_1889_90_ships")),
                                1 if r["link_basis"].startswith("lloyds_") else 0, 1 if r.get("thin_evidence") else 0,
-                               (r.get("urquhart_1910_id") or "").replace("urquhart1910:", "")])
+                               (r.get("urquhart_1910_id") or "").replace("urquhart1910:", ""),
+                               num(r.get("lloyds_1830s_home_port_entries")), num(r.get("lloyds_1830s_destination_entries")),
+                               num(r.get("lloyds_1830s_built_entries"))])
         port_stats["mapped"] = len(p_rows)
         (DOCS_HTML.parent / "data").mkdir(exist_ok=True)
         (DOCS_HTML.parent / "data" / "ports.json").write_text(json.dumps(p_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -981,7 +983,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
   <div id="tab-ports" class="panel">
     <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
       <strong>Ports, and when a source shows them in use.</strong>
-      {port_stats["ports"]:,} ports named in six sources; the {port_stats["mapped"]:,} with a known position are on the map.
+      {port_stats["ports"]:,} ports named in seven sources; the {port_stats["mapped"]:,} with a known position are on the map.
       Ship logbooks (CLIWOC) name a port as the start or end of a voyage, chiefly 1750–1850; Enslaved.org records slave-trade voyages at a port, 1590s–1860s;
       the <em>Timber Trades Journal</em> lists timber cargoes between ports, 1874–1900; the Canadian trade tables name the customs ports of
       Ontario and Quebec, 1763–1883, some of them lake, river or border posts; Urquhart's <em>Dues and Charges on Shipping in Foreign and
@@ -989,6 +991,8 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <em>Lloyd's Register of British and Foreign Shipping</em> for 1889–90 gives the port where each ship was registered (read by machine, not checked by hand).
       The register prints a port's name and no position, so a port known only from it was placed by its name and the flag of its ships: the port is real, but
       the place on the map may be another of the same name, and such ports are marked "placed by name".
+      The <em>Lloyd's Registers</em> of 1830, 1833, 1834 and 1838 name a place as the port a ship belongs to, as its destined voyage and as where it was built.
+      This is a provisional machine reading of four volumes: the registers contract most names (Sndrlnd, Liverp'l), and only forms read by a plain rule or a recorded decision are counted.
       A faint dot is a place only Enslaved.org names, from one or two shipping events (Kendal, 1800): it may record where a ship was registered or owned, not a port.
       Click a port that Urquhart (1910) describes to read what the book prints about it: its position, trade, harbour and charges.
       <strong>A date shows the port in use; a missing date shows nothing</strong>: the first four sources each cover one trade, one period and one
@@ -1010,6 +1014,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
         <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 8; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#6250d6;vertical-align:-1px"></span> Canadian trade tables</label>
         <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 16; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#b8327f;vertical-align:-1px"></span> Urquhart 1910</label>
         <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 32; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8a6a00;vertical-align:-1px"></span> Lloyd's Register 1889–90</label>
+        <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 64; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#00857a;vertical-align:-1px"></span> Lloyd's Register 1830s (provisional)</label>
         <span style="margin-left:8px;white-space:nowrap" title="Counted among the sources switched on">named by <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#6b7088;vertical-align:-1px"></span> two, <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#3d3d4a;vertical-align:-1px"></span> three, <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#000000;vertical-align:-1px"></span> four or more of these sources</span>
       </span>
     </div>
@@ -1018,13 +1023,13 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <div id="po-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
       <div>
         <div style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px">Ports on the map, by region</div>
-        <table><thead><tr><th>Region</th><th style="text-align:right">Ports</th><th style="text-align:right">Logbooks</th><th style="text-align:right">Enslaved.org</th><th style="text-align:right">Timber</th><th style="text-align:right">Canadian tables</th><th style="text-align:right">Urquhart 1910</th><th style="text-align:right">Lloyd's 1889–90</th></tr></thead>
+        <table><thead><tr><th>Region</th><th style="text-align:right">Ports</th><th style="text-align:right">Logbooks</th><th style="text-align:right">Enslaved.org</th><th style="text-align:right">Timber</th><th style="text-align:right">Canadian tables</th><th style="text-align:right">Urquhart 1910</th><th style="text-align:right">Lloyd's 1889–90</th><th style="text-align:right">Lloyd's 1830s</th></tr></thead>
         <tbody id="po-regions"></tbody></table>
       </div>
     </div>
     <h3 id="po-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
     <table>
-      <thead><tr><th>Port</th><th>Wikidata</th><th>Ship logbooks</th><th>Enslaved.org voyages</th><th>Canadian trade tables</th><th>Urquhart 1910</th><th style="text-align:right">Ships registered 1889–90</th><th style="text-align:right">Timber shipments 1874–1900</th></tr></thead>
+      <thead><tr><th>Port</th><th>Wikidata</th><th>Ship logbooks</th><th>Enslaved.org voyages</th><th>Canadian trade tables</th><th>Urquhart 1910</th><th style="text-align:right">Ships registered 1889–90</th><th style="text-align:right">Lloyd's 1830s: home port · voyage · built</th><th style="text-align:right">Timber shipments 1874–1900</th></tr></thead>
       <tbody id="po-tbody"></tbody>
     </table>
   </div>
@@ -2555,8 +2560,8 @@ function drawArchiveTable(placeRows) {{
 
 // ---- Ports: every port with a position, by source and by the years a source shows it in use ----
 let PO = null, POMAP = null, POLAYER = null;
-const poState = {{period: '', src: 63}};
-const PO_HUE = {{1: '#008300', 2: '#2a78d6', 4: '#eb6834', 8: '#6250d6', 16: '#b8327f', 32: '#8a6a00'}}, PO_MANY = {{2: '#6b7088', 3: '#3d3d4a', 4: '#000000'}};
+const poState = {{period: '', src: 127}};
+const PO_HUE = {{1: '#008300', 2: '#2a78d6', 4: '#eb6834', 8: '#6250d6', 16: '#b8327f', 32: '#8a6a00', 64: '#00857a'}}, PO_MANY = {{2: '#6b7088', 3: '#3d3d4a', 4: '#000000'}};
 const PO_REGIONS = [['British Isles', 49, 61, -11, 2], ['Baltic and Scandinavia', 53, 71, 4, 32], ['Western and southern Europe, Mediterranean', 30, 53, -10, 40],
   ['North America, Atlantic side', 24, 62, -100, -50], ['North America, Pacific side', 30, 62, -170, -115], ['Caribbean and Central America', 7, 24, -93, -58],
   ['South America', -56, 7, -82, -34], ['West and Central Africa', -18, 22, -18, 15], ['Southern and East Africa, Indian Ocean', -36, 12, 15, 60],
@@ -2589,6 +2594,7 @@ function poShown(p) {{
     if ((m & 8) && !hit(p[12], p[13])) m &= ~8;
     if ((m & 16) && !(1910 <= b && 1910 >= a)) m &= ~16;
     if ((m & 32) && !(1889 <= b && 1890 >= a)) m &= ~32;
+    if ((m & 64) && !(1830 <= b && 1838 >= a)) m &= ~64;
   }}
   return m;
 }}
@@ -2619,7 +2625,7 @@ function drawPorts() {{
   POLAYER = L.layerGroup().addTo(POMAP);
   const span = (f, l) => f ? (f === l ? String(f) : f + '–' + l) : '';
   const shown = PO.map(p => [p, poShown(p)]).filter(x => x[1]);
-  const reg = PO_REGIONS.map(r => [r[0], 0, 0, 0, 0, 0, 0, 0]); let other = [0, 0, 0, 0, 0, 0, 0];
+  const reg = PO_REGIONS.map(r => [r[0], 0, 0, 0, 0, 0, 0, 0, 0]); let other = [0, 0, 0, 0, 0, 0, 0, 0];
   const bits = m => {{ let n = 0; for (; m; m &= m - 1) n++; return n; }};
   shown.sort((a, b) => bits(a[1]) - bits(b[1]));      // ports named by more sources are drawn last, on top
   for (const [p, m] of shown) {{
@@ -2632,12 +2638,13 @@ function drawPorts() {{
         + ((m & 8) ? `<br>Canadian trade tables: ${{span(p[12], p[13])}}` : '')
         + ((m & 16) ? `<br>Urquhart 1910: p. ${{p[14]}}` + (p[18] ? ' — click for its description' : '') : '')
         + ((m & 32) ? `<br>Lloyd's Register 1889–90: ${{lmNum(p[15])}} ${{p[15] === 1 ? 'ship' : 'ships'}} registered` + (p[16] ? ' (placed by name)' : '') : '')
+        + ((m & 64) ? `<br>Lloyd's Register 1830s (provisional): home port of ${{lmNum(p[19])}}, voyage of ${{lmNum(p[20])}}, building place of ${{lmNum(p[21])}} ship entries` + (p[16] && !(p[4] & 32) ? ' (placed by name)' : '') : '')
         + ((m & 1) ? `<br>Timber Trades Journal: ${{lmNum(p[5])}} shipments, 1874–1900` : ''))
       .on('click', e => {{ if (p[18]) poUrquhart(p, e.target); }})
       .addTo(POLAYER);
     const r = PO_REGIONS.findIndex(r => p[1] >= r[1] && p[1] <= r[2] && p[2] >= r[3] && p[2] <= r[4]);
     const row = r < 0 ? other : reg[r], off = r < 0 ? 0 : 1;
-    row[off]++; if (m & 2) row[off + 1]++; if (m & 4) row[off + 2]++; if (m & 1) row[off + 3]++; if (m & 8) row[off + 4]++; if (m & 16) row[off + 5]++; if (m & 32) row[off + 6]++;
+    row[off]++; if (m & 2) row[off + 1]++; if (m & 4) row[off + 2]++; if (m & 1) row[off + 3]++; if (m & 8) row[off + 4]++; if (m & 16) row[off + 5]++; if (m & 32) row[off + 6]++; if (m & 64) row[off + 7]++;
   }}
   const td = v => `<td style="text-align:right">${{v ? lmNum(v) : '<span style="color:#aaa">0</span>'}}</td>`;
   document.getElementById('po-regions').innerHTML = reg.map(r => `<tr><td>${{r[0]}}</td>` + r.slice(1).map(td).join('') + '</tr>').join('')
@@ -2645,7 +2652,7 @@ function drawPorts() {{
   document.getElementById('po-note').textContent = lmNum(shown.length) + ' ports shown'
     + (poState.period ? ', in use at some point in ' + poState.period.replace('-', '–') + ' according to a source switched on.' : '.')
     + ' A port a source names without a position is not on the map.';
-  const weight = p => p[5] + p[8] * 20 + p[11] + (p[13] - p[12]) * 5 + p[15] * 5;
+  const weight = p => p[5] + p[8] * 20 + p[11] + (p[13] - p[12]) * 5 + p[15] * 5 + p[19] + p[20] + p[21];
   const top = shown.slice().sort((a, b) => weight(b[0]) - weight(a[0])).slice(0, 60);
   document.getElementById('po-table-title').textContent = 'Most attested ports in this selection (60 of ' + lmNum(shown.length) + ')';
   document.getElementById('po-tbody').innerHTML = top.map(([p, m]) => `<tr><td>${{esc(p[0])}}</td>`
@@ -2655,6 +2662,7 @@ function drawPorts() {{
     + `<td>${{(p[4] & 8) ? span(p[12], p[13]) : ''}}</td>`
     + `<td>${{(p[4] & 16) ? 'p. ' + p[14] : ''}}</td>`
     + `<td style="text-align:right">${{(p[4] & 32) ? lmNum(p[15]) + (p[16] ? ' · placed by name' : '') : ''}}</td>`
+    + `<td style="text-align:right">${{(p[4] & 64) ? lmNum(p[19]) + ' · ' + lmNum(p[20]) + ' · ' + lmNum(p[21]) : ''}}</td>`
     + `<td style="text-align:right">${{(p[4] & 1) ? lmNum(p[5]) : ''}}</td></tr>`).join('');
 }}
 

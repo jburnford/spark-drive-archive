@@ -34,6 +34,7 @@ SOURCES = {
     "enslaved_org": ("Enslaved: Peoples of the Historical Slave Trade", "https://enslaved.org"),
     "canadian_trade_tables": ("Canadian trade and navigation tables, 1763-1883 (Open Empire transcription)", SITE),
     "lloyds_register_1889_90": ("Lloyd's Register of British and Foreign Shipping, 1889-90 (port of registry)", ""),
+    "lloyds_register_1830s": ("Lloyd's Register of Shipping, 1830, 1833, 1834 and 1838 (port belonging to, destined voyage, where built); provisional machine reading", ""),
     "urquhart_1910": ("G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910", ""),
 }
 
