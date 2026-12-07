@@ -38,7 +38,7 @@
     "curated_archive_goods_crosswalk.tsv": 892,
     "curated_archive_place_crosswalk.tsv": 265,
     "curated_archive_qualifiers.tsv": 9,
-    "curated_cust4_port_fixes.tsv": 5,
+    "curated_cust4_port_fixes.tsv": 6,
     "curated_cust4_regions.tsv": 118,
     "curated_urquhart_trade_crosswalk.tsv": 287,
     "curated_urquhart_trade_lists.tsv": 4
@@ -414,8 +414,8 @@
       "bytes": 6384
     },
     "layer2_llm/urquhart_1910/curated_cust4_port_fixes.tsv": {
-      "sha256": "ead10fbbf97dda2fdbae61b11de28888780e65ed1bd1877eb8bc94167fe0f3f1",
-      "bytes": 939
+      "sha256": "3cdba774009e368dce9e62695ef8c581e5eded96a4960c7b5d5ee1ed260e9c3e",
+      "bytes": 1262
     },
     "layer2_llm/urquhart_1910/curated_cust4_regions.tsv": {
       "sha256": "8609609668e255410c5a63c94c3e005e55d1898535751f8dbd631d20594dc944",
@@ -430,12 +430,12 @@
       "bytes": 1024
     },
     "layer2_llm/urquhart_1910/cust4_1899_flows.tsv": {
-      "sha256": "eb5d68792a28735cb90496701a36417a348a7624f33393fb6b745c137d5e2c79",
-      "bytes": 1452377
+      "sha256": "604ba167e41071f8d0b83c06293806887c097132dab83bf4c5ca0b6a45518fa0",
+      "bytes": 1452445
     },
     "layer2_llm/urquhart_1910/cust4_1899_supplying_ports.tsv": {
-      "sha256": "4441c3ccf4f162bc225743e8128a18bdd925a33a9083c06e8d1ff61edb5f5ffb",
-      "bytes": 4701333
+      "sha256": "fd50ab8f74e679d2af27c1abe0bf782c34cab654ff51f15525dc2fd9298b19cf",
+      "bytes": 4702403
     },
     "layer2_llm/urquhart_1910/urquhart_trade_items.tsv": {
       "sha256": "e3d89e52e80619a3c8f31f46c998e22528073594b619fb280159fadf40138732",
@@ -554,8 +554,8 @@
       "bytes": 7299649
     },
     "docs/data/cust4-supplying-ports.json": {
-      "sha256": "4c28bb11a93a7bc9f5ebbd9ded2a7617e0cf601e74416a8ccaf83aaf228b914b",
-      "bytes": 562762
+      "sha256": "87abfb732cecacdccf70dedbe1881567465795470df52567e0aa15abb684b3cb",
+      "bytes": 562916
     },
     "docs/data/ports.json": {
       "sha256": "f2049a43f69b5d97b79863f3bdd78d75b0951c1db2b8840787922b63db046b56",
