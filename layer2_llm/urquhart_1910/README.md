@@ -23,6 +23,12 @@ Made by `scripts/build_urquhart_trade_layer.py`. Coverage, by basis and by secto
 | `curated_urquhart_trade_lists.tsv` | Lists the reading rule gets wrong, read by hand from the printed entry. |
 | `URQUHART_TRADE_REPORT.md` | Coverage of the current build. |
 
+| `cust4_1899_flows.tsv` | One row per flow of the 1899 CUST 4 import ledger (origin and commodity): its declared value, its share of UK imports of the commodity, and the Urquhart ports found for it. See *Supplying ports* below. |
+| `cust4_1899_supplying_ports.tsv` | One row per 1899 flow and Urquhart port that exports the same goods, with how close the goods match. |
+| `curated_cust4_regions.tsv` | Each ledger origin and the chapters (and coast) of Urquhart that hold its ports, with a rationale. |
+| `curated_cust4_port_fixes.tsv` | Ports the transcription files under the wrong chapter, placed by hand. |
+| `CUST4_1899_PORTS_REPORT.md` | Coverage of the 1899 link by value, the largest flows and their ports. |
+
 ## Reading a list
 
 1. **Where the list ends.** The transcription sometimes runs on from the list into the description of the
@@ -103,3 +109,52 @@ alkalis and potash, not to the wood-ash concept *Pearl and Pot Ashes*.
 - The links have not been reviewed item by item. The automatic bases (`concept_label`, `gazetteer_form`) were
   checked for the frequent terms, and wrong ones were overridden in the crosswalk (*cottons*, *manganese*,
   *herrings*, *raw cotton*).
+
+## Supplying ports: the 1899 CUST 4 ledger and Urquhart
+
+The CUST 4 import ledger of 1899 (`layer2_llm/cust4/`) says where the United Kingdom's imports came from, country by
+country and commodity by commodity, with a declared value. It does not say from which port. Urquhart lists the goods
+each port exports. `scripts/link_cust4_urquhart_ports.py` puts the two together: for each flow of the ledger (an
+origin and a commodity) it names the ports of that origin that Urquhart says export the same goods.
+
+**This is evidence of capacity, not a record of shipment.** Urquhart wrote eleven years after the ledger; his lists
+are summaries with no quantities; and a port that exported wheat in 1910 need not have sent the wheat of 1899 to
+Britain. The link narrows the question "which ports?" to the ports that, by one contemporary guide, handled those
+goods.
+
+**Flows.** Ledger lines of 1899 that reach a commodity concept, without the abstract for all countries and without
+lines marked `not_commodity`. The ledger's origin wordings vary between the four parts ("Russia: Northern Ports",
+"Russia—Northern Ports"); they are compared in normalised form (`origin_key`). Values are the declared values of
+the ledger (`real_value_pounds`). A flow's lines are kept apart by `ledger_filing`: `own_heading`, or
+`class_of_heading` for a line the CUST 4 layer files under its class's catch-all because the vocabulary has no
+concept for it (*Animals, living: Oxen* under *Animals Unenumerated*).
+
+**Origins and ports.** `curated_cust4_regions.tsv` gives, for each origin wording (a regular expression on the
+normalised wording), the Urquhart chapter and section that hold its ports (`*` any section, `-` no section). Where
+the ledger splits a country by coast and Urquhart does not, a `coast_rule` on the port's printed position does it:
+the Atlantic ports of the United States and Canada (with the Gulf of Mexico, the St. Lawrence and the Lakes) lie
+east of 105°W, the Pacific ports west of it; Russia's northern ports (the Baltic with Finland, and the White Sea)
+lie north of 50°N, its southern ports (the Black Sea and Azov) south of it. A port with no position cannot pass a
+coast rule. The transcription files a few ports under the wrong chapter (Funchal under Madagascar, Massowah under
+Portuguese East Africa); a scan for ports far from the rest of their chapter found them, and
+`curated_cust4_port_fixes.tsv` places or leaves out the ones with lists. Origins with no port in Urquhart (the
+Channel Islands, Gibraltar, Madeira, the whale fisheries) have no link.
+
+**How the goods match** (`match_level`, strongest first):
+
+| match_level | Meaning | Example |
+|---|---|---|
+| `same_concept` | Urquhart's term reaches the ledger's concept. | Bengal *Jute*: Chittagong "jute". |
+| `term_covers_group` | Urquhart's term reaches the commodity group the ledger's concept is in. | US Atlantic *Indian Corn or Maize*: New Orleans "grain". |
+| `same_group` | Urquhart's term reaches another concept of the same group. | Egypt *Cotton Raw*: Alexandria "cotton". |
+| `term_covers_sector` | Urquhart's term reaches the ledger concept's sector. Weak. | US Atlantic *Paraffin* (a wax): New Orleans "cotton-seed products", placed by the crosswalk only in the sector of oils, fats and waxes. A coincidence of this kind is why the level is weak. |
+| `residual_heading_in_group` | The ledger line's own heading is a customs catch-all (*Goods Unenumerated Manufactured*) and Urquhart's term is in its group. Weak: the catch-all does not say which goods. | |
+
+The first three are counted as strong evidence in the report. Each port is listed once per flow, at its strongest
+match. `cust4_1899_flows.tsv` gives `link_status`: `ports_found`; `no_port_exports_it` (the origin has ports in
+Urquhart, but none lists these goods); `ports_without_export_lists`; `no_urquhart_ports`. Port rows carry the port
+gazetteer's `port_id` and Wikidata link, so flows can be mapped to ports.
+
+In the current build about 84% of the 1899 import value (mapped to a commodity) has at least one port with strong
+evidence; `CUST4_1899_PORTS_REPORT.md` has the figures. The ledger year can be changed with
+`OE_CUST4_LINK_YEAR`, but the curated regions were written for the wordings of 1899.

@@ -208,6 +208,23 @@ def main():
         check("Urquhart trade layer: no term is linked without a recorded basis",
               not [r for r in urows if r["mapping_basis"] in ("", "unmapped", "unspecific", "not_commodity", "new_concept_needed") and r["target_id"]])
 
+    sp = ROOT / "layer2_llm" / "urquhart_1910" / "cust4_1899_supplying_ports.tsv"
+    if sp.exists():
+        import csv
+        with open(sp, encoding="utf-8", newline="") as fh:
+            srows = list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
+        with open(sp.parent / "cust4_1899_flows.tsv", encoding="utf-8", newline="") as fh:
+            frows = list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
+        with open(ROOT / "ports" / "urquhart_1910_ports.jsonl", encoding="utf-8") as fh:
+            uq_ports = {json.loads(l)["urquhart_id"] for l in fh if l.strip()}
+        levels = {"same_concept", "term_covers_group", "same_group", "term_covers_sector", "residual_heading_in_group"}
+        check(f"CUST 4 1899 supplying ports: every link names a port of Urquhart and a match level ({len(srows):,})",
+              all(r["urquhart_id"] in uq_ports and r["match_level"] in levels for r in srows))
+        flow_keys = {(r["origin_key"], r["concept_id"], r["ledger_filing"]) for r in frows}
+        check(f"CUST 4 1899 supplying ports: every link belongs to a ledger flow, and every flow is listed once ({len(frows):,})",
+              all((r["origin_key"], r["concept_id"], r["ledger_filing"]) in flow_keys for r in srows)
+              and len(flow_keys) == len(frows))
+
     from verify_entity_pages import verify_pages
     verify_pages(man, ext, net, check)
 

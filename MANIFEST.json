@@ -27,6 +27,8 @@
     "curated_archive_goods_crosswalk.tsv": 892,
     "curated_archive_place_crosswalk.tsv": 265,
     "curated_archive_qualifiers.tsv": 9,
+    "curated_cust4_port_fixes.tsv": 5,
+    "curated_cust4_regions.tsv": 118,
     "curated_urquhart_trade_crosswalk.tsv": 287,
     "curated_urquhart_trade_lists.tsv": 4
   },
@@ -352,13 +354,25 @@
       "sha256": "4a3aea76566be7f3925c2a4ce8ec09f778c28c20bf14670e258aaaa9271c9a34",
       "bytes": 600
     },
+    "layer2_llm/urquhart_1910/CUST4_1899_PORTS_REPORT.md": {
+      "sha256": "5157d34e2c374640b66a2a291cb060dadb7591e40e90e5f7162c3afdca192411",
+      "bytes": 11896
+    },
     "layer2_llm/urquhart_1910/README.md": {
-      "sha256": "219202826097616b432ffcbc163ab57ee0fbc1a4199fcff793bfa7acf05af1fe",
-      "bytes": 7045
+      "sha256": "9b14586d7b3a4f1da77269a784e6d07fa28b9a375c1943abeef1aa77400b7d45",
+      "bytes": 12008
     },
     "layer2_llm/urquhart_1910/URQUHART_TRADE_REPORT.md": {
       "sha256": "527c3a3f7c44c0089ac9bca5cbc4016685bb7645e09ef551d40d60d654a628c2",
       "bytes": 6362
+    },
+    "layer2_llm/urquhart_1910/curated_cust4_port_fixes.tsv": {
+      "sha256": "ead10fbbf97dda2fdbae61b11de28888780e65ed1bd1877eb8bc94167fe0f3f1",
+      "bytes": 939
+    },
+    "layer2_llm/urquhart_1910/curated_cust4_regions.tsv": {
+      "sha256": "8609609668e255410c5a63c94c3e005e55d1898535751f8dbd631d20594dc944",
+      "bytes": 9216
     },
     "layer2_llm/urquhart_1910/curated_urquhart_trade_crosswalk.tsv": {
       "sha256": "c50a899f11830b2c51f62dfa5ba3f0eaf69c1c38e6bea9bd36788b0109db188c",
@@ -367,6 +381,14 @@
     "layer2_llm/urquhart_1910/curated_urquhart_trade_lists.tsv": {
       "sha256": "c15dc819567e411da5259d595d720adc2a0f5366a52392c46510b7027fa7e020",
       "bytes": 1024
+    },
+    "layer2_llm/urquhart_1910/cust4_1899_flows.tsv": {
+      "sha256": "98606d6e0f9f7416bf6126a5fc022b58fe7891c1f028b34f6d1a07ef6bee99d5",
+      "bytes": 1388597
+    },
+    "layer2_llm/urquhart_1910/cust4_1899_supplying_ports.tsv": {
+      "sha256": "dfeca4744072aa2df0e2730226192ebe706f42cf560c3e1348c1568d2948f795",
+      "bytes": 4431241
     },
     "layer2_llm/urquhart_1910/urquhart_trade_items.tsv": {
       "sha256": "e92a5b4263d81a2a520eca06a1b0a4a39724c73b652c713c2fa31913a69a2cd6",
