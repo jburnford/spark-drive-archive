@@ -337,6 +337,7 @@ def main():
                               key=lambda x: (-sum(x[1]), x[0]))
         led_tot = {"lines": sum(r[3] for r in led_years), "mapped": sum(r[4] for r in led_years),
                    "parts": sum(r[2] for r in led_years)}
+    led_span = f"{led_years[0][0]}–{led_years[-1][0]}" if led_years else ""
 
     # ---- Map of ledger origins: commodities entered under each linked place, by year (written beside the page)
     map_places, map_years, map_stats = [], [], {"lines": 0, "placed": 0}
@@ -347,7 +348,7 @@ def main():
             return re.sub(r"\s+", " ", x).strip()
         with open(origins_path, encoding="utf-8", newline="") as fh:
             origin = {r["origin_key"]: r for r in csv.DictReader(fh, delimiter="\t")}
-        lines = {}
+        lines, measures = {}, defaultdict(Counter)
         with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 if r["row_kind"] != "entry":
@@ -357,6 +358,9 @@ def main():
                 val = r["value_pounds"] or r["real_value_pounds"]
                 if val:
                     l["v"][r["destination"]] = float(val)
+                    # which value the map uses for this year: official (fixed rates), real (computed) or declared
+                    measures[r["year"]]["official" if r["value_pounds"] else
+                                        "declared" if "value_is_declared" in r["qa_flags"] else "real"] += 1
 
         def line_value(v):  # the widest division the ledger gives for the line
             for d in ("United Kingdom", "Great Britain"):
@@ -397,7 +401,9 @@ def main():
         map_years = sorted({y for pl in map_places for y in pl["y"]})
         (DOCS_HTML.parent / "data").mkdir(exist_ok=True)
         (DOCS_HTML.parent / "data" / "cust4-map.json").write_text(
-            json.dumps({"years": map_years, "places": map_places}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            json.dumps({"years": map_years, "places": map_places,
+                        "measures": {y: measures[y].most_common(1)[0][0] for y in map_years if measures[y]}},
+                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # ---- Timber Trades Journal layer: ports, routes and product forms (written beside the page)
     TTJ = BASE.parent / "layer2_llm" / "ttj"
@@ -733,7 +739,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     <button class="tab" id="btn-timber" onclick="switchTab('timber', this)">Timber Trade 1874–1900 ({ttj_stats["ports"]} ports)</button>
     <button class="tab" id="btn-ports" onclick="switchTab('ports', this)">Ports ({port_stats["ports"]:,})</button>
     <button class="tab" id="btn-archive" onclick="switchTab('archive', this)">Archives ({arch_stats["pages"]:,} page mentions)</button>
-    <button class="tab" id="btn-ledgers" onclick="switchTab('ledgers', this)">Customs Ledgers 1809–1860 ({led_tot["lines"]:,} lines)</button>
+    <button class="tab" id="btn-ledgers" onclick="switchTab('ledgers', this)">Customs Ledgers {led_span} ({led_tot["lines"]:,} lines)</button>
   </div>
 
   <!-- TAB 1: COMMODITIES -->
@@ -900,7 +906,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
   <!-- TAB: MAP OF LEDGER ORIGINS -->
   <div id="tab-map" class="panel">
     <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
-      <strong>Where Britain's imports came from, and what they were, 1809–1860.</strong>
+      <strong>Where Britain's imports came from, and what they were, {led_span}.</strong>
       The map shows the countries and places the customs ledgers (CUST 4) enter goods under; the treemap shows the commodities, grouped by sector.
       The two are linked: click a place to see what came from it, or click a commodity to see where it came from.
       {map_stats["placed"]:,} of {map_stats["lines"]:,} ledger lines ({(100 * map_stats["placed"] / map_stats["lines"]) if map_stats["lines"] else 0:.0f}%) are on the map.
@@ -2106,6 +2112,11 @@ function switchTab(name, btn) {{
 
 // ---- Linked map and treemap of ledger origins (Leaflet is loaded only when the tab is first opened) ----
 let MAPDATA = null, LMAP = null, MAPLAYER = null;
+const MEASURE_NOTE = {{
+  official: 'Values are official values, at fixed historic rates, not market prices. ',
+  real: 'Values are real values, computed by the customs at current prices; not comparable with the official values of earlier years. ',
+  declared: 'Values are those declared by importers, at current prices; a different measure from the official and computed real values of earlier years. ',
+}};
 const mapState = {{year: '', measure: 'v', place: null, concept: null}};
 // One fixed hue per sector (never re-assigned when a filter changes); neutral greys for the two residual groups.
 const SECTOR_HUE = {{
@@ -2187,9 +2198,9 @@ function drawLinked() {{
     (st.place ? chip('Place: <strong>' + esc(st.place.l) + '</strong>', 'mapState.place=null;drawLinked()') : '')
     + (st.concept ? chip('Commodity: <strong>' + esc(lmLabel(st.concept)) + '</strong>', 'mapState.concept=null;drawLinked()') : '');
   document.getElementById('map-note').textContent =
-    (st.measure === 'v' ? (st.year === '1860' ? 'Values in 1860 are real (declared) values; other years are official values at fixed historic rates. '
-        : st.year ? 'Values are official values, at fixed historic rates, not market prices. '
-        : 'All years: the sum of the years transcribed so far, some only in part; official values, except real values in 1860. ') : '')
+    (st.measure === 'v' ? (st.year ? (MEASURE_NOTE[(MAPDATA.measures || {{}})[st.year]] || '')
+        : 'All years: the sum of the years transcribed so far, some only in part. The measure of value changes: official values '
+          + 'at fixed historic rates to 1855, computed real values from 1857 to 1870, values declared by importers from 1875. ') : '')
     + 'Circle area and box area follow the chosen measure.';
   drawMapCircles(); drawTreemap(); drawLinkedTable();
 }}

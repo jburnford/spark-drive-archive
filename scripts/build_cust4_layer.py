@@ -91,6 +91,18 @@ ERA_COLUMNS = {
         "ignored_if_empty": [],
         "whole_pound_values": True,
     },
+    # 1870 layout: one value column for the whole United Kingdom, the computed real value, in whole pounds;
+    # no quantity, no split by flag, no official value and no duty. It is the same measure as the real value
+    # of 1855 to 1865 (computed, not declared), so it goes in the real-value columns without a flag.
+    "era5": {
+        "meta": ["vol_id", "era", "seq_num", "source_file", "year", "tna_ref", "ledger_page_num", "commodity",
+                 "commodity_group", "country", "is_total_row", "row_idx", "unit"],
+        "divisions": {
+            "United Kingdom": (None, None, None, None, None, "computed_real_value"),
+        },
+        "ignored_if_empty": [],
+        "whole_pound_values": True,
+    },
     # 1880s and 1890s layout: one quantity and one value for the United Kingdom, with no split by flag and
     # no official value. The value is the one declared by the importer, which replaced the computed real
     # value in 1871. It is written in the real-value columns, since both are current-price values and the
