@@ -16,6 +16,7 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `cust4_headings.tsv` | Every distinct heading: how it was read, the concept it maps to, and on what basis. |
 | `cust4_review_queue.tsv` | Headings with no concept yet, largest first, with candidate concepts. |
 | `cust4_units.tsv` | Every unit spelling and its normalised key. |
+| `cust4_repeated_images.tsv` | Page images transcribed twice: each image left out of the layer, the image of the same page that is kept, and how many of their lines are the same. Regenerated on every build. |
 | `cust4_origins.tsv` | Every printed country or place of origin, the place it is linked to, and the years it appears in. |
 | `curated_cust4_origin_crosswalk.tsv` | The curated link from each printed origin to a place, with a reason per row. |
 | `curated_cust4_minted_places.tsv` | Places defined by the project where Wikidata has no fitting entry. |
@@ -23,6 +24,8 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `curated_cust4_heading_crosswalk.tsv` | Curated heading-to-concept decisions, each with a rationale. |
 | `curated_cust4_minted_concepts.tsv` | Concepts defined from ledger headings that the vocabulary did not name, each placed in a commodity group with a rationale. |
 | `curated_cust4_class_prefixes.tsv` | Class headings of the ledger and the concept a line under them falls back to. |
+| `curated_cust4_ledger_files.tsv` | How many image files each year's ledger is held in. A year with fewer parts in the build is partly transcribed; the chart over time draws it lighter. |
+| `curated_cust4_unit_scales.tsv` | For each normalised unit, the family it measures (weight, grain measure, liquid measure, timber measure, number...), the part its first figure stands for, and how many parts a reading may have. The chart over time uses it to turn amounts such as `12.3.14` cwt into one quantity. A unit not in the table is not added up, and a new unit in the data stops the build until it is placed or left out on purpose. |
 | `curated_cust4_abbreviations.tsv` | Status wording and clerks' abbreviations, as patterns. |
 
 ## Parts in the build
@@ -37,6 +40,16 @@ that could not be read; the rates are close to those of the parts admitted befor
   43% of its lines are flagged `heading_not_read` and stay unmapped, though their country and figures are kept.
 - A second transcription of `CUST 4/40` part 5 (`1845_CUST_4-40_5`) repeats the pages of `1845_CUST-4-40_5` and is
   left out.
+- Some pages were photographed twice, as the next image or the one after, or again at the start of the next part
+  file (images 1 to 52 of the second 1830 part repeat images 71 to 122 of the first), and both images were
+  transcribed. The build compares images of a volume by the figures on their lines, ignoring the heading and origin
+  wording, which the two readings often give differently. Only lines with at least five digits count, so that small
+  sums do not match by chance. Two images are one page when at least 40% of the lines on each are the same: true
+  repeats share 46% or more, chance matches 16% or less. The image with more lines is kept and the others are left
+  out: 331 images and 10,269 lines in all, most in 1830 (1,951 lines), 1850, 1845 and 1825.
+  `cust4_repeated_images.tsv` lists them. Where the ledger has its own abstract (1870 to 1899), the countries' lines
+  now agree with it far more often. In 1880, for instance, 243 of 310 commodities agree to within 0.5%, against 140
+  before. Wheat in 1880 sums to 55,261,994 cwt against the abstract's 55,261,924.
 - 518 printed origins are not yet linked to a place (`link = not_yet_linked` in `cust4_origins.tsv`), and their
   lines are not on the map. Most years have 88% or more of their lines on the map; 1862, 1867, 1870, 1875 and 1882 to
   1899 have between 61% and 79%, because the later ledgers word their countries differently ("Australasia:
@@ -178,3 +191,21 @@ The value is the one the ledger gives for the year, and the measure changes: off
 computed real value from 1857 to 1870, value declared by importers from 1875. The map says which applies to the
 year shown, and the sum over all years mixes the three. A point stands for the linked place, so a large country sits
 at its centre and several wordings can share one point; the base map shows present-day borders.
+
+Below the map, a chart over time draws one stacked bar per transcribed year. With a commodity chosen it shows the places
+it came from; the commodity is followed through its substance group (all "Sugar" headings together, for instance),
+because each ledger words its headings differently and a single heading would chart its wording rather than the
+trade. With only a place chosen it shows what came from that place, by sector. Bars show each year's shares by default,
+since the measure of value changes and coverage varies; the amount can be shown instead. Years only partly transcribed
+(`curated_cust4_ledger_files.tsv`) are drawn lighter, and lines whose origin is not yet linked to a place are kept as
+their own band so that the shares are shares of the whole year. "United Kingdom" as a printed origin is the abstract
+at the end of a volume, not a place, and is left out.
+
+For a chosen commodity the chart can count quantity instead of value, and does so by default, since the values are
+official, computed or declared by turns while the amounts are what the clerks counted. An amount is read down its
+unit's chain (tons, hundredweights, quarters, pounds; quarters and bushels; loads and cubic feet, a load being 50 cubic
+feet) as `curated_cust4_unit_scales.tsv` sets out, and only amounts in one unit family are added together: a commodity
+counted by weight in some years and by grain measure in others (wheat, for instance) is charted in one family at a time,
+with a picker for the other. Amounts in other units, or that cannot be read down the chain, are left out, and the
+subtitle gives the share of the commodity's lines that were counted and the years with no amount in the unit. The 1870
+ledger gives values only, and units that are sums of money are not in the table.

@@ -8,6 +8,7 @@ Output: layer2_llm/cust4/
           cust4_observations.tsv.gz   one row per ledger line and division of the kingdom
           cust4_headings.tsv          every distinct heading, how it was read, which concept it maps to and why
           cust4_units.tsv             every unit spelling and its normalised key
+          cust4_repeated_images.tsv   page images transcribed twice, and the copy left out of the layer
           cust4_origins.tsv           every printed country or place of origin and the place it is linked to
           cust4_review_queue.tsv      headings with no concept, largest first, with candidate concepts
           CUST4_INGEST_REPORT.md
@@ -478,6 +479,89 @@ def read_volume(path):
     return rows, spec
 
 
+REPEAT_MIN_SHARE, REPEAT_MIN_LINES, REPEAT_MIN_DIGITS = 0.4, 3, 5
+
+
+def drop_repeated_images(ledger):
+    """Some ledger pages were photographed twice (the next image or the one after, or the opening images of the
+    next part file), and both images were transcribed. Lines are compared by their figures alone, since the two
+    readings often word a heading differently or leave out the origin; only lines whose figures carry at least
+    REPEAT_MIN_DIGITS digits count, so that small sums such as "1" or "2.0.0" do not match by chance. Two images of
+    one volume are the same page when at least REPEAT_MIN_LINES of these lines, and REPEAT_MIN_SHARE of the lines
+    on each image, are the same. In the 2026-12 data the shares of true repeats are 0.46 or more and those of
+    chance matches 0.16 or less. Of each group of images of one page, the one with most such lines is kept (the
+    earlier on a tie: a fuller image is the one that takes in the whole page); the others are dropped.
+    Returns the kept lines and one row per dropped image."""
+    sigs = defaultdict(Counter)  # (file, seq) -> Counter of line signatures
+    vol_of, year_of, lines_of = {}, {}, Counter()
+    for r in ledger:
+        lines_of[r["_file"], int(r["seq_num"])] += 1
+        year_of[r["_file"]] = r["year"]
+        sig = []
+        for div, cols in r["_spec"]["divisions"].items():
+            figs = tuple((r[c].strip() if c else "") for c in cols[:6])
+            if any(figs):
+                sig.append((div,) + figs)
+        sig = tuple(sig)
+        if len(re.sub(r"\D", "", "".join("".join(s[1:]) for s in sig))) >= REPEAT_MIN_DIGITS:
+            p = (r["_file"], int(r["seq_num"]))
+            sigs[p][sig] += 1
+            vol_of[p] = r["tna_ref"]
+    by_vol = defaultdict(list)
+    for p in sigs:
+        by_vol[vol_of[p]].append(p)
+    parent = {}
+
+    def find(p):
+        while parent.get(p, p) != p:
+            p = parent[p]
+        return p
+    pair_info = {}
+    for pages in by_vol.values():
+        index = defaultdict(set)
+        for p in pages:
+            for s in sigs[p]:
+                index[s].add(p)
+        for b in pages:
+            shared = Counter()
+            for s, k in sigs[b].items():
+                for a in index[s]:
+                    if a < b:
+                        shared[a] += min(k, sigs[a][s])
+            nb = sum(sigs[b].values())
+            for a, m in shared.items():
+                na = sum(sigs[a].values())
+                if m >= REPEAT_MIN_LINES and m / nb >= REPEAT_MIN_SHARE and m / na >= REPEAT_MIN_SHARE:
+                    pair_info[a, b] = (m, na, nb)
+                    ra, rb = find(a), find(b)
+                    if ra != rb:
+                        parent[max(ra, rb)] = min(ra, rb)
+    groups = defaultdict(list)
+    for a, b in pair_info:
+        for p in (a, b):
+            if p not in groups[find(p)]:
+                groups[find(p)].append(p)
+    dropped = {}
+    for members in groups.values():
+        keep = min(members, key=lambda p: (-sum(sigs[p].values()), p))
+        for p in members:
+            if p == keep:
+                continue
+            m, na, nb = pair_info.get((min(p, keep), max(p, keep)), (0, 0, 0))
+            if not m:  # joined to the kept image through a third image of the same page
+                m = sum(min(k, sigs[keep][s]) for s, k in sigs[p].items() if s in sigs[keep])
+            dropped[p] = {"tna_ref": vol_of[p], "source_file": p[0], "image_seq": p[1], "repeat_of_file": keep[0],
+                          "repeat_of_image_seq": keep[1], "lines_compared": sum(sigs[p].values()),
+                          "lines_on_kept_image": sum(sigs[keep].values()), "lines_the_same": m}
+    kept = [r for r in ledger if (r["_file"], int(r["seq_num"])) not in dropped]
+    rows = sorted(dropped.values(), key=lambda d: (d["source_file"], d["image_seq"]))
+    for d in rows:
+        d["year"] = year_of[d["source_file"]]
+        d["ledger_lines_dropped"] = lines_of[d["source_file"], d["image_seq"]]
+    print(f"repeated images: {len(rows)} dropped ({len(ledger) - len(kept):,} ledger lines)")
+    return kept, rows
+
+
 def main():
     quals, words = load_abbreviations()
     reg = load_registry()
@@ -503,6 +587,8 @@ def main():
         for r in rows:
             r["_spec"], r["_file"] = spec, path.name
             ledger.append(r)
+
+    ledger, repeated = drop_repeated_images(ledger)
 
     # ---- headings: read once per distinct (group, commodity) ----
     heading_info = {}
@@ -751,6 +837,13 @@ def main():
         w.writeheader()
         w.writerows(hrows)
 
+    rep_cols = ["year", "tna_ref", "source_file", "image_seq", "repeat_of_file", "repeat_of_image_seq",
+                "ledger_lines_dropped", "lines_compared", "lines_on_kept_image", "lines_the_same"]
+    with open(OUT / "cust4_repeated_images.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=rep_cols, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(repeated)
+
     with open(OUT / "cust4_units.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["unit_as_printed", "unit_norm", "ledger_rows"])
@@ -904,6 +997,17 @@ def main():
         for q in h["status_qualifiers"].split(";"):
             if q:
                 qc[q] += h["ledger_rows"]
+    rep_by_year = defaultdict(lambda: [0, 0])
+    for d in repeated:
+        rep_by_year[d["year"]][0] += 1
+        rep_by_year[d["year"]][1] += d["ledger_lines_dropped"]
+    rep += ["", "## Page images transcribed twice\n",
+            "Some pages were photographed twice and both images transcribed. Images are compared by the figures "
+            f"on their lines; where at least {REPEAT_MIN_SHARE:.0%} of the lines on each of two images of a volume are "
+            "the same, they are one page, and only the image with more lines is kept (see `drop_repeated_images` "
+            "and `cust4_repeated_images.tsv`). The ledger lines above are counted after this.\n",
+            "| Year | Images left out | Ledger lines left out |", "|---|---|---|"]
+    rep += [f"| {y} | {a:,} | {b:,} |" for y, (a, b) in sorted(rep_by_year.items())] or ["| none | | |"]
     rep += ["", "## Status wording read out of headings\n", "| Qualifier | Ledger lines |", "|---|---|"]
     rep += [f"| {q} | {n:,} |" for q, n in sorted(qc.items())]
     rep += ["", "## Arithmetic the ledger should satisfy\n",
