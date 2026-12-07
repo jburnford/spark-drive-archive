@@ -26,7 +26,11 @@ Output, all under ports/:
                                    description and every side heading (Accommodation, Pilotage, Port Charges,
                                    Pro Forma Charges ...) with its text, in the order printed
   urquhart_<edition>_index_names.tsv  every name in the book's index, the page it points to, and the port entry
-                                   it belongs to: about twice as many names as there are port entries
+                                   it belongs to: about twice as many names as there are port entries. basis:
+                                   heading (the name is the heading's), see_reference, named_in_heading (the
+                                   one heading on that page that contains the name: "Pamban" in "PAUMBEN, OR
+                                   PAMBAN"), described_in_running_text, entry_running_on_that_page (weakest:
+                                   the last port starting at or before that page)
 
 coord_status: read | suspect (reads cleanly but falls outside its continent) | unparsed (printed, but not
 as plain degrees and minutes) | none. Nothing is corrected by hand.
@@ -74,7 +78,11 @@ PART_NAMES = {"europe", "africa", "america", "asia", "australasia", "europe medi
 LIMITS = {"Europe and Mediterranean Sea": (25, 82, -75, 62), "Africa": (-48, 38, -30, 75),
           "America": (-58, 84, -180, -24), "Asia": (-12, 78, 25, 180), "Australasia": (-56, 30, None, None)}
 
-HEADING = re.compile(r"^([A-ZÀ-ÞŒ][A-Za-zÀ-ÿŒœ0-9 .,'’\-()&]{2,70}?)[.,]?$")
+HEADING = re.compile(r"^([A-ZÀ-ÞŒ][A-Za-zÀ-ÿŒœ0-9 .,'’\-()&]{2,70}?)[.,]?\s*[¹²³⁴⁵⁶⁷⁸⁹*†‡]*$")
+FOOTNOTE = re.compile(r"\s*[¹²³⁴⁵⁶⁷⁸⁹*†‡]+$")       # a footnote mark after a heading ("MESSINA.¹")
+# Lower-case joining words a heading in capitals may carry between two of its words ("BORDEAUX and PAUILLAC.").
+JOINER = re.compile(r"(?<=\S) (?:and|or|of|on|the|in|de|del|della|di|da|das|do|dos|du|des|la|le|les|el|en|et|y|"
+                    r"sur|der|den|van|von|à|au|aux) (?=\S)")
 SEE = re.compile(r"^\(?\s*See\s+(.+?)(?:,?\s*p(?:age|p)?\.?\s*(\d+))?[.)\s]*$", re.I)
 COORD = re.compile(r"\blat[.,]*\s*(\d.{0,15}?)\s*([NSEW])\b[.,]*\s*,?\s*(?:and\s+)?long[.,]*\s*(\d.{0,15}?)\s*([EW])\b", re.S)
 CLEAN = re.compile(r"^(\d{1,3})\s?°\s?(?:(\d{1,2})\s?['’′]?)?\s?(?:(\d{1,2})\s?[\"”″])?$")
@@ -200,8 +208,9 @@ def clipped(country, heading):
 
 
 def is_caps(s):
-    """A heading: capitals throughout, apart from a bracketed qualifier ("KINGSTOWN (St. Vincent).")."""
-    bare = re.sub(r"\([^)]*\)?", "", s)
+    """A heading: capitals throughout, apart from a bracketed qualifier ("KINGSTOWN (St. Vincent)."), lower-case
+    joining words between two words in capitals ("BORDEAUX and PAUILLAC.") and a footnote mark ("MESSINA.¹")."""
+    bare = JOINER.sub(" ", re.sub(r"\([^)]*\)?", "", FOOTNOTE.sub("", s)))
     return bool(bare.strip(" .,")) and bare == bare.upper() and sum(c.isalpha() for c in bare) >= 3
 
 
@@ -333,7 +342,10 @@ def main():
             if m and sum(c.isalpha() for c in name) >= 3:
                 hit = [n for n in pending if same(n, name) or clipped(n, name)] or \
                       [n for n in countries_near(countries, printed) if key(n) == key(name)]
-                again = cur and cur["kind"] == "country" and key(cur["name"]) == key(name)
+                # A heading that repeats the chapter's just above it is the chapter's port ("ADEN and PERIM."
+                # then "ADEN.", "ST. PIERRE and MIQUELON." then, after its weights, "ST. PIERRE.").
+                land = next((b for b in reversed(blocks) if b["kind"] == "country"), None)
+                again = land and printed - land["page"] <= 1 and (key(land["name"]) + " ").startswith(key(name) + " ")
                 if hit and not again:
                     if hit[0] in pending:
                         pending.remove(hit[0])
@@ -517,6 +529,14 @@ def main():
                  or (p["printed_page"] < ie["page"] and False)]
         target = ie["see"] or ""
         hit = [p for p in cands if target and same(target, p["name_as_printed"])]
+        if not hit:      # a heading on that page that names it: "Pamban" in "PAUMBEN, OR PAMBAN", "St. Vincent" in
+            #             "KINGSTOWN (St. Vincent)"; only when one heading there does
+            keys = [k for k in {key(n) for n in ie["names"] + ([target] if target else [])} if len(k) >= 4]
+            named = [p for p in ports if p["printed_page"] == ie["page"] and not p.get("described_within")
+                     and any(re.search(r"(?<!\S)%s(?!\S)" % re.escape(k), key(p["name_as_printed"])) for k in keys)]
+            if len(named) == 1:
+                ie["entry"], ie["entry_basis"] = named[0]["urquhart_id"], "named_in_heading"
+                continue
         if not hit:      # the entry that is running on that page: the last port starting at or before it
             before = [p for p in ports if p["printed_page"] <= ie["page"]]
             hit = before[-1:] if before and ie["page"] - before[-1]["printed_page"] <= 40 else []

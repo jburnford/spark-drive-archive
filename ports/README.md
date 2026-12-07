@@ -141,13 +141,13 @@ Made by `scripts/extract_urquhart_ports.py` (with `OE_URQUHART_EDITION=1869`) an
 heading, its parts, the index's other names) equal to a name of exactly one 1910 port in the countries the
 chapter covers, and within 50 km where 1869 prints a position. `link_basis` says which rule made it (the
 values are set out at the head of `link_urquhart_1869_ports.py`); `similar_name_in_chapter_countries` (a near
-spelling, Mogadore / Mogador) is the weakest automatic one. Of the 453 ports, 416 reach a gazetteer port and
-391 a Wikidata item. 45 links are made by hand: older spellings the rules miss (Foo-Choo-Foo for Foochow,
+spelling, Mogadore / Mogador) is the weakest automatic one. Of the 453 ports, 419 reach a gazetteer port and
+394 a Wikidata item. 45 links are made by hand: older spellings the rules miss (Foo-Choo-Foo for Foochow,
 Hakodadi for Hakodate), island or river headings whose text names their port (Madeira: "Funchal ... is the only
-port of entry"), and two misprinted positions (Acre's longitude, Dominica's latitude). 37 ports are left
+port of entry"), and two misprinted positions (Acre's longitude, Dominica's latitude). 34 ports are left
 unlinked by hand, with a reason: islands, rivers and countries described as a whole (Cuba, the Loire, New
 Granada), and ports the 1910 edition or its extraction lacks (Omoa, Realejo, Ascension; Acapulco falls in
-the pages missing from the 1910 scan; Bordeaux and Messina are in the 1910 book but not yet in its extraction).
+the pages missing from the 1910 scan).
 
 ## Names that are not ports
 
