@@ -8,20 +8,20 @@ The 1899 ledger, lines mapped to a commodity, without the abstract for all count
 
 | link_status | value | share |
 |---|---:|---:|
-| ports_found | £418,004,497 | 94.0% |
-| no_port_exports_it | £24,298,106 | 5.5% |
+| ports_found | £418,709,018 | 94.2% |
+| no_port_exports_it | £23,593,585 | 5.3% |
 | ports_without_export_lists | £685,761 | 0.2% |
 | region_without_ports | £0 | 0.0% |
 | no_urquhart_ports | £1,679,478 | 0.4% |
 
 | strongest match | value | share |
 |---|---:|---:|
-| same_concept | £145,483,679 | 32.7% |
-| term_covers_group | £52,587,088 | 11.8% |
-| same_group | £182,386,381 | 41.0% |
-| term_covers_sector | £16,259,116 | 3.7% |
+| same_concept | £145,523,750 | 32.7% |
+| term_covers_group | £52,600,888 | 11.8% |
+| same_group | £182,397,147 | 41.0% |
+| term_covers_sector | £16,899,000 | 3.8% |
 | residual_heading_in_group | £21,288,233 | 4.8% |
-| none | £26,663,345 | 6.0% |
+| none | £25,958,824 | 5.8% |
 
 Origins with no port in Urquhart: Channel Islands (£1,519,505); Madeira (£64,442); Gibraltar (£48,793); Whale Fisheries:- Northern (£28,924); Western coast of Africa not particularly designated (£11,316); Western Coast of Africa not particularly designated (£4,139); Spanish Possessions in Western Africa (Including Fernando Po) (£2,113); St. Helena (£246)
 
@@ -70,10 +70,10 @@ The fifty largest flows by declared value, with the ports Urquhart names as expo
 | United States of America: Ports on the Pacific | Wheat | £2,115,869 | 10% | same_concept | Astoria | Monterey | Port Townsend | Portland (Oregon) | San Diego Harbour | San Francisco | Seattle | Tacoma | Umpqua River |
 | United States of America: Ports on the Atlantic | Leather Dressed | £2,084,926 | 52% | same_group | New York | Wilmington (Del.) |
 | Russia: Southern Ports | Barley | £1,958,677 | 40% | same_concept | Anakria | Anapa | Batoum | Berdiansk | Eupatoria | Ghenitch | Horli | Kertch | Kherson | Mariupol | Nicolaieff | Novorossiisk | Odessa | Otchemtchyry | Poti | R |
-| France | Wine in Bottles Sparkling Champagne | £1,940,350 | 100% | same_group | Ajaccio | Bastia | Blaye | Boulogne | Calais | Cette | Dieppe | Havre | Hennebont | Honfleur | La Ciotat | La Rochelle | Marennes | Marseilles | Mentone | Nante |
+| France | Wine in Bottles Sparkling Champagne | £1,940,350 | 100% | same_group | Ajaccio | Bastia | Blaye | Bordeaux and Pauillac | Boulogne | Calais | Cette | Dieppe | Havre | Hennebont | Honfleur | La Ciotat | La Rochelle | Marennes | Mars |
 | Spain | Oranges | £1,919,035 | 88% | same_concept | Adra | Aguilas | Algeciras | Alicante | Almeria | Burriana | Cadiz | Castellon De La Plana | Corunna | Cullera | Denia | Estepona | Garrucha | Gijon | Huelva |  |
 | Bombay | Wheat | £1,909,152 | 9% | same_concept | Bombay | Karachi | Surat |
-| France | Butter | £1,908,848 | 11% | same_concept | Boulogne | Carentan | Cherbourg | Dieppe | Honfleur | Isigny | Landerneau | Morlaix | Rouen | St. Malo And St. Servan | St. Nazaire | St. Vaast |
+| France | Butter | £1,908,848 | 11% | same_concept | Bordeaux and Pauillac | Boulogne | Carentan | Cherbourg | Dieppe | Honfleur | Isigny | Landerneau | Morlaix | Rouen | St. Malo And St. Servan | St. Nazaire | St |
 | United States of America: Ports on the Atlantic | Oats | £1,841,347 | 44% | term_covers_group | Baltimore | Boston | Buffalo | Chicago | Galveston | Mobile | New Orleans | New York | Newport News | Norfolk | Pensacola | Philadelphia | Port Arthur | Portlan |
 | Egypt | Cotton Seeds | £1,839,921 | 90% | same_concept | Alexandria | Port Said | Port Sudan |
 | Canada: Ports on the Atlantic | Wheat | £1,801,953 | 8% | same_group | Halifax | Montreal | Quebec |

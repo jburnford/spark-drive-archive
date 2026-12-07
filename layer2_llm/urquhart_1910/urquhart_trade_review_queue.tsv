@@ -1,5 +1,8 @@
 # G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed. (1910). Machine transcription of the page images; not checked by hand.
 term_key	term_example	mentions	ports	in_imports	in_exports	candidates
+bread	bread	3	3	3	0	htc:doc_guarana_bread Guarana Bread ; htc:0251 Biscuit and Bread
+briquettes	briquettes	3	3	2	1	
+dyes	dyes	3	3	1	2	htc:0765 Dye Stuffs Bark ; htc:0096 Dye Woods Logwood ; htc:0088 Dye Woods Unenumerated ; htc:0054 Dye Stuffs Unenumerated
 agricultural	agricultural	2	2	2	0	htc:1867 Straw For Agricultural purposes ; htc:0194 Agricultural Products Unenumerated ; htc:0227 Manufactures Agricultural Implements ; htc:1812 Machinery and Millwork Steam Engines Agricultural
 all kinds of european merchandise	All kinds of European merchandise	2	2	2	0	
 american bread stuffs	American bread-stuffs	2	2	2	0	htc:doc_curry_stuff Curry Stuff ; htc:doc_guarana_bread Guarana Bread ; htc:0251 Biscuit and Bread ; htc:doc_american_vermilion American Vermilion
@@ -16,8 +19,6 @@ bog ore	bog ore	2	2	0	2	htc:0457 Tin Ore ; htc:0427 Zinc Ore ; htc:0258 Lead Ore
 boots	boots	2	2	2	0	htc:0213 Boots and Shoes ; htc:0657 Boots and Shoes of Caoutchouc ; htc:1635 Boots and Shoes of other Materials ; htc:0966 Leather Manufactures Boot Backs
 box shooks	box shooks	2	2	1	1	htc:0404 Shooks Box ; htc:1417 Sugar Box Shooks ; htc:0808 Boxes ; htc:0395 Sugar Boxes
 boxwood	boxwood	2	2	0	2	htc:1104 Wood and Timber Hardwoods Boxwood
-bread	bread	2	2	2	0	htc:doc_guarana_bread Guarana Bread ; htc:0251 Biscuit and Bread
-briquettes	briquettes	2	2	1	1	
 brooms	brooms	2	2	0	2	htc:doc_broom_corn Broom Corn ; htc:2034 Corn Brooms ; htc:0863 Brooms and Brushes
 brown ware	brown-ware	2	2	0	2	htc:led_spa_ware Spa Ware ; htc:1821 Sanitary Ware ; htc:1340 Lacquered Ware ; htc:1332 Red Pottery Stoneware Brown and Yellow Ware
 building timber	building timber	2	2	2	0	htc:0252 Timber Ash ; htc:0137 Timber Elm ; htc:0029 Timber Oak ; htc:1022 Timber Pine
@@ -52,7 +53,6 @@ dried vegetables	dried vegetables	2	2	1	1	htc:1194 Vegetables Dried ; htc:0080 V
 dry	dry	2	2	0	2	htc:1829 Ginger Dry ; htc:0020 Hides Raw Dry ; htc:0221 Fish Salted Dry ; htc:2053 Halibut Dry Salted
 dry figs	dry figs	2	2	0	2	htc:0474 Figs ; htc:1829 Ginger Dry ; htc:1145 Figs Dried ; htc:0800 Figs and Fig Cake
 dyeing and tanning materials	dyeing and tanning materials	2	2	2	0	htc:sec_hides_skins_tanning Hides, Skins, Furs, Leather & Tanning Materials ; htc:0964 Extract of Bark or Other Vegetable Substance for Tanning or Dyeing ; htc:1322 Bleaching Materials ; htc:1619 Other Bleaching Materials
-dyes	dyes	2	2	1	1	htc:0765 Dye Stuffs Bark ; htc:0096 Dye Woods Logwood ; htc:0088 Dye Woods Unenumerated ; htc:0054 Dye Stuffs Unenumerated
 eider down	eider-down	2	2	0	2	htc:1642 Down
 esparto fibre	esparto fibre	2	2	0	2	htc:0822 Esparto and other Vegetable Fibres for making Paper ; htc:doc_ejoo_fibre Ejoo Fibre ; htc:1543 Coir Fibre ; htc:doc_tampico_fibre Tampico Fibre
 european goods	European goods	2	2	2	0	htc:0999 Fancy Goods ; htc:1885 Dry Goods manufactured ; htc:1556 Electrical Goods and Apparatus ; htc:0175 Goods Unenumerated Manufactured
@@ -100,6 +100,7 @@ pearl shell	pearl shell	2	2	0	2	htc:0861 Mother of Pearl Shells ; htc:1315 Pearl
 persian woollen carpets	Persian woollen carpets	2	2	0	2	htc:0850 Woollen Manufactures Carpets and Rugs ; htc:led_carpets Carpets ; htc:0173 Woollen ; htc:1582 Woollen Yarn
 pickled fish	pickled fish	2	2	1	1	htc:0038 Fish Pickled ; htc:0197 Fish Unenumerated Pickled ; htc:0752 Fish ; htc:0387 Sea Fish Unenumerated Pickled
 pine	pine	2	2	0	2	htc:0218 Red Pine ; htc:0527 Pine Logs ; htc:0566 Deals Pine ; htc:0082 White Pine
+pitwood	pitwood	2	2	0	2	
 plants	plants	2	2	0	2	htc:1907 Seeds and Plants ; htc:0574 Trees, Shrubs and Plants ; htc:0198 Plants Shrubs Trees and Flower Roots ; htc:grp_bast_plant_fibres Plant & Bast Fibres (Cotton, Flax, Hemp, Jute)
 portland cement	Portland cement	2	2	2	0	htc:0540 Cement ; htc:1103 Cement for Building and Engineering purposes ; htc:1887 Copper, black or coarse, cement copper and copper in pigs ; htc:2061 Metals viz. Copper black or coarse, cement copper and copper in pigs
 preserved provisions	preserved provisions	2	2	2	0	htc:0753 Ginger Preserved ; htc:2055 Herring Preserved ; htc:0548 Lobsters Preserved ; htc:1638 Preserved unenumarated
@@ -169,6 +170,7 @@ american flour stuffs	American flour-stuffs	1	1	1	0	htc:0009 Flour ; htc:doc_cur
 american piece goods	American piece goods	1	1	1	0	htc:1897 Piece Goods of India Muslin ; htc:0862 Cotton Piece Goods of India ; htc:1941 Piece Goods of India Nankeen ; htc:1896 Piece Goods of India Calicoes
 american provisions	American provisions	1	1	1	0	htc:doc_american_vermilion American Vermilion ; htc:grp_meats_provisions Meats & Cured Provisions ; htc:1992 Furs and Peltries Tiger (American) ; htc:led_provisions_not_otherwise_described Provisions, not otherwise described
 ammoniac salts	ammoniac salts	1	1	1	0	htc:0257 Salt ; htc:doc_sal_ammoniac Sal Ammoniac ; htc:1685 Quinine and Quinine Salts ; htc:1220 Salt Rock and White
+ammunition	ammunition	1	1	1	0	htc:1299 Small Arms Ammunition ; htc:1505 Ammunition Shot and Shell ; htc:0598 Arms and Ammunition Gunpowder ; htc:2063 Small Arms Ammunition Military
 an illegible copper regulus	an[illegible] copper regulus	1	1	0	1	htc:1214 Copper Ore and Regulus ; htc:0303 Copper Regulus (and Precipitate from 1886 onward) ; htc:0296 Copper ; htc:1755 Copper. fine, contained in ore, matte, regulus, &c
 anatto seed	anatto seed	1	1	0	1	htc:doc_dam_seed Dam seed ; htc:1504 Oil Seed ; htc:0790 Seed Oil ; htc:doc_worm_seed Worm Seed
 angora hair	Angora hair	1	1	0	1	htc:0818 Hair ; htc:1892 Hair Human ; htc:0255 Horse Hair ; htc:1555 Camels Hair
@@ -299,6 +301,7 @@ clams	clams	1	1	0	1	htc:1012 Clams or other
 clams for canning purposes	clams for canning purposes	1	1	0	1	htc:1012 Clams or other ; htc:1620 Oysters for Breeding Purposes ; htc:1867 Straw For Agricultural purposes ; htc:1195 Vegetables Preserved by Canning
 clay pipes	clay pipes	1	1	0	1	htc:doc_china_clay China Clay ; htc:1344 Staves Pipe ; htc:0678 Clay Manufactures ; htc:1451 Clay unmanufactured
 cleaned rice	cleaned rice	1	1	0	1	htc:1414 Rice whole and cleaned ; htc:0164 Rice ; htc:1568 Rice not Whole and Cleaned ; htc:1577 Rice Meal
+cloth goods	Cloth goods	1	1	1	0	htc:1491 Oil Cloth ; htc:0999 Fancy Goods ; htc:doc_china_grass_cloth China Grass Cloth ; htc:1885 Dry Goods manufactured
 coa	coa	1	1	1	0	
 coa paper	coa paper	1	1	1	0	htc:0614 Paper Hangings ; htc:1256 Paper Unprinted ; htc:1473 Paper Strawboard ; htc:0642 Paper Unenumerated
 coal oil	coal-oil	1	1	1	0	htc:0111 Coal ; htc:0661 Coals ; htc:grp_fossil_fuels_mineral_oils Coal, Coke & Mineral Oils ; htc:1056 Oil Mineral Coal and Kerosene Crude
@@ -391,6 +394,7 @@ empty barrels	empty barrels	1	1	0	1	htc:0442 Barrels Empty ; htc:2026 Bags, Empt
 english and american manufactured goods	English and American manufactured goods	1	1	1	0	htc:1885 Dry Goods manufactured ; htc:0175 Goods Unenumerated Manufactured ; htc:0999 Fancy Goods ; htc:1500 Fuel Manufactured
 english piece goods	english piece goods	1	1	1	0	htc:1897 Piece Goods of India Muslin ; htc:0862 Cotton Piece Goods of India ; htc:1941 Piece Goods of India Nankeen ; htc:1896 Piece Goods of India Calicoes
 esparto cords	esparto cords	1	1	0	1	htc:0822 Esparto and other Vegetable Fibres for making Paper ; htc:1361 Paper Making Materials Esparto and other Vegetable Fibres ; htc:1807 logs, cedar, capable of being made into shingle bolts (duty $150 per cord)
+essence of oranges	Essence of oranges	1	1	0	1	htc:0659 Oranges ; htc:doc_orange_peel Orange peel ; htc:1580 Essence of Lemons ; htc:0321 Essence of Spruce
 essences of geranium and ylang ylang	essences of geranium and ylang ylang	1	1	0	1	htc:doc_geranium_oil Geranium Oil ; htc:1580 Essence of Lemons ; htc:0321 Essence of Spruce ; htc:led_essences_not_otherwise_described Essences, not otherwise described
 essential	essential	1	1	0	1	htc:0186 Chemical Essential or Perfumed Oils ; htc:1095 Seed Oil not Essential or Medicinal
 essential oils	essential oils	1	1	0	1	htc:0186 Chemical Essential or Perfumed Oils ; htc:1095 Seed Oil not Essential or Medicinal ; htc:doc_tung_oil Tung Oil ; htc:doc_rusa_oil Rusa Oil
@@ -472,6 +476,7 @@ granite stones	granite stones	1	1	1	0	htc:0205 Stone ; htc:0748 Stone Ornamental
 grape fruit	grape fruit	1	1	0	1	htc:0987 Fruit ; htc:0673 Grapes ; htc:0453 Dried Fruit ; htc:0048 Fruit Green
 grass mats and bags	grass mats and bags	1	1	0	1	htc:1939 Mats Cane ; htc:doc_lemon_grass Lemon Grass ; htc:2026 Bags, Empty ; htc:0462 Grass Seeds
 green	green	1	1	0	1	htc:doc_green_ebony Green Ebony ; htc:0048 Fruit Green ; htc:1921 Copper Ore Green ; htc:0388 Apples Green or Ripe
+green and pickled fruit	green and pickled fruit	1	1	0	1	htc:0048 Fruit Green ; htc:0987 Fruit ; htc:doc_green_ebony Green Ebony ; htc:0453 Dried Fruit
 green oil	green oil	1	1	0	1	htc:doc_tung_oil Tung Oil ; htc:doc_rusa_oil Rusa Oil ; htc:doc_neem_oil Neem Oil ; htc:doc_cade_oil Cade Oil
 grey cloth	Grey cloth	1	1	1	0	htc:1491 Oil Cloth ; htc:doc_china_grass_cloth China Grass Cloth ; htc:0694 Woollen Manufactures Cloths ; htc:1681 Oil Cloth For Floor Coverings
 groceries of all kinds	groceries of all kinds	1	1	1	0	
@@ -479,6 +484,7 @@ grocery	grocery	1	1	1	0
 ground bark	ground bark	1	1	0	1	htc:1768 Bark ; htc:doc_elm_bark Elm Bark ; htc:doc_coto_bark Coto Bark ; htc:1483 Bark work
 ground nut cake	ground-nut cake	1	1	0	1	htc:1391 Nuts and Kernels Ground Nuts ; htc:0962 Nuts ; htc:0166 Oil Cake ; htc:doc_kola_nuts Kola Nuts
 ground nut oil	ground-nut oil	1	1	0	1	htc:0965 Oil Coco-nut ; htc:0625 Cocoa-nut Oil ; htc:1983 Nuts for expressing oil ; htc:1391 Nuts and Kernels Ground Nuts
+groundnut oil	groundnut oil	1	1	0	1	htc:doc_tung_oil Tung Oil ; htc:doc_rusa_oil Rusa Oil ; htc:doc_neem_oil Neem Oil ; htc:doc_cade_oil Cade Oil
 gutta jelotong	gutta jelotong	1	1	0	1	htc:0696 Gutta Percha ; htc:0967 Gutta Percha Raw ; htc:1353 Gutta Percha Manufactures of ; htc:grp_latexes_elastic_gums Latexes & Elastic Gums (Caoutchouc, India Rubber, Gutta Percha)
 gutta percha india rubber	gutta-percha india-rubber	1	1	0	1	htc:0696 Gutta Percha ; htc:0142 India Rubber ; htc:grp_latexes_elastic_gums Latexes & Elastic Gums (Caoutchouc, India Rubber, Gutta Percha) ; htc:0967 Gutta Percha Raw
 hair in bales	hair in bales	1	1	0	1	htc:0818 Hair ; htc:1892 Hair Human ; htc:0255 Horse Hair ; htc:1555 Camels Hair
@@ -488,6 +494,7 @@ hard wood	hard wood	1	1	1	0	htc:0019 Other woods ; htc:doc_musk_wood Musk Wood ;
 hard woods	hard woods	1	1	0	1	htc:0019 Other woods ; htc:doc_musk_wood Musk Wood ; htc:doc_lima_wood Lima Wood ; htc:doc_iron_wood Iron Wood
 hardware goods	hardware goods	1	1	1	0	htc:0074 Hardware ; htc:0999 Fancy Goods ; htc:0359 Iron and Hardware ; htc:1885 Dry Goods manufactured
 hay in bales	hay in bales	1	1	0	1	htc:0061 Hay ; htc:grp_fodder_oilcakes Hay, Straw, Bran & Oilseed Cakes
+hazel nuts	hazel nuts	1	1	0	1	htc:0962 Nuts ; htc:doc_kola_nuts Kola Nuts ; htc:doc_betel_nut Betel Nut ; htc:doc_physic_nut Physic Nut
 heavy castings	heavy castings	1	1	0	1	htc:0977 Iron Castings ; htc:1687 Steel Castings ; htc:0337 Castings Unenumerated
 hemlock bark extract for tanning	hemlock bark extract for tanning	1	1	0	1	htc:0266 Bark Extract of Hemlock ; htc:0964 Extract of Bark or Other Vegetable Substance for Tanning or Dyeing ; htc:1335 Bark for Tanning Oak ; htc:2065 Barks for Tanning Chestnut
 herba matte	"""Herba matte"	1	1	0	1	htc:1755 Copper. fine, contained in ore, matte, regulus, &c ; htc:1297 Metals viz. Nickle, fine, contained in ore, matte, or speiss ; htc:1925 Metals, viz. Copper, fine, contained in ore, matte, regulus, &c. ; htc:1420 Copper fine, Contained in ore, matte, regulus; and black or coarse copper, and copper cement
@@ -538,6 +545,7 @@ lac	lac	1	1	0	1	htc:0983 Gum Lac ; htc:0677 Gum Lac, Seed, Shell, Stick, and Dye
 lath wood	lath wood	1	1	0	1	htc:0333 Laths ; htc:0019 Other woods ; htc:doc_musk_wood Musk Wood ; htc:doc_lima_wood Lima Wood
 laurel leaves	laurel leaves	1	1	0	1	htc:doc_bay_leaves Bay Leaves ; htc:0773 Gold Leave ; htc:led_rose_leaves Rose Leaves ; htc:doc_buchu_leaves Buchu Leaves
 lava stone	lava stone	1	1	0	1	htc:0205 Stone ; htc:doc_pumice_stone Pumice Stone ; htc:1940 Paving Stones ; htc:1822 Stone Wrought
+lemon juice	lemon juice	1	1	0	1	htc:1553 Lemons ; htc:led_juice_of_lemons_limes_or_oranges Juice of Lemons, Limes or Oranges ; htc:doc_lemon_grass Lemon Grass ; htc:doc_cassava_juice Cassava Juice
 lemongrass oil	lemongrass oil	1	1	0	1	htc:doc_tung_oil Tung Oil ; htc:doc_rusa_oil Rusa Oil ; htc:doc_neem_oil Neem Oil ; htc:doc_cade_oil Cade Oil
 linen textiles	linen textiles	1	1	1	0	htc:1025 Linen Rags ; htc:0370 Linen Yarn ; htc:1979 Linen Waste ; htc:0265 Linen Manufactures
 linen textures	linen textures	1	1	1	0	htc:1025 Linen Rags ; htc:0370 Linen Yarn ; htc:1979 Linen Waste ; htc:0265 Linen Manufactures
@@ -662,7 +670,6 @@ pipe clay	pipe-clay	1	1	1	0	htc:doc_china_clay China Clay ; htc:1344 Staves Pipe
 pipes	pipes	1	1	0	1	htc:1344 Staves Pipe ; htc:1049 Wrought Iron Tubes and Pipes ; htc:1678 Iron and Steel Pipes and Fittings Cast ; htc:1232 Pipes of Clay Wood or other Materials for Smoking Tobacco
 pistachios	pistachios	1	1	0	1	htc:doc_pistachio_nuts Pistachio Nuts
 pit coal	pit-coal	1	1	1	0	htc:0111 Coal ; htc:0661 Coals ; htc:1027 Coals, Culm, or Cinders ; htc:1261 Coal Products not Dyes
-pitwood	pitwood	1	1	0	1	
 placer gold	placer gold	1	1	0	1	htc:1919 Gold Bars ; htc:0773 Gold Leave ; htc:1350 Watches Gold ; htc:1183 Plate of Gold
 planed boards	planed boards	1	1	0	1	htc:0004 Planks and Boards ; htc:1100 Paper Wood Pulp Board ; htc:0424 Timber viz Boards Clap ; htc:0944 Timber viz Boards Paling
 plantation produce	plantation produce	1	1	0	1	
@@ -670,6 +677,7 @@ plantation stores	Plantation stores	1	1	1	0	htc:1118 Ordnance Stores and Ammunit
 plates	plates	1	1	1	0	htc:1991 Cul plates ; htc:0907 Plate Glass ; htc:1208 Plate Silver ; htc:1183 Plate of Gold
 platinum	platinum	1	1	0	1	htc:1258 Platinum wrought or unwrought ; htc:1669 Metals, viz. Platinum, contained in concentrates or other forms
 ploughs	ploughs	1	1	1	0	
+plums	plums	1	1	0	1	htc:1014 Plums Raw ; htc:0544 Plums Dried or Preserved ; htc:0888 Plums French and Prunelloes ; htc:1909 Succades and Confectionary Plums Preserved in Sugar
 pod pepper	pod pepper	1	1	0	1	htc:doc_long_pepper Long Pepper ; htc:0149 Pepper (Spice)
 pongees	pongees	1	1	0	1	htc:1279 Silk Manufactures Pongees and Pongee Handkerchiefs
 porpoise oil	porpoise oil	1	1	0	1	htc:1861 Fish Oil Porpoise ; htc:doc_tung_oil Tung Oil ; htc:doc_rusa_oil Rusa Oil ; htc:doc_neem_oil Neem Oil
@@ -750,6 +758,7 @@ sake	sake	1	1	0	1
 salmon in ice	salmon in ice	1	1	0	1	htc:0584 Ice ; htc:0313 Salmon ; htc:0317 Salmon Fresh ; htc:0521 Salmon Smoked
 salt beef	salt beef	1	1	0	1	htc:0257 Salt ; htc:0031 Beef ; htc:0593 Beef Fresh ; htc:1962 Beef Rounds
 salt cake	salt-cake	1	1	1	0	htc:0257 Salt ; htc:0166 Oil Cake ; htc:doc_dodder_cake Dodder Cake ; htc:doc_cassava_cakes Cassava Cakes
+salt meats	salt meats	1	1	1	0	htc:0257 Salt ; htc:0927 Meats ; htc:0429 Meats Canned ; htc:0368 Meats Unenumerated
 salt pork	salt pork	1	1	0	1	htc:0257 Salt ; htc:0018 Pork ; htc:0555 Pork Fresh ; htc:0645 Pork Salted
 salted	salted	1	1	0	1	htc:0645 Pork Salted ; htc:0341 Beef Salted ; htc:0556 Fish Salted Wet ; htc:0221 Fish Salted Dry
 salted and fresh cod fish	salted and fresh cod-fish	1	1	0	1	htc:0152 Fish Fresh ; htc:0532 Other Fresh Fish ; htc:0286 Fish Oil Cod ; htc:0556 Fish Salted Wet
@@ -767,6 +776,7 @@ sawdust	sawdust	1	1	0	1
 sawn	sawn	1	1	0	1	htc:1711 Stones Marble Sawn ; htc:1108 Stones Sawn or otherwise Manufactured ; htc:0950 Wood and Timber (Not Sawn or Split) ; htc:grp_sawn_lumber Sawn Lumber, Deals, Planks & Shingles
 sawn red and white wood goods	Sawn red and white-wood goods	1	1	0	1	htc:doc_red_sanders_wood Red Sanders Wood ; htc:1706 Wood Red or Guinea ; htc:0950 Wood and Timber (Not Sawn or Split) ; htc:1864 Wood and Timber Rough Hewn Sawn or Split
 scotch and norwegian herrings	Scotch and Norwegian herrings	1	1	1	0	htc:1893 Herrings Red ; htc:0443 Fish Herrings ; htc:1640 Herrings White ; htc:1290 Herring Canned
+sea biscuits	sea biscuits	1	1	1	0	htc:0114 Biscuits ; htc:0251 Biscuit and Bread ; htc:0789 Sea Fish Unenumerated Fresh ; htc:0387 Sea Fish Unenumerated Pickled
 sea island cotton	sea-island cotton	1	1	0	1	htc:0300 Cotton ; htc:0141 Cotton Raw ; htc:doc_silk_cotton Silk Cotton ; htc:0909 Cotton Rags
 sea salt	Sea salt	1	1	0	1	htc:0257 Salt ; htc:1685 Quinine and Quinine Salts ; htc:1220 Salt Rock and White ; htc:led_soapers_salts_and_waste Soapers' Salts and Waste
 sea slugs	sea-slugs	1	1	0	1	htc:0789 Sea Fish Unenumerated Fresh ; htc:0387 Sea Fish Unenumerated Pickled ; htc:0775 Sea Fish Unenumerated Preserved ; htc:0968 Skins Furs Pelts Otter Sea

@@ -6,36 +6,36 @@ Made by `scripts/build_urquhart_trade_layer.py`. See README.md for how a term re
 
 ## Coverage
 
-- Lists read: 2,296 (967 import lists, 1,329 export lists) from 1,365 ports.
-- Items: 12,442, of which 396 name goods too loosely to place (*general merchandise*, *oil*) and 0 name no goods.
-- Items that name goods and reach the vocabulary: 10,978 of 12,046 (91.1%).
-- Ports with at least one item linked: 1,349 of 1,365.
-- Distinct terms: 1,690; in the review queue: 913 (1,057 items).
+- Lists read: 2,307 (972 import lists, 1,335 export lists) from 1,371 ports.
+- Items: 12,542, of which 400 name goods too loosely to place (*general merchandise*, *oil*) and 0 name no goods.
+- Items that name goods and reach the vocabulary: 11,060 of 12,142 (91.1%).
+- Ports with at least one item linked: 1,355 of 1,371.
+- Distinct terms: 1,702; in the review queue: 923 (1,071 items).
 
 ## By basis
 
 | mapping_basis | items | share |
 |---|---:|---:|
-| concept_label | 5,958 | 47.9% |
-| curated_crosswalk | 4,278 | 34.4% |
-| unmapped | 1,057 | 8.5% |
-| gazetteer_form | 742 | 6.0% |
-| unspecific | 396 | 3.2% |
+| concept_label | 6,005 | 47.9% |
+| curated_crosswalk | 4,307 | 34.3% |
+| unmapped | 1,071 | 8.5% |
+| gazetteer_form | 748 | 6.0% |
+| unspecific | 400 | 3.2% |
 | new_concept_needed | 11 | 0.1% |
 
 ## Linked items by level of the target
 
 | target_level | items |
 |---|---:|
-| concept | 9,060 |
-| group | 1,200 |
-| sector | 718 |
+| concept | 9,124 |
+| group | 1,211 |
+| sector | 725 |
 
 ## Lists
 
 | flag | lists |
 |---|---:|
-| list_open_ended | 803 |
+| list_open_ended | 809 |
 | text_after_list_dropped | 13 |
 | list_end_curated | 4 |
 | list_of_basse_terre_saint_kitts | 1 |
@@ -48,20 +48,23 @@ Lists that only refer to another port ('See Suva') are read as that port's list 
 
 | sector | import items | export items |
 |---|---:|---:|
-| Food, Drink & Stimulants | 1,407 | 2,395 |
-| Minerals, Fuels, Metals & Industrial Manufactures | 1,740 | 816 |
-| Textile Fibres, Yarns, Fabrics & Apparel | 676 | 545 |
-| Timber, Lumber & Forest Products | 326 | 669 |
-| Latexes, Resins, Dyes, Drugs & Chemicals | 340 | 642 |
-| Oils, Fats, Oilseeds, Waxes & Soap | 80 | 446 |
-| Hides, Skins, Furs, Leather & Tanning Materials | 55 | 433 |
-| Livestock, Draft Animals & Animal Feed | 79 | 259 |
+| Food, Drink & Stimulants | 1,427 | 2,410 |
+| Minerals, Fuels, Metals & Industrial Manufactures | 1,748 | 820 |
+| Textile Fibres, Yarns, Fabrics & Apparel | 680 | 548 |
+| Timber, Lumber & Forest Products | 327 | 669 |
+| Latexes, Resins, Dyes, Drugs & Chemicals | 342 | 651 |
+| Oils, Fats, Oilseeds, Waxes & Soap | 81 | 453 |
+| Hides, Skins, Furs, Leather & Tanning Materials | 57 | 437 |
+| Livestock, Draft Animals & Animal Feed | 81 | 259 |
 | Unenumerated & Residual Customs Categories | 7 | 63 |
 
 ## Most frequent terms still in the review queue
 
 | term | items | candidates |
 |---|---:|---|
+| bread | 3 | htc:doc_guarana_bread Guarana Bread ; htc:0251 Biscuit and Bread |
+| briquettes | 3 |  |
+| dyes | 3 | htc:0765 Dye Stuffs Bark ; htc:0096 Dye Woods Logwood ; htc:0088 Dye Woods Unenumerated ; htc:0054 Dye Stuffs Unenumerat |
 | agricultural | 2 | htc:1867 Straw For Agricultural purposes ; htc:0194 Agricultural Products Unenumerated ; htc:0227 Manufactures Agricultu |
 | All kinds of European merchandise | 2 |  |
 | American bread-stuffs | 2 | htc:doc_curry_stuff Curry Stuff ; htc:doc_guarana_bread Guarana Bread ; htc:0251 Biscuit and Bread ; htc:doc_american_ve |
@@ -78,8 +81,6 @@ Lists that only refer to another port ('See Suva') are read as that port's list 
 | boots | 2 | htc:0213 Boots and Shoes ; htc:0657 Boots and Shoes of Caoutchouc ; htc:1635 Boots and Shoes of other Materials ; htc:09 |
 | box shooks | 2 | htc:0404 Shooks Box ; htc:1417 Sugar Box Shooks ; htc:0808 Boxes ; htc:0395 Sugar Boxes |
 | boxwood | 2 | htc:1104 Wood and Timber Hardwoods Boxwood |
-| bread | 2 | htc:doc_guarana_bread Guarana Bread ; htc:0251 Biscuit and Bread |
-| briquettes | 2 |  |
 | brooms | 2 | htc:doc_broom_corn Broom Corn ; htc:2034 Corn Brooms ; htc:0863 Brooms and Brushes |
 | brown-ware | 2 | htc:led_spa_ware Spa Ware ; htc:1821 Sanitary Ware ; htc:1340 Lacquered Ware ; htc:1332 Red Pottery Stoneware Brown and  |
 | building timber | 2 | htc:0252 Timber Ash ; htc:0137 Timber Elm ; htc:0029 Timber Oak ; htc:1022 Timber Pine |
@@ -101,4 +102,3 @@ Lists that only refer to another port ('See Suva') are read as that port's list 
 | crockery ware | 2 | htc:led_spa_ware Spa Ware ; htc:1821 Sanitary Ware ; htc:1340 Lacquered Ware ; htc:1098 Plated and Gilt Ware |
 | cross-ties | 2 | htc:0120 Railroad ties ; htc:0318 Sleepers and Railroad Ties ; htc:1030 Iron Railroad Rails and Tie Rods |
 | Crude oil | 2 | htc:1802 Oil Mineral or Earth Crude ; htc:1056 Oil Mineral Coal and Kerosene Crude ; htc:1613 oils, mineral, coal and ke |
-| crude petroleum | 2 | htc:0742 Petroleum ; htc:1180 Zinc Crude ; htc:1477 Mica, crude ; htc:1436 Gypsum crude |
