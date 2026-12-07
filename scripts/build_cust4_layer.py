@@ -12,7 +12,8 @@ Output: layer2_llm/cust4/
   (row_kind: entry; country_total, the ledger's own total of a country; origin_total, a combined account whose
    parts are also entered that year, see curated_cust4_origin_totals.tsv; other_account,
    a section that is a different account, see curated_cust4_other_accounts.tsv; repeated_line, a line
-   entered twice, see cust4_figure_corrections.tsv; listed_no_entry. amount_corrected: a quantity corrected
+   entered twice, see cust4_figure_corrections.tsv; facing_page, the right-hand page of an opening (1815, 1820b)
+   that repeats the lines of the left-hand page; listed_no_entry. amount_corrected: a quantity corrected
    against a hand transcription or the ledger's abstract, the figure as read staying in amount_as_printed)
           cust4_origins.tsv           every printed country or place of origin and the place it is linked to
           cust4_review_queue.tsv      headings with no concept, largest first, with candidate concepts
@@ -864,6 +865,81 @@ def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
     return fixes
 
 
+SUMMARY_MIN_LINES, SUMMARY_DISTINCT_SHARE, SUMMARY_HEADED_SHARE = 4, 0.8, 0.15
+FACING_MIN_LINES, FACING_MATCH_SHARE = 5, 0.3
+
+
+def mark_unheaded_pages(obs, flags_count):
+    """Whole page images with no heading read, of two kinds, which counted as goods would add their value twice.
+
+    Summary of countries: the volume closes with one line per country giving the value of all its goods (1812,
+    1823-24, 1840, 1857, 1860, 1862, 1880). Such a page has no heading, no quantity, and a different country on
+    almost every line. Its lines are the ledger's totals of countries: row_kind country_total, flag
+    summary_of_countries_page. The line-by-line test before this one catches only lines whose country's goods add
+    up to the same figure in the same division; the summary pages give the United Kingdom while the goods are
+    entered by port, so most of their lines were missed.
+
+    Facing page: in 1815 and 1820b the right-hand page of an opening carries England, Scotland and Great Britain
+    for the lines whose headings, London and Out Ports figures are on the left-hand page, the previous image. Its
+    England figures are London plus Out Ports of lines on that image. A page where at least FACING_MATCH_SHARE of
+    the England figures are found that way is a facing page: its lines are the same ledger lines again, kept with
+    row_kind facing_page and not counted. Joining them to the left-hand lines, which would add Scotland, is left
+    for later.
+    """
+    pages = defaultdict(list)
+    for rec in obs:
+        pages[rec["vol_id"], int(rec["image_seq"])].append(rec)
+    left_sums = {}
+    for pg, recs in pages.items():
+        by_line = defaultdict(dict)
+        for rec in recs:
+            v = rec.get("value_pounds") or rec.get("real_value_pounds")
+            if v:
+                by_line[rec["row_idx"]][rec["destination"]] = float(v)
+        left_sums[pg] = {round(d.get("London", 0.0) + d.get("Out Ports", 0.0), 2)
+                         for d in by_line.values() if "London" in d or "Out Ports" in d}
+
+    def mark(recs, kind, flag):
+        n = 0
+        for rec in recs:
+            if rec["row_kind"] == "entry" and rec["mapping_basis"] != "not_commodity":
+                rec["row_kind"] = kind
+                rec["qa_flags"] = ";".join(x for x in (rec["qa_flags"], flag) if x)
+                flags_count[flag] += 1
+                n += 1
+        return n
+
+    summary, facing = Counter(), Counter()
+    for pg, recs in sorted(pages.items()):
+        # A heading that names no commodity (a region of the 1823-24 summary, "Foreign Kingdoms & States") is no
+        # heading. A summary page may still carry a few headed lines for small accounts entered whole (1857: the
+        # Isle of Man, "Foreign Goods"); those are left as they are and only the unheaded lines are marked.
+        unheaded = [r for r in recs if r["row_kind"] in ("entry", "country_total")
+                    and (not r["heading_full"] or r["mapping_basis"] == "not_commodity")]
+        headed = {r["row_idx"] for r in recs if r["row_kind"] == "entry" and r["heading_full"]
+                  and r["mapping_basis"] != "not_commodity"}
+        lines = {r["row_idx"]: r for r in unheaded}
+        if not any(r["row_kind"] == "entry" for r in unheaded) or len(headed) > SUMMARY_HEADED_SHARE * len(lines):
+            continue
+        if (len(lines) >= SUMMARY_MIN_LINES and not any(r["amount_as_printed"] for r in unheaded)
+                and len({norm_key(r["origin_as_printed"]) for r in lines.values()}) >= SUMMARY_DISTINCT_SHARE * len(lines)):
+            if mark(unheaded, "country_total", "summary_of_countries_page"):
+                summary[pg[0]] += 1
+            continue
+        england = [float(r.get("value_pounds") or r.get("real_value_pounds")) for r in unheaded
+                   if r["destination"] == "England" and (r.get("value_pounds") or r.get("real_value_pounds"))]
+        prev = left_sums.get((pg[0], pg[1] - 1))
+        if len(england) >= FACING_MIN_LINES and prev:
+            if sum(round(v, 2) in prev for v in england) >= FACING_MATCH_SHARE * len(england):
+                # a line with no England figure (goods entered in Scotland only) repeats nothing: it stays counted
+                with_england = {r["row_idx"] for r in unheaded if r["destination"] == "England"
+                                and (r.get("value_pounds") or r.get("real_value_pounds"))}
+                if mark([r for r in unheaded if r["row_idx"] in with_england], "facing_page",
+                        "facing_page_of_previous_image"):
+                    facing[pg[0]] += 1
+    print("summary-of-countries pages:", dict(sorted(summary.items())), "| facing pages:", dict(sorted(facing.items())))
+
+
 def drop_repeated_images(ledger):
     """Some ledger pages were photographed twice (the next image or the one after, or the opening images of the
     next part file), and both images were transcribed. Lines are compared by their figures alone, since the two
@@ -1226,7 +1302,8 @@ def main():
     # Counted, it would double the country (1812: £42M; 1857: £52M).
     acct = defaultdict(float)
     for rec in obs:
-        if rec["row_kind"] == "entry" and (rec["heading_full"] or rec["amount_as_printed"]):
+        if (rec["row_kind"] == "entry" and rec.get("mapping_basis") != "not_commodity"
+                and (rec["heading_full"] or rec["amount_as_printed"])):
             acct[rec["year"], norm_key(rec["origin_as_printed"]), rec["destination"]] += float(
                 rec.get("value_pounds") or rec.get("real_value_pounds") or 0)
     unheaded = Counter()
@@ -1241,6 +1318,7 @@ def main():
             flags_count["unheaded_line_equals_country_sum"] += 1
             unheaded[rec["year"]] += 1
     print("unheaded lines read as country totals:", dict(sorted(unheaded.items())))
+    mark_unheaded_pages(obs, flags_count)
 
     apply_concepts_by_origin(obs, labels, load_origin_crosswalk(), flags_count)
     for rec in obs:
