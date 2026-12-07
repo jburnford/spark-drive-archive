@@ -151046,6 +151046,52 @@
       ]
     },
     {
+      "@id": "htc:led/led_african_teak/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "African Teak (African Oak)",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_african_teak",
+      "skos:prefLabel": {
+        "@value": "African Teak (African Oak)",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_hewn_round_timber/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_local",
+      "oe:ghostAcresDomain/#resource": "timber_forestry",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_24_Cork_and_Wood",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Hewn, Round & Cabinet Timber; its facets are those shared by that group's customs headings and are not attested for this commodity individually. The ledgers enter the timber shipped from Sierra Leone and the West African coast (1820-1865) under the same 'Teake' heading as the teak of India, Burma and Siam, since it paid teak's duty, but it is another tree: the 'African oak' or 'African teak' of the dockyards, Oldfieldia africana (Wikidata Q15367788, whose alias is \"African oak\"), not teak (Tectona grandis). Lines of the teak heading from West African origins take this concept (curated_cust4_concepts_by_origin.tsv).",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "African Teak",
+          "@language": "en"
+        },
+        {
+          "@value": "African Oak",
+          "@language": "en"
+        },
+        {
+          "@value": "Sierra Leone Oak",
+          "@language": "en"
+        }
+      ]
+    },
+    {
       "@id": "http://www.wikidata.org/entity/Q10373743",
       "@type": "crm:E55_Type",
       "rdfs:label": {

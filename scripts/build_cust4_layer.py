@@ -386,6 +386,41 @@ def load_crosswalk(reg):
     return keys, patterns
 
 
+def apply_concepts_by_origin(obs, labels, origin_xw, flags_count):
+    """curated_cust4_concepts_by_origin.tsv: concept_id, concept_label (guard), place_id, place_label (guard),
+    new_concept_id, new_concept_label (guard), rationale. A heading can stand for different goods by origin: the
+    ledgers enter the timber of Sierra Leone and the West African coast ('African oak' or 'African teak',
+    Oldfieldia africana) under the same 'Teake' heading as the teak of India and Burma, since it paid teak's duty.
+    A line whose heading reaches concept_id and whose origin is linked to place_id takes new_concept_id instead,
+    flagged concept_set_by_origin. The build stops on a bad row or a row that changes no line."""
+    path = OUT / "curated_cust4_concepts_by_origin.tsv"
+    place_labels = {x["qid"]: x["wd_label"] for x in origin_xw.values() if x.get("action") == "place"}
+    rules, problems = {}, []
+    for i, r in enumerate(read_tsv(path), 2):
+        k = (r["concept_id"], r["place_id"])
+        if k in rules or not r["rationale"].strip():
+            problems.append(f"line {i}: repeated or unexplained row")
+        if labels.get(r["concept_id"]) != r["concept_label"] or labels.get(r["new_concept_id"]) != r["new_concept_label"]:
+            problems.append(f"line {i}: concept label guard does not match the vocabulary")
+        if place_labels.get(r["place_id"]) != r["place_label"]:
+            problems.append(f"line {i}: {r['place_id']} {r['place_label']!r} is not a place of the origin crosswalk")
+        rules[k] = r | {"_used": 0}
+    for rec in obs:
+        if rec["row_kind"] != "entry" or not rec.get("concept_id"):
+            continue
+        o = origin_xw.get(norm_key(rec["origin_as_printed"]), {})
+        r = rules.get((rec["concept_id"], o.get("qid"))) if o.get("action") == "place" else None
+        if r:
+            r["_used"] += 1
+            rec["concept_id"], rec["concept_label"] = r["new_concept_id"], r["new_concept_label"]
+            rec["qa_flags"] = ";".join(x for x in (rec["qa_flags"], "concept_set_by_origin") if x)
+            flags_count["concept_set_by_origin"] += 1
+    problems += [f"row {r['concept_id']} {r['place_id']}: changes no line (stale?)" for r in rules.values() if not r["_used"]]
+    if problems:
+        raise SystemExit("curated_cust4_concepts_by_origin.tsv:\n  " + "\n  ".join(problems))
+    print("concepts set by origin:", {f"{k[0]} {k[1]}": r["_used"] for k, r in rules.items()})
+
+
 def load_origin_crosswalk():
     """curated_cust4_origin_crosswalk.tsv: origin_key, origin_example, action, relation, qid, wd_label, lat, lon,
     coord_source, rationale.
@@ -1285,6 +1320,7 @@ def main():
     print("unheaded lines read as country totals:", dict(sorted(unheaded.items())))
     mark_unheaded_pages(obs, flags_count)
 
+    apply_concepts_by_origin(obs, labels, load_origin_crosswalk(), flags_count)
     for rec in obs:
         rec.setdefault("amount_corrected", "")
     fixes = apply_hand_checked_figures(obs, flags_count)
