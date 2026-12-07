@@ -21,15 +21,23 @@ and a position together): it is a name and a country together, inside the same b
                                      near spelling (Hakodadi / Hakodate), and not the same name with a word
                                      such as Bay or River added (St. Helena / St. Helena Bay); within 50 km
                                      where both editions print a position; weaker, and marked so
+  curated                            linked by hand (curated_urquhart_1869_links.tsv), with a reason: an older
+                                     spelling (Hakodadi, Foo-Choo-Foo), an island or river heading whose text
+                                     names its port (Madeira: Funchal), a misprinted position (Acre, Dominica)
+  curated_not_linked                 checked by hand and left unlinked, with a reason: an island, river or
+                                     country rather than a port, or a port not in the 1910 edition
   not_linked                         none of these. candidates gives, as hints only, the nearest spellings
                                      among the 1910 ports of the chapter's countries.
+
+The build fails on a curated row for an 1869 or 1910 port that no longer exists, and on a curated link that only
+repeats what the automatic rules now find. A curated_not_linked row holds even if the rules come to find a link.
 
 The 1869 chapters are the book's own: a sovereign power and its colonies ("Spain" holds Cuba and Manila), with
 loose edges (the Black Sea ports of Russia follow Finland), so the curated table gives each chapter the 1910
 countries its ports may lie in, with a reason.
 
 Reads ports/urquhart_1869_ports.jsonl, ports/urquhart_1910_ports.jsonl, ports/port_gazetteer.tsv and
-ports/curated_urquhart_1869_chapters.tsv. Writes ports/urquhart_1869_links.tsv.
+ports/curated_urquhart_1869_chapters.tsv and ports/curated_urquhart_1869_links.tsv. Writes ports/urquhart_1869_links.tsv.
 """
 import csv
 import difflib
@@ -80,6 +88,14 @@ def main():
     for c, r in chapters.items():
         if not r["rationale"].strip() or not set(r["urquhart_1910_countries"].split("|")) <= countries_1910:
             sys.exit(f"curated_urquhart_1869_chapters.tsv: {c}: a rationale and known 1910 countries are needed")
+    with open(PORTS / "curated_urquhart_1869_links.tsv", encoding="utf-8", newline="") as fh:
+        curated = {r["urquhart1869_id"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    b_by_id = {q["urquhart_id"]: q for q in b}
+    a_ids = {p["urquhart_id"] for p in a}
+    for u, r in curated.items():
+        targets = [t for t in r["urquhart1910_ids"].split("|") if t]
+        if u not in a_ids or not r["rationale"].strip() or any(t not in b_by_id for t in targets):
+            sys.exit(f"curated_urquhart_1869_links.tsv: {u}: an existing 1869 port, existing 1910 ports and a rationale are needed")
     used = {p["country"] for p in a}
     if used - set(chapters):
         sys.exit(f"curated_urquhart_1869_chapters.tsv: no row for the chapters {sorted(used - set(chapters))}")
@@ -139,6 +155,16 @@ def main():
             cands = [f"{next(q['port_name'] for q in b if q['urquhart_id'] == u)} ({s:.2f})" for s, u in scored[:3]]
         else:
             cands = [f"{q['port_name']} ({q['country']})" for q in hit] if not basis else []
+        note = ""
+        if p["urquhart_id"] in curated:
+            r = curated[p["urquhart_id"]]
+            targets = [t for t in r["urquhart1910_ids"].split("|") if t]
+            if targets and basis and sorted(q["urquhart_id"] for q in hit) == sorted(targets):
+                sys.exit(f"curated_urquhart_1869_links.tsv: {p['urquhart_id']}: the automatic rules now give the same "
+                         f"link ({basis}); remove the row")
+            hit, basis, note = [b_by_id[t] for t in targets], "curated" if targets else "curated_not_linked", r["rationale"]
+            if not targets:
+                hit = [None]
         stats[basis or ("ambiguous" if hit else "not_linked")] += 1
         for q in (hit if basis else [None]):
             g = gaz.get(q["urquhart_id"], {}) if q else {}
@@ -153,12 +179,13 @@ def main():
                 "lat": g.get("lat", "") or (q["lat"] if q and q["lat"] is not None else ""),
                 "lon": g.get("lon", "") or (q["lon"] if q and q["lon"] is not None else ""),
                 "exports_1869": p["exports"], "imports_1869": p["imports"],
-                "candidates_not_links": " | ".join(cands) if not basis else "",
+                "candidates_not_links": " | ".join(cands) if basis in ("", "curated_not_linked") else "",
+                "curated_rationale": note,
             })
     with open(PORTS / "urquhart_1869_links.tsv", "w", encoding="utf-8", newline="") as f:
         f.write("# Urquhart, Dues and Charges on Shipping, 1st ed. (1869), each port linked to the same port in the 14th ed. "
                 "(1910) and through it to the port gazetteer. Machine transcription; links by name within the chapter's "
-                "countries, not checked by hand.\n")
+                "countries, except link_basis curated (checked by hand, reason given).\n")
         w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)

@@ -102,6 +102,53 @@ a search result near the point) are named as such. A port the book gives no posi
 hemisphere letter in the book or the transcription (Fremantle is printed in north latitude). Nothing is
 corrected in the extraction; the link, where one is made, says `hemisphere_corrected`.
 
+## Urquhart's first edition (1869)
+
+G. D. Urquhart, *Dues and Charges on Shipping in Foreign Ports*, 1st ed. (1869; Internet Archive
+`duesandchargeso00urqugoog`, a Google scan; public domain). The same book forty years earlier, before the
+colonial chapters were filled out: 453 port headings in 722 printed pages, against about 1,900 in 1910. It is
+**not a source of `port_gazetteer.tsv`**. Its ports are linked to the 1910 edition and reach the gazetteer
+through it.
+
+The text is a machine transcription of the 755 page images (Gemini, December 2026), not checked by hand. What
+to know before using it:
+
+- **Pages missing from the scan.** Printed pages 72, 248, 270, 273, 290–291, 378–379, 556, 580–581, 640–641 and
+  654–655 are not in the scan. Scan pages 95, 245–246, 273 and 575 repeat a neighbouring leaf. The printed
+  page numbers drift against the scan (from 23 pages to 13) as leaves go missing; the extractor follows the
+  printed numbers.
+- **Gutter clipping.** About twenty pages are cut off at the inner margin, so lines lose their first letters
+  ("'ORTUGAL", "capulco"). The transcription marks what the model could not read as `[illegible]` (71 ports
+  have some). Headings are mended where the index or the chapter makes the reading certain.
+- **`country` is the book's chapter, not the port's country.** The 1869 chapters are sovereign powers with
+  their colonies ("Spain" holds Cuba, Puerto Rico and Manila; "British Possessions" runs from New Brunswick to
+  Labuan), and their edges are loose (the Black Sea ports of Russia follow Finland).
+- **Little position or population.** The first edition prints a position for 26 ports (in the form
+  "51·2·9") and no populations. Exports are printed for 175 ports, imports for 76.
+
+| File | Contents |
+|---|---|
+| `urquhart_1869_ports.tsv` | One row per port heading, in the 1910 table's columns: names, chapter, printed page, position as printed and in decimal degrees, imports, exports, the fields printed. |
+| `urquhart_1869_ports.jsonl` | The same ports with all their text: description and side headings in order. |
+| `urquhart_1869_countries.jsonl` | The chapters' own opening sections (money, weights and measures, general regulations). |
+| `urquhart_1869_index_names.tsv` | The book's index (at the front in this edition): 1,071 names, with the page and the port entry each belongs to. |
+| `urquhart_1869_links.tsv` | Each 1869 port, the 1910 port it is, and that port's gazetteer `port_id`, Wikidata item and position. |
+| `curated_urquhart_1869_chapters.tsv` | For each 1869 chapter, the 1910 countries its ports may lie in, with a reason. |
+| `curated_urquhart_1869_links.tsv` | Links made or refused by hand, each with a reason. |
+
+Made by `scripts/extract_urquhart_ports.py` (with `OE_URQUHART_EDITION=1869`) and
+`scripts/link_urquhart_1869_ports.py`. A link is a name and a chapter together: a name of the 1869 port (the
+heading, its parts, the index's other names) equal to a name of exactly one 1910 port in the countries the
+chapter covers, and within 50 km where 1869 prints a position. `link_basis` says which rule made it (the
+values are set out at the head of `link_urquhart_1869_ports.py`); `similar_name_in_chapter_countries` (a near
+spelling, Mogadore / Mogador) is the weakest automatic one. Of the 453 ports, 416 reach a gazetteer port and
+391 a Wikidata item. 45 links are made by hand: older spellings the rules miss (Foo-Choo-Foo for Foochow,
+Hakodadi for Hakodate), island or river headings whose text names their port (Madeira: "Funchal ... is the only
+port of entry"), and two misprinted positions (Acre's longitude, Dominica's latitude). 37 ports are left
+unlinked by hand, with a reason: islands, rivers and countries described as a whole (Cuba, the Loire, New
+Granada), and ports the 1910 edition or its extraction lacks (Omoa, Realejo, Ascension; Bordeaux and Messina
+are in the 1910 book but not yet in its extraction).
+
 ## Names that are not ports
 
 A logbook gives "China", "Afrika" or "Nouvelle Hollande" as where a voyage began or ended, and the gazetteer
