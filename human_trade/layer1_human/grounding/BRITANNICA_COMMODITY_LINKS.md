@@ -3,14 +3,14 @@
 `britannica_commodity_articles.tsv` links the commodities of the vocabulary (`htc:` concepts) to the articles
 about them in the ten editions and supplements of the *Encyclopaedia Britannica* digitised by the National
 Library of Scotland (first edition 1771 to eighth edition 1860). One row per concept and article in one edition:
-17,052 rows, **1,923 of 2,598 concepts**, 6,125 articles. `article_url` opens the article on the
+17,091 rows, **1,923 of 2,598 concepts**, 6,148 articles. `article_url` opens the article on the
 [Britannica wiki](https://jimclifford.ca/britannica-wiki/).
 
 The rows record what the encyclopedia printed about a good in a given year: how it was classed (a drug of the
 materia medica, a natural product, a manufacture), where it was said to come from, what it was used for. They
 are not trade evidence and add nothing to the trade layers.
 
-`britannica_commodity_leads.tsv` lists 261 goods the encyclopedia describes for which no concept was found:
+`britannica_commodity_leads.tsv` lists 241 goods the encyclopedia describes for which no concept was found:
 leads for the vocabulary, not concepts (see below).
 
 ## How the links were made
@@ -26,7 +26,7 @@ Rough or Undressed" → HEMP), by the genus of its Latin names (`genus`: Oats �
 name (`one_word`: Linseed Oil Pure → OIL; only to articles about things or taxa; the loosest lead). The LLM read
 each candidate's opening and gave a relation and a confidence.
 
-**Pass 2, from the articles (`link_pass` = `articles`; 2,369 rows, 346 concepts, 69 of them not reached by pass
+**Pass 2, from the articles (`link_pass` = `articles`; 2,408 rows, 356 concepts, 69 of them not reached by pass
 1).** Every version of a thing or taxon article in a trade-related subject that pass 1 did not reach (16,827
 versions) was read: is it about a traded good, the plant, animal or mineral a good comes from, or neither; which
 goods, and in which of the vocabulary's 44 commodity groups. The goods (763) and sources (240) at high or medium
@@ -39,10 +39,10 @@ Links at high and medium confidence are here; the low ones stay in encyclopedia2
 
 | relation | rows | meaning |
 |---|---:|---|
-| `about` | 7,806 | the article is about this good (SUGAR for Sugar; MACE "the second coat of the nutmeg" for Mace) |
+| `about` | 7,837 | the article is about this good (SUGAR for Sugar; MACE "the second coat of the nutmeg" for Mace) |
 | `broader` | 5,177 | about a wider class of goods that includes it (WINE for Hock; IRON for bar iron) |
 | `narrower` | 1,263 | about one sort of it (RUBY for precious stones; KERSEY for woollen cloths) |
-| `source` | 2,806 | about the plant, animal or mineral it comes from (NICOTIANA for tobacco; MENISPERMUM for Colombo root) |
+| `source` | 2,814 | about the plant, animal or mineral it comes from (NICOTIANA for tobacco; MENISPERMUM for Colombo root) |
 
 Checks: a random reading of 67 pass-1 decisions found the `source` and rejected links right, `about` right in 23
 of 25, and `narrower` the weakest, on headwords with a qualifier (BREAD, SACRAMENTAL taken for a sort of bread);
@@ -69,13 +69,14 @@ not reached are trade sorts with no article of their own (particular timbers, si
 ## Leads: goods the vocabulary lacks
 
 `britannica_commodity_leads.tsv` has one row per good named in pass 2 with no concept that is the same good
-(261 names from 619 article readings), with the headwords, edition years, the concepts it was linked to as a sort
+(241 names from 621 article readings), with the headwords, edition years, the concepts it was linked to as a sort
 or a class (`linked_concepts`), and an article. Most are period sorts of cloth (batiste, cassimeres, rateen,
 serge, abrokani: 139 of the readings), drugs and medicinal earths (Terra Lemnia, elaterium), drinks (usquebaugh,
-rack, stum), minerals (corundum, flag stones) and animal products (civet). 22 names are already forms of a concept
-(`in_vocabulary_as`): the article was read into another group (Myrrh, Storax, Isinglass), so the match never saw
-that concept. Others will be in the vocabulary under another spelling (Areca Nuts as Betel Nut). Read each before
-minting anything.
+rack, stum), minerals (corundum, flag stones) and animal products (civet). Goods first read into the wrong group (Myrrh, Storax, Isinglass, Castor Oil: 22 names) were matched
+again in their concept's own group and are linked, not listed. Two names remain marked `in_vocabulary_as`, both
+rightly unlinked: Sandarach (the vocabulary's is the resin, the article's the mineral) and Whiting (the cod genus
+GADUS, refused by hand). Other names will be in the vocabulary under another spelling. Read each before minting
+anything.
 
 ## Rebuild
 
