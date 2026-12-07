@@ -1,13 +1,13 @@
 # 19th-Century Commodity Text-Mining Gazetteer & Extended SKOS Report
 
-Generated 2026-12-06 by `scripts/build_commodity_gazetteer.py` for downstream NER and text mining across open 19th-century botanical, commercial, and archival corpora (zero quantity estimation).
+Generated 2026-12-07 by `scripts/build_commodity_gazetteer.py` for downstream NER and text mining across open 19th-century botanical, commercial, and archival corpora (zero quantity estimation).
 
 ## Coverage Summary
 - **Layer-1 Customs-Enumerated Core (`htc:0001`–`htc:2066`):** **2,066** concepts (enriched with 278 additional vernacular `altLabel`s from Danika's Drugs Project & 1866 Customs List)
 - **Document-Attested Non-Enumerated Tier (`htc:doc_*`):** **394** concepts (43 from Danika's Drugs / 1866 Customs List + 351 from the 6 commercial dictionaries; **95** grounded to verified Wikidata QIDs; **166** with verified CoL/Wikidata Linnaean taxa)
-- **Ledger-Attested Tier (`htc:led_*`):** **138** concepts for commodities entered under their own heading in the CUST 4 import ledgers (Layer 2) and named by neither tier above (`layer2_llm/cust4/curated_cust4_minted_concepts.tsv`)
-- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **2,598** concepts across the three tiers
-- **Total Text-Mining Surface Forms (`commodity_gazetteer.tsv`):** **3,917** form-concept pairs over **3,749** distinct normalised strings (`prefLabel` + `altLabel` + Latin binomials + curated `text_form` and `source_plant` forms; **53** flagged `ambiguous_alone`). A hit is a retrieval candidate, not a classified shipment.
+- **Ledger-Attested Tier (`htc:led_*`):** **139** concepts for commodities entered under their own heading in the CUST 4 import ledgers (Layer 2) and named by neither tier above (`layer2_llm/cust4/curated_cust4_minted_concepts.tsv`)
+- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **2,599** concepts across the three tiers
+- **Total Text-Mining Surface Forms (`commodity_gazetteer.tsv`):** **3,921** form-concept pairs over **3,753** distinct normalised strings (`prefLabel` + `altLabel` + Latin binomials + curated `text_form` and `source_plant` forms; **53** flagged `ambiguous_alone`). A hit is a retrieval candidate, not a classified shipment.
 
 ## Document-Attested Concepts by Subsumed Customs Catch-All
 | Catch-All Customs Heading | Document-Attested Concepts |

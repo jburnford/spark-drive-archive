@@ -1,0 +1,20 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<id/led/led_african_teak/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
+    rdfs:label "African Teak (African Oak)"@en ;
+    skos:altLabel "African Oak"@en, "African Teak"@en, "Sierra Leone Oak"@en ;
+    skos:broader <id/grp/grp_hewn_round_timber/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_african_teak" ;
+    skos:prefLabel "African Teak (African Oak)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Hewn, Round & Cabinet Timber; its facets are those shared by that group's customs headings and are not attested for this commodity individually. The ledgers enter the timber shipped from Sierra Leone and the West African coast (1820-1865) under the same 'Teake' heading as the teak of India, Burma and Siam, since it paid teak's duty, but it is another tree: the 'African oak' or 'African teak' of the dockyards, Oldfieldia africana (Wikidata Q15367788, whose alias is \"African oak\"), not teak (Tectona grandis). Lines of the teak heading from West African origins take this concept (curated_cust4_concepts_by_origin.tsv)."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/ghostAcresDomain/#resource> "timber_forestry" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_24_Cork_and_Wood" .

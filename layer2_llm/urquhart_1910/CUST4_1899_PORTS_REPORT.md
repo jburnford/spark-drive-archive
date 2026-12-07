@@ -2,7 +2,7 @@
 
 Made by `scripts/link_cust4_urquhart_ports.py`. See README.md (section *Supplying ports*) for the method.
 
-The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 6,214 flows (origin and commodity), £444,667,842 declared value, from 112 origins.
+The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 6,224 flows (origin and commodity), £444,667,842 declared value, from 112 origins.
 
 ## Coverage by value
 
@@ -16,9 +16,9 @@ The 1899 ledger, lines mapped to a commodity, without the abstract for all count
 
 | strongest match | value | share |
 |---|---:|---:|
-| same_concept | £145,523,750 | 32.7% |
+| same_concept | £146,108,546 | 32.9% |
 | term_covers_group | £52,600,888 | 11.8% |
-| same_group | £182,397,147 | 41.0% |
+| same_group | £181,812,351 | 40.9% |
 | term_covers_sector | £16,899,000 | 3.8% |
 | residual_heading_in_group | £21,288,233 | 4.8% |
 | none | £25,958,824 | 5.8% |
@@ -114,7 +114,7 @@ The thirty largest commodities, and the share of their value whose origin has at
 | Leather Undressed | £4,310,895 | 47% |
 | Copper Unwrought | £4,277,377 | 99% |
 | Oats | £4,199,724 | 100% |
-| Wood Unenumerated | £4,109,455 | 57% |
 | Hams | £4,093,894 | 93% |
 | Leather Dressed | £4,009,056 | 80% |
 | Jute | £3,676,519 | 100% |
+| Petroleum Illuminating | £3,566,592 | 99% |
