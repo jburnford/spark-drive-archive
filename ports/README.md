@@ -99,6 +99,48 @@ a search result near the point) are named as such. A port the book gives no posi
 hemisphere letter in the book or the transcription (Fremantle is printed in north latitude). Nothing is
 corrected in the extraction; the link, where one is made, says `hemisphere_corrected`.
 
+## Names that are not ports
+
+A logbook gives "China", "Afrika" or "Nouvelle Hollande" as where a voyage began or ended, and the gazetteer
+takes every such name. `place_kind` says what each entry is: `port`, or for the names in
+`curated_not_ports.tsv` a `continent`, `country`, `region`, `large_island` or `sea_or_strait`. Those entries are
+kept, because that is what the source says, but they are not counted as ports, are left off the website's map,
+and carry their kind in the Linked Places export. An island colony whose name stood for its one harbour
+(Barbados, Malta, Mauritius, Hong Kong, Sierra Leone) is left as a port. The list was made by hand from the
+entries whose linked Wikidata entry is a country, region or sea, and those lying far from any water; it is not
+complete.
+
+## Lloyd's Register, 1889-90
+
+`lloyds_1889_90_ports.tsv` lists every port of registry printed in *Lloyd's Register of British and Foreign
+Shipping* for 1889-90 (the "Universal Register"), with the number of ships registered there and the flag most
+of them fly. It is a machine transcription of the page images, not checked by hand. About 9,700 sailing
+vessels have no port because the column was lost in the gutter of the scan.
+
+The register is a list of real ports: a ship was registered at each. What is uncertain is which place a
+printed name is. The register gives a name and no position, so a name cannot be checked against a point as
+the other sources' names are. A link here rests on:
+
+| `link_basis` | The name is matched to |
+|---|---|
+| `gazetteer_name`, `gazetteer_name_without_region` | a port already in the gazetteer with that name; where several share it, the region printed after the name, the flag, or (a bare name under the British flag) the one home port decides |
+| `gazetteer_printed_abbreviation` | a gazetteer name the printed form shortens ("Constntnple"), when it has an apostrophe or leaves out only vowels |
+| `wikidata_name_and_flag_country`, `wikidata_name_and_printed_region` | a Wikidata settlement, port or island with that name whose description names the flag's country, or the printed region ("Machias,Me.") |
+| `shortening_of_linked_printed_name` | another printed form under the same flag, already linked ("W.Hartlepl." / "W.Hartlepool") |
+| `curated` / `curated_no_link` | a hand-checked choice; `curated_note` says why. The largest ports and those a review found wrong are settled this way, many from where the ships were built and who owned them |
+| `not_linked...` | nothing; `candidates_not_links` gives hints only |
+
+`other_places_of_that_name` counts the other Wikidata entries with the same name in the same country or
+region (there are two Maitlands in Nova Scotia); `other_places` lists them. A link with a count above zero is
+the one to check first. `name_form` marks a printer's shortening (`printers_abbreviation`) and a name printed
+with its region (`name_with_region`) apart from a name as it would be written (`as_printed`).
+
+In the gazetteer a Lloyd's name linked to a port already there adds its spelling and its ships
+(`lloyds_1889_90_ships`) and changes nothing else about that port. A name linked to a place no port here has
+becomes a new port whose `link_basis` begins `lloyds_`, so these weaker links can always be told apart.
+Unlinked names are not in the gazetteer yet. The scripts that read the register and make this table are not
+yet in this repository.
+
 ## Spellings of each port's name
 
 `port_name_variants.tsv` has one row for each way a source writes a port's name: the port, the spelling as the
@@ -111,7 +153,9 @@ years of the Canadian tables, 1910 for Urquhart. `source_span` means only the pe
 known, which is the case for the *Timber Trades Journal* lists (1874–1900). A blank means the source gives no
 year for that name.
 
-Capitals are kept as the source has them, so `GOTHENBURG` and `Gothenburg` are separate rows.
+Capitals are kept as the source has them, so `GOTHENBURG` and `Gothenburg` are separate rows. `name_form` is
+`as_recorded` except for Lloyd's Register, whose forms are marked as above; only its `as_printed` forms go into
+the Linked Places export.
 
 ## Linked Places export
 

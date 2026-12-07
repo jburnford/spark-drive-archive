@@ -487,6 +487,8 @@ def main():
         p_rows = []
         with open(pg_path, encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
+                if r.get("place_kind", "port") != "port":
+                    continue      # a continent, country, region or sea a source names as a voyage's end: not a port
                 port_stats["ports"] += 1
                 if not r["lat"]:
                     continue

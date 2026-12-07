@@ -1,0 +1,58 @@
+# Names in the port sources that are not ports: a continent, country, region, large island or sea given as where a voyage began or ended.
+# They stay in the gazetteer, because the source says what it says, with place_kind set to the kind here; everything else is place_kind port.
+# An island colony whose name stood for its one harbour (Barbados, Malta, Mauritius, Hong Kong, Sierra Leone) is left as a port.
+port_id	port_name	place_kind	rationale
+oep:port_afrika	Afrika	continent	A continent, given in a logbook as where a voyage began or ended.
+oep:port_america_meridional	América Meridional	continent	A continent, given in a logbook as where a voyage began or ended.
+oep:port_angola	Angola	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_cape_verde	Cape Verde	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_caribean	Caribean	sea_or_strait	A sea, gulf or strait, not a place a ship lies at.
+oep:port_ceijlon	Ceijlon	large_island	A large island with many ports; the source names the island, not a harbour.
+oep:port_china	China	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_costa_patagonica	Costa Patagónica	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_cote_de_malaguette_runs_through_to_cape_palmas_on_windward_coast	Cote de Malaguette runs through to Cape Palmas on Windward Coast	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_cuba	Cuba	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_england	England	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_espana_cadiz	España (Cádiz?)	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_estrecho_de_magallanes	Estrecho De Magallanes	sea_or_strait	A sea, gulf or strait, not a place a ship lies at.
+oep:port_estrecho_de_magellanes	Estrecho De Magellanes	sea_or_strait	A sea, gulf or strait, not a place a ship lies at.
+oep:port_europa	Europa	continent	A continent, given in a logbook as where a voyage began or ended.
+oep:port_frankrijk	Frankrijk	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_golf_van_guinee	Golf Van Guinee	sea_or_strait	A sea, gulf or strait, not a place a ship lies at.
+oep:port_guinea	Guinea	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_guinee	Guinee	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_gujana	Gujana	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_gulf_of_guinea	Gulf Of Guinea	sea_or_strait	A sea, gulf or strait, not a place a ship lies at.
+oep:port_holland	Holland	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_honduras	Honduras	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_jamaica	Jamaica	large_island	A large island with many ports; the source names the island, not a harbour.
+oep:port_java	Java	large_island	A large island with many ports; the source names the island, not a harbour.
+oep:port_madagascar	Madagascar	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_madagasgar	Madagasgar	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_malaysia	Malaysia	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_mar_pacifico	Mar Pacífico	sea_or_strait	A sea, gulf or strait, not a place a ship lies at.
+oep:port_nederlands_indie	Nederlands Indië	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_new_guinea	New Guinea	large_island	A large island with many ports; the source names the island, not a harbour.
+oep:port_new_zealand	New Zealand	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_newfoundland	Newfoundland	large_island	A large island with many ports; the source names the island, not a harbour.
+oep:port_noorwegen	Noorwegen	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_nouvelle_hollande	Nouvelle Hollande	continent	A continent, given in a logbook as where a voyage began or ended.
+oep:port_oost_indie	Oost Indie	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_portugal	Portugal	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_rhode_island	Rhode Island	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_samoan_islands	Samoan Islands	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_samoan_islands_urquhart_1910_samoan_islands_2	Samoan Islands	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_sandwich_islands	Sandwich Islands	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_scotland	Scotland	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_st_domingue	St Domingue	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_sumatra	Sumatra	large_island	A large island with many ports; the source names the island, not a harbour.
+oep:port_the_cook_archipelago	The Cook Archipelago	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_the_netherlands	The Netherlands	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_tierra_del_fuego	Tierra Del Fuego	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_virginia	Virginia	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_w_c_africa	W. C. Africa	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_wales	Wales	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_west_africa	West Africa	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_west_afrika	West Afrika	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_west_indie	West-Indie	region	A region, coast or island group with several ports; no one harbour is meant.
+oep:port_west_indies	West Indies	region	A region, coast or island group with several ports; no one harbour is meant.
