@@ -107,7 +107,7 @@ takes every such name. `place_kind` says what each entry is: `port`, or for the 
 logbook takes its departure from, such as the Lizard) or `at_sea` ("Off Cadiz", "Searching For An Island"). Those entries are
 kept, because that is what the source says, but they are not counted as ports, are left off the website's map,
 and carry their kind in the Linked Places export. An island colony whose name stood for its one harbour
-(Barbados, Malta, Mauritius, Hong Kong, Sierra Leone) is left as a port. The list was made by hand, reading every entry whose linked Wikidata entry is not described as a settlement
+(Barbados, Malta, Mauritius, Hong Kong) is left as a port; a mainland colony (Sierra Leone, Gambia, Suriname) is not, nor is a stretch of coast or a group of places Enslaved.org names together (Gold Coast, Windward Coast, Bight of Benin). The list was made by hand, reading every entry whose linked Wikidata entry is not described as a settlement
 or port and every unlinked logbook name. Bays, roads and anchorages are left as ports, and so are capes that
 were trading places (the Cape of Good Hope, Cape Palmas). It will not be complete.
 
