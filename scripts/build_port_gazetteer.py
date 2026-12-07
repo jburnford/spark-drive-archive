@@ -353,6 +353,10 @@ def main():
     curated = load_curated()
     cands, by_qid, grid = snapshot_candidates(set(ports))
     rows, queue, variants = [], [], []
+    not_ports = {}
+    if (OUT / "curated_not_ports.tsv").exists():
+        with open(OUT / "curated_not_ports.tsv", encoding="utf-8", newline="") as fh:
+            not_ports = {r["port_id"]: dict(r, _used=False) for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")}
     for key in sorted(ports):
         p = ports[key]
         t, c, en, ca, u, ll = p["ttj"], p["cliwoc"], p["enslaved"], p["canada"], p["urquhart"], p["lloyds"]
@@ -413,6 +417,7 @@ def main():
         name = name.title() if name.isupper() else name
         row = {
             "port_id": "oep:port_" + key.replace(" ", "_"), "port_name": name,
+            "place_kind": "port",
             "lat": f"{lat:.4f}" if lat != "" else "", "lon": f"{lon:.4f}" if lon != "" else "", "coord_source": coord,
             "wikidata_qid": link["qid"] if link else "", "wd_label": link["label"] if link else "",
             "wd_description": link["desc"] if link else "", "link_basis": basis, "km_from_source_point": dist,
@@ -437,6 +442,11 @@ def main():
             "lloyds_1889_90_ships": ll["ships"] if ll else "",
             "names_as_recorded": " | ".join(sorted({n for n, _ in p["attested"]})),   # a new Lloyd's port may be named by its linked entry, which no source prints
         }
+        if row["port_id"] in not_ports:
+            np_ = not_ports[row["port_id"]]
+            if np_["port_name"] != name:
+                raise SystemExit(f"curated_not_ports.tsv: {row['port_id']} is {name!r}, the row says {np_['port_name']!r}")
+            row["place_kind"], np_["_used"] = np_["place_kind"], True
         rows.append(row)
         for (nm, source), a in sorted(p["attested"].items()):
             variants.append({"port_id": row["port_id"], "port_name": name, "name_as_recorded": nm, "source": source,
@@ -449,6 +459,9 @@ def main():
                    if src_pt else "several entries of that name and no point to choose by")
             queue.append((weight, name, row["sources"], row["lat"], row["lon"], why,
                           "; ".join(f"{e['qid']} {e['label']} ({e['desc'][:40]})" for e in pool[:3])))
+    gone = [r["port_id"] for r in not_ports.values() if not r["_used"]]
+    if gone:
+        raise SystemExit("curated_not_ports.tsv: rows that match no entry (stale?): " + "; ".join(gone))
     stale = [r["port_name"] for r in curated.values() if not r["_used"]]
     if stale:
         raise SystemExit("curated_port_links.tsv: rows that match no port (stale?): " + "; ".join(stale))
@@ -467,6 +480,9 @@ def main():
         w.writerow(["weight", "port_name", "sources", "lat", "lon", "why_unlinked", "entries_of_that_name"])
         w.writerows(queue)
 
+    entries = len(rows)
+    report_rows = rows
+    rows = [r for r in rows if r["place_kind"] == "port"]     # the counts below are of ports
     n = len(rows)
     multi = defaultdict(int)
     for nm in {(v["port_id"], v["name_as_recorded"]) for v in variants}:
@@ -483,6 +499,9 @@ def main():
         basis[r["link_basis"] or "not_linked"] += 1
     rep = [
         "# Port gazetteer report", "",
+        f"{entries:,} entries. {entries - n:,} of them are not ports but a continent, country, region, large island or sea "
+        "that a source gives as where a voyage began or ended (`place_kind`; `curated_not_ports.tsv`). "
+        "The figures below are of the ports.", "",
         f"{n:,} ports: {len(ttj):,} from the Timber Trades Journal lists (1874–1900), {len(cli):,} from the CLIWOC "
         f"logbooks (1750–1850, names with at least {CLIWOC_MIN_MENTIONS} mentions), {len(both):,} in both; "
         f"{len(urq):,} described in Urquhart's *Dues and Charges on Shipping in Foreign and Colonial Ports* (1910), "

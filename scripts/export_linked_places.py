@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Write the port gazetteer in Linked Places format, the form the World Historical Gazetteer takes.
 
-One feature for each port: its point (when it has one), its Wikidata link, and every spelling of its name with
+One feature for each entry, typed port or, for the few names that are a continent, country, region, large
+island or sea a source gives as a voyage's end, by that kind (`place_kind`). Each has: its point (when it has one), its Wikidata link, and every spelling of its name with
 the source that writes it that way and the years. Reads ports/port_gazetteer.tsv and
 ports/port_name_variants.tsv; writes ports/port_gazetteer_linked_places.json.
 
@@ -70,7 +71,7 @@ def main():
             names.append(name)
         f = {"@id": SITE + "ports/" + p["port_id"].split(":", 1)[1], "type": "Feature",
              "properties": {"title": p["port_name"]}, "names": names,
-             "types": [{"label": "port", "sourceLabel": "port"}],
+             "types": [{"label": p["place_kind"].replace("_", " "), "sourceLabel": p["place_kind"]}],
              "geometry": {"type": "Point", "coordinates": [float(p["lon"]), float(p["lat"])]} if p["lat"] else None}
         if years:
             f["when"] = span(min(years), max(years))
