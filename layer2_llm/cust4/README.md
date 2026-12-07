@@ -28,6 +28,7 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `CUST4_INGEST_REPORT.md` | Coverage, arithmetic checks, and agreement with the hand transcription. Regenerated each build. |
 | `curated_cust4_heading_crosswalk.tsv` | Curated heading-to-concept decisions, each with a rationale. |
 | `curated_cust4_minted_concepts.tsv` | Concepts defined from ledger headings that the vocabulary did not name, each placed in a commodity group with a rationale. |
+| `curated_cust4_concepts_by_origin.tsv` | A concept that is a different commodity when it comes from a given place: the ledgers' "Teak" from West Africa is African oak (*Oldfieldia africana*), not teak, and is moved to African Teak (African Oak). Each row names the concept and the place by their labels, and the build stops if either no longer matches. |
 | `curated_cust4_class_prefixes.tsv` | Class headings of the ledger and the concept a line under them falls back to. |
 | `curated_cust4_class_remainders.tsv` | For a class heading followed by words that name a concept of their own (*Fruit, Oranges*; *Oils, Linseed*), whether the line goes to that concept (`remainder`) or stays with the class (`class`, as for *Oil, Linseed*, which is linseed oil, not linseed). A pair not in the table stops the build. |
 | `curated_cust4_ledger_files.tsv` | How many image files each year's ledger is held in. A year with fewer parts in the build is partly transcribed, and is left off the map and the chart over time for now. |
@@ -251,6 +252,45 @@ West India Islands, and Ireland. Danzig and Stettin, where the ledgers name them
 territories of their own today (Hong Kong, Puerto Rico, Martinique, Jersey) are not joined to the country that holds
 them. The build stops if a row names a place not on the map, gives a country two labels, or leaves a country with one
 place.
+
+## Teak and African teak
+
+The ledgers enter two woods under "Teak" or "Teake". From India, Burma, Siam and the Straits it is teak (*Tectona
+grandis*), and the teak headings map to Wood and Timber Hewn Teak (`htc:0394`) from 1820 to 1899. From Sierra Leone and
+the rest of the West African coast it is African oak (*Oldfieldia africana*), a shipbuilding wood sold in Britain as
+"African teak"; those 40 lines (1823-1865) move to African Teak (African Oak) (`htc:led_african_teak`) through
+`curated_cust4_concepts_by_origin.tsv`. Headings that only say a wood was "admitted as" or "formerly admitted as" teak
+(stringy bark from Australia, and in 1847 ship-building woods entered free of duty as teak) are not teak and stay with
+the unenumerated woods; in 1847 that includes 393 loads from Sierra Leone. Compared with a hand-compiled series of teak
+imports (India, Siam, the Straits, Australia, British Guiana and West Africa, 1820-1899), the layer needed no figure
+corrections: where the two differ and the ledger can test the line (by British + foreign = total, or the line's value
+at the year's rate), the ledger supports the layer. That series' British Guiana column is greenheart and other
+ship-building woods, not teak. The layer has no West African teak line in 1820, where the series has 4,411 loads.
+
+## Checks against published series
+
+Series that others compiled from the same ledgers, or from the Annual Statements printed from them, test both the
+transcription and the mapping:
+
+- **Palm oil from West Africa** (Lynn 1997, as carried in the African Commodity Trade Database, ACTD 2.0, Frankema and
+  Meier zu Selhausen 2026). The layer equals Lynn's figure to the hundredweight in 1823, 1824, 1832, 1835, 1840, 1842,
+  1845, 1875, 1880, 1885 and 1887, and in 1830 with Lynn's 27 cwt from Tripoli, Barbary and Morocco counted. Where they
+  differ: 1837 (Lynn 3,000 cwt more) and 1825 (10 more), where the line's official value, at £1 a hundredweight, gives
+  the layer's figure; 1882 (Lynn 3,000 more), where the layer's countries add up to the ledger's total for all
+  countries; 1890 (30 more) and 1895 (70 fewer), where Lynn equals that total less the other countries; and 1899, where
+  the layer is about 14,800 cwt short of the ledger's own total for all countries, so a line, probably Gambia, has not
+  been read. ACTD's figures for 1850-1869 are its own estimates of a regional share, not ledger totals, and do not
+  test the layer. The comparison found the 1880 and 1890 headings that name the colony in brackets ("Oils, Palm
+  (Gambia)") had not reached Palm Oil; they now do.
+- **Pepper from Sierra Leone** (the Annual Statement, as carried in the ACTD): the quantities are the same in all six
+  shared years (1855, 1857, 1860, 1885, 1895, 1899), and the values in all but 1855, where the ledger gives the
+  official value.
+- **Catechu and gambier, 1823-1842** (a hand-compiled series): the same in 1824, 1835 (East India), 1837, 1840
+  (Singapore) and 1842. In 1835 (Singapore, 13,410 cwt against 10,410) and 1840 (East India, 1,622 tons against
+  1,522) the line's value at the year's rate gives the layer's figure. 1832 (East India) is open: the quantity read,
+  469.0.25 cwt, and the series' 463 cwt both disagree with the line's value at the year's rate, about 459.6 cwt.
+  "Terra Japonica, or Cutch" and the long form of "Dye-stuffs ... Cutch and Gambier" now map to Cutch and to Cutch and
+  Gambier.
 
 ## Checks against the ledgers' totals
 
