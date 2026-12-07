@@ -1,5 +1,6 @@
 # Hand-curated port links, applied before the rules in scripts/build_port_gazetteer.py.
 # qid and wd_label are checked against the local Wikidata snapshot at build time (never written from memory); qid `none` refuses any link (not a port, or no fitting entry).
+# A port_name of the form urquhart1910:<id> names one entry of Urquhart (1910): that entry is kept as its own port, joined to no other source's port of the same name, and takes the link given.
 port_name	qid	wd_label	rationale
 Accraw	Q3761	Accra	Accra on the Gold Coast.
 Achean Head, Sumatra	none		Acheen Head, the northern tip of Sumatra; the snapshot has no entry for the headland.
@@ -10,6 +11,7 @@ Algoa Baai	Q2879573	Algoa Bay	Dutch for Algoa Bay, South Africa.
 All Saints Bay	Q1310944	Bay of All Saints	The Bay of All Saints at Bahia, Brazil.
 Almerie Aux L'Ille De Terre Neuve Et Retour A Bres	Q48335	Newfoundland	Voyage to the island of Newfoundland and back to Brest; linked to the destination island.
 América Meridional	Q18	South America	Spanish for South America.
+Angola	Q2826232	Portuguese Angola	The Portuguese colony of Angola, which a Dutch logbook of 1769 gives as where a voyage ended; not the Luanda airport the name matched near the point.
 Anjango	none		Variant spelling of Anjengo (Anchuthengu) on the Malabar coast; no snapshot entry found.
 Anjengo	none		Anjengo (Anchuthengu), the English factory on the Malabar coast; no snapshot entry found.
 Anjer Road Java	none		Anjer Roads, the anchorage off Anyer in the Sunda Strait; no entry for the anchorage.
@@ -48,6 +50,7 @@ Bermuda	Q23635	Bermuda	The island colony of Bermuda.
 Blackwall	Q122767	Blackwall	Blackwall on the Thames, the East India shipping dock.
 Bombay Via Johanna	Q1156	Mumbai	Voyage to Bombay by way of Johanna; linked to the destination.
 Bombay, Via False Bay	none		A voyage route through two places, not a single place.
+Boulogne	Q81997	Boulogne-sur-Mer	Boulogne-sur-Mer, the Channel port Urquhart (1910) describes; the timber project's point fell on Boulogne-Billancourt by Paris.
 Bramspunt	none		Braamspunt, the point at the mouth of the Suriname River; the snapshot has no entry.
 Brugge	Q12994	Bruges	Bruges in West Flanders. Enslaved.org's point for it has longitude 0.2252 E, which falls in Kent; Bruges lies at 3.22 E, so a digit has been lost in that record. QID looked up in the local snapshot by label, 6 December 2026.
 Caap De Goede Hoop	Q4092	Cape of Good Hope	Old Dutch spelling of Kaap de Goede Hoop, the Cape of Good Hope.
@@ -59,6 +62,7 @@ Calicut	Q28729	Kozhikode	Calicut is Kozhikode, Malabar coast.
 Callao De Lima	Q105037	Callao	Callao, the seaport of Lima; point matches.
 Canton	Q16572	Guangzhou	Canton is Guangzhou, the China trade port; logbook point is at sea in the approaches.
 Canton Via Australia	none		A voyage route through two places, not a single place.
+Cap	Q216835	Cap-Haïtien	Le Cap of the French logbooks, Cap-Français in Saint-Domingue, now Cap-Haïtien; not the airport the name matched near the point.
 Cap De Bonne-Espérance	Q4092	Cape of Good Hope	French for the Cape of Good Hope, matching the source point.
 Cape	Q4092	Cape of Good Hope	In logbooks of this period 'the Cape' means the Cape of Good Hope.
 Cape Clear	Q1034392	Cléire	Cape Clear on Cape Clear Island, Ireland, not the Victorian town.
@@ -78,6 +82,7 @@ Chilatjap	Q12478970	Cilacap	Misspelling of Cilacap, the south Java port town.
 China	Q29520	China	China as a country-wide destination.
 Christmas Island	none		Could be the Indian Ocean island or Kiritimati in the Pacific; no point to choose between them.
 Churchill	Q744553	Churchill	Churchill on Hudson Bay (Prince of Wales Fort), the HBC port, not the US namesakes.
+Colberg	Q110011	Kołobrzeg	Colberg (Kolberg), now Kołobrzeg on the Pomeranian coast, where Urquhart (1910) places it; the timber project's point fell on Humlebæk in Denmark.
 Colombo, Ceylon	Q35381	Colombo	Colombo, the Ceylon port.
 Columbo	Q35381	Colombo	Misspelling of Colombo, the Ceylon port.
 Concepción (Chile)	Q1880	Concepción	Concepción, Chile.
@@ -134,6 +139,7 @@ Gulf Of Guinea	Q41430	Gulf of Guinea	The Gulf of Guinea; logbook point lies with
 Halifax (Chabukta Harbour)	Q2141	Halifax	Halifax on Chebucto Harbour, Nova Scotia; the logbook point is wrongly at London.
 Hampton Road	Q1011895	Hampton Roads	Hampton Roads, the Virginia roadstead, which has its own entry.
 Hampton Road, Virginia	Q1011895	Hampton Roads	Hampton Roads, the Virginia roadstead, which has its own entry.
+Haugesund	Q10518562	Haugesund	The town of Haugesund, not the airport on Karmøy that carries its name.
 Havanna	Q1563	Havana	Havana, the Cuban port, matching the source point.
 Havannah	Q1563	Havana	Period spelling of Havana.
 Helvoetsluis	Q33444372	Hellevoetsluis	Hellevoetsluis, the Dutch naval port; the logbook point is wrongly off Kent.
@@ -157,6 +163,7 @@ Kaapstad	Q5465	Cape Town	Dutch name for Cape Town; logbook point lies off the Ca
 Kasseraijen	none		Unidentified Dutch logbook name; cannot tell what place it means.
 Kedgeree	none		Kedgeree (Khejuri), anchorage at the mouth of the Hooghly; no snapshot entry found.
 Kinsale	Q840681	Kinsale	Irish port of Kinsale.
+Kristiansund	Q3362082	Kristiansund	The town of Kristiansund, not its airport at Kvernberget.
 Kust Van Guinea En Suriname	none		A voyage covering two regions, the Guinea coast and Suriname; no single place.
 L'Ile D'Aix	Q2061380	Aix Island	The Île d'Aix off Rochefort, an anchorage island.
 L'Isle D'Aix	Q2061380	Aix Island	The Île d'Aix off Rochefort, an anchorage island.
@@ -184,6 +191,7 @@ Manilla	Q1461	Manila	Period spelling of Manila, Philippines; point lies off Luzo
 Mar Pacífico	Q98	Pacific Ocean	Spanish for the Pacific Ocean.
 Marañón	Q42362	Maranhão	Spanish name for Maranhão, Brazil; point lies at São Luís bay.
 Melbourne	Q3141	Melbourne	Melbourne, Victoria, the Port Phillip port; the US and English namesakes are inland.
+Molde	Q10587563	Molde	The town of Molde, not its airport.
 Monserrat	Q13353	Montserrat	Montserrat, the Caribbean island.
 Montague Isle	Q2975733	Montague Island	Montague Island in Prince William Sound, Alaska, matching the source point.
 Montevideo Y Vuelta	Q1335	Montevideo	A round trip to Montevideo, linked to Montevideo.
@@ -193,6 +201,7 @@ Motherwell	none		Motherwell is an inland Scottish town, so likely a garbled Moth
 Mountsbaai	none		Mount's Bay in Cornwall, an anchorage without its own entry.
 Murrays Anchorage, Bermuda	none		Murray's Anchorage at Bermuda; the snapshot has no entry for the anchorage.
 Mönsterås	Q599114	Mönsterås	Swedish Baltic loading port of Mönsterås.
+Namsos	Q6962086	Namsos	The town of Namsos, not its airport.
 Nederlands Indië	Q188161	Dutch East Indies	Dutch for the Dutch East Indies; the source point is in the Netherlands.
 New Castle	none		Could be Newcastle upon Tyne or New Castle, Delaware; no point to choose by.
 New Port	none		Could be Newport in Rhode Island, Wales or the Isle of Wight; no point to choose by.
@@ -290,8 +299,10 @@ St Marie, Isle De Rhee	Q910030	Sainte-Marie-de-Ré	Sainte-Marie on the Isle of R
 St Martin	Q25596	Saint Martin	The Leeward island of St Martin; the logbook point is far to the east-south-east, near Barbados.
 St Marys Madagascar	Q1321311	Nosy Boraha	Île Sainte-Marie off Madagascar, now Nosy Boraha.
 St Salvador	Q36947	Salvador	São Salvador da Bahia in Brazil, matching the source point.
+St Thomas	Q141946	Montmagny	St Thomas (Saint-Thomas-de-Montmagny) on the St Lawrence below Quebec, where Urquhart (1910) places it; the timber project's point fell on Saint-Thomas in Lanaudière. The logbooks' St Thomas, in the Virgin Islands, is a separate port.
 St Thomas (Sao Tome)	Q233124	São Tomé Island	The name itself says São Tomé in the Gulf of Guinea. The logbooks' point for it is in the Virgin Islands, which is the other St Thomas; the name is followed, as for 'St Thomas, Gulf Of Guinea'.
 St Thomas, Gulf Of Guinea	Q233124	São Tomé Island	São Tomé island in the Gulf of Guinea; the source point is at St Thomas in the Virgin Islands.
+St Vincent	Q379656	Saint Vincent	The island of St Vincent in the Windward Islands, named for its harbour as Barbados is; not the modern state of Saint Vincent and the Grenadines. Kingstown is its own row.
 St. Augustine Madagascar	none		St Augustine's Bay in southwest Madagascar; the snapshot has no entry for the bay.
 St. Thomee	Q233124	São Tomé Island	São Tomé island in the Gulf of Guinea.
 Sta Catalina Y Montevideo	none		A voyage route through two places, not a single place.
@@ -333,3 +344,6 @@ Wijnkopers Baai	none		Wijnkoopsbaai (Pelabuhan Ratu bay), south Java; no entry f
 Willemsoord	Q9911	Den Helder	Willemsoord, the naval dockyard at Den Helder; the snapshot's Willemsoord is an inland namesake village.
 Woolwich	Q1006232	Woolwich	Woolwich on the Thames, the London dockyard district, not the Maine or Ontario namesakes.
 York Factory	Q1313314	York Factory	Hudson's Bay Company trading post on Hudson Bay.
+urquhart1910:basse_terre_saint_kitts	Q41295	Basseterre	Urquhart's Basse-Terre of St Kitts (p. 1108), now Basseterre: its own port, not Basse-Terre in Guadeloupe.
+urquhart1910:rio_marina	Q157861	Rio Marina	Urquhart's Rio Marina on Elba (p. 360): its own port, not the logbooks' Rio, which is Rio de Janeiro.
+urquhart1910:saint_vincent	Q495547	Mindelo	Urquhart's St. Vincent in the Cape Verde Islands (p. 822), the harbour of Mindelo on São Vicente: its own port, not the West Indian island.

@@ -474,7 +474,6 @@ oep:port_balik_papan	Ballik Pappan	Balik Papan	urquhart_1910	1910	1910	attested	
 oep:port_balik_papan	Ballik Pappan	Ballik Pappan	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_baljik	Baljik	Baljik	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_ballisore_baleshwar_road	Ballisore (Baleshwar) Road	BALLISORE (BALESHWAR) ROAD	cliwoc_logbooks	1756	1756	attested	30	logbook days	as_recorded
-oep:port_baltimore	Baltimore	BALTIMORE	cliwoc_logbooks	1783	1783	attested	39	logbook days	as_recorded
 oep:port_baltimore	Baltimore	BALTIMORE	timber_trades_journal	1874	1900	source_span	18	shipments	as_recorded
 oep:port_baltimore	Baltimore	Balt.	lloyds_register_1830s	1830	1830	attested	1	ship entries	contraction
 oep:port_baltimore	Baltimore	Baltim	lloyds_register_1830s	1830	1830	attested	17	ship entries	contraction
@@ -492,6 +491,7 @@ oep:port_baltimore	Baltimore	Bltimr	lloyds_register_1830s	1830	1838	attested	34	
 oep:port_baltimore	Baltimore	Bltmr	lloyds_register_1830s	1830	1838	attested	20	ship entries	contraction
 oep:port_baltimore	Baltimore	Bltmr.	lloyds_register_1830s	1830	1830	attested	1	ship entries	contraction
 oep:port_baltimore	Baltimore	Bltmre	lloyds_register_1830s	1833	1833	attested	68	ship entries	contraction
+oep:port_baltimore_cliwoc_logbooks	Baltimore	BALTIMORE	cliwoc_logbooks	1783	1783	attested	39	logbook days	as_recorded
 oep:port_baltimore_harbour	Baltimore Harbour	BALTIMORE HARBOUR	cliwoc_logbooks	1753	1753	attested	45	logbook days	as_recorded
 oep:port_baltimore_harbour	Baltimore Harbour	Baltim'r	lloyds_register_1830s	1834	1838	attested	5	ship entries	contraction
 oep:port_banana	Banana	Banana	urquhart_1910	1910	1910	attested	1	entries	as_recorded
@@ -607,11 +607,11 @@ oep:port_basrah	Basrah	Basrah	urquhart_1910	1910	1910	attested	1	entries	as_reco
 oep:port_bassa	Bassa	Bassa	enslaved_org	1752	1806	attested	104	shipping events	as_recorded
 oep:port_basse_indres	Basse Indres	Basse Indres	enslaved_org				1	shipping events	as_recorded
 oep:port_basse_terre	Basse Terre	BASSE TERRE	cliwoc_logbooks	1760	1808	attested	519	logbook days	as_recorded
+oep:port_basse_terre	Basse Terre	Basse Terre	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_basse_terre	Basse Terre	Basse-Terre	enslaved_org				1	shipping events	as_recorded
-oep:port_basse_terre	Basse Terre	Basse-Terre	urquhart_1910	1910	1910	attested	1	entries	as_recorded
-oep:port_basse_terre	Basse Terre	Basse-Terre (St. Kitts)	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_basse_terre_roads	Basse Terre Roads	BASSE TERRE ROADS	cliwoc_logbooks	1797	1797	attested	46	logbook days	as_recorded
-oep:port_basse_terre_urquhart_1910_basse_terre	Basse Terre	Basse Terre	urquhart_1910	1910	1910	attested	1	entries	as_recorded
+oep:port_basse_terre_st_kitts	Basse-Terre (St. Kitts)	Basse-Terre	urquhart_1910	1910	1910	attested	1	entries	as_recorded
+oep:port_basse_terre_st_kitts	Basse-Terre (St. Kitts)	Basse-Terre (St. Kitts)	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_bassein	Bassein	Bassein	lloyds_register_1889_90	1889	1890	attested	1	ships registered	as_printed
 oep:port_bassein	Bassein	Bassein	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_bastia	Bastia	B. St.	lloyds_register_1830s	1838	1838	attested	1	ship entries	contraction
@@ -5825,9 +5825,9 @@ oep:port_port_phillip	Port Phillip	Port Phillip	urquhart_1910	1910	1910	attested
 oep:port_port_pirie	Port Pirie	Port Pirie	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_port_praya	Port Praya	PORT PRAYA	cliwoc_logbooks	1767	1806	attested	40	logbook days	as_recorded
 oep:port_port_reitz	Port Reitz	Port Reitz	urquhart_1910	1910	1910	attested	1	entries	as_recorded
-oep:port_port_royal	Port Royal	PORT ROYAL	cliwoc_logbooks	1753	1802	attested	547	logbook days	as_recorded
 oep:port_port_royal	Port Royal	Port Royal	timber_trades_journal	1874	1900	source_span	20	shipments	as_recorded
 oep:port_port_royal	Port Royal	Port Royal	urquhart_1910	1910	1910	attested	1	entries	as_recorded
+oep:port_port_royal_cliwoc_logbooks	Port Royal	PORT ROYAL	cliwoc_logbooks	1753	1802	attested	547	logbook days	as_recorded
 oep:port_port_royal_enslaved_org_q14249	Port Royal	Port Royal	enslaved_org	1709	1799	attested	25	shipping events	as_recorded
 oep:port_port_royal_jamaica	Port Royal Jamaica	PORT ROYAL (JAMAICA)	cliwoc_logbooks	1751	1751	attested	29	logbook days	as_recorded
 oep:port_port_royal_jamaica	Port Royal Jamaica	PORT ROYAL JAMAICA	cliwoc_logbooks	1769	1815	attested	303	logbook days	as_recorded
@@ -6236,7 +6236,6 @@ oep:port_rio	Rio	RIO	cliwoc_logbooks	1771	1782	attested	182	logbook days	as_reco
 oep:port_rio	Rio	RJanr	lloyds_register_1830s	1830	1830	attested	1	ship entries	contraction
 oep:port_rio	Rio	Rio	lloyds_register_1830s	1838	1838	attested	1	ship entries	as_printed
 oep:port_rio	Rio	Rio	lloyds_register_1889_90	1889	1890	attested	1	ships registered	as_printed
-oep:port_rio	Rio	Rio	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_rio	Rio	Rio Ja.	lloyds_register_1830s	1838	1838	attested	2	ship entries	contraction
 oep:port_rio	Rio	Rio Jan	lloyds_register_1830s	1834	1838	attested	28	ship entries	contraction
 oep:port_rio	Rio	Rio Jan.	lloyds_register_1830s	1838	1838	attested	9	ship entries	contraction
@@ -6244,7 +6243,6 @@ oep:port_rio	Rio	Rio Janeiro	lloyds_register_1830s	1834	1834	attested	1	ship ent
 oep:port_rio	Rio	Rio Janeiro	lloyds_register_1889_90	1889	1890	attested	10	ships registered	printers_abbreviation
 oep:port_rio	Rio	Rio Janr'	lloyds_register_1830s	1838	1838	attested	1	ship entries	contraction
 oep:port_rio	Rio	Rio Jnr	lloyds_register_1830s	1838	1838	attested	1	ship entries	contraction
-oep:port_rio	Rio	Rio Marina	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_rio	Rio	Rio de J'n'ro	lloyds_register_1889_90	1889	1890	attested	1	ships registered	printers_abbreviation
 oep:port_rio	Rio	Rio de Janeiro	lloyds_register_1889_90	1889	1890	attested	29	ships registered	as_printed
 oep:port_rio	Rio	Rio deJaneiro	lloyds_register_1889_90	1889	1890	attested	2	ships registered	printers_abbreviation
@@ -6282,6 +6280,8 @@ oep:port_rio_grande_do_sul	Rio Grande Do Sul	RioGrandedoSul	lloyds_register_1889
 oep:port_rio_grande_lloyds_1889_q869571	Rio Grande	Rio Grande	lloyds_register_1889_90	1889	1890	attested	9	ships registered	as_printed
 oep:port_rio_grande_lloyds_1889_q869571	Rio Grande	RioGrande	lloyds_register_1889_90	1889	1890	attested	2	ships registered	printers_abbreviation
 oep:port_rio_hacha	Rio Hacha	Rio Hacha	urquhart_1910	1910	1910	attested	1	entries	as_recorded
+oep:port_rio_marina	Rio Marina	Rio	urquhart_1910	1910	1910	attested	1	entries	as_recorded
+oep:port_rio_marina	Rio Marina	Rio Marina	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_rio_nazareth	Rio Nazareth	Rio Nazareth	enslaved_org	1768	1773	attested	3	shipping events	as_recorded
 oep:port_rio_nun	Rio Nun	Rio Nun	enslaved_org	1824	1839	attested	14	shipping events	as_recorded
 oep:port_rio_nunez	Rio Nunez	Rio Nunez	enslaved_org	1791	1837	attested	15	shipping events	as_recorded
@@ -7324,13 +7324,13 @@ oep:port_st_salvador	St Salvador	ST SALVADOR	cliwoc_logbooks	1833	1833	attested	
 oep:port_st_servan	St.Servan	St.Servan	lloyds_register_1889_90	1889	1890	attested	11	ships registered	as_printed
 oep:port_st_stephen	St. Stephen	St. Stephen	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_st_theodoros	St. Theodoros	St. Theodoros	urquhart_1910	1910	1910	attested	1	entries	as_recorded
-oep:port_st_thomas	St Thomas	ST THOMAS	cliwoc_logbooks	1752	1851	attested	507	logbook days	as_recorded
-oep:port_st_thomas	St Thomas	St. Thomas	timber_trades_journal	1874	1900	source_span	46	shipments	as_recorded
-oep:port_st_thomas	St Thomas	St. Thomas	urquhart_1910	1910	1910	attested	1	entries	as_recorded
-oep:port_st_thomas	St Thomas	St. Thomas (Quebec)	urquhart_1910	1910	1910	attested	1	entries	as_recorded
+oep:port_st_thomas	St. Thomas	St. Thomas	timber_trades_journal	1874	1900	source_span	46	shipments	as_recorded
+oep:port_st_thomas	St. Thomas	St. Thomas	urquhart_1910	1910	1910	attested	1	entries	as_recorded
+oep:port_st_thomas	St. Thomas	St. Thomas (Quebec)	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_st_thomas_and_prince_s_islands	St. Thomas and Prince's Islands	SAN THOMÉ ISLAND	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_st_thomas_and_prince_s_islands	St. Thomas and Prince's Islands	ST. THOMAS	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_st_thomas_and_prince_s_islands	St. Thomas and Prince's Islands	St. Thomas and Prince's Islands	urquhart_1910	1910	1910	attested	1	entries	as_recorded
+oep:port_st_thomas_cliwoc_logbooks	St Thomas	ST THOMAS	cliwoc_logbooks	1752	1851	attested	507	logbook days	as_recorded
 oep:port_st_thomas_enslaved_org_q10072	St Thomas	St Thomas	enslaved_org	1685	1837	attested	165	shipping events	as_recorded
 oep:port_st_thomas_gulf_of_guinea	St Thomas, Gulf Of Guinea	ST THOMAS, GULF OF GUINEA	cliwoc_logbooks	1795	1795	attested	126	logbook days	as_recorded
 oep:port_st_thomas_sao_tome	St Thomas (Sao Tome)	ST THOMAS (SAO TOME)	cliwoc_logbooks	1765	1784	attested	165	logbook days	as_recorded
@@ -7354,9 +7354,9 @@ oep:port_st_vincent	St Vincent	St Vincent	lloyds_register_1830s	1838	1838	attest
 oep:port_st_vincent	St Vincent	St. Vin	lloyds_register_1830s	1830	1838	attested	15	ship entries	contraction
 oep:port_st_vincent	St Vincent	St. Vin.	lloyds_register_1830s	1834	1838	attested	9	ship entries	contraction
 oep:port_st_vincent	St Vincent	St. Vinc.	lloyds_register_1830s	1834	1838	attested	2	ship entries	contraction
-oep:port_st_vincent	St Vincent	St. Vincent	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_st_vincent	St Vincent	St.Vin	lloyds_register_1830s	1830	1830	attested	10	ship entries	contraction
 oep:port_st_vincent	St Vincent	StVin.	lloyds_register_1830s	1833	1834	attested	10	ship entries	contraction
+oep:port_st_vincent_urquhart_1910_saint_vincent	St. Vincent	St. Vincent	urquhart_1910	1910	1910	attested	1	entries	as_recorded
 oep:port_sta_catalina_y_montevideo	Sta Catalina Y Montevideo	STA CATALINA Y MONTEVIDEO	cliwoc_logbooks	1776	1777	attested	141	logbook days	as_recorded
 oep:port_sta_cathalina	Sta. Cathalina	STA. CATHALINA	cliwoc_logbooks	1777	1778	attested	87	logbook days	as_recorded
 oep:port_sta_cathalina_brasil	Sta. Cathalina (Brasil)	STA. CATHALINA (BRASIL)	cliwoc_logbooks	1776	1778	attested	363	logbook days	as_recorded

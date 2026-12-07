@@ -8,8 +8,11 @@ Sources (sibling repositories, read-only):
                                   (CLIWOC 2.1). Used as dated evidence that a port was in use: the first and last
                                   year a logbook names it, in how many years, and under which flags. Its coordinates
                                   come from ships' positions and can be far from the port, so they are never
-                                  published as the port's point; they serve only to tell apart places of one name
-                                  when choosing a Wikidata entry.
+                                  published as the port's point; they serve only to tell apart places of one name:
+                                  when choosing a Wikidata entry, and when a timber port has the same name. A
+                                  logbook name joins the timber port of that name only if their points lie within
+                                  500 km (the logbooks' St Thomas is in the Virgin Islands, the timber lists' in
+                                  Quebec); a join where either has no point is kept and listed in the review queue.
 
   Enslaved.org ($OE_ENSLAVED_ROOT) places it types as ports, with the number and the first and last year of the
                                   voyages, embarkations and disembarkations it records there (1590s-1860s), read
@@ -26,7 +29,10 @@ Sources (sibling repositories, read-only):
                                   scripts/ground_urquhart_ports.py). The book prints a position for most ports, and
                                   the link made from that position is kept, with its basis. An entry joins a port
                                   already here when one of its names is that port's name and the two lie within
-                                  500 km; two entries of the book are never joined to each other.
+                                  500 km; two entries of the book are never joined to each other. A port with no
+                                  point of its own is placed, for this test, by its curated link if it has one.
+                                  Where the book or the port has no point the join is by name alone: it is kept
+                                  only when the book uses the name once, and listed in the review queue.
 
   Lloyd's Register 1889-90        the ports of registry printed in Lloyd's Register of British and Foreign Shipping,
                                   1889-90, read from ports/lloyds_1889_90_ports.tsv, with the number of ships
@@ -46,8 +52,10 @@ A timber port whose name matches no entry (period spellings: Christiania, Sundsw
 most sitelinks within 3 km of its point, marked `settlement_at_the_point` so the weaker basis shows.
 A name is never linked by name alone: a logbook name with no point of its own stays unlinked unless curated
 (a trial of name-only linking put "Havre" in Montana and "Acara" in Georgia). Everything unlinked goes to the
-review queue.
-curated_port_links.tsv overrides the rule for a name: a chosen entry, or `none` to refuse any link.
+review queue, as does every join of two sources made by name alone.
+curated_port_links.tsv overrides the rule for a name: a chosen entry, or `none` to refuse any link. A row may
+instead name one entry of Urquhart (1910) by its identifier (urquhart1910:basse_terre_saint_kitts): that entry
+is then its own port, joined to no other, with the link given.
 """
 import csv
 import json
@@ -70,6 +78,8 @@ TTJ_KM, CLIWOC_KM, AT_POINT_KM = 40.0, 300.0, 3.0
 SETTLEMENT = re.compile(r"\b(city|town|village|municipality|commune|port|capital|locality|settlement|borough|urban area)\b", re.I)
 CLIWOC_MIN_MENTIONS = 20
 SAME_NAME_KM = 500.0     # two sources' points for one name further apart than this are two ports
+# the tail a key takes when its name is already the key of another place; the name itself is what is matched
+KEPT_APART = re.compile(r" (cliwoc logbooks|enslaved org \S+|urquhart 1910 .+|lloyds 1889 \S+|lloyds 1830s \S+)$")
 # Words in the logbook port column that are not ports
 THIN_EVENTS = 2           # an Enslaved.org-only port with no more shipping events than this is marked thin_evidence
 NOT_A_PORT = re.compile(r"\b(cruis|coastal|fishing grounds|at sea|unknown|convoy|patrol|station)\w*", re.I)
@@ -102,7 +112,8 @@ def load_sources():
     ports = {}
 
     def get(key, name):
-        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "attested": {}, "also": {}, "lloyds": None, "lloyds30": None, "name": name, "ttj": None, "cliwoc": None, "enslaved": None, "canada": None, "urquhart": None})
+        return ports.setdefault(key, {"key": key, "names": defaultdict(int), "attested": {}, "also": {}, "lloyds": None, "lloyds30": None, "name": name, "ttj": None, "cliwoc": None, "enslaved": None, "canada": None, "urquhart": None,
+                                      "unchecked": []})   # joins made by name alone, with no point to check them by
 
     graph = json.loads((TTJ_ROOT / "kg" / "timber_kg.json").read_text(encoding="utf-8"))
     for n in graph["nodes"]:
@@ -119,19 +130,34 @@ def load_sources():
             t["lat"], t["lon"] = float(n["lat"]), float(n["lon"])
         p["ttj"] = t
     with open(CLIWOC_ROOT / "all_ports_geocoded.csv", encoding="utf-8", newline="") as fh:
-        for r in csv.DictReader(fh):
-            label, mentions = r["port_name"].strip(), int(float(r["total_mentions"] or 0))
-            key = norm(label)
-            if mentions < CLIWOC_MIN_MENTIONS or not key or NOT_A_PORT.search(label):
-                continue
-            p = get(key, label.title())
-            p["names"][label] += mentions
-            attest(p, label, "cliwoc_logbooks", mentions, unit="logbook days")
-            c = p["cliwoc"] or {"mentions": 0, "lat": None, "lon": None}
-            c["mentions"] += mentions
-            if r["latitude"] and r["longitude"] and c["lat"] is None:
-                c["lat"], c["lon"] = float(r["latitude"]), float(r["longitude"])
-            p["cliwoc"] = c
+        logbook = [r for r in csv.DictReader(fh) if int(float(r["total_mentions"] or 0)) >= CLIWOC_MIN_MENTIONS
+                   and norm(r["port_name"]) and not NOT_A_PORT.search(r["port_name"].strip())]
+    # A logbook name joins the timber port of that name only when their points lie within SAME_NAME_KM (the
+    # logbooks' St Thomas in the Virgin Islands is not the timber lists' St Thomas in Quebec). Where either has
+    # no point the join is by name alone: it is kept, and listed in the review queue to be checked.
+    first_point = {}
+    for r in logbook:
+        if r["latitude"] and r["longitude"]:
+            first_point.setdefault(norm(r["port_name"]), (float(r["latitude"]), float(r["longitude"])))
+    cliwoc_key = {}   # name key -> key of the port the logbooks' name went to
+    for k in dict.fromkeys(norm(r["port_name"]) for r in logbook):
+        t = ports[k]["ttj"] if k in ports else None
+        here, there = first_point.get(k), ((t["lat"], t["lon"]) if t and t["lat"] is not None else None)
+        cliwoc_key[k] = f"{k} cliwoc logbooks" if t and here and there and km(*here, *there) > SAME_NAME_KM else k
+        if t and not (here and there):
+            ports[k]["unchecked"].append("the logbooks' port joined the timber port by name alone: " +
+                                         ("neither has a point" if not (here or there) else
+                                          "the logbooks give no point" if there else "the timber port has no point"))
+    for r in logbook:
+        label, mentions = r["port_name"].strip(), int(float(r["total_mentions"] or 0))
+        p = get(cliwoc_key[norm(label)], label.title())
+        p["names"][label] += mentions
+        attest(p, label, "cliwoc_logbooks", mentions, unit="logbook days")
+        c = p["cliwoc"] or {"mentions": 0, "lat": None, "lon": None}
+        c["mentions"] += mentions
+        if r["latitude"] and r["longitude"] and c["lat"] is None:
+            c["lat"], c["lon"] = float(r["latitude"]), float(r["longitude"])
+        p["cliwoc"] = c
     # Enslaved.org: ports of the slave trade with the dates of the voyages recorded at them (extract_enslaved_ports.py).
     ens = OUT / "enslaved_org_ports.tsv"
     if ens.exists():
@@ -201,7 +227,7 @@ def load_sources():
               select VoyageTo, Year, Nationality from read_parquet('{CLIWOC_ROOT / "cleaned" / "cliwoc_cleaned.parquet"}'))
             where port is not null and Year is not null group by all"""
     for label, year, nation, _n in con.execute(q).fetchall():
-        p = ports.get(norm(label))
+        p = ports.get(cliwoc_key.get(norm(label), ""))
         if p and p["cliwoc"]:
             p["cliwoc"].setdefault("years", set()).add(int(year))
             if (label.strip(), "cliwoc_logbooks") in p["attested"]:   # the years this spelling itself is written
@@ -223,13 +249,20 @@ def load_urquhart(ports, get):
     uses = defaultdict(int)
     for r in book:
         uses[norm(r["port_name"])] += 1
+    # A port with no point of its own may still have a hand-checked link (the logbooks' Rio is Rio de Janeiro):
+    # that entry's point then stands for it. An entry of the book curated by its identifier is its own port.
+    curated = load_curated()
+    qids = sorted({c["qid"] for c in curated.values() if c["qid"] != "none"})
+    curated_point = {q: (la, lo) for q, la, lo in duckdb.connect().execute(
+        f"SELECT qid, lat, lon FROM '{WD_SLIM_GLOB}' WHERE lat IS NOT NULL AND qid IN ({','.join(repr(q) for q in qids)})").fetchall()} if qids else {}
 
     def point_of(p):
         for x in (p["ttj"], p["enslaved"], p["urquhart"], p["cliwoc"]):
             if x and x.get("lat") is not None:
                 return x["lat"], x["lon"]
         e = p["canada"] and p["canada"]["entry"]
-        return (e["lat"], e["lon"]) if e else None
+        c = curated.get(p["key"])
+        return (e["lat"], e["lon"]) if e else curated_point.get(c["qid"]) if c else None
 
     for r in book:
         l = link_of[r["urquhart_id"]]
@@ -238,14 +271,20 @@ def load_urquhart(ports, get):
         printed = (float(r["lat"]), float(r["lon"])) if r["coord_status"] == "read" and r["lat"] else None
         here = printed or ((entry["lat"], entry["lon"]) if entry else None)
         names = [r["port_name"]] + [n.strip() for n in r["other_names"].split("|") if n.strip()]
-        key = None
-        for n in names:
+        key, unchecked = None, ""
+        for n in names if r["urquhart_id"] not in curated else []:
             other = ports.get(norm(n))
             if not other or other["urquhart"]:
                 continue
             there = point_of(other)
-            if (here and there and km(*here, *there) <= SAME_NAME_KM) or (not (here and there) and uses[norm(names[0])] == 1):
-                key = norm(n)
+            if here and there:
+                if km(*here, *there) <= SAME_NAME_KM:
+                    key = norm(n)
+                    break
+            elif uses[norm(names[0])] == 1:
+                # by name alone: kept, and listed in the review queue to be checked
+                key, unchecked = norm(n), (f"Urquhart's {r['port_name']} ({r['country']}, p. {r['printed_page']}) joined by name alone: "
+                                           + ("the book gives no position" if there else "the port it joined has no point"))
                 break
         if key is None:
             key = norm(names[0])
@@ -254,6 +293,8 @@ def load_urquhart(ports, get):
             if key in ports:   # the name is taken by another place, or by another entry of the book
                 key = f"{key} urquhart 1910 {norm(r['urquhart_id'].split(':', 1)[1])}"
         p = get(key, names[0])
+        if unchecked:
+            p["unchecked"].append(unchecked)
         for n in names:
             p["names"][n] += 1
             attest(p, n, "urquhart_1910", 1, 1910, 1910, "attested", "entries")
@@ -364,7 +405,8 @@ def load_curated():
     with open(path, encoding="utf-8") as fh:
         for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"):
             r = {k: (v or "").strip() for k, v in r.items()}
-            key = norm(r["port_name"])
+            # a row may name an entry of Urquhart (1910) by its identifier: that entry is then its own port
+            key = r["port_name"] if r["port_name"].startswith("urquhart1910:") else norm(r["port_name"])
             if key in out or not r["rationale"] or not (r["qid"] == "none" or re.fullmatch(r"Q[1-9][0-9]*", r["qid"])):
                 raise SystemExit(f"curated_port_links.tsv: bad, repeated or unexplained row for {r['port_name']!r}")
             r["_used"] = False
@@ -401,7 +443,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     ports = load_sources()
     curated = load_curated()
-    cands, by_qid, grid = snapshot_candidates(set(ports))
+    cands, by_qid, grid = snapshot_candidates({KEPT_APART.sub("", k) for k in ports})
     rows, queue, variants = [], [], []
     not_ports = {}
     if (OUT / "curated_not_ports.tsv").exists():
@@ -415,9 +457,9 @@ def main():
         src_pt = (t["lat"], t["lon"], "timber_trades_journal", TTJ_KM) if t and t["lat"] is not None else \
                  (en["lat"], en["lon"], "enslaved_org", TTJ_KM) if en and en["lat"] is not None else \
                  (c["lat"], c["lon"], "cliwoc_logbooks", CLIWOC_KM) if c and c["lat"] is not None else None
-        pool = sorted(cands.get(key, []), key=lambda e: (-e["sitelinks"], e["qid"]))
+        pool = sorted(cands.get(KEPT_APART.sub("", key), []), key=lambda e: (-e["sitelinks"], e["qid"]))
         link, basis, dist = None, "", ""
-        cur = curated.get(key)
+        cur = (u and curated.get(u["id"])) or curated.get(key)
         if cur:
             cur["_used"] = True
             if cur["qid"] != "none":
@@ -514,11 +556,11 @@ def main():
                              "first_year": a["first"] or "", "last_year": a["last"] or "",
                              "years_are": a["dated"] if a["first"] else "", "occurrences": a["n"], "counted_in": a["unit"],
                              "name_form": a["form"]})
-        if not link:
-            weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0) + (en["events"] if en else 0) + (ca["rows"] if ca else 0) + (1 if u else 0) + (ll["ships"] if ll else 0) + (l3["home"] + l3["dest"] + l3["built"] if l3 else 0)
-            why = ("no entry of that name" if not pool else "an entry of that name exists but not near the source's point"
-                   if src_pt else "several entries of that name and no point to choose by")
-            queue.append((weight, name, row["sources"], row["lat"], row["lon"], why,
+        weight = (t["out"] + t["in"] if t else 0) + (c["mentions"] if c else 0) + (en["events"] if en else 0) + (ca["rows"] if ca else 0) + (1 if u else 0) + (ll["ships"] if ll else 0) + (l3["home"] + l3["dest"] + l3["built"] if l3 else 0)
+        whys = [] if link else [("no entry of that name" if not pool else "an entry of that name exists but not near the source's point"
+                                 if src_pt else "several entries of that name and no point to choose by")]
+        for why in whys + p["unchecked"]:
+            queue.append((weight, row["port_id"], name, row["sources"], row["lat"], row["lon"], row["wikidata_qid"], why,
                           "; ".join(f"{e['qid']} {e['label']} ({e['desc'][:40]})" for e in pool[:3])))
     gone = [r["port_id"] for r in not_ports.values() if not r["_used"]]
     if gone:
@@ -535,10 +577,10 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(variants[0]), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(variants)
-    queue.sort(key=lambda x: (-x[0], x[1]))
+    queue.sort(key=lambda x: (-x[0], x[1], x[7]))
     with open(OUT / "port_review_queue.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        w.writerow(["weight", "port_name", "sources", "lat", "lon", "why_unlinked", "entries_of_that_name"])
+        w.writerow(["weight", "port_id", "port_name", "sources", "lat", "lon", "wikidata_qid", "why_in_queue", "entries_of_that_name"])
         w.writerows(queue)
 
     entries = len(rows)
@@ -589,7 +631,9 @@ def main():
             f"{sum(1 for k in multi.values() if k > 1):,} ports are written more than one way.", ""]
     rep += ["", f"{sum(1 for r in rows if r['thin_evidence']):,} ports are marked `thin_evidence`: named by Enslaved.org alone, "
             f"with no more than {THIN_EVENTS} shipping events there (Kendal, two events in 1800).", ""]
-    rep += ["", "Unlinked ports, largest first, are in `port_review_queue.tsv`.", ""]
+    joined = sum(1 for x in queue if "by name alone" in x[7])
+    rep += ["", f"Unlinked entries ({len(queue) - joined:,}), and the {joined:,} joins of two sources made by name alone because "
+            "one of them has no point to check the other by, are in `port_review_queue.tsv`, largest first.", ""]
     (OUT / "PORT_GAZETTEER_REPORT.md").write_text("\n".join(rep), encoding="utf-8")
     print(f"ports {n:,} | linked {len(linked):,} | with a point {sum(1 for r in rows if r['lat']):,} | review queue {len(queue):,}")
     print(dict(basis))
