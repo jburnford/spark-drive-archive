@@ -1,0 +1,105 @@
+# Urquhart (1910): import and export lists linked to the commodity vocabulary
+
+G. D. Urquhart, *Dues and Charges on Shipping in Foreign and Colonial Ports*, 14th ed. (1910), prints for most
+ports a short list of the goods imported and the goods exported ("Coal, salt, and sulphur."; "Sawn and planed
+wood, wood-pulp, and props."). This layer reads each list into its items and links each item to the commodity
+vocabulary of this project, so that ports can be compared, filtered and mapped by what they traded.
+
+The lists come from the machine transcription of the page images in `ports/urquhart_1910_ports.jsonl` (see
+`ports/README.md`); they have not been checked by hand against the page. The layer is `llm_extracted` (Layer 2)
+and kept apart from the hand-transcribed Layer 1. It never changes the vocabulary.
+
+Made by `scripts/build_urquhart_trade_layer.py`. Coverage, by basis and by sector, is in
+`URQUHART_TRADE_REPORT.md`, regenerated each build.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `urquhart_trade_items.tsv` | One row per port, direction (import or export) and item of the list: the item as printed, the term it is read as, the concept, group or sector it reaches, on what basis, and the list it comes from. |
+| `urquhart_trade_terms.tsv` | Every distinct term: how often and at how many ports it is printed, in imports and exports, and where it is linked. |
+| `urquhart_trade_review_queue.tsv` | Terms with no link yet, most frequent first, with candidate concepts that share a word. |
+| `curated_urquhart_trade_crosswalk.tsv` | Curated term-to-vocabulary decisions, each with a rationale. |
+| `curated_urquhart_trade_lists.tsv` | Lists the reading rule gets wrong, read by hand from the printed entry. |
+| `URQUHART_TRADE_REPORT.md` | Coverage of the current build. |
+
+## Reading a list
+
+1. **Where the list ends.** The transcription sometimes runs on from the list into the description of the
+   harbour. A list ends at its first full stop (the flag `text_after_list_dropped` marks where text followed).
+   Where that is wrong, as at Hamburg ("General. Of bulk articles ... :—Grain, coal, ...") or Cannanore, the
+   list is read from `curated_urquhart_trade_lists.tsv` (flag `list_end_curated`). Every word of a curated
+   reading must be printed in the entry: it may drop or join words but never add them. Two lists print
+   "china, clay" for china clay and are read that way.
+2. **Cross-references.** A list that only says "See Suva." or "Same as Trebizonde." is read as that port's list
+   (flag `list_of_<port>`).
+3. **Items.** The list is split at commas and semicolons. Parenthetical notes are dropped. *etc.* is not an item;
+   it marks the list as open (`list_open_ended`). Words that do not change the goods named (*and*, *also*,
+   *chiefly*, *other*) are dropped from the head of an item.
+4. **Terms joined by *and*.** An item the vocabulary does not know whole is tried as its parts: *hides and
+   skins* stays whole because the vocabulary has that heading; *grain and pulse* becomes *grain* + *pulse*
+   (`split_on_and`); *sawn and planed wood* becomes *sawn wood* + *planed wood*
+   (`split_on_and_shared_noun`). The reading that links more parts is kept.
+
+`item_as_printed` keeps the book's words; `term_as_read` and `term_key` are what was matched.
+
+## How a term reaches the vocabulary
+
+`mapping_basis`, in order of precedence:
+
+1. `curated_crosswalk`: a row of `curated_urquhart_trade_crosswalk.tsv` for the term. A plural term may take
+   the row of its singular (*coals* → *coal*), but a singular term never takes a plural row: *cottons* (cotton
+   goods) is not *cotton*.
+2. `concept_label`: the term is the label of exactly one concept (singular and plural alike).
+3. `gazetteer_form`: the term is one unambiguous form in the commodity gazetteer (*sulphur* → *Brimstone*,
+   *poonac* → *Oil Cake*).
+4. `unspecific` (curated): the term names goods, but none in particular or so loosely that nothing in the
+   vocabulary stands for it: *general merchandise*, *manufactured goods*, *produce*, *oil* (vegetable, animal
+   or mineral).
+5. `new_concept_needed` (curated): a commodity the vocabulary lacks (*seaweed* as food, *orchilla*).
+6. `unmapped`: no basis yet. The term is in the review queue.
+
+### Concepts, groups and sectors
+
+Urquhart names goods broadly. Where one concept stands for the term, the term is linked to it (`target_level`
+`concept`): *coal*, *rubber* (India rubber), *pig iron*. Where the vocabulary has the goods only by kind or
+form, the term is linked to the commodity group or sector that holds those kinds (`group` or `sector`):
+*grain* to *Cereals, Grains, Flour & Meal*; *timber* to *Timber, Lumber & Forest Products*; *skins* to *Hides,
+Skins, Furs, Leather & Tanning Materials*.
+
+A broad term is **not** linked to a customs catch-all such as *Timber Unenumerated* or *Manure Unenumerated*.
+Those headings mean "of a kind not named elsewhere"; Urquhart's *timber* means timber of every kind. (The CUST 4
+layer does use the catch-alls, for a different reason: there a line under a class heading is one more kind of
+that class.)
+
+Each linked row also carries the `group_id` and `sector_id` of its target, so that items linked at any level
+can be counted together.
+
+`mapping_relation` says how the book's term relates to the target:
+
+- `exact`: the same goods (*pig-iron* → *Iron Pig*).
+- `close`: the same goods in practice, though the scopes differ a little (*lumber* → *Sawn Lumber, Deals,
+  Planks & Shingles*; *Manchester goods* → *Cotton Manufactures*).
+- `narrower`: the term names part of what the target covers (*grain* → the cereals group, which also holds
+  flour).
+- `broader`: the term names more than the target (*seeds*, chiefly oilseeds, → *Oilseeds & Oleaginous Nuts*).
+
+### Period meanings
+
+Terms are read as the trade of 1910 used them, and the crosswalk says so where it matters: *corn* is grain in
+general in British usage (maize at an American port, and the cereals group holds both); *colonial produce* is
+the German *Kolonialwaren* (coffee, tea, sugar, spices, rice); *twist* is cotton yarn; *props* are pit props;
+*mealies* are maize; *beniseed* and *gingelly* are sesame; *Manchester goods* are Lancashire cottons. *Potash*
+was then both wood-ash potash, a forest product (exported from Montreal), and Stassfurt mineral potash sold as
+fertiliser (imported at Charleston and Savannah); the list does not say which, so the term goes to the group of
+alkalis and potash, not to the wood-ash concept *Pearl and Pot Ashes*.
+
+## Limits
+
+- The lists are short summaries, not trade returns: they name goods but give no quantity, value or year, and
+  their order is not a ranking.
+- About 9% of goods items are still unmapped. Almost all are terms printed only once or twice (see the
+  review queue).
+- The links have not been reviewed item by item. The automatic bases (`concept_label`, `gazetteer_form`) were
+  checked for the frequent terms, and wrong ones were overridden in the crosswalk (*cottons*, *manganese*,
+  *herrings*, *raw cotton*).

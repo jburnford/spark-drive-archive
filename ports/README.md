@@ -68,6 +68,8 @@ logbook's rough position. Ports of the same place under different names (Cattaro
 rows, as elsewhere in the gazetteer, and share a Wikidata entry. The gazetteer carries the book's identifier,
 country and page for each port; the description and charges are in `urquhart_1910_ports.jsonl`. On the website's map,
 clicking a port the book describes opens that text (`docs/data/urquhart-ports.json`, written by the site build).
+The import and export lists, item by item and linked to the commodity vocabulary, are in
+`layer2_llm/urquhart_1910/`.
 
 ## Urquhart's *Dues and Charges on Shipping* (1910)
 

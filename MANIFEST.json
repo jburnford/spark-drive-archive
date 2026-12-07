@@ -26,7 +26,9 @@
     "curated_archive_collections.tsv": 17,
     "curated_archive_goods_crosswalk.tsv": 892,
     "curated_archive_place_crosswalk.tsv": 265,
-    "curated_archive_qualifiers.tsv": 9
+    "curated_archive_qualifiers.tsv": 9,
+    "curated_urquhart_trade_crosswalk.tsv": 287,
+    "curated_urquhart_trade_lists.tsv": 4
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
@@ -350,13 +352,41 @@
       "sha256": "4a3aea76566be7f3925c2a4ce8ec09f778c28c20bf14670e258aaaa9271c9a34",
       "bytes": 600
     },
+    "layer2_llm/urquhart_1910/README.md": {
+      "sha256": "219202826097616b432ffcbc163ab57ee0fbc1a4199fcff793bfa7acf05af1fe",
+      "bytes": 7045
+    },
+    "layer2_llm/urquhart_1910/URQUHART_TRADE_REPORT.md": {
+      "sha256": "527c3a3f7c44c0089ac9bca5cbc4016685bb7645e09ef551d40d60d654a628c2",
+      "bytes": 6362
+    },
+    "layer2_llm/urquhart_1910/curated_urquhart_trade_crosswalk.tsv": {
+      "sha256": "c50a899f11830b2c51f62dfa5ba3f0eaf69c1c38e6bea9bd36788b0109db188c",
+      "bytes": 33894
+    },
+    "layer2_llm/urquhart_1910/curated_urquhart_trade_lists.tsv": {
+      "sha256": "c15dc819567e411da5259d595d720adc2a0f5366a52392c46510b7027fa7e020",
+      "bytes": 1024
+    },
+    "layer2_llm/urquhart_1910/urquhart_trade_items.tsv": {
+      "sha256": "e92a5b4263d81a2a520eca06a1b0a4a39724c73b652c713c2fa31913a69a2cd6",
+      "bytes": 4643975
+    },
+    "layer2_llm/urquhart_1910/urquhart_trade_review_queue.tsv": {
+      "sha256": "ff1a24e41848398924ca600d23025bf022d6bfee4f5ff999a8daf041e37eb61c",
+      "bytes": 125502
+    },
+    "layer2_llm/urquhart_1910/urquhart_trade_terms.tsv": {
+      "sha256": "6a3f6c6af5e30d4f95c4dbf340fe593098b75d1a9b49ef531ad9ce62701abf9b",
+      "bytes": 113196
+    },
     "ports/PORT_GAZETTEER_REPORT.md": {
       "sha256": "a9d56d74e4e19cb6acb176375f6a0c0acf056c178e449fa5997be63c34542ea3",
       "bytes": 2384
     },
     "ports/README.md": {
-      "sha256": "19a5a81bee6624850d41ffa4e50ad80e3c9b0f167d957ceba3d967d6e80bd5b8",
-      "bytes": 15892
+      "sha256": "8119c4420868f59cb855c5c4abb0ce5a776d06a3fd52074f2063d48f03fe39e4",
+      "bytes": 16010
     },
     "ports/curated_not_ports.tsv": {
       "sha256": "b55dd098d2ddb195af249b152d1605a69e5e1c761f9e01225854c478984b3533",

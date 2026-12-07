@@ -183,6 +183,31 @@ def main():
         check("CUST 4 layer: no row is mapped without a recorded basis",
               not [r for r in c4rows if r["mapping_basis"] in ("", "unmapped", "not_commodity", "new_concept_needed") and r["concept_id"]])
 
+    uq = ROOT / "layer2_llm" / "urquhart_1910" / "urquhart_trade_items.tsv"
+    if uq.exists():
+        import csv
+        import re
+        with open(uq, encoding="utf-8", newline="") as fh:
+            urows = list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
+        with open(ROOT / "ports" / "urquhart_1910_ports.jsonl", encoding="utf-8") as fh:
+            uq_ports = {json.loads(l)["urquhart_id"] for l in fh if l.strip()}
+        targets = {l.split("\t")[0] for l in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")}
+        for tier in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl"):
+            if (GROUND / tier).exists():
+                targets |= {json.loads(l)["concept_id"] for l in open(GROUND / tier, encoding="utf-8") if l.strip()}
+        with open(GROUND / "commodities_skos.jsonld", encoding="utf-8") as fh:
+            for node in json.load(fh)["@graph"]:
+                m = re.fullmatch(r"htc:(?:grp|sec)/((?:grp|sec)_\w+)/#concept", node.get("@id", ""))
+                if m:
+                    targets.add("htc:" + m.group(1))
+        check(f"Urquhart trade layer: every row is marked llm_extracted and names a port of the book ({len(urows):,})",
+              all(r["extraction_layer"] == "llm_extracted" and r["urquhart_id"] in uq_ports for r in urows))
+        linked = [r for r in urows if r["target_id"]]
+        check(f"Urquhart trade layer: every linked term names a concept, group or sector of the vocabulary, a basis and a relation ({len(linked):,})",
+              all(r["target_id"] in targets and r["mapping_basis"] and r["mapping_relation"] for r in linked))
+        check("Urquhart trade layer: no term is linked without a recorded basis",
+              not [r for r in urows if r["mapping_basis"] in ("", "unmapped", "unspecific", "not_commodity", "new_concept_needed") and r["target_id"]])
+
     from verify_entity_pages import verify_pages
     verify_pages(man, ext, net, check)
 

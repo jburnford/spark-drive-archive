@@ -17,6 +17,7 @@ PY="${PYTHON:-python3}"
 "$PY" scripts/export_linked_places.py                    # port gazetteer in Linked Places format (for the World Historical Gazetteer)
 "$PY" scripts/build_ttj_layer.py                         # Layer 2: Timber Trades Journal shipments (needs OE_TTJ_ROOT)
 "$PY" scripts/build_archive_layer.py                     # Layer 2: archive page mentions (needs OE_ARCHIVE_ROOT; private input, counts only)
+"$PY" scripts/build_urquhart_trade_layer.py              # Layer 2: Urquhart (1910) import and export lists of each port
 "$PY" scripts/unpack_unenumerated_from_books.py          # catalogue of unenumerated commodities
 "$PY" scripts/build_end_use_network.py                   # end-use network and evidence records
 "$PY" human_trade/scripts/build_skos_html_inspector.py   # HTML inspector and docs/index.html
