@@ -23,6 +23,7 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `curated_cust4_heading_crosswalk.tsv` | Curated heading-to-concept decisions, each with a rationale. |
 | `curated_cust4_minted_concepts.tsv` | Concepts defined from ledger headings that the vocabulary did not name, each placed in a commodity group with a rationale. |
 | `curated_cust4_class_prefixes.tsv` | Class headings of the ledger and the concept a line under them falls back to. |
+| `curated_cust4_ledger_files.tsv` | How many image files each year's ledger is held in. A year with fewer parts in the build is partly transcribed; the chart over time draws it lighter. |
 | `curated_cust4_abbreviations.tsv` | Status wording and clerks' abbreviations, as patterns. |
 
 ## Parts in the build
@@ -178,3 +179,12 @@ The value is the one the ledger gives for the year, and the measure changes: off
 computed real value from 1857 to 1870, value declared by importers from 1875. The map says which applies to the
 year shown, and the sum over all years mixes the three. A point stands for the linked place, so a large country sits
 at its centre and several wordings can share one point; the base map shows present-day borders.
+
+Below the map, a chart over time draws one stacked bar per transcribed year. With a commodity chosen it shows the places
+it came from; the commodity is followed through its substance group (all "Sugar" headings together, for instance),
+because each ledger words its headings differently and a single heading would chart its wording rather than the
+trade. With only a place chosen it shows what came from that place, by sector. Bars show each year's shares by default,
+since the measure of value changes and coverage varies; the amount can be shown instead. Years only partly transcribed
+(`curated_cust4_ledger_files.tsv`) are drawn lighter, and lines whose origin is not yet linked to a place are kept as
+their own band so that the shares are shares of the whole year. "United Kingdom" as a printed origin is the abstract
+at the end of a volume, not a place, and is left out.

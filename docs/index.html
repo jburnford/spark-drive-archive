@@ -207,7 +207,7 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
     <button class="tab" id="btn-hierarchy" onclick="switchTab('hierarchy', this)">Outline Hierarchy Tree</button>
     <button class="tab" id="btn-industries" onclick="switchTab('industries', this)">Industries / End-Use Network (18)</button>
     <button class="tab" id="btn-places" onclick="switchTab('places', this)">Places &amp; Polities (499)</button>
-    <button class="tab" id="btn-map" onclick="switchTab('map', this)">Map of Origins (256 places)</button>
+    <button class="tab" id="btn-map" onclick="switchTab('map', this)">Map of Origins (255 places)</button>
     <button class="tab" id="btn-timber" onclick="switchTab('timber', this)">Timber Trade 1874–1900 (481 ports)</button>
     <button class="tab" id="btn-ports" onclick="switchTab('ports', this)">Ports (3,641)</button>
     <button class="tab" id="btn-archive" onclick="switchTab('archive', this)">Archives (80,656 page mentions)</button>
@@ -381,7 +381,7 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
       <strong>Where Britain's imports came from, and what they were, 1809–1899.</strong>
       The map shows the countries and places the customs ledgers (CUST 4) enter goods under; the treemap shows the commodities, grouped by sector.
       The two are linked: click a place to see what came from it, or click a commodity to see where it came from.
-      268,655 of 300,752 ledger lines (89%) are on the map.
+      267,188 of 300,752 ledger lines (89%) are on the map.
       The ledgers were read by a language model, and the links to places and commodities are not yet reviewed by hand. The base map shows present-day borders.
     </div>
     <div class="controls" style="align-items:center;flex-wrap:wrap">
@@ -391,6 +391,15 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
       <select id="map-measure" onchange="mapState.measure = this.value; drawLinked()">
         <option value="v">Value (£)</option>
         <option value="n">Ledger lines</option>
+      </select>
+      <label for="ot-scale" style="font-size:0.88rem"><strong>Chart over time</strong></label>
+      <select id="ot-scale" onchange="otScale = this.value; drawOverTime()">
+        <option value="share">Share of each year</option>
+        <option value="amount">Amount</option>
+      </select>
+      <select id="ot-level" aria-label="Commodity level for the chart over time" onchange="otLevel = this.value; drawOverTime()">
+        <option value="sub">All headings for the substance</option>
+        <option value="heading">The chosen heading only</option>
       </select>
       <span id="map-selection" style="font-size:0.88rem"></span>
     </div>
@@ -402,6 +411,14 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
         <div id="tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden"></div>
         <div id="tm-legend" style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.76rem;color:var(--muted);margin:6px 0 0 2px"></div>
       </div>
+    </div>
+    <div style="margin-top:14px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px 8px 12px">
+      <div id="ot-title" style="font-family:Georgia,serif;font-size:1rem;color:var(--accent)"></div>
+      <div id="ot-sub" style="font-size:0.8rem;color:#666;margin:2px 0 6px 0"></div>
+      <div id="ot-legend" style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:0.78rem;color:#444;margin:0 0 6px 0"></div>
+      <div id="ot-chart" style="position:relative;height:300px"></div>
+      <details style="margin-top:6px;font-size:0.82rem"><summary style="cursor:pointer;color:var(--accent)">The figures as a table</summary>
+        <div style="overflow-x:auto"><table id="ot-table" style="font-size:0.78rem"></table></div></details>
     </div>
     <h3 id="lm-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
     <table>
@@ -1626,7 +1643,7 @@ async function openMap() {
   LMAP = L.map('map', {worldCopyJump: true}).setView([25, -10], 2);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 8,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(LMAP);
-  window.addEventListener('resize', () => { if (document.getElementById('tab-map').classList.contains('active')) drawTreemap(); });
+  window.addEventListener('resize', () => { if (document.getElementById('tab-map').classList.contains('active')) { drawTreemap(); drawOverTime(); } });
   drawLinked();
 }
 const lmNum = n => Math.round(n).toLocaleString('en-GB');
@@ -1674,7 +1691,7 @@ function drawLinked() {
         : 'All years: the sum of the years transcribed so far, some only in part. The measure of value changes: official values '
           + 'at fixed historic rates to 1855, computed real values from 1857 to 1870, values declared by importers from 1875. ') : '')
     + 'Circle area and box area follow the chosen measure.';
-  drawMapCircles(); drawTreemap(); drawLinkedTable();
+  drawMapCircles(); drawTreemap(); drawOverTime(); drawLinkedTable();
 }
 function drawMapCircles() {
   const st = mapState;
@@ -1754,6 +1771,184 @@ function drawTreemap() {
   }
   document.getElementById('tm-legend').innerHTML = secList.map(s =>
     `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:color-mix(in srgb, ${SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED]} 42%, #fff);border-top:3px solid ${SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED]};box-sizing:border-box"></span>${esc(s.label)} (${(100 * s.v / grand).toFixed(0)}%)</span>`).join('');
+}
+// ---- Change over time: one stacked bar per transcribed year, on a true time axis ----
+// A commodity chosen: its sources by place. Only a place chosen: what came from it, by sector. Neither: all goods
+// by place. The top seven series take the categorical hues in fixed order; the rest fold into "Other places".
+let otScale = 'share', otLevel = 'sub';
+// the concepts a chosen commodity stands for: its substance group (all its headings) or the one heading
+function otConcepts(cid) {
+  if (!cid || cid === UNLINKED) return null;
+  const br = (BY_ID[cid] || {}).br;
+  if (otLevel !== 'sub' || !br || !(MAPDATA.subs || {})[br]) return new Set([cid]);
+  return new Set(CONCEPTS.filter(c => c.br === br).map(c => c.id));
+}
+function otWhat(cid) {
+  const br = (BY_ID[cid] || {}).br, set = otConcepts(cid);
+  return set && set.size > 1 ? `${MAPDATA.subs[br]} (all ${set.size} headings)` : lmLabel(cid);
+}
+const OT_HUES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2'];
+const OT_OTHER = '#9aa0a6', OT_UNPLACED = '#d5d8dc';
+const OT_ERA = {official: 'Official values (fixed rates)', real: 'Real values (computed)', declared: 'Declared values'};
+function otMeasureOf(d, cid, set) {  // one year of one place (or of the not-yet-placed lines)
+  const v = mapState.measure === 'v';
+  if (cid === UNLINKED) return v ? (d.uv || 0) : (d.u || 0);
+  if (set) return d.c.reduce((a, c) => a + (set.has(c[0]) ? (v ? c[2] : c[1]) : 0), 0);
+  return v ? d.c.reduce((a, c) => a + c[2], 0) + (d.uv || 0) : d.n;
+}
+function otSeries() {
+  const st = mapState, years = MAPDATA.years, rows = new Map();  // key -> {label, vals: {year: x}}
+  const add = (key, label, y, x) => { if (!x) return; if (!rows.has(key)) rows.set(key, {key, label, vals: {}});
+    const r = rows.get(key); r.vals[y] = (r.vals[y] || 0) + x; };
+  if (st.place && !st.concept) {
+    for (const p of MAPDATA.places) if (p.q === st.place.q) for (const [y, d] of Object.entries(p.y)) {
+      for (const c of d.c) { const [sid, sl] = lmSector(c[0]); add(sid, sl, y, mapState.measure === 'v' ? c[2] : c[1]); }
+      add(UNLINKED, 'Not yet linked to a commodity', y, mapState.measure === 'v' ? (d.uv || 0) : (d.u || 0));
+    }
+    const list = [...rows.values()].sort((a, b) => a.key === UNLINKED ? 1 : b.key === UNLINKED ? -1 : a.label.localeCompare(b.label));
+    list.forEach(r => r.color = SECTOR_HUE[r.key] || SECTOR_HUE[UNLINKED]);
+    return {list, kind: 'sector'};
+  }
+  const set = otConcepts(st.concept);
+  for (const p of MAPDATA.places) for (const [y, d] of Object.entries(p.y)) add(p.q, p.l, y, otMeasureOf(d, st.concept, set));
+  const totals = {};
+  for (const y of years) totals[y] = [...rows.values()].reduce((a, r) => a + (r.vals[y] || 0), 0)
+    + otMeasureOf(MAPDATA.unplaced[y] || {c: [], n: 0, u: 0, uv: 0}, st.concept, set);
+  // rank by the sum of yearly shares, so that a source important in the early ledgers is not swamped by later values
+  const score = r => years.reduce((a, y) => a + (totals[y] ? (r.vals[y] || 0) / totals[y] : 0), 0);
+  const ranked = [...rows.values()].sort((a, b) => score(b) - score(a) || a.label.localeCompare(b.label));
+  const top = ranked.slice(0, OT_HUES.length), rest = ranked.slice(OT_HUES.length);
+  top.forEach((r, i) => r.color = OT_HUES[i]);
+  const list = top;
+  if (rest.length) {
+    const o = {key: '_other', label: `Other places (${rest.length})`, vals: {}, color: OT_OTHER};
+    for (const r of rest) for (const [y, x] of Object.entries(r.vals)) o.vals[y] = (o.vals[y] || 0) + x;
+    list.push(o);
+  }
+  const u = {key: '_unplaced', label: 'Origin not yet placed', vals: {}, color: OT_UNPLACED};
+  for (const [y, d] of Object.entries(MAPDATA.unplaced)) { const x = otMeasureOf(d, st.concept, set); if (x) u.vals[y] = x; }
+  if (Object.keys(u.vals).length) list.push(u);
+  return {list, kind: 'place'};
+}
+function drawOverTime() {
+  const box = document.getElementById('ot-chart');
+  if (!MAPDATA || !box) return;
+  const st = mapState, v = st.measure === 'v', share = otScale === 'share';
+  const {list, kind} = otSeries();
+  const years = MAPDATA.years, partial = MAPDATA.partial || {}, measures = MAPDATA.measures || {};
+  const tot = {};
+  years.forEach(y => tot[y] = list.reduce((a, r) => a + (r.vals[y] || 0), 0));
+  const what = st.concept ? otWhat(st.concept) : 'all goods';
+  document.getElementById('ot-title').textContent = kind === 'sector'
+    ? `What came from ${st.place.l}, by sector, over time`
+    : `Where ${st.concept ? otWhat(st.concept) : 'imports'} came from, over time` + (st.concept ? '' : ' (all goods)');
+  document.getElementById('ot-sub').textContent = (share ? `Each bar is one year: the share of its ${v ? 'value' : 'ledger lines'} from each ${kind === 'sector' ? 'sector' : 'place'}. `
+      : `Each bar is one year, in ${v ? 'pounds' : 'ledger lines'}. `)
+    + 'Only transcribed years have a bar. Lighter bars are years only partly transcribed, where some countries are missing.'
+    + (v ? ' The measure of value changes in 1857 and 1875 (marked above the bars).' : '')
+    + (kind === 'place' ? ' Click a bar to show that year on the map; click a name to select the place.' : ' Click a bar to show that year.');
+  // legend: names in stack order, bottom first
+  const leg = document.getElementById('ot-legend');
+  leg.innerHTML = '';
+  list.forEach(r => {
+    const s = document.createElement('span');
+    const sw = document.createElement('span');
+    sw.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;background:${r.color}`;
+    s.appendChild(sw); s.appendChild(document.createTextNode(r.label));
+    const pl = kind === 'place' && MAPDATA.places.find(p => p.q === r.key);
+    if (pl) { s.style.cursor = 'pointer'; s.title = 'Select this place';
+      if (st.place && st.place.q === r.key) s.style.fontWeight = '700';
+      s.onclick = () => { st.place = st.place && st.place.q === r.key ? null : pl; drawLinked(); }; }
+    leg.appendChild(s);
+  });
+  const pt = document.createElement('span');
+  pt.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;background:#257de0;margin-right:1px"></span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;background:#257de0;opacity:0.4"></span>Lighter bar: year partly transcribed';
+  pt.style.color = '#666'; leg.appendChild(pt);
+  // geometry
+  const W = box.clientWidth, H = box.clientHeight, M = {l: 52, r: 10, t: v ? 22 : 8, b: 30};
+  const pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const y0 = +years[0] - 1, y1 = +years[years.length - 1] + 1;
+  const X = y => M.l + (y - y0 + 0.5) / (y1 - y0 + 1) * pw;
+  const bw = Math.max(3, Math.min(24, 0.8 * pw / (y1 - y0 + 1)));
+  const max = share ? 1 : Math.max(1, ...years.map(y => tot[y]));
+  // a clean step for about four gridlines, and a top that is a whole number of steps
+  const step = share ? 0.25 : (m => { const e = Math.pow(10, Math.floor(Math.log10(m))), f = m / e;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; })(max / 4);
+  const nTicks = share ? 4 : Math.max(1, Math.ceil(max / step - 1e-9)), top = step * nTicks;
+  const Y = x => M.t + ph - x / top * ph;
+  const compact = n => n >= 1e6 ? (n / 1e6).toLocaleString('en-GB', {maximumFractionDigits: 1}) + 'M'
+    : n >= 1e4 ? (n / 1e3).toLocaleString('en-GB', {maximumFractionDigits: 0}) + 'K' : n.toLocaleString('en-GB');
+  const fmtAmt = n => v ? '£' + lmNum(n) : lmNum(n) + (Math.round(n) === 1 ? ' line' : ' lines');
+  let svg = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(document.getElementById('ot-title').textContent)}" style="display:block;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">`;
+  // gridlines and y ticks
+  for (let i = 0; i <= nTicks; i++) {
+    const val = step * i, yy = Y(val);
+    svg += `<line x1="${M.l}" x2="${W - M.r}" y1="${yy}" y2="${yy}" stroke="${i ? '#e7e7e7' : '#c2c2c2'}" stroke-width="1"/>`;
+    svg += `<text x="${M.l - 6}" y="${yy + 3.5}" text-anchor="end" font-size="10.5" fill="#666" style="font-variant-numeric:tabular-nums">${share ? Math.round(val * 100) + '%' : (v ? '£' : '') + compact(val)}</text>`;
+  }
+  // decade ticks
+  for (let d = Math.ceil(y0 / 10) * 10; d <= y1; d += 10)
+    svg += `<text x="${X(d)}" y="${H - M.b + 16}" text-anchor="middle" font-size="10.5" fill="#666">${d}</text>`
+      + `<line x1="${X(d)}" x2="${X(d)}" y1="${M.t + ph}" y2="${M.t + ph + 4}" stroke="#c2c2c2"/>`;
+  // where the measure of value changes
+  if (v) {
+    let start = 0;
+    for (let i = 1; i <= years.length; i++) {
+      if (i < years.length && measures[years[i]] === measures[years[start]]) continue;
+      const a = start ? (X(+years[start - 1]) + X(+years[start])) / 2 : M.l;
+      const b = i < years.length ? (X(+years[i - 1]) + X(+years[i])) / 2 : W - M.r;
+      if (start) svg += `<line x1="${a}" x2="${a}" y1="${M.t - 14}" y2="${M.t + ph}" stroke="#c2c2c2" stroke-width="1"/>`;
+      const lab = OT_ERA[measures[years[start]]] || '';
+      if (b - a > 60) svg += `<text x="${(Math.max(a, M.l) + b) / 2}" y="${M.t - 7}" text-anchor="middle" font-size="10.5" fill="#666">${esc(lab)}</text>`;
+      start = i;
+    }
+  }
+  // bars: stack bottom-up in legend order, 2px surface gap between segments, rounded top
+  for (const y of years) {
+    const t = tot[y]; if (!t) continue;
+    const x = X(+y) - bw / 2, op = partial[y] ? 0.4 : 1, chosen = st.year === y;
+    let acc = 0;
+    const segs = list.filter(r => r.vals[y] > 0);
+    segs.forEach((r, i) => {
+      const val = share ? r.vals[y] / t : r.vals[y];
+      const yb = Y(acc), yt = Y(acc + val); acc += val;
+      let h = yb - yt - (i ? 2 : 0); const yTop = yt;
+      if (h <= 0.4) return;
+      const last = i === segs.length - 1, rr = last ? Math.min(3, bw / 2, h) : 0;
+      svg += rr ? `<path d="M${x},${yTop + h}V${yTop + rr}Q${x},${yTop} ${x + rr},${yTop}H${x + bw - rr}Q${x + bw},${yTop} ${x + bw},${yTop + rr}V${yTop + h}Z" fill="${r.color}" opacity="${op}"/>`
+        : `<rect x="${x}" y="${yTop}" width="${bw}" height="${h}" fill="${r.color}" opacity="${op}"/>`;
+    });
+    if (chosen) svg += `<rect x="${x - 2.5}" y="${Y(acc) - 2.5}" width="${bw + 5}" height="${Y(0) - Y(acc) + 5}" fill="none" stroke="#111" stroke-width="1.5" rx="2"/>`;
+    // hit target: the whole column, wider than the bar
+    const hw = Math.max(bw + 4, 12);
+    svg += `<rect class="ot-hit" data-y="${y}" x="${X(+y) - hw / 2}" y="${M.t}" width="${hw}" height="${ph}" fill="transparent" tabindex="0" style="cursor:pointer;outline:none"/>`;
+  }
+  svg += '</svg>';
+  box.innerHTML = svg;
+  const tip = y => {
+    const t = tot[y], rows = list.filter(r => r.vals[y] > 0).slice().reverse();
+    const head = `<strong>${y}</strong> · ${esc(what)} · ${fmtAmt(t)}`
+      + (v && measures[y] ? `<br><span style="color:#666">${esc(OT_ERA[measures[y]])}</span>` : '')
+      + (partial[y] ? `<br><span style="color:#666">Only ${partial[y][0]} of ${partial[y][1]} parts of this ledger transcribed</span>` : '');
+    return head + '<br>' + rows.map(r => `<span style="display:inline-block;width:10px;height:2px;background:${r.color};vertical-align:3px;margin-right:5px"></span>`
+      + `<strong>${share ? (100 * r.vals[y] / t).toFixed(1) + '%' : fmtAmt(r.vals[y])}</strong> ${esc(r.label)}`).join('<br>');
+  };
+  box.querySelectorAll('.ot-hit').forEach(el => {
+    const y = el.dataset.y;
+    el.setAttribute('aria-label', `${y}: ` + list.filter(r => r.vals[y] > 0).map(r => `${r.label} ${share ? (100 * r.vals[y] / tot[y]).toFixed(1) + '%' : fmtAmt(r.vals[y])}`).join('; '));
+    el.onpointermove = ev => lmTip(ev, tip(y));
+    el.onpointerleave = () => lmTip(null);
+    el.onfocus = () => { const b = el.getBoundingClientRect(); lmTip({clientX: b.right, clientY: b.top + 40}, tip(y)); };
+    el.onblur = () => lmTip(null);
+    const pick = () => { st.year = st.year === y ? '' : y; document.getElementById('map-year').value = st.year; lmTip(null); drawLinked(); };
+    el.onclick = pick; el.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } };
+  });
+  // the same figures as a table
+  const tb = document.getElementById('ot-table');
+  tb.innerHTML = '<thead><tr><th>Year</th>' + list.map(r => `<th style="text-align:right">${esc(r.label)}</th>`).join('')
+    + `<th style="text-align:right">Total</th></tr></thead><tbody>` + years.filter(y => tot[y]).map(y => `<tr><td>${y}${partial[y] ? ' (part)' : ''}</td>`
+    + list.map(r => `<td style="text-align:right">${r.vals[y] ? (share ? (100 * r.vals[y] / tot[y]).toFixed(1) + '%' : lmNum(r.vals[y])) : ''}</td>`).join('')
+    + `<td style="text-align:right">${v ? '£' : ''}${lmNum(tot[y])}</td></tr>`).join('') + '</tbody>';
 }
 // The same figures as a table: places for a chosen commodity, otherwise commodities for the chosen place
 function drawLinkedTable() {
