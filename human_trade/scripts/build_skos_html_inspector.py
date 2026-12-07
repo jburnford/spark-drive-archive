@@ -990,7 +990,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
         <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 8; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#6250d6;vertical-align:-1px"></span> Canadian trade tables</label>
         <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 16; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#b8327f;vertical-align:-1px"></span> Urquhart 1910</label>
         <label style="margin-left:8px"><input type="checkbox" checked onchange="poState.src ^= 32; drawPorts()"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8a6a00;vertical-align:-1px"></span> Lloyd's Register 1889–90</label>
-        <span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#3d3d4a;vertical-align:-1px"></span> more than one source</span>
+        <span style="margin-left:8px;white-space:nowrap" title="Counted among the sources switched on">named by <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#6b7088;vertical-align:-1px"></span> two, <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#3d3d4a;vertical-align:-1px"></span> three, <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#000000;vertical-align:-1px"></span> four or more of these sources</span>
       </span>
     </div>
     <div id="po-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
@@ -2531,7 +2531,7 @@ function drawArchiveTable(placeRows) {{
 // ---- Ports: every port with a position, by source and by the years a source shows it in use ----
 let PO = null, POMAP = null, POLAYER = null;
 const poState = {{period: '', src: 63}};
-const PO_HUE = {{1: '#008300', 2: '#2a78d6', 4: '#eb6834', 8: '#6250d6', 16: '#b8327f', 32: '#8a6a00'}}, PO_MANY = '#3d3d4a';
+const PO_HUE = {{1: '#008300', 2: '#2a78d6', 4: '#eb6834', 8: '#6250d6', 16: '#b8327f', 32: '#8a6a00'}}, PO_MANY = {{2: '#6b7088', 3: '#3d3d4a', 4: '#000000'}};
 const PO_REGIONS = [['British Isles', 49, 61, -11, 2], ['Baltic and Scandinavia', 53, 71, 4, 32], ['Western and southern Europe, Mediterranean', 30, 53, -10, 40],
   ['North America, Atlantic side', 24, 62, -100, -50], ['North America, Pacific side', 30, 62, -170, -115], ['Caribbean and Central America', 7, 24, -93, -58],
   ['South America', -56, 7, -82, -34], ['West and Central Africa', -18, 22, -18, 15], ['Southern and East Africa, Indian Ocean', -36, 12, 15, 60],
@@ -2573,9 +2573,12 @@ function drawPorts() {{
   const span = (f, l) => f ? (f === l ? String(f) : f + '–' + l) : '';
   const shown = PO.map(p => [p, poShown(p)]).filter(x => x[1]);
   const reg = PO_REGIONS.map(r => [r[0], 0, 0, 0, 0, 0, 0, 0]); let other = [0, 0, 0, 0, 0, 0, 0];
+  const bits = m => {{ let n = 0; for (; m; m &= m - 1) n++; return n; }};
+  shown.sort((a, b) => bits(a[1]) - bits(b[1]));      // ports named by more sources are drawn last, on top
   for (const [p, m] of shown) {{
-    const many = (m & (m - 1)) !== 0;
-    L.circleMarker([p[1], p[2]], {{radius: many ? 5 : 4, color: '#fff', weight: 1, fillColor: many ? PO_MANY : PO_HUE[m], fillOpacity: p[17] ? 0.3 : 0.85}})
+    let n = 0; for (let b = m; b; b &= b - 1) n++;      // how many of the sources switched on name the port
+    const many = n > 1;
+    L.circleMarker([p[1], p[2]], {{radius: many ? 4 + Math.min(n, 4) / 2 : 4, color: '#fff', weight: 1, fillColor: many ? PO_MANY[Math.min(n, 4)] : PO_HUE[m], fillOpacity: p[17] ? 0.3 : 0.85}})
       .bindTooltip(`<strong>${{esc(p[0])}}</strong>`
         + ((m & 2) ? `<br>Ship logbooks: ${{span(p[6], p[7]) || 'undated'}}` + (p[8] ? ` (${{p[8]}} ${{p[8] === 1 ? 'year' : 'years'}})` : '') : '')
         + ((m & 4) ? `<br>Enslaved.org: ${{lmNum(p[11])}} ${{p[11] === 1 ? 'voyage' : 'voyages'}}${{p[9] ? ', ' + span(p[9], p[10]) : ''}}` + (p[17] ? ' — the only record of this place as a port' : '') : '')
