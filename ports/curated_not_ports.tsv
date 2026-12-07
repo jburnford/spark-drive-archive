@@ -1,6 +1,6 @@
 # Names in the port sources that are not ports: a continent, country, region, large island or sea given as where a voyage began or ended.
 # They stay in the gazetteer, because the source says what it says, with place_kind set to the kind here (also landfall: a headland a logbook takes its departure from; at_sea: a cruise or a position at sea); everything else is place_kind port.
-# An island colony whose name stood for its one harbour (Barbados, Malta, Mauritius, Hong Kong, Sierra Leone) is left as a port.
+# An island colony whose name stood for its one harbour (Barbados, Malta, Mauritius, Hong Kong) is left as a port; a mainland colony (Sierra Leone, Gambia, Suriname) is not.
 port_id	port_name	place_kind	rationale
 oep:port_a_la_mar_cadiz	A La Mar ? Cádiz?	at_sea	A logbook's note of a cruise or a position at sea, not a place.
 oep:port_afrika	Afrika	continent	A continent, given in a logbook as where a voyage began or ended.
@@ -173,3 +173,87 @@ oep:port_zeeland	Zeeland	region	A region, coast or island group with several por
 oep:port_ziam	Ziam	country	A country, colony or province with many ports; the source names the territory, not a harbour.
 oep:port_zuider_zee	Zuider Zee	sea_or_strait	A sea, gulf, estuary or strait, not a place a ship lies at.
 oep:port_zweden	Zweden	country	A country, colony or province with many ports; the source names the territory, not a harbour.
+oep:port_africa	Africa	continent	A continent, not a port.
+oep:port_americas	Americas	continent	A continent, not a port.
+oep:port_dominios_de_america	Dominios De América	continent	A continent, not a port.
+oep:port_belgium	Belgium	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_brazil	Brazil	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_france	France	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_liberia	Liberia	country	The country, not a port. Said by the user on 2026-12-06.
+oep:port_netherlands	Netherlands	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_nederland	Nederland	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_spain	Spain	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_venezuela	Venezuela	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_sierra_leone	Sierra Leone	country	The colony, not a port: its harbour is Freetown, which has its own entry. Said by the user on 2026-12-06.
+oep:port_sierra_lion	Sierra Lion	country	A logbook spelling of Sierra Leone, the colony, not a port.
+oep:port_gambia	Gambia	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_senegal	Senegal	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_suriname	Suriname	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_surinam	Surinam	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_suriname_via_west_afrika	Suriname Via West Afrika	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_benin	Benin	country	The kingdom of Benin, whose capital lies inland, not a port. Said by the user on 2026-12-06.
+oep:port_cameroons	Cameroons	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_saint_domingue	Saint-Domingue	country	A country or colony named as where a voyage began or ended, not a port.
+oep:port_hispaniola	Hispaniola	large_island	A large island with several ports, not a port.
+oep:port_angola_to_ardra	Angola to Ardra	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_anomabu_and_apam	Anomabu and Apam	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_ascension_assomption_and_bourbon	Ascension, Assomption, and Bourbon	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_bight_of_benin	Bight of Benin	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_bight_of_biafra_and_gulf_of_guinea_islands	Bight of Biafra and Gulf of Guinea Islands	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_bights	Bights	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_british_americas	British Americas	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_cap_lopez_and_cabo_santa_catarina	Cap Lopez And Cabo Santa Catarina	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_cape_lopez_and_annobon	Cape Lopez and Annobon	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_cape_verde_islands	Cape Verde Islands	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_canary_islands	Canary Islands	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_mascarene_islands	Mascarene Islands	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_catuamo_and_maria_farinha	Catuamo and Maria Farinha	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_cc_castle_and_windward	CC Castle and Windward	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_corisco_and_princes_island	Corisco and Princes Island	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_costa_da_mina	Costa da Mina	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_costa_de_africa_mainland_coast_around_s_tome_principe	Costa de Africa mainland coast around S Tome,Principe	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_costa_leste_occidental	Costa Leste Occidental	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_cuba_south_coast	Cuba, south coast	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_cuba_west_coast	Cuba, west coast	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_danish_gold_coast	Danish Gold Coast	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_eastern_new_jersey	Eastern New Jersey	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_fernando_po_and_cameroons	Fernando Po and Cameroons	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_fernando_po_and_princes_islands	Fernando Po and Princes Islands	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_florida	Florida	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_french_africa_goree_or_senegal	French Africa Goree or Senegal	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_gold_coast	Gold Coast	region	The Gold Coast is a stretch of coast with many forts; the link to the town of Cape Coast was wrong.
+oep:port_gold_coast_bight_of_benin_bight_of_biafra	Gold Coast + Bight of Benin + Bight of Biafra	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_ivory_coast	Ivory Coast	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_louisiana	Louisiana	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_maryland	Maryland	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_momboza_or_zanzibar	Momboza or Zanzibar	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_new_england	New England	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_new_spain	New Spain	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_north_carolina	North Carolina	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_south_carolina	South Carolina	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_nova_zeelandia_wild_coast	Nova Zeelandia Wild Coast	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_princes_island_and_annobon	Princes Island and Annobon	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_princes_island_and_cape_lopez	Princes Island and Cape Lopez	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_princes_island_and_elmina	Princes Island and Elmina	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_princes_island_and_sao_tome	Princes Island and Sao Tome	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_sao_tome_and_annobon	Sao Tome and Annobon	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_sao_tome_and_cape_lopez	Sao Tome and Cape Lopez	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_sao_tome_or_princes_island	Sao Tome or Princes Island	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_senegambia_and_offshore_atlantic	Senegambia and offshore Atlantic	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_senegambia_or_sierra_leone	Senegambia or Sierra Leone	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_southeast_africa_and_indian_ocean_islands	Southeast Africa and Indian Ocean islands	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_southeast_brazil	Southeast Brazil	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_spanish_americas	Spanish Americas	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_spanish_caribbean	Spanish Caribbean	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_spanish_circum_caribbean	Spanish Circum-Caribbean	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_west_central_africa_and_st_helena	West Central Africa and St Helena	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_windward_coast	Windward Coast	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_windward_coast_nunez_assini	Windward Coast Nunez - Assini	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_windward_ivory_gold_benin	Windward + Ivory + Gold + Benin	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_congo_north	Congo North	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_bengal	Bengal	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_bengal_via_maderia	Bengal Via Maderia	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_bengall	Bengall	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_other_ports_in_new_caledonia	Other Ports In New Caledonia	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_essequibo	Essequibo	region	A stretch of coast, a region or a group of places named together, not one port.
+oep:port_rio_de_janeiro_sao_paulo_santa_catarina	Rio de Janeiro, Sao Paulo, Santa Catarina	region	A stretch of coast, a region or a group of places named together, not one port.
