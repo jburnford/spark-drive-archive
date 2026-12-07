@@ -310,7 +310,7 @@ def main():
     concept_ids = {item[key] for item in compact for key in ("id", "br") if item[key]}
     record_paths = {cid: public_id(cid, "concept").split(":", 1)[1] for cid in sorted(concept_ids)}
     # ---- Layer 2: CUST 4 ledgers (LLM-extracted). One ledger line has one row per division; count lines once.
-    led_years, led_concepts, led_tot = [], [], {"lines": 0, "mapped": 0, "parts": 0}
+    led_years, led_series, led_tot = [], [], {"lines": 0, "mapped": 0, "parts": 0}
     obs_path = CUST4 / "cust4_observations.tsv.gz"
     if obs_path.exists():
         seen, per_year, per_concept, parts = set(), defaultdict(Counter), defaultdict(Counter), defaultdict(set)
@@ -336,7 +336,7 @@ def main():
         for y in years:
             c = per_year[y]
             led_years.append([y, "; ".join(sorted(refs[y])), len(parts[y]), sum(c.values()), c["mapped"], c["notc"], c["new"], c["unmapped"]])
-        led_concepts = sorted(([cid, [n.get(y, 0) for y in years]] for cid, n in per_concept.items()),
+        led_series = sorted(([cid, [n.get(y, 0) for y in years]] for cid, n in per_concept.items()),
                               key=lambda x: (-sum(x[1]), x[0]))
         led_tot = {"lines": sum(r[3] for r in led_years), "mapped": sum(r[4] for r in led_years),
                    "parts": sum(r[2] for r in led_years)}
@@ -1341,7 +1341,7 @@ const END_USES_BY_CID = {{}};
 for (const eu of END_USES) {{ (END_USES_BY_CID[eu.commodity_id] = END_USES_BY_CID[eu.commodity_id] || []).push(eu); }}
 const BY_ID = Object.fromEntries(CONCEPTS.map(c => [c.id, c]));
 const LEDGER_YEARS = {json.dumps(led_years, ensure_ascii=False)};
-const LEDGER_CONCEPTS = {json.dumps(led_concepts, ensure_ascii=False)};
+const LEDGER_CONCEPTS = {json.dumps(led_series, ensure_ascii=False)};
 
 const PAGE_SIZE = 75;
 let curPage = 1;

@@ -180,7 +180,7 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
 <body>
 <header>
   <h1>Open Empire — 19th-Century Archival Trade SKOS Vocabulary &amp; Text-Mining Gazetteer</h1>
-  <p>4-tier historical commodity SKOS vocabulary (9 Macro-Sectors → 44 Commodity Groups → 185 Substance Groups → <strong>2,066 Layer-1 customs-enumerated</strong> + <strong>394 document-attested text-mining</strong> + <strong>1,402 ledger-attested</strong> <code>htc:</code> concepts, <strong>3,917</strong> gazetteer surface forms; dual-typed as <code>skos:Concept</code> &amp; <code>crm:E55_Type</code> for LINCS / CIDOC CRM compatibility), enriched from 6 19th-century commercial dictionaries, Danika's Drugs Project (<em>British Pharmacopoeia</em> 1867 / Savory 1865 / 1866 Customs List), Wikidata, AGROVOC, STW, Getty AAT, and Catalogue of Life. Generated 2026-12-07.</p>
+  <p>4-tier historical commodity SKOS vocabulary (9 Macro-Sectors → 44 Commodity Groups → 185 Substance Groups → <strong>2,066 Layer-1 customs-enumerated</strong> + <strong>394 document-attested text-mining</strong> + <strong>138 ledger-attested</strong> <code>htc:</code> concepts, <strong>3,917</strong> gazetteer surface forms; dual-typed as <code>skos:Concept</code> &amp; <code>crm:E55_Type</code> for LINCS / CIDOC CRM compatibility), enriched from 6 19th-century commercial dictionaries, Danika's Drugs Project (<em>British Pharmacopoeia</em> 1867 / Savory 1865 / 1866 Customs List), Wikidata, AGROVOC, STW, Getty AAT, and Catalogue of Life. Generated 2026-12-07.</p>
   <p class="about">Vocabulary version 7.1 · Project lead: Jim Clifford, HGIS Lab, University of Saskatchewan ·
     Public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>); <a href="https://github.com/jburnford/spark-drive-archive/blob/main/CITATION.cff">please cite</a> ·
     <a href="https://github.com/jburnford/spark-drive-archive">Code, data &amp; documentation on GitHub</a> ·
@@ -202,7 +202,7 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
   <div class="kpis" id="kpis"></div>
 
   <div class="tabs">
-    <button class="tab active" id="btn-concepts" onclick="switchTab('concepts', this)">Commodities Browser (3,862)</button>
+    <button class="tab active" id="btn-concepts" onclick="switchTab('concepts', this)">Commodities Browser (2,598)</button>
     <button class="tab" id="btn-vtree" onclick="switchTab('vtree', this)">Visual Tree (Interactive SVG)</button>
     <button class="tab" id="btn-hierarchy" onclick="switchTab('hierarchy', this)">Outline Hierarchy Tree</button>
     <button class="tab" id="btn-industries" onclick="switchTab('industries', this)">Industries / End-Use Network (18)</button>
@@ -225,10 +225,10 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
     <div class="controls">
       <input type="text" id="q" placeholder="Search htc ID, heading, altLabel (e.g. 'cocaine', 'copal', 'rubber', 'nux vomica'), definition, taxon, QID..." oninput="resetAndRender()">
       <select id="f-basis" onchange="resetAndRender()">
-        <option value="">All Tiers (3,862)</option>
+        <option value="">All Tiers (2,598)</option>
         <option value="customs">Customs-Enumerated Core (2,066)</option>
         <option value="doc">Document-Attested Text-Mining (394)</option>
-        <option value="led">Ledger-Attested, CUST 4 (1,402)</option>
+        <option value="led">Ledger-Attested, CUST 4 (138)</option>
       </select>
       <select id="f-sec" onchange="resetAndRender()"><option value="">All 9 Macro-Sectors</option></select>
       <select id="f-grp" onchange="resetAndRender()"><option value="">All 44 Commodity Groups</option></select>
@@ -289,7 +289,7 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
       <button onclick="vtreeSetDepth(2)">Groups (44)</button>
       <button onclick="vtreeSetDepth(3)">+ Sub-groups</button>
       <label style="font-size:0.83rem;display:flex;align-items:center;gap:4px;cursor:pointer">
-        <input type="checkbox" id="vt-doc" checked onchange="rebuildVTree()"> Include Document- and Ledger-Attested (1,796)
+        <input type="checkbox" id="vt-doc" checked onchange="rebuildVTree()"> Include Document- and Ledger-Attested (532)
       </label>
       <select id="vt-color" onchange="renderVTree()">
         <option value="sector">Color by Macro-Sector</option>
