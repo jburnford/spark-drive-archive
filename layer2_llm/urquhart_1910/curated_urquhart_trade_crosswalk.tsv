@@ -1,0 +1,288 @@
+match_type	term_key	term_example	action	relation	target_id	target_label	rationale
+key	coal	Coal	map	exact	htc:0111	Coal	The vocabulary holds both 'Coal' and 'Coals' as customs headings of one commodity; 'Coal' is the more used of the two.
+key	iron ore	iron ore	map	close	htc:0196	Iron Ore Including Chrome	Iron ore in general; the customs heading that includes chrome ore is the general iron-ore heading of the vocabulary.
+key	ore	ore	map	close	htc:grp_metallic_ores	Metallic Ores & Concentrates	Ore with no metal named; the group of metallic ores.
+key	pig iron	pig-iron	map	exact	htc:0342	Iron Pig	Pig iron.
+key	steel	steel	map	narrower	htc:grp_metals_semi_finished	Smelted & Semi-Finished Metals (Pig/Bar Iron, Copper, Tin, Lead)	Steel with no form named. The vocabulary has steel only under particular forms and manufactures; placed in the group of smelted and semi-finished metals, beside 'Iron'.
+key	lead	lead	map	close	htc:0267	Lead Pig and Sheet	Lead shipped from mining districts (Spain, Australia) was pig and sheet lead.
+key	tin	tin	map	close	htc:0364	Tin in Blocks Ingots Bars or Slabs	Tin as a trade good of 1910 (Straits, Bolivia via Chile, Cornwall) was block tin; tin plates are entered separately in the lists.
+key	zinc	zinc	map	close	htc:1180	Zinc Crude	Zinc as shipped (spelter) is crude zinc.
+key	gold	gold	map	close	htc:1217	Gold Coin and Bullion	Gold leaving a port (Gold Coast, Australia, South Africa) or entering it is bullion or coin; the vocabulary's heading for both.
+key	gold dust	gold dust	map	close	htc:0576	Gold-bearing Quartz Dust Nuggets &c	Gold dust.
+key	metals	metals	map	narrower	htc:sec_minerals_metals_manufactures	Minerals, Fuels, Metals & Industrial Manufactures	Metals with none named.
+key	manganese	manganese	map	close	htc:0299	Manganese Ore	Manganese shipped from the ports Urquhart lists it for (India, Brazil, Poti) was manganese ore, not the metal.
+key	kerosene	kerosene	map	close	htc:1462	Petroleum Illuminating	Kerosene is refined illuminating oil; the customs heading for illuminating petroleum.
+key	tin plates	tin plates	map	exact	htc:1031	Iron Tin Plates	Tin plates (tinned iron sheet).
+key	rails	rails	map	close	htc:1679	Iron and Steel Rails	Railway rails, iron or steel.
+key	steel rails	steel rails	map	exact	htc:1741	Steel Rails for Railways or Tramways	Steel rails.
+key	railway material	railway material	map	narrower	htc:grp_metal_machinery_hardware	Metalwares, Hardware, Machinery, Electrical & Vehicles	Rails, rolling stock and fittings for railways; the group of metalwares, machinery and vehicles.
+key	brass	brass	map	close	htc:0783	Brass Manufactures of	Brass in a list of goods is brass ware.
+key	ironware	ironware	map	close	htc:0270	Iron Manufactures Unenumerated	Wares of iron; the customs heading for iron manufactures.
+key	machinery	machinery	map	close	htc:0051	Machinery Manufactures	Machinery in general; the vocabulary's general machinery heading.
+key	agricultural machinery	agricultural machinery	map	close	htc:1162	Machinery and Millwork not being Steam Engines Agricultural	Agricultural machinery.
+key	mining machinery	mining machinery	map	close	htc:1403	Machinery and Millwork not being Steam Engines Mining	Mining machinery.
+key	agricultural implements	agricultural implements	map	exact	htc:0227	Manufactures Agricultural Implements	Agricultural implements.
+key	tools	tools	map	close	htc:1193	Implements and Tools including parts thereof	Tools and implements.
+key	general hardware	general hardware	map	exact	htc:0074	Hardware	Hardware.
+key	guns	guns	map	narrower	htc:grp_metal_machinery_hardware	Metalwares, Hardware, Machinery, Electrical & Vehicles	Firearms of no stated kind; the vocabulary has them only by kind, all in this group.
+key	powder	powder	map	close	htc:0598	Arms and Ammunition Gunpowder	Powder in a list of general cargo of the period is gunpowder.
+key	timber	timber	map	narrower	htc:sec_forestry_timber	Timber, Lumber & Forest Products	Timber in the general sense of 1910 (hewn, sawn and round). The vocabulary has timber only by kind and form, across several groups of this sector.
+key	wood	wood	map	narrower	htc:sec_forestry_timber	Timber, Lumber & Forest Products	Wood with no kind or form named.
+key	lumber	lumber	map	close	htc:grp_sawn_lumber	Sawn Lumber, Deals, Planks & Shingles	Lumber is sawn timber (North American usage).
+key	boards	boards	map	narrower	htc:0004	Planks and Boards	Boards; the customs heading for planks and boards.
+key	planks	planks	map	narrower	htc:0004	Planks and Boards	Planks; the customs heading for planks and boards.
+key	staves	staves	map	narrower	htc:grp_cooperage_ship_timber	Cooperage & Naval Timber (Staves, Masts, Spars)	Staves of no stated kind; the vocabulary has them only by kind.
+key	pit props	pit-props	map	exact	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	Pit props.
+key	props	props	map	exact	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	Props, shipped from Baltic and Biscay timber ports for the coal mines, are pit props.
+key	pit wood	pit-wood	map	exact	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	Pit wood.
+key	wood pulp	wood-pulp	map	exact	htc:0868	Paper Making Materials Pulp of Wood	Wood pulp for paper making.
+key	pulp	pulp	map	close	htc:0868	Paper Making Materials Pulp of Wood	Pulp in the lists of timber ports is wood pulp.
+key	pulp wood	pulp-wood	map	close	htc:0758	Wood Blocks and Other for Pulp	Pulpwood: wood in blocks for making pulp.
+key	dye woods	dye-woods	map	narrower	htc:grp_natural_dyestuffs	Natural Dyestuffs, Dyewoods & Pigments	Dyewoods of no stated kind (logwood, fustic, sapan and others).
+key	cork wood	cork wood	map	close	htc:0859	Cork	Corkwood is the bark of the cork oak, the raw cork of commerce.
+key	furniture	furniture	map	close	htc:0155	Wood Household Furniture	Furniture.
+key	empty casks	empty casks	map	exact	htc:1305	Casks Empty	Empty casks.
+key	grain	grain	map	narrower	htc:grp_cereals_grains	Cereals, Grains, Flour & Meal	Grain of no stated kind; the group of cereals (which also holds flour and meal).
+key	cereals	cereals	map	narrower	htc:grp_cereals_grains	Cereals, Grains, Flour & Meal	Cereals of no stated kind.
+key	corn	corn	map	narrower	htc:grp_cereals_grains	Cereals, Grains, Flour & Meal	In British usage of the period 'corn' is grain in general; at an American port it may mean maize. The group of cereals covers both.
+key	bread stuffs	bread-stuffs	map	close	htc:grp_cereals_grains	Cereals, Grains, Flour & Meal	Breadstuffs (grain, flour and meal; American usage).
+key	mealies	Mealies	map	exact	htc:0049	Maize	Mealies is the South African word for maize.
+key	paddy	paddy	map	exact	htc:1906	Rice in the Husk	Paddy is rice in the husk.
+key	food stuffs	Food-stuffs	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Foodstuffs of no stated kind.
+key	groceries	groceries	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Groceries: foods and household stores of no stated kind.
+key	colonial produce	colonial produce	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Colonial produce (German Kolonialwaren, Dutch koloniale waren) in the trade of the period: coffee, tea, sugar, spices, rice and the like.
+key	colonial goods	colonial goods	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Colonial goods: coffee, tea, sugar, spices, rice and the like, as 'colonial produce'.
+key	colonial products	colonial products	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Colonial products: coffee, tea, sugar, spices, rice and the like, as 'colonial produce'.
+key	dairy produce	dairy produce	map	close	htc:grp_dairy_eggs	Dairy Products & Eggs	Dairy produce.
+key	frozen meat	frozen meat	map	narrower	htc:grp_meats_provisions	Meats & Cured Provisions	Frozen meat (chiefly mutton and beef from Australasia and the Plate).
+key	frozen mutton	frozen mutton	map	narrower	htc:0446	Mutton	Frozen mutton.
+key	dried fish	dried fish	map	close	htc:0202	Fish unenumerated dry	Dried fish of no stated kind.
+key	salt fish	salt fish	map	close	htc:0422	Fish Cured or Salted	Salt fish: fish cured or salted.
+key	cod fish	Cod-fish	map	exact	htc:0431	Codfish	Codfish.
+key	herrings	herrings	map	exact	htc:0443	Fish Herrings	Herrings.
+key	rum	rum	map	exact	htc:0098	Spirits Rum	Rum.
+key	beer	beer	map	close	htc:0262	Beer and Ale	Beer.
+key	ale	ale	map	close	htc:0262	Beer and Ale	Ale.
+key	liquors	liquors	map	close	htc:grp_alcoholic_beverages	Beverages, Wine, Spirits & Mineral Waters	Liquors in the period's sense: alcoholic drinks, chiefly spirits.
+key	liqueurs	liqueurs	map	narrower	htc:grp_alcoholic_beverages	Beverages, Wine, Spirits & Mineral Waters	Liqueurs; the vocabulary has them only under customs headings by strength.
+key	alcohol	alcohol	map	narrower	htc:grp_alcoholic_beverages	Beverages, Wine, Spirits & Mineral Waters	Alcohol (spirit) of no stated kind.
+key	spices	spices	map	close	htc:grp_spices_condiments	Spices, Aromatics & Condiments	Spices of no stated kind.
+key	pepper	pepper	map	exact	htc:0149	Pepper (Spice)	Pepper.
+key	ginger	ginger	map	close	htc:0671	Ginger Spice	Ginger as a spice.
+key	refined sugar	refined sugar	map	exact	htc:0770	Sugar Refined	Refined sugar.
+key	jaggery	jaggery	map	narrower	htc:grp_sugars_sweeteners	Sugars, Molasses & Sweeteners	Jaggery: unrefined palm or cane sugar of India and Burma. The vocabulary has no concept of its own for it.
+key	condensed milk	condensed milk	map	exact	htc:0855	Milk Condensed	Condensed milk.
+key	cocoanuts	cocoanuts	map	exact	htc:0843	Cocoa nuts	Cocoa-nuts (coconuts) in the spelling of the period.
+key	cocoanut oil	cocoanut oil	map	exact	htc:0625	Cocoa-nut Oil	Cocoa-nut (coconut) oil.
+key	pine apples	pine-apples	map	narrower	htc:grp_fruits_nuts_vegetables	Fruits, Edible Nuts & Vegetables	Pineapples. The vocabulary has no concept of its own for them.
+key	carobs	carobs	map	exact	htc:1253	Locust Beans	Carobs are locust beans.
+key	lime juice	lime-juice	map	narrower	htc:led_juice_of_lemons_limes_or_oranges	Juice of Lemons, Limes or Oranges	Lime juice.
+key	beche de mer	bêche-de-mer	map	exact	htc:doc_trepang	Trepang	Beche-de-mer is trepang.
+key	fungus	fungus	map	narrower	htc:grp_fruits_nuts_vegetables	Fruits, Edible Nuts & Vegetables	Edible fungus (Jew's-ear), shipped from New Zealand and the Pacific islands to China. The vocabulary has no concept of its own for it.
+key	live stock	live stock	map	close	htc:grp_live_food_animals	Live Food & Herd Animals	Livestock.
+key	live cattle	live cattle	map	exact	htc:0027	Horned Cattle	Live cattle.
+key	fodder	fodder	map	close	htc:grp_fodder_oilcakes	Hay, Straw, Bran & Oilseed Cakes	Fodder.
+key	feeding stuffs	feeding stuffs	map	close	htc:grp_fodder_oilcakes	Hay, Straw, Bran & Oilseed Cakes	Feeding stuffs for animals.
+key	bean cake	bean cake	map	narrower	htc:0166	Oil Cake	Bean cake (soya-bean cake of Manchuria) is an oil cake.
+key	palm kernels	palm kernels	map	narrower	htc:0223	Nuts and Kernels for expressing Oil	Palm kernels; the customs heading for nuts and kernels for expressing oil.
+key	kernels	kernels	map	narrower	htc:0223	Nuts and Kernels for expressing Oil	Kernels, in the West African lists beside palm oil, are palm kernels.
+key	sesame seed	sesame seed	map	exact	htc:doc_sesame	Sesame	Sesame seed.
+key	beniseed	beniseed	map	exact	htc:doc_sesame	Sesame	Beniseed is the West African name for sesame.
+key	seeds	seeds	map	broader	htc:grp_oilseeds	Oilseeds & Oleaginous Nuts	Seeds of no stated kind; in the export lists of India, the Levant and Africa these are chiefly oilseeds, but the term is broader.
+key	sisal	sisal	map	exact	htc:doc_sisal_hemp	Sisal Hemp	Sisal.
+key	rubber	rubber	map	exact	htc:0142	India Rubber	Rubber is India rubber.
+key	gum	gum	map	close	htc:grp_gums_resins_naval_stores	Gums, Resins & Naval Stores (Tar, Pitch, Turpentine)	Gum of no stated kind.
+key	resin	resin	map	close	htc:grp_gums_resins_naval_stores	Gums, Resins & Naval Stores (Tar, Pitch, Turpentine)	Resin of no stated kind.
+key	naval stores	naval stores	map	close	htc:grp_gums_resins_naval_stores	Gums, Resins & Naval Stores (Tar, Pitch, Turpentine)	Naval stores (tar, pitch, turpentine, resin).
+key	camphor	camphor	map	close	htc:1791	Camphor Unrefined	Camphor shipped from Formosa and Japan was crude camphor.
+key	drugs	drugs	map	close	htc:grp_drugs_medicinal_botanicals	Drugs, Alkaloids & Medicinal Botanicals	Drugs of no stated kind.
+key	medicines	medicines	map	close	htc:0487	Drugs and Medicine	Medicines.
+key	chemicals	chemicals	map	close	htc:grp_industrial_chemicals_alkalis	Alkalis, Potash, Nitrates & Industrial Chemicals	Chemicals of no stated kind.
+key	chemical manures	chemical manures	map	narrower	htc:grp_fertilizers_animal_materials	Guano, Bones, Horns, Ivory & Marine Materials	Artificial manures.
+key	nitrate	nitrate	map	close	htc:1158	Nitrate of Soda	Nitrate in the lists of the Chilean and Peruvian ports is nitrate of soda.
+key	soda	soda	map	narrower	htc:grp_industrial_chemicals_alkalis	Alkalis, Potash, Nitrates & Industrial Chemicals	Soda of no stated form (ash, crystals, caustic).
+key	phosphate rock	phosphate rock	map	close	htc:0542	Phosphate of Lime and Rock	Phosphate rock.
+key	bone ash	bone ash	map	narrower	htc:grp_fertilizers_animal_materials	Guano, Bones, Horns, Ivory & Marine Materials	Bone ash.
+key	horns	horns	map	close	htc:0156	Horns and Hoofs	Horns.
+key	ivory	ivory	map	exact	htc:0224	Ivory (Elephant Sea Cow Sea Horse or Sea Moose Teeth)	Ivory.
+key	ivory nuts	Ivory nuts	map	exact	htc:0805	Vegetable Ivory	Ivory nuts (corozo) are vegetable ivory.
+key	pearl shells	pearl shells	map	exact	htc:0861	Mother of Pearl Shells	Pearl shell is mother-of-pearl shell.
+key	shells	shells	map	close	htc:0294	Shells of all kinds	Shells.
+key	ostrich feathers	ostrich feathers	map	exact	htc:1482	Feathers Ostrich	Ostrich feathers.
+key	dividivi	dividivi	map	exact	htc:0730	Divi Divi	Divi-divi.
+key	liquorice root	liquorice root	map	narrower	htc:0695	Liquorice	Liquorice root.
+key	deer skins	deer-skins	map	exact	htc:0214	Skins Furs Pelts Deer	Deer skins.
+key	skins	skins	map	narrower	htc:sec_hides_skins_tanning	Hides, Skins, Furs, Leather & Tanning Materials	Skins of no stated animal, raw or dressed; the vocabulary has skins only by animal, across groups of this sector.
+key	granite	granite	map	narrower	htc:0748	Stone Ornamental, Granite, Marble &c	Granite.
+key	limestone	limestone	map	narrower	htc:1264	Building, Free Stone, Limestone, &c	Limestone.
+key	lime	lime	map	narrower	htc:grp_industrial_minerals	Salt, Graphite, Clay, Stone & Building Minerals	Lime (burnt lime for building), in lists beside cement and bricks. The vocabulary has no concept of its own for it.
+key	clay	clay	map	close	htc:1451	Clay unmanufactured	Clay.
+key	fire bricks	fire-bricks	map	narrower	htc:0631	Bricks	Fire-bricks are a kind of brick.
+key	firebricks	firebricks	map	narrower	htc:0631	Bricks	Fire-bricks are a kind of brick.
+key	slates	slates	map	exact	htc:1079	Slates	Slates.
+key	tiles	tiles	map	narrower	htc:grp_glass_ceramics_paper_woodware	Paper, Books, Glass, Ceramics, Woodwares & Sundries	Tiles of no stated kind; the vocabulary has them only by use.
+key	minerals	minerals	map	narrower	htc:sec_minerals_metals_manufactures	Minerals, Fuels, Metals & Industrial Manufactures	Minerals of no stated kind.
+key	asphalt	asphalt	map	exact	htc:0467	Asphalt or Bitumen	Asphalt.
+key	flints	flints	map	close	htc:led_flint_stones_for_potters	Flint Stones for Potters	Flints, shipped from the chalk coasts of Normandy and Denmark for the potteries.
+key	building materials	building materials	unspecific				Building materials of every kind (timber, cement, bricks, iron).
+key	cotton goods	cotton goods	map	close	htc:0159	Cotton Manufactures	Cotton goods are cotton manufactures.
+key	cottons	cottons	map	close	htc:0159	Cotton Manufactures	'Cottons' in the plural are cotton goods, not raw cotton.
+key	cotton fabrics	Cotton fabrics	map	close	htc:0159	Cotton Manufactures	Cotton fabrics.
+key	cotton stuffs	cotton stuffs	map	close	htc:0159	Cotton Manufactures	Cotton stuffs.
+key	cotton cloths	Cotton cloths	map	close	htc:0159	Cotton Manufactures	Cotton cloths.
+key	cotton piece goods	cotton piece goods	map	close	htc:0159	Cotton Manufactures	Cotton piece goods.
+key	manchester goods	Manchester goods	map	close	htc:0159	Cotton Manufactures	Manchester goods: cotton manufactures of Lancashire.
+key	raw cotton	raw cotton	map	exact	htc:0141	Cotton Raw	Raw cotton.
+key	piece goods	piece goods	map	narrower	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Piece goods: woven cloth sold by the piece, most often cotton but not only.
+key	twist	twist	map	close	htc:0893	Cotton Twist and Yarn	Twist is cotton yarn (the term of the Eastern trade).
+key	yarn	yarn	map	close	htc:grp_yarns_cordage	Yarns, Cordage, Rope & Twine	Yarn of no stated fibre.
+key	woollen goods	woollen goods	map	close	htc:0117	Woollen Manufactures	Woollen goods.
+key	woollen fabrics	woollen fabrics	map	close	htc:0117	Woollen Manufactures	Woollen fabrics.
+key	woollen stuffs	woollen stuffs	map	close	htc:0117	Woollen Manufactures	Woollen stuffs.
+key	silk	silk	map	narrower	htc:sec_fibres_textiles	Textile Fibres, Yarns, Fabrics & Apparel	Silk may be raw silk (exports of China, Japan, Italy) or silk goods; the list does not say which.
+key	silks	silks	map	close	htc:1309	Silk Manufactures	'Silks' in the plural are silk goods.
+key	silk goods	silk goods	map	close	htc:1309	Silk Manufactures	Silk goods.
+key	raw silk	raw silk	map	exact	htc:0263	Silk Raw	Raw silk.
+key	cocoons	cocoons	map	narrower	htc:grp_animal_fibres	Wool, Silk & Animal Hair	Silk cocoons. The vocabulary has no concept of its own for them.
+key	linen	linen	map	close	htc:0265	Linen Manufactures	Linen goods.
+key	linens	linens	map	close	htc:0265	Linen Manufactures	Linen goods.
+key	cloth	cloth	map	narrower	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Cloth of no stated fibre.
+key	textiles	textiles	map	close	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Textiles.
+key	drapery	drapery	map	narrower	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Drapery: cloth and made-up textile goods.
+key	dry goods	dry goods	map	close	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Dry goods (American usage): textiles, clothing and haberdashery.
+key	clothing	clothing	map	close	htc:0177	Manufactures Clothing	Clothing.
+key	hats	hats	map	close	htc:0340	Hats and Caps	Hats.
+key	lace	Lace	map	close	htc:1396	Lace and Articles thereof	Lace.
+key	cigars	cigars	map	close	htc:0160	Tobacco Manufactured Cigars	Cigars.
+key	esparto	esparto	map	exact	htc:0822	Esparto and other Vegetable Fibres for making Paper	Esparto grass.
+key	rattans	rattans	map	close	htc:1143	Canes Rattans not Ground	Rattans.
+key	paper	paper	map	narrower	htc:grp_glass_ceramics_paper_woodware	Paper, Books, Glass, Ceramics, Woodwares & Sundries	Paper of no stated kind; the vocabulary has paper only by kind.
+key	stationery	stationery	map	close	htc:0571	Stationery other than Paper	Stationery.
+key	earthenware	earthenware	map	close	htc:0969	Earthenware, not being China or Porcelain Ware	Earthenware.
+key	crockery	crockery	map	close	htc:0685	China or Porcelain and Earthenware	Crockery: china and earthenware.
+key	pottery	pottery	map	narrower	htc:grp_glass_ceramics_paper_woodware	Paper, Books, Glass, Ceramics, Woodwares & Sundries	Pottery of no stated kind.
+key	glass	glass	map	close	htc:0391	Glass and Glassware	Glass and glassware.
+key	glassware	glassware	map	exact	htc:0391	Glass and Glassware	Glassware.
+key	bottles	bottles	map	close	htc:0452	Glass Bottles	Bottles (glass).
+key	beads	beads	map	close	htc:0712	Beads of all Sorts	Beads.
+key	wood goods	Wood goods	map	close	htc:0108	Wood Manufactures	Wood goods: wares of wood.
+key	plaster	plaster	map	close	htc:0272	Ground Plaster	Plaster (ground gypsum).
+key	pulse	pulse	map	close	htc:grp_pulses_legumes	Pulses & Legumes (Peas & Beans)	Pulse: peas, beans, lentils and the like.
+key	china	china	map	close	htc:0685	China or Porcelain and Earthenware	China ware.
+key	fresh fish	fresh fish	map	exact	htc:0152	Fish Fresh	Fresh fish.
+key	salted fish	salted fish	map	close	htc:0422	Fish Cured or Salted	Salted fish.
+key	kerosene oil	kerosene oil	map	close	htc:1462	Petroleum Illuminating	Kerosene oil is refined illuminating oil; as 'kerosene'.
+key	nails	nails	map	close	htc:0879	Iron Nails Screws and Rivets	Nails (iron) in a list of general imports.
+key	nutmegs	nutmegs	map	exact	htc:0618	Spices Nutmegs	Nutmegs.
+key	cloves	cloves	map	exact	htc:0573	Spices Cloves	Cloves.
+key	oak staves	oak staves	map	narrower	htc:grp_cooperage_ship_timber	Cooperage & Naval Timber (Staves, Masts, Spars)	Oak staves; the vocabulary has staves only by size class, not by wood.
+key	pitch pine	pitch pine	map	narrower	htc:grp_hewn_round_timber	Hewn, Round & Cabinet Timber	Pitch pine timber of the southern United States, shipped hewn or sawn. The vocabulary has no concept of its own for it.
+key	raw hides	raw hides	map	close	htc:grp_raw_hides_skins	Raw Hides & Undressed Skins	Raw hides.
+key	salted hides	salted hides	map	close	htc:0026	Hides Raw Wet	Salted hides are raw hides cured wet.
+key	cow hides	cow hides	map	close	htc:0681	Hides Raw Buffalo Cow or Ox	Cow hides.
+key	sheepskins	sheepskins	map	exact	htc:0441	Sheep Skins	Sheepskins.
+key	sago flour	sago flour	map	exact	htc:1093	Sago and Sago Flour	Sago flour.
+key	sawn timber	sawn timber	map	close	htc:grp_sawn_lumber	Sawn Lumber, Deals, Planks & Shingles	Sawn timber.
+key	sawn wood	sawn wood	map	close	htc:grp_sawn_lumber	Sawn Lumber, Deals, Planks & Shingles	Sawn wood.
+key	planed wood	planed wood	map	close	htc:grp_sawn_lumber	Sawn Lumber, Deals, Planks & Shingles	Planed wood is sawn wood dressed.
+key	hardwood timber	hardwood timber	map	narrower	htc:sec_forestry_timber	Timber, Lumber & Forest Products	Hardwood timber of no stated kind; the vocabulary has hardwoods only by species, across groups of this sector.
+key	teak wood	teak wood	map	exact	htc:0394	Wood and Timber Hewn Teak	Teak.
+key	walnut wood	walnut wood	map	close	htc:1274	Wood and Timber Hardwoods Walnut	Walnut wood.
+key	logs	logs	map	narrower	htc:grp_hewn_round_timber	Hewn, Round & Cabinet Timber	Logs of no stated kind.
+key	mining timber	mining timber	map	close	htc:1167	Wood and Timber Hewn Pit Props or Pit Wood	Mining timber is pit wood.
+key	railway sleepers	railway sleepers	map	exact	htc:0318	Sleepers and Railroad Ties	Railway sleepers.
+key	straw hats	straw hats	map	close	htc:0340	Hats and Caps	Straw hats.
+key	sulphate of copper	sulphate of copper	map	exact	htc:doc_blue_vitriol	Blue Vitriol	Sulphate of copper is blue vitriol.
+key	annatto	annatto	map	close	htc:grp_natural_dyestuffs	Natural Dyestuffs, Dyewoods & Pigments	Annatto; the vocabulary has it only by form (roll, flag).
+key	apparel	apparel	map	close	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Apparel.
+key	clothes	clothes	map	close	htc:0177	Manufactures Clothing	Clothing.
+key	artificial manure	artificial manure	map	narrower	htc:grp_fertilizers_animal_materials	Guano, Bones, Horns, Ivory & Marine Materials	Artificial manures.
+key	fish manure	fish manure	map	narrower	htc:grp_fertilizers_animal_materials	Guano, Bones, Horns, Ivory & Marine Materials	Fish manure (fish guano).
+key	bone dust	bone dust	map	narrower	htc:0189	Bones for manure	Bone dust is ground bones for manure.
+key	balata	balata	map	narrower	htc:grp_latexes_elastic_gums	Latexes & Elastic Gums (Caoutchouc, India Rubber, Gutta Percha)	Balata, a latex of the Guianas akin to gutta percha. The vocabulary has no concept of its own for it.
+key	bamboos	bamboos	map	exact	htc:2011	Canes Bamboo	Bamboo canes.
+key	canes	canes	map	close	htc:0746	Canes and Sticks unmounted	Canes.
+key	bar iron	bar iron	map	exact	htc:0233	Iron Bars	Bar iron.
+key	iron goods	iron goods	map	close	htc:0270	Iron Manufactures Unenumerated	Iron goods are iron manufactures.
+key	iron manufactures	iron manufactures	map	close	htc:0270	Iron Manufactures Unenumerated	Iron manufactures.
+key	manufactured iron	manufactured iron	map	close	htc:0270	Iron Manufactures Unenumerated	Manufactured iron.
+key	building stone	building stone	map	close	htc:1264	Building, Free Stone, Limestone, &c	Building stone.
+key	chemical products	chemical products	map	close	htc:0592	Chemical Manufactures and Products	Chemical products.
+key	citrons in brine	citrons in brine	map	exact	htc:led_citron_and_peel_preserved_in_salt	Citron and Peel preserved in Salt	Citrons in brine.
+key	cod oil	cod oil	map	exact	htc:0286	Fish Oil Cod	Cod oil.
+key	seal oil	seal oil	map	exact	htc:0449	Fish Oil Seal	Seal oil.
+key	cotton seed cake	cotton-seed cake	map	exact	htc:0741	Oil Seed Cake Cotton Seed	Cotton-seed cake.
+key	cotton seed products	cotton-seed products	map	narrower	htc:sec_oils_fats_waxes	Oils, Fats, Oilseeds, Waxes & Soap	Cotton-seed products: oil, cake and meal.
+key	diamonds	diamonds	map	exact	htc:1554	Precious Stones Diamonds	Diamonds.
+key	precious stones	precious stones	map	close	htc:0653	Precious Stones Unset	Precious stones.
+key	edible birds nests	edible birds' nests	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Edible birds' nests (Borneo, Siam, the Straits), a delicacy of the China trade. The vocabulary has no concept of its own for them.
+key	esparto grass	esparto grass	map	exact	htc:0822	Esparto and other Vegetable Fibres for making Paper	Esparto grass.
+key	ixtle	ixtle	map	exact	htc:doc_tampico_fibre	Tampico Fibre	Ixtle (istle) is the Mexican fibre sold in Europe as Tampico fibre.
+key	fibre	fibre	map	narrower	htc:grp_bast_plant_fibres	Plant & Bast Fibres (Cotton, Flax, Hemp, Jute)	Vegetable fibre of no stated kind.
+key	frozen beef	frozen beef	map	narrower	htc:0031	Beef	Frozen beef.
+key	jerked beef	jerked beef	map	close	htc:0341	Beef Salted	Jerked beef (charqui, tasajo) is dried salted beef.
+key	preserved meats	preserved meats	map	close	htc:0787	Meats Preserved not otherwise specified	Preserved meats.
+key	salt provisions	salt provisions	map	close	htc:grp_meats_provisions	Meats & Cured Provisions	Salt provisions: salted beef and pork.
+key	gall nuts	gall nuts	map	exact	htc:0072	Galls	Gall-nuts are galls.
+key	gingelly seed	gingelly seed	map	exact	htc:doc_sesame	Sesame	Gingelly is the South Indian name for sesame.
+key	glass ware	glass-ware	map	exact	htc:0391	Glass and Glassware	Glassware.
+key	hosiery	hosiery	map	narrower	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Hosiery; the vocabulary has it only by fibre.
+key	implements	implements	map	close	htc:1193	Implements and Tools including parts thereof	Implements.
+key	kainit	kainit	map	narrower	htc:grp_industrial_chemicals_alkalis	Alkalis, Potash, Nitrates & Industrial Chemicals	Kainit, the Stassfurt potash salt sold as manure. The vocabulary has no concept of its own for it.
+key	kainite	kainite	map	narrower	htc:grp_industrial_chemicals_alkalis	Alkalis, Potash, Nitrates & Industrial Chemicals	Kainit, the Stassfurt potash salt sold as manure. The vocabulary has no concept of its own for it.
+key	leaf tobacco	leaf tobacco	map	exact	htc:0392	Tobacco Leaf	Leaf tobacco.
+key	mats	mats	map	close	htc:0495	Mats and Matting	Mats.
+key	mules	Mules	map	close	htc:led_asses_and_mules	Asses and Mules	Mules.
+key	patent fuel	patent fuel	map	close	htc:1500	Fuel Manufactured	Patent fuel (briquettes of coal dust).
+key	rafia	rafia	map	narrower	htc:grp_bast_plant_fibres	Plant & Bast Fibres (Cotton, Flax, Hemp, Jute)	Raffia fibre of Madagascar. The vocabulary has no concept of its own for it.
+key	shoes	shoes	map	close	htc:0213	Boots and Shoes	Shoes.
+key	slippers	slippers	map	narrower	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Slippers (footwear).
+key	silk piece goods	silk piece goods	map	close	htc:1309	Silk Manufactures	Silk piece goods.
+key	woollen piece goods	woollen piece goods	map	close	htc:0117	Woollen Manufactures	Woollen piece goods.
+key	textile fabrics	textile fabrics	map	close	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Textile fabrics.
+key	tissues	tissues	map	narrower	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	Tissues in the period's sense: woven fabrics.
+key	silver lead	Silver lead	map	close	htc:grp_metallic_ores	Metallic Ores & Concentrates	Silver-lead is argentiferous lead ore.
+key	sugar candy	sugar candy	map	close	htc:0412	Sugar Refined and Sugar Candy	Sugar candy.
+key	sulphur ore	sulphur ore	map	exact	htc:1727	Pyrites of Iron or Copper or Sulphur Ore	Sulphur ore (pyrites).
+key	tropical fruits	tropical fruits	map	narrower	htc:grp_fruits_nuts_vegetables	Fruits, Edible Nuts & Vegetables	Tropical fruits of no stated kind.
+key	umbrellas	umbrellas	map	close	htc:1316	Silk Manufactures Parasols and Umbrellas	Umbrellas.
+key	whetstone	Whetstone	map	close	htc:led_hones	Hones	Whetstones are hones.
+key	seaweed	seaweed	new_concept_needed				Seaweed: edible kombu and agar of Japan and China, and kelp of Chile. The vocabulary has kelp only as an alkali, so a concept for seaweed as food is needed.
+key	orchilla	orchilla	new_concept_needed				Orchilla (archil), the dye lichen of the Atlantic islands and the Pacific coast. Neither the customs vocabulary nor the book-derived tier names it.
+key	lily bulbs	lily bulbs	map	narrower	htc:grp_fruits_nuts_vegetables	Fruits, Edible Nuts & Vegetables	Lily bulbs (Japan): flower bulbs. The vocabulary has no concept of its own for them.
+key	gunnies	gunnies	map	close	htc:0825	Jute Manufactures	Gunnies are gunny bags and cloth of jute.
+key	slags	slags	map	narrower	htc:grp_fertilizers_animal_materials	Guano, Bones, Horns, Ivory & Marine Materials	Slag in the lists of the period is basic slag, sold as phosphate manure.
+key	canned goods	canned goods	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Canned goods: foods in tins.
+key	preserves	preserves	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Preserves: fruit and other foods preserved.
+key	foodstuffs	Foodstuffs	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Foodstuffs of no stated kind.
+key	breadstuffs	Breadstuffs	map	close	htc:grp_cereals_grains	Cereals, Grains, Flour & Meal	Breadstuffs (grain, flour and meal; American usage).
+key	potash	potash	map	close	htc:grp_industrial_chemicals_alkalis	Alkalis, Potash, Nitrates & Industrial Chemicals	Potash in 1910 was either wood-ash potash, a forest product (exports of Montreal), or Stassfurt mineral potash sold as fertiliser (imports of Charleston, Savannah, Harlingen). The list does not say which, so it is not given the wood-ash concept 'Pearl and Pot Ashes'; the group of alkalis and potash.
+key	manure	manure	map	close	htc:grp_fertilizers_animal_materials	Guano, Bones, Horns, Ivory & Marine Materials	Manure of no stated kind; the group of fertilisers rather than the customs catch-all 'Manure Unenumerated'.
+key	dye wood	dye-wood	map	narrower	htc:grp_natural_dyestuffs	Natural Dyestuffs, Dyewoods & Pigments	Dyewood of no stated kind (logwood, fustic, sapan and others).
+key	seed	seed	map	broader	htc:grp_oilseeds	Oilseeds & Oleaginous Nuts	Seed of no stated kind; as 'seeds'.
+key	rattan	rattan	map	close	htc:1143	Canes Rattans not Ground	Rattan.
+key	slate	slate	map	exact	htc:0724	Slate	Slate.
+key	building material	building material	unspecific				Building materials of every kind (timber, cement, bricks, iron).
+key	canned fish	canned fish	map	narrower	htc:grp_fish_seafood	Fish & Shellfish	Canned fish of no stated kind; the vocabulary has canned fish only by kind.
+key	food	food	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	Food of no stated kind.
+key	shell	shell	map	close	htc:0294	Shells of all kinds	Shell.
+key	spice	spice	map	close	htc:grp_spices_condiments	Spices, Aromatics & Condiments	Spice of no stated kind.
+key	pulpwood	pulpwood	map	close	htc:0758	Wood Blocks and Other for Pulp	Pulpwood: wood in blocks for making pulp.
+key	west indian produce	West Indian produce	map	narrower	htc:sec_food_and_drink	Food, Drink & Stimulants	West Indian produce: sugar, rum, coffee, cocoa and the like.
+key	all kinds of merchandise	All kinds of merchandise	unspecific				Names goods of every kind; no concept, group or sector of the vocabulary stands for it.
+key	general merchandise	General merchandise	unspecific				Names goods of every kind; no concept, group or sector of the vocabulary stands for it.
+key	merchandise	merchandise	unspecific				Names goods of every kind; no concept, group or sector of the vocabulary stands for it.
+key	general goods	general goods	unspecific				Names goods of every kind; no concept, group or sector of the vocabulary stands for it.
+key	general cargo	general cargo	unspecific				Names goods of every kind; no concept, group or sector of the vocabulary stands for it.
+key	general produce	general produce	unspecific				Produce of the country of every kind.
+key	produce	produce	unspecific				Produce of the country of every kind.
+key	farm produce	farm produce	unspecific				Farm produce of every kind (grain, livestock, dairy).
+key	agricultural products	agricultural products	unspecific				Farm produce of every kind (grain, livestock, dairy).
+key	agricultural produce	agricultural produce	unspecific				Farm produce of every kind (grain, livestock, dairy).
+key	manufactured goods	manufactured goods	unspecific				Manufactured goods of every kind.
+key	manufactures	manufactures	unspecific				Manufactured goods of every kind.
+key	manufactures of all kinds	Manufactures of all kinds	unspecific				Manufactured goods of every kind.
+key	general	General	unspecific				Names goods of every kind; no concept, group or sector of the vocabulary stands for it.
+key	sundries	sundries	unspecific				Names goods of every kind; no concept, group or sector of the vocabulary stands for it.
+key	oil	oil	unspecific				Oil of no stated kind: vegetable, animal or mineral. The list does not say which, and they fall in different sectors.
+key	oils	oils	unspecific				Oils of no stated kind: vegetable, animal or mineral. The list does not say which, and they fall in different sectors.

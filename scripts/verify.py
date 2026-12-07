@@ -183,6 +183,57 @@ def main():
         check("CUST 4 layer: no row is mapped without a recorded basis",
               not [r for r in c4rows if r["mapping_basis"] in ("", "unmapped", "not_commodity", "new_concept_needed") and r["concept_id"]])
 
+    uq = ROOT / "layer2_llm" / "urquhart_1910" / "urquhart_trade_items.tsv"
+    if uq.exists():
+        import csv
+        import re
+        with open(uq, encoding="utf-8", newline="") as fh:
+            urows = list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
+        with open(ROOT / "ports" / "urquhart_1910_ports.jsonl", encoding="utf-8") as fh:
+            uq_ports = {json.loads(l)["urquhart_id"] for l in fh if l.strip()}
+        targets = {l.split("\t")[0] for l in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")}
+        for tier in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl"):
+            if (GROUND / tier).exists():
+                targets |= {json.loads(l)["concept_id"] for l in open(GROUND / tier, encoding="utf-8") if l.strip()}
+        with open(GROUND / "commodities_skos.jsonld", encoding="utf-8") as fh:
+            for node in json.load(fh)["@graph"]:
+                m = re.fullmatch(r"htc:(?:grp|sec)/((?:grp|sec)_\w+)/#concept", node.get("@id", ""))
+                if m:
+                    targets.add("htc:" + m.group(1))
+        check(f"Urquhart trade layer: every row is marked llm_extracted and names a port of the book ({len(urows):,})",
+              all(r["extraction_layer"] == "llm_extracted" and r["urquhart_id"] in uq_ports for r in urows))
+        linked = [r for r in urows if r["target_id"]]
+        check(f"Urquhart trade layer: every linked term names a concept, group or sector of the vocabulary, a basis and a relation ({len(linked):,})",
+              all(r["target_id"] in targets and r["mapping_basis"] and r["mapping_relation"] for r in linked))
+        check("Urquhart trade layer: no term is linked without a recorded basis",
+              not [r for r in urows if r["mapping_basis"] in ("", "unmapped", "unspecific", "not_commodity", "new_concept_needed") and r["target_id"]])
+
+    sp = ROOT / "layer2_llm" / "urquhart_1910" / "cust4_1899_supplying_ports.tsv"
+    if sp.exists():
+        import csv
+        with open(sp, encoding="utf-8", newline="") as fh:
+            srows = list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
+        with open(sp.parent / "cust4_1899_flows.tsv", encoding="utf-8", newline="") as fh:
+            frows = list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
+        with open(ROOT / "ports" / "urquhart_1910_ports.jsonl", encoding="utf-8") as fh:
+            uq_ports = {json.loads(l)["urquhart_id"] for l in fh if l.strip()}
+        levels = {"same_concept", "term_covers_group", "same_group", "term_covers_sector", "residual_heading_in_group"}
+        check(f"CUST 4 1899 supplying ports: every link names a port of Urquhart and a match level ({len(srows):,})",
+              all(r["urquhart_id"] in uq_ports and r["match_level"] in levels for r in srows))
+        flow_keys = {(r["origin_key"], r["concept_id"], r["ledger_filing"]) for r in frows}
+        check(f"CUST 4 1899 supplying ports: every link belongs to a ledger flow, and every flow is listed once ({len(frows):,})",
+              all((r["origin_key"], r["concept_id"], r["ledger_filing"]) in flow_keys for r in srows)
+              and len(flow_keys) == len(frows))
+        web = ROOT / "docs" / "data" / "cust4-supplying-ports.json"
+        if web.exists():   # the website's copy: built from these two tables, so it must say the same
+            w = json.loads(web.read_text(encoding="utf-8"))
+            w_links = [(cid, o, w["ports"][p][0]) for cid, ls in w["links"].items() for o, p, _, _ in ls]
+            t_links = {(r["concept_id"], r["origin_key"], r["urquhart_id"].replace("urquhart1910:", "")) for r in srows}
+            check(f"CUST 4 1899 supplying ports: the website's copy matches the tables ({len(w_links):,} links)",
+                  w["year"] == frows[0]["year"] and len(set(w_links)) == len(w_links) == len(t_links)
+                  and {(c, p) for c, _, p in w_links} == {(c, p) for c, _, p in t_links}
+                  and sum(len(f) for f in w["flows"].values()) == len({(r["origin_key"], r["concept_id"]) for r in frows}))
+
     from verify_entity_pages import verify_pages
     verify_pages(man, ext, net, check)
 
