@@ -6,15 +6,22 @@ Editions ($OE_URQUHART_EDITION, default 1910):
         Philip & Son, 1910), Internet Archive item dueschargesonshi00urqurich.
   1869  G. D. Urquhart, Dues and Charges on Shipping in Foreign Ports (London: George Philip and Son, 1869), the
         first edition; Internet Archive item duesandchargeso00urqugoog (Oxford copy, scanned by Google).
-Both are public domain. The book covers foreign (and, by 1910, colonial) ports only; ports of the United
+  1875  the same, 3rd ed., "revised and augmented" (London and Liverpool: George Philip and Son, 1875);
+        Google Books UM7hErWX4CkC.
+  1892  the same, 7th ed., "revised and enlarged" by John Green (London and Liverpool: George Philip & Son, 1892);
+        a Google Books scan.
+All are public domain. The book covers foreign (and, by 1910, colonial) ports only; ports of the United
 Kingdom are not in it.
 
 Input: $OE_URQUHART_PAGES, a directory of p0001.txt ... files, one per page of the scan: a machine
 transcription of the page images (Gemini, December 2026), not checked by hand. Run by hand.
 
-The 1869 edition has no running heads, so a port's country comes only from the chapter headings the index
+The editions before 1910 have no running heads, so a port's country comes only from the chapter headings the index
 lists; its scan lacks some leaves, so printed page numbers are read with a drifting offset; and it prints
-positions as "lat. 51·2·9 N.", read as degrees, minutes and seconds.
+positions as "lat. 51·2·9 N.", read as degrees, minutes and seconds. The 1892 copy has slips of later
+information pasted in ("NIVAA BAY.", "DELFZYL. (Later information.—March, 1892.)") and lettered pages ("877a"),
+each bound in after the page it belongs to; these are joined to the page before them in the scan, after its
+own text.
 
 The book's own index does three jobs here: its entries in capitals give the countries and the page each
 begins on; its other entries say which headings in the body are ports; and "A, or B" entries give each
@@ -51,7 +58,7 @@ OUT = ROOT / "ports"
 EDITIONS = {
     "1910": {
         "offset": 52,          # page of the scan = printed page + 52, except where the scan repeats or lacks leaves
-        "drift": False,
+        "drift": False, "early": False, "slips": False,
         "first": 3, "last": 1652,      # printed pages of the port descriptions (the appendix starts at 1653)
         "parts": [(1, "Europe and Mediterranean Sea"), (683, "Africa"), (849, "America"), (1317, "Asia"),
                   (1539, "Australasia")],
@@ -59,12 +66,24 @@ EDITIONS = {
     },
     "1869": {
         "offset": 23,          # at the start; the scan lacks leaves further on, so the offset falls to 13
-        "drift": True,
+        "drift": True, "early": True, "slips": False,
         "first": 1, "last": 722,       # publisher's lists follow page 722
         # the book is not divided into Parts; these are the pages where its chapters pass from one continent to
         # the next, used only to mark a position far outside its continent as suspect
         "parts": None,
         "title": "G. D. Urquhart, Dues and Charges on Shipping in Foreign Ports, 1st ed. (1869)",
+    },
+    "1875": {
+        "offset": 27, "drift": True, "early": True, "slips": False,
+        "first": 1, "last": 1114,      # the printer's imprint follows Akaroa on page 1114
+        "parts": None,
+        "title": "G. D. Urquhart, Dues and Charges on Shipping in Foreign Ports, 3rd ed. (1875)",
+    },
+    "1892": {
+        "offset": 29, "drift": True, "early": True, "slips": True,
+        "first": 1, "last": 1167,      # "A few useful hints on chartering" and the ice tables follow page 1167
+        "parts": None,
+        "title": "G. D. Urquhart, Dues and Charges on Shipping in Foreign Ports, 7th ed., rev. John Green (1892)",
     },
 }
 EDITION = os.environ.get("OE_URQUHART_EDITION", "1910")
@@ -129,11 +148,22 @@ def by_printed_page(pages):
     the same page the first is kept.
     """
     number, off = {}, PAGE_OFFSET
+
+    def read(i):
+        lines = [l.strip() for l in pages.get(i, "").splitlines() if l.strip()]
+        return next((int(l) for l in lines[:2] + lines[-1:] if re.fullmatch(r"\d{1,4}", l)), None)
+
     for i in sorted(pages):
         if i <= PAGE_OFFSET:
             continue
-        lines = [l.strip() for l in pages[i].splitlines() if l.strip()]
-        n = next((int(l) for l in lines[:2] + lines[-1:] if re.fullmatch(r"\d{1,4}", l)), None)
+        n = read(i)
+        if ED["slips"] and not head_number(pages[i]):
+            n = None       # a slip or lettered page: it takes the number of the page before it in the scan
+        if ED["drift"] and ED["early"] and EDITION != "1869" and n is not None and i - n != off:
+            # a new offset is taken only when one of the next two pages bears it out ("506" misread for "500")
+            ahead = [(j, read(j)) for j in (i + 1, i + 2)]
+            if not any(m is not None and j - m == i - n for j, m in ahead):
+                n = None
         if not ED["drift"]:
             number[i] = n if n is not None and abs(i - PAGE_OFFSET - n) <= 6 else None
             continue
@@ -146,15 +176,46 @@ def by_printed_page(pages):
     if ED["drift"]:   # pages after the last printed one (the publisher's lists) are not part of the book
         number = {i: n for i, n in number.items() if i <= max(j for j, m in number.items() if m)}
     for i in sorted(number):
-        if number[i] is None:
+        if number[i] is None and ED["slips"] and number.get(i - 1):
+            number[i] = number[i - 1]
+        elif number[i] is None:
             number[i] = number[i + 1] - 1 if number.get(i + 1) else (number.get(i - 1) or i - PAGE_OFFSET - 1) + 1
-    out, scan, repeated = {}, {}, []
+    out, scan, repeated, slips = {}, {}, [], defaultdict(list)
     for i in sorted(number):
-        if number[i] in out:
-            repeated.append(i)
+        n = number[i]
+        if n not in out:
+            out[n], scan[n] = pages[i], i
+        elif ED["slips"] and not is_repeat(pages[i], out[n]):
+            slips[n].append(i)
         else:
-            out[number[i]], scan[number[i]] = pages[i], i
+            repeated.append(i)
+    for n, extra in slips.items():
+        # the page itself is the scan with its number at the head; slips and lettered pages follow it
+        group = [scan[n]] + extra
+        main_ = next((i for i in group if head_number(pages[i])), scan[n])
+        out[n], scan[n] = "\n\n".join([pages[main_]] + [unnumbered(pages[i]) for i in group if i != main_]), main_
     return out, scan, repeated
+
+
+def head_number(text):
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    return any(re.fullmatch(r"\d{1,4}", l) for l in lines[:2])
+
+
+def unnumbered(text):
+    """A slip or lettered page without its page number ("13" at its foot, "877a" at its head)."""
+    lines = text.strip().splitlines()
+    while lines and re.fullmatch(r"\s*(\d{1,4}[a-z]?|\[blank page\])?\s*", lines[0]):
+        lines.pop(0)
+    while lines and re.fullmatch(r"\s*(\d{1,4}[a-z]?|\[blank page\])?\s*", lines[-1]):
+        lines.pop()
+    return "\n".join(lines)
+
+
+def is_repeat(text, other):
+    """A second scan of the same leaf, or a blank page: nothing to add."""
+    a = re.sub(r"\s+", " ", unnumbered(text))[:1500]
+    return not a or difflib.SequenceMatcher(None, a, re.sub(r"\s+", " ", unnumbered(other))[:1500]).ratio() >= 0.6
 
 
 def read_index(pages):
@@ -170,7 +231,7 @@ def read_index(pages):
             raw, page = tidy(m.group(1)).strip(" ."), int(m.group(2))
             if raw.startswith((",,", "„", '"', "”", "〃")):
                 raw = (last_caps + " " + raw.lstrip(',„"”〃 ')).strip()
-                if EDITION == "1910" or not NOT_COUNTRY.search(raw.upper()):
+                if not ED["early"] or not NOT_COUNTRY.search(raw.upper()):
                     countries.append((page, title(raw)))
                 continue
             bare = re.sub(r"\([^)]*\)", "", raw).strip()
@@ -200,8 +261,8 @@ def same(a, b):
 
 
 def clipped(country, heading):
-    """1869: a chapter heading that has lost its first letters at the gutter ("'ORTUGAL & COLONIES.")."""
-    if EDITION != "1869":
+    """Before 1910: a chapter heading that has lost its first letters at the gutter ("'ORTUGAL & COLONIES.")."""
+    if not ED["early"]:
         return False
     c, h = key(country), key(heading).split(" ")[0]
     return len(h) >= 4 and any(c[k:].startswith(h) for k in (1, 2))
@@ -239,10 +300,13 @@ def strip_head(text, head_keys):
                 continue
         if SIGNATURE.match(s):
             continue
-        if EDITION == "1869" and re.fullmatch(r"(?:[A-Z] ){2,}[A-Z] ?\.?", s):     # "E G Y P T." -> "EGYPT."
+        if ED["early"] and re.fullmatch(r"(?:[A-Z] ){2,}[A-Z] ?\.?", s):     # "E G Y P T." -> "EGYPT."
             s = s.replace(" ", "")
             line = s
-        if EDITION == "1869" and re.match(r"^['‘’\".,]+[A-Z]", s) and is_caps(s):   # a stray mark at the gutter
+        elif ED["slips"] and re.fullmatch(r"(?:[A-Z] {1,3}){2,}[A-Z] ?\.?", s):   # "S A N  B L A S." -> "SAN BLAS."
+            s = " ".join(w.replace(" ", "") for w in re.split(r" {2,}", s))
+            line = s
+        if ED["early"] and re.match(r"^['‘’\".,]+[A-Z]", s) and is_caps(s):   # a stray mark at the gutter
             s = s.lstrip("'‘’\".,")
             line = s
         if out and is_caps(s) and is_caps(out[-1].strip()) and not out[-1].rstrip().endswith((".", ")", ":")) \
@@ -255,12 +319,12 @@ def strip_head(text, head_keys):
 
 def decimal(figure, hemi, want):
     frac = 0
-    if EDITION == "1869":
+    if ED["early"]:
         figure = re.sub(r"([°'’′])\s*,", r"\1", figure)            # "57°, 27', 3"" -> "57° 27' 3""
         f = re.search(r"(\d)([½¼¾])", figure)
         if f:
             frac, figure = {"½": 30, "¼": 15, "¾": 45}[f.group(2)], figure.replace(f.group(2), "")
-    m = CLEAN.match(figure.strip()) or (DOTTED.match(figure.strip()) if EDITION == "1869" else None)
+    m = CLEAN.match(figure.strip()) or (DOTTED.match(figure.strip()) if ED["early"] else None)
     if not m or hemi not in want or (frac and m.group(3)):
         return None
     d, mi, s = int(m.group(1)), int(m.group(2) or 0), int(m.group(3) or 0) + frac
@@ -280,9 +344,33 @@ def label_of(line):
     return None, line
 
 
+def chapter_starts():
+    """Chapters the index does not give in capitals (curated_urquhart_chapter_starts.tsv): printed headings, added
+    to the index's countries, and chapters the book does not print, begun at a named port heading."""
+    f = OUT / "curated_urquhart_chapter_starts.tsv"
+    if not f.exists():
+        return [], {}, set()
+    with open(f, encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")
+                if r["edition"] == EDITION]
+    printed, unprinted, also = [], {}, set()
+    for r in rows:
+        if not r["rationale"].strip() or bool(r["heading_as_printed"]) == bool(r["first_port"]):
+            sys.exit(f"curated_urquhart_chapter_starts.tsv: {r}: a rationale and either a heading or a first port")
+        if r["heading_as_printed"]:
+            printed.append((int(r["printed_page"]), r["chapter"]))
+            if r["also_port"] == "yes":
+                also.add((int(r["printed_page"]), key(r["chapter"])))
+        else:
+            unprinted[(int(r["printed_page"]), key(r["first_port"]))] = r["chapter"]
+    return printed, unprinted, also
+
+
 def main():
     pages = load_pages()
     countries, index_names = read_index(pages)
+    extra, unprinted, also_port = chapter_starts()
+    countries = sorted(set(countries) | set(extra))
     country_keys = {key(n) for _, n in countries}
     starts = defaultdict(list)
     for p, n in countries:
@@ -337,8 +425,11 @@ def main():
                        "section": section, "lines": []}
                 blocks.append(cur)
                 continue
-            if m and key(name) in PART_NAMES | {"europe", "mediterranean sea", "page", "index", "contents"}:
+            if m and key(name) in PART_NAMES | {"europe", "mediterranean sea", "page", "index", "contents"} \
+                    and not any(same(n, name) for n in pending):     # 1875, 1892: AFRICA is a chapter, not a Part
                 continue
+            if m and (printed, key(name)) in unprinted:     # a chapter the book does not print begins here
+                country, section = unprinted.pop((printed, key(name))), ""
             if m and sum(c.isalpha() for c in name) >= 3:
                 hit = [n for n in pending if same(n, name) or clipped(n, name)] or \
                       [n for n in countries_near(countries, printed) if key(n) == key(name)]
@@ -361,8 +452,12 @@ def main():
                     cur = {"kind": "country", "name": name, "page": printed, "country": country,
                            "section": section, "lines": []}
                     blocks.append(cur)
+                    if (printed, key(hit[0])) in also_port:     # Gibraltar: the chapter and its one port
+                        cur = {"kind": "heading", "name": name, "page": printed, "country": country,
+                               "section": section, "lines": []}
+                        blocks.append(cur)
                     continue
-                if EDITION == "1869" and cur and cur["kind"] == "heading" and key(cur["name"]) == key(name) \
+                if ED["early"] and cur and cur["kind"] == "heading" and key(cur["name"]) == key(name) \
                         and printed - cur["page"] <= 1 and len(cur["lines"]) < 8:
                     continue      # the heading printed again after a short note ("DUNKIRK." ... "DUNKIRK.")
                 cur = {"kind": "heading", "name": name, "page": printed, "country": country,
@@ -370,6 +465,11 @@ def main():
                 blocks.append(cur)
             elif cur is not None:
                 cur["lines"].append(line)
+
+    found = {(b["page"], key(b["country"])) for b in blocks if b["kind"] == "country"}
+    stale = [c for c in extra if (c[0], key(c[1])) not in found] + sorted(unprinted.values())
+    if stale:
+        sys.exit(f"curated_urquhart_chapter_starts.tsv: chapters not found where the table puts them: {stale}")
 
     # Pass 2: decide which headings are ports; fold the others (WEIGHTS., SCHEDULE.) into the block before.
     entries = []
@@ -383,7 +483,7 @@ def main():
         idx = [e for e in by_page.get(b["page"], []) + by_page.get(b["page"] - 1, [])
                if any(same(a, b["name"]) for a in e["names"])]
         labels = {label_of(l.strip())[0] for l in body[:12]}
-        if EDITION == "1869" and NOT_COUNTRY.search(b["name"]):
+        if ED["early"] and NOT_COUNTRY.search(b["name"]):
             idx = see = None      # a table (MONEY., WEIGHTS.), not a port
         elif idx or see or (not NOT_A_PORT.search(b["name"]) and (
                 COORD.search(first[:400]) or len({label_of(l.strip())[0] for l in body[:6]} & PORT_LABELS) >= 2)):
@@ -596,7 +696,7 @@ def main():
 
 def trade(attributes, which):
     """The list of imports or of exports printed for a port."""
-    if EDITION == "1910":
+    if not ED["early"]:
         return tidy(next((a["text"] for a in attributes if a["label"] in (which + "s", which)), ""))
     want = re.compile(r"^(?:the )?(?:principal |chief )?%ss?(?: are)?$" % which.lower())
     for a in attributes:
@@ -610,7 +710,7 @@ def trade(attributes, which):
 
 
 def in_limits(continent, lat, lon):
-    """A position inside its continent's rough limits; with no continent (1869), any valid position."""
+    """A position inside its continent's rough limits; with no continent (before 1910), any valid position."""
     if not continent:
         return True
     a, b_, w, x = LIMITS[continent]

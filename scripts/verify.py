@@ -234,28 +234,34 @@ def main():
                   and {(c, p) for c, _, p in w_links} == {(c, p) for c, _, p in t_links}
                   and sum(len(f) for f in w["flows"].values()) == len({(r["origin_key"], r["concept_id"]) for r in frows}))
 
-    l69 = ROOT / "ports" / "urquhart_1869_links.tsv"
-    if l69.exists():   # Urquhart's 1st edition (1869), linked to his 14th (1910) and through it to the gazetteer
+    # Urquhart's 1st (1869), 3rd (1875) and 7th (1892) editions, each linked to his 14th (1910)
+    # and through it to the gazetteer
+    for ed in ("1869", "1875", "1892"):
+        led = ROOT / "ports" / f"urquhart_{ed}_links.tsv"
+        if not led.exists():
+            continue
         import csv
-        with open(l69, encoding="utf-8", newline="") as fh:
+        with open(led, encoding="utf-8", newline="") as fh:
             lrows = list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
-        with open(ROOT / "ports" / "urquhart_1869_ports.jsonl", encoding="utf-8") as fh:
-            p69 = {json.loads(l)["urquhart_id"] for l in fh if l.strip()}
+        with open(ROOT / "ports" / f"urquhart_{ed}_ports.jsonl", encoding="utf-8") as fh:
+            ped = {json.loads(l)["urquhart_id"] for l in fh if l.strip()}
         with open(ROOT / "ports" / "urquhart_1910_ports.jsonl", encoding="utf-8") as fh:
             p10 = {json.loads(l)["urquhart_id"] for l in fh if l.strip()}
         with open(ROOT / "ports" / "port_gazetteer.tsv", encoding="utf-8", newline="") as fh:
             gz = {r["urquhart_1910_id"]: (r["port_id"], r["wikidata_qid"]) for r in csv.DictReader(fh, delimiter="\t") if r["urquhart_1910_id"]}
         linking = {"same_name_in_chapter_countries", "heading_names_several_ports", "same_name_and_colony",
-                   "nearest_of_same_name", "similar_name_in_chapter_countries", "curated"}
+                   "nearest_of_same_name", "similar_name_in_chapter_countries", "same_name_position_disagrees",
+                   "curated"}
         unlinked = {"not_linked", "curated_not_linked"}
-        check(f"Urquhart 1869 ports: every port of the 1869 extraction has a row, and no other port ({len(p69):,})",
-              {r["urquhart1869_id"] for r in lrows} == p69)
-        check(f"Urquhart 1869 ports: every link names a port of the 1910 edition and a basis ({len(lrows):,} rows)",
+        idc = f"urquhart{ed}_id"
+        check(f"Urquhart {ed} ports: every port of the {ed} extraction has a row, and no other port ({len(ped):,})",
+              {r[idc] for r in lrows} == ped)
+        check(f"Urquhart {ed} ports: every link names a port of the 1910 edition and a basis ({len(lrows):,} rows)",
               all((r["link_basis"] in linking and r["urquhart1910_id"] in p10)
                   or (r["link_basis"] in unlinked and not r["urquhart1910_id"]) for r in lrows))
-        check("Urquhart 1869 ports: a link's gazetteer port and Wikidata item are those of its 1910 port",
+        check(f"Urquhart {ed} ports: a link's gazetteer port and Wikidata item are those of its 1910 port",
               all((r["port_id"], r["wikidata_qid"]) == gz.get(r["urquhart1910_id"], ("", "")) for r in lrows))
-        check("Urquhart 1869 ports: every hand-curated row gives its reason",
+        check(f"Urquhart {ed} ports: every hand-curated row gives its reason",
               all(r["curated_rationale"].strip() for r in lrows if r["link_basis"].startswith("curated")))
 
     from verify_entity_pages import verify_pages
