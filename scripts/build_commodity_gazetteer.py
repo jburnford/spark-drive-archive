@@ -1122,8 +1122,109 @@ def main():
                 "related_concepts": [],
                 "status": "ledger_attested_local",
             })
+
+    # 5c. Fertiliser concepts minted from the Tropical Agriculturist pilot (layer2_llm/ta/curated_ta_minted_concepts.tsv).
+    #     htc:led_* where the Ceylon Blue Books' trade ledgers enter the commodity under its own heading (ledger tier);
+    #     htc:jnl_* where only the journal names it (journal-attested tier). Each row carries its group, an optional
+    #     combined heading whose figures include it (oe:narrowerKindOf), a related concept (rdfs:seeAlso) and a
+    #     Wikidata entry found by vector search (exact or close).
+    jnl_concepts = []
+    ta_path = ROOT / "layer2_llm" / "ta" / "curated_ta_minted_concepts.tsv"
+    if ta_path.exists():
+        everything = l1_concepts + doc_concepts + led_concepts
+        taken = {c["concept_id"] for c in everything}
+        known_labels = {v4.norm_key(c["skos_prefLabel"]) for c in everything}
+        domain_mode = {}
+        for g, cnt in Counter((c["ontology"]["group_id"], c["facets"]["ghost_acres_domain"]) for c in l1_concepts).most_common():
+            domain_mode.setdefault(g[0], g[1])
+        with open(ta_path, encoding="utf-8", newline="") as fh:
+            ta_rows = list(csv.DictReader((ln for ln in fh if not ln.startswith("#")), delimiter="\t"))
+        new_ids = {r["concept_id"].strip() for r in ta_rows}
+        exact_seen = set()
+        for i, r in enumerate(ta_rows, 1):
+            cid, lbl, grp = r["concept_id"].strip(), r["pref_label"].strip(), r["group_id"].replace("htc:", "").strip()
+            where = f"curated_ta_minted_concepts.tsv row {i}"
+            m = re.fullmatch(r"htc:(led|jnl)_[a-z0-9_]+", cid)
+            if not m or cid in taken:
+                raise ValueError(f"{where}: {cid!r} is not a new htc:led_ or htc:jnl_ identifier")
+            if grp not in v4.GROUPS or v4.GROUPS[grp][0] != r["group_label"]:
+                raise ValueError(f"{where}: group guard {r['group_label']!r} does not match {r['group_id']}")
+            if v4.norm_key(lbl) in known_labels:
+                raise ValueError(f"{where}: {lbl!r} is already the label of a concept")
+            if not r["rationale"].strip() or not r["attested_in"].strip():
+                raise ValueError(f"{where}: no rationale or attestation")
+            for ref in (r["narrower_kind_of"].strip(), r["see_also"].strip()):
+                if ref and ref not in taken and ref not in new_ids:
+                    raise ValueError(f"{where}: {ref} is not a concept")
+            qid, rel = r["wikidata_qid"].strip(), r["wikidata_relation"].strip()
+            if qid and (not re.fullmatch(r"Q\d+", qid) or rel not in ("exact", "close")):
+                raise ValueError(f"{where}: Wikidata {qid!r} needs a relation of exact or close")
+            if rel == "exact":
+                if qid in exact_seen:
+                    raise ValueError(f"{where}: {qid} is already the exact match of another minted concept")
+                exact_seen.add(qid)
+            taken.add(cid); known_labels.add(v4.norm_key(lbl))
+            tier = "ledger_attested" if m.group(1) == "led" else "journal_attested"
+            sec = v4.GROUPS[grp][1]
+            gd = group_defaults.get(grp, {})
+            series = [s.strip() for s in r["attested_in"].split(";") if s.strip()]
+            lead = ("Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, "
+                    "read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist."
+                    if tier == "ledger_attested" else
+                    "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), "
+                    "read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far.")
+            concept = {
+                "concept_id": cid,
+                "notation": cid.replace("htc:", ""),
+                "rdf_type": ["skos:Concept", "crm:E55_Type"],
+                "attestation_basis": tier,
+                "skos_prefLabel": lbl,
+                "skos_altLabels": [a.strip() for a in r["alt_labels"].split("|") if a.strip()],
+                "skos_definition": None,
+                "skos_scopeNote": (
+                    f"{lead} It has no concept in the hand-transcribed customs vocabulary or the other tiers. "
+                    f"Placed by hand in {v4.GROUPS[grp][0]}; its facets are those shared by that group's customs "
+                    "headings and are not attested for this commodity individually. " + r["rationale"].strip()),
+                "curation": {"action": "minted", "target": "", "rationale": r["rationale"].strip()},
+                "total_rows": 0,
+                "provenance": {"first_attested": None, "last_attested": None, "series": series},
+                "ontology": {
+                    "sector_id": f"htc:{sec}", "sector_label": v4.SECTORS[sec],
+                    "group_id": f"htc:{grp}", "group_label": v4.GROUPS[grp][0], "broader_id": f"htc:{grp}",
+                },
+                "facets": {
+                    "substance_head": lbl,
+                    "processing_state": "unspecified",
+                    "ghost_acres_domain": domain_mode.get(f"htc:{grp}", "unclassified"),
+                    "land_basis": _UNSET["land_basis"],
+                    "harvest_mode": v4.harvest_mode(_UNSET["land_basis"]),
+                    "theodoridis_category": gd.get("theodoridis_category", _UNSET["theodoridis_category"]),
+                    "sitc_code": gd.get("sitc_code", _UNSET["sitc_code"]),
+                    "is_aggregate": False,
+                    "inherited_from_group": [f for f in ("theodoridis_category", "sitc_code") if f in gd],
+                },
+                "source_basis": r["source_basis"].strip(),
+                "wikidata_anchor": {"qid": qid, "relation": rel} if qid else None,
+                "external_lod_anchors": {},
+                "source_taxa": [], "made_of_material": [], "material_concepts": [], "combines_concepts": [],
+                "related_concepts": [],
+                "narrower_kind_of": [r["narrower_kind_of"].strip()] if r["narrower_kind_of"].strip() else [],
+                "see_also": [r["see_also"].strip()] if r["see_also"].strip() else [],
+                "status": f"{tier}_wikidata_{rel}" if qid else f"{tier}_local",
+            }
+            (led_concepts if tier == "ledger_attested" else jnl_concepts).append(concept)
+        # A combined heading lists the minted concepts whose figures it includes.
+        by_id = {c["concept_id"]: c for c in led_concepts + jnl_concepts}
+        for c in led_concepts + jnl_concepts:
+            for target in c.get("narrower_kind_of", []):
+                if target not in by_id:
+                    raise ValueError(f"{c['concept_id']}: narrower_kind_of {target} must be a ledger- or journal-attested concept")
+                by_id[target].setdefault("has_narrower_kinds", []).append(c["concept_id"])
     with open(GROUND / "ledger_attested_concepts.jsonl", "w", encoding="utf-8") as fh:
         for r in led_concepts:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    with open(GROUND / "journal_attested_concepts.jsonl", "w", encoding="utf-8") as fh:
+        for r in jnl_concepts:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     # 6. Export Flat Text-Mining Gazetteer (Layer-1 Customs Core + Document-Attested Tier)
@@ -1191,13 +1292,14 @@ def main():
         for t in taxa:
             emit_gaz(cid, pref, t, "latin_binomial", "document_attested", grp_id, sec_id, sub_id, roles, wd_q, taxa, srcs)
 
-    for c in led_concepts:
-        cid, pref = c["concept_id"], c["skos_prefLabel"]
+    for c in led_concepts + jnl_concepts:
+        cid, pref, tier = c["concept_id"], c["skos_prefLabel"], c["attestation_basis"]
         grp_id, sec_id = c["ontology"]["group_id"], c["ontology"]["sector_id"]
         srcs = c["provenance"]["series"]
-        emit_gaz(cid, pref, pref, "prefLabel", "ledger_attested", grp_id, sec_id, "", [], "", [], srcs)
+        wd_q = (c.get("wikidata_anchor") or {}).get("qid", "")
+        emit_gaz(cid, pref, pref, "prefLabel", tier, grp_id, sec_id, "", [], wd_q, [], srcs)
         for al in c["skos_altLabels"]:
-            emit_gaz(cid, pref, al, "altLabel", "ledger_attested", grp_id, sec_id, "", [], "", [], srcs)
+            emit_gaz(cid, pref, al, "altLabel", tier, grp_id, sec_id, "", [], wd_q, [], srcs)
 
     # Curated forms: every row must still apply, so a stale row stops the build instead of passing silently.
     built_surface = set(seen_surface)   # forms that came from the vocabulary itself, before any curated add
@@ -1253,6 +1355,7 @@ def main():
     base_jld["@graph"].extend([
         {"@id": "oe:subsumedInCustomsHeading", "@type": "owl:ObjectProperty", "rdfs:label": {"@value": "customs catch-all heading under which this minor commodity was typically subsumed", "@language": "en"}, "rdfs:domain": {"@id": "skos:Concept"}, "rdfs:range": {"@id": "skos:Concept"}, "owl:inverseOf": {"@id": "oe:subsumesDocumentConcept"}},
         {"@id": "oe:subsumesDocumentConcept", "@type": "owl:ObjectProperty", "rdfs:label": {"@value": "document-attested minor commodity subsumed inside this unenumerated customs heading", "@language": "en"}, "rdfs:domain": {"@id": "skos:Concept"}, "rdfs:range": {"@id": "skos:Concept"}, "owl:inverseOf": {"@id": "oe:subsumedInCustomsHeading"}},
+        {"@id": "oe:fertilitySource", "@type": "owl:DatatypeProperty", "rdfs:label": {"@value": "where a fertiliser's plant food came from in the period (mined, deposit, industrial, manufactured, synthetic, animal, oilseed, plant, farm, mineral)", "@language": "en"}, "rdfs:domain": {"@id": "skos:Concept"}, "rdfs:range": {"@id": "xsd:string"}},
     ])
 
     existing_jld_ids = {n["@id"] for n in base_jld["@graph"]}
@@ -1302,7 +1405,7 @@ def main():
 
         base_jld["@graph"].append(node)
 
-    for c in led_concepts:
+    for c in led_concepts + jnl_concepts:
         f = c["facets"]
         node = {
             "@id": c["concept_id"], "@type": ["skos:Concept", "crm:E55_Type"],
@@ -1311,7 +1414,7 @@ def main():
             "skos:notation": c["notation"],
             "skos:prefLabel": {"@value": c["skos_prefLabel"], "@language": "en"},
             "skos:broader": {"@id": c["ontology"]["broader_id"]},
-            "oe:attestationBasis": "ledger_attested",
+            "oe:attestationBasis": c["attestation_basis"],
             "oe:groundingStatus": c["status"],
             "oe:ghostAcresDomain": f["ghost_acres_domain"],
             "oe:landBasis": f["land_basis"],
@@ -1321,6 +1424,18 @@ def main():
         }
         if c["skos_altLabels"]:
             node["skos:altLabel"] = [{"@value": x, "@language": "en"} for x in c["skos_altLabels"]]
+        a = c.get("wikidata_anchor") or {}
+        if a.get("qid"):
+            prop = "skos:exactMatch" if a["relation"] == "exact" else "skos:closeMatch"
+            node[prop] = [{"@id": f"http://www.wikidata.org/entity/{a['qid']}"}]
+        if c.get("narrower_kind_of"):
+            node["oe:narrowerKindOf"] = [{"@id": t} for t in c["narrower_kind_of"]]
+        if c.get("has_narrower_kinds"):
+            node["oe:hasNarrowerKind"] = [{"@id": t} for t in c["has_narrower_kinds"]]
+        if c.get("see_also"):
+            node["rdfs:seeAlso"] = [{"@id": t} for t in c["see_also"]]
+        if c.get("source_basis"):
+            node["oe:fertilitySource"] = c["source_basis"]
         base_jld["@graph"].append(node)
 
     for tq, (tname, col_id) in sorted(extra_taxa.items()):
@@ -1350,8 +1465,9 @@ def main():
         "## Coverage Summary",
         f"- **Layer-1 Customs-Enumerated Core (`htc:0001`–`htc:2066`):** **{len(l1_concepts):,}** concepts (enriched with {sum(len(v) for v in l1_extra_alts.values()):,} additional vernacular `altLabel`s from Danika's Drugs Project & 1866 Customs List)",
         f"- **Document-Attested Non-Enumerated Tier (`htc:doc_*`):** **{len(doc_concepts):,}** concepts ({dan_doc:,} from Danika's Drugs / 1866 Customs List + {len(doc_concepts) - dan_doc:,} from the 6 commercial dictionaries; **{wd_doc:,}** grounded to verified Wikidata QIDs; **{tx_doc:,}** with verified CoL/Wikidata Linnaean taxa)",
-        f"- **Ledger-Attested Tier (`htc:led_*`):** **{len(led_concepts):,}** concepts for commodities entered under their own heading in the CUST 4 import ledgers (Layer 2) and named by neither tier above (`layer2_llm/cust4/curated_cust4_minted_concepts.tsv`)",
-        f"- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **{len(l1_concepts) + len(doc_concepts) + len(led_concepts):,}** concepts across the three tiers",
+        f"- **Ledger-Attested Tier (`htc:led_*`):** **{len(led_concepts):,}** concepts for commodities entered under their own heading in the CUST 4 import ledgers or the Ceylon Blue Books' trade ledgers (Layer 2) and named by neither tier above (`layer2_llm/cust4/curated_cust4_minted_concepts.tsv`, `layer2_llm/ta/curated_ta_minted_concepts.tsv`)",
+        f"- **Journal-Attested Tier (`htc:jnl_*`):** **{len(jnl_concepts):,}** fertilisers named in *The Tropical Agriculturist* and entered under no heading of their own in the trade ledgers read so far (`layer2_llm/ta/curated_ta_minted_concepts.tsv`, which also mints the ledger-attested fertilisers of the Ceylon Blue Books)",
+        f"- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **{len(l1_concepts) + len(doc_concepts) + len(led_concepts) + len(jnl_concepts):,}** concepts across the four tiers",
         f"- **Total Text-Mining Surface Forms (`commodity_gazetteer.tsv`):** **{len(gaz_rows):,}** form-concept pairs over **{len({g['surface_norm'] for g in gaz_rows}):,}** distinct normalised strings (`prefLabel` + `altLabel` + Latin binomials + curated `text_form` and `source_plant` forms; **{sum(1 for g in gaz_rows if g['ambiguous_alone']):,}** flagged `ambiguous_alone`). A hit is a retrieval candidate, not a classified shipment.",
         "",
         "## Document-Attested Concepts by Subsumed Customs Catch-All",

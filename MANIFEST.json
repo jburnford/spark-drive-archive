@@ -46,12 +46,12 @@
     "curated_ta_bluebook_articles.tsv": 69,
     "curated_ta_fertiliser_forms.tsv": 200,
     "curated_ta_green_manures.tsv": 35,
-    "curated_ta_proposed_concepts.tsv": 18
+    "curated_ta_minted_concepts.tsv": 18
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
-    "sha256": "9d823677ed95a211a58751e805567329904f84ed41091c15a94bcd3711fa68fe",
-    "count": 3855,
+    "sha256": "8f0affec627d198c55b586871dfb55b2590a36c1f576b5f27b782a9e61684848",
+    "count": 3874,
     "crosswalk": "docs/identifier-crosswalk.tsv"
   },
   "superseded": [
@@ -87,20 +87,20 @@
       "bytes": 3557815
     },
     "human_trade/layer1_human/grounding/commodities_skos_extended.jsonld": {
-      "sha256": "fb33c8b084f97dec658bfee1f5e99682d32d10a284aae669ec6dbb98af099df4",
-      "bytes": 5349756
+      "sha256": "08d9976a581622f26c095262317fb523bdaa5d98e923a34b3275c82f7b803371",
+      "bytes": 5385614
     },
     "human_trade/layer1_human/grounding/commodities_skos_extended.ttl": {
-      "sha256": "a4d04cb5d5f9797535f2ed6f33a0d74f141d82b633c5068a6c2488c9d4aa8e25",
-      "bytes": 4409210
+      "sha256": "fcc7226938d1ca885a08bc38da061136f58de2ecdbc8c8ccc48aa6cc55ee8c9a",
+      "bytes": 4436017
     },
     "human_trade/layer1_human/grounding/commodity_gazetteer.jsonl": {
-      "sha256": "8fb45d58003b9e626f875668c4816ee75368692d6d054f954e8af0505e1621ba",
-      "bytes": 1939207
+      "sha256": "0db4840bd8fc4ff19fc1483f09fd934055acb08a1e35bebf417b058246911993",
+      "bytes": 1964550
     },
     "human_trade/layer1_human/grounding/commodity_gazetteer.tsv": {
-      "sha256": "61fe1acd912823e8113c0a31b214251633fb5fad423ecf42f2ea5999ae1eafb1",
-      "bytes": 836856
+      "sha256": "eac33225777ea1d53eb3decd19cb4d2df94c6bfb61cc12a9fd9f2f9773bf13c9",
+      "bytes": 848448
     },
     "human_trade/layer1_human/grounding/commodity_rejections.tsv": {
       "sha256": "d2bf1ead2cdd76a6dc720fd891ba0c54c2c0d589fb6f6846a678d650d810faf6",
@@ -166,13 +166,17 @@
       "sha256": "d2f8a731d761b21b59a61ec608231f0fa01136a2598c9a204d071e341f7f9efd",
       "bytes": 71480
     },
+    "human_trade/layer1_human/grounding/journal_attested_concepts.jsonl": {
+      "sha256": "e8ac5b07dd487dac413ce2edffcd277463bfa88c433c3ac4091cf6574317dc7a",
+      "bytes": 8268
+    },
     "human_trade/layer1_human/grounding/ledger_attested_concepts.jsonl": {
-      "sha256": "b53b088bac2b2c1b0bae2dd77b886a7ec45b1ac403af997f720ade43c577b9d6",
-      "bytes": 312351
+      "sha256": "a7bc2146f87216838a0eb60731d6da0c8b3b8eb0730a4bd210bc603a3ba46b70",
+      "bytes": 343999
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "5031ca34d6bf18beab9a4cbac42199188ce41975fe687f2760fcb16287415599",
-      "bytes": 4349105
+      "sha256": "f7e1c139a7f8c97d2c04dd70422a6ff4b7fb68d30cad8e2f347a24d3a1e097ac",
+      "bytes": 4378171
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
       "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
@@ -215,15 +219,15 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "5031ca34d6bf18beab9a4cbac42199188ce41975fe687f2760fcb16287415599",
-      "bytes": 4349105
+      "sha256": "f7e1c139a7f8c97d2c04dd70422a6ff4b7fb68d30cad8e2f347a24d3a1e097ac",
+      "bytes": 4378171
     },
     "docs/data/open-empire.ttl.gz": {
-      "sha256": "d5fb5aadee2cd95a773a2a51d95668ec5a1c81ad272378046a0ff41c03558d64",
-      "bytes": 499586
+      "sha256": "c716d551b12cac7069219d68aaa3d8dc2c3dbc49e6c584baa0e78992f278819f",
+      "bytes": 502518
     },
     "docs/void.ttl": {
-      "sha256": "1e446990fffc2d69e6ab2c808eb3e266d849606f753b590d48ccc1e65009d9a4",
+      "sha256": "382be0ae0bd9d92c4021bbb67049bf7a371a6cbf9344b896f0a3ce1b2e9f5e98",
       "bytes": 559
     },
     "docs/.nojekyll": {
@@ -475,36 +479,36 @@
       "bytes": 113822
     },
     "layer2_llm/ta/README.md": {
-      "sha256": "514467930632fb05612d872fd108d54b019db20025fff3bd9169273b5aea9bee",
-      "bytes": 6571
+      "sha256": "bf86efb6db74cbda9fd24070eef4163aa9e475268123a3ddd6bfd9323dce4b3c",
+      "bytes": 7740
     },
     "layer2_llm/ta/TA_FERTILISER_REPORT.md": {
-      "sha256": "957e1bf75f2ae6fd8b946cf519d9c5a50cf219883a16f24ed6679c0488f20580",
-      "bytes": 7189
+      "sha256": "997ae2ba85166dedfa478d371d17e6772ca5029927dfbbb1740377acb7a85017",
+      "bytes": 7547
     },
     "layer2_llm/ta/bluebook_fertiliser_imports.tsv": {
-      "sha256": "2ec17c3ad98a82bf381ff6f610b70dd7e7e16b1d75850e8cf7f1f1b34436dabc",
-      "bytes": 191363
+      "sha256": "46af429b96b21791fc88b794f36a95facfa23e4e873cbafa46328fdc0f9b227a",
+      "bytes": 195553
     },
     "layer2_llm/ta/curated_ta_bluebook_articles.tsv": {
-      "sha256": "5355c12f1aae38e38ae660e064cde37872e241993a00fac7a5f02e9efc2cdac5",
-      "bytes": 3386
+      "sha256": "b70d9b18457ae4c224600bf9ec8ce99e76983b2d55b0b8184cd2479e5622586e",
+      "bytes": 3606
     },
     "layer2_llm/ta/curated_ta_fertiliser_forms.tsv": {
-      "sha256": "1215abcebaafb738e49a09dc8b7179c8b6e8501ddfa780d8a31cc2911ba6510c",
-      "bytes": 13103
+      "sha256": "63478fbdb7ca8f8334d4598258db69a1b73d435153e6c98c2d8338d99e6696ee",
+      "bytes": 13462
     },
     "layer2_llm/ta/curated_ta_green_manures.tsv": {
       "sha256": "3372de6f975bd456a59b7628632b91aeb368918a9d5881d048e82940c41ba2fd",
       "bytes": 1808
     },
-    "layer2_llm/ta/curated_ta_proposed_concepts.tsv": {
-      "sha256": "b20e9a1ee59ceb5a8c21d4ab1df92a954c5c19f56ce73e0a865484e2ee1cf93a",
-      "bytes": 6133
+    "layer2_llm/ta/curated_ta_minted_concepts.tsv": {
+      "sha256": "080812672cfa4c77e2f69cc29350d9f3496ca34bca484c4e2c2a1a914ea1faed",
+      "bytes": 7679
     },
     "layer2_llm/ta/ta_bluebook_fertiliser_join.tsv": {
-      "sha256": "18afdbfc6749d12f24bb60645cfc1ac979dd1aad6b25ae4f4227783713bcacc1",
-      "bytes": 35699
+      "sha256": "0a4468c3430beed8d4c1423e9074d11ab685acec9ef7d30ebe4501531147ca3c",
+      "bytes": 37239
     },
     "layer2_llm/ta/ta_fertiliser_class_years.tsv": {
       "sha256": "4f3f0bc2855fd79690357114c721e2fb75ccb886fb85002deda247eb24fcbe85",
@@ -515,12 +519,16 @@
       "bytes": 16140
     },
     "layer2_llm/ta/ta_fertiliser_terms.tsv": {
-      "sha256": "67e12e1bc4da5edee9bc96e34fd4d325ad30920d8fdc5585c626fb8bfa87aaa6",
-      "bytes": 78255
+      "sha256": "b2bc7a42952b885e38fd0f8e3dd10167a3534ab47ae227b1f2d2687ccdf5f54c",
+      "bytes": 78580
     },
     "layer2_llm/ta/ta_fertiliser_years.tsv": {
-      "sha256": "0d40f81134f32899ad8ecf43c4da82ac19dd99417506d174ef68533922b53840",
-      "bytes": 200689
+      "sha256": "d5c5c9527b3c40d402782c51c73b6b002d70dfead886ac3d0852056f7fdb2316",
+      "bytes": 203884
+    },
+    "layer2_llm/ta/wikidata_item_drafts.md": {
+      "sha256": "f7322cb1c74bef9d7102151057c2497221d67cf13da578cd4edf0e42b45512e5",
+      "bytes": 9085
     },
     "ports/PORT_GAZETTEER_REPORT.md": {
       "sha256": "923adf530d7d5575de69946b2c8159f5c670624f4ce7a47b7eaeed3796ac143a",

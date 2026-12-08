@@ -16,5 +16,6 @@
     <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
     <ontology/groundingStatus/#resource> "ledger_attested_local" ;
     <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/hasNarrowerKind/#resource> <id/led/led_muriate_of_potash/#concept>, <id/led/led_sulphate_of_potash/#concept> ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
