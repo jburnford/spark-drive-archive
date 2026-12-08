@@ -34,29 +34,29 @@ Articles read: 53,053 (1881–1945).
 
 | Concept | Label | Articles |
 |---|---|---:|
-| `ta:superphosphate` | Superphosphate | 435 |
+| `htc:led_superphosphate` | Superphosphate | 435 |
 | `htc:doc_sulphate_of_ammonia` | Sulphate of Ammonia | 423 |
 | `htc:1158` | Nitrate of Soda | 344 |
 | `htc:0189` | Bones for manure | 335 |
-| `ta:sulphate_of_potash` | Sulphate of potash | 247 |
-| `ta:basic_slag` | Basic slag | 229 |
-| `ta:castor_cake` | Castor cake | 205 |
-| `ta:kainit` | Kainit | 190 |
+| `htc:led_sulphate_of_potash` | Sulphate of potash | 247 |
+| `htc:led_basic_slag` | Basic slag | 229 |
+| `htc:led_castor_cake` | Castor cake | 205 |
+| `htc:led_kainit` | Kainit | 190 |
 | `htc:0271` | Guano | 167 |
-| `ta:calcium_cyanamide` | Calcium cyanamide | 135 |
-| `ta:muriate_of_potash` | Muriate of potash | 130 |
-| `ta:fish_manure` | Fish manure | 128 |
-| `ta:dried_blood` | Dried blood | 96 |
-| `ta:potash_salts` | Potash salts (manure) | 88 |
+| `htc:led_calcium_cyanamide` | Calcium cyanamide | 135 |
+| `htc:led_muriate_of_potash` | Muriate of potash | 130 |
+| `htc:led_fish_manure` | Fish manure | 128 |
+| `htc:led_dried_blood` | Dried blood | 96 |
+| `htc:led_potash_salts` | Potash salts (manure) | 88 |
 | `htc:0328` | Saltpetre | 77 |
-| `ta:groundnut_cake` | Groundnut cake | 69 |
+| `htc:led_groundnut_cake` | Groundnut cake | 69 |
 | `htc:0741` | Oil Seed Cake Cotton Seed | 55 |
 | `htc:0542` | Phosphate of Lime and Rock | 55 |
-| `ta:ammonium_phosphate` | Ammonium phosphate | 54 |
-| `ta:coconut_poonac` | Coconut poonac | 53 |
+| `htc:jnl_ammonium_phosphate` | Ammonium phosphate | 54 |
+| `htc:led_coconut_poonac` | Coconut poonac | 53 |
 | `htc:0166` | Oil Cake | 41 |
-| `ta:nitrate_of_lime` | Nitrate of lime | 39 |
-| `ta:animal_meal` | Animal meal | 33 |
+| `htc:jnl_nitrate_of_lime` | Nitrate of lime | 39 |
+| `htc:jnl_animal_meal` | Animal meal | 33 |
 | `htc:0509` | Phosphates | 29 |
 
 ## Most-named green-manure plants
@@ -92,31 +92,31 @@ Value of imports (rupees) by concept and the leading country of origin, summed o
 
 | Concept | Label | Years | Imports (Rs) | Leading origin | Share |
 |---|---|---:|---:|---|---:|
-| `ta:gingelly_poonac` | Gingelly poonac | 20 | 41,108,367 | british india | 100% |
-| `ta:groundnut_cake` | Groundnut cake | 21 | 39,908,421 | british india | 98% |
-| `ta:fish_manure` | Fish manure | 18 | 21,386,835 | british india | 82% |
+| `htc:led_gingelly_poonac` | Gingelly poonac | 20 | 41,108,367 | british india | 100% |
+| `htc:led_groundnut_cake` | Groundnut cake | 21 | 39,908,421 | british india | 98% |
+| `htc:led_fish_manure` | Fish manure | 18 | 21,386,835 | british india | 82% |
 | `htc:0189` | Bones for manure | 19 | 19,798,070 | british india | 95% |
 | `htc:doc_sulphate_of_ammonia` | Sulphate of Ammonia | 21 | 14,148,659 | united kingdom | 72% |
 | `htc:0328` | Saltpetre | 20 | 10,481,424 | british india | 97% |
-| `ta:dried_blood` | Dried blood | 19 | 9,210,564 | united kingdom | 44% |
-| `ta:castor_cake` | Castor cake | 19 | 8,862,109 | british india | 89% |
+| `htc:led_dried_blood` | Dried blood | 19 | 9,210,564 | united kingdom | 44% |
+| `htc:led_castor_cake` | Castor cake | 19 | 8,862,109 | british india | 89% |
 | `htc:1158` | Nitrate of Soda | 21 | 6,815,936 | chile | 31% |
 | `htc:0854` | Fertilizers | 8 | 6,777,831 | british india | 51% |
-| `ta:muriate_of_potash` | Muriate of potash | 20 | 6,390,525 | germany | 63% |
+| `htc:led_muriate_of_potash` | Muriate of potash | 20 | 6,390,525 | germany | 63% |
 | `htc:0448` | Manure Unenumerated | 13 | 5,628,884 | british india | 29% |
-| `ta:sulphate_of_potash` | Sulphate of potash | 22 | 5,601,235 | germany | 75% |
+| `htc:led_sulphate_of_potash` | Sulphate of potash | 22 | 5,601,235 | germany | 75% |
 | `htc:0271` | Guano | 15 | 5,499,802 | british india | 90% |
-| `ta:superphosphate` | Superphosphate | 21 | 5,272,240 | belgium | 42% |
-| `ta:basic_slag` | Basic slag | 19 | 4,395,541 | united kingdom | 35% |
-| `ta:calcium_cyanamide` | Calcium cyanamide | 7 | 1,931,902 | Czecho Slovakia | 20% |
+| `htc:led_superphosphate` | Superphosphate | 21 | 5,272,240 | belgium | 42% |
+| `htc:led_basic_slag` | Basic slag | 19 | 4,395,541 | united kingdom | 35% |
+| `htc:led_calcium_cyanamide` | Calcium cyanamide | 7 | 1,931,902 | Czecho Slovakia | 20% |
 | `htc:1091` | Oil Seed Cake Rapeseed | 20 | 1,146,296 | british india | 84% |
-| `ta:kainit` | Kainit | 20 | 1,090,540 | germany | 69% |
-| `ta:potash_salts` | Potash salts (manure) | 8 | 428,563 | germany | 80% |
-| `ta:agricultural_lime` | Lime (soil dressing) | 6 | 396,879 | british india | 100% |
+| `htc:led_kainit` | Kainit | 20 | 1,090,540 | germany | 69% |
+| `htc:led_potash_salts` | Potash salts (manure) | 8 | 428,563 | germany | 80% |
+| `htc:led_agricultural_lime` | Lime (soil dressing) | 6 | 396,879 | british india | 100% |
 | `htc:0166` | Oil Cake | 7 | 324,013 | british india | 100% |
 | `htc:0447` | Oil Seed Cake Linseed | 8 | 21,660 | british india | 100% |
 | `htc:1026` | Oil Seed Cake Unenumerated | 2 | 3,433 | british india | 100% |
-| `ta:coconut_poonac` | Coconut poonac | 4 | 1,235 | straits settlements | 81% |
+| `htc:led_coconut_poonac` | Coconut poonac | 4 | 1,235 | straits settlements | 81% |
 
 Entered under a fertiliser or manure heading: Rs 175,496,269; under an oil-cake heading: Rs 41,134,695. 10 concept-years printed in two disagreeing tables of one volume (1908, 1916, 1921) are flagged `two_tables` in the join and left out of these totals.
 
@@ -126,18 +126,18 @@ Entered under a fertiliser or manure heading: Rs 175,496,269; under an oil-cake 
 
 ## The journal's attention beside Ceylon's spending, 1907–1928
 
-Share of the journal's article mentions of bought fertilisers, and share of the value of Ceylon's imports of fertilisers and oil cakes, by where the fertility came from. A concept's source is that of its wordings in `curated_ta_fertiliser_forms.tsv`; imports with no such concept (Fertilizers, other; Manure, other) are `general`. Oil cakes include those the Blue Books enter as cattle food.
+Share of the journal's article mentions of bought fertilisers, and share of the value of what Ceylon imported under a manure or fertiliser heading, by where the fertility came from. A concept's source is that of its wordings in `curated_ta_fertiliser_forms.tsv`; imports with no such concept (Fertilizers, other; Manure, other) are `general`. Cakes the Blue Books enter under oil seed cake, mostly a cattle food (gingelly, linseed), are left out: Rs 41,134,695. Castor and groundnut cake, which the Blue Books enter as manure, are in.
 
 | Source | Journal mentions | Share | Imports (Rs) | Share | of which from South Asia |
 |---|---:|---:|---:|---:|---:|
-| oilseed | 198 | 11% | 91,375,534 | 42% | 99% |
-| animal | 293 | 16% | 50,395,469 | 23% | 78% |
-| mined | 578 | 32% | 30,808,223 | 14% | 36% |
-| industrial | 361 | 20% | 18,544,200 | 9% | 12% |
-| general | 0 | 0% | 12,803,594 | 6% | 44% |
+| animal | 293 | 16% | 50,395,469 | 29% | 78% |
+| oilseed | 198 | 11% | 50,240,839 | 29% | 98% |
+| mined | 578 | 32% | 30,808,223 | 18% | 36% |
+| industrial | 361 | 20% | 18,544,200 | 11% | 12% |
+| general | 0 | 0% | 12,803,594 | 7% | 44% |
 | deposit | 31 | 2% | 5,499,802 | 3% | 90% |
-| manufactured | 220 | 12% | 5,272,240 | 2% | 0% |
+| manufactured | 220 | 12% | 5,272,240 | 3% | 0% |
 | synthetic | 149 | 8% | 1,931,902 | 1% | 0% |
 | farm | 2 | 0% | 0 | 0% | 0% |
 
-South Asia = British India, India outside British rule, Burma, the Maldives, as the Blue Books print them.
+Mentions: an article naming two concepts of one source counts twice. South Asia = British India, India outside British rule, Burma, the Maldives, as the Blue Books print them.

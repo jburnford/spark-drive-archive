@@ -1,0 +1,22 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<id/led/led_coconut_poonac/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
+    rdfs:label "Coconut poonac"@en ;
+    rdfs:seeAlso <id/01/0166/#concept> ;
+    skos:altLabel "coconut cake"@en, "copra cake"@en ;
+    skos:broader <id/grp/grp_fodder_oilcakes/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_coconut_poonac" ;
+    skos:prefLabel "Coconut poonac"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Hay, Straw, Bran & Oilseed Cakes; its facets are those shared by that group's customs headings and are not attested for this commodity individually. The cake left by Ceylon's own coconut-oil mills: a Ceylon export, and a manure and cattle food at home. No Wikidata item; drafted for creation (broader: press cake, Q513720)."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "oilseed" ;
+    <ontology/ghostAcresDomain/#resource> "fodder_feed" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_08_Animal_Feeding_Stuff" .

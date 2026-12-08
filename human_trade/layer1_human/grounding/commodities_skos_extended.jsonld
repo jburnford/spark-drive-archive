@@ -126353,6 +126353,20 @@
       }
     },
     {
+      "@id": "oe:fertilitySource/#resource",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": {
+        "@value": "where a fertiliser's plant food came from in the period (mined, deposit, industrial, manufactured, synthetic, animal, oilseed, plant, farm, mineral)",
+        "@language": "en"
+      },
+      "rdfs:domain": {
+        "@id": "skos:Concept"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
       "@id": "htc:doc/doc_abaca/#concept",
       "@type": [
         "skos:Concept",
@@ -150023,6 +150037,14 @@
           "@value": "Prussiate of Pot Ash",
           "@language": "en"
         }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:led/led_sulphate_of_potash/#concept"
+        },
+        {
+          "@id": "htc:led/led_muriate_of_potash/#concept"
+        }
       ]
     },
     {
@@ -151090,6 +151112,878 @@
           "@language": "en"
         }
       ]
+    },
+    {
+      "@id": "htc:led/led_superphosphate/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Superphosphate",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_superphosphate",
+      "skos:prefLabel": {
+        "@value": "Superphosphate",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_exact",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Named in 295 articles of the journal from 1881, and imported into Ceylon under its own heading from 1907. The customs vocabulary has only Phosphates (htc:0509), which takes in rock phosphate.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "superphosphate of lime",
+          "@language": "en"
+        },
+        {
+          "@value": "acid phosphate",
+          "@language": "en"
+        }
+      ],
+      "skos:exactMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q899094"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "htc:05/0509/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "manufactured"
+    },
+    {
+      "@id": "htc:led/led_basic_slag/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Basic slag",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_basic_slag",
+      "skos:prefLabel": {
+        "@value": "Basic slag",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_exact",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. By-product of basic steelmaking from 1879; in 200 articles from 1889.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "Thomas phosphate",
+          "@language": "en"
+        },
+        {
+          "@value": "Thomas slag",
+          "@language": "en"
+        },
+        {
+          "@value": "Thomas phosphate powder",
+          "@language": "en"
+        }
+      ],
+      "skos:exactMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q614655"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "htc:05/0509/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "industrial"
+    },
+    {
+      "@id": "htc:led/led_kainit/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Kainit",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_kainit",
+      "skos:prefLabel": {
+        "@value": "Kainit",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_close",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. A Stassfurt potash salt sold as mined. Wikidata has the mineral, not the fertiliser, hence close.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "kainite",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q421078"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "htc:led/led_potash_salts/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "mined"
+    },
+    {
+      "@id": "htc:led/led_sulphate_of_potash/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Sulphate of potash",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_sulphate_of_potash",
+      "skos:prefLabel": {
+        "@value": "Sulphate of potash",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_close",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. The CUST 4 ledgers enter it with muriate and prussiate under one heading (htc:led_muriate_prussiate_and_sulphate_of_potash); the journal and the Ceylon Blue Books keep it apart.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "potassium sulphate",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q193054"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:led/led_muriate_prussiate_and_sulphate_of_potash/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "mined"
+    },
+    {
+      "@id": "htc:led/led_muriate_of_potash/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Muriate of potash",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_muriate_of_potash",
+      "skos:prefLabel": {
+        "@value": "Muriate of potash",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_close",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. As sulphate of potash. Wikidata has the compound, hence close.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "potassium chloride",
+          "@language": "en"
+        },
+        {
+          "@value": "chloride of potash",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q184630"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:led/led_muriate_prussiate_and_sulphate_of_potash/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "mined"
+    },
+    {
+      "@id": "htc:led/led_potash_salts/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Potash salts (manure)",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_potash_salts",
+      "skos:prefLabel": {
+        "@value": "Potash salts (manure)",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_close",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Potash as a manure after about 1870 means the mined Stassfurt (later Alsace) salts, not the wood-ash pot ashes of htc:0063, a forest product. Wikidata's potash (Q10564271) describes these mined salts, but it is the exact match of htc:0063, so it is linked here as close.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "potash salts",
+          "@language": "en"
+        },
+        {
+          "@value": "sylvinite",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q10564271"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "htc:00/0063/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "mined"
+    },
+    {
+      "@id": "htc:led/led_calcium_cyanamide/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Calcium cyanamide",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_calcium_cyanamide",
+      "skos:prefLabel": {
+        "@value": "Calcium cyanamide",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_exact",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Made in the electric furnace from 1905; in 69 articles from 1908.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "nitrolim",
+          "@language": "en"
+        },
+        {
+          "@value": "nitrolime",
+          "@language": "en"
+        }
+      ],
+      "skos:exactMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q367994"
+        }
+      ],
+      "oe:fertilitySource/#resource": "synthetic"
+    },
+    {
+      "@id": "htc:led/led_dried_blood/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Dried blood",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_dried_blood",
+      "skos:prefLabel": {
+        "@value": "Dried blood",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_exact",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Slaughterhouse blood dried for manure.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "blood meal",
+          "@language": "en"
+        }
+      ],
+      "skos:exactMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q886705"
+        }
+      ],
+      "oe:fertilitySource/#resource": "animal"
+    },
+    {
+      "@id": "htc:led/led_fish_manure/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Fish manure",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_fish_manure",
+      "skos:prefLabel": {
+        "@value": "Fish manure",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_close",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Fish refuse dried and ground. Fish guano is a fish product, not a bird-guano deposit (htc:0271). Wikidata has fish meal, mostly as a feed, hence close.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "fish guano",
+          "@language": "en"
+        },
+        {
+          "@value": "crushed fish",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q1413095"
+        }
+      ],
+      "oe:fertilitySource/#resource": "animal"
+    },
+    {
+      "@id": "htc:led/led_castor_cake/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Castor cake",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_castor_cake",
+      "skos:prefLabel": {
+        "@value": "Castor cake",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_local",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Cake left after pressing castor seed, chiefly from India. Poisonous to stock, so sold only as manure: the Ceylon Blue Books enter it under Fertilizers, not under oil seed cake. No Wikidata item (vector search 2026-12-08); drafted for creation. Broader Wikidata concept: press cake (Q513720).",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "castor poonac",
+          "@language": "en"
+        },
+        {
+          "@value": "castor seed poonac",
+          "@language": "en"
+        },
+        {
+          "@value": "castor oil cake",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "htc:01/0166/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "oilseed"
+    },
+    {
+      "@id": "htc:led/led_groundnut_cake/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Groundnut cake",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_groundnut_cake",
+      "skos:prefLabel": {
+        "@value": "Groundnut cake",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fodder_oilcakes/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_local",
+      "oe:ghostAcresDomain/#resource": "fodder_feed",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_08_Animal_Feeding_Stuff",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Hay, Straw, Bran & Oilseed Cakes; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Groundnut cake from India, entered by Ceylon as a manure. No Wikidata item; drafted for creation (broader: press cake, Q513720).",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "ground nut cake",
+          "@language": "en"
+        },
+        {
+          "@value": "groundnut poonac",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "htc:01/0166/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "oilseed"
+    },
+    {
+      "@id": "htc:led/led_coconut_poonac/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Coconut poonac",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_coconut_poonac",
+      "skos:prefLabel": {
+        "@value": "Coconut poonac",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fodder_oilcakes/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_local",
+      "oe:ghostAcresDomain/#resource": "fodder_feed",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_08_Animal_Feeding_Stuff",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Hay, Straw, Bran & Oilseed Cakes; its facets are those shared by that group's customs headings and are not attested for this commodity individually. The cake left by Ceylon's own coconut-oil mills: a Ceylon export, and a manure and cattle food at home. No Wikidata item; drafted for creation (broader: press cake, Q513720).",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "coconut cake",
+          "@language": "en"
+        },
+        {
+          "@value": "copra cake",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "htc:01/0166/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "oilseed"
+    },
+    {
+      "@id": "htc:led/led_gingelly_poonac/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Gingelly poonac",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_gingelly_poonac",
+      "skos:prefLabel": {
+        "@value": "Gingelly poonac",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fodder_oilcakes/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_local",
+      "oe:ghostAcresDomain/#resource": "fodder_feed",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_08_Animal_Feeding_Stuff",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Hay, Straw, Bran & Oilseed Cakes; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Sesame cake from India; in the journal almost only a cattle food. The Ceylon Blue Books enter it under oil seed cake, not under Fertilizers. No Wikidata item; drafted for creation (broader: press cake, Q513720).",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "gingelly cake",
+          "@language": "en"
+        },
+        {
+          "@value": "sesame cake",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "htc:01/0166/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "oilseed"
+    },
+    {
+      "@id": "htc:led/led_agricultural_lime/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Lime (soil dressing)",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "led_agricultural_lime",
+      "skos:prefLabel": {
+        "@value": "Lime (soil dressing)",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "ledger_attested",
+      "oe:groundingStatus/#resource": "ledger_attested_wikidata_exact",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Lime burnt from coral or limestone in Ceylon and applied to acid tea soils. Kept apart from the fruit and the tree by the role filter.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "agricultural lime",
+          "@language": "en"
+        }
+      ],
+      "skos:exactMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q3550861"
+        }
+      ],
+      "oe:fertilitySource/#resource": "mineral"
+    },
+    {
+      "@id": "htc:jnl/jnl_nitrate_of_lime/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Nitrate of lime",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "jnl_nitrate_of_lime",
+      "skos:prefLabel": {
+        "@value": "Nitrate of lime",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "journal_attested",
+      "oe:groundingStatus/#resource": "journal_attested_wikidata_close",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Norwegian nitrate made by the electric arc from 1905. Wikidata has the compound.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "calcium nitrate",
+          "@language": "en"
+        },
+        {
+          "@value": "Norwegian saltpetre",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q407392"
+        }
+      ],
+      "oe:fertilitySource/#resource": "synthetic"
+    },
+    {
+      "@id": "htc:jnl/jnl_ammonium_phosphate/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Ammonium phosphate",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "jnl_ammonium_phosphate",
+      "skos:prefLabel": {
+        "@value": "Ammonium phosphate",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "journal_attested",
+      "oe:groundingStatus/#resource": "journal_attested_wikidata_close",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Ammophos and similar compound fertilisers of the 1920s.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "ammophos",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q3679310"
+        }
+      ],
+      "oe:fertilitySource/#resource": "synthetic"
+    },
+    {
+      "@id": "htc:jnl/jnl_urea/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Urea (manure)",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "jnl_urea",
+      "skos:prefLabel": {
+        "@value": "Urea (manure)",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "journal_attested",
+      "oe:groundingStatus/#resource": "journal_attested_wikidata_close",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Synthetic urea as a manure, from the 1920s.",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q48318"
+        }
+      ],
+      "oe:fertilitySource/#resource": "synthetic"
+    },
+    {
+      "@id": "htc:jnl/jnl_animal_meal/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Animal meal",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "jnl_animal_meal",
+      "skos:prefLabel": {
+        "@value": "Animal meal",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_fertilizers_animal_materials/#concept"
+      },
+      "oe:attestationBasis/#resource": "journal_attested",
+      "oe:groundingStatus/#resource": "journal_attested_wikidata_close",
+      "oe:ghostAcresDomain/#resource": "drugs_botanicals_chemicals",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
+      "skos:scopeNote": {
+        "@value": "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Meat and bone refuse of the packing houses (Fray Bentos, Chicago), dried for manure.",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "tankage",
+          "@language": "en"
+        },
+        {
+          "@value": "meat meal",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q1204903"
+        }
+      ],
+      "oe:fertilitySource/#resource": "animal"
     },
     {
       "@id": "http://www.wikidata.org/entity/Q10373743",

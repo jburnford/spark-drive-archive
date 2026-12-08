@@ -1,0 +1,22 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<id/jnl/jnl_nitrate_of_lime/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
+    rdfs:label "Nitrate of lime"@en ;
+    skos:altLabel "Norwegian saltpetre"@en, "calcium nitrate"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q407392> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "jnl_nitrate_of_lime" ;
+    skos:prefLabel "Nitrate of lime"@en ;
+    skos:scopeNote "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Norwegian nitrate made by the electric arc from 1905. Wikidata has the compound."@en ;
+    <ontology/attestationBasis/#resource> "journal_attested" ;
+    <ontology/fertilitySource/#resource> "synthetic" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "journal_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .

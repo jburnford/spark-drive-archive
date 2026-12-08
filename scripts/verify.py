@@ -78,6 +78,10 @@ def main():
     leds = sum(1 for l in open(led_file, encoding="utf-8") if l.strip()) if led_file.exists() else 0
     n_led = len(set(ext.subjects(oe("attestationBasis"), Literal("ledger_attested"))))
     check(f"tier filter: ledger_attested = ledger table ({leds})", n_led == leds, n_led)
+    jnl_file = GROUND / "journal_attested_concepts.jsonl"
+    jnls = sum(1 for l in open(jnl_file, encoding="utf-8") if l.strip()) if jnl_file.exists() else 0
+    n_jnl = len(set(ext.subjects(oe("attestationBasis"), Literal("journal_attested"))))
+    check(f"tier filter: journal_attested = journal table ({jnls})", n_jnl == jnls, n_jnl)
 
     concepts = {s for s in ext.subjects(SKOS.inScheme, scheme) if (s, RDF.type, SKOS.Concept) in ext}
     broader = defaultdict(set)
@@ -168,7 +172,7 @@ def main():
         with gzip.open(c4, "rt", encoding="utf-8", newline="") as fh:
             c4rows = list(csv.DictReader(fh, delimiter="\t"))
         reg_ids = {l.split("\t")[0] for l in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")}
-        for tier in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl"):
+        for tier in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl", "journal_attested_concepts.jsonl"):
             if (GROUND / tier).exists():
                 reg_ids |= {json.loads(l)["concept_id"] for l in open(GROUND / tier, encoding="utf-8") if l.strip()}
         ids = [r["record_id"] for r in c4rows]
@@ -192,7 +196,7 @@ def main():
         with open(ROOT / "ports" / "urquhart_1910_ports.jsonl", encoding="utf-8") as fh:
             uq_ports = {json.loads(l)["urquhart_id"] for l in fh if l.strip()}
         targets = {l.split("\t")[0] for l in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")}
-        for tier in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl"):
+        for tier in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl", "journal_attested_concepts.jsonl"):
             if (GROUND / tier).exists():
                 targets |= {json.loads(l)["concept_id"] for l in open(GROUND / tier, encoding="utf-8") if l.strip()}
         with open(GROUND / "commodities_skos.jsonld", encoding="utf-8") as fh:

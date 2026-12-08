@@ -283,7 +283,7 @@ def load_vocabulary_labels(reg):
     tier and the ledger-attested tier (concepts minted from ledger headings)."""
     import json
     labels = dict(reg)
-    for name in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl"):
+    for name in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl", "journal_attested_concepts.jsonl"):
         path = GROUND / name
         if path.exists():
             with open(path, encoding="utf-8") as fh:

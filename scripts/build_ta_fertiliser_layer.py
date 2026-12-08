@@ -16,7 +16,8 @@ Inputs (outside the repository, read-only):
 Curated tables (layer2_llm/ta/):
   curated_ta_fertiliser_forms.tsv     the journal's wording -> class, concept, role filter, source of fertility
   curated_ta_green_manures.tsv        names of one green-manure plant joined under one taxon
-  curated_ta_proposed_concepts.tsv    concepts proposed for fertilisers the vocabulary lacks (ta: keys, not minted)
+  curated_ta_minted_concepts.tsv      fertiliser concepts minted from this pilot (htc:led_*, htc:jnl_*); read by
+                                      scripts/build_commodity_gazetteer.py, which puts them in the vocabulary
   curated_ta_bluebook_articles.tsv    Blue Book article headings -> the same concepts
 
 A mention of type COMMODITY, PRODUCT or TAXON counts for a fertiliser when its normalised name is a form of the
@@ -82,14 +83,12 @@ def vocabulary_labels():
 def main():
     forms = {r["form"]: r for r in read_tsv(OUT / "curated_ta_fertiliser_forms.tsv")}
     green = {r["form"]: r for r in read_tsv(OUT / "curated_ta_green_manures.tsv")}
-    proposed = {r["key"]: r for r in read_tsv(OUT / "curated_ta_proposed_concepts.tsv")}
     bb_articles = {r["bluebook_label"]: r for r in read_tsv(OUT / "curated_ta_bluebook_articles.tsv")}
     labels = vocabulary_labels()
-    labels.update({k: r["pref_label"] for k, r in proposed.items()})
     for f in forms.values():
         c = f["concept"]
         if c and c not in labels:
-            raise SystemExit(f"curated_ta_fertiliser_forms.tsv: {f['form']} names {c}, which is neither in the vocabulary nor proposed")
+            raise SystemExit(f"curated_ta_fertiliser_forms.tsv: {f['form']} names {c}, which is not in the vocabulary (rebuild it with scripts/build_commodity_gazetteer.py)")
         if f["class"] not in CLASSES + ("exclude",):
             raise SystemExit(f"curated_ta_fertiliser_forms.tsv: {f['form']} has unknown class {f['class']}")
     for r in bb_articles.values():
@@ -214,7 +213,7 @@ def main():
             meta[(k, r["year_volume"])] = (r["table"], confidence.get(r["table"], ""), r["area_key"])
     rows = []
     imports = defaultdict(lambda: {"cwt": 0.0, "rs": 0.0, "other_units": 0, "by_country": Counter(),
-                                   "by_heading": Counter(), "tables": defaultdict(set)})
+                                   "by_heading": Counter(), "by_country_manure": Counter(), "tables": defaultdict(set)})
     for k in sorted(cells):
         vols = cells[k]
         # A year's figures could be printed in two volumes; keep the volume of that year, else the latest.
@@ -235,6 +234,8 @@ def main():
             agg["rs"] += v.get("value_total_rs", 0)
             agg["by_country"][area_key or k[2]] += v.get("value_total_rs", 0)
             agg["by_heading"][heading] += v.get("value_total_rs", 0)
+            if heading == "fertiliser":
+                agg["by_country_manure"][area_key or k[2]] += v.get("value_total_rs", 0)
             agg["tables"][area_key or k[2]].add(table)
     write_tsv(OUT / "bluebook_fertiliser_imports.tsv",
               ["year", "direction", "concept", "label", "bluebook_label", "heading", "country_as_printed", "country_key",
@@ -280,24 +281,26 @@ def compare(key_year_articles, imports, basis_of, label):
     for (cls, key, year), arts in key_year_articles.items():
         if cls == "purchased" and 1907 <= year <= 1928 and key in basis:
             ta[basis[key]] += len(arts)
-    bb, bb_sa = Counter(), Counter()
+    bb, bb_sa, feed = Counter(), Counter(), 0.0
     for (c, y), agg in imports.items():
         if agg["two_tables"]:
             continue
         b = basis.get(c, "general")
-        bb[b] += agg["rs"]
-        bb_sa[b] += sum(v for k, v in agg["by_country"].items() if k.lower() in SOUTH_ASIA)
+        bb[b] += agg["by_heading"]["fertiliser"]
+        feed += agg["by_heading"]["oil_cake"]
+        bb_sa[b] += sum(v for k, v in agg["by_country_manure"].items() if k.lower() in SOUTH_ASIA)
     ta_total, bb_total = sum(ta.values()), sum(bb.values())
     L = ["", "## The journal's attention beside Ceylon's spending, 1907–1928", "",
-         "Share of the journal's article mentions of bought fertilisers, and share of the value of Ceylon's imports "
-         "of fertilisers and oil cakes, by where the fertility came from. A concept's source is that of its wordings in "
-         "`curated_ta_fertiliser_forms.tsv`; imports with no such concept (Fertilizers, other; Manure, other) are "
-         "`general`. Oil cakes include those the Blue Books enter as cattle food.", "",
+         "Share of the journal's article mentions of bought fertilisers, and share of the value of what Ceylon imported "
+         "under a manure or fertiliser heading, by where the fertility came from. A concept's source is that of its "
+         "wordings in `curated_ta_fertiliser_forms.tsv`; imports with no such concept (Fertilizers, other; Manure, "
+         "other) are `general`. Cakes the Blue Books enter under oil seed cake, mostly a cattle food (gingelly, linseed), "
+         "are left out: Rs " + f"{feed:,.0f}" + ". Castor and groundnut cake, which the Blue Books enter as manure, are in.", "",
          "| Source | Journal mentions | Share | Imports (Rs) | Share | of which from South Asia |", "|---|---:|---:|---:|---:|---:|"]
     for b in sorted(set(ta) | set(bb), key=lambda b: -bb[b]):
         L.append(f"| {b} | {ta[b]:,} | {ta[b] / ta_total:.0%} | {bb[b]:,.0f} | {bb[b] / bb_total:.0%} | "
                  f"{(bb_sa[b] / bb[b]) if bb[b] else 0:.0%} |")
-    L += ["", "South Asia = British India, India outside British rule, Burma, the Maldives, as the Blue Books print them.", ""]
+    L += ["", "Mentions: an article naming two concepts of one source counts twice. South Asia = British India, India outside British rule, Burma, the Maldives, as the Blue Books print them.", ""]
     with open(OUT / "TA_FERTILISER_REPORT.md", "a", encoding="utf-8") as fh:
         fh.write("\n".join(L))
 
