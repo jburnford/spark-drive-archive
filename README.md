@@ -4,6 +4,20 @@
 
 Reproducible code, open public-domain commercial dictionary lexicons, and extracted Layer-1 historical trade data & LINCS-compatible SKOS vocabularies (`skos:Concept` + `crm:E55_Type`) for *London's Ghost Acres* and comparative British World environmental history (University of Saskatchewan HGIS Lab).
 
+## Research Design
+
+The design of this project was set out in the project lead's SSHA 2026 talk, [*Mapping the Colonial Administrative State*](https://jimclifford.ca/ssha-2026/). The talk follows the Colonial and India Office Lists and Ceylon; this repository holds the trade and commodity layers. The principles below apply to the whole project.
+
+1. **The question.** How did each part of the British world get past the ecological limits it could not meet at home? The limits were climate (tea, rubber), disease (quinine), food (rice), soil (oilseed cake, bone), energy (coal, oil) and labour. Britain's ghost acres had ghost acres of their own. The ports, commodities, ledgers and ships in this repository are here to answer that question.
+2. **A base world that others build on.** Places as they were, people and years form a shared base. Each source adds a layer to that base: customs ledgers, Blue Books, trade journals, commercial dictionaries, port handbooks and ship registers. Place grounding here draws only on that base (`ceylon/spine`, `empire-evolution`) and on a verified Wikidata snapshot, never on identifiers recalled from memory.
+3. **Wikidata gives every builder the same coordinates.** Sources meet only when they name the same thing with the same identifier. Commodities, ports and polities in this repository are linked to a Wikidata entry where one fits, so that other projects can join to them.
+4. **Use the place as it was, and mint it if it is missing.** Places are linked to the polity of their year (`place_year_polities.tsv`), not to the modern state: Ceylon is British Ceylon, 1795–1948 (Q918153), not Sri Lanka. Where Wikidata has no fitting entry, the project defines one and records why (for example `layer2_llm/cust4/curated_cust4_minted_places.tsv` and the ledger-attested concepts, `htc:led_*`). It does not settle for a near modern match.
+5. **One entity, not forty records.** Serial sources print the same port, ship or official edition after edition. Records are joined into one entity across years and sources before they are linked out, and results are counted as entities, not printed rows. The port gazetteer, for example, gathers a port's appearances in the timber lists, the CLIWOC logbooks, Lloyd's Register and Urquhart's *Dues and Charges on Shipping* into one entry.
+6. **Findings come from joining sources.** Some lines of trade appear in no single source and show up only when several sources are joined. In the talk, quinine is traced from Ceylon's hills to Canada through the Blue Books, the British trade tables, *The Tropical Agriculturist* and the Canadian trade tables. Here, the website's *Map of Origins* joins the 1899 `CUST 4` ledger's flows to the ports that Urquhart says exported those goods.
+7. **Each source seeds the next.** Every source that is read adds names and identifiers to the base, and these make the next source easier to read. The commodity gazetteer (`commodity_gazetteer.{tsv,jsonl}`) exists to text-mine further sources, such as the Ceylon corpus.
+
+Machine readings are checked against independent evidence, and neither the machine reading nor the hand transcription is assumed to be right. See *Two readings* in `layer2_llm/cust4/README.md`.
+
 ## Licence, Citation and How This Was Made
 - **Licence:** everything in this repository (code, data, vocabulary, mappings and documentation) is dedicated to the public domain under [CC0 1.0](LICENSE). The cited dictionaries were already in the public domain.
 - **Please cite** (a request, not a condition; see `CITATION.cff`): Jim Clifford (project lead), *Open Empire: 19th-Century Archival Trade SKOS Vocabulary and Text-Mining Gazetteer*, version 7.1, HGIS Lab, University of Saskatchewan, 2026. https://jimclifford.ca/spark-drive-archive/
