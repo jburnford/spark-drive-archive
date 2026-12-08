@@ -267,7 +267,8 @@ textarea { height:58px; resize:vertical; }
   on this image; use the lines above and below to find it. Scroll to zoom, drag to move; the zoom and
   the columns in view are kept for the next row.
   Choosing 1, 2, both, illegible or not found saves and moves on; for "neither", type the figure and press
-  Enter (a figure that matches one of the readings is saved as that reading); a figure or note typed and not
+  Enter (a figure that matches one of the readings, also as a fraction written as a decimal, 1 1/4 as 1.25,
+  is saved as that reading); a figure or note typed and not
   yet saved is saved when you move to another row. Where both readings look possible, choose the more plausible and mark it Not sure (S): it still
   counts, and the report also gives the result without such answers. Arrow keys move between rows. Answers are saved to the sheet at once.</div>
 </aside>
@@ -378,9 +379,25 @@ async function answer(a) {
 // figure on a row not yet answered, as the reading it matches (else "neither").
 let dirty = false;
 const norm = s => String(s || "").replace(/[\s,]/g, "");
+// A figure as a number where it is a whole number, a decimal or a fraction (1 1/4, 1.25); null for compound
+// figures (2.14.3) and anything else, which are matched as written.
+function asNumber(s) {
+  const t = String(s || "").replace(/,/g, "").trim().replace(/\s+/g, " ");
+  let m;
+  if ((m = /^(\d+) (\d+)\/(\d+)$/.exec(t)) && +m[3]) return +m[1] + m[2] / m[3];
+  if ((m = /^(\d+)\/(\d+)$/.exec(t)) && +m[2]) return m[1] / m[2];
+  if (/^\d+(\.\d+)?$/.test(t)) return parseFloat(t);
+  return null;
+}
+function sameFigure(a, b) {
+  if (norm(a) === norm(b)) return true;
+  const x = asNumber(a), y = asNumber(b);
+  // a fraction written as a decimal to two places (5/12 as .42) is the same figure
+  return x !== null && y !== null && Math.abs(x - y) < 0.006;
+}
 function choiceFor(fig) {
   const r = rows[i];
-  return norm(fig) === norm(r.reading_1) ? "1" : norm(fig) === norm(r.reading_2) ? "2" : "neither";
+  return sameFigure(fig, r.reading_1) ? "1" : sameFigure(fig, r.reading_2) ? "2" : "neither";
 }
 async function keepTyped() {
   if (!dirty) return true;
