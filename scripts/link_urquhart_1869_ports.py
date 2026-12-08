@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Link the ports of Urquhart's first edition (1869) to the same ports in his fourteenth (1910).
+"""Link the ports of an earlier edition of Urquhart (1869, 1875 or 1892) to the same ports in his fourteenth (1910).
+
+$OE_URQUHART_EDITION picks the edition (default 1869, the first). Below, "1869" stands for whichever is linked;
+each edition has its own curated tables (curated_urquhart_<edition>_chapters.tsv, _links.tsv) and output.
 
 The 1910 ports carry a printed position, a Wikidata link and a place in the port gazetteer; the 1869 ports
 mostly do not (the first edition prints a position for about one port in twenty). So an 1869 port is linked to
@@ -15,6 +18,10 @@ and a position together): it is a name and a country together, inside the same b
                                      "Swinemunde and Stettin") and each part is one 1910 port: one row per port
   same_name_and_colony               several 1910 ports share the name, and one lies in the colony the 1869
                                      heading names ("St. John's, Newfoundland")
+  same_name_position_disagrees       as same_name_in_chapter_countries, but both editions print a position and the
+                                     two lie more than 50 km apart: almost always a misread or misprinted figure
+                                     (Genoa "42" for 44, Nagasaki "103" for 129); weaker, and marked so; distance_km
+                                     gives the gap
   nearest_of_same_name               as above, but several 1910 ports share the name; the 1869 entry prints a
                                      position and one of them lies within 50 km of it
   similar_name_in_chapter_countries  no equal name, but exactly one 1910 port in those countries whose name is a
@@ -52,6 +59,11 @@ import os
 os.environ.setdefault("OE_URQUHART_EDITION", "1869")
 from extract_urquhart_ports import key  # noqa: E402  the same name key the extractor uses
 
+ED = os.environ["OE_URQUHART_EDITION"]
+if ED not in ("1869", "1875", "1892"):
+    sys.exit("OE_URQUHART_EDITION must be 1869, 1875 or 1892")
+TITLE = {"1869": "1st ed. (1869)", "1875": "3rd ed. (1875)", "1892": "7th ed. (1892)"}[ED]
+
 ROOT = Path(__file__).resolve().parents[1]
 PORTS = ROOT / "ports"
 NEAR_KM = 50
@@ -78,29 +90,29 @@ def names(*texts):
 
 
 def main():
-    a = [json.loads(l) for l in open(PORTS / "urquhart_1869_ports.jsonl", encoding="utf-8")]
+    a = [json.loads(l) for l in open(PORTS / f"urquhart_{ED}_ports.jsonl", encoding="utf-8")]
     b = [json.loads(l) for l in open(PORTS / "urquhart_1910_ports.jsonl", encoding="utf-8")]
     with open(PORTS / "port_gazetteer.tsv", encoding="utf-8", newline="") as fh:
         gaz = {r["urquhart_1910_id"]: r for r in csv.DictReader(fh, delimiter="\t") if r["urquhart_1910_id"]}
-    with open(PORTS / "curated_urquhart_1869_chapters.tsv", encoding="utf-8", newline="") as fh:
-        chapters = {r["chapter_1869"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    with open(PORTS / f"curated_urquhart_{ED}_chapters.tsv", encoding="utf-8", newline="") as fh:
+        chapters = {r[f"chapter_{ED}"]: r for r in csv.DictReader(fh, delimiter="\t")}
     countries_1910 = {p["country"] for p in b}
     for c, r in chapters.items():
         if not r["rationale"].strip() or not set(r["urquhart_1910_countries"].split("|")) <= countries_1910:
-            sys.exit(f"curated_urquhart_1869_chapters.tsv: {c}: a rationale and known 1910 countries are needed")
-    with open(PORTS / "curated_urquhart_1869_links.tsv", encoding="utf-8", newline="") as fh:
-        curated = {r["urquhart1869_id"]: r for r in csv.DictReader(fh, delimiter="\t")}
+            sys.exit(f"curated_urquhart_{ED}_chapters.tsv: {c}: a rationale and known 1910 countries are needed")
+    with open(PORTS / f"curated_urquhart_{ED}_links.tsv", encoding="utf-8", newline="") as fh:
+        curated = {r[f"urquhart{ED}_id"]: r for r in csv.DictReader(fh, delimiter="\t")}
     b_by_id = {q["urquhart_id"]: q for q in b}
     a_ids = {p["urquhart_id"] for p in a}
     for u, r in curated.items():
         targets = [t for t in r["urquhart1910_ids"].split("|") if t]
         if u not in a_ids or not r["rationale"].strip() or any(t not in b_by_id for t in targets):
-            sys.exit(f"curated_urquhart_1869_links.tsv: {u}: an existing 1869 port, existing 1910 ports and a rationale are needed")
+            sys.exit(f"curated_urquhart_{ED}_links.tsv: {u}: an existing 1869 port, existing 1910 ports and a rationale are needed")
     used = {p["country"] for p in a}
     if used - set(chapters):
-        sys.exit(f"curated_urquhart_1869_chapters.tsv: no row for the chapters {sorted(used - set(chapters))}")
+        sys.exit(f"curated_urquhart_{ED}_chapters.tsv: no row for the chapters {sorted(used - set(chapters))}")
     if set(chapters) - used:
-        sys.exit(f"curated_urquhart_1869_chapters.tsv: rows for chapters no port is in (stale?): {sorted(set(chapters) - used)}")
+        sys.exit(f"curated_urquhart_{ED}_chapters.tsv: rows for chapters no port is in (stale?): {sorted(set(chapters) - used)}")
 
     # a country or colony named in a bracket ("Trinidad (Cuba)", "Port Louis (Mauritius)") is not the port's name
     lands = {k for q in b for t in (q["country"], q["section"]) if t for k in names(t)}
@@ -120,6 +132,8 @@ def main():
             far = [q for q in hit if dist(q) is not None and dist(q) > NEAR_KM]
             if near:
                 hit, basis = [min(near, key=dist)], "same_name_in_chapter_countries" if len(hit) == 1 else "nearest_of_same_name"
+            elif far and len(far) == len(hit) == 1:
+                basis = "same_name_position_disagrees"     # one port of the name: a misread or misprinted figure
             elif far and len(far) == len(hit):
                 stats["same_name_but_position_disagrees"] += 1
                 hit = []
@@ -159,8 +173,9 @@ def main():
         if p["urquhart_id"] in curated:
             r = curated[p["urquhart_id"]]
             targets = [t for t in r["urquhart1910_ids"].split("|") if t]
-            if targets and basis and sorted(q["urquhart_id"] for q in hit) == sorted(targets):
-                sys.exit(f"curated_urquhart_1869_links.tsv: {p['urquhart_id']}: the automatic rules now give the same "
+            if targets and basis and basis != "same_name_position_disagrees" \
+                    and sorted(q["urquhart_id"] for q in hit) == sorted(targets):
+                sys.exit(f"curated_urquhart_{ED}_links.tsv: {p['urquhart_id']}: the automatic rules now give the same "
                          f"link ({basis}); remove the row")
             hit, basis, note = [b_by_id[t] for t in targets], "curated" if targets else "curated_not_linked", r["rationale"]
             if not targets:
@@ -169,8 +184,8 @@ def main():
         for q in (hit if basis else [None]):
             g = gaz.get(q["urquhart_id"], {}) if q else {}
             rows.append({
-                "urquhart1869_id": p["urquhart_id"], "port_name_1869": p["port_name"], "chapter_1869": p["country"],
-                "printed_page_1869": p["printed_page"], "coord_as_printed_1869": p["coord_as_printed"],
+                f"urquhart{ED}_id": p["urquhart_id"], f"port_name_{ED}": p["port_name"], f"chapter_{ED}": p["country"],
+                f"printed_page_{ED}": p["printed_page"], f"coord_as_printed_{ED}": p["coord_as_printed"],
                 "link_basis": basis or "not_linked",
                 "urquhart1910_id": q["urquhart_id"] if q else "", "port_name_1910": q["port_name"] if q else "",
                 "country_1910": q["country"] if q else "",
@@ -178,23 +193,23 @@ def main():
                 "port_id": g.get("port_id", ""), "wikidata_qid": g.get("wikidata_qid", ""),
                 "lat": g.get("lat", "") or (q["lat"] if q and q["lat"] is not None else ""),
                 "lon": g.get("lon", "") or (q["lon"] if q and q["lon"] is not None else ""),
-                "exports_1869": p["exports"], "imports_1869": p["imports"],
+                f"exports_{ED}": p["exports"], f"imports_{ED}": p["imports"],
                 "candidates_not_links": " | ".join(cands) if basis in ("", "curated_not_linked") else "",
                 "curated_rationale": note,
             })
-    with open(PORTS / "urquhart_1869_links.tsv", "w", encoding="utf-8", newline="") as f:
-        f.write("# Urquhart, Dues and Charges on Shipping, 1st ed. (1869), each port linked to the same port in the 14th ed. "
+    with open(PORTS / f"urquhart_{ED}_links.tsv", "w", encoding="utf-8", newline="") as f:
+        f.write(f"# Urquhart, Dues and Charges on Shipping, {TITLE}, each port linked to the same port in the 14th ed. "
                 "(1910) and through it to the port gazetteer. Machine transcription; links by name within the chapter's "
                 "countries, except link_basis curated (checked by hand, reason given).\n")
         w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     n = len(a)
-    print(f"1869 ports: {n}   rows: {len(rows)}")
+    print(f"{ED} ports: {n}   rows: {len(rows)}")
     for k, v in stats.most_common():
         print(f"  {k:36s} {v:4d}  {100 * v / n:.0f}%")
-    print(f"  1869 ports reaching a gazetteer port: {len({r['urquhart1869_id'] for r in rows if r['port_id']})}   "
-          f"with Wikidata: {len({r['urquhart1869_id'] for r in rows if r['wikidata_qid']})}")
+    print(f"  {ED} ports reaching a gazetteer port: {len({r[f'urquhart{ED}_id'] for r in rows if r['port_id']})}   "
+          f"with Wikidata: {len({r[f'urquhart{ED}_id'] for r in rows if r['wikidata_qid']})}")
 
 
 if __name__ == "__main__":

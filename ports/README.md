@@ -156,6 +156,40 @@ unlinked by hand, with a reason: islands, rivers and countries described as a wh
 Granada), and ports the 1910 edition or its extraction lacks (Omoa, Realejo, Ascension; Acapulco falls in
 the pages missing from the 1910 scan).
 
+## Urquhart's 3rd (1875) and 7th (1892) editions
+
+The same book at two more points: the 3rd edition (1875; 1,283 port headings in 1,114 printed pages) and the
+7th, revised by John Green (1892; 1,508 headings in 1,167 pages). Like 1869, they are **not sources of
+`port_gazetteer.tsv`**: their ports reach the gazetteer through the 1910 edition. Both are machine
+transcriptions of the page images (Gemini, December 2026), not checked by hand. The 1892 edition has slips
+and lettered pages pasted in; the extractor joins them to the page before. Chapters the index leaves out are
+given in `curated_urquhart_chapter_starts.tsv`; a bracketed chapter (`[India]`, `[West Indies]`) is one the
+book does not print as a heading. 1875 prints a position for 617 ports, 1892 for 792; exports are printed for
+549 and 675, imports for 331 and 420. Neither prints populations.
+
+The files follow the 1869 pattern, with the edition in the name: `urquhart_{1875,1892}_ports.tsv`,
+`_ports.jsonl`, `_countries.jsonl`, `_index_names.tsv` (1,943 and 2,438 names), `_links.tsv`, and
+`curated_urquhart_{1875,1892}_chapters.tsv` and `_links.tsv`. Made by `scripts/extract_urquhart_ports.py`
+and `scripts/link_urquhart_1869_ports.py`, each run with `OE_URQUHART_EDITION=1875` or `1892`. These editions
+print far more positions than 1869, so one more basis is used: `same_name_position_disagrees`, a single 1910
+port of the same name in the chapter's countries whose position is more than 50 km from the printed one. It is
+usually a misprinted figure (Rusoer's longitude is printed 89° E), but it should be checked before use.
+
+1,190 of the 1875 ports reach a gazetteer port (1,087 a Wikidata item); 1,420 of the 1892 ports do (1,292).
+Every port is decided: none is left `not_linked`. Hand-made links (125 in 1875, 120 in 1892) are:
+- the 1869 decisions carried forward where the name is the same (44 and 37), with the 1869 reason and a note
+  where the chapter differs;
+- spellings the rules miss (Calmar, Juffna, Sinoub, Gonda for Gouda);
+- older names (Port de France for Nouméa, La Chimba for Antofagasta, Aspinwall for Colón);
+- towns entered by their port (Remedios by Caibarién, Taiwan-fu by Anping);
+- chapter slips (Champerico in the United States chapter).
+
+Ports left unlinked by hand (91 and 84) are:
+- islands, seas, rivers and countries described as a whole (Bermuda, the Black Sea, the Paraná, Paraguay);
+- section and table headings read as ports;
+- ports the 1910 extraction lacks: Zanzibar, Hong Kong, Gibraltar, Shimoda, the smaller Gold Coast and Swedish
+  sawmill ports, and the Pacific guano islands.
+
 ## Names that are not ports
 
 A logbook gives "China", "Afrika" or "Nouvelle Hollande" as where a voyage began or ended, and the gazetteer
