@@ -1,0 +1,23 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<id/led/led_superphosphate/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
+    rdfs:label "Superphosphate"@en ;
+    rdfs:seeAlso <id/05/0509/#concept> ;
+    skos:altLabel "acid phosphate"@en, "superphosphate of lime"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:exactMatch <http://www.wikidata.org/entity/Q899094> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_superphosphate" ;
+    skos:prefLabel "Superphosphate"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Named in 295 articles of the journal from 1881, and imported into Ceylon under its own heading from 1907. The customs vocabulary has only Phosphates (htc:0509), which takes in rock phosphate."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "manufactured" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_exact" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .

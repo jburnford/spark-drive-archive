@@ -1,0 +1,23 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<id/led/led_basic_slag/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
+    rdfs:label "Basic slag"@en ;
+    rdfs:seeAlso <id/05/0509/#concept> ;
+    skos:altLabel "Thomas phosphate"@en, "Thomas phosphate powder"@en, "Thomas slag"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:exactMatch <http://www.wikidata.org/entity/Q614655> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_basic_slag" ;
+    skos:prefLabel "Basic slag"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. By-product of basic steelmaking from 1879; in 200 articles from 1889."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "industrial" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_exact" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .

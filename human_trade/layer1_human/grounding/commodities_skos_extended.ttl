@@ -57987,6 +57987,73 @@ wd:Q957914 a crm:E55_Type ;
     skos:inScheme <id/scheme/#resource> ;
     skos:prefLabel "Yarns, Cordage, Rope & Twine"@en .
 
+<id/jnl/jnl_ammonium_phosphate/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Ammonium phosphate"@en ;
+    skos:altLabel "ammophos"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch wd:Q3679310 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "jnl_ammonium_phosphate" ;
+    skos:prefLabel "Ammonium phosphate"@en ;
+    skos:scopeNote "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Ammophos and similar compound fertilisers of the 1920s."@en ;
+    <ontology/attestationBasis/#resource> "journal_attested" ;
+    <ontology/fertilitySource/#resource> "synthetic" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "journal_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
+<id/jnl/jnl_animal_meal/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Animal meal"@en ;
+    skos:altLabel "meat meal"@en, "tankage"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch wd:Q1204903 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "jnl_animal_meal" ;
+    skos:prefLabel "Animal meal"@en ;
+    skos:scopeNote "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Meat and bone refuse of the packing houses (Fray Bentos, Chicago), dried for manure."@en ;
+    <ontology/attestationBasis/#resource> "journal_attested" ;
+    <ontology/fertilitySource/#resource> "animal" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "journal_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
+<id/jnl/jnl_nitrate_of_lime/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Nitrate of lime"@en ;
+    skos:altLabel "Norwegian saltpetre"@en, "calcium nitrate"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch wd:Q407392 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "jnl_nitrate_of_lime" ;
+    skos:prefLabel "Nitrate of lime"@en ;
+    skos:scopeNote "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Norwegian nitrate made by the electric arc from 1905. Wikidata has the compound."@en ;
+    <ontology/attestationBasis/#resource> "journal_attested" ;
+    <ontology/fertilitySource/#resource> "synthetic" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "journal_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
+<id/jnl/jnl_urea/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Urea (manure)"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch wd:Q48318 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "jnl_urea" ;
+    skos:prefLabel "Urea (manure)"@en ;
+    skos:scopeNote "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), read by a language model (Layer 2), and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Synthetic urea as a manure, from the 1920s."@en ;
+    <ontology/attestationBasis/#resource> "journal_attested" ;
+    <ontology/fertilitySource/#resource> "synthetic" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "journal_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
 <id/led/led_african_teak/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "African Teak (African Oak)"@en ;
     skos:altLabel "African Oak"@en, "African Teak"@en, "Sierra Leone Oak"@en ;
@@ -58030,6 +58097,23 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_27_Crude_Fertilizers_and_Minerals" .
+
+<id/led/led_agricultural_lime/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Lime (soil dressing)"@en ;
+    skos:altLabel "agricultural lime"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:exactMatch wd:Q3550861 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_agricultural_lime" ;
+    skos:prefLabel "Lime (soil dressing)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Lime burnt from coral or limestone in Ceylon and applied to acid tea soils. Kept apart from the fruit and the tree by the role filter."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "mineral" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_exact" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
 <id/led/led_almond_paste/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Almond Paste"@en ;
@@ -58174,6 +58258,24 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_32_33_Mineral_Fuels" .
 
+<id/led/led_basic_slag/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Basic slag"@en ;
+    rdfs:seeAlso <id/05/0509/#concept> ;
+    skos:altLabel "Thomas phosphate"@en, "Thomas phosphate powder"@en, "Thomas slag"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:exactMatch wd:Q614655 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_basic_slag" ;
+    skos:prefLabel "Basic slag"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. By-product of basic steelmaking from 1879; in 200 articles from 1889."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "industrial" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_exact" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
 <id/led/led_bleachers_pegs/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Bleachers' Pegs"@en ;
     skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
@@ -58260,6 +58362,23 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_calcium_cyanamide/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Calcium cyanamide"@en ;
+    skos:altLabel "nitrolim"@en, "nitrolime"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:exactMatch wd:Q367994 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_calcium_cyanamide" ;
+    skos:prefLabel "Calcium cyanamide"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Made in the electric furnace from 1905; in 69 articles from 1908."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "synthetic" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_exact" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
 <id/led/led_cameos/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Cameos"@en ;
@@ -58360,6 +58479,23 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" .
+
+<id/led/led_castor_cake/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Castor cake"@en ;
+    rdfs:seeAlso <id/01/0166/#concept> ;
+    skos:altLabel "castor oil cake"@en, "castor poonac"@en, "castor seed poonac"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_castor_cake" ;
+    skos:prefLabel "Castor cake"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Cake left after pressing castor seed, chiefly from India. Poisonous to stock, so sold only as manure: the Ceylon Blue Books enter it under Fertilizers, not under oil seed cake. No Wikidata item (vector search 2026-12-08); drafted for creation. Broader Wikidata concept: press cake (Q513720)."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "oilseed" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
 <id/led/led_casts_of_busts_statues_or_figures/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Casts of Busts, Statues or Figures"@en ;
@@ -58462,6 +58598,23 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
 
+<id/led/led_coconut_poonac/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Coconut poonac"@en ;
+    rdfs:seeAlso <id/01/0166/#concept> ;
+    skos:altLabel "coconut cake"@en, "copra cake"@en ;
+    skos:broader <id/grp/grp_fodder_oilcakes/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_coconut_poonac" ;
+    skos:prefLabel "Coconut poonac"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Hay, Straw, Bran & Oilseed Cakes; its facets are those shared by that group's customs headings and are not attested for this commodity individually. The cake left by Ceylon's own coconut-oil mills: a Ceylon export, and a manure and cattle food at home. No Wikidata item; drafted for creation (broader: press cake, Q513720)."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "oilseed" ;
+    <ontology/ghostAcresDomain/#resource> "fodder_feed" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_08_Animal_Feeding_Stuff" .
+
 <id/led/led_columbo_root/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Columbo Root"@en ;
     skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
@@ -58533,6 +58686,23 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_dried_blood/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Dried blood"@en ;
+    skos:altLabel "blood meal"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:exactMatch wd:Q886705 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_dried_blood" ;
+    skos:prefLabel "Dried blood"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Slaughterhouse blood dried for manure."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "animal" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_exact" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
 <id/led/led_dubbing/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Dubbing"@en ;
@@ -58634,6 +58804,23 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_fish_manure/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Fish manure"@en ;
+    skos:altLabel "crushed fish"@en, "fish guano"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch wd:Q1413095 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_fish_manure" ;
+    skos:prefLabel "Fish manure"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Fish refuse dried and ground. Fish guano is a fish product, not a bird-guano deposit (htc:0271). Wikidata has fish meal, mostly as a feed, hence close."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "animal" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
 <id/led/led_fish_minor_kinds/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Fish, minor kinds (Caplin, Eels, Stockfish)"@en ;
@@ -58767,6 +58954,23 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_69_7_Metalwares_and_Machinery" .
 
+<id/led/led_gingelly_poonac/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Gingelly poonac"@en ;
+    rdfs:seeAlso <id/01/0166/#concept> ;
+    skos:altLabel "gingelly cake"@en, "sesame cake"@en ;
+    skos:broader <id/grp/grp_fodder_oilcakes/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_gingelly_poonac" ;
+    skos:prefLabel "Gingelly poonac"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Hay, Straw, Bran & Oilseed Cakes; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Sesame cake from India; in the journal almost only a cattle food. The Ceylon Blue Books enter it under oil seed cake, not under Fertilizers. No Wikidata item; drafted for creation (broader: press cake, Q513720)."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "oilseed" ;
+    <ontology/ghostAcresDomain/#resource> "fodder_feed" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_08_Animal_Feeding_Stuff" .
+
 <id/led/led_globes/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Globes"@en ;
     skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
@@ -58794,6 +58998,23 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_41_Animal_Oils_and_Fats" .
+
+<id/led/led_groundnut_cake/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Groundnut cake"@en ;
+    rdfs:seeAlso <id/01/0166/#concept> ;
+    skos:altLabel "ground nut cake"@en, "groundnut poonac"@en ;
+    skos:broader <id/grp/grp_fodder_oilcakes/#concept> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_groundnut_cake" ;
+    skos:prefLabel "Groundnut cake"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Hay, Straw, Bran & Oilseed Cakes; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Groundnut cake from India, entered by Ceylon as a manure. No Wikidata item; drafted for creation (broader: press cake, Q513720)."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "oilseed" ;
+    <ontology/ghostAcresDomain/#resource> "fodder_feed" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_local" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_08_Animal_Feeding_Stuff" .
 
 <id/led/led_haberdashery/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Haberdashery"@en ;
@@ -58924,6 +59145,24 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" .
+
+<id/led/led_kainit/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Kainit"@en ;
+    rdfs:seeAlso <id/led/led_potash_salts/#concept> ;
+    skos:altLabel "kainite"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch wd:Q421078 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_kainit" ;
+    skos:prefLabel "Kainit"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. A Stassfurt potash salt sold as mined. Wikidata has the mineral, not the fertiliser, hence close."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "mined" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
 <id/led/led_lapis_lazuli/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Lapis Lazuli"@en ;
@@ -59141,6 +59380,24 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
 
+<id/led/led_muriate_of_potash/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Muriate of potash"@en ;
+    skos:altLabel "chloride of potash"@en, "potassium chloride"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch wd:Q184630 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_muriate_of_potash" ;
+    skos:prefLabel "Muriate of potash"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. As sulphate of potash. Wikidata has the compound, hence close."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "mined" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/narrowerKindOf/#resource> <id/led/led_muriate_prussiate_and_sulphate_of_potash/#concept> ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
 <id/led/led_muriate_prussiate_and_sulphate_of_potash/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Muriate, Prussiate and Sulphate of Potash"@en ;
     skos:altLabel "Muriate of Pot Ash"@en, "Prussiate of Pot Ash"@en ;
@@ -59153,6 +59410,7 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
     <ontology/groundingStatus/#resource> "ledger_attested_local" ;
     <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/hasNarrowerKind/#resource> <id/led/led_muriate_of_potash/#concept>, <id/led/led_sulphate_of_potash/#concept> ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" .
 
@@ -59315,6 +59573,24 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
+
+<id/led/led_potash_salts/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Potash salts (manure)"@en ;
+    rdfs:seeAlso <id/00/0063/#concept> ;
+    skos:altLabel "potash salts"@en, "sylvinite"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch wd:Q10564271 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_potash_salts" ;
+    skos:prefLabel "Potash salts (manure)"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Potash as a manure after about 1870 means the mined Stassfurt (later Alsace) salts, not the wood-ash pot ashes of htc:0063, a forest product. Wikidata's potash (Q10564271) describes these mined salts, but it is the exact match of htc:0063, so it is linked here as close."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "mined" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
 <id/led/led_provisions_not_otherwise_described/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Provisions, not otherwise described"@en ;
@@ -59741,6 +60017,24 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_06_Sugars_and_Honey" .
 
+<id/led/led_sulphate_of_potash/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Sulphate of potash"@en ;
+    skos:altLabel "potassium sulphate"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch wd:Q193054 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_sulphate_of_potash" ;
+    skos:prefLabel "Sulphate of potash"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. The CUST 4 ledgers enter it with muriate and prussiate under one heading (htc:led_muriate_prussiate_and_sulphate_of_potash); the journal and the Ceylon Blue Books keep it apart."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "mined" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/narrowerKindOf/#resource> <id/led/led_muriate_prussiate_and_sulphate_of_potash/#concept> ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
 <id/led/led_sulphur_impressions/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Sulphur Impressions"@en ;
     skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
@@ -59754,6 +60048,24 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" .
+
+<id/led/led_superphosphate/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Superphosphate"@en ;
+    rdfs:seeAlso <id/05/0509/#concept> ;
+    skos:altLabel "acid phosphate"@en, "superphosphate of lime"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:exactMatch wd:Q899094 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_superphosphate" ;
+    skos:prefLabel "Superphosphate"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Named in 295 articles of the journal from 1881, and imported into Ceylon under its own heading from 1907. The customs vocabulary has only Phosphates (htc:0509), which takes in rock phosphate."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "manufactured" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_exact" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
 <id/led/led_tanners_waste/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Tanners' Waste"@en ;
@@ -61202,6 +61514,11 @@ wd:Q957914 a crm:E55_Type ;
     rdfs:domain skos:Concept ;
     rdfs:label "19th-century commercial dictionary source page"@en ;
     owl:inverseOf <ontology/definesConcept/#resource> .
+
+<ontology/fertilitySource/#resource> a owl:DatatypeProperty ;
+    rdfs:domain skos:Concept ;
+    rdfs:label "where a fertiliser's plant food came from in the period (mined, deposit, industrial, manufactured, synthetic, animal, oilseed, plant, farm, mineral)"@en ;
+    rdfs:range xsd:string .
 
 <ontology/firstAttested/#resource> a owl:DatatypeProperty ;
     rdfs:domain skos:Concept ;
