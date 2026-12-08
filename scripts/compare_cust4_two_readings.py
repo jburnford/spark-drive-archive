@@ -850,6 +850,7 @@ def compare_timber(curated, used_curated, hand_checked):
             continue
         ln, lc = mine[0], cands[0]
         counts["compared"] += 1
+        counts["pounds"] += (ln["v"] or 0) / 960
         # the closest pair of readings the two notations allow: neither reader is held to the other's notation
         dist, _, _, lq, hq = min((abs(l - h), i, j, l, h) for i, l in enumerate(lc) for j, h in enumerate(hand))
         if dist < tol:
@@ -904,7 +905,8 @@ def compare_timber(curated, used_curated, hand_checked):
                                                                                  digits(hand_reading)) else "other",
                      "misread_by": verdict or "undecided", "evidence": basis, "strength": strength, "note": note,
                      "record_id": ln["record_id"], "hand_record_id": f"{TIMBER_SHEET}:{y}:{rec['group']}:{rec['colony']}",
-                     "source": "timber workbook"})
+                     "source": "timber workbook",
+                     "_size": (float(dist / max(lq, hq)), float(dist / max(lq, hq)) * ln["v"] / 960 if ln["v"] else None)})
     return rows, counts
 
 
@@ -960,6 +962,8 @@ def main():
                 if not a or not b or (field == "amount" and is_value_unit(l["unit"])):
                     continue
                 pf[field] += 1
+                lv = line_farthings(l["value"].get(div, ""), h["value"].get(div, ""))
+                pf["pounds"] += (lv or 0) / 960
                 c = compare(field, a, b, l["unit"])
                 if c != "differ":
                     pf["rounded"] += c == "rounded"
@@ -1032,6 +1036,7 @@ def main():
                              "origin": l["origin"], "heading": l["heading"], "hand_name": h["name"],
                              "concept_id": l["concept"], "division": div, "field": field, "unit": l["unit"],
                              "machine_reading": a, "hand_reading": b, "kind": kind, "misread_by": verdict,
+                             "_size": size_of(field, a, b, l["unit"], lv),
                              "evidence": basis, "strength": strength, "note": note, "record_id": rid,
                              "hand_record_id": h["rows"].get(div, ""), "_pair": id(h)})
         pair_rows = [r for r in rows if r.get("_pair") == id(h)]
@@ -1044,7 +1049,7 @@ def main():
         if any(r["misread_by"] == "not_same_line" for r in pair_rows):
             excluded_pairs += 1
             pf["excluded"] = pf["amount"] + pf["value"]
-            pf["amount"] = pf["value"] = pf["rounded"] = 0
+            pf["amount"] = pf["value"] = pf["rounded"] = pf["pounds"] = 0
         n_fig.update(pf)
         n_fig["era_" + era(l["year"])] += pf["amount"] + pf["value"]
     timber_rows, timber_counts = [], None
@@ -1056,9 +1061,13 @@ def main():
 
     for r in rows:
         r["source"] = "Layer 1 CUST 4 series"
+    for r in rows + timber_rows:
+        rel, pounds = r["_size"]
+        r["rel_diff"] = f"{rel:.4f}" if rel is not None else ""
+        r["pounds_at_stake"] = f"{pounds:.2f}" if pounds is not None else ""
     cols = ["source", "year", "tna_ref", "ledger_page", "origin", "heading", "hand_name", "concept_id", "division",
-            "field", "unit", "machine_reading", "hand_reading", "kind", "misread_by", "evidence", "strength", "note",
-            "record_id", "hand_record_id"]
+            "field", "unit", "machine_reading", "hand_reading", "rel_diff", "pounds_at_stake", "kind", "misread_by",
+            "evidence", "strength", "note", "record_id", "hand_record_id"]
     with open(OUT / "cust4_two_readings.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, cols, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         w.writeheader()
@@ -1073,12 +1082,13 @@ def main():
 def write_check_sheet(rows):
     """cust4_two_readings_to_check.csv: every disagreement between the readers (except pairs that are different
     entries), for checking on the page image. The two readings are shown in an order fixed by a hash of the record,
-    not by reader, so the checker does not know which is the machine's. Answers already given are kept when the
+    not by reader, so the checker does not know which is the machine's; rows run from the most pounds at stake to
+    the least. Answers already given are kept when the
     sheet is rewritten. which_is_right: 1, 2, neither (give figure_on_page), both (the page bears both out: a
     notation), illegible, or not found."""
     old = {(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"]))): r for r in check_sheet_rows()}
     cols = ["check_no", "year", "tna_ref", "ledger_page", "image_on_spark", "line_on_image", "line_above",
-            "line_below", "origin", "heading", "division", "field", "unit", "reading_1", "reading_2",
+            "line_below", "origin", "heading", "division", "field", "unit", "pounds_at_stake", "reading_1", "reading_2",
             "which_is_right", "unsure", "figure_on_page", "notes", "record_id"]
     out, seen = [], set()
     for r in rows:
@@ -1098,11 +1108,14 @@ def write_check_sheet(rows):
                     "line_above": PAGE[(l["vol"], l["image"])].get(rows_on[i - 1], "") if i > 0 else "",
                     "line_below": PAGE[(l["vol"], l["image"])].get(rows_on[i + 1], "") if 0 <= i < len(rows_on) - 1 else "",
                     "origin": r["origin"], "heading": r["heading"], "division": r["division"], "field": r["field"],
-                    "unit": r["unit"], "reading_1": r1, "reading_2": r2,
+                    "unit": r["unit"], "pounds_at_stake": r["pounds_at_stake"], "reading_1": r1, "reading_2": r2,
                     "which_is_right": prev.get("which_is_right", ""), "unsure": prev.get("unsure", ""),
                     "figure_on_page": prev.get("figure_on_page", ""),
                     "notes": prev.get("notes", ""), "record_id": r["record_id"]})
-    out.sort(key=lambda x: (x["year"], x["tna_ref"], x["image_on_spark"], x["line_on_image"], x["division"], x["field"]))
+    # largest first: the pounds a disagreement moves the figure by (unweighable ones last), so that checking the top
+    # of the sheet settles most of the money at stake
+    out.sort(key=lambda x: (-float(x["pounds_at_stake"] or -1), x["year"], x["tna_ref"], x["image_on_spark"],
+                            x["line_on_image"], x["division"], x["field"]))
     for n, x in enumerate(out, 1):
         x["check_no"] = n
     with open(CHECK_SHEET, "w", encoding="utf-8", newline="") as fh:
@@ -1128,6 +1141,78 @@ def without_unsure(rows_in, other, ratio_bound):
     return [f"**Without the answers marked not sure.** {len(unsure):,} page-image answers were marked not sure "
             f"(the better of two plausible readings; {u['layer']:,} against this layer, {u['hand']:,} against "
             f"{other}). Without them, {tail}.\n"]
+
+
+MATERIAL_SHARE, MATERIAL_POUNDS = 0.01, 10  # a misreading that matters: 1% of the figure and £10 or more
+
+
+def size_of(field, a, b, unit, line_farthings):
+    """How far apart two readings are: (share of the larger, pounds at stake). For a value the pounds are the
+    difference itself; for a quantity they are its share times the line's value, so quantities in any unit are
+    weighed in money. None where a reading is not a number or the line has no value."""
+    if field == "value":
+        x, y = pence(a), pence(b)
+        if x is None or y is None or not max(x, y):
+            return None, None
+        return abs(x - y) / max(x, y), abs(x - y) / 960
+    ra, rb = readings(a, unit), readings(b, unit)
+    if not ra or not rb:
+        return None, None
+    d, x, y = min((abs(p - q), p, q) for p in ra for q in rb)
+    if not max(x, y):
+        return None, None
+    rel = float(d / max(x, y))
+    return rel, (rel * line_farthings / 960 if line_farthings else None)
+
+
+def line_farthings(*values):
+    """The line's value for weighing a quantity: the smaller of the readings given (a misread value should not
+    inflate the stake)."""
+    v = [x for x in (pence(s) for s in values) if x]
+    return min(v) if v else None
+
+
+def money_section(rows_in, pounds_compared, other, ratio_bound):
+    """The disagreements weighed by what they do to the figures: pounds misstated per pound compared (a quantity
+    weighed by its line's value), and the test again on material misreadings only (MATERIAL_SHARE of the figure and
+    MATERIAL_POUNDS or more), since a slip in the shillings or the cwt hardly moves a trade series."""
+    def stake(r):
+        return r["_size"][1] or 0.0
+
+    def material(r):
+        rel, pounds = r["_size"]
+        return rel is not None and rel >= MATERIAL_SHARE and (pounds is None or pounds >= MATERIAL_POUNDS)
+    by = defaultdict(float)
+    mat = Counter()
+    for r in rows_in:
+        v = r["misread_by"] if r["misread_by"] in ("layer", "hand", "both") else "undecided"
+        by[v] += stake(r)
+        if material(r):
+            mat[v] += 1
+    T = pounds_compared
+    if not T:
+        return []
+
+    def per(x):
+        return f"{100 * x / T:.3f}%"
+    unknown = sum(1 for r in rows_in if r["_size"][1] is None)
+    Lm, Hm = mat["layer"], mat["hand"]
+    out = [f"**Weighed in money.** The figures compared stand for £{T:,.0f}. A misreading is weighed by the pounds it "
+           "moves the figure (a quantity: the share it is out, times the line's value):\n",
+           "| Reader | Pounds misstated, decided | Per pound compared | With every undecided disagreement counted against it |",
+           "|---|---|---|---|",
+           f"| This layer | £{by['layer'] + by['both']:,.0f} | {per(by['layer'] + by['both'])} | "
+           f"{per(by['layer'] + by['both'] + by['undecided'])} |",
+           f"| {other[0].upper() + other[1:]} | £{by['hand'] + by['both']:,.0f} | {per(by['hand'] + by['both'])} | "
+           f"{per(by['hand'] + by['both'] + by['undecided'])} |", "",
+           f"Undecided disagreements put £{by['undecided']:,.0f} at stake; the check sheet lists the largest first."
+           + (f" {unknown:,} disagreements on lines with no value cannot be weighed." if unknown else "") + "\n",
+           f"**Material misreadings only** ({100 * MATERIAL_SHARE:g}% of the figure and £{MATERIAL_POUNDS} or more): this "
+           f"layer {Lm:,}, {other} {Hm:,}, undecided {mat['undecided']:,}" +
+           (f"; the chance of this layer losing {Lm:,} or fewer of {Lm + Hm:,} if both erred equally often is "
+            f"{binom_tail(Lm, Lm + Hm):.2g}, its rate at most {ratio_bound(Lm, Lm + Hm):.2f} times {other}'s (95%)."
+            if Lm + Hm else ".") + "\n"]
+    return out
 
 
 def prf_table(N, L, H, B, U, X, hand_label):
@@ -1202,6 +1287,7 @@ def timber_section(trows, counts, pct, ci, ratio_bound):
                    f"chance of this layer losing {L:,} or fewer if both erred equally often is {binom_tail(L, dec):.2g}; "
                    f"its error rate is at most **{ratio_bound(L, dec):.2f} times** the workbook's (95%).\n")
     out += without_unsure(rin, "the workbook", ratio_bound)
+    out += money_section(rin, counts["pounds"], "the workbook", ratio_bound)
     out += ["| Period | This layer misread | Workbook misread | Undecided | Not legible |", "|---|---|---|---|---|"]
     for name, _, _ in TIMBER_PERIODS:
         c = per[name]
@@ -1286,6 +1372,7 @@ def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_cou
            f"(95% interval {ci(L, dec)}), so its error rate is at most **{ratio_bound(L, dec):.2f} times** the hand "
            f"transcription's (95%).\n",
            *without_unsure(rows_in, "the hand transcription", ratio_bound),
+           *money_section(rows_in, n_fig["pounds"], "the hand transcription", ratio_bound),
            f"**By line** (figures on one line are not independent): of {len(by_line):,} lines with a disagreement, "
            f"{only_l:,} have only figures this layer misread and {only_h:,} only figures the hand misread "
            f"({lines_with['undecided']:,} have an undecided one). The same test on lines: chance of this layer losing "

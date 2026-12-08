@@ -399,6 +399,12 @@ is run by hand (it is not part of the build) and writes `cust4_two_readings.tsv`
   an abstention, lowering its recall but not its precision). Precision and recall of whole lines (lines left out,
   added, or misread so they cannot be paired) are not measured here; that needs a full check of sampled pages.
 
+- **Weighed in money.** A slip in the shillings or the cwt hardly moves a trade series; 10,000 read for 90,000
+  does. Each disagreement is weighed by the pounds it moves the figure (a quantity: the share it is out, times the
+  line's value), giving each reader's pounds misstated per pound compared, and the test is repeated on material
+  misreadings only (1% of the figure and £10 or more). The check sheet runs from the most pounds at stake to the
+  least, so checking its top settles most of the money in doubt.
+
 The two hand sources are scored apart, since they overlap for Canada's timber in 1825-1852. See
 `CUST4_TWO_READINGS_REPORT.md` for the current figures. The decided disagreements so far go both ways in about equal
 numbers: nothing shows this layer misreads more often than the hand transcriptions, and the bound on how much more
