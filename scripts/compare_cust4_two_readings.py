@@ -478,6 +478,10 @@ def load_hand():
             d = HAND_DIV[r["destination_as_printed"]]
             if d == "England" and int(r["year_start"]) >= 1830:
                 d = "United Kingdom"  # the ledgers from 1830 have one division; Layer 1 labels it England
+            # The hand series sometimes gives one name to two rows in a division: the same line copied twice, or two
+            # ledger lines under one name (1837 Canada has two "Lathwood 5ft long or upwards", one of them the
+            # ledger's "under 5 feet"). Keep every row; main() compares the division only if the rows agree.
+            ln.setdefault("copies", defaultdict(list))[d].append((r["amount_as_printed"], r["value_as_printed"]))
             ln["amount"][d] = r["amount_as_printed"]
             ln["value"][d] = r["value_as_printed"]
             ln["rows"][d] = r["record_id"]
@@ -953,6 +957,7 @@ def main():
     n_fig = Counter()
     line_err = Counter()
     excluded_pairs = 0
+    skipped_fig = 0
     for h, l in pairs:
         line_flags = set()
         pf = Counter()
@@ -960,6 +965,12 @@ def main():
             for div in DIVS:
                 a, b = l[field].get(div, "").strip(), h[field].get(div, "").strip()
                 if not a or not b or (field == "amount" and is_value_unit(l["unit"])):
+                    continue
+                copies = h.get("copies", {}).get(div, [])
+                fi = 0 if field == "amount" else 1
+                if any(not same(field, c[fi], b, l["unit"]) for c in copies if c[fi].strip()):
+                    # which of the hand's rows is this ledger line cannot be told without looking at the figures
+                    skipped_fig += 1
                     continue
                 pf[field] += 1
                 lv = line_farthings(l["value"].get(div, ""), h["value"].get(div, ""))
@@ -1076,7 +1087,7 @@ def main():
             w.writerow(r)
 
     write_check_sheet(rows + timber_rows)
-    report(rows, len(pairs) - excluded_pairs, excluded_pairs, n_fig, skipped, timber_rows, timber_counts)
+    report(rows, len(pairs) - excluded_pairs, excluded_pairs, n_fig, skipped, timber_rows, timber_counts, skipped_fig)
 
 
 def write_check_sheet(rows):
@@ -1298,7 +1309,7 @@ def timber_section(trows, counts, pct, ci, ratio_bound):
     return out + [""]
 
 
-def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_counts=None):
+def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_counts=None, n_two_rows=0):
     rows_in = [r for r in rows if r["misread_by"] not in ("not_same_line", "same_on_page")]
     N = n_fig["amount"] + n_fig["value"]
     v = Counter(r["misread_by"] for r in rows_in)
@@ -1349,7 +1360,11 @@ def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_cou
            f"- Left out: {n_excluded:,} matched lines ({n_fig['excluded']:,} figures) where the hand figure is this "
            "line plus another ledger line of the same kind of goods (the hand series adds several headings under one "
            "name: its 'Oars' is the ledger's Oars and Oars Free). Hand lines not matched: " +
-           "; ".join(f"{k} {n:,}" for k, n in skipped.most_common()) + ".\n",
+           "; ".join(f"{k} {n:,}" for k, n in skipped.most_common()) + ". "
+           f"Also left out: {n_two_rows:,} figures where the hand series gives one name to two rows of different "
+           "figures in a division (the same line copied twice with a difference, or two ledger lines under one name, "
+           "as 1837 Canada's two 'Lathwood 5ft long or upwards', one of them the ledger's 'under 5 feet'): which row "
+           "is the ledger line could be told only from the figures.\n",
            "## Result\n",
            "| | Figures | Share of figures compared |", "|---|---|---|",
            f"| Read alike | {N - len(rows_in):,} | {pct(N - len(rows_in), N)} |",
