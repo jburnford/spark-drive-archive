@@ -28,6 +28,7 @@ PUBLISHED = (
     + sorted(p for p in (ROOT / "layer2_llm" / "ttj").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
     + sorted(p for p in (ROOT / "layer2_llm" / "archive").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
     + sorted(p for p in (ROOT / "layer2_llm" / "urquhart_1910").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
+    + sorted(p for p in (ROOT / "layer2_llm" / "ta").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
     + sorted(p for p in (ROOT / "ports").glob("*") if p.suffix in (".tsv", ".md", ".json"))
     + sorted((DOCS / "data").glob("*.json"))
 )
@@ -54,7 +55,8 @@ def main():
     curated = sorted(GROUND.glob("curated_*.tsv")) + sorted((ROOT / "layer2_llm" / "cust4").glob("curated_*.tsv")) \
         + sorted((ROOT / "layer2_llm" / "ttj").glob("curated_*.tsv")) + sorted((ROOT / "ports").glob("curated_*.tsv")) \
         + sorted((ROOT / "layer2_llm" / "archive").glob("curated_*.tsv")) \
-        + sorted((ROOT / "layer2_llm" / "urquhart_1910").glob("curated_*.tsv"))
+        + sorted((ROOT / "layer2_llm" / "urquhart_1910").glob("curated_*.tsv")) \
+        + sorted((ROOT / "layer2_llm" / "ta").glob("curated_*.tsv"))
     manifest = {
         "vocabulary": "Open Empire historical trade commodities",
         "vocabulary_version": VOCAB_VERSION,

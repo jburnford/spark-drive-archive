@@ -42,7 +42,11 @@
     "curated_cust4_port_fixes.tsv": 6,
     "curated_cust4_regions.tsv": 118,
     "curated_urquhart_trade_crosswalk.tsv": 287,
-    "curated_urquhart_trade_lists.tsv": 4
+    "curated_urquhart_trade_lists.tsv": 4,
+    "curated_ta_bluebook_articles.tsv": 69,
+    "curated_ta_fertiliser_forms.tsv": 200,
+    "curated_ta_green_manures.tsv": 35,
+    "curated_ta_proposed_concepts.tsv": 18
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
@@ -469,6 +473,54 @@
     "layer2_llm/urquhart_1910/urquhart_trade_terms.tsv": {
       "sha256": "f93d3224de81187ce10394e18bfabb64231d3012ad7fd76d5938b2f3cabb6593",
       "bytes": 113822
+    },
+    "layer2_llm/ta/README.md": {
+      "sha256": "514467930632fb05612d872fd108d54b019db20025fff3bd9169273b5aea9bee",
+      "bytes": 6571
+    },
+    "layer2_llm/ta/TA_FERTILISER_REPORT.md": {
+      "sha256": "957e1bf75f2ae6fd8b946cf519d9c5a50cf219883a16f24ed6679c0488f20580",
+      "bytes": 7189
+    },
+    "layer2_llm/ta/bluebook_fertiliser_imports.tsv": {
+      "sha256": "2ec17c3ad98a82bf381ff6f610b70dd7e7e16b1d75850e8cf7f1f1b34436dabc",
+      "bytes": 191363
+    },
+    "layer2_llm/ta/curated_ta_bluebook_articles.tsv": {
+      "sha256": "5355c12f1aae38e38ae660e064cde37872e241993a00fac7a5f02e9efc2cdac5",
+      "bytes": 3386
+    },
+    "layer2_llm/ta/curated_ta_fertiliser_forms.tsv": {
+      "sha256": "1215abcebaafb738e49a09dc8b7179c8b6e8501ddfa780d8a31cc2911ba6510c",
+      "bytes": 13103
+    },
+    "layer2_llm/ta/curated_ta_green_manures.tsv": {
+      "sha256": "3372de6f975bd456a59b7628632b91aeb368918a9d5881d048e82940c41ba2fd",
+      "bytes": 1808
+    },
+    "layer2_llm/ta/curated_ta_proposed_concepts.tsv": {
+      "sha256": "b20e9a1ee59ceb5a8c21d4ab1df92a954c5c19f56ce73e0a865484e2ee1cf93a",
+      "bytes": 6133
+    },
+    "layer2_llm/ta/ta_bluebook_fertiliser_join.tsv": {
+      "sha256": "18afdbfc6749d12f24bb60645cfc1ac979dd1aad6b25ae4f4227783713bcacc1",
+      "bytes": 35699
+    },
+    "layer2_llm/ta/ta_fertiliser_class_years.tsv": {
+      "sha256": "4f3f0bc2855fd79690357114c721e2fb75ccb886fb85002deda247eb24fcbe85",
+      "bytes": 2969
+    },
+    "layer2_llm/ta/ta_fertiliser_review_queue.tsv": {
+      "sha256": "bf5ea8f069a924f2902546af1ce114f879387a5f6a27f09d3bc4f6d8742bf27d",
+      "bytes": 16140
+    },
+    "layer2_llm/ta/ta_fertiliser_terms.tsv": {
+      "sha256": "67e12e1bc4da5edee9bc96e34fd4d325ad30920d8fdc5585c626fb8bfa87aaa6",
+      "bytes": 78255
+    },
+    "layer2_llm/ta/ta_fertiliser_years.tsv": {
+      "sha256": "0d40f81134f32899ad8ecf43c4da82ac19dd99417506d174ef68533922b53840",
+      "bytes": 200689
     },
     "ports/PORT_GAZETTEER_REPORT.md": {
       "sha256": "923adf530d7d5575de69946b2c8159f5c670624f4ce7a47b7eaeed3796ac143a",
