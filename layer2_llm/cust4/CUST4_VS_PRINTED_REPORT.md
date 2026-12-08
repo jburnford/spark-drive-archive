@@ -33,3 +33,7 @@ The ledgers and the print value goods differently in some years (the print's com
 | 1855 | 101 | 2 | 0 | 2 | 0 | 0 | 97 | 4.0% |
 | All | 101 | 2 | 0 | 2 | 0 | 0 | 97 | 4.0% |
 
+## Checked on the ledger page
+
+The 77 quantities that differ in one digit are in `cust4_vs_printed_to_check.csv` for checking on the ledger page image; 0 answered so far.
+

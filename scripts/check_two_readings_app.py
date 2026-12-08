@@ -34,7 +34,7 @@ IMAGES = Path(os.environ.get("OE_CUST4_IMAGES", "/mnt/data/jic823/tna_cust_ledge
 CHOICES = ["1", "2", "neither", "both", "illegible", "not found"]
 ANSWER_FIELDS = ["which_is_right", "unsure", "figure_on_page", "notes"]
 # What the page shows of a row (record_id is sent only as part of the key).
-SHOWN = ["check_no", "pounds_at_stake", "year", "tna_ref", "ledger_page", "line_on_image", "line_above", "line_below", "origin",
+SHOWN = ["check_no", "pounds_at_stake", "stake_note", "year", "tna_ref", "ledger_page", "line_on_image", "line_above", "line_below", "origin",
          "heading", "division", "field", "unit", "reading_1", "reading_2"]
 LOCK = threading.Lock()
 
@@ -313,7 +313,7 @@ function show(k) {
     <dt>Heading</dt><dd>${esc(r.heading)}</dd>
     <dt>Column</dt><dd><b>${esc(r.division)}</b>, ${r.field === "value" ? "value (£ s d)" : "quantity"}${r.unit ? " &middot; " + esc(r.unit) : ""}</dd>
     <dt>On image</dt><dd>line ${esc(r.line_on_image || "?")}</dd>
-    <dt>At stake</dt><dd>${r.pounds_at_stake ? "about £" + Math.round(+r.pounds_at_stake).toLocaleString() : "not weighed (no value on the line)"}</dd></dl>
+    <dt>At stake</dt><dd>${r.pounds_at_stake ? "about £" + Math.round(+r.pounds_at_stake).toLocaleString() : (r.stake_note || "not weighed (no value on the line)")}</dd></dl>
     <div class="where">above: ${esc(r.line_above) || "&mdash;"}</div>
     <div class="where target"><b>this line: ${esc(r.origin)}${r.heading ? ": " + esc(r.heading) : ""}</b></div>
     <div class="where">below: ${esc(r.line_below) || "&mdash;"}</div>`;
