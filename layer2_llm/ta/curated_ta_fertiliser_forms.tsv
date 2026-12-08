@@ -1,0 +1,205 @@
+# Curated crosswalk: wordings the Tropical Agriculturist's entity extraction gives for fertilisers, manures and their sources, linked to the commodity vocabulary. Applied by scripts/build_ta_fertiliser_layer.py.
+# form = the extraction's normalised name, lower case, punctuation removed. class: purchased (a fertiliser bought and sold), amendment (lime, gypsum and other soil dressings), farm (manure made on the estate or farm), green_manure (a plant grown or lopped to manure the soil), general (manure or fertiliser in general), nutrient (a plant food named as such, not a good), crop (a crop named as the thing manured), exclude (not a fertiliser).
+# concept = an htc: concept of the vocabulary, or a ta: key of curated_ta_proposed_concepts.tsv (proposed, not yet minted). relation is how the wording stands to the concept. role_filter manure = count a mention only when the extraction's role for it speaks of manure, fertiliser, dressing or soil; blank = count every mention.
+# source_basis = where the fertility came from in the period, which is not always where a modern reader would place it: mined (nitrate beds, potash salts, rock phosphate), deposit (guano), industrial (a by-product of gas, coke or steel), synthetic (made by electric or chemical process), manufactured (rock or bone treated with acid), animal (slaughterhouse and fishery waste, bone), oilseed (the cake left after pressing oil), plant (grown on the land), farm (dung, compost, ash), mineral (lime, gypsum, salt).
+form	class	concept	relation	role_filter	source_basis	note
+sulphate of ammonia	purchased	htc:doc_sulphate_of_ammonia	exact		industrial	By-product of gasworks and coke ovens: nitrogen from coal.
+ammonium sulphate	purchased	htc:doc_sulphate_of_ammonia	exact		industrial	
+ammonia sulphate	purchased	htc:doc_sulphate_of_ammonia	exact		industrial	
+nitrate of soda	purchased	htc:1158	exact		mined	Chilean nitrate.
+sodium nitrate	purchased	htc:1158	exact		mined	
+chili saltpetre	purchased	htc:1158	exact		mined	
+nitrate	purchased	htc:1158	close	manure	mined	As a manure in this period, "nitrate" alone is Chilean nitrate of soda.
+superphosphate	purchased	ta:superphosphate	exact		manufactured	Rock phosphate or bone treated with sulphuric acid.
+superphosphates	purchased	ta:superphosphate	exact		manufactured	
+superphosphate of lime	purchased	ta:superphosphate	exact		manufactured	
+super phosphate	purchased	ta:superphosphate	exact		manufactured	
+acid phosphate	purchased	ta:superphosphate	exact		manufactured	American name for superphosphate.
+double superphosphate	purchased	ta:superphosphate	narrower		manufactured	
+concentrated superphosphate	purchased	ta:superphosphate	narrower		manufactured	
+basic superphosphate	purchased	ta:superphosphate	narrower		manufactured	
+dissolved bones	purchased	ta:superphosphate	narrower		manufactured	Bone superphosphate: bones treated with acid.
+bone superphosphate	purchased	ta:superphosphate	narrower		manufactured	
+sombreorum	purchased	ta:superphosphate	broad		manufactured	A proprietary superphosphate manure.
+basic slag	purchased	ta:basic_slag	exact		industrial	Phosphate by-product of basic (Thomas) steelmaking.
+thomas phosphate	purchased	ta:basic_slag	exact		industrial	
+thomas phosphate powder	purchased	ta:basic_slag	exact		industrial	
+thomas slag	purchased	ta:basic_slag	exact		industrial	
+basic phosphate	purchased	ta:basic_slag	close		industrial	
+kainit	purchased	ta:kainit	exact		mined	Potash salt from the Stassfurt deposits.
+kainite	purchased	ta:kainit	exact		mined	
+sulphate of potash	purchased	ta:sulphate_of_potash	exact		mined	
+potassium sulphate	purchased	ta:sulphate_of_potash	exact		mined	
+muriate of potash	purchased	ta:muriate_of_potash	exact		mined	
+potassium chloride	purchased	ta:muriate_of_potash	exact		mined	
+chloride of potash	purchased	ta:muriate_of_potash	exact		mined	
+potash	purchased	ta:potash_salts	broad	manure	mined	As a manure after about 1870, potash means the Stassfurt potash salts, not wood-ash pot ashes (htc:0063).
+potash salts	purchased	ta:potash_salts	exact		mined	
+calcium cyanamide	purchased	ta:calcium_cyanamide	exact		synthetic	Made in the electric furnace from 1905.
+cyanamide	purchased	ta:calcium_cyanamide	exact	manure	synthetic	
+nitrolim	purchased	ta:calcium_cyanamide	exact		synthetic	Trade name of calcium cyanamide.
+nitrolime	purchased	ta:calcium_cyanamide	exact		synthetic	
+nitrate of lime	purchased	ta:nitrate_of_lime	exact		synthetic	Norwegian nitrate, made by the electric arc.
+calcium nitrate	purchased	ta:nitrate_of_lime	exact		synthetic	
+ammonium phosphate	purchased	ta:ammonium_phosphate	exact		synthetic	
+ammophos	purchased	ta:ammonium_phosphate	exact		synthetic	Trade name.
+ammo phos	purchased	ta:ammonium_phosphate	exact		synthetic	
+nicifos	purchased	ta:ammonium_phosphate	broad		synthetic	Trade name of a nitrogen and phosphate compound fertiliser.
+urea	purchased	ta:urea	exact	manure	synthetic	
+nitrate of potash	purchased	htc:0328	exact	manure	mined	Saltpetre, used as a manure.
+potassium nitrate	purchased	htc:0328	exact	manure	mined	
+saltpetre	purchased	htc:0328	exact	manure	mined	
+nitre	purchased	htc:0328	exact	manure	mined	
+nitrate of ammonia	purchased	htc:doc_nitrate_of_ammonia	exact	manure	synthetic	
+ammonium nitrate	purchased	htc:doc_nitrate_of_ammonia	exact	manure	synthetic	
+muriate of ammonia	purchased	htc:1367	exact	manure	industrial	
+sal ammoniac	purchased	htc:1367	exact	manure	industrial	
+ammonium chloride	purchased	htc:1367	exact	manure	industrial	
+guano	purchased	htc:0271	exact		deposit	
+peruvian guano	purchased	htc:0271	narrower		deposit	
+bats guano	purchased	htc:0271	narrower		deposit	
+phosphatic guano	purchased	htc:0271	narrower		deposit	
+phosphates	purchased	htc:0509	exact	manure	mined	
+phosphate	purchased	htc:0509	exact	manure	mined	
+mineral phosphates	purchased	htc:0542	close		mined	
+mineral phosphate	purchased	htc:0542	close		mined	
+rock phosphate	purchased	htc:0542	exact		mined	
+phosphate of lime	purchased	htc:0542	close	manure	mined	
+precipitated phosphate	purchased	htc:0509	broad		manufactured	Phosphate of lime precipitated from bone or rock in acid.
+ephos phosphate	purchased	htc:0542	narrower		mined	Trade name of a ground North African rock phosphate.
+bone meal	purchased	htc:0189	narrower		animal	Bones ground for manure.
+bonemeal	purchased	htc:0189	narrower		animal	
+bone dust	purchased	htc:0189	narrower		animal	
+bonedust	purchased	htc:0189	narrower		animal	
+steamed bone meal	purchased	htc:0189	narrower		animal	
+steamed bone flour	purchased	htc:0189	narrower		animal	
+steamed bone dust	purchased	htc:0189	narrower		animal	
+steamed bones	purchased	htc:0189	narrower		animal	
+crushed bones	purchased	htc:0189	narrower		animal	
+bone manure	purchased	htc:0189	close		animal	
+bone phosphate	purchased	htc:0189	close		animal	
+bone ash	purchased	htc:0189	close		animal	
+bones	purchased	htc:0189	close	manure	animal	Bones named as a manure; bones in general are htc:0357.
+dried blood	purchased	ta:dried_blood	exact		animal	Slaughterhouse blood, dried for manure.
+blood meal	purchased	ta:dried_blood	exact		animal	
+fish manure	purchased	ta:fish_manure	exact		animal	
+fish guano	purchased	ta:fish_manure	exact		animal	Fish refuse dried and ground; not a guano deposit.
+crushed fish	purchased	ta:fish_manure	exact		animal	
+fish meal	purchased	ta:fish_manure	close	manure	animal	
+fish	purchased	ta:fish_manure	close	manure	animal	Fish named as a manure.
+animal meal	purchased	ta:animal_meal	exact		animal	Meat and bone refuse of the packing houses, dried for manure.
+sterilised animal meal	purchased	ta:animal_meal	exact		animal	
+tankage	purchased	ta:animal_meal	exact		animal	
+frey bentos guano	purchased	ta:animal_meal	narrower		animal	Made from meat refuse at Fray Bentos, Uruguay; not a guano deposit.
+shoddy	purchased	htc:1653	close	manure	animal	Woollen rag waste used as a nitrogenous manure.
+castor cake	purchased	ta:castor_cake	exact		oilseed	Ceylon's Blue Books enter it under Fertilizers, not oil seed cake: it is not fit to feed.
+castor poonac	purchased	ta:castor_cake	exact		oilseed	
+white castor cake	purchased	ta:castor_cake	narrower		oilseed	
+castor oil cake	purchased	ta:castor_cake	exact		oilseed	
+castor	purchased	ta:castor_cake	close	manure	oilseed	
+groundnut cake	purchased	ta:groundnut_cake	exact	manure	oilseed	
+ground nut cake	purchased	ta:groundnut_cake	exact	manure	oilseed	
+rape cake	purchased	htc:1091	exact	manure	oilseed	
+mustard cake	purchased	htc:1091	close	manure	oilseed	Indian mustard and rape cakes are both from Brassica seed.
+cotton cake	purchased	htc:0741	exact	manure	oilseed	
+cotton seed cake	purchased	htc:0741	exact	manure	oilseed	
+cotton seed meal	purchased	htc:0741	close	manure	oilseed	
+cotton seed	purchased	htc:0741	close	manure	oilseed	Cotton seed named as a manure.
+linseed cake	purchased	htc:0447	exact	manure	oilseed	Mostly a cattle food in the journal; counted only where named as a manure.
+coconut cake	purchased	ta:coconut_poonac	exact	manure	oilseed	
+coconut poonac	purchased	ta:coconut_poonac	exact	manure	oilseed	
+poonac	purchased	ta:coconut_poonac	close	manure	oilseed	In Ceylon, poonac alone means coconut poonac; also a Ceylon export.
+copra cake	purchased	ta:coconut_poonac	exact	manure	oilseed	
+coconut oil cake	purchased	ta:coconut_poonac	exact	manure	oilseed	
+chekku poonac	purchased	ta:coconut_poonac	narrower	manure	oilseed	Pressed in the bullock mill (chekku).
+gingelly poonac	purchased	ta:gingelly_poonac	exact	manure	oilseed	Sesame cake.
+gingelly cake	purchased	ta:gingelly_poonac	exact	manure	oilseed	
+oil cake	purchased	htc:0166	exact	manure	oilseed	
+oilcake	purchased	htc:0166	exact	manure	oilseed	
+oil cakes	purchased	htc:0166	exact	manure	oilseed	
+oilcakes	purchased	htc:0166	exact	manure	oilseed	
+cake	purchased	htc:0166	broad	manure	oilseed	
+bean cake	purchased	htc:1026	broad	manure	oilseed	Soy bean cake.
+soy bean cake	purchased	htc:1026	broad	manure	oilseed	
+palm kernel cake	purchased	htc:1026	broad	manure	oilseed	
+safflower cake	purchased	htc:1026	broad	manure	oilseed	
+cattle cake	purchased	htc:1026	broad	manure	oilseed	
+poudrette	purchased				farm	Dried night soil sold as manure.
+lime	amendment	ta:agricultural_lime	exact	manure	mineral	Lime as a soil dressing; the fruit and the tree are excluded by the role filter.
+quick lime	amendment	ta:agricultural_lime	exact	manure	mineral	
+burnt lime	amendment	ta:agricultural_lime	exact	manure	mineral	
+slaked lime	amendment	ta:agricultural_lime	exact	manure	mineral	
+caustic lime	amendment	ta:agricultural_lime	exact	manure	mineral	
+carbonate of lime	amendment	ta:agricultural_lime	close	manure	mineral	
+gas lime	amendment	ta:agricultural_lime	close	manure	industrial	Spent lime from gasworks.
+chalk	amendment	htc:doc_chalk	exact	manure	mineral	
+marl	amendment			manure	mineral	
+gypsum	amendment	htc:0936	exact	manure	mineral	
+sulphate of lime	amendment	htc:0936	exact	manure	mineral	
+salt	amendment	htc:0257	exact	manure	mineral	Salt as a manure, chiefly for coconuts.
+common salt	amendment	htc:0257	exact	manure	mineral	
+sulphate of iron	amendment			manure	mineral	
+cattle manure	farm				farm	
+cattle dung	farm				farm	
+cowdung	farm				farm	
+cow dung	farm				farm	
+farmyard manure	farm				farm	
+pen manure	farm				farm	
+stable manure	farm				farm	
+compost	farm				farm	
+adco	farm				farm	A process for making compost from estate waste.
+wood ashes	farm				farm	
+ashes	farm			manure	farm	
+soot	farm			manure	farm	
+coir dust	farm			manure	farm	
+seaweed	farm			manure	plant	
+kelp	farm			manure	plant	
+green manure	green_manure				plant	The practice in general.
+manure	general	htc:0448	broad			
+manures	general	htc:0448	broad			
+fertilisers	general	htc:0854	broad			
+fertilizer	general	htc:0854	broad			
+artificial manures	general	htc:0854	broad			
+nitrates	general			manure		
+mixed manure	general					
+organic mixture	general					
+mineral mixture	general					
+nitrogen	nutrient					
+phosphoric acid	nutrient					
+tea	crop	htc:0081		manure		
+coffee	crop	htc:0076		manure		
+rubber	crop	htc:0015		manure		
+hevea	crop	htc:0015		manure		
+cacao	crop	htc:0138		manure		
+coconut	crop	htc:0843		manure		
+coconuts	crop	htc:0843		manure		
+paddy	crop	htc:0701		manure		
+potatoes	crop	htc:0040		manure		
+sugar cane	crop			manure		
+sugarcane	crop			manure		
+tobacco	crop	htc:0128		manure		
+wheat	crop	htc:0001		manure		
+gum ammoniacum	exclude					A drug resin; matched only on "ammon".
+ammoniacum	exclude					
+sum ammoniacum	exclude					
+lime juice	exclude					
+concentrated lime juice	exclude					
+raw lime juice	exclude					
+lime oil	exclude					
+citrate of lime	exclude					
+acetate of lime	exclude					
+sweet lime	exclude					
+west indian lime	exclude					
+british guiana lime	exclude					
+lime tree	exclude					
+berrya ammonilla	exclude					Trincomalee wood, a timber tree.
+permanganate of potash	exclude					
+caustic potash	exclude					
+chloride of lime	exclude					Bleach and disinfectant.
+lime sulphur	exclude					Fungicide.
+lime sulphur solution	exclude					
+milk of lime	exclude					
+lime water	exclude					
+hoof and mouth disease	exclude					
+ammonia	exclude					Mostly the chemical, in latex and dairy work.
+ammonium carbonate	exclude					
