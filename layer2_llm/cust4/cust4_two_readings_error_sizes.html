@@ -44,33 +44,27 @@ th:first-child, td:first-child { text-align: left; }
 </style></head>
 <body><div class="viz-root">
 <h1>Misreadings by pounds at stake</h1>
-<p class="sub">CUST 4, British North America, 1809–1852: figures where the Gemini layer and the hand transcription
-disagree, by how many pounds the misreading moves the line's value (on a log scale). Each misreading is put to the
-reader a check showed wrong: ledger sums, the official rate, or the page image (145 rows checked so far).</p>
+<p class="sub">CUST 4, British North America, 1809–1852 (Layer 1 hand series): figures where the Gemini layer and
+the hand transcription disagree, by how many pounds the misreading moves the line's value, in bands a factor of ten
+apart. Each misreading is put to the reader a check showed wrong: ledger sums, the official rate, or the page image
+(137 rows checked on the page so far).</p>
 <div class="legend">
   <span><i class="sw" style="background:var(--series-1)"></i>Gemini misread</span>
   <span><i class="sw" style="background:var(--series-2)"></i>Hand transcription misread</span>
   <span><i class="sw undec"></i>Not yet decided</span>
 </div>
-<svg id="chart" viewBox="0 0 860 360" role="img" aria-label="Grouped column chart of misreadings by pounds at stake"></svg>
+<svg id="chart" viewBox="0 0 860 372" role="img" aria-label="Grouped column chart of misreadings by pounds at stake"></svg>
 <div class="tip" id="tip"></div>
-<p class="note">Gemini's extra misreadings are under £1 (fractions, pence, feet, the low digits) or on lines with no value; from £10 to
-£1,000 the hand transcription misread more. Above £100 the
-hand transcription misread 13 figures and Gemini 6. Four of Gemini's six are in the 1820 and 1842 ledgers, whose scans are
-poor; ten of the hand's thirteen are in 1811–12. Not shown: 8 figures both misread. Lines with no value (quantities only) cannot be weighed in pounds.</p>
+<p class="note">Above £100 the hand transcription misread 13 figures and Gemini 7. By ledger year, Gemini: 1820 (2), 1825, 1837, 1842 (3); the hand: 1811 (3), 1812 (8), 1825, 1832. Not shown: 10 figures both misread. 1 of the misreadings counted rests on a page answer marked not sure. Lines with no value (quantities only) cannot be weighed in pounds.</p>
 <details><summary>Table view</summary>
 <table id="tbl"><thead><tr><th>Pounds at stake</th><th>Gemini misread</th><th>Hand misread</th><th>Not yet decided</th></tr></thead><tbody></tbody></table>
 </details>
 </div>
 <script>
 const BINS = ["Under £1", "£1–10", "£10–100", "£100–1,000", "£1,000 or more", "No value on line"];
-const DATA = {
-  gemini:    [32, 8, 7, 2, 4, 10],
-  hand:      [16, 9, 10, 11, 2, 3],
-  undecided: [22, 16, 18, 7, 4, 0],
-};
-const W = 860, H = 360, L = 44, R = 8, T = 18, B = 46;
-const max = 35, ticks = [0, 10, 20, 30];
+const DATA = {"gemini": [32, 8, 7, 2, 5, 10], "hand": [16, 9, 10, 11, 2, 3], "undecided": [22, 16, 18, 7, 1, 0]};
+const W = 860, H = 372, L = 44, R = 8, T = 30, B = 46;
+const max = 40, ticks = [0, 10, 20, 30, 40];
 const svg = document.getElementById("chart"), ns = "http://www.w3.org/2000/svg";
 const el = (n, a, p = svg) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
 const y = v => T + (H - T - B) * (1 - v / max);
@@ -107,7 +101,7 @@ BINS.forEach((bin, i) => {
 el("line", {x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: "var(--text-secondary)", "stroke-width": 1});
 const sep = L + slot * (n - 1) + gapBefore / 2;
 el("line", {x1: sep, x2: sep, y1: T + 10, y2: y(0), stroke: "var(--grid)", "stroke-width": 1});
-el("text", {x: 6, y: T - 4}).textContent = "Misread figures";
+el("text", {x: 6, y: 12}).textContent = "Misread figures";
 const tb = document.querySelector("#tbl tbody");
 BINS.forEach((b, i) => { const r = tb.insertRow(); [b, DATA.gemini[i], DATA.hand[i], DATA.undecided[i]].forEach(v => r.insertCell().textContent = v); });
 </script>

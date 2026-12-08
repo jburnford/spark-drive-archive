@@ -21,7 +21,8 @@ for this layer's errors only); `cust4_two_readings_to_check.csv` lists every dis
 which reading is the machine's, for deciding on the page images.
 
 Outputs (layer2_llm/cust4/): cust4_two_readings.tsv (every compared figure on which the readings differ, with the
-evidence and verdict) and CUST4_TWO_READINGS_REPORT.md (the scores). Regenerated on every run.
+evidence and verdict), CUST4_TWO_READINGS_REPORT.md (the scores) and cust4_two_readings_error_sizes.html (a
+histogram of the misreadings by pounds at stake). Regenerated on every run.
 """
 import csv
 import gzip
@@ -1087,7 +1088,156 @@ def main():
             w.writerow(r)
 
     write_check_sheet(rows + timber_rows)
+    write_error_sizes(rows)
     report(rows, len(pairs) - excluded_pairs, excluded_pairs, n_fig, skipped, timber_rows, timber_counts, skipped_fig)
+
+
+ERROR_SIZE_BANDS = [(1, "Under £1"), (10, "£1–10"), (100, "£10–100"), (1000, "£100–1,000"), (None, "£1,000 or more")]
+
+
+def write_error_sizes(rows):
+    """cust4_two_readings_error_sizes.html: a histogram of Layer 1's misreadings by pounds at stake, one column per
+    reader in each band and the undecided ones as an outline; rebuilt on every run with the page answers so far."""
+    labels = [b for _, b in ERROR_SIZE_BANDS] + ["No value on line"]
+
+    def band(pounds):
+        if pounds is None:
+            return len(ERROR_SIZE_BANDS)
+        return next(i for i, (lim, _) in enumerate(ERROR_SIZE_BANDS) if lim is None or pounds < lim)
+
+    l1 = [r for r in rows if r["source"].startswith("Layer 1")]
+    data = {k: [0] * len(labels) for k in ("gemini", "hand", "undecided")}
+    for r in l1:
+        k = {"layer": "gemini", "hand": "hand", "undecided": "undecided"}.get(r["misread_by"])
+        if k:
+            data[k][band(r["_size"][1])] += 1
+    big = {w: Counter(r["year"] for r in l1 if r["misread_by"] == w and (r["_size"][1] or 0) >= 100)
+           for w in ("layer", "hand")}
+    years = lambda c: ", ".join(f"{y} ({n})" if n > 1 else y for y, n in sorted(c.items())) or "none"
+    both = sum(r["misread_by"] == "both" for r in l1)
+    unsure = sum(r["strength"] == "not sure" and r["misread_by"] in ("layer", "hand") for r in l1)
+    note = (f"Above £100 the hand transcription misread {sum(big['hand'].values())} figures and Gemini "
+            f"{sum(big['layer'].values())}. By ledger year, Gemini: {years(big['layer'])}; the hand: "
+            f"{years(big['hand'])}. Not shown: {both} figures both misread. {unsure} of the misreadings counted "
+            f"{'rests' if unsure == 1 else 'rest'} on a page answer marked not sure. Lines with no value (quantities only) cannot be weighed in pounds.")
+    checked = sum(1 for r in check_sheet_rows() if r.get("which_is_right"))
+    top = max(max(v) for v in data.values()) or 1
+    step = 5 if top <= 20 else 10 if top <= 60 else 20
+    ticks = list(range(0, -(-top // step) * step + 1, step))
+    page = (ERROR_SIZE_PAGE.replace("__DATA__", json.dumps(data)).replace("__MAX__", str(max(ticks[-1], top * 1.12)))
+            .replace("__TICKS__", json.dumps(ticks)).replace("__CHECKED__", f"{checked:,}").replace("__NOTE__", note))
+    (OUT / "cust4_two_readings_error_sizes.html").write_text(page, encoding="utf-8")
+
+
+ERROR_SIZE_PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CUST 4: misreadings by pounds at stake</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e6e6e6; --series-1: #257de0; --series-2: #f47230;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #2e2e2e; --series-1: #338ced; --series-2: #e76624;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #2e2e2e; --series-1: #338ced; --series-2: #e76624;
+}
+body { margin: 0; }
+.viz-root { background: var(--surface-1); color: var(--text-primary); font: 14px/1.45 system-ui, sans-serif;
+  padding: 20px 24px; max-width: 900px; }
+h1 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); margin: 0 0 14px; max-width: 760px; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 6px; font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw.undec { border: 1.5px dashed var(--text-secondary); box-sizing: border-box; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 12px; }
+svg .val { fill: var(--text-primary); font-size: 11.5px; }
+svg .cat { fill: var(--text-primary); font-size: 12.5px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--grid); border-radius: 6px; padding: 6px 9px; font-size: 12.5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; white-space: nowrap; }
+details { margin-top: 14px; }
+summary { cursor: pointer; color: var(--text-secondary); }
+table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 12px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+.note { color: var(--text-secondary); font-size: 12.5px; margin-top: 12px; max-width: 760px; }
+</style></head>
+<body><div class="viz-root">
+<h1>Misreadings by pounds at stake</h1>
+<p class="sub">CUST 4, British North America, 1809–1852 (Layer 1 hand series): figures where the Gemini layer and
+the hand transcription disagree, by how many pounds the misreading moves the line's value, in bands a factor of ten
+apart. Each misreading is put to the reader a check showed wrong: ledger sums, the official rate, or the page image
+(__CHECKED__ rows checked on the page so far).</p>
+<div class="legend">
+  <span><i class="sw" style="background:var(--series-1)"></i>Gemini misread</span>
+  <span><i class="sw" style="background:var(--series-2)"></i>Hand transcription misread</span>
+  <span><i class="sw undec"></i>Not yet decided</span>
+</div>
+<svg id="chart" viewBox="0 0 860 372" role="img" aria-label="Grouped column chart of misreadings by pounds at stake"></svg>
+<div class="tip" id="tip"></div>
+<p class="note">__NOTE__</p>
+<details><summary>Table view</summary>
+<table id="tbl"><thead><tr><th>Pounds at stake</th><th>Gemini misread</th><th>Hand misread</th><th>Not yet decided</th></tr></thead><tbody></tbody></table>
+</details>
+</div>
+<script>
+const BINS = ["Under £1", "£1–10", "£10–100", "£100–1,000", "£1,000 or more", "No value on line"];
+const DATA = __DATA__;
+const W = 860, H = 372, L = 44, R = 8, T = 30, B = 46;
+const max = __MAX__, ticks = __TICKS__;
+const svg = document.getElementById("chart"), ns = "http://www.w3.org/2000/svg";
+const el = (n, a, p = svg) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+const y = v => T + (H - T - B) * (1 - v / max);
+for (const t of ticks) {
+  el("line", {x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: "var(--grid)", "stroke-width": 1});
+  el("text", {x: L - 8, y: y(t) + 4, "text-anchor": "end"}).textContent = t;
+}
+const n = BINS.length, gapBefore = 26;               // extra air before the "no value" group
+const slot = (W - L - R - gapBefore) / n, bw = 22, gap = 2;
+const series = [["gemini", "var(--series-1)", "Gemini misread"], ["hand", "var(--series-2)", "Hand transcription misread"],
+                ["undecided", null, "Not yet decided"]];
+const tip = document.getElementById("tip");
+const roundTop = (x, y0, w, h, r) => h <= 0 ? "" :
+  `M${x},${y0 + h}V${y0 + Math.min(r, h)}Q${x},${y0} ${x + Math.min(r, w / 2)},${y0}H${x + w - Math.min(r, w / 2)}Q${x + w},${y0} ${x + w},${y0 + Math.min(r, h)}V${y0 + h}Z`;
+BINS.forEach((bin, i) => {
+  const cx = L + slot * i + slot / 2 + (i === n - 1 ? gapBefore : 0);
+  const x0 = cx - (3 * bw + 2 * gap) / 2;
+  series.forEach(([key, color, label], s) => {
+    const v = DATA[key][i], x = x0 + s * (bw + gap), top = y(v), h = y(0) - top;
+    if (v > 0) {
+      el("path", color ? {d: roundTop(x, top, bw, h, 4), fill: color}
+                       : {d: roundTop(x + 0.75, top + 0.75, bw - 1.5, h - 0.75, 4), fill: "none",
+                          stroke: "var(--text-secondary)", "stroke-width": 1.5, "stroke-dasharray": "3 2"});
+      el("text", {x: x + bw / 2, y: top - 5, "text-anchor": "middle", class: "val"}).textContent = v;
+    }
+    const hit = el("rect", {x: x - 1, y: T, width: bw + 2, height: y(0) - T, fill: "transparent"});
+    hit.addEventListener("mousemove", e => { tip.style.display = "block";
+      tip.innerHTML = `<b>${bin}</b><br>${label}: ${v}`;
+      tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
+    hit.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
+  el("text", {x: cx, y: H - B + 20, "text-anchor": "middle", class: "cat"}).textContent = bin;
+});
+el("line", {x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: "var(--text-secondary)", "stroke-width": 1});
+const sep = L + slot * (n - 1) + gapBefore / 2;
+el("line", {x1: sep, x2: sep, y1: T + 10, y2: y(0), stroke: "var(--grid)", "stroke-width": 1});
+el("text", {x: 6, y: 12}).textContent = "Misread figures";
+const tb = document.querySelector("#tbl tbody");
+BINS.forEach((b, i) => { const r = tb.insertRow(); [b, DATA.gemini[i], DATA.hand[i], DATA.undecided[i]].forEach(v => r.insertCell().textContent = v); });
+</script>
+</body></html>
+"""
 
 
 def write_check_sheet(rows):
@@ -1216,7 +1366,9 @@ def money_section(rows_in, pounds_compared, other, ratio_bound):
            f"{per(by['layer'] + by['both'] + by['undecided'])} |",
            f"| {other[0].upper() + other[1:]} | £{by['hand'] + by['both']:,.0f} | {per(by['hand'] + by['both'])} | "
            f"{per(by['hand'] + by['both'] + by['undecided'])} |", "",
-           f"Undecided disagreements put £{by['undecided']:,.0f} at stake; the check sheet lists the largest first."
+           f"Undecided disagreements put £{by['undecided']:,.0f} at stake; the check sheet lists the largest first." +
+           (" `cust4_two_readings_error_sizes.html` draws these misreadings as a histogram by pounds at stake."
+            if other == "the hand transcription" else "")
            + (f" {unknown:,} disagreements on lines with no value cannot be weighed." if unknown else "") + "\n",
            f"**Material misreadings only** ({100 * MATERIAL_SHARE:g}% of the figure and £{MATERIAL_POUNDS} or more): this "
            f"layer {Lm:,}, {other} {Hm:,}, undecided {mat['undecided']:,}" +
