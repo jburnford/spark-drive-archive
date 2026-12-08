@@ -47,7 +47,7 @@ th:first-child, td:first-child { text-align: left; }
 <p class="sub">CUST 4, British North America, 1809–1852 (Layer 1 hand series): figures where the Gemini layer and
 the hand transcription disagree, by how many pounds the misreading moves the line's value, in bands a factor of ten
 apart. Each misreading is put to the reader a check showed wrong: ledger sums, the official rate, or the page image
-(137 rows checked on the page so far).</p>
+(139 rows checked on the page so far).</p>
 <div class="legend">
   <span><i class="sw" style="background:var(--series-1)"></i>Gemini misread</span>
   <span><i class="sw" style="background:var(--series-2)"></i>Hand transcription misread</span>
@@ -55,14 +55,14 @@ apart. Each misreading is put to the reader a check showed wrong: ledger sums, t
 </div>
 <svg id="chart" viewBox="0 0 860 372" role="img" aria-label="Grouped column chart of misreadings by pounds at stake"></svg>
 <div class="tip" id="tip"></div>
-<p class="note">Above £100 the hand transcription misread 13 figures and Gemini 7. By ledger year, Gemini: 1820 (2), 1825, 1837, 1842 (3); the hand: 1811 (3), 1812 (8), 1825, 1832. Not shown: 10 figures both misread. 1 of the misreadings counted rests on a page answer marked not sure. Lines with no value (quantities only) cannot be weighed in pounds.</p>
+<p class="note">Above £100 the hand transcription misread 14 figures and Gemini 7. By ledger year, Gemini: 1820 (2), 1825, 1837, 1842 (3); the hand: 1811 (3), 1812 (8), 1825, 1832, 1842. Not shown: 10 figures both misread. 1 of the misreadings counted rests on a page answer marked not sure. Lines with no value (quantities only) cannot be weighed in pounds.</p>
 <details><summary>Table view</summary>
 <table id="tbl"><thead><tr><th>Pounds at stake</th><th>Gemini misread</th><th>Hand misread</th><th>Not yet decided</th></tr></thead><tbody></tbody></table>
 </details>
 </div>
 <script>
 const BINS = ["Under £1", "£1–10", "£10–100", "£100–1,000", "£1,000 or more", "No value on line"];
-const DATA = {"gemini": [32, 8, 7, 2, 5, 10], "hand": [16, 9, 10, 11, 2, 3], "undecided": [22, 16, 18, 7, 1, 0]};
+const DATA = {"gemini": [32, 8, 7, 2, 5, 10], "hand": [16, 9, 10, 11, 3, 3], "undecided": [22, 16, 18, 7, 0, 0]};
 const W = 860, H = 372, L = 44, R = 8, T = 30, B = 46;
 const max = 40, ticks = [0, 10, 20, 30, 40];
 const svg = document.getElementById("chart"), ns = "http://www.w3.org/2000/svg";
