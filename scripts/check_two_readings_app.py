@@ -267,7 +267,8 @@ textarea { height:58px; resize:vertical; }
   on this image; use the lines above and below to find it. Scroll to zoom, drag to move; the zoom and
   the columns in view are kept for the next row.
   Choosing 1, 2, both, illegible or not found saves and moves on; for "neither", type the figure and press
-  Enter. Where both readings look possible, choose the more plausible and mark it Not sure (S): it still
+  Enter (a figure that matches one of the readings is saved as that reading); a figure or note typed and not
+  yet saved is saved when you move to another row. Where both readings look possible, choose the more plausible and mark it Not sure (S): it still
   counts, and the report also gives the result without such answers. Arrow keys move between rows. Answers are saved to the sheet at once.</div>
 </aside>
 <script>
@@ -313,6 +314,7 @@ function show(k) {
     <div class="where">below: ${esc(r.line_below) || "&mdash;"}</div>`;
   $("r1").textContent = r.reading_1; $("r2").textContent = r.reading_2;
   $("fig").value = r.figure_on_page || ""; $("notes").value = r.notes || "";
+  dirty = false;
   mark(r.which_is_right); $("unsure").classList.toggle("on", !!r.unsure);
   $("status").textContent = r.which_is_right ? "Answered: " + r.which_is_right : ""; $("status").className = "";
   progress();
@@ -367,17 +369,38 @@ async function answer(a) {
   const out = await res.json();
   if (!res.ok) { $("status").textContent = out.error || "Not saved."; $("status").className = "err"; return false; }
   Object.assign(r, {which_is_right: a, unsure: unsure ? "yes" : "", figure_on_page: fig, notes}); mark(a); progress();
+  dirty = false;
   $("unsure").classList.toggle("on", unsure);
   $("status").innerHTML = '<span class="saved">Saved' + (unsure ? " (not sure)" : "") + '.</span>';
   return true;
 }
+// A figure or note typed but not yet saved. Leaving the row saves it: with the answer already given, or, for a
+// figure on a row not yet answered, as the reading it matches (else "neither").
+let dirty = false;
+const norm = s => String(s || "").replace(/[\s,]/g, "");
+function choiceFor(fig) {
+  const r = rows[i];
+  return norm(fig) === norm(r.reading_1) ? "1" : norm(fig) === norm(r.reading_2) ? "2" : "neither";
+}
+async function keepTyped() {
+  if (!dirty) return true;
+  const r = rows[i], fig = $("fig").value.trim();
+  const ok = await answer(r.which_is_right || (fig ? choiceFor(fig) : ""));
+  if (!ok) { $("status").textContent = "Not saved: " + $("status").textContent; $("status").className = "err"; }
+  return ok;
+}
+async function go(j) { if (j >= 0 && await keepTyped()) show(j); }
+["fig", "notes"].forEach(id => $(id).addEventListener("input", () => { dirty = true;
+  $("status").textContent = "Not saved yet: press Enter in the figure box or choose an answer (moving on also saves it).";
+  $("status").className = ""; }));
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 function nextOpen(from) {
   for (let k = 1; k <= rows.length; k++) { const j = (from + k) % rows.length; if (!rows[j].which_is_right) return j; }
   return -1;
 }
 function step(d) {
-  if ($("only-open").checked) { const j = d > 0 ? nextOpen(i) : prevOpen(i); if (j >= 0) show(j); }
-  else show(i + d);
+  if ($("only-open").checked) go(d > 0 ? nextOpen(i) : prevOpen(i));
+  else go(Math.max(0, Math.min(rows.length - 1, i + d)));
 }
 function prevOpen(from) {
   for (let k = 1; k <= rows.length; k++) { const j = (from - k + rows.length) % rows.length; if (!rows[j].which_is_right) return j; }
@@ -394,7 +417,7 @@ $("unsure").onclick = async () => {
   if (r.which_is_right) await answer(r.which_is_right);  // already answered: save the mark with it, stay here
 };
 $("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
-$("next-open").onclick = () => { const j = nextOpen(i); if (j >= 0) show(j); };
+$("next-open").onclick = () => go(nextOpen(i));
 $("z-fit").onclick = () => { fit(); keep = {z: 1, fx: 0}; }; $("z-line").onclick = zoomLine;
 $("t-band").onclick = () => { band = !band; placeBand(); };
 const centre = () => { const v = $("viewer").getBoundingClientRect(); return [v.width / 2, v.height / 2]; };
@@ -407,8 +430,9 @@ $("viewer").addEventListener("pointerdown", e => { if (e.target.closest("#tools"
 window.addEventListener("pointermove", e => { if (drag) { view.x = e.clientX - drag[0]; view.y = e.clientY - drag[1]; apply(); } });
 window.addEventListener("pointerup", () => { if (drag) remember(); drag = null; $("viewer").classList.remove("dragging"); });
 $("goto").addEventListener("keydown", e => { if (e.key === "Enter") {
-  const j = rows.findIndex(r => String(r.check_no) === e.target.value.trim()); if (j >= 0) { show(j); e.target.blur(); } } });
-$("fig").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); answerAndMove("neither"); } });
+  const j = rows.findIndex(r => String(r.check_no) === e.target.value.trim()); if (j >= 0) { go(j); e.target.blur(); } } });
+$("fig").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault();
+  const fig = $("fig").value.trim(); answerAndMove(fig ? choiceFor(fig) : "neither"); } });
 document.addEventListener("keydown", e => {
   if (e.target.matches("input, textarea")) { if (e.key === "Escape") e.target.blur(); return; }
   const map = {"1": "1", "2": "2", n: "neither", b: "both", i: "illegible", x: "not found"};
