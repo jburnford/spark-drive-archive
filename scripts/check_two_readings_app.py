@@ -185,8 +185,12 @@ header h1 { font-size:15px; margin:0; font-weight:600; }
 #viewer.dragging { cursor:grabbing; }
 #stage { position:absolute; left:0; top:0; transform-origin:0 0; }
 #stage img { display:block; user-select:none; -webkit-user-drag:none; }
-#band { position:absolute; left:0; right:0; background:var(--band); border-top:2px solid var(--band-edge);
-        border-bottom:2px solid var(--band-edge); pointer-events:none; }
+/* the line is marked at the viewer's two edges only, so nothing lies across the writing; the marks follow
+   zoom and drag and stay in view whatever part of the page is shown */
+#band { display:none; }
+.mark { position:absolute; width:12px; background:var(--band-edge); border-radius:4px; pointer-events:none;
+        z-index:1; display:none; }
+#mark-l { left:0; } #mark-r { right:0; }
 #tools { position:absolute; right:10px; top:10px; display:flex; gap:6px; flex-wrap:wrap; z-index:2; }
 #tools button { background:rgba(255,255,255,.92); }
 #noimg { position:absolute; inset:0; display:none; align-items:center; justify-content:center; color:#eee; }
@@ -228,7 +232,7 @@ textarea { height:58px; resize:vertical; }
   <span>Go to check <input id="goto" style="width:70px" inputmode="numeric"></span></span>
 </header>
 <main id="viewer">
-  <div id="stage"><img id="img" alt="ledger page"><div id="band"></div></div>
+  <div id="stage"><img id="img" alt="ledger page"><div id="band"></div></div><div class="mark" id="mark-l"></div><div class="mark" id="mark-r"></div>
   <div id="tools">
     <button id="z-line" title="Zoom to the line (L)">Line <kbd>L</kbd></button>
     <button id="z-fit" title="Whole page (F)">Page <kbd>F</kbd></button>
@@ -263,7 +267,7 @@ textarea { height:58px; resize:vertical; }
     <button id="next-open">Next unanswered <kbd>U</kbd></button>
   </div>
   <div id="status"></div>
-  <div class="help">The band marks roughly where the line falls, from its place in the list of lines read
+  <div class="help">The orange bars at the two edges of the image pane mark roughly where the line falls, from its place in the list of lines read
   on this image; use the lines above and below to find it. Scroll to zoom, drag to move; the zoom and
   the columns in view are kept for the next row.
   Choosing 1, 2, both, illegible or not found saves and moves on; for "neither", type the figure and press
@@ -324,7 +328,7 @@ function show(k) {
     $("noimg").style.display = "none"; img.style.display = "";
     img.onload = () => { placeBand(); zoomLine(); };
     img.src = "/image/" + encodeURIComponent(r.key);
-  } else { img.removeAttribute("src"); img.style.display = "none"; $("band").style.display = "none";
+  } else { img.removeAttribute("src"); img.style.display = "none"; lineMark = null; placeMarks();
            $("noimg").style.display = "flex"; }
   history.replaceState(null, "", "#" + r.check_no);
 }
@@ -333,10 +337,19 @@ function mark(a) {
 }
 function placeBand() {
   const f = lineFrac(rows[i]), b = $("band"), h = $("img").naturalHeight;
-  if (!f || !band) { b.style.display = "none"; return; }
-  b.style.display = ""; b.style.top = (f.top * h) + "px"; b.style.height = (f.h * h) + "px";
+  lineMark = (f && band && $("img").style.display !== "none") ? {top: f.top * h, h: f.h * h} : null;
+  placeMarks();
 }
-function apply() { $("stage").style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`; }
+let lineMark = null;
+function placeMarks() {
+  for (const id of ["mark-l", "mark-r"]) {
+    const m = $(id);
+    if (!lineMark) { m.style.display = "none"; continue; }
+    m.style.display = "block"; m.style.top = (view.y + lineMark.top * view.s) + "px";
+    m.style.height = Math.max(6, lineMark.h * view.s) + "px";
+  }
+}
+function apply() { $("stage").style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`; placeMarks(); }
 function fit() {
   const v = $("viewer").getBoundingClientRect(), img = $("img");
   if (!img.naturalWidth) return;
