@@ -20,6 +20,7 @@
     <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
     <ontology/groundingStatus/#resource> "grounded_compound_commodity" ;
     <ontology/harvestMode/#resource> "animal_husbandry" ;
+    <ontology/hasNarrowerKind/#resource> <id/00/0022/#concept>, <id/09/0910/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_pasture" ;
     <ontology/lastAttested/#resource> "1909"^^<http://www.w3.org/2001/XMLSchema#integer> ;

@@ -19,6 +19,7 @@
     <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
     <ontology/groundingStatus/#resource> "grounded_compound_commodity" ;
     <ontology/harvestMode/#resource> "cultivated" ;
+    <ontology/hasNarrowerKind/#resource> <id/06/0659/#concept>, <id/15/1553/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1891"^^<http://www.w3.org/2001/XMLSchema#integer> ;

@@ -5,7 +5,7 @@
   "ontology_namespace": "https://jimclifford.ca/spark-drive-archive/ontology/",
   "wikidata_snapshot": "2026-11-09",
   "curated_tables": {
-    "curated_concept_relations.tsv": 12,
+    "curated_concept_relations.tsv": 64,
     "curated_doc_tier_decisions.tsv": 299,
     "curated_end_use_link_decisions.tsv": 120,
     "curated_field_fixes.tsv": 172,
@@ -55,7 +55,7 @@
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
-    "sha256": "8f0affec627d198c55b586871dfb55b2590a36c1f576b5f27b782a9e61684848",
+    "sha256": "834736a918b0c5aeeeee9c2a7c896675e6014f986f20a1567edcd1ee75373e0d",
     "count": 3874,
     "crosswalk": "docs/identifier-crosswalk.tsv"
   },
@@ -72,11 +72,11 @@
       "bytes": 43039
     },
     "human_trade/layer1_human/grounding/commodities_concepts.jsonl": {
-      "sha256": "571dae336dd5930a1940a66dc1f51a75646dad668b7baed07dc4db75437f070f",
-      "bytes": 3990060
+      "sha256": "5caba085a492946cc558be86524047ec42c337f2f71eee1286f905993de9d89a",
+      "bytes": 4006501
     },
     "human_trade/layer1_human/grounding/commodities_mappings.sssom.tsv": {
-      "sha256": "cbc37772e306355edc567a5eb3d2706476f1b72cb298952974aac614897acff0",
+      "sha256": "e0481c8d1e748382be93f369032375700fb11afb901b580654573cb3f972381f",
       "bytes": 604311
     },
     "human_trade/layer1_human/grounding/commodities_review_queue.tsv": {
@@ -84,20 +84,20 @@
       "bytes": 83529
     },
     "human_trade/layer1_human/grounding/commodities_skos.jsonld": {
-      "sha256": "d197af759544a24c17dcdc6fd8cb7f531f8930298d8e15a174fb5aae112057b6",
-      "bytes": 4239145
+      "sha256": "766339af0e9aef60d7c964f4bf4b802f137fe2e2f4e31bf8d3ea72ee0ac90b80",
+      "bytes": 4268986
     },
     "human_trade/layer1_human/grounding/commodities_skos.ttl": {
-      "sha256": "3e18a1e65b9f60787d41acc42b80883c5e3bcc36a37f95266fb5d814e6e08e0d",
-      "bytes": 3557815
+      "sha256": "485929575e54e661678bfec82bc120e09969b7c5ab60775858c6783783f8d321",
+      "bytes": 3579140
     },
     "human_trade/layer1_human/grounding/commodities_skos_extended.jsonld": {
-      "sha256": "08d9976a581622f26c095262317fb523bdaa5d98e923a34b3275c82f7b803371",
-      "bytes": 5385614
+      "sha256": "3fef878bd3a8be1850ce868d2315292213582eda5b041d6826a932d4ccb266b8",
+      "bytes": 5415455
     },
     "human_trade/layer1_human/grounding/commodities_skos_extended.ttl": {
-      "sha256": "fcc7226938d1ca885a08bc38da061136f58de2ecdbc8c8ccc48aa6cc55ee8c9a",
-      "bytes": 4436017
+      "sha256": "3d9fdd2f288b6e6680b5c4bbba03b9eb538397327054449c9c416d1ed169e6f2",
+      "bytes": 4457342
     },
     "human_trade/layer1_human/grounding/commodity_gazetteer.jsonl": {
       "sha256": "0db4840bd8fc4ff19fc1483f09fd934055acb08a1e35bebf417b058246911993",
@@ -112,8 +112,8 @@
       "bytes": 2010
     },
     "human_trade/layer1_human/grounding/curated_concept_relations.tsv": {
-      "sha256": "bd1bd8dc1b93e24d63b5ea44fd7d0a2cde203dc4a0894c629eb4fbbaaa19b619",
-      "bytes": 4191
+      "sha256": "8e3dc0a65f4867e99b12ccf3b4c2d90dbf643bdfdfa2104e3c2f517d7a2e73f9",
+      "bytes": 18630
     },
     "human_trade/layer1_human/grounding/curated_doc_tier_decisions.tsv": {
       "sha256": "44f1a0efbc591a64d8ddd0e908cce08e4b631542db1c4757ea0ef53759088c00",
@@ -180,8 +180,8 @@
       "bytes": 343999
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "f7e1c139a7f8c97d2c04dd70422a6ff4b7fb68d30cad8e2f347a24d3a1e097ac",
-      "bytes": 4378171
+      "sha256": "a7fc00853a0912d776e67e32aa9864f957bd58cfd2b7a8c01abbcde0e746d7ea",
+      "bytes": 4379233
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
       "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
@@ -224,15 +224,15 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "f7e1c139a7f8c97d2c04dd70422a6ff4b7fb68d30cad8e2f347a24d3a1e097ac",
-      "bytes": 4378171
+      "sha256": "a7fc00853a0912d776e67e32aa9864f957bd58cfd2b7a8c01abbcde0e746d7ea",
+      "bytes": 4379233
     },
     "docs/data/open-empire.ttl.gz": {
-      "sha256": "c716d551b12cac7069219d68aaa3d8dc2c3dbc49e6c584baa0e78992f278819f",
-      "bytes": 502518
+      "sha256": "15919a71aaa82054d6df6cffbecb52c496c9ec546c46f75c3b6713d3245cf1d1",
+      "bytes": 509879
     },
     "docs/void.ttl": {
-      "sha256": "382be0ae0bd9d92c4021bbb67049bf7a371a6cbf9344b896f0a3ce1b2e9f5e98",
+      "sha256": "0bc23f2b0b425881e35a4dbf1cb9499fb96eaa698ef05db687011f8ba0218718",
       "bytes": 559
     },
     "docs/.nojekyll": {

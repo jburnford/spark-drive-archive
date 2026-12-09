@@ -7,6 +7,7 @@
 <id/17/1718/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Lentils Seeds"@en ;
     skos:broader <id/grp/grp_pulses_legumes/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0658 Seeds Tares and Lentils): CUST 4 enters 'Seeds, Lentils' from 1820 to 1870 beside 'Tares'; from 1875 to 1899 the ledgers carry 'Tares and Lentils' instead, and never in the same year as the separate headings."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1718" ;
     skos:prefLabel "Lentils Seeds"@en ;
@@ -19,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1861"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/06/0658/#concept> ;
     <ontology/observationCount/#resource> "6"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
     <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" ;

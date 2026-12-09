@@ -16,6 +16,7 @@
     <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
     <ontology/groundingStatus/#resource> "local_concept_only" ;
     <ontology/harvestMode/#resource> "manufacture" ;
+    <ontology/hasNarrowerKind/#resource> <id/13/1320/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "industrial_manufactured" ;
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;

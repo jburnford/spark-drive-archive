@@ -18,6 +18,7 @@
     <ontology/ghostAcresDomain/#resource> "manufactured_goods" ;
     <ontology/groundingStatus/#resource> "grounded_compound_commodity" ;
     <ontology/harvestMode/#resource> "manufacture" ;
+    <ontology/hasNarrowerKind/#resource> <id/05/0516/#concept>, <id/06/0672/#concept>, <id/10/1043/#concept> ;
     <ontology/inferredPrimarySource/#resource> <ontology/series_csp_canadian_exports_blankseries/#resource> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "industrial_manufactured" ;

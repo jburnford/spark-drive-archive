@@ -8,6 +8,7 @@
     rdfs:label "Leather Manufactures Childrens Boots and Shoes"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300209280>, <http://www.wikidata.org/entity/Q161928> ;
     skos:broader <id/sub/sub_woven_fabr_wd_q161928/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0105 Leather Manufactures Boots and Shoes): CUST 4 divides boots and shoes into men's, women's and children's from 1830 to 1865; from 1880 to 1899 it has one heading, 'Manufactures, Boots and Shoes'. The sorts and the joint heading never occur in the same year."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1043" ;
     skos:prefLabel "Leather Manufactures Childrens Boots and Shoes"@en ;
@@ -24,6 +25,7 @@
     <ontology/madeOfMaterial/#resource> <http://www.wikidata.org/entity/Q286> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/materialConcept/#resource> <id/01/0106/#concept> ;
+    <ontology/narrowerKindOf/#resource> <id/01/0105/#concept> ;
     <ontology/observationCount/#resource> "23"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
     <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" ;

@@ -8,6 +8,7 @@
     rdfs:label "Skins Furs Pelts Goat undressed"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300255984>, <http://www.wikidata.org/entity/Q198779> ;
     skos:broader <id/grp/grp_furs_marine_pelts/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0690 Goat Skins): Both are raw goat skins. CUST 4 writes 'Skins, Goat' or 'Goat raw' (1809 to 1841, chiefly 1820 to 1841) and 'Goat, undressed' (1809 to 1899, chiefly from 1842); in the five years with both they share no origin and destination cell. The two concepts sit in different groups (furs, raw hides)."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0028" ;
     skos:prefLabel "Skins Furs Pelts Goat undressed"@en ;
@@ -23,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "664"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/06/0690/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" ;
     <ontology/substanceHead/#resource> "Skins Furs Pelts Goat" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" ;

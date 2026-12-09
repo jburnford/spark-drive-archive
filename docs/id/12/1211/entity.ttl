@@ -7,7 +7,7 @@
 <id/12/1211/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Corks Ready Made"@en ;
     skos:broader <id/grp/grp_wood_pulp_fuel/#concept> ;
-    skos:editorialNote "Curated classification (group=grp_wood_pulp_fuel): Cork articles / corkwood belong with Cork (htc:0859). Layer-1 observations: 17 rows, 1845–1866. Series: HCPP_Annual Statement of Trade ×15; KEW_CUST 4 ×2. Units: Lbs. (Pounds) ×17. Top routes: France → United Kingdom ×3; World → United Kingdom ×3; Other Parts → United Kingdom ×3; Spain → United Kingdom ×3."@en ;
+    skos:editorialNote "Curated classification (group=grp_wood_pulp_fuel): Cork articles / corkwood belong with Cork (htc:0859). Layer-1 observations: 17 rows, 1845–1866. Series: HCPP_Annual Statement of Trade ×15; KEW_CUST 4 ×2. Units: Lbs. (Pounds) ×17. Top routes: France → United Kingdom ×3; World → United Kingdom ×3; Other Parts → United Kingdom ×3; Spain → United Kingdom ×3."@en, "Curated link (narrower kind of htc:0558 Cork Manufactured): CUST 4 has 'Corks, ready made' from 1809 to 1870 and 'Cork, Manufactured' (beside unmanufactured cork) from 1875 to 1899; the two never occur in the same year."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1211" ;
     skos:prefLabel "Corks Ready Made"@en ;
@@ -20,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1866"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/05/0558/#concept> ;
     <ontology/observationCount/#resource> "17"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_25_Pulp_and_Waste_Paper" ;

@@ -21,6 +21,7 @@
     <ontology/lastAttested/#resource> "1881"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "17"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "smelted_semi" ;
+    <ontology/sameCommodityAs/#resource> <id/03/0301/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_67_68_Metals" ;
     <ontology/substanceHead/#resource> "Plate Silver" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

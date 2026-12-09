@@ -19,6 +19,7 @@
     <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
     <ontology/groundingStatus/#resource> "grounded_compound_commodity" ;
     <ontology/harvestMode/#resource> "forest_harvest" ;
+    <ontology/hasNarrowerKind/#resource> <id/02/0275/#concept>, <id/03/0355/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1902"^^<http://www.w3.org/2001/XMLSchema#integer> ;
