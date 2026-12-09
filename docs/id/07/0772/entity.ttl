@@ -7,6 +7,7 @@
 <id/07/0772/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Metals Ores unenumerated"@en ;
     skos:broader <id/grp/grp_metallic_ores/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0382 Ore Unenumerated): Both are ores not separately named. CUST 4 uses 'Ore, unenumerated' in 1830 to 1860 and 1875 to 1899, and 'Metals and Ores: Ores unenumerated' in exactly the years between (1862 to 1870); the two headings never occur in the same year."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0772" ;
     skos:prefLabel "Metals Ores unenumerated"@en ;
@@ -21,6 +22,7 @@
     <ontology/lastAttested/#resource> "1901"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "40"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_ore" ;
+    <ontology/sameCommodityAs/#resource> <id/03/0382/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_28_Metalliferous_Ores" ;
     <ontology/substanceHead/#resource> "Metals Ores" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

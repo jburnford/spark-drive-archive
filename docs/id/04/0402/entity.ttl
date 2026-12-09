@@ -7,6 +7,7 @@
 <id/04/0402/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Fruit Raw unenumerated"@en ;
     skos:broader <id/grp/grp_fruits_nuts_vegetables/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0720 Fruit Raw or otherwise not described): Both are raw fruit not separately named. CUST 4 has 'Fruit, raw, not otherwise described' from 1835 to 1845 and 'Fruit unenumerated, raw' from 1840 to 1899; in 1840, the one year with both, they share no origin and destination cell."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0402" ;
     skos:prefLabel "Fruit Raw unenumerated"@en ;
@@ -21,6 +22,7 @@
     <ontology/lastAttested/#resource> "1901"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "92"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/07/0720/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" ;
     <ontology/substanceHead/#resource> "Fruit Raw" ;
     <ontology/theodoridisBucket/#resource> "other_food_drink_spices" .

@@ -7,7 +7,7 @@
 <id/09/0982/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Hair Manufactures of Goats Hair or Wool"@en ;
     skos:broader <id/grp/grp_woven_fabrics_apparel/#concept> ;
-    skos:editorialNote "Curated classification (group=grp_woven_fabrics_apparel): Textile manufactures (jute, silk broad stuffs, hair cloth, felt, dry goods, sails) belong with Woven Textiles, not paper/glass/sundries. Layer-1 observations: 26 rows, 1829–1876. Series: HCPP_Annual Statement of Trade ×22; KEW_CUST 4 ×4. Units: (no unit) ×26. Top routes: World → United Kingdom ×5; Canada → England ×4; Egypt → United Kingdom ×4; France → United Kingdom ×3."@en ;
+    skos:editorialNote "Curated classification (group=grp_woven_fabrics_apparel): Textile manufactures (jute, silk broad stuffs, hair cloth, felt, dry goods, sails) belong with Woven Textiles, not paper/glass/sundries. Layer-1 observations: 26 rows, 1829–1876. Series: HCPP_Annual Statement of Trade ×22; KEW_CUST 4 ×4. Units: (no unit) ×26. Top routes: World → United Kingdom ×5; Canada → England ×4; Egypt → United Kingdom ×4; France → United Kingdom ×3."@en, "Curated link (same commodity as htc:1096 Woollen Manufactures of Goats Wool or Hair): Both are manufactures of goats' hair or wool. CUST 4 has 'Hair or Goats' Wool, Manufactures of' from 1825 to 1870 and 'Woollen Manufactures, of Goats' Wool or Hair' from 1875 to 1899; the two headings never occur in the same year."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0982" ;
     skos:prefLabel "Hair Manufactures of Goats Hair or Wool"@en ;
@@ -25,6 +25,7 @@
     <ontology/materialConcept/#resource> <id/00/0021/#concept> ;
     <ontology/observationCount/#resource> "26"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
+    <ontology/sameCommodityAs/#resource> <id/10/1096/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_65_84_85_Textiles_Apparel_Footwear" ;
     <ontology/substanceHead/#resource> "Hair Manufactures of Goats Hair or Wool" ;
     <ontology/theodoridisBucket/#resource> "manufactured_articles" .

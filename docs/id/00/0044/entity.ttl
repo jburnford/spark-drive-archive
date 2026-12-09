@@ -8,6 +8,7 @@
     rdfs:label "Firewood"@en ;
     skos:broader <id/grp/grp_wood_pulp_fuel/#concept> ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_3137>, <http://vocab.getty.edu/aat/300015146>, <http://zbw.eu/stw/descriptor/18203-3> ;
+    skos:editorialNote "Curated link (same commodity as htc:0335 Wood and Timber Firewood): Both are firewood. CUST 4 enters 'Firewood' or 'Wood, Firewood' (1809 to 1870) and 'Timber, Firewood' (1820 to 1870); in the five years with both they share no origin and destination cell: one commodity under two wordings."@en ;
     skos:exactMatch <http://www.wikidata.org/entity/Q35808> ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0044" ;
@@ -25,6 +26,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "523"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/03/0335/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_25_Pulp_and_Waste_Paper" ;
     <ontology/substanceHead/#resource> "Firewood" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

@@ -8,7 +8,7 @@
     rdfs:label "Vermicelli"@en ;
     skos:broader <id/grp/grp_cereals_grains/#concept> ;
     skos:definition "the flour of a hard small-grained wheat, made into dough, and formed into smaller pipes or threads than macaroni, and then dried until hard. It is drawn out into slender cylinders, more or less tortuous, like worms, whence the Italian name. Macaroni is made of a less compact dough than vermicelli. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 412]"@en ;
-    skos:editorialNote "Curated classification (group=grp_cereals_grains; processing_state=manufactured): Farinaceous preparations (macaroni, vermicelli, crackers/biscuit, starch, dextrine) belong with Cereals; other starch headings (htc:1561, htc:1572) are already here. Layer-1 observations: 9 rows, 1800–1822. Series: KEW_CUST 5 ×8; KEW_CUST 4 ×1. Units: Lbs. (Pounds) ×9. Top routes: France → United Kingdom ×1; Italy → United Kingdom ×1; World → United Kingdom ×1; Russia → United Kingdom ×1."@en ;
+    skos:editorialNote "Curated classification (group=grp_cereals_grains; processing_state=manufactured): Farinaceous preparations (macaroni, vermicelli, crackers/biscuit, starch, dextrine) belong with Cereals; other starch headings (htc:1561, htc:1572) are already here. Layer-1 observations: 9 rows, 1800–1822. Series: KEW_CUST 5 ×8; KEW_CUST 4 ×1. Units: Lbs. (Pounds) ×9. Top routes: France → United Kingdom ×1; Italy → United Kingdom ×1; World → United Kingdom ×1; Russia → United Kingdom ×1."@en, "Curated link (narrower kind of htc:1004 Maccaroni and Vermicelli): CUST 4 has 'Vermicelli' chiefly from 1809 to 1825 and 'Vermicelli and Maccaroni' from 1830 to 1870. They occur together only in 1811, 1812 and 1870 (6 shared origin and destination cells)."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1523" ;
     skos:prefLabel "Vermicelli"@en ;
@@ -22,6 +22,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1822"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/10/1004/#concept> ;
     <ontology/observationCount/#resource> "9"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
     <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" ;

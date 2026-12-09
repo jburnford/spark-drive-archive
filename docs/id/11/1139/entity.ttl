@@ -8,6 +8,7 @@
     rdfs:label "Wax Bees Bleached"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300014585>, <http://www.wikidata.org/entity/Q124695> ;
     skos:broader <id/sub/sub_waxes_soap_wd_q124695/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0129 Bees Wax): Bleached ('white or manufactured') is a grade of beeswax. In CUST 4 'Wax, Bees, Bleached' runs 1809 to 1870 beside the unbleached grade; 'Bees Wax' is the ungraded heading."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1139" ;
     skos:prefLabel "Wax Bees Bleached"@en ;
@@ -21,6 +22,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1866"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/01/0129/#concept> ;
     <ontology/observationCount/#resource> "19"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_55_Oils_Perfumes_Cleansing" ;

@@ -7,7 +7,7 @@
 <id/02/0223/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Nuts and Kernels for expressing Oil"@en ;
     skos:broader <id/grp/grp_oilseeds/#concept> ;
-    skos:editorialNote "Curated classification (processing_state=raw_unprocessed): Processing state: whole nuts/kernels/seeds/peas are unprocessed; classifier matched 'expressing Oil', 'Ground (nuts)' or 'Split'. Layer-1 observations: 164 rows, 1856–1906. Series: HCPP_Annual Statement of Trade ×164. Units: Tons ×164. Top routes: World → United Kingdom ×9; Sierra Leone → United Kingdom ×5; The Gold Coast → United Kingdom ×5; Islands in the Pacific → United Kingdom ×5."@en ;
+    skos:editorialNote "Curated classification (processing_state=raw_unprocessed): Processing state: whole nuts/kernels/seeds/peas are unprocessed; classifier matched 'expressing Oil', 'Ground (nuts)' or 'Split'. Layer-1 observations: 164 rows, 1856–1906. Series: HCPP_Annual Statement of Trade ×164. Units: Tons ×164. Top routes: World → United Kingdom ×9; Sierra Leone → United Kingdom ×5; The Gold Coast → United Kingdom ×5; Islands in the Pacific → United Kingdom ×5."@en, "Curated link (same commodity as htc:1983 Nuts for expressing oil): Both are printed 'Nuts, for expressing Oil (therefrom)'. In CUST 4 the first runs 1847 to 1899; the second has four entries (1870, 1885, 1895, 1899) and in the three shared years the two share no origin and destination cell: one heading split by the mapping."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0223" ;
     skos:prefLabel "Nuts and Kernels for expressing Oil"@en ;
@@ -22,6 +22,7 @@
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "164"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/19/1983/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_22_Oil_Seeds_and_Oleaginous_Fruits" ;
     <ontology/substanceHead/#resource> "Nuts and Kernels for expressing Oil" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

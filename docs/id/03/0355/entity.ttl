@@ -9,7 +9,7 @@
     skos:broadMatch <customs-1866/plant/#concept> ;
     skos:broader <id/grp/grp_vegetable_tannins/#concept> ;
     skos:definition "an extract prepared at Singapore from the *Uncaria Gambir*, and used as a dye and tanning substance. It is misnamed in trade circles *Terra Japonica*. The imports in the last few years have averaged 6000 tons per annum. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 180]"@en ;
-    skos:editorialNote "Curated classification (wd_term=gambier; wd_relation=skos:exactMatch): Gambier (Uncaria gambir extract) has its own Wikidata item; it had been close-matched to catechu (Acacia cutch). Layer-1 observations: 108 rows, 1861–1920. Series: HCPP_Annual Statement of Trade ×108. Units: Tons ×84; CWTS (Hundredweights) ×24. Top routes: World → United Kingdom ×29; Straits Settlements → United Kingdom ×14; Singapore and Eastern Straits Settlements → United Kingdom ×13; Other Foreign Countries → United Kingdom ×8."@en ;
+    skos:editorialNote "Curated classification (wd_term=gambier; wd_relation=skos:exactMatch): Gambier (Uncaria gambir extract) has its own Wikidata item; it had been close-matched to catechu (Acacia cutch). Layer-1 observations: 108 rows, 1861–1920. Series: HCPP_Annual Statement of Trade ×108. Units: Tons ×84; CWTS (Hundredweights) ×24. Top routes: World → United Kingdom ×29; Straits Settlements → United Kingdom ×14; Singapore and Eastern Straits Settlements → United Kingdom ×13; Other Foreign Countries → United Kingdom ×8."@en, "Curated link (narrower kind of htc:0206 Cutch and Gambier): CUST 4 has 'Gambier' from 1862 to 1880 beside 'Cutch'; from 1882 to 1899 it has 'Cutch and Gambier' instead, never in the same year as either."@en ;
     skos:exactMatch <http://www.wikidata.org/entity/Q19840126> ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0355" ;
@@ -27,6 +27,7 @@
     <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1920"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/02/0206/#concept> ;
     <ontology/observationCount/#resource> "108"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" ;

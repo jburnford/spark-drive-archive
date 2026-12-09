@@ -7,6 +7,7 @@
 <id/02/0270/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Iron Manufactures Unenumerated"@en ;
     skos:broader <id/grp/grp_metal_machinery_hardware/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0353 Iron and Steel, Manufactures of, Unenumerated): Both are printed 'Manufactures (of Iron or Steel), unenumerated'. In CUST 4 the second runs 1815 to 1899; the first has 12 entries (1862 to 1899) and in the four shared years the two share no origin and destination cell: one heading split by the mapping."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0270" ;
     skos:prefLabel "Iron Manufactures Unenumerated"@en ;
@@ -25,6 +26,7 @@
     <ontology/materialConcept/#resource> <id/03/0305/#concept> ;
     <ontology/observationCount/#resource> "141"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
+    <ontology/sameCommodityAs/#resource> <id/03/0353/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_69_7_Metalwares_and_Machinery" ;
     <ontology/substanceHead/#resource> "Iron Manufactures" ;
     <ontology/theodoridisBucket/#resource> "manufactured_articles" .

@@ -7,6 +7,7 @@
 <id/03/0332/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Indian Meal"@en ;
     skos:broader <id/grp/grp_cereals_grains/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0709 Maize or Indian Corn Meal): Both are Indian corn (maize) meal. In the CUST 4 import ledgers the clerks write 'Corn, Indian Meal' from 1810 to 1850 and 'Maize or Indian Corn Meal' from 1850 to 1899; in 1850, the one year with both, they share none of their origin and destination cells: one commodity under two wordings."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0332" ;
     skos:prefLabel "Indian Meal"@en ;
@@ -22,6 +23,7 @@
     <ontology/lastAttested/#resource> "1898"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "116"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "milled_ground" ;
+    <ontology/sameCommodityAs/#resource> <id/07/0709/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" ;
     <ontology/substanceHead/#resource> "Indian Meal" ;
     <ontology/theodoridisBucket/#resource> "grain_and_flour" .

@@ -573,7 +573,7 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "dcterms:created": {
-        "@value": "2026-12-06",
+        "@value": "2026-12-09",
         "@type": "xsd:date"
       },
       "owl:versionInfo": "7.1",
@@ -7105,6 +7105,11 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:13/1359/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q103459"
@@ -8530,6 +8535,12 @@
         "@value": "the most important animal fat or commerce, obtained chiefly from oxen and sheep. Our home production is estimated at 120,000 tons a-year, besides which, we import large quantities from abroad. Our foreign imports, in 1856, exceeded 60,000 tons. In former years it was larger. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 383]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0030 Tallow and Stearine): CUST 4 has 'Tallow' from 1809 to 1890 and 'Stearine' from 1855 to 1870; from 1875 it has 'Tallow and Stearine'. 'Tallow' still occurs in 1887 and 1890, but shares no origin and destination cell with the joint heading.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n383"
@@ -8566,6 +8577,11 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:00/0030/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
         {
           "@id": "htc:00/0030/#concept"
         }
@@ -8684,6 +8700,12 @@
         "@value": "the cured and smoked flesh of the hog, forming a large article of commerce. Ireland and the United States are the countries where the trade in bacon is most largely carried on. Sometimes, when intended for home use, bacon is simply salted and dried green instead of smoked. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 32]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0083 Bacon and Hams): CUST 4 has 'Bacon and Hams' from 1809 to 1841; 'Bacon' appears in 1809 to 1811 and 1832 to 1841 beside it, as a line under the joint heading, and stands alone from 1842.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n32"
@@ -8722,6 +8744,11 @@
         },
         {
           "@id": "htc:00/0037/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0083/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -8968,6 +8995,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_21_Hides_Skins_Furskins_Raw",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0690 Goat Skins): Both are raw goat skins. CUST 4 writes 'Skins, Goat' or 'Goat raw' (1809 to 1841, chiefly 1820 to 1841) and 'Goat, undressed' (1809 to 1899, chiefly from 1842); in the five years with both they share no origin and destination cell. The two concepts sit in different groups (furs, raw hides).",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1831,
       "oe:lastAttested/#resource": 1909,
       "prov:hadPrimarySource": [
@@ -8976,6 +9009,11 @@
         },
         {
           "@id": "oe:series_hcpp_other/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:06/0690/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -9111,6 +9149,14 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:00/0022/#concept"
+        },
+        {
+          "@id": "htc:09/0910/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
         {
           "@id": "htc:00/0022/#concept"
         },
@@ -10068,6 +10114,12 @@
         "@value": "(GER. *Schinken*. DU. *Hammen*. DA. *Skinker*. SW. *Skinkor*. FR. *Jambons*. IT. *Prosciutti*. SP. *Jamones*. PORT. *Presuntas*. RUS. *Okorokü*. POL. *Szynki*,) the thighs of the hog salted and dried. Yorkshire, Hampshire, Wiltshire, and Cumberland, are the counties of England most famous for producing fine hams. The hams of Portugal and Westphalia are exquisitely flavoured; they are frequently imported into Great Britain. We export hams to the West Indies. The Westphalia hams, and those which are made to imitate them, are dried by hanging in the smoke of a wood-fire, for at least a month. [Thomas Mortimer (rev. Dickinson), A General Commercial Dictionary (1823), scan p. 486]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0083 Bacon and Hams): CUST 4 has 'Bacon and Hams' (often 'Bacon and Hams, vizt. Hams') from 1809 to 1841 and 'Hams' from 1842 to 1899; the two headings never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/generalcommercia00mort/page/n486"
@@ -10095,6 +10147,11 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:00/0083/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
         {
           "@id": "htc:00/0083/#concept"
         }
@@ -10138,6 +10195,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_25_Pulp_and_Waste_Paper",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0335 Wood and Timber Firewood): Both are firewood. CUST 4 enters 'Firewood' or 'Wood, Firewood' (1809 to 1870) and 'Timber, Firewood' (1820 to 1870); in the five years with both they share no origin and destination cell: one commodity under two wordings.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1810,
       "oe:lastAttested/#resource": 1898,
       "prov:hadPrimarySource": [
@@ -10148,6 +10211,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:03/0335/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -12414,6 +12482,14 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:01/0116/#concept"
+        },
+        {
+          "@id": "htc:09/0954/#concept"
+        }
+      ],
       "skos:relatedMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q40763"
@@ -13056,6 +13132,14 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:00/0024/#concept"
+        },
+        {
+          "@id": "htc:00/0043/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
         {
           "@id": "htc:00/0024/#concept"
         },
@@ -14614,6 +14698,17 @@
           "@id": "htc:01/0106/#concept"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:05/0516/#concept"
+        },
+        {
+          "@id": "htc:06/0672/#concept"
+        },
+        {
+          "@id": "htc:10/1043/#concept"
+        }
+      ],
       "skos:relatedMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q161928"
@@ -15381,6 +15476,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_22_Oil_Seeds_and_Oleaginous_Fruits",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0075 Flaxseed and Linseed): CUST 4 enters 'Flax or Linseed' in every ledger year except 1855 to 1870; in exactly those years it divides the seed into 'Seeds, Flax' and 'Linseed'. Flaxseed and linseed are the seed of one plant.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1807,
       "oe:lastAttested/#resource": 1898,
       "prov:hadPrimarySource": [
@@ -15391,6 +15492,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0075/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -16285,6 +16391,14 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:04/0456/#concept"
+        },
+        {
+          "@id": "htc:11/1139/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -21678,6 +21792,14 @@
           "@id": "htc:03/0355/#concept"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:02/0275/#concept"
+        },
+        {
+          "@id": "htc:03/0355/#concept"
+        }
+      ],
       "skos:relatedMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q2046743"
@@ -22746,6 +22868,10 @@
         {
           "@value": "Curated classification (processing_state=raw_unprocessed): Processing state: whole nuts/kernels/seeds/peas are unprocessed; classifier matched 'expressing Oil', 'Ground (nuts)' or 'Split'. Layer-1 observations: 164 rows, 1856–1906. Series: HCPP_Annual Statement of Trade ×164. Units: Tons ×164. Top routes: World → United Kingdom ×9; Sierra Leone → United Kingdom ×5; The Gold Coast → United Kingdom ×5; Islands in the Pacific → United Kingdom ×5.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:1983 Nuts for expressing oil): Both are printed 'Nuts, for expressing Oil (therefrom)'. In CUST 4 the first runs 1847 to 1899; the second has four entries (1870, 1885, 1895, 1899) and in the three shared years the two share no origin and destination cell: one heading split by the mapping.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1856,
@@ -22753,6 +22879,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:19/1983/#concept"
         }
       ]
     },
@@ -25878,6 +26009,12 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_69_7_Metalwares_and_Machinery",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0353 Iron and Steel, Manufactures of, Unenumerated): Both are printed 'Manufactures (of Iron or Steel), unenumerated'. In CUST 4 the second runs 1815 to 1899; the first has 12 entries (1862 to 1899) and in the four shared years the two share no origin and destination cell: one heading split by the mapping.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1838,
       "oe:lastAttested/#resource": 1896,
       "prov:hadPrimarySource": [
@@ -25904,6 +26041,11 @@
       "skos:related": [
         {
           "@id": "htc:03/0305/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:03/0353/#concept"
         }
       ],
       "oe:madeOfMaterial/#resource": [
@@ -26197,6 +26339,10 @@
         {
           "@value": "Curated fields — definition use: Auto-match had picked an export-statistics sentence; Ure's CATECHU entry defines cutch.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0206 Cutch and Gambier): CUST 4 has 'Cutch' or 'Terra Japonica' from 1812 to 1880 and 'Gambier' from 1862 to 1880; from 1882 to 1899 it has 'Cutch and Gambier' instead, never in the same year as either.",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -26218,6 +26364,11 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:02/0206/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
         {
           "@id": "htc:02/0206/#concept"
         }
@@ -27755,6 +27906,11 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:17/1726/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q102798"
@@ -27984,6 +28140,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_67_68_Metals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:1208 Plate Silver): Both are silver plate. CUST 4 has 'Plate of Silver, gilt or ungilt' in every ledger year from 1809 to 1875 except 1842, and 'Plate of Silver' in 1842 and from 1870 to 1899; in 1870 and 1875, the years with both, they share none of their origin and destination cells.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1811,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -27992,6 +28154,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:12/1208/#concept"
         }
       ]
     },
@@ -29475,6 +29642,11 @@
           "@id": "oe:series_kew_cust_4/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:11/1133/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q513720"
@@ -30031,6 +30203,12 @@
       "oe:theodoridisBucket/#resource": "grain_and_flour",
       "oe:sitcCode/#resource": "SITC4_04_Cereals_and_Preparations",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0709 Maize or Indian Corn Meal): Both are Indian corn (maize) meal. In the CUST 4 import ledgers the clerks write 'Corn, Indian Meal' from 1810 to 1850 and 'Maize or Indian Corn Meal' from 1850 to 1899; in 1850, the one year with both, they share none of their origin and destination cells: one commodity under two wordings.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1810,
       "oe:lastAttested/#resource": 1898,
       "prov:hadPrimarySource": [
@@ -30044,6 +30222,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0709/#concept"
         }
       ]
     },
@@ -30202,6 +30385,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0044/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -31210,6 +31398,11 @@
           "@id": "htc:03/0305/#concept"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:02/0270/#concept"
+        }
+      ],
       "oe:madeOfMaterial/#resource": [
         {
           "@id": "http://www.wikidata.org/entity/Q677"
@@ -31311,6 +31504,10 @@
         {
           "@value": "Curated classification (wd_term=gambier; wd_relation=skos:exactMatch): Gambier (Uncaria gambir extract) has its own Wikidata item; it had been close-matched to catechu (Acacia cutch). Layer-1 observations: 108 rows, 1861–1920. Series: HCPP_Annual Statement of Trade ×108. Units: Tons ×84; CWTS (Hundredweights) ×24. Top routes: World → United Kingdom ×29; Straits Settlements → United Kingdom ×14; Singapore and Eastern Straits Settlements → United Kingdom ×13; Other Foreign Countries → United Kingdom ×8.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0206 Cutch and Gambier): CUST 4 has 'Gambier' from 1862 to 1880 beside 'Cutch'; from 1882 to 1899 it has 'Cutch and Gambier' instead, never in the same year as either.",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -31332,6 +31529,11 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:02/0206/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
         {
           "@id": "htc:02/0206/#concept"
         }
@@ -33106,6 +33308,11 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0772/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q102798"
@@ -33301,6 +33508,14 @@
         },
         {
           "@id": "htc:06/0659/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:06/0659/#concept"
+        },
+        {
+          "@id": "htc:15/1553/#concept"
         }
       ],
       "skos:relatedMatch": [
@@ -34334,6 +34549,12 @@
       "oe:theodoridisBucket/#resource": "other_food_drink_spices",
       "oe:sitcCode/#resource": "SITC4_05_Vegetables_and_Fruit",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0720 Fruit Raw or otherwise not described): Both are raw fruit not separately named. CUST 4 has 'Fruit, raw, not otherwise described' from 1835 to 1845 and 'Fruit unenumerated, raw' from 1840 to 1899; in 1840, the one year with both, they share no origin and destination cell.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1838,
       "oe:lastAttested/#resource": 1901,
       "prov:hadPrimarySource": [
@@ -34342,6 +34563,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0720/#concept"
         }
       ]
     },
@@ -34581,6 +34807,11 @@
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:06/0660/#concept"
+        }
       ]
     },
     {
@@ -34796,6 +35027,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:09/0938/#concept"
         }
       ]
     },
@@ -36789,6 +37025,11 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:11/1119/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q600396"
@@ -37581,6 +37822,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_55_Oils_Perfumes_Cleansing",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0129 Bees Wax): Unbleached is a grade of beeswax. In CUST 4 'Wax, Bees, unmanufactured / Unbleached' runs 1809 to 1870 beside the bleached grade; 'Bees Wax' takes the four 1809 to 1810 entries where the clerk wrote 'Wax Bees, Warehd.' without a grade.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1809,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
@@ -37589,6 +37836,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0129/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -37633,6 +37885,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_28_Metalliferous_Ores",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1857 Tin Ore and Regulus): CUST 4 has 'Tin, Ore and Regulus of' from 1842 to 1860 and 'Tin, Ore of' in 1835 and from 1855 to 1899; in 1855 and 1857, the years with both, they share no origin and destination cell.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1831,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -37646,6 +37904,11 @@
       "skos:related": [
         {
           "@id": "htc:03/0364/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:18/1857/#concept"
         }
       ],
       "oe:madeOfMaterial/#resource": [
@@ -37774,6 +38037,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:10/1044/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -38041,6 +38309,12 @@
         "@value": "the sweet constituent of certain vegetable products, imported, preserved with sugar, from the East and West Indies, and the Levant, for confectionery. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 377]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0755 Succades including all Fruits and Vegetables preserved in Sugar): Both are succades (fruit preserved in sugar). CUST 4 writes 'Succades' from 1809 to 1895 and 'Succades including all Fruits and Vegetables preserved in Sugar, unenumerated' from 1845 to 1875; the longer wording alone covers 1850 and 1855, and in the five years with both they share no origin and destination cell.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n377"
@@ -38057,6 +38331,11 @@
         },
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0755/#concept"
         }
       ]
     },
@@ -38270,11 +38549,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_28_Metalliferous_Ores",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:1727 Pyrites of Iron or Copper or Sulphur Ore): Both are pyrites of iron or copper. CUST 4 prints 'Pyrites of Iron or Copper (Sulphur Ore)' in 1840 to 1870 and 'Pyrites of Iron or Copper' from 1862 to 1899; in 1870, the one year with both, they share no origin and destination cell.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:17/1727/#concept"
         }
       ],
       "oe:madeOfMaterial/#resource": [
@@ -41109,6 +41399,12 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_65_84_85_Textiles_Apparel_Footwear",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0105 Leather Manufactures Boots and Shoes): CUST 4 divides boots and shoes into men's, women's and children's from 1830 to 1865; from 1880 to 1899 it has one heading, 'Manufactures, Boots and Shoes'. The sorts and the joint heading never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1853,
       "oe:lastAttested/#resource": 1869,
       "prov:hadPrimarySource": [
@@ -41124,6 +41420,11 @@
       "skos:related": [
         {
           "@id": "htc:01/0106/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0105/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -42824,11 +43125,22 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_64_66_89_Paper_Glass_Misc_Manufactures",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1076 Buttons): CUST 4 has 'Buttons' from 1830 to 1841, then 'Buttons (and Studs) of Metal' from 1842 and 'Buttons and Studs, not of Metal' from 1855; 'Buttons' never occurs in the same year as either sort.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1866,
       "oe:lastAttested/#resource": 1911,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:10/1076/#concept"
         }
       ]
     },
@@ -43437,6 +43749,11 @@
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:13/1343/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "htc1866:chemical/#concept"
@@ -43506,6 +43823,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:12/1211/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -44443,6 +44765,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_other/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:11/1156/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -46538,6 +46865,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_08_Animal_Feeding_Stuff",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0658 Seeds Tares and Lentils): CUST 4 enters 'Seeds, Tares' from 1815 to 1870 beside 'Lentils'; from 1875 to 1899 the ledgers carry 'Tares and Lentils' instead, and never in the same year as the separate headings.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1831,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -46549,6 +46882,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:06/0658/#concept"
         }
       ]
     },
@@ -49370,6 +49708,14 @@
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:06/0611/#concept"
+        },
+        {
+          "@id": "htc:17/1718/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q40763"
@@ -49425,6 +49771,12 @@
         "@value": "(GER. *Pomeranzen*. DU. *Oranjen*. DA. *Pomeranster*. SW. *Pomeranser*. FR. *Oranges*. IT. *Melarance*. SP. *Naranjas*. PORT. *Laranjas*. RUS. *Pomeranetzii*. POL. *Pomeranecz*. LAT. *Aurantia mala*.) This fruit is the produce of the *Citrus aurantium*, of which the varieties are, 1. Seville orange: this is a very handsome tree, and the hardiest of any; as in this country it shoots freely, produces large and beautiful leaves, flowers, &c. The fruit of this variety is large, rough-rinded, and sour, of excellent quality for economical uses. 2. The China orange: this tree has moderately sized leaves, and a smooth, thin rind, sweet fruit; of this there are several varieties in warm countries, where they grow in the open ground. The orange-tree in general has an upright smooth trunk, divided upwards into a branchy regular head, from five to ten and twelve feet high; [Thomas Mortimer (rev. Dickinson), A General Commercial Dictionary (1823), scan p. 689]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0385 Lemons and Oranges): CUST 4 has 'Lemons and Oranges' from 1809 to 1890 and separate 'Oranges' and 'Lemons' in 1895 and 1899; the joint and separate headings never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/generalcommercia00mort/page/n689"
@@ -49441,6 +49793,11 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:03/0385/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
         {
           "@id": "htc:03/0385/#concept"
         }
@@ -49507,6 +49864,10 @@
         {
           "@value": "Curated fields — definition drop: Tanners' definition of small-animal skins (sheep, goats, dogs) attached to bear/wolf/otter/mink fur pelts. | bridge_1866 set_relation: Species-specific or qualified heading is narrower than the 1866 concept (consistent with sibling headings).",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0406 Mink Furs): CUST 4 writes 'Skins, undrest, Mink' in 1809 to 1812 and 1842 to 1860, and 'Furs, Mink' (a few 'dressed') in 1820 to 1850. They occur together in 1830 and 1845 to 1850 and share 4 origin and destination cells.",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -49531,6 +49892,11 @@
         },
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:04/0406/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -49798,6 +50164,11 @@
       "oe:materialConcept/#resource": [
         {
           "@id": "htc:00/0021/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:16/1653/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -50198,6 +50569,12 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_65_84_85_Textiles_Apparel_Footwear",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0105 Leather Manufactures Boots and Shoes): CUST 4 divides boots and shoes into men's, women's and children's from 1830 to 1865; from 1880 to 1899 it has one heading, 'Manufactures, Boots and Shoes'. The sorts and the joint heading never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1853,
       "oe:lastAttested/#resource": 1869,
       "prov:hadPrimarySource": [
@@ -50213,6 +50590,11 @@
       "skos:related": [
         {
           "@id": "htc:01/0106/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0105/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -51120,6 +51502,11 @@
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:13/1320/#concept"
+        }
       ]
     },
     {
@@ -51274,6 +51661,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0028/#concept"
         }
       ]
     },
@@ -52423,6 +52815,11 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:03/0332/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q10286140"
@@ -52813,6 +53210,12 @@
         "@value": "decorticated oats; hulled and peeled barley. In commerce there are several varieties, as Embden groats, which are crushed oats; pearl barley, &c. *See CUTLINGS. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 193]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1121 Oatmeal and Groats): Groats are entered on their own in CUST 4 in 1809 to 1850 (beside 'Oatmeal'); from 1865 to 1899 the ledgers carry 'Oatmeal and Groats' instead, and the two headings never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n193"
@@ -52826,6 +53229,11 @@
         },
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:11/1121/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -53022,6 +53430,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:04/0402/#concept"
         }
       ]
     },
@@ -55067,6 +55480,11 @@
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:04/0464/#concept"
+        }
       ]
     },
     {
@@ -56012,6 +56430,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_28_Metalliferous_Ores",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0382 Ore Unenumerated): Both are ores not separately named. CUST 4 uses 'Ore, unenumerated' in 1830 to 1860 and 1875 to 1899, and 'Metals and Ores: Ores unenumerated' in exactly the years between (1862 to 1870); the two headings never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1901,
       "prov:hadPrimarySource": [
@@ -56020,6 +56444,11 @@
         },
         {
           "@id": "oe:series_csp_canadian_trade_and_navigation/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:03/0382/#concept"
         }
       ]
     },
@@ -63516,11 +63945,22 @@
       "oe:theodoridisBucket/#resource": "unclassified",
       "oe:sitcCode/#resource": "oe:sitcUnassigned",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0919 Yeast): CUST 4 has 'Yeast, dried' from 1855 to 1885 and 'Yeast' from 1887 to 1899 (also 1809, 1815); the two headings never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1886,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:09/0919/#concept"
         }
       ]
     },
@@ -63618,6 +64058,12 @@
           "@language": "en"
         }
       ],
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0030 Tallow and Stearine): CUST 4 has 'Stearine' from 1855 to 1870; from 1875 to 1899 it has 'Tallow and Stearine' instead, never in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1863,
       "oe:lastAttested/#resource": 1869,
       "prov:hadPrimarySource": [
@@ -63631,6 +64077,11 @@
         },
         {
           "@id": "htc:08/0864/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0030/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -63891,11 +64342,22 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_64_66_89_Paper_Glass_Misc_Manufactures",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1902 Varnish): From 1882 CUST 4 prints 'Varnish, not containing Alcohol' beside the alcohol grade; 'Varnish (not otherwise described)' runs 1809 to 1875 and never occurs in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1871,
       "oe:lastAttested/#resource": 1901,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:19/1902/#concept"
         }
       ]
     },
@@ -64005,6 +64467,10 @@
         {
           "@value": "Curated classification (group=grp_metal_machinery_hardware): Unenumerated metal manufactures belong with Metalwares (as htc:0270 Iron Manufactures Unenumerated already does), not with paper/glass/sundries. Layer-1 observations: 30 rows, 1871–1901. Series: HCPP_Annual Statement of Trade ×30. Units: CWTS (Hundredweights) ×30. Top routes: Holland → United Kingdom ×5; World → United Kingdom ×5; Belgium → United Kingdom ×5; Germany → United Kingdom ×5.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:1386 Zinc or Spelter Manufactures of): Both are manufactures of zinc (spelter). CUST 4 has 'Zinc or Spelter, Manufactures of' from 1823 to 1860 and 'Zinc, Manufactures of, unenumerated' from 1862 to 1899; the two headings never occur in the same year.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1871,
@@ -64022,6 +64488,11 @@
       "skos:related": [
         {
           "@id": "htc:04/0484/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:13/1386/#concept"
         }
       ],
       "oe:madeOfMaterial/#resource": [
@@ -64152,6 +64623,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:09/0908/#concept"
         }
       ]
     },
@@ -65113,11 +65589,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0410 Goats Wool or Hair): Mohair is the hair of the Angora goat. CUST 4 has 'Goats' Wool or Hair' from 1809 to 1895 and, in 1899, 'Goats' Wool or Hair: Mohair'; the two never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1896,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:04/0410/#concept"
         }
       ]
     },
@@ -65348,6 +65835,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:11/1181/#concept"
         }
       ]
     },
@@ -65987,11 +66479,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_22_Oil_Seeds_and_Oleaginous_Fruits",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0075 Flaxseed and Linseed): CUST 4 enters 'Flax or Linseed' in every ledger year except 1855 to 1870; in exactly those years it divides the seed into 'Seeds, Flax' and 'Linseed'. Flaxseed and linseed are the seed of one plant.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0075/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -67531,6 +68034,10 @@
         {
           "@value": "Curated classification (group=grp_woven_fabrics_apparel): Textile manufactures (jute, silk broad stuffs, hair cloth, felt, dry goods, sails) belong with Woven Textiles, not paper/glass/sundries. Layer-1 observations: 26 rows, 1829–1876. Series: HCPP_Annual Statement of Trade ×22; KEW_CUST 4 ×4. Units: (no unit) ×26. Top routes: World → United Kingdom ×5; Canada → England ×4; Egypt → United Kingdom ×4; France → United Kingdom ×3.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:1096 Woollen Manufactures of Goats Wool or Hair): Both are manufactures of goats' hair or wool. CUST 4 has 'Hair or Goats' Wool, Manufactures of' from 1825 to 1870 and 'Woollen Manufactures, of Goats' Wool or Hair' from 1875 to 1899; the two headings never occur in the same year.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1829,
@@ -67551,6 +68058,11 @@
       "skos:related": [
         {
           "@id": "htc:00/0021/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:10/1096/#concept"
         }
       ],
       "oe:madeOfMaterial/#resource": [
@@ -68915,6 +69427,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:15/1523/#concept"
         }
       ]
     },
@@ -70964,6 +71481,12 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_65_84_85_Textiles_Apparel_Footwear",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0105 Leather Manufactures Boots and Shoes): CUST 4 divides boots and shoes into men's, women's and children's from 1830 to 1865; from 1880 to 1899 it has one heading, 'Manufactures, Boots and Shoes'. The sorts and the joint heading never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1869,
       "prov:hadPrimarySource": [
@@ -70979,6 +71502,11 @@
       "skos:related": [
         {
           "@id": "htc:01/0106/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0105/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -71028,11 +71556,22 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_64_66_89_Paper_Glass_Misc_Manufactures",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0459 Pictures): CUST 4 has 'Pictures' from 1809 to 1860 (by size) and 'Pictures, Oil Paintings' from 1862 to 1870; the two never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:04/0459/#concept"
         }
       ]
     },
@@ -72842,6 +73381,14 @@
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:05/0546/#concept"
+        },
+        {
+          "@id": "htc:17/1710/#concept"
+        }
       ]
     },
     {
@@ -73985,6 +74532,11 @@
           "@id": "htc:00/0021/#concept"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:09/0982/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q28823"
@@ -74132,6 +74684,10 @@
         {
           "@value": "Curated classification (group=grp_meats_provisions): Rabbits here are imported by weight (cwt, Annual Statement 1886–1900, from Holland, Belgium, New Zealand), i.e. carcasses, not live animals. Layer-1 observations: 21 rows, 1886–1900. Series: HCPP_Annual Statement of Trade ×21. Units: CWTS (Hundredweights) ×21. Top routes: Holland → United Kingdom ×3; World → United Kingdom ×3; Belgium → United Kingdom ×3; New Zealand → United Kingdom ×2.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:1226 Dead Rabbits): Both are rabbits entered among provisions. CUST 4 has 'Rabbits' in 1887 to 1895 and 'Rabbits (dead)' in 1899; the two never occur in the same year. The link rests on the wording.",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -74144,6 +74700,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:12/1226/#concept"
         }
       ]
     },
@@ -75116,6 +75677,12 @@
       "oe:theodoridisBucket/#resource": "animals_and_animal_products",
       "oe:sitcCode/#resource": "SITC4_03_Fish_and_Seafood",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0443 Fish Herrings): CUST 4 has 'Fish, Herrings' from 1820 to 1860 and 'Fresh Herrings' from 1862 to 1899; the two never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1881,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -75124,6 +75691,11 @@
         },
         {
           "@id": "oe:series_csp_canadian_trade_and_navigation/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:04/0443/#concept"
         }
       ]
     },
@@ -75218,6 +75790,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:07/0716/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -75884,6 +76461,10 @@
         {
           "@value": "Curated classification (group=grp_fodder_oilcakes; processing_state=byproduct_cake): Rape and linseed cakes are oil-press residues fed to cattle, same class as Oil Seed Cake (htc:0323). Layer-1 observations: 19 rows, 1800–1825. Series: KEW_CUST 4 ×13; KEW_CUST 5 ×6. Units: Hundredweights.Quarters.Pounds ×13; Tons ×6. Top routes: Canada → England ×8; Canada → Other English Ports ×3; Canada → Great Britain ×2; France → United Kingdom ×1.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0323 Oil Seed Cakes): CUST 4 has 'Rape and Linseed Cakes' from 1815 to 1825 and 'Oil Seed Cakes' from 1830 to 1890; the two headings never occur in the same year.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1800,
@@ -75894,6 +76475,11 @@
         },
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:03/0323/#concept"
         }
       ]
     },
@@ -76177,6 +76763,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_55_Oils_Perfumes_Cleansing",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0129 Bees Wax): Bleached ('white or manufactured') is a grade of beeswax. In CUST 4 'Wax, Bees, Bleached' runs 1809 to 1870 beside the unbleached grade; 'Bees Wax' is the ungraded heading.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1832,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
@@ -76185,6 +76777,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0129/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -77141,6 +77738,12 @@
         "@value": "the waste fibres or refuse after carding flax and bemp which is made into bags, sheeting, and yarn, and used for various other purposes; some kinds are called codilia; wo imported, in 1856, about 11,000 tons; to draw a vessel along by means of a rope. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 398]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0575 Flax and Tow): CUST 4 has 'Tow' from 1809 to 1823 and 'Flax, and Tow or Codilla of Hemp and Flax' from 1824 to 1850 (later split by fibre); the two never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n398"
@@ -77156,6 +77759,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0575/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -78436,6 +79044,10 @@
         {
           "@value": "Curated classification (group=grp_fertilizers_animal_materials; land_basis=marine): Marine animal raw material (mother-of-pearl, tortoise/turtle shell, pearls) left in the residual bin. Layer-1 observations: 18 rows, 1866–1866. Series: HCPP_Annual Statement of Trade ×18. Units: Lbs. (Pounds) ×18. Top routes: France → United Kingdom ×1; Holland → United Kingdom ×1; World → United Kingdom ×1; Australia → United Kingdom ×1.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:0942 Tortoise or Turtle Shell Unmanufactured): Both are tortoiseshell. CUST 4 has 'Tortoiseshell' from 1809 to 1832 and 'Tortoiseshell or Turtleshell, unmanufactured' from 1835 to 1870; in 1865 and 1870, the years with both, they share no origin and destination cell.",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -78454,6 +79066,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:09/0942/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -79864,6 +80481,11 @@
         {
           "@id": "oe:series_kew_cust_4/#resource"
         }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:03/0301/#concept"
+        }
       ]
     },
     {
@@ -80014,6 +80636,10 @@
         {
           "@value": "Curated classification (group=grp_wood_pulp_fuel): Cork articles / corkwood belong with Cork (htc:0859). Layer-1 observations: 17 rows, 1845–1866. Series: HCPP_Annual Statement of Trade ×15; KEW_CUST 4 ×2. Units: Lbs. (Pounds) ×17. Top routes: France → United Kingdom ×3; World → United Kingdom ×3; Other Parts → United Kingdom ×3; Spain → United Kingdom ×3.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0558 Cork Manufactured): CUST 4 has 'Corks, ready made' from 1809 to 1870 and 'Cork, Manufactured' (beside unmanufactured cork) from 1875 to 1899; the two never occur in the same year.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1845,
@@ -80024,6 +80650,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0558/#concept"
         }
       ]
     },
@@ -80818,6 +81449,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:10/1099/#concept"
         }
       ]
     },
@@ -81781,11 +82417,22 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_64_66_89_Paper_Glass_Misc_Manufactures",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1902 Varnish): From 1875 CUST 4 divides varnish into 'containing Alcohol' and 'not containing Alcohol'; 'Varnish (not otherwise described)' runs 1809 to 1875. The two share four origin and destination cells in 1875, the first year of the split.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1871,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:19/1902/#concept"
         }
       ]
     },
@@ -85941,11 +86588,22 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_64_66_89_Paper_Glass_Misc_Manufactures",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0687 Prints Engravings and Photographs): CUST 4 has 'Prints and Engravings' in 1867, 1875 and 1880, and 'Prints, Engravings and Photographs' in 1865 to 1870 and 1882 to 1899; in 1867, the one year with both, they share no origin and destination cell.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1871,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:06/0687/#concept"
         }
       ]
     },
@@ -87138,6 +87796,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_51_52_Chemicals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0557 Alkali): CUST 4 has 'Alkali' in 1812, 1815 and from 1875 to 1899, and 'Alkali, Mineral, not being Barilla' or 'of other sorts, unenumerated' in exactly the years between (1823 to 1870); the two never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1834,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
@@ -87146,6 +87810,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0557/#concept"
         }
       ]
     },
@@ -88041,11 +88710,22 @@
       "oe:theodoridisBucket/#resource": "animals_and_animal_products",
       "oe:sitcCode/#resource": "SITC4_00_Live_Animals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0005 Horses): Both are horses. In the 1855 CUST 4 ledger some origins are entered under 'Horses, Mares, Geldings, Colts and Foals' and others under 'Horses' (1809 to 1890 throughout); the two share no origin and destination cell.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1886,
       "oe:lastAttested/#resource": 1886,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0005/#concept"
         }
       ]
     },
@@ -89570,6 +90250,11 @@
       "skos:related": [
         {
           "@id": "htc:04/0484/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:09/0917/#concept"
         }
       ],
       "oe:madeOfMaterial/#resource": [
@@ -96663,6 +97348,10 @@
         {
           "@value": "Curated classification (group=grp_cereals_grains; processing_state=manufactured): Farinaceous preparations (macaroni, vermicelli, crackers/biscuit, starch, dextrine) belong with Cereals; other starch headings (htc:1561, htc:1572) are already here. Layer-1 observations: 9 rows, 1800–1822. Series: KEW_CUST 5 ×8; KEW_CUST 4 ×1. Units: Lbs. (Pounds) ×9. Top routes: France → United Kingdom ×1; Italy → United Kingdom ×1; World → United Kingdom ×1; Russia → United Kingdom ×1.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:1004 Maccaroni and Vermicelli): CUST 4 has 'Vermicelli' chiefly from 1809 to 1825 and 'Vermicelli and Maccaroni' from 1830 to 1870. They occur together only in 1811, 1812 and 1870 (6 shared origin and destination cells).",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -96684,6 +97373,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:10/1004/#concept"
         }
       ]
     },
@@ -98212,6 +98906,12 @@
         "@value": "(GER. *Limonen*. DU. *Limoenen*. - DA. *Limoner*. - SW. *Lemoner*. FR. *Lemons*, *Citrons*. IT. *Limoni*. SP. *Limones*. PORT. *Limões*. RUS. *Limoni*. POL. *Limoni*. LAT. *Citrea mala*,) the fruit of the lemon-tree, growing in great abundance in Spain and Portugal, whence we import them, packed in chests and boxes. The ports of Lisbon and Malaga are the principal shipping places of lemons; the shipping of fruit from these places commences about the middle of September, and continues until the February following, after which time the article becomes scarce and dear. The lemon-tree is a native of Media and Assyria, and thrives extremely well in warm climates. Besides the two countries already mentioned, this tree is cultivated in Italy, Provence, Languedoc, and other parts of the south of France. The varieties of the lemon are numerous. [Thomas Mortimer (rev. Dickinson), A General Commercial Dictionary (1823), scan p. 572]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0385 Lemons and Oranges): CUST 4 has 'Lemons and Oranges' from 1809 to 1890 and separate 'Oranges' and 'Lemons' in 1895 and 1899; the joint and separate headings never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/generalcommercia00mort/page/n572"
@@ -98225,6 +98925,11 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:03/0385/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
         {
           "@id": "htc:03/0385/#concept"
         }
@@ -103371,6 +104076,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0664 Rags Woollen): CUST 4 has 'Rags, Woollen, for Manure' from 1820 to 1835 (and 1865) and 'Rags, Woollen' from 1837 to 1887; the two never occur in the same year. Both concepts are anchored to the same Wikidata item but sit in different groups.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
@@ -103386,6 +104097,11 @@
       "skos:related": [
         {
           "@id": "htc:00/0021/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:06/0664/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -105806,11 +106522,22 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_64_66_89_Paper_Glass_Misc_Manufactures",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:2010 Bugles): CUST 4 has 'Bugle, Great' from 1809 to 1820 and 'Bugles' or 'Bugle of all sorts' from 1823 to 1841; the two headings never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1800,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:20/2010/#concept"
         }
       ]
     },
@@ -106417,6 +107144,12 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_64_66_89_Paper_Glass_Misc_Manufactures",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1076 Buttons): CUST 4 has 'Buttons' from 1830 to 1841, then 'Buttons (and Studs) of Metal' from 1842 and 'Buttons and Studs, not of Metal' from 1855; 'Buttons' never occurs in the same year as either sort.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1842,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
@@ -106425,6 +107158,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:10/1076/#concept"
         }
       ]
     },
@@ -106848,11 +107586,22 @@
       "oe:theodoridisBucket/#resource": "grain_and_flour",
       "oe:sitcCode/#resource": "SITC4_05_Vegetables_and_Fruit",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0658 Seeds Tares and Lentils): CUST 4 enters 'Seeds, Lentils' from 1820 to 1870 beside 'Tares'; from 1875 to 1899 the ledgers carry 'Tares and Lentils' instead, and never in the same year as the separate headings.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1861,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:06/0658/#concept"
         }
       ]
     },
@@ -107303,6 +108052,12 @@
         "@value": "is a grayish-white metal, of a fine-grained fracture, very hard, very brittle, with considerable lustre, of spec. grav. 8·013, and requiring for fusion the extreme heat of 160° Wedgewood. It should be kept in closely stoppered bottles, under naphtha, like potassium, because with contact of air it speedily gets oxidized, and falls into powder. It decomposes water slowly at common temperatures, and rapidly at a red heat. Pure oxide of manganese can be reduced to the metallic state only in small quantities, by mixing it with lamp black and oil into a dough, and exposing the mixture to the intense heat of a smith’s forge, in a luted crucible; [Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (Project Gutenberg #44562)]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0299 Manganese Ore): CUST 4 enters 'Manganese' from 1809 to 1825 and 'Manganese, Ore of' from 1832 to 1899, never in the same year. The metal was not an article of trade in these years, so the earlier heading is read as the ore; the link rests on that reading and on the succession of headings.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://www.gutenberg.org/ebooks/44562"
@@ -107324,6 +108079,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:02/0299/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -107382,6 +108142,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:04/0468/#concept"
         }
       ],
       "oe:madeOfMaterial/#resource": [
@@ -114292,6 +115057,11 @@
           "@id": "htc:03/0364/#concept"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:04/0457/#concept"
+        }
+      ],
       "oe:madeOfMaterial/#resource": [
         {
           "@id": "http://www.wikidata.org/entity/Q1096"
@@ -116557,6 +117327,14 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:09/0915/#concept"
+        },
+        {
+          "@id": "htc:12/1244/#concept"
         }
       ]
     },
@@ -120753,6 +121531,11 @@
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:02/0223/#concept"
+        }
       ]
     },
     {
@@ -122121,6 +122904,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:16/1699/#concept"
         }
       ],
       "skos:broadMatch": [

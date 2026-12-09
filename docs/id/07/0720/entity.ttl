@@ -21,6 +21,7 @@
     <ontology/lastAttested/#resource> "1876"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "45"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/04/0402/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" ;
     <ontology/substanceHead/#resource> "Fruit Raw or otherwise not described" ;
     <ontology/theodoridisBucket/#resource> "other_food_drink_spices" .

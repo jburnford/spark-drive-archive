@@ -7,6 +7,7 @@
 <id/12/1244/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Varnish containing Alcohol"@en ;
     skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:1902 Varnish): From 1875 CUST 4 divides varnish into 'containing Alcohol' and 'not containing Alcohol'; 'Varnish (not otherwise described)' runs 1809 to 1875. The two share four origin and destination cells in 1875, the first year of the split."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1244" ;
     skos:prefLabel "Varnish containing Alcohol"@en ;
@@ -19,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "industrial_manufactured" ;
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/19/1902/#concept> ;
     <ontology/observationCount/#resource> "16"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
     <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" ;

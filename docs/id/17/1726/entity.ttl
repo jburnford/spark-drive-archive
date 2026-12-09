@@ -9,6 +9,7 @@
     skos:broadMatch <http://vocab.getty.edu/aat/300011025>, <http://www.wikidata.org/entity/Q731>, <http://zbw.eu/stw/descriptor/14301-2> ;
     skos:broader <id/grp/grp_metals_semi_finished/#concept> ;
     skos:definition "is a grayish-white metal, of a fine-grained fracture, very hard, very brittle, with considerable lustre, of spec. grav. 8·013, and requiring for fusion the extreme heat of 160° Wedgewood. It should be kept in closely stoppered bottles, under naphtha, like potassium, because with contact of air it speedily gets oxidized, and falls into powder. It decomposes water slowly at common temperatures, and rapidly at a red heat. Pure oxide of manganese can be reduced to the metallic state only in small quantities, by mixing it with lamp black and oil into a dough, and exposing the mixture to the intense heat of a smith’s forge, in a luted crucible; [Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (Project Gutenberg #44562)]"@en ;
+    skos:editorialNote "Curated link (same commodity as htc:0299 Manganese Ore): CUST 4 enters 'Manganese' from 1809 to 1825 and 'Manganese, Ore of' from 1832 to 1899, never in the same year. The metal was not an article of trade in these years, so the earlier heading is read as the ore; the link rests on that reading and on the succession of headings."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1726" ;
     skos:prefLabel "Manganese"@en ;
@@ -26,6 +27,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "6"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "smelted_semi" ;
+    <ontology/sameCommodityAs/#resource> <id/02/0299/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_67_68_Metals" ;
     <ontology/substanceHead/#resource> "Manganese" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

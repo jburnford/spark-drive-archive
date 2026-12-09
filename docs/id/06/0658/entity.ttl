@@ -17,6 +17,7 @@
     <ontology/ghostAcresDomain/#resource> "fodder_feed" ;
     <ontology/groundingStatus/#resource> "grounded_wikidata_v4" ;
     <ontology/harvestMode/#resource> "cultivated" ;
+    <ontology/hasNarrowerKind/#resource> <id/06/0611/#concept>, <id/17/1718/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1901"^^<http://www.w3.org/2001/XMLSchema#integer> ;

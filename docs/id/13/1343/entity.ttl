@@ -7,6 +7,7 @@
 <id/13/1343/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Alkali of other Sorts Unenumerated"@en ;
     skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0557 Alkali): CUST 4 has 'Alkali' in 1812, 1815 and from 1875 to 1899, and 'Alkali, Mineral, not being Barilla' or 'of other sorts, unenumerated' in exactly the years between (1823 to 1870); the two never occur in the same year."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1343" ;
     skos:prefLabel "Alkali of other Sorts Unenumerated"@en ;
@@ -19,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "mineral" ;
     <ontology/lastAttested/#resource> "1866"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/05/0557/#concept> ;
     <ontology/observationCount/#resource> "13"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" ;
