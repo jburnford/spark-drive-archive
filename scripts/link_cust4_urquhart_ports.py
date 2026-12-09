@@ -83,11 +83,10 @@ def main():
     flows = defaultdict(lambda: {"value": 0.0, "lines": 0, "wordings": Counter(), "unvalued": 0})
     with gzip.open(CUST4, "rt", encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
+            # the abstract for all countries is row_kind abstract_total, so it is left out here
             if r["year"] != YEAR or r["row_kind"] != "entry" or not r["concept_id"]:
                 continue
             ok = norm_key(r["origin_as_printed"])
-            if ok in {"all countries", "abstract united kingdom"}:
-                continue
             # a line filed under its class's catch-all ('Animals, living: Oxen' -> 'Animals Unenumerated') stands
             # for a kind of that class; a line whose own heading is the catch-all says nothing more
             filing = "class_of_heading" if r["mapping_basis"] == "rule_class_prefix" else "own_heading"

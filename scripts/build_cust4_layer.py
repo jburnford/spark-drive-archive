@@ -13,7 +13,9 @@ Output: layer2_llm/cust4/
    parts are also entered that year, see curated_cust4_origin_totals.tsv; other_account,
    a section that is a different account, see curated_cust4_other_accounts.tsv; repeated_line, a line
    entered twice, see cust4_figure_corrections.tsv; facing_page, the right-hand page of an opening (1815, 1820b)
-   that repeats the lines of the left-hand page; listed_no_entry. amount_corrected: a quantity corrected
+   that repeats the lines of the left-hand page; abstract_total, a line entered under an origin that is the
+   ledger's own sum over countries (the abstract at the end of a volume, "United Kingdom", "All Countries",
+   "Total"), see action 'total' in curated_cust4_origin_crosswalk.tsv; listed_no_entry. amount_corrected: a quantity corrected
    against a hand transcription or the ledger's abstract, the figure as read staying in amount_as_printed)
           cust4_origins.tsv           every printed country or place of origin and the place it is linked to
           cust4_review_queue.tsv      headings with no concept, largest first, with candidate concepts
@@ -428,7 +430,9 @@ def load_origin_crosswalk():
                    reason in curated_cust4_minted_places.tsv) where Wikidata has no fitting entry
       coord_source wikidata (the entry's own point) | hand_transcription | seat:<QID> (the point of the entry's
                    capital or principal port, where the entry has no point or a misleading one) | minted
-      action    place | not_place (a heading, total or prize goods: no geographic origin) | unresolved
+      action    place | not_place (a heading, prize goods, seized goods: no geographic origin, but real goods)
+                | total (an abstract, total or subtotal of several countries: the ledger's own sum, whose lines
+                  are kept as row_kind abstract_total and must not be added to the countries) | unresolved
       relation  exact | part_of (the printed origin is part of the linked place) | wider (it is wider than it)
     The identifier, label and coordinates were copied from the local Wikidata snapshot when the row was curated.
     An origin that Layer 1 already grounds (places_grounding.jsonl) must carry the same identifier, unless the
@@ -484,7 +488,7 @@ def load_origin_crosswalk():
                 problems.append(f"line {i}: place needs coordinates")
             if k in grounded and grounded[k] != r["qid"] and grounded[k] not in r["rationale"]:
                 problems.append(f"line {i}: {k!r} is grounded as {grounded[k]} in Layer 1, not {r['qid']}")
-        elif r["action"] in {"not_place", "unresolved"}:
+        elif r["action"] in {"not_place", "total", "unresolved"}:
             if r["relation"] or r["qid"] or r["wd_label"] or r["lat"] or r["lon"] or r["coord_source"]:
                 problems.append(f"line {i}: {r['action']} must not name a place")
         else:
@@ -726,7 +730,7 @@ def reconcile_quantities_with_abstracts(obs, origin_xw, flags_count):
                 or int(rec["year"]) < 1870 or not re.fullmatch(r"\d+", rec.get("amount_corrected") or rec["amount_numeric"] or "")):
             continue
         ok = norm_key(rec["origin_as_printed"])
-        is_ab = (origin_xw.get(ok, {}).get("action") == "not_place"
+        is_ab = (origin_xw.get(ok, {}).get("action") == "total"
                  and re.search(r"\b(united kingdom|abstract|all countries)\b", ok) is not None)
         k = (rec["year"], rec["destination"], rec["concept_id"], unit_key(rec["unit_norm"]))
         if is_ab:
@@ -779,7 +783,7 @@ def reconcile_quantities_with_abstracts(obs, origin_xw, flags_count):
 def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
     """The later ledgers (and a few earlier pages) give, beside the countries, the ledger's own total of each article
     (an abstract, entered under "United Kingdom", "Abstract" or "All Countries", from 1870; other origins marked
-    not_place, such as prize goods, are not totals). Where the countries of an article add up to more or less
+    total, such as "Total of Gold and Silver", are not used as an article's total). Where the countries of an article add up to more or less
     than that total, one line may have been misread. A line is corrected only when the evidence points to it alone:
       exact    one figure, one slip away from the printed one (see one_edit_variants), makes the countries add up
                to the abstract to within a pound, and no other line or slip does;
@@ -795,7 +799,7 @@ def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
         if rec["row_kind"] != "entry" or not rec.get("concept_id") or rec.get("mapping_basis") == "not_commodity":
             continue
         ok = norm_key(rec["origin_as_printed"])
-        is_ab = (origin_xw.get(ok, {}).get("action") == "not_place" and int(rec["year"]) >= 1870
+        is_ab = (origin_xw.get(ok, {}).get("action") == "total" and int(rec["year"]) >= 1870
                  and re.search(r"\b(united kingdom|abstract|all countries)\b", ok) is not None)
         for f in ("value", "real_value"):
             v = rec.get(f + "_pounds")
@@ -867,6 +871,26 @@ def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
 
 SUMMARY_MIN_LINES, SUMMARY_DISTINCT_SHARE, SUMMARY_HEADED_SHARE = 4, 0.8, 0.15
 FACING_MIN_LINES, FACING_MATCH_SHARE = 5, 0.3
+
+
+def mark_abstract_lines(obs, origin_xw, flags_count):
+    """Lines entered under an origin that is itself a sum over countries (action 'total' in the origin crosswalk:
+    the abstract at the end of a volume, entered as "United Kingdom", "Abstract", "All Countries" and the like, and
+    lines such as "Total" or "Europe (Total)") are the ledger's own totals, not imports from a place. Left as
+    entries, any sum by or across origins counts them twice (1870 to 1899: 300 to 760 million pounds a year).
+    They are kept, with row_kind abstract_total and flag origin_is_abstract_or_total. This runs after the
+    figures are checked against the abstracts, which read these lines as the totals."""
+    per_year = Counter()
+    for rec in obs:
+        if rec["row_kind"] != "entry":
+            continue
+        if origin_xw.get(norm_key(rec["origin_as_printed"]), {}).get("action") != "total":
+            continue
+        rec["row_kind"] = "abstract_total"
+        rec["qa_flags"] = ";".join(x for x in (rec["qa_flags"], "origin_is_abstract_or_total") if x)
+        flags_count["origin_is_abstract_or_total"] += 1
+        per_year[rec["year"]] += 1
+    print("lines under an abstract or total origin:", dict(sorted(per_year.items())))
 
 
 def mark_unheaded_pages(obs, flags_count):
@@ -1327,6 +1351,7 @@ def main():
     fixes += reconcile_with_abstracts(obs, load_origin_crosswalk(), flags_count, load_hand_totals(reg))
     fixes += reconcile_quantities_with_abstracts(obs, load_origin_crosswalk(), flags_count)
     print("figures corrected:", dict(Counter((x["field"].split("_")[0], x["rule"]) for x in fixes)))
+    mark_abstract_lines(obs, load_origin_crosswalk(), flags_count)
 
     OUT.mkdir(parents=True, exist_ok=True)
     with gzip.GzipFile(OUT / "cust4_observations.tsv.gz", "wb", mtime=0) as gz:
