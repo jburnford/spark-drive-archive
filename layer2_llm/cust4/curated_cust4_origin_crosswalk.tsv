@@ -361,7 +361,7 @@ cayenne foreign colony	Cayenne (Foreign Colony)	place	exact	Q3769	French Guiana	
 germany viz kingdom of hanover	Germany, viz. Kingdom of Hanover	place	exact	Q164079	Kingdom of Hanover	52.3667	9.7167	wikidata	The Kingdom of Hanover (1814-1866), in personal union with the British crown until 1837.
 italy vizt island of sardinia	Italy, vizt. Island of Sardinia	place	exact	Q1462	Sardinia	40.0000	9.0000	wikidata	The island of Sardinia, entered apart from the mainland Sardinian territories.
 patagonia	Patagonia	place	exact	Q1507	Patagonia	-41.8102	-68.9063	wikidata	The same printed name is grounded in the hand-transcribed customs data (places_grounding.jsonl, as 'Patagonia'); the ledger origin takes that place.
-united kingdom	United Kingdom	not_place							The hand-transcribed customs data grounds 'United Kingdom' as the place United Kingdom (Q145); in these ledgers it is not an origin. CUST 4 records imports into the United Kingdom, and the lines entered under this name are the abstract at the end of a volume (1870 to 1890): each commodity's total from all countries together (sheep's wool 1890, about 26.9 million pounds; oxen and bulls 1882, about 5.6 million), with one 1830 drawback line. Linking them to a place would count every import twice.
+united kingdom	United Kingdom	total							The hand-transcribed customs data grounds 'United Kingdom' as the place United Kingdom (Q145); in these ledgers it is not an origin. CUST 4 records imports into the United Kingdom, and the lines entered under this name are the abstract at the end of a volume (1870 to 1890): each commodity's total from all countries together (sheep's wool 1890, about 26.9 million pounds; oxen and bulls 1882, about 5.6 million), and the closing duty account of 1830 and 1840 (grand total, drawbacks, net receipt). No line under it is a re-import: it appears only on those closing pages. Its lines are the ledger's own sums (row_kind abstract_total); linking them to a place, or adding them to the countries, would count every import twice.
 balearic islands	Balearic Islands	place	exact	Q5765	Balearic Islands	39.5000	3.0000	wikidata	The Balearic Islands (Majorca, Minorca, Ivica), Spanish possessions in the Mediterranean.
 germany island of heligoland	Germany — Island of Heligoland	place	exact	Q3038	Heligoland	54.1825	7.8853	wikidata	Heligoland, the North Sea island held by Britain from 1807 and an entrepot for trade with Germany; linked to the island municipality.
 germany vizt island of heligoland	Germany vizt. Island of Heligoland	place	exact	Q3038	Heligoland	54.1825	7.8853	wikidata	Heligoland, the North Sea island held by Britain from 1807 and an entrepot for trade with Germany; linked to the island municipality.
@@ -395,12 +395,12 @@ cumana	Cumana	place	exact	Q319476	Cumaná	10.4500	-64.1667	wikidata	Cumana, the 
 cura oa dutch	Curaçoa (Dutch)	place	exact	Q25279	Curaçao	12.2000	-69.0000	wikidata	Curacao, the Dutch island colony in the Caribbean.
 danish settlements	Danish Settlements	unresolved							Danish settlements unspecified (India, Guinea or West Indies); the words alone do not identify a place.
 denmark iceland and faroer islands	Denmark — Iceland & Faroer Islands	place	wider	Q189	Iceland	65.0000	-19.0000	wikidata	Iceland and the Faroe Islands, Danish dependencies; linked to Iceland as the principal one.
-europe exclusive of ireland	Europe (exclusive of Ireland)	not_place							A subtotal heading for Europe excluding Ireland, not a single origin.
+europe exclusive of ireland	Europe (exclusive of Ireland)	total							A subtotal heading for Europe excluding Ireland, not a single origin.
 foreign kingdoms and states	Foreign Kingdoms & States	not_place							A ledger heading for foreign countries collectively, not a single origin.
 foreign west indies	Foreign West Indies	place	part_of	Q669037	West Indies	21.9833	-79.0333	wikidata	The foreign (non-British) West Indian colonies, part of the West Indies.
 france island of corsica	France — Island of Corsica	place	exact	Q14112	Corsica	42.1500	9.0833	wikidata	Corsica, the French island in the Mediterranean.
 germany duchy of oldenburgh	Germany — Duchy of Oldenburgh	place	exact	Q693669	Grand Duchy of Oldenburg	53.1439	8.2139	wikidata	Oldenburg, the north German duchy (grand duchy from 1815).
-grand total	Grand Total	not_place							A ledger total, not an origin.
+grand total	Grand Total	total							A ledger total, not an origin.
 guernsey jersey alderney and sark	Guernsey, Jersey, Alderney & Sark	place	exact	Q42314	Channel Islands	49.4300	-2.3500	wikidata	The Channel Islands taken together (Guernsey, Jersey, Alderney and Sark); linked to the archipelago.
 isle of man foreign produce	Isle of Man — Foreign Produce	place	exact	Q9676	Isle of Man	54.2350	-4.5250	wikidata	The Isle of Man, a Crown dependency; the sub-heading only separates Manx from foreign goods.
 isles of guernsey jersey alderney and man	Isles of Guernsey, Jersey, Alderney & Man	place	wider	Q42314	Channel Islands	49.4300	-2.3500	wikidata	The Channel Islands grouped with the Isle of Man; linked to the Channel Islands, which make up most of the group.
@@ -419,7 +419,7 @@ portuguese settlements	Portuguese Settlements	place	part_of	Q200464	Portuguese E
 settlements of the hudsons bay company	Settlements of the Hudsons Bay Company	place	exact	Q738395	Rupert's Land	57.0000	-92.3000	wikidata	The Hudson's Bay Company territories in British North America; linked to Rupert's Land, the Company's chartered territory.
 st martha columbia	St. Martha (Columbia)	place	exact	Q209016	Santa Marta	11.2361	-74.2017	wikidata	Santa Marta, Caribbean port of Colombia.
 st martin	St. Martin	place	exact	Q25596	Saint Martin	18.0600	-63.0500	wikidata	"The island of St Martin, divided between France and the Netherlands; ""Danish"" is likely carried from a neighbouring heading."
-total exclusive of ireland	Total (exclusive of Ireland)	not_place							A total line, not an origin.
+total exclusive of ireland	Total (exclusive of Ireland)	total							A total line, not an origin.
 aden	Aden	place	exact	Q131694	Aden	12.8000	45.0333	wikidata	The same printed name is grounded in the hand-transcribed customs data (places_grounding.jsonl, as 'Aden'); the ledger origin takes that place.
 arabia exclusive of aden	Arabia, exclusive of Aden	place	part_of	Q31945	Arabian Peninsula	23.0000	46.0000	wikidata	Arabia apart from the British settlement of Aden, linked to the Arabian Peninsula.
 asia	Asia	place	exact	Q48	Asia	35.0000	108.0000	wikidata	Asia as a whole, a continental grouping used for aggregate entries.
@@ -447,9 +447,9 @@ east indies and china incl g the mauritius	East Indies and China (incl.g the Mau
 eastern coast from the colonial territory of the cape of good hope to the straits of babel mandeb	Eastern Coast from the Colonial Territory of the Cape of Good Hope to the Straits of Babel Mandeb	place	exact	Q27407	East Africa	-1.3004	36.8473	wikidata	The East African coast from the Cape Colony to Bab-el-Mandeb, the East Africa region.
 eastern coast of africa from the cape of good hope to the straits of bab el mandeb	Eastern Coast of Africa from the Cape of Good Hope to the Straits of Bab el Mandeb	place	exact	Q27407	East Africa	-1.3004	36.8473	wikidata	The East African coast from the Cape to Bab-el-Mandeb, the East Africa region.
 europe	Europe	place	exact	Q46	Europe	53.5000	15.5000	wikidata	Europe as a whole, a continental grouping.
-europe british	Europe (British)	not_place							A subtotal heading for British European possessions, not a single origin.
-europe foreign	Europe (Foreign)	not_place							A subtotal heading for foreign Europe, not a single origin.
-europe total	Europe (Total)	not_place							A total line for Europe, not an origin.
+europe british	Europe (British)	total							A subtotal heading for British European possessions, not a single origin.
+europe foreign	Europe (Foreign)	total							A subtotal heading for foreign Europe, not a single origin.
+europe total	Europe (Total)	total							A total line for Europe, not an origin.
 foreign colonies	Foreign Colonies	unresolved							Foreign colonies unspecified; the words alone do not identify a place.
 france ports within the medr	France — Ports within the Medr.	place	part_of	Q142	France	47.0000	2.0000	wikidata	The French Mediterranean ports (Marseilles, Toulon, Cette), part of France.
 france ports without the medr	France — Ports without the Medr.	place	part_of	Q142	France	47.0000	2.0000	wikidata	The French Atlantic and Channel ports (Havre, Bordeaux, Nantes), part of France.
@@ -501,8 +501,8 @@ st martin south part	St. Martin — South Part	place	exact	Q26273	Sint Maarten	1
 sweden norway	Sweden — Norway	place	exact	Q20	Norway	59.9333	10.6833	wikidata	Norway, entered under Sweden while in union with the Swedish crown from 1814.
 the whale fisheries greenland fishery	The Whale Fisheries — Greenland Fishery	place	exact	Q132868	Greenland Sea	76.6689	-8.1706	wikidata	The Greenland whale fishery in the seas between Greenland and Spitsbergen; linked to the Greenland Sea.
 the whale fisheries southern fishery	The Whale Fisheries — Southern Fishery	place	exact	oep:southern_whale_fishery	Southern Whale Fishery	-40.0000	-100.0000	minted	The southern whale fishery, entered in the ledgers like a country. A place minted by the project, with a nominal point in the South Pacific: the fishery ranged over the southern oceans and has no Wikidata entry.
-total	Total	not_place							A total line, not an origin.
-total of america	Total of America	not_place							A subtotal for America, not an origin.
+total	Total	total							A total line, not an origin.
+total of america	Total of America	total							A subtotal for America, not an origin.
 tripoli barbary and morocco	Tripoli, Barbary and Morocco	place	exact	Q28227	Maghreb	30.0000	5.0000	wikidata	Tripoli, the other Barbary states and Morocco together: the Maghreb.
 turkey	Turkey	place	exact	Q12560	Ottoman Empire	41.0000	29.0000	wikidata	The same printed name is grounded in the hand-transcribed customs data (places_grounding.jsonl, as 'Turkey'); the ledger origin takes that place.
 turkey and continental greece including the asiatic ports within the mediterranean and exclusive of the morea	Turkey & Continental Greece (including the Asiatic Ports within the Mediterranean & exclusive of the Morea)	place	wider	Q12560	Ottoman Empire	41.0000	29.0000	wikidata	Ottoman Turkey with mainland Greece and the Asiatic Mediterranean ports, excluding the Morea; linked to the Ottoman Empire as principal.
@@ -692,9 +692,9 @@ cutch and scind	Cutch and Scind	place	wider	Q1720882	Cutch State	23.9150	70.3670
 other islands of the indian seas exclusive of the phillippine islands	Other Islands of the Indian Seas (exclusive of the Phillippine Islands)	place	part_of	Q208643	Malay Archipelago	-2.0806	126.5469	wikidata	Spelling of the same account.
 turkey egypt ports on the red sea	Turkey - Egypt - Ports on the Red Sea	place	part_of	Q79	Egypt	27.0000	29.0000	wikidata	The Red Sea ports of Egypt.
 channel islands foreign produce and manufacture	Channel Islands (Foreign produce and manufacture)	place	exact	Q42314	Channel Islands	49.4300	-2.3500	wikidata	Foreign goods arriving from the Channel Islands.
-amount of prize goods brought in	Amount of Prize Goods brought in	not_place							A total of prize goods, not a place.
+amount of prize goods brought in	Amount of Prize Goods brought in	total							A total of prize goods, not a place.
 deduct drawbacks and repayments	Deduct Drawbacks and Repayments	not_place							A deduction line in the duty account, not a place.
-amount of duties on articles which cannot be appropriated to the respective countries	Amount of duties on Articles which cannot be appropriated to the respective Countries	not_place							A duty total not assigned to any country.
+amount of duties on articles which cannot be appropriated to the respective countries	Amount of duties on Articles which cannot be appropriated to the respective Countries	total							A duty total not assigned to any country.
 eastern coast of africa from the british possessions in south africa to the straits of babel mandeb	Eastern Coast of Africa, from the British Possessions in South Africa to the Straits of Babel-Mandeb	place	exact	Q27407	East Africa	-1.3004	36.8473	wikidata	Spelling of the same account.
 india british possessions bombay and sinde	India: British Possessions: Bombay and Sinde	place	exact	Q891827	Bombay Presidency	18.9667	72.8333	wikidata	The Bombay Presidency, which took in Sind.
 british india bombay and scinde	British India: Bombay and Scinde	place	exact	Q891827	Bombay Presidency	18.9667	72.8333	wikidata	The Bombay Presidency, which took in Sind.
@@ -758,13 +758,13 @@ algiers and french possessions in barbary	Algiers, and French possessions in Bar
 british west africa gambia and sierra leone	British West Africa (Gambia and Sierra Leone)	place	part_of	Q4412	West Africa	12.0000	3.0000	wikidata	The Gambia and Sierra Leone, entered as one account.
 tortola and virgin gorda	Tortola and Virgin Gorda	place	wider	Q827604	Tortola	18.4167	-64.5833	wikidata	Tortola with Virgin Gorda.
 other islands in the indian seas native	Other Islands in the Indian Seas (Native)	place	part_of	Q208643	Malay Archipelago	-2.0806	126.5469	wikidata	The islands of the Indian seas under native rule.
-abstract	Abstract	not_place							The heading of the abstract at the end of a volume (1890, 1895): totals by commodity for all countries together. Not a geographic origin.
-imports into the united kingdom	Imports into the United Kingdom	not_place							The abstract at the end of the 1870 ledger: totals by commodity for all countries together. Not a geographic origin.
-all countries	All Countries	not_place							The abstract at the end of a volume (1880, 1899): totals by commodity for all countries together. Not a geographic origin.
-abstract of imports into the united kingdom	Abstract of Imports into the United Kingdom	not_place							The abstract at the end of a volume (1875, 1880): totals by commodity for all countries together. Not a geographic origin.
-abstract united kingdom	Abstract United Kingdom	not_place							The abstract at the end of a volume (1885, 1890): totals by commodity for all countries together. Not a geographic origin.
-united kingdom abstract	United Kingdom (Abstract)	not_place							The abstract at the end of the 1870 ledger: totals by commodity for all countries together. Not a geographic origin.
-total of gold and silver	Total of Gold and Silver	not_place							A total line for bullion and specie in the 1875 ledger, not a geographic origin.
+abstract	Abstract	total							The heading of the abstract at the end of a volume (1890, 1895): totals by commodity for all countries together. Not a geographic origin.
+imports into the united kingdom	Imports into the United Kingdom	total							The abstract at the end of the 1870 ledger: totals by commodity for all countries together. Not a geographic origin.
+all countries	All Countries	total							The abstract at the end of a volume (1880, 1899): totals by commodity for all countries together. Not a geographic origin.
+abstract of imports into the united kingdom	Abstract of Imports into the United Kingdom	total							The abstract at the end of a volume (1875, 1880): totals by commodity for all countries together. Not a geographic origin.
+abstract united kingdom	Abstract United Kingdom	total							The abstract at the end of a volume (1885, 1890): totals by commodity for all countries together. Not a geographic origin.
+united kingdom abstract	United Kingdom (Abstract)	total							The abstract at the end of the 1870 ledger: totals by commodity for all countries together. Not a geographic origin.
+total of gold and silver	Total of Gold and Silver	total							A total line for bullion and specie in the 1875 ledger, not a geographic origin.
 australasia new south wales	Australasia: New South Wales	place	exact	Q18348382	New South Wales (Original)	-33.8642	151.2053	hand_transcription	"Wording of the same account as ""New South Wales"", already linked to Q18348382."
 australasia victoria	Australasia: Victoria	place	exact	Q36687	Victoria	-36.8542	144.2811	wikidata	"Wording of the same account as ""Victoria"", already linked to Q36687."
 australasia new zealand	Australasia: New Zealand	place	exact	Q664	New Zealand	-41.2000	174.0000	wikidata	"Wording of the same account as ""New Zealand"", already linked to Q664."

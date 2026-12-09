@@ -322,7 +322,7 @@ def main():
         with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 key = (r["vol_id"], r["image_seq"], r["row_idx"])
-                if r["row_kind"] in ("country_total", "origin_total", "other_account", "repeated_line", "facing_page"):  # the ledger's own totals are not commodity lines
+                if r["row_kind"] in ("country_total", "origin_total", "abstract_total", "other_account", "repeated_line", "facing_page"):  # the ledger's own totals are not commodity lines
                     continue
                 if key in seen:
                     continue
@@ -456,12 +456,12 @@ def main():
 
         places = {}
         # lines whose printed origin is not (yet) linked to a place: kept for the chart over time, so that the shares
-        # of the places are shares of the whole year; headings, totals and abstracts (not_place) are left out
+        # of the places are shares of the whole year; headings (not_place), totals and abstracts (total) are left out
         unplaced = {"q": "", "l": "Not yet placed", "y": {}}
         for l in lines.values():
             map_stats["lines"] += 1
             o = origin.get(l["o"])
-            if o and o["link"] == "not_place":
+            if o and o["link"] in ("not_place", "total"):
                 continue
             if not o or o["link"] != "place":
                 pl = unplaced
