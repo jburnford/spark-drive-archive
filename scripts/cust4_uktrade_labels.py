@@ -114,21 +114,68 @@ def read_printed(years, con=None):
     """Every import row of the volumes that print any of the years (all their years, so the order of the lines is
     whole), one dict per raw row. 'faults' collects what repair() did to the row."""
     import duckdb
+    global UPSTREAM_REPAIRED
     con = con or duckdb.connect(str(DB), read_only=True)
+    UPSTREAM_REPAIRED = upstream_repaired(con)
+    # uk-trade-db's own label repair (scripts/repair_labels.py, from commit 67abe57): the parser's labels are kept in
+    # parsed_*, the working columns carry the repaired ones, label_skip says why a row is set aside. The parsed
+    # labels stay the rows' raw labels, which group_repairs.csv is keyed on.
+    cols = ("parsed_group, parsed_article, parsed_country, label_fault, label_skip" if UPSTREAM_REPAIRED
+            else "article_group, article, country_raw, null, null")
     rows = []
     for table, engine in TABLES.items():
         vols = [v[0] for v in con.execute(
             f"select distinct volume from {table} where flow = 'import' and year in ({','.join(map(str, years))})"
         ).fetchall()]
         for vol in vols:
-            q = (f"select duty, article_group, article, country_raw, unit, year, quantity, value, row_seq "
+            q = (f"select duty, article_group, article, country_raw, unit, year, quantity, value, row_seq, {cols} "
                  f"from {table} where flow = 'import' and volume = ? order by duty, row_seq")
-            for duty, grp, art, country, unit, year, qty, val, seq in con.execute(q, [vol]).fetchall():
-                rows.append({"table": table, "engine": engine, "volume": vol, "duty": duty, "seq": seq,
-                             "raw_group": grp, "raw_article": art, "group": grp, "article": art,
-                             "country": country, "unit": unit, "year": year, "quantity": qty, "value": val,
-                             "faults": [], "skip": ""})
+            for (duty, grp, art, country, unit, year, qty, val, seq,
+                 raw_grp, raw_art, raw_country, up_fault, up_skip) in con.execute(q, [vol]).fetchall():
+                row = {"table": table, "engine": engine, "volume": vol, "duty": duty, "seq": seq,
+                       "raw_group": raw_grp, "raw_article": raw_art, "group": grp, "article": art,
+                       "country": country, "unit": unit, "year": year, "quantity": qty, "value": val,
+                       "faults": [], "skip": up_skip or "", "upstream_fault": up_fault or "", "region": ""}
+                if "region_as_article" in re.findall(r"\w+", row["upstream_fault"]):
+                    # upstream gave the row its block's article; whether the region goes onto the country is
+                    # decided here, by this layer's origins (upstream leaves off a region before a common name,
+                    # and 'Portuguese Possessions' on the Eastern Coast of Africa is not those of West Africa)
+                    row["country"], row["region"] = raw_country, re.sub(r"\s+", " ", raw_art or "").strip()
+                rows.append(row)
     return rows
+
+
+UPSTREAM_REPAIRED = False
+
+
+def uktrade_commit():
+    """The uk-trade-db commit read (the checkout that holds REF), and whether its reference/ folder has uncommitted
+    changes. Recorded in the report and, from it, in MANIFEST.json."""
+    import subprocess
+    repo = REF.parent
+    sha = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=no", "--", "reference"],
+                           capture_output=True, text=True).stdout.strip()
+    return sha, bool(dirty)
+
+
+def upstream_repaired(con):
+    """True when the uk-trade-db database carries its own label repair (columns parsed_* and label_skip)."""
+    have = {c for (c,) in con.execute("select column_name from information_schema.columns "
+                                       "where table_name = 'country_obs'").fetchall()}
+    return {"parsed_group", "parsed_article", "label_fault", "label_skip"} <= have
+
+
+def count_upstream(rows):
+    """What uk-trade-db's label repair did to the rows read (counted for the report; nothing is changed here)."""
+    n = Counter()
+    for r in rows:
+        faults = set(re.findall(r"\w+", r.get("upstream_fault", "")))
+        if r["skip"] == "label runs on past its total":
+            n["rows under a label that runs on past its total (set aside upstream)"] += 1
+        if "heading_unit" in faults:
+            n["rows with a heading in the unit column (cleared upstream)"] += 1
+    return n
 
 
 def apply_group_repairs(rows):
@@ -207,7 +254,13 @@ def apply_region_articles(rows, standalone):
     for r in rows:  # rows are in reading order: table, volume, duty, row_seq
         same_run = prev is not None and (prev["table"], prev["volume"], prev["duty"]) == \
             (r["table"], r["volume"], r["duty"])
-        if lkey(r["article"]) in REGION_ARTICLES and "group_repair" not in r["faults"]:
+        if r.get("region"):  # article already repaired upstream
+            c = r["country"] or ""
+            if c and lkey(c) != "total" and " : " not in c and not standalone(c):
+                r["country"] = f"{r['region']} : {c}"
+            r["faults"].append("region_as_article")
+            n["rows under a region header read as an article"] += 1
+        elif lkey(r["article"]) in REGION_ARTICLES and "group_repair" not in r["faults"]:
             region = re.sub(r"\s+", " ", r["article"]).strip()
             if same_run and lkey(prev["group"]) == lkey(r["group"]):
                 r["article"] = prev["article"]
@@ -274,25 +327,42 @@ def flag_repeated_labels(rows, gap=3):
     return n
 
 
+# names that open the British-possessions section of a printed table (lkey form)
+BRITISH = re.compile(r"(british|brit |other british|canada|dominion of canada|newfoundland|australasia|australia|new zealand|"
+                     r"new south wales|victoria|queensland|tasmania|south australia|western australia|india|bengal|"
+                     r"bombay|madras|burmah|ceylon|straits|hong kong|labuan|channel islands|gibraltar|malta|cyprus|"
+                     r"cape|natal|west india|bermuda|bahamas|jamaica|barbados|trinidad|guiana|honduras|mauritius|aden|"
+                     r"sierra leone|gold coast|lagos|gambia|west africa|isle of man|falkland|st helena|ascension)")
+
+
 def flag_runs_past_total(rows):
     """A label that runs on past the end of its own table. A printed table closes with its totals (foreign
     countries, British possessions, both); where the next commodity has no article of its own the parser carries
     the label on over it ('Books, Bound and Unbound' over Caoutchouc). In one reading of a volume, within one
-    unbroken run of a label, a row is past the end when two totals for its year have already been read, or when
-    its country has already been read for that year; it and the rest of the run are set aside. The rows before
-    stand: the label was read at their head. A table with a single total followed by another table with no country
-    in common is not caught."""
+    unbroken run of a label, a row is past the end when two groups of totals for its year have already been read
+    (back-to-back TOTAL rows are one group), when it follows a group of two or more back-to-back totals and is not a
+    British possession (the British section follows the foreign one: a misread TOTAL beside the foreign total must
+    not cut it off), or when its country has already been read for that year (a run-on, or a country read twice so that
+    the names below it are shifted a line); it and the rest of the run are set aside. The rows before stand: the
+    label was read at their head. A table with a single total followed by another table with no country in common
+    is not caught. With uk-trade-db's own repair this runs on top of it: upstream closes a table at a returning
+    country only after a total, and its vote mends a shifted name; a comparison line for line cannot."""
     n = Counter()
-    cur, totals, seen, past = None, Counter(), set(), False
+    cur, totals, seen, past, last_total = None, Counter(), set(), False, {}
     for r in rows:
         key = (r["table"], r["volume"], r["duty"], lkey(r["group"]), lkey(r["article"]))
         if key != cur:
-            cur, totals, seen, past = key, Counter(), set(), False
+            cur, totals, seen, past, last_total = key, Counter(), set(), False, {}
         c = lkey(r["country"])
         if c == "total":
-            totals[r["year"]] += 1
+            if not last_total.get(r["year"]):
+                totals[r["year"]] += 1
+            last_total[r["year"]] = (last_total.get(r["year"]) or 0) + 1
             continue
-        if not past and (totals[r["year"]] >= 2 or (c, r["year"]) in seen):
+        run_of_totals = last_total.get(r["year"]) or 0
+        last_total[r["year"]] = 0
+        if not past and (totals[r["year"]] >= 2 or (c, r["year"]) in seen
+                         or (run_of_totals >= 2 and not BRITISH.match(c))):
             past = True
         seen.add((c, r["year"]))
         if past and not r["skip"]:
@@ -309,6 +379,8 @@ def repair(rows, standalone=lambda c: False):
     n += apply_region_articles(rows, standalone)
     n += apply_article_groups(rows)
     n += flag_repeated_labels(rows)
+    if UPSTREAM_REPAIRED:
+        n += count_upstream(rows)
     n += flag_runs_past_total(rows)
     return n
 

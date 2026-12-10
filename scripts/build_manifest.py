@@ -51,6 +51,19 @@ def rows(path: Path) -> int:
     return sum(1 for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")) - 1
 
 
+def sources():
+    """Upstream data a published file was compared against, read from the report that used it."""
+    import re
+    out = {}
+    report = ROOT / "layer2_llm" / "cust4" / "CUST4_VS_UKTRADE_REPORT.md"
+    m = re.search(r"uk-trade-db commit `([0-9a-f]{40})`", report.read_text(encoding="utf-8")) if report.exists() else None
+    if m:
+        out["uk-trade-db"] = {"repository": "https://github.com/jburnford/uk-trade-db", "commit": m.group(1),
+                              "used_by": ["layer2_llm/cust4/cust4_vs_uktrade.tsv",
+                                          "layer2_llm/cust4/CUST4_VS_UKTRADE_REPORT.md"]}
+    return out
+
+
 def main():
     curated = sorted(GROUND.glob("curated_*.tsv")) + sorted((ROOT / "layer2_llm" / "cust4").glob("curated_*.tsv")) \
         + sorted((ROOT / "layer2_llm" / "ttj").glob("curated_*.tsv")) + sorted((ROOT / "ports").glob("curated_*.tsv")) \
@@ -70,6 +83,7 @@ def main():
             "count": sum(1 for p in (ROOT / "docs").glob("*/**/index.html")),
             "crosswalk": "docs/identifier-crosswalk.tsv",
         },
+        "sources": sources(),
         "superseded": ["archive/end_use_pilot/ (3-industry pilot; do not load alongside end_use_network_*)"],
         "files": {str(p.relative_to(ROOT)): {"sha256": digest(p), "bytes": p.stat().st_size} for p in PUBLISHED if p.exists()},
     }

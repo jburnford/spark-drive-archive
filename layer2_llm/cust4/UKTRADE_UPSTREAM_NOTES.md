@@ -1,4 +1,15 @@
-# uk-trade-db: label faults met while matching the CUST 4 ledgers (proposals, nothing changed upstream)
+# uk-trade-db: label faults met while matching the CUST 4 ledgers
+
+**Status (2026-12-10): taken up upstream in uk-trade-db commit `c26ff2b`** (`scripts/repair_labels.py`; its
+`reports/label_repairs.md` gives the counts per fault and volume). Faults 3, 5 and 7 are repaired in the raw tables,
+4 is marked in `country_standardize.csv`, and 1, 2 and 6 are flagged (`rule_group`, `repeated_label`), because applying
+them there waits on uk-trade-db's own commodity curation. `scripts/cust4_uktrade_labels.py` now reads the repaired
+labels and set-asides and repairs on top of them: its curated article groups (fault 1), its doubled-label flag (6), its
+own placing of a region on the origin (upstream leaves the region off a common name such as 'Portuguese
+Possessions'), and a stricter end of table (a country read twice before any total shifts the names below it; the
+comparison sets those rows aside, where uk-trade-db's vote mends them). Against the run before the upstream repair,
+four more figures are compared and none is lost. The notes below are the original proposals.
+
 
 Met while building `curated_uktrade_label_crosswalk.tsv` and the repair in `scripts/cust4_uktrade_labels.py` (imports, volumes that print 1870-1899, raw tables `country_obs`, `country_obs_inf`, `country_obs_tn`, `country_obs_tn_inf`). Counts are rows of those tables across both engines. All of it was found from labels and reading order, none of it from figures.
 
