@@ -29,7 +29,7 @@
     "curated_cust4_unit_scales.tsv": 49,
     "curated_uktrade_article_groups.tsv": 538,
     "curated_uktrade_group_names.tsv": 36,
-    "curated_uktrade_label_crosswalk.tsv": 1500,
+    "curated_uktrade_label_crosswalk.tsv": 1425,
     "curated_uktrade_origin_crosswalk.tsv": 218,
     "curated_ttj_term_crosswalk.tsv": 87,
     "curated_lloyds_1830s_new_ports.tsv": 30,
@@ -62,6 +62,16 @@
     "sha256": "834736a918b0c5aeeeee9c2a7c896675e6014f986f20a1567edcd1ee75373e0d",
     "count": 3874,
     "crosswalk": "docs/identifier-crosswalk.tsv"
+  },
+  "sources": {
+    "uk-trade-db": {
+      "repository": "https://github.com/jburnford/uk-trade-db",
+      "commit": "c26ff2bcf2d89c51afc8692b2f8dc2ae019d3f26",
+      "used_by": [
+        "layer2_llm/cust4/cust4_vs_uktrade.tsv",
+        "layer2_llm/cust4/CUST4_VS_UKTRADE_REPORT.md"
+      ]
+    }
   },
   "superseded": [
     "archive/end_use_pilot/ (3-industry pilot; do not load alongside end_use_network_*)"
@@ -276,16 +286,16 @@
       "bytes": 2593
     },
     "layer2_llm/cust4/CUST4_VS_UKTRADE_REPORT.md": {
-      "sha256": "abbd087adb635c72c0c313f27f4f68e90cc48194330fd810230eb31324288a96",
-      "bytes": 21713
+      "sha256": "24f2eed940a3e3e437eda14744cfacf7ef491a8e1473c078d2acc4b03c8b1f05",
+      "bytes": 22070
     },
     "layer2_llm/cust4/README.md": {
-      "sha256": "5b09ea34eb7f89bad9f24bfcda1e0e69e6c4e95ab9c08b8bae81ee3bc445aafe",
-      "bytes": 46595
+      "sha256": "3b289bd6b56540bff67a1ee15d7061923ab971f54f6651a945bf4f8b2328fa36",
+      "bytes": 46853
     },
     "layer2_llm/cust4/UKTRADE_UPSTREAM_NOTES.md": {
-      "sha256": "eeea029930e4f041e24d9eaf2d44d65c122e3bf7d838afd892e2e955a70fde6d",
-      "bytes": 4196
+      "sha256": "067041f5a46087bee0cdab1aae15953626429d61999a6c37c2e50647ae754c70",
+      "bytes": 5166
     },
     "layer2_llm/cust4/curated_cust4_abbreviations.tsv": {
       "sha256": "ac9c6816251a8dfb4e9ccfb1990f12e175e489b99d4f093dd905a9784c4d3982",
@@ -352,8 +362,8 @@
       "bytes": 6544
     },
     "layer2_llm/cust4/curated_uktrade_label_crosswalk.tsv": {
-      "sha256": "7637f620ad86896009c2ba02c593ed7f85b408ba3e1be8392dedd3452e03ee1c",
-      "bytes": 312781
+      "sha256": "3f599753f8dd2020a69dfa5f6d61dbb50d75a469110eaadfa8cb648b52426608",
+      "bytes": 295242
     },
     "layer2_llm/cust4/curated_uktrade_origin_crosswalk.tsv": {
       "sha256": "fbfece7508bccdacec6b28989f36f4ac253a0f37e47a2c6066dba9b7152c50e1",
@@ -388,8 +398,8 @@
       "bytes": 90965
     },
     "layer2_llm/cust4/cust4_uktrade_labels_unmapped.tsv": {
-      "sha256": "c84e977816b6bff7300dba55feb33b7b397782f470714db4a4934d30850ec68f",
-      "bytes": 234883
+      "sha256": "d9468d4546714e0d4fee6c89724666580e8d5946e513bd6475077069c6b16f2d",
+      "bytes": 222256
     },
     "layer2_llm/cust4/cust4_units.tsv": {
       "sha256": "a7c533812ee816abcdf72f442fdb7bbcd509b4e91d9f4eaef19d3c0a7818864b",
@@ -400,8 +410,8 @@
       "bytes": 281892
     },
     "layer2_llm/cust4/cust4_vs_uktrade.tsv": {
-      "sha256": "897a62cab63e2222e34e7cad84745d0be2ed14d5aefc54a5704951757540fc4b",
-      "bytes": 7768496
+      "sha256": "49e367138bbdd6f8f1ac2759ef1c022edcab28301c2fcbcb744939b89f9ab3ce",
+      "bytes": 7769836
     },
     "layer2_llm/ttj/README.md": {
       "sha256": "84cc9be1521bb8ded9b4ee03151373dd4d93670aba0fab13c2f28dc17279431d",
