@@ -77,9 +77,14 @@ that could not be read; the rates are close to those of the parts admitted befor
   `cust4_repeated_images.tsv` lists them. Where the ledger has its own abstract (1870 to 1899), the countries' lines
   now agree with it far more often. In 1880, for instance, 243 of 310 commodities agree to within 0.5%, against 140
   before. Wheat in 1880 sums to 55,261,994 cwt against the abstract's 55,261,924.
-- 397 printed origins, mostly rare wordings, are not yet linked to a place (`link = not_yet_linked` in
-  `cust4_origins.tsv`), and their lines are not on the map. Every year has 90% or more of its lines on the map except
-  1862 and 1870 (85%).
+- Every printed origin has a decision in `curated_cust4_origin_crosswalk.tsv` (1,220 linked to a place). Only the 97
+  lines printed with no origin at all are `not_yet_linked` in `cust4_origins.tsv`. Lines whose origin is not a place
+  (prize goods, the Irish account, deep-sea fisheries), an abstract or total, or unresolved ('Ports on the
+  Atlantic', 'St John's' printed alone) are not on the map. Every year has 99% or more of its entry lines on the map
+  except 1812 (93%) and 1815 (97%).
+- Burma is entered under Bengal ('Bengal and Pegu', 'Bengal and Burmah', linked to the Bengal Presidency as the
+  wider part) until 1880. From 1882 it has its own heading: 'British Burmah' in 1882 and 1885 is linked to Lower
+  Burma, and from 1887, after the annexation of Upper Burma, 'British Burmah' and 'Burmah' are linked to Myanmar.
 - Lines with no heading and no quantity whose value equals the sum of the other lines of their country (same year and
   division, possibly in the next part file) are the ledger's own total of that country, read as a line. They are kept
   as `country_total` (flag `unheaded_line_equals_country_sum`) and not counted: 1812 alone has 267, worth £42M.
