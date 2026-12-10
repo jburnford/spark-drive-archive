@@ -51,8 +51,8 @@ Lists that only refer to another port ('See Suva') are read as that port's list 
 | Food, Drink & Stimulants | 1,427 | 2,410 |
 | Minerals, Fuels, Metals & Industrial Manufactures | 1,748 | 820 |
 | Textile Fibres, Yarns, Fabrics & Apparel | 680 | 548 |
-| Timber, Lumber & Forest Products | 327 | 669 |
 | Latexes, Resins, Dyes, Drugs & Chemicals | 345 | 651 |
+| Timber, Lumber & Forest Products | 327 | 669 |
 | Oils, Fats, Oilseeds, Waxes & Soap | 81 | 453 |
 | Hides, Skins, Furs, Leather & Tanning Materials | 57 | 437 |
 | Livestock, Draft Animals & Animal Feed | 81 | 260 |

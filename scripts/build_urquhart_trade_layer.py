@@ -460,7 +460,7 @@ def main():
             f"(flag `list_of_<port>`). Not resolved: {len(unresolved)}" + ("." if not unresolved else ":")]
     rep += [f"- {u}" for u in unresolved]
     rep += ["", "## Linked items by sector", "", "| sector | import items | export items |", "|---|---:|---:|"]
-    for s in sorted({s for _, s in sect}, key=lambda s: -(sect[("import", s)] + sect[("export", s)])):
+    for s in sorted({s for _, s in sect}, key=lambda s: (-(sect[("import", s)] + sect[("export", s)]), s)):
         rep.append(f"| {s} | {sect[('import', s)]:,} | {sect[('export', s)]:,} |")
     rep += ["", "## Most frequent terms still in the review queue", "", "| term | items | candidates |", "|---|---:|---|"]
     for r in queue[:40]:
