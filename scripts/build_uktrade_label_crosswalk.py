@@ -42,8 +42,8 @@ XW_COLS = ["group_key", "article_key", "unit", "printed_example", "lines", "conc
 
 def ledger_vocabulary():
     """The mapped ledger headings of the comparison years by word signature, and the ledger years."""
-    heads = defaultdict(lambda: {"n": 0, "units": Counter(), "concepts": Counter(), "rel": Counter(),
-                                 "wording": Counter(), "groups": Counter()})
+    heads = defaultdict(lambda: {"n": 0, "units": Tally(), "concepts": Tally(), "rel": Tally(),
+                                 "wording": Tally(), "groups": Tally()})
     years = set()
     with gzip.open(OBS, "rt", encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
@@ -62,6 +62,14 @@ def ledger_vocabulary():
     return heads, sorted(years)
 
 
+class Tally(Counter):
+    """A Counter whose commonest key does not depend on the order things were read in (ties go to the first in
+    sorted order), so the generated rows are the same on every run."""
+
+    def top(self):
+        return min(self.items(), key=lambda t: (-t[1], sorted(t[0]) if isinstance(t[0], frozenset) else t[0]))[0]
+
+
 def write(path, cols, rows):
     with open(path, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, cols, delimiter="\t", lineterminator="\n", extrasaction="ignore")
@@ -77,7 +85,7 @@ def article_groups(rows, heads):
         for g in h["groups"]:
             if g.strip():
                 by_group[g].add(s)
-    arts, seen = defaultdict(Counter), defaultdict(set)
+    arts, seen = defaultdict(Tally), defaultdict(set)
     for r in rows:
         if r["article"] and U.lkey(r["country"]) != "total":
             arts[U.lkey(r["article"])][r["article"]] += 1
@@ -116,11 +124,11 @@ def article_groups(rows, heads):
         found = {(g, sa | U.sig(g)) for g, sigs in by_group.items() if (sa | U.sig(g)) in sigs}
         classes = {cls.get(U.sig(g), U.sig(g)) for g, _ in found}
         if found and (len(classes) == 1 or len({s for _, s in found}) == 1):
-            group = Counter({g: heads[s]["groups"][g] for g, s in found}).most_common(1)[0][0]
-            s = Counter({s: heads[s]["n"] for _, s in found}).most_common(1)[0][0]
-            out.append({"article_key": a, "article_example": ex.most_common(1)[0][0], "group": group,
+            group = Tally({g: heads[s]["groups"][g] for g, s in found}).top()
+            s = Tally({s: heads[s]["n"] for _, s in found}).top()
+            out.append({"article_key": a, "article_example": ex.top(), "group": group,
                         "keep_under": keep_under(a, group, s), "basis": "ledger_group",
-                        "reason": f"Under this group it is the ledger heading '{heads[s]['wording'].most_common(1)[0][0]}'"
+                        "reason": f"Under this group it is the ledger heading '{heads[s]['wording'].top()}'"
                                   f"; under no other group is it a ledger heading."})
     write(U.ARTICLE_GROUPS, AG_COLS, out)
     return out
@@ -134,7 +142,7 @@ def crosswalk(rows, heads, years):
     for r in U.read_tsv(REGISTRY):
         registry[U.sig(r["commodity_as_printed"])].add(r["concept_id"])
         reg_label.setdefault(r["concept_id"], r["commodity_as_printed"])
-    labels = defaultdict(lambda: {"n": 0, "ex": Counter()})
+    labels = defaultdict(lambda: {"n": 0, "ex": Tally()})
     for r in rows:
         if r["year"] in years and not r["skip"] and U.lkey(r["country"]) != "total":
             d = labels[(U.lkey(r["group"]), U.lkey(r["article"]), U.unit_key(r["unit"]))]
@@ -146,7 +154,7 @@ def crosswalk(rows, heads, years):
         if (g, a, u) in held or (g, a, "*") in held:
             continue
         s = U.sig(f"{g} {a}")
-        row = {"group_key": g, "article_key": a, "unit": u, "printed_example": d["ex"].most_common(1)[0][0],
+        row = {"group_key": g, "article_key": a, "unit": u, "printed_example": d["ex"].top(),
                "lines": d["n"], "basis": "same_words"}
         # the label's own words, then the article under each ledger wording of its group
         tries = [s] + [U.sig(a) | U.sig(w) for w in names.get(g, [])]
@@ -154,8 +162,8 @@ def crosswalk(rows, heads, years):
         h = heads.get(s)
         if found:
             concepts = sorted({c for t in found for c in heads[t]["concepts"]})
-            rels = {heads[t]["rel"].most_common(1)[0][0] for t in found}
-            wordings = [heads[t]["wording"].most_common(1)[0][0] for t in found]
+            rels = {heads[t]["rel"].top() for t in found}
+            wordings = [heads[t]["wording"].top() for t in found]
             units = {k for t in found for k in heads[t]["units"]}
             rel = "exact" if rels == {"exact"} and len(concepts) == 1 else \
                 next((x for x in ("narrower", "broader") if x in rels), "narrower")
@@ -174,7 +182,7 @@ def crosswalk(rows, heads, years):
                        reason=f"Same words as a label of this concept in Layer 1's registry.")
             out.append(row)
         else:
-            unmapped.append((d["n"], g, a, u, d["ex"].most_common(1)[0][0], s))
+            unmapped.append((d["n"], g, a, u, d["ex"].top(), s))
     write(U.LABEL_CROSSWALK, XW_COLS, out)
     # the nearest ledger headings by shared words, for the hand
     unmapped.sort(key=lambda t: -t[0])
@@ -183,9 +191,9 @@ def crosswalk(rows, heads, years):
         near = sorted(((len(s & hs) / len(s | hs), hs) for hs in heads if s & hs), key=lambda t: -t[0])[:3]
         lines.append({"lines": n, "group_key": g, "article_key": a, "unit": u, "printed_example": ex,
                       "nearest_ledger_headings": " | ".join(
-                          f"{heads[hs]['wording'].most_common(1)[0][0]} "
+                          f"{heads[hs]['wording'].top()} "
                           f"[{'/'.join(sorted(c[0] for c in heads[hs]['concepts']))} "
-                          f"{heads[hs]['rel'].most_common(1)[0][0]} "
+                          f"{heads[hs]['rel'].top()} "
                           f"{','.join(k or '-' for k, _ in heads[hs]['units'].most_common(2))}] {sc:.2f}"
                           for sc, hs in near if sc >= 0.34)})
     write(UNMAPPED, ["lines", "group_key", "article_key", "unit", "printed_example", "nearest_ledger_headings"], lines)
@@ -203,8 +211,8 @@ def main():
     U.apply_article_groups(rows)
     U.flag_repeated_labels(rows)
     xw, unmapped = crosswalk(rows, heads, set(years))
-    c = Counter((r["basis"], r["relation"]) for r in xw)
-    print(f"article groups: {len(ag):,} ({Counter(r['basis'] for r in ag)})")
+    c = Tally((r["basis"], r["relation"]) for r in xw)
+    print(f"article groups: {len(ag):,} ({Tally(r['basis'] for r in ag)})")
     print(f"crosswalk rows: {len(xw):,} " + ", ".join(f"{b} {r} {n:,}" for (b, r), n in sorted(c.items())))
     print(f"lines mapped: {sum(int(r['lines'] or 0) for r in xw if r['relation'] != 'none'):,}; "
           f"labels left: {len(unmapped):,} ({sum(t[0] for t in unmapped):,} lines)")

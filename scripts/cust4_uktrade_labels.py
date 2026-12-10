@@ -274,6 +274,33 @@ def flag_repeated_labels(rows, gap=3):
     return n
 
 
+def flag_runs_past_total(rows):
+    """A label that runs on past the end of its own table. A printed table closes with its totals (foreign
+    countries, British possessions, both); where the next commodity has no article of its own the parser carries
+    the label on over it ('Books, Bound and Unbound' over Caoutchouc). In one reading of a volume, within one
+    unbroken run of a label, a row is past the end when two totals for its year have already been read, or when
+    its country has already been read for that year; it and the rest of the run are set aside. The rows before
+    stand: the label was read at their head. A table with a single total followed by another table with no country
+    in common is not caught."""
+    n = Counter()
+    cur, totals, seen, past = None, Counter(), set(), False
+    for r in rows:
+        key = (r["table"], r["volume"], r["duty"], lkey(r["group"]), lkey(r["article"]))
+        if key != cur:
+            cur, totals, seen, past = key, Counter(), set(), False
+        c = lkey(r["country"])
+        if c == "total":
+            totals[r["year"]] += 1
+            continue
+        if not past and (totals[r["year"]] >= 2 or (c, r["year"]) in seen):
+            past = True
+        seen.add((c, r["year"]))
+        if past and not r["skip"]:
+            r["skip"] = "label runs on past its total"
+            n["rows under a label that runs on past its total"] += 1
+    return n
+
+
 def repair(rows, standalone=lambda c: False):
     """All repairs, in order. Returns a Counter of what was done."""
     n = Counter()
@@ -282,6 +309,7 @@ def repair(rows, standalone=lambda c: False):
     n += apply_region_articles(rows, standalone)
     n += apply_article_groups(rows)
     n += flag_repeated_labels(rows)
+    n += flag_runs_past_total(rows)
     return n
 
 
