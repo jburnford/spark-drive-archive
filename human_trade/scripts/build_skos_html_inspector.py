@@ -18,6 +18,10 @@ from pathlib import Path
 
 from public_rdf import SITE, VOCAB_VERSION, public_id
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import cust4_units  # noqa: E402  one quantity reader shared with the Layer 2 build
+
 BASE = Path(__file__).resolve().parents[2] / "human_trade"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 REPO_URL = "https://github.com/jburnford/spark-drive-archive"
@@ -369,48 +373,28 @@ def main():
             return re.sub(r"\s+", " ", x).strip()
         with open(origins_path, encoding="utf-8", newline="") as fh:
             origin = {r["origin_key"]: r for r in csv.DictReader(fh, delimiter="\t")}
-        # Quantities on one scale per family of units (curated_cust4_unit_scales.tsv). Each family is a chain of
-        # parts, largest first, with the size of each part in the family's base unit; a compound figure such as
-        # 12.3.14 (cwt, qr, lb) is read down the chain from the unit the ledger names.
-        unit_chains = {
-            "weight": [("ton", 2240), ("cwt", 112), ("qr", 28), ("lb", 1), ("oz", Fraction(1, 16))],  # base: lb
-            "grain": [("qr", 8), ("bush", 1)],                                                         # base: bushel
-            "liquid": [("tun", 252), ("hhd", 63), ("gal", 1)],                                       # base: gallon
-            "proof_gallons": [("gal", 1)], "timber_cubic": [("load", 50), ("ft", 1)],                # base: cubic ft
-            "count": [("doz", 12), ("no", 1)], "pairs": [("pair", 1)], "pieces": [("piece", 1)],
-            "length_yards": [("yd", 1)], "area_square_yards": [("sqyd", 1)],
-        }
-        unit_scale = {}
-        for i, r in enumerate(csv.DictReader(open(CUST4 / "curated_cust4_unit_scales.tsv", encoding="utf-8", newline=""),
-                                             delimiter="\t"), 2):
-            chain = unit_chains.get(r["family"], [])
-            lead = [n for n, _ in chain].index(r["lead_part"]) if r["lead_part"] in [n for n, _ in chain] else -1
-            if lead < 0 or not r["rationale"].strip() or not 1 <= int(r["max_parts"]) <= len(chain) - lead:
-                raise SystemExit(f"curated_cust4_unit_scales.tsv line {i}: bad family, lead part, parts or rationale")
-            unit_scale[r["unit_norm"]] = (r["family"], chain[lead:lead + int(r["max_parts"])])
-        unit_seen = set()
+        # Quantities on one scale per family of units (curated_cust4_unit_scales.tsv), read by the reader the Layer 2
+        # build shares (scripts/cust4_units.py): a compound figure such as 12.3.14 (cwt, qr, lb) is read down the
+        # family's chain of parts from the unit the ledger names. Units left out on purpose are listed with a reason
+        # in curated_cust4_units_left_out.tsv; a unit in neither table stops the build.
+        unit_scale = cust4_units.load_scales()
+        unit_left_out = cust4_units.load_left_out(scales=unit_scale)
+        unit_seen, unit_with_figures, unit_unread_lines = set(), set(), Counter()
 
         def line_qty(amount, unit):
             """(family, quantity in base units) for a printed amount, or None when it cannot be read with certainty."""
-            sc = unit_scale.get(unit)
-            m = re.fullmatch(r"(\d+(?:\.\d+)*)?(?:\s*(\d+)/(\d+))?", (amount or "").strip())
-            if not sc or not m or not (m.group(1) or m.group(2)) or (m.group(3) and int(m.group(3)) == 0):
-                return None
-            fam, chain = sc
-            parts = [int(x) for x in m.group(1).split(".")] if m.group(1) else [0]
-            if len(parts) > len(chain):
-                return None
-            for k in range(1, len(parts)):  # each lower part must be smaller than one of the part above it
-                if parts[k] * chain[k][1] >= chain[k - 1][1]:
-                    return None
-            q = sum(Fraction(v) * chain[k][1] for k, v in enumerate(parts))
-            if m.group(2):
-                q += Fraction(int(m.group(2)), int(m.group(3))) * chain[len(parts) - 1][1]
-            return fam, float(q)
+            q = cust4_units.read_quantity(amount, unit, unit_scale)
+            return None if q is None else (q[0], float(q[1]))
 
         lines, measures = {}, defaultdict(Counter)
         with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
+                if r["row_kind"] == "entry":  # every ledger line's unit is checked, in partial years too
+                    unit_seen.add(r["unit_norm"])
+                    if cust4_units.has_figure(r["amount_as_printed"]):
+                        unit_with_figures.add(r["unit_norm"])
+                        if r["unit_norm"] not in unit_scale:
+                            unit_unread_lines[unit_left_out.get(r["unit_norm"], "new")] += 1
                 # the ledger's own totals, shipping returns and abstracts are not goods: they would count twice
                 if r["row_kind"] != "entry" or r["mapping_basis"] == "not_commodity":
                     continue
@@ -421,7 +405,6 @@ def main():
                 key = (r["vol_id"], r["image_seq"], r["row_idx"])
                 l = lines.setdefault(key, {"o": okey(r["origin_as_printed"]), "y": r["year"], "c": r["concept_id"], "v": {},
                                            "q": {}})
-                unit_seen.add(r["unit_norm"])
                 # a quantity corrected against a hand transcription or the ledger's abstract (cust4_figure_corrections.tsv)
                 q = line_qty(r.get("amount_corrected") or r["amount_as_printed"], r["unit_norm"])
                 if q:
@@ -444,6 +427,11 @@ def main():
         stale_units = sorted(set(unit_scale) - unit_seen)
         if stale_units:
             raise SystemExit(f"curated_cust4_unit_scales.tsv: units that match no ledger line (stale?): {stale_units}")
+        new_units = cust4_units.unread_units(unit_with_figures, unit_scale, unit_left_out)
+        if new_units:
+            raise SystemExit(f"CUST 4 units with figures in neither curated_cust4_unit_scales.tsv nor "
+                             f"curated_cust4_units_left_out.tsv: {new_units[:40]} ({len(new_units)})")
+        print("CUST 4 entry lines with figures not read as quantities, by reason:", dict(unit_unread_lines.most_common()))
 
         def line_quantity(q):  # the widest division, as for values; divisions in different units are not added
             for d in ("United Kingdom", "Great Britain"):
@@ -545,7 +533,8 @@ def main():
                 with open(p, encoding="utf-8", newline="") as fh:
                     next(fh)  # the first line is a comment on what the table is
                     return list(csv.DictReader(fh, delimiter="\t"))
-            levels = ["same_concept", "term_covers_group", "same_group", "term_covers_sector", "residual_heading_in_group"]
+            levels = ["same_concept", "same_commodity", "includes_kind", "term_covers_group", "same_group", "term_covers_sector",
+                      "residual_heading_in_group"]
             statuses = ["ports_found", "no_port_exports_it", "ports_without_export_lists", "no_urquhart_ports",
                         "region_without_ports"]
             s_orig, s_oidx, s_ports, s_pidx = [], {}, [], {}
@@ -2844,12 +2833,14 @@ function drawLinkedTable() {{
 // exporting the chosen commodity. Loaded only when that year and a commodity are chosen.
 const SP_YEAR = '{sp_stats["year"]}';
 let SP = null, SPLOAD = null, SPLAYER = null, spWeak = false, spTok = 0;
-const SP_STRONG = 3;   // match levels 0-2 are strong evidence; 3 and 4 are weak
-const SP_LEVEL = ['names this commodity', 'names the class of goods it belongs to', 'names other goods of the same class',
+const SP_SAME = 2;     // match levels 0-1 name this commodity (its own concept, or one curated as the same goods)
+const SP_STRONG = 5;   // match levels 0-4 are strong evidence; 5 and 6 are weak
+const SP_LEVEL = ['names this commodity', 'names the same goods under another heading',
+  'names goods this heading includes', 'names the class of goods it belongs to', 'names other goods of the same class',
   'names goods of the same broad sector only (weak)', "names goods the ledger's catch-all heading may include (weak)"];
 const SP_STATUS = ['', 'No port of this origin in Urquhart lists these goods.', 'Urquhart prints no export lists for its ports.',
   'No ports of this origin in Urquhart.', 'No ports of this origin in Urquhart.'];
-const spDot = lv => lv === 0 ? {{radius: 4.5, color: '#111', weight: 1.2, fillColor: '#111', fillOpacity: 1}}
+const spDot = lv => lv < SP_SAME ? {{radius: 4.5, color: '#111', weight: 1.2, fillColor: '#111', fillOpacity: 1}}
   : lv < SP_STRONG ? {{radius: 4.5, color: '#111', weight: 1.8, fillColor: '#fff', fillOpacity: 1}}
   : {{radius: 3.5, color: '#777', weight: 1.2, fillColor: '#fff', fillOpacity: 0.7, dashArray: '2 2'}};
 const spKey = lv => `<svg width="11" height="11" style="vertical-align:-1px"><circle cx="5.5" cy="5.5" r="${{lv < SP_STRONG ? 4 : 3.5}}" fill="${{spDot(lv).fillColor}}" stroke="${{spDot(lv).color}}" stroke-width="${{spDot(lv).weight}}"${{lv >= SP_STRONG ? ' stroke-dasharray="2 2"' : ''}}/></svg>`;
@@ -2875,7 +2866,7 @@ async function drawSupply() {{
   const best = new Map();
   for (const [o, p, lv, term] of links) {{ const b = best.get(p); if (!b || lv < b.lv) best.set(p, {{lv, term, o}}); }}
   const count = [0, 0, 0];
-  for (const b of best.values()) count[b.lv === 0 ? 0 : b.lv < SP_STRONG ? 1 : 2]++;
+  for (const b of best.values()) count[b.lv < SP_SAME ? 0 : b.lv < SP_STRONG ? 1 : 2]++;
   SPLAYER = L.layerGroup().addTo(LMAP);
   [...best].filter(([p, b]) => SP.ports[p][2] !== null && (spWeak || b.lv < SP_STRONG))
     .sort((a, b) => b[1].lv - a[1].lv).forEach(([p, b]) => {{

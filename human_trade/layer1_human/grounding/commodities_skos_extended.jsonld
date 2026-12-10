@@ -573,7 +573,7 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "dcterms:created": {
-        "@value": "2026-12-09",
+        "@value": "2026-12-10",
         "@type": "xsd:date"
       },
       "owl:versionInfo": "7.1",
@@ -7938,6 +7938,11 @@
           "@id": "htc:16/1672/#concept"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:01/0142/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "htc1866:latex/#concept"
@@ -10408,6 +10413,12 @@
         "@value": "Historical British/Canadian customs term for maize (Zea mays); in 19th-century British trade statistics, bare 'Corn' denoted cereal grains generally.",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0208 Indian Corn or Maize): Both are maize. CUST 4 writes 'Corn, Indian Corn' (1809 to 1890) and 'Corn, Maize or Indian Corn' (1855 to 1899); in the four years with both (1882 to 1890) they share no origin and destination, though 43 origins appear under each. In the Annual Statement of Trade the two never share a table year. Units: quarters and bushels, later hundredweights.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/dictionaryprac00mccu/page/n1711"
@@ -10432,6 +10443,11 @@
         {
           "@id": "htc:00/0049/#concept"
         },
+        {
+          "@id": "htc:02/0208/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
         {
           "@id": "htc:02/0208/#concept"
         }
@@ -10550,6 +10566,10 @@
         {
           "@value": "Curated fields — definition excerpt: Unrelated Scots fish-measure sense removed.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:0208 Indian Corn or Maize): 'Maize' (Annual Statement of Trade 1910 to 1939) continues 'Indian Corn or Maize' (1856 to 1911) in hundredweights; the two never share a table year. In CUST 4 'Corn, Maize' (8 lines, 1865 to 1895) never shares an origin and destination with 'Corn, Maize or Indian Corn'.",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -10571,6 +10591,11 @@
         {
           "@id": "htc:00/0047/#concept"
         },
+        {
+          "@id": "htc:02/0208/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
         {
           "@id": "htc:02/0208/#concept"
         }
@@ -17316,6 +17341,11 @@
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:03/0308/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q11457"
@@ -17379,6 +17409,12 @@
           "@language": "en"
         }
       ],
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0015 Caoutchouc): The ledger itself names them as one: CUST 4 writes 'India Rubber or Caoutchouc' or 'India Rubbers' from 1809 to 1841 and 'Caoutchouc' from 1842 to 1899, never in the same year, from 20 of the same origins. In the Annual Statement of Trade the two headings never share a table year and cell.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1828,
       "oe:lastAttested/#resource": 1898,
       "prov:hadPrimarySource": [
@@ -17397,6 +17433,11 @@
         },
         {
           "@id": "htc:06/0696/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0015/#concept"
         }
       ],
       "skos:closeMatch": [
@@ -21933,6 +21974,14 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:00/0047/#concept"
+        },
+        {
+          "@id": "htc:00/0049/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
         {
           "@id": "htc:00/0047/#concept"
         },
@@ -28710,6 +28759,12 @@
           "@language": "en"
         }
       ],
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0141 Cotton Raw): Cotton wool is raw cotton. CUST 4 writes 'Wool, Cotton' from 1809 to 1860 and 'Cotton, Raw' from 1862 to 1899, never in the same year, from 75 of the same origins; one 1840s form reads 'Wool, Cotton Wool and Waste of Cotton Wool'. In the Annual Statement of Trade 'Wool Cotton' runs 1800 to 1847 and 'Cotton Raw' 1856 to 1906, never in the same table year. The unit changes from lb to cwt with the heading.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1847,
       "prov:hadPrimarySource": [
@@ -28729,6 +28784,11 @@
       "skos:related": [
         {
           "@id": "htc:03/0300/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:01/0141/#concept"
         }
       ],
       "skos:closeMatch": [
@@ -44452,6 +44512,14 @@
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0790/#concept"
+        },
+        {
+          "@id": "htc:15/1504/#concept"
+        }
       ]
     },
     {
@@ -47745,6 +47813,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:09/0965/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -57396,6 +57469,12 @@
         "@value": "an indefinite name for several kinds of oil, which enter into commerce; especially for those made from the *Jatropha*, *teel*, *niger*, *poppy*, and other Indian seeds. *See GINGELIE. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 347]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0569 Seed Oil of All Kinds): Both are the one seed-oil line of the Annual Statement of Trade import tables: 'Seed Oil of All Kinds' (1856 to 1900) and 'Seed Oil' (1881 to 1901) never share a table year, and the tables of those years have no separate linseed, rape or cotton-seed oil line. The unit changes from tuns to tons in the 1880s under both wordings, so quantities in the two units are separate series.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n347"
@@ -57406,6 +57485,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:05/0569/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -67129,6 +67213,10 @@
         {
           "@value": "Curated classification (group=grp_vegetable_oils): Named vegetable oil left in the residual bin (coconut oil; 'lintseed' = linseed oil). Layer-1 observations: 27 rows, 1848–1896. Series: HCPP_Annual Statement of Trade ×26; KEW_CUST 4 ×1. Units: CWTS (Hundredweights) ×26; Hundredweights.Quarters.Pounds ×1. Top routes: World → United Kingdom ×3; Mauritius → United Kingdom ×2; British India Madras → United Kingdom ×2; France → United Kingdom ×2.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:0625 Cocoa-nut Oil): Both are coconut oil, spelled 'coco nut' and 'cocoa nut'. In CUST 4 the two spellings occur in 11 of the same years (1820 to 1880) from 20 of the same origins, but never in the same year, origin and destination: the clerks wrote one or the other for the same goods. In the Annual Statement of Trade the two headings never share a table year (Oil Coco-nut 1848 to 1896, Cocoa-nut Oil 1856 to 1901). Both are in hundredweights.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1848,
@@ -67139,6 +67227,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:06/0625/#concept"
         }
       ]
     },
@@ -96361,6 +96454,10 @@
         {
           "@value": "Curated classification (group=grp_vegetable_oils; processing_state=refined_extract; wd_term=seed oil; wd_relation=skos:broadMatch): 'Oil, Seed' (Annual Statement 1896, in tons, flagged 'New Commodity') is seed oil, the inverted customs form of htc:0790 'Seed Oil'; it had been anchored to 'oil seed' (the seeds). Layer-1 observations: 10 rows, 1896–1896. Series: HCPP_Annual Statement of Trade ×10. Units: Tons ×10. Top routes: Denmark → United Kingdom ×1; France → United Kingdom ×1; Holland → United Kingdom ×1; World → United Kingdom ×1.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:0569 Seed Oil of All Kinds): 'Oil Seed' (1896) is the reversed wording of the seed-oil line ('Seed Oil of All Kinds', 1856 to 1900; 'Seed Oil', 1881 to 1901); the three never share a table year. In CUST 4 'Oil, Seed' (1875 to 1895) and 'Oils, Seed' (1880 to 1899) are the same single seed-oil line.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1896,
@@ -96368,6 +96465,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:05/0569/#concept"
         }
       ],
       "skos:broadMatch": [

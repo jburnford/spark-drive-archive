@@ -9,6 +9,7 @@
     skos:altLabel "cotton wool"@en, "raw cotton"@en ;
     skos:broader <id/sub/sub_bast_plant_wd_q11457/#concept> ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_1926>, <http://vocab.getty.edu/aat/300183670>, <http://www.wikidata.org/entity/Q11457>, <http://zbw.eu/stw/descriptor/14055-5> ;
+    skos:editorialNote "Curated link (same commodity as htc:0141 Cotton Raw): Cotton wool is raw cotton. CUST 4 writes 'Wool, Cotton' from 1809 to 1860 and 'Cotton, Raw' from 1862 to 1899, never in the same year, from 75 of the same origins; one 1840s form reads 'Wool, Cotton Wool and Waste of Cotton Wool'. In the Annual Statement of Trade 'Wool Cotton' runs 1800 to 1847 and 'Cotton Raw' 1856 to 1906, never in the same table year. The unit changes from lb to cwt with the heading."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0308" ;
     skos:prefLabel "Wool Cotton"@en ;
@@ -25,6 +26,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "124"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/01/0141/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q133481>, <http://www.wikidata.org/entity/Q311515> ;
     <ontology/substanceHead/#resource> "Wool Cotton" ;

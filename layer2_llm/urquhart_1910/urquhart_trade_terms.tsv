@@ -542,7 +542,7 @@ stick lac	stick-lac	3	3	0	3	htc:1938	Gum Sticklac	concept	gazetteer_form	exact
 sugar candy	sugar candy	3	3	2	1	htc:0412	Sugar Refined and Sugar Candy	concept	curated_crosswalk	close
 sulphur ore	sulphur ore	3	3	2	1	htc:1727	Pyrites of Iron or Copper or Sulphur Ore	concept	curated_crosswalk	exact
 sundries	sundries	3	3	3	0				unspecific	
-superphosphates	superphosphates	3	3	2	1	htc:0854	Fertilizers	concept	gazetteer_form	exact
+superphosphates	superphosphates	3	3	2	1	htc:led_superphosphate	Superphosphate	concept	concept_label	exact
 teak wood	teak wood	3	3	0	3	htc:0394	Wood and Timber Hewn Teak	concept	curated_crosswalk	exact
 textile fabrics	textile fabrics	3	3	3	0	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	group	curated_crosswalk	close
 tissues	tissues	3	3	0	3	htc:grp_woven_fabrics_apparel	Woven Textiles, Apparel & Footwear	group	curated_crosswalk	narrower
@@ -737,7 +737,7 @@ stores	stores	2	2	2	0				unmapped
 straw boards	Straw-boards	2	2	0	2				unmapped	
 straw braid	straw braid	2	2	0	2				unmapped	
 sulphuric acid	sulphuric acid	2	2	0	2	htc:0975	Sulphuric Acid	concept	concept_label	exact
-superphosphate of lime	superphosphate of lime	2	2	2	0				unmapped	
+superphosphate of lime	superphosphate of lime	2	2	2	0	htc:led_superphosphate	Superphosphate	concept	gazetteer_form	exact
 sweet potatoes	sweet potatoes	2	2	0	2				unmapped	
 swine	swine	2	2	0	2	htc:0037	Swine	concept	concept_label	exact
 tamarinds	tamarinds	2	2	0	2	htc:0597	Tamarinds	concept	concept_label	exact
@@ -826,7 +826,7 @@ barb wire for fences	barb-wire for fences	1	1	1	0				unmapped
 bark extract	bark extract	1	1	1	0				unmapped	
 bark for tanning	bark for tanning	1	1	0	1				unmapped	
 barrels	barrels	1	1	0	1				unmapped	
-basic slag	basic slag	1	1	1	0				unmapped	
+basic slag	basic slag	1	1	1	0	htc:led_basic_slag	Basic slag	concept	concept_label	exact
 basket wares	basket wares	1	1	0	1				unmapped	
 bauxite	bauxite	1	1	0	1	htc:doc_bauxite	Bauxite	concept	concept_label	exact
 bean cakes	bean-cakes	1	1	0	1	htc:0166	Oil Cake	concept	curated_crosswalk	narrower
@@ -1176,7 +1176,7 @@ grindstones	grindstones	1	1	0	1	htc:0629	Grindstones	concept	concept_label	exact
 groceries of all kinds	groceries of all kinds	1	1	1	0				unmapped	
 grocery	grocery	1	1	1	0				unmapped	
 ground bark	ground bark	1	1	0	1				unmapped	
-ground nut cake	ground-nut cake	1	1	0	1				unmapped	
+ground nut cake	ground-nut cake	1	1	0	1	htc:led_groundnut_cake	Groundnut cake	concept	gazetteer_form	exact
 ground nut oil	ground-nut oil	1	1	0	1				unmapped	
 groundnut oil	groundnut oil	1	1	0	1				unmapped	
 gum arabic	Gum arabic	1	1	0	1	htc:0185	Gum Arabic	concept	concept_label	exact

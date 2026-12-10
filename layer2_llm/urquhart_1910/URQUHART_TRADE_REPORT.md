@@ -8,17 +8,17 @@ Made by `scripts/build_urquhart_trade_layer.py`. See README.md for how a term re
 
 - Lists read: 2,307 (972 import lists, 1,335 export lists) from 1,371 ports.
 - Items: 12,542, of which 400 name goods too loosely to place (*general merchandise*, *oil*) and 0 name no goods.
-- Items that name goods and reach the vocabulary: 11,060 of 12,142 (91.1%).
+- Items that name goods and reach the vocabulary: 11,064 of 12,142 (91.1%).
 - Ports with at least one item linked: 1,355 of 1,371.
-- Distinct terms: 1,702; in the review queue: 923 (1,071 items).
+- Distinct terms: 1,702; in the review queue: 920 (1,067 items).
 
 ## By basis
 
 | mapping_basis | items | share |
 |---|---:|---:|
-| concept_label | 6,005 | 47.9% |
+| concept_label | 6,009 | 47.9% |
 | curated_crosswalk | 4,307 | 34.3% |
-| unmapped | 1,071 | 8.5% |
+| unmapped | 1,067 | 8.5% |
 | gazetteer_form | 748 | 6.0% |
 | unspecific | 400 | 3.2% |
 | new_concept_needed | 11 | 0.1% |
@@ -27,7 +27,7 @@ Made by `scripts/build_urquhart_trade_layer.py`. See README.md for how a term re
 
 | target_level | items |
 |---|---:|
-| concept | 9,124 |
+| concept | 9,128 |
 | group | 1,211 |
 | sector | 725 |
 
@@ -51,11 +51,11 @@ Lists that only refer to another port ('See Suva') are read as that port's list 
 | Food, Drink & Stimulants | 1,427 | 2,410 |
 | Minerals, Fuels, Metals & Industrial Manufactures | 1,748 | 820 |
 | Textile Fibres, Yarns, Fabrics & Apparel | 680 | 548 |
+| Latexes, Resins, Dyes, Drugs & Chemicals | 345 | 651 |
 | Timber, Lumber & Forest Products | 327 | 669 |
-| Latexes, Resins, Dyes, Drugs & Chemicals | 342 | 651 |
 | Oils, Fats, Oilseeds, Waxes & Soap | 81 | 453 |
 | Hides, Skins, Furs, Leather & Tanning Materials | 57 | 437 |
-| Livestock, Draft Animals & Animal Feed | 81 | 259 |
+| Livestock, Draft Animals & Animal Feed | 81 | 260 |
 | Unenumerated & Residual Customs Categories | 7 | 63 |
 
 ## Most frequent terms still in the review queue
@@ -68,7 +68,7 @@ Lists that only refer to another port ('See Suva') are read as that port's list 
 | agricultural | 2 | htc:1867 Straw For Agricultural purposes ; htc:0194 Agricultural Products Unenumerated ; htc:0227 Manufactures Agricultu |
 | All kinds of European merchandise | 2 |  |
 | American bread-stuffs | 2 | htc:doc_curry_stuff Curry Stuff ; htc:doc_guarana_bread Guarana Bread ; htc:0251 Biscuit and Bread ; htc:doc_american_ve |
-| animals | 2 | htc:0570 Animal Oil ; htc:0887 Animal Tails ; htc:led_galls_of_animals Galls of Animals ; htc:0277 Animals Unenumerated |
+| animals | 2 | htc:0570 Animal Oil ; htc:jnl_animal_meal Animal meal ; htc:0887 Animal Tails ; htc:led_galls_of_animals Galls of Animal |
 | antimony | 2 | htc:0911 Antimony Ore ; htc:led_regulus_of_antimony Regulus of Antimony |
 | areca nuts | 2 | htc:0962 Nuts ; htc:doc_kola_nuts Kola Nuts ; htc:doc_betel_nut Betel Nut ; htc:doc_physic_nut Physic Nut |
 | Arms | 2 | htc:1299 Small Arms Ammunition ; htc:1694 Other Parts of Small Arms ; htc:0598 Arms and Ammunition Gunpowder ; htc:2063  |
@@ -85,7 +85,7 @@ Lists that only refer to another port ('See Suva') are read as that port's list 
 | brown-ware | 2 | htc:led_spa_ware Spa Ware ; htc:1821 Sanitary Ware ; htc:1340 Lacquered Ware ; htc:1332 Red Pottery Stoneware Brown and  |
 | building timber | 2 | htc:0252 Timber Ash ; htc:0137 Timber Elm ; htc:0029 Timber Oak ; htc:1022 Timber Pine |
 | bullocks | 2 |  |
-| calcium carbide | 2 | htc:1225 Carbide of Calcium |
+| calcium carbide | 2 | htc:1225 Carbide of Calcium ; htc:led_calcium_cyanamide Calcium cyanamide |
 | canned meat | 2 | htc:0429 Meats Canned ; htc:0927 Meats ; htc:1567 Fish Canned ; htc:1866 Canned Beans |
 | cedar logs | 2 | htc:doc_cedar Cedar ; htc:1124 Logs Elm ; htc:0813 Oak Logs ; htc:0119 Saw Logs |
 | chinaware | 2 | htc:1000 Porcelain Chinaware and Parian |

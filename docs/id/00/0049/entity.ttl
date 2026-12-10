@@ -10,7 +10,7 @@
     skos:broader <id/sub/sub_cereals_gr_wd_q25618328/#concept> ;
     skos:closeMatch <http://vocab.getty.edu/aat/300011903> ;
     skos:definition "the general name for the seeds of Indian corn, (*Zea Mays*); the principal grain crop of the United States [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 249]"@en ;
-    skos:editorialNote "Curated fields — definition excerpt: Unrelated Scots fish-measure sense removed."@en ;
+    skos:editorialNote "Curated fields — definition excerpt: Unrelated Scots fish-measure sense removed."@en, "Curated link (same commodity as htc:0208 Indian Corn or Maize): 'Maize' (Annual Statement of Trade 1910 to 1939) continues 'Indian Corn or Maize' (1856 to 1911) in hundredweights; the two never share a table year. In CUST 4 'Corn, Maize' (8 lines, 1865 to 1895) never shares an origin and destination with 'Corn, Maize or Indian Corn'."@en ;
     skos:exactMatch <http://www.wikidata.org/entity/Q25618328> ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0049" ;
@@ -29,6 +29,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "496"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/02/0208/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q11575> ;
     <ontology/substanceHead/#resource> "Maize" ;

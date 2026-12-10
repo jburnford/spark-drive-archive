@@ -10,6 +10,7 @@
     skos:broadMatch <customs-1866/corn/#concept> ;
     skos:broader <id/sub/sub_cereals_gr_wd_q25618328/#concept> ;
     skos:closeMatch <http://vocab.getty.edu/aat/300011903>, <http://www.wikidata.org/entity/Q25618328> ;
+    skos:editorialNote "Curated link (same commodity as htc:0208 Indian Corn or Maize): Both are maize. CUST 4 writes 'Corn, Indian Corn' (1809 to 1890) and 'Corn, Maize or Indian Corn' (1855 to 1899); in the four years with both (1882 to 1890) they share no origin and destination, though 43 origins appear under each. In the Annual Statement of Trade the two never share a table year. Units: quarters and bushels, later hundredweights."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0047" ;
     skos:prefLabel "Indian Corn"@en ;
@@ -29,6 +30,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "513"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/02/0208/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q11575> ;
     <ontology/substanceHead/#resource> "Indian Corn" ;

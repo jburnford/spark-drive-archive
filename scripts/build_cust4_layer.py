@@ -41,6 +41,9 @@ from collections import Counter, defaultdict
 from fractions import Fraction
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cust4_units  # noqa: E402  one quantity reader shared with the site
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "layer2_llm" / "cust4"
 GROUND = ROOT / "human_trade" / "layer1_human" / "grounding"
@@ -131,24 +134,20 @@ ERA_COLUMNS = {
     },
 }
 
-# Compound quantities whose parts can be added: unit_norm -> how many of each part make one of the part before.
-COMPOUND_UNITS = {"cwt qr lb": (4, 28), "tons cwt qr lb": (20, 4, 28), "qr bush": (8,), "value": (20, 12)}
+# Quantities are read by the reader shared with the site (cust4_units.py), from the curated unit tables.
+UNIT_SCALES = cust4_units.load_scales()
+UNIT_LEFT_OUT = cust4_units.load_left_out(scales=UNIT_SCALES)
+SINGLE = [("unit", 1)]
 
 
 def quantity_in_smallest_part(s, unit):
-    """A quantity as an exact count of its smallest part, or None when it cannot be read with certainty.
-    Reads whole numbers (with an optional fraction) and the compound units in COMPOUND_UNITS."""
-    m = re.fullmatch(r"(\d+(?:\.\d+)*)(?: (\d+)/(\d+))?", (s or "").strip())
-    if not m or (m.group(3) and int(m.group(3)) == 0):
-        return None
-    parts = [int(x) for x in m.group(1).split(".")]
-    radices = COMPOUND_UNITS.get(unit, ()) if len(parts) > 1 else ()
-    if len(parts) != len(radices) + 1 or any(v >= r for v, r in zip(parts[1:], radices)):
-        return None
-    total = Fraction(parts[0])
-    for v, r in zip(parts[1:], radices):
-        total = total * r + v
-    return total + (Fraction(int(m.group(2)), int(m.group(3))) if m.group(2) else 0)
+    """A quantity as an exact count of its family's base unit, or None when it cannot be read with certainty.
+    Units in curated_cust4_unit_scales.tsv are read down their chain of parts; money written in the quantity column
+    is read in pence; any other unit only as a single plain number (enough to check British + foreign = total)."""
+    if UNIT_LEFT_OUT.get(unit) == "value_in_quantity_column":
+        return cust4_units.read_parts(s, cust4_units.MONEY)
+    q = cust4_units.read_quantity(s, unit, UNIT_SCALES)
+    return q[1] if q else cust4_units.read_parts(s, SINGLE) if unit not in UNIT_SCALES else None
 
 OBS_COLUMNS = [
     "record_id", "extraction_layer", "source_file", "vol_id", "tna_ref", "image_seq", "ledger_page", "row_idx",
