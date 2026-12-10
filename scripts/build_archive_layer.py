@@ -28,7 +28,7 @@ Where the gazetteer and the timber crosswalk give different concepts for one wor
 goes to the review queue. A place wording is matched to a territory of the British Empire in the Empire
 Evolution graph ($OE_EMPIRE_DATA) that was in being at the page's date, else to an origin of the customs-ledger
 crosswalk, else to a place the hand-transcribed customs data grounds, else to a port of
-ports/port_gazetteer.tsv by name. A territory is chosen by the
+ports/port_gazetteer.tsv by name (several ports that share one Wikidata entry count as one). A territory is chosen by the
 page's year: "Assam" in 1860 is Assam under the Bengal Presidency, in 1880 Assam Province. An undated page takes
 the middle year of the dated pages that use the same wording. A goods and a place are paired only by standing within 150 characters on
 one line of the page: nearness, not a stated relation.
@@ -208,6 +208,19 @@ def main():
         ports[r["port_id"]] = r
         for n in [r["port_name"]] + r["names_as_recorded"].split(" | "):
             port_by_name[norm(n)].add(r["port_id"])
+
+    def one_port(key):
+        """The port a wording names, if it names one place: a single gazetteer port, or several that share one
+        Wikidata entry (spellings the gazetteer keeps apart, as Trincomale and Trincomalee). Of those, the port whose
+        own name is the wording, else the first by identifier."""
+        ids = port_by_name.get(key, set())
+        if len(ids) == 1:
+            return next(iter(ids))
+        qids = {ports[i]["wikidata_qid"] for i in ids}
+        if len(ids) > 1 and len(qids) == 1 and "" not in qids:
+            return min(ids, key=lambda i: (norm(ports[i]["port_name"]) != key, i))
+        return None
+
     origins = {norm(r["origin_key"]): r for r in read_tsv(ROOT / "layer2_llm" / "cust4" / "curated_cust4_origin_crosswalk.tsv")}
     # Empire Evolution: the dated territories of the British Empire, each with its years and its Wikidata entry.
     empire, empire_by_name = {}, defaultdict(list)
@@ -290,8 +303,8 @@ def main():
             elif key in grounded and (snap.get(grounded[key][0]) or (0, None))[1] is not None:
                 q, lab = grounded[key]
                 return q, lab, q, f"{snap[q][1]:.4f}", f"{snap[q][2]:.4f}", "layer1_trade_place"
-            elif len(port_by_name.get(key, ())) == 1:
-                how, target = "port", next(iter(port_by_name[key]))
+            elif one_port(key):
+                how, target = "port", one_port(key)
             elif key in empire_by_name:
                 return "", "", "", "", "", "no territory of that name in being at the page's date"
         if how == "empire":
