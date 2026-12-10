@@ -88,12 +88,15 @@ def stop(problems, name):
 
 
 def main():
+    # Every concept the commodity gazetteer may give: the customs registry, then the document-, ledger- and
+    # journal-attested tiers. The registry's printed label stays the guard label where an id appears twice.
     reg = {r["concept_id"]: r["commodity_as_printed"] for r in read_tsv(GROUND / "htc_id_registry.tsv")}
-    with open(GROUND / "document_attested_concepts.jsonl", encoding="utf-8") as fh:
-        for line in fh:
-            if line.strip():
-                d = json.loads(line)
-                reg.setdefault(d["concept_id"], d["skos_prefLabel"])
+    for tier in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl", "journal_attested_concepts.jsonl"):
+        with open(GROUND / tier, encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    d = json.loads(line)
+                    reg.setdefault(d["concept_id"], d["skos_prefLabel"])
 
     # ---- collections ----
     colls, problems = {}, []
