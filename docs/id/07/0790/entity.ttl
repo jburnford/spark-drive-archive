@@ -9,6 +9,7 @@
     skos:broadMatch <http://www.wikidata.org/entity/Q7445643> ;
     skos:broader <id/sub/sub_vegetable__wd_q7445643/#concept> ;
     skos:definition "an indefinite name for several kinds of oil, which enter into commerce; especially for those made from the *Jatropha*, *teel*, *niger*, *poppy*, and other Indian seeds. *See GINGELIE. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 347]"@en ;
+    skos:editorialNote "Curated link (same commodity as htc:0569 Seed Oil of All Kinds): Both are the one seed-oil line of the Annual Statement of Trade import tables: 'Seed Oil of All Kinds' (1856 to 1900) and 'Seed Oil' (1881 to 1901) never share a table year, and the tables of those years have no separate linseed, rape or cotton-seed oil line. The unit changes from tuns to tons in the 1880s under both wordings, so quantities in the two units are separate series."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0790" ;
     skos:prefLabel "Seed Oil"@en ;
@@ -25,6 +26,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "39"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "refined_extract" ;
+    <ontology/sameCommodityAs/#resource> <id/05/0569/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_42_Fixed_Vegetable_Fats_and_Oils" ;
     <ontology/substanceHead/#resource> "Seed Oil" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

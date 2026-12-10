@@ -20,6 +20,10 @@ Output: layer2_llm/urquhart_1910/
 How the goods match (`match_level`, strongest first). The ledger's commodity is a concept of the vocabulary;
 Urquhart's term reaches a concept, a group or a sector:
   same_concept       Urquhart's term reaches the ledger's concept.
+  same_commodity     Urquhart's term reaches a concept curated as the same goods (curated_concept_relations.tsv,
+                     same_commodity_as: "Oil Coco-nut" and "Cocoa-nut Oil").
+  includes_kind      Urquhart's term reaches goods the ledger's heading includes (a narrower kind, or a part of a
+                     joint heading: Urquhart "tallow" for the ledger's "Tallow and Stearine").
   term_covers_group  Urquhart's term reaches the commodity group the ledger's concept is in ("grain").
   same_group         Urquhart's term reaches another concept of the same group (ledger "Wheat Meal and Flour",
                      Urquhart "wheat").
@@ -46,18 +50,23 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_urquhart_trade_layer import load_vocabulary, norm_key, read_tsv, write_tsv  # noqa: E402
+import concept_series  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 UQ = ROOT / "layer2_llm" / "urquhart_1910"
 CUST4 = ROOT / "layer2_llm" / "cust4" / "cust4_observations.tsv.gz"
 YEAR = os.environ.get("OE_CUST4_LINK_YEAR", "1899")
-LEVELS = ["same_concept", "term_covers_group", "same_group", "term_covers_sector", "residual_heading_in_group"]
+# same_commodity: Urquhart's term is linked to a concept curated as the same goods as the ledger's heading;
+# includes_kind: to goods the ledger heading includes (tallow under 'Tallow and Stearine'). Both read the curated
+# relations through concept_series.py, the resolver every join shares.
+LEVELS = ["same_concept", "same_commodity", "includes_kind", "term_covers_group", "same_group", "term_covers_sector",
+          "residual_heading_in_group"]
 # A customs catch-all ('Fruit Raw Unenumerated') holds the goods of its group the ledger does not enter by name, so
 # a port that exports another named good of the group (oranges) is no evidence for it; a port whose list names the
 # class itself (fruit) is. "Other sorts" is not a catch-all: "Sugar Unrefined Cane and Other Sorts" is a heading of
 # its own (cane sugar and the other unrefined sorts), and the catch-alls that say "other sorts" also say "unenumerated".
 RESIDUAL = re.compile(r"\bunenumerated\b|\bn\.?\s?e\.?\s?s\b|not otherwise", re.I)
-STRONG = set(LEVELS[:3])
+STRONG = set(LEVELS[:5])
 
 
 def coast_ok(rule, lat, lon):
@@ -171,9 +180,12 @@ def main():
         v = targets.get(cid, {})
         return v.get("group", ""), v.get("sector", "")
 
+    series = concept_series.load()
+
     def match(cid, tid, rel, filing):
-        if tid == cid:
-            return "same_concept"
+        same = series.relation(cid, tid)
+        if same:
+            return same
         lv = group_match(cid, tid, rel)
         if (lv == "same_group" and filing == "own_heading"
                 and RESIDUAL.search(targets.get(cid, {}).get("label", ""))):

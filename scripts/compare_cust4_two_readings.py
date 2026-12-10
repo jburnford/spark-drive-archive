@@ -38,7 +38,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_cust4_layer import COMPOUND_UNITS, quantity_in_smallest_part, read_tsv  # noqa: E402
+from build_cust4_layer import read_tsv  # noqa: E402
 
 OUT = ROOT / "layer2_llm" / "cust4"
 OBS = OUT / "cust4_observations.tsv.gz"

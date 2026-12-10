@@ -7,7 +7,7 @@
 <id/09/0965/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Oil Coco-nut"@en ;
     skos:broader <id/grp/grp_vegetable_oils/#concept> ;
-    skos:editorialNote "Curated classification (group=grp_vegetable_oils): Named vegetable oil left in the residual bin (coconut oil; 'lintseed' = linseed oil). Layer-1 observations: 27 rows, 1848–1896. Series: HCPP_Annual Statement of Trade ×26; KEW_CUST 4 ×1. Units: CWTS (Hundredweights) ×26; Hundredweights.Quarters.Pounds ×1. Top routes: World → United Kingdom ×3; Mauritius → United Kingdom ×2; British India Madras → United Kingdom ×2; France → United Kingdom ×2."@en ;
+    skos:editorialNote "Curated classification (group=grp_vegetable_oils): Named vegetable oil left in the residual bin (coconut oil; 'lintseed' = linseed oil). Layer-1 observations: 27 rows, 1848–1896. Series: HCPP_Annual Statement of Trade ×26; KEW_CUST 4 ×1. Units: CWTS (Hundredweights) ×26; Hundredweights.Quarters.Pounds ×1. Top routes: World → United Kingdom ×3; Mauritius → United Kingdom ×2; British India Madras → United Kingdom ×2; France → United Kingdom ×2."@en, "Curated link (same commodity as htc:0625 Cocoa-nut Oil): Both are coconut oil, spelled 'coco nut' and 'cocoa nut'. In CUST 4 the two spellings occur in 11 of the same years (1820 to 1880) from 20 of the same origins, but never in the same year, origin and destination: the clerks wrote one or the other for the same goods. In the Annual Statement of Trade the two headings never share a table year (Oil Coco-nut 1848 to 1896, Cocoa-nut Oil 1856 to 1901). Both are in hundredweights."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0965" ;
     skos:prefLabel "Oil Coco-nut"@en ;
@@ -22,6 +22,7 @@
     <ontology/lastAttested/#resource> "1896"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "27"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "refined_extract" ;
+    <ontology/sameCommodityAs/#resource> <id/06/0625/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_42_Fixed_Vegetable_Fats_and_Oils" ;
     <ontology/substanceHead/#resource> "Oil Coco-nut" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

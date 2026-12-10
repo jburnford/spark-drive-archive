@@ -8,7 +8,7 @@
     rdfs:label "Oil Seed"@en ;
     skos:broadMatch <http://www.wikidata.org/entity/Q7445643> ;
     skos:broader <id/sub/sub_vegetable__wd_q7445643/#concept> ;
-    skos:editorialNote "Curated classification (group=grp_vegetable_oils; processing_state=refined_extract; wd_term=seed oil; wd_relation=skos:broadMatch): 'Oil, Seed' (Annual Statement 1896, in tons, flagged 'New Commodity') is seed oil, the inverted customs form of htc:0790 'Seed Oil'; it had been anchored to 'oil seed' (the seeds). Layer-1 observations: 10 rows, 1896–1896. Series: HCPP_Annual Statement of Trade ×10. Units: Tons ×10. Top routes: Denmark → United Kingdom ×1; France → United Kingdom ×1; Holland → United Kingdom ×1; World → United Kingdom ×1."@en ;
+    skos:editorialNote "Curated classification (group=grp_vegetable_oils; processing_state=refined_extract; wd_term=seed oil; wd_relation=skos:broadMatch): 'Oil, Seed' (Annual Statement 1896, in tons, flagged 'New Commodity') is seed oil, the inverted customs form of htc:0790 'Seed Oil'; it had been anchored to 'oil seed' (the seeds). Layer-1 observations: 10 rows, 1896–1896. Series: HCPP_Annual Statement of Trade ×10. Units: Tons ×10. Top routes: Denmark → United Kingdom ×1; France → United Kingdom ×1; Holland → United Kingdom ×1; World → United Kingdom ×1."@en, "Curated link (same commodity as htc:0569 Seed Oil of All Kinds): 'Oil Seed' (1896) is the reversed wording of the seed-oil line ('Seed Oil of All Kinds', 1856 to 1900; 'Seed Oil', 1881 to 1901); the three never share a table year. In CUST 4 'Oil, Seed' (1875 to 1895) and 'Oils, Seed' (1880 to 1899) are the same single seed-oil line."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1504" ;
     skos:prefLabel "Oil Seed"@en ;
@@ -24,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "10"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "refined_extract" ;
+    <ontology/sameCommodityAs/#resource> <id/05/0569/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_42_Fixed_Vegetable_Fats_and_Oils" ;
     <ontology/substanceHead/#resource> "Oil Seed" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" ;

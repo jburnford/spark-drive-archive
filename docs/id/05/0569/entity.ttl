@@ -21,6 +21,7 @@
     <ontology/lastAttested/#resource> "1900"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "63"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "refined_extract" ;
+    <ontology/sameCommodityAs/#resource> <id/07/0790/#concept>, <id/15/1504/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_42_Fixed_Vegetable_Fats_and_Oils" ;
     <ontology/substanceHead/#resource> "Seed Oil of All Kinds" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .
