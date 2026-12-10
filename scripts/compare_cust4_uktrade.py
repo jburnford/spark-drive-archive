@@ -177,10 +177,10 @@ def main():
         w = csv.DictWriter(fh, list(rows[0].keys()), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    report(rows, years, ledger, unmapped)
+    report(rows, years, ledger, unmapped, ledger_rows)
 
 
-def report(rows, years, ledger, unmapped):
+def report(rows, years, ledger, unmapped, ledger_rows):
     def table(sel):
         out = ["| Year | Figures | " + " | ".join(OUTCOMES) + " | Borne out |", "|---" * (len(OUTCOMES) + 3) + "|"]
         for y in sorted({r["year"] for r in sel}) + ["All"]:
@@ -259,6 +259,7 @@ def report(rows, years, ledger, unmapped):
              "The ledgers and the print may value goods differently in some years, so a year where most values differ "
              "is a difference of method, not of reading.\n", *table(val), "", *flagged_section(val),
              *money_section([r for r in val if r["year"] != 1870], "Values (1870 left out: valued differently)")]
+    lines += line_slip_section(rows, ledger_rows)
     lines += answers_section(rows)
     lines += ["## Printed labels not mapped to a concept\n",
               f"{len(unmapped):,} printed labels ({sum(unmapped.values()):,} lines) found no concept; the most "
@@ -268,6 +269,55 @@ def report(rows, years, ledger, unmapped):
     for name, sel in (("quantities", amt), ("values", val)):
         c = Counter(r["outcome"] for r in sel)
         print(f"{name} {len(sel):,}: " + ", ".join(f"{k} {c[k]:,}" for k in OUTCOMES))
+
+
+def line_slip_section(rows, ledger_rows):
+    """Wrong-line errors: a ledger figure that is exactly the printed figure of a line one or two rows away on the
+    same ledger page, and not its own line's printed figure. Units are not set aside here (a multiple of 20 pairs
+    unrelated figures); 1870 values are left out as valued differently."""
+    by_id = {r["record_id"]: r for r in ledger_rows}
+    at = {(r["vol_id"], r["image_seq"], int(r["row_idx"] or 0)): r for r in ledger_rows}
+    printed = {(r["record_id"], r["field"]): int(r["printed_modal"]) for r in rows}
+    exact = {"agree", "agree, rounded"}
+    counts, hits = Counter(), []
+    for r in rows:
+        if r["field"] == "value" and r["year"] == 1870:
+            continue
+        l = by_id[r["record_id"]]
+        x = (ledger_amount(l["amount_as_printed"].strip(), l["unit_norm"]) if r["field"] == "amount" else
+             ledger_value((l["real_value_as_printed"] or l["value_as_printed"]).strip()))
+        if not x:
+            continue
+        side = "agrees" if r["outcome"] == OUTCOMES[0] else "differs"
+        counts[side] += 1
+        own = int(r["printed_modal"])
+        if classify(x, own) in exact:
+            continue
+        for d in (-2, -1, 1, 2):
+            nb = at.get((l["vol_id"], l["image_seq"], int(l["row_idx"] or 0) + d))
+            p = printed.get((nb["record_id"], r["field"])) if nb else None
+            if p is None or p == own or p < 10 or classify(x, p) not in exact:
+                continue
+            nb_led = nb["amount_as_printed"] if r["field"] == "amount" else (nb["real_value_as_printed"] or
+                                                                             nb["value_as_printed"])
+            hits.append(f"| {r['year']} | {r['origin']} | {r['heading']} | {r['field']} | {r['ledger_reading']} | "
+                        f"{own:,} | {d:+d}: {nb['heading_full']} | {nb_led.strip()} | {p:,} |")
+            break
+    n = sum(counts.values())
+    out = ["## Wrong-line errors\n",
+           "Does this layer ever give a line the figure of the line above or below it? A ledger figure is counted "
+           "when it is exactly the printed figure of a line one or two rows away on the same ledger page and not "
+           "its own line's printed figure. Only neighbours that themselves have a printed reading can be tested, so "
+           "this grows with the matching.\n",
+           f"Figures tested: {n:,} ({counts['differs']:,} that differ from their own line's print, "
+           f"{counts['agrees']:,} that agree). Matching a neighbour's printed figure: {len(hits):,}.\n"]
+    if hits:
+        out += ["A match is a wrong-line error by this layer only if the neighbour's own ledger figure is not also "
+                "the same number; where the neighbour's ledger figure is something else and its printed reading "
+                "carries this line's figure, the slip is in the reading of the print.\n",
+                "| Year | Origin | Heading | Field | Ledger | Own line's print | Neighbour | Neighbour's ledger | "
+                "Neighbour's print |", "|---|---|---|---|---|---|---|---|---|", *hits]
+    return out + [""]
 
 
 def answers_section(rows):

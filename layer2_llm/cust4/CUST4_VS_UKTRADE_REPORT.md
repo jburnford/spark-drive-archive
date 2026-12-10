@@ -71,6 +71,27 @@ A percentage overstates an error on a small line: 90% of 100 lb is nothing in Br
 | 1899 | £163,984,593 | 37 | 13 | 2 | 7 | 0 | £276,992 | 0.17% | £2,258,866 |
 | All | £1,034,793,726 | 211 | 74 | 50 | 23 | 3 | £1,704,103 | 0.16% | £3,646,420 |
 
+## Wrong-line errors
+
+Does this layer ever give a line the figure of the line above or below it? A ledger figure is counted when it is exactly the printed figure of a line one or two rows away on the same ledger page and not its own line's printed figure. Only neighbours that themselves have a printed reading can be tested, so this grows with the matching.
+
+Figures tested: 15,584 (2,272 that differ from their own line's print, 13,312 that agree). Matching a neighbour's printed figure: 10.
+
+A match is a wrong-line error by this layer only if the neighbour's own ledger figure is not also the same number; where the neighbour's ledger figure is something else and its printed reading carries this line's figure, the slip is in the reading of the print.
+
+| Year | Origin | Heading | Field | Ledger | Own line's print | Neighbour | Neighbour's ledger | Neighbour's print |
+|---|---|---|---|---|---|---|---|---|
+| 1885 | Denmark | Cheese | value | 9588 | 9,589 | -1: Caoutchouc, Manufactures of | 2 | 9,588 |
+| 1895 | Belgium | Gum, Unenumerated | value | 492 | 3,530 | -1: Gum, Lac, Seed, Shell, Stick and Dye | 20 | 492 |
+| 1895 | Belgium | Matches | value | 90549 | 90,540 | -1: Manures, Unenumerated | 1664 | 90,549 |
+| 1895 | Holland | Matches | value | 19649 | 19,640 | -1: Manures, Unenumerated | 531 | 19,649 |
+| 1895 | Spain | Brimstone | value | 23 | 22 | -2: Books, bound and unbound, including Maps and Charts | 695 | 23 |
+| 1899 | Australasia: New South Wales | Fruit, Oranges | amount | 305 | 308 | -1: Fruit, Grapes, Raw | 54 | 305 |
+| 1899 | Australasia : Victoria | Leather, Dressed | value | 6988 | 6,089 | -1: Leather, Undressed | 244198 | 6,988 |
+| 1899 | China | Fruits and Vegetables preserved in Sugar | value | 8998 | 8,908 | -1: Fruit, Unenumerated, Dried | 669 | 8,998 |
+| 1899 | Italy | Hemp, dressed or undressed | amount | 10904 | 10,004 | -1: Hats or Bonnets, Of Other materials | 500 | 10,904 |
+| 1899 | Portugal | Wax | amount | 40 | 49 | -1: Vinegar | 36 | 40 |
+
 ## On the rows checked on the ledger page
 
 The one-digit differences against the hand transcription of the print (`cust4_vs_printed_to_check.csv`) that have a page answer, with how the model readings of the print line up.
@@ -126,8 +147,8 @@ The one-digit differences against the hand transcription of the print (`cust4_vs
 | CORDAGE / Cables (not of Iron), Twine, and Cable Yarn | 297 |
 | CHEESE / Imitation Cheese (including Lard Cheese, and all kinds of Artificial or Imitation Cheese) | 291 |
 | Cotton / Eastern Coast of Africa | 279 |
-| ZINC / Unmanufactured | 278 |
 | COPPER, ORE OF / Cables (not of Iron), Twine, and Cable Yarn | 278 |
+| ZINC / Unmanufactured | 278 |
 | Oil / None | 274 |
 | GLASS / Eastern Coast of Africa | 273 |
 | Cotton / Rape | 268 |
