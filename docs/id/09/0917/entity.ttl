@@ -7,7 +7,7 @@
 <id/09/0917/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Zinc Manufactures Unenumerated"@en ;
     skos:broader <id/grp/grp_metal_machinery_hardware/#concept> ;
-    skos:editorialNote "Curated classification (group=grp_metal_machinery_hardware): Unenumerated metal manufactures belong with Metalwares (as htc:0270 Iron Manufactures Unenumerated already does), not with paper/glass/sundries. Layer-1 observations: 30 rows, 1871–1901. Series: HCPP_Annual Statement of Trade ×30. Units: CWTS (Hundredweights) ×30. Top routes: Holland → United Kingdom ×5; World → United Kingdom ×5; Belgium → United Kingdom ×5; Germany → United Kingdom ×5."@en ;
+    skos:editorialNote "Curated classification (group=grp_metal_machinery_hardware): Unenumerated metal manufactures belong with Metalwares (as htc:0270 Iron Manufactures Unenumerated already does), not with paper/glass/sundries. Layer-1 observations: 30 rows, 1871–1901. Series: HCPP_Annual Statement of Trade ×30. Units: CWTS (Hundredweights) ×30. Top routes: Holland → United Kingdom ×5; World → United Kingdom ×5; Belgium → United Kingdom ×5; Germany → United Kingdom ×5."@en, "Curated link (same commodity as htc:1386 Zinc or Spelter Manufactures of): Both are manufactures of zinc (spelter). CUST 4 has 'Zinc or Spelter, Manufactures of' from 1823 to 1860 and 'Zinc, Manufactures of, unenumerated' from 1862 to 1899; the two headings never occur in the same year."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0917" ;
     skos:prefLabel "Zinc Manufactures Unenumerated"@en ;
@@ -25,6 +25,7 @@
     <ontology/materialConcept/#resource> <id/04/0484/#concept> ;
     <ontology/observationCount/#resource> "30"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
+    <ontology/sameCommodityAs/#resource> <id/13/1386/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_69_7_Metalwares_and_Machinery" ;
     <ontology/substanceHead/#resource> "Zinc Manufactures" ;
     <ontology/theodoridisBucket/#resource> "manufactured_articles" .

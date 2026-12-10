@@ -1,0 +1,23 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<id/led/led_sulphate_of_potash/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
+    rdfs:label "Sulphate of potash"@en ;
+    skos:altLabel "potassium sulphate"@en ;
+    skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q193054> ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "led_sulphate_of_potash" ;
+    skos:prefLabel "Sulphate of potash"@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Guano, Bones, Horns, Ivory & Marine Materials; its facets are those shared by that group's customs headings and are not attested for this commodity individually. The CUST 4 ledgers enter it with muriate and prussiate under one heading (htc:led_muriate_prussiate_and_sulphate_of_potash); the journal and the Ceylon Blue Books keep it apart."@en ;
+    <ontology/attestationBasis/#resource> "ledger_attested" ;
+    <ontology/fertilitySource/#resource> "mined" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "ledger_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/narrowerKindOf/#resource> <id/led/led_muriate_prussiate_and_sulphate_of_potash/#concept> ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .

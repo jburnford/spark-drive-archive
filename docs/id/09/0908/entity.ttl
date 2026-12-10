@@ -7,6 +7,7 @@
 <id/09/0908/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Yeast Dried"@en ;
     skos:broader <id/grp/grp_customs_residuals/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0919 Yeast): CUST 4 has 'Yeast, dried' from 1855 to 1885 and 'Yeast' from 1887 to 1899 (also 1809, 1815); the two headings never occur in the same year."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0908" ;
     skos:prefLabel "Yeast Dried"@en ;
@@ -19,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/lastAttested/#resource> "1886"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/09/0919/#concept> ;
     <ontology/observationCount/#resource> "30"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "dried_cured" ;
     <ontology/sitcCode/#resource> "oe:sitcUnassigned" ;

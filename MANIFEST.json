@@ -5,7 +5,7 @@
   "ontology_namespace": "https://jimclifford.ca/spark-drive-archive/ontology/",
   "wikidata_snapshot": "2026-11-09",
   "curated_tables": {
-    "curated_concept_relations.tsv": 12,
+    "curated_concept_relations.tsv": 64,
     "curated_doc_tier_decisions.tsv": 299,
     "curated_end_use_link_decisions.tsv": 120,
     "curated_field_fixes.tsv": 172,
@@ -27,6 +27,10 @@
     "curated_cust4_other_accounts.tsv": 4,
     "curated_cust4_place_groups.tsv": 149,
     "curated_cust4_unit_scales.tsv": 49,
+    "curated_uktrade_article_groups.tsv": 527,
+    "curated_uktrade_group_names.tsv": 36,
+    "curated_uktrade_label_crosswalk.tsv": 1511,
+    "curated_uktrade_origin_crosswalk.tsv": 218,
     "curated_ttj_term_crosswalk.tsv": 87,
     "curated_lloyds_1830s_new_ports.tsv": 30,
     "curated_lloyds_1830s_places.tsv": 490,
@@ -34,6 +38,11 @@
     "curated_port_links.tsv": 345,
     "curated_urquhart_1869_chapters.tsv": 37,
     "curated_urquhart_1869_links.tsv": 79,
+    "curated_urquhart_1875_chapters.tsv": 65,
+    "curated_urquhart_1875_links.tsv": 216,
+    "curated_urquhart_1892_chapters.tsv": 76,
+    "curated_urquhart_1892_links.tsv": 203,
+    "curated_urquhart_chapter_starts.tsv": 58,
     "curated_archive_abbreviations.tsv": 6,
     "curated_archive_collections.tsv": 17,
     "curated_archive_goods_crosswalk.tsv": 892,
@@ -42,12 +51,16 @@
     "curated_cust4_port_fixes.tsv": 6,
     "curated_cust4_regions.tsv": 118,
     "curated_urquhart_trade_crosswalk.tsv": 287,
-    "curated_urquhart_trade_lists.tsv": 4
+    "curated_urquhart_trade_lists.tsv": 4,
+    "curated_ta_bluebook_articles.tsv": 69,
+    "curated_ta_fertiliser_forms.tsv": 200,
+    "curated_ta_green_manures.tsv": 35,
+    "curated_ta_minted_concepts.tsv": 18
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
-    "sha256": "9d823677ed95a211a58751e805567329904f84ed41091c15a94bcd3711fa68fe",
-    "count": 3855,
+    "sha256": "834736a918b0c5aeeeee9c2a7c896675e6014f986f20a1567edcd1ee75373e0d",
+    "count": 3874,
     "crosswalk": "docs/identifier-crosswalk.tsv"
   },
   "superseded": [
@@ -63,11 +76,11 @@
       "bytes": 43039
     },
     "human_trade/layer1_human/grounding/commodities_concepts.jsonl": {
-      "sha256": "571dae336dd5930a1940a66dc1f51a75646dad668b7baed07dc4db75437f070f",
-      "bytes": 3990060
+      "sha256": "5caba085a492946cc558be86524047ec42c337f2f71eee1286f905993de9d89a",
+      "bytes": 4006501
     },
     "human_trade/layer1_human/grounding/commodities_mappings.sssom.tsv": {
-      "sha256": "cbc37772e306355edc567a5eb3d2706476f1b72cb298952974aac614897acff0",
+      "sha256": "e0481c8d1e748382be93f369032375700fb11afb901b580654573cb3f972381f",
       "bytes": 604311
     },
     "human_trade/layer1_human/grounding/commodities_review_queue.tsv": {
@@ -75,36 +88,36 @@
       "bytes": 83529
     },
     "human_trade/layer1_human/grounding/commodities_skos.jsonld": {
-      "sha256": "d197af759544a24c17dcdc6fd8cb7f531f8930298d8e15a174fb5aae112057b6",
-      "bytes": 4239145
+      "sha256": "766339af0e9aef60d7c964f4bf4b802f137fe2e2f4e31bf8d3ea72ee0ac90b80",
+      "bytes": 4268986
     },
     "human_trade/layer1_human/grounding/commodities_skos.ttl": {
-      "sha256": "3e18a1e65b9f60787d41acc42b80883c5e3bcc36a37f95266fb5d814e6e08e0d",
-      "bytes": 3557815
+      "sha256": "485929575e54e661678bfec82bc120e09969b7c5ab60775858c6783783f8d321",
+      "bytes": 3579140
     },
     "human_trade/layer1_human/grounding/commodities_skos_extended.jsonld": {
-      "sha256": "fb33c8b084f97dec658bfee1f5e99682d32d10a284aae669ec6dbb98af099df4",
-      "bytes": 5349756
+      "sha256": "3fef878bd3a8be1850ce868d2315292213582eda5b041d6826a932d4ccb266b8",
+      "bytes": 5415455
     },
     "human_trade/layer1_human/grounding/commodities_skos_extended.ttl": {
-      "sha256": "a4d04cb5d5f9797535f2ed6f33a0d74f141d82b633c5068a6c2488c9d4aa8e25",
-      "bytes": 4409210
+      "sha256": "3d9fdd2f288b6e6680b5c4bbba03b9eb538397327054449c9c416d1ed169e6f2",
+      "bytes": 4457342
     },
     "human_trade/layer1_human/grounding/commodity_gazetteer.jsonl": {
-      "sha256": "8fb45d58003b9e626f875668c4816ee75368692d6d054f954e8af0505e1621ba",
-      "bytes": 1939207
+      "sha256": "0db4840bd8fc4ff19fc1483f09fd934055acb08a1e35bebf417b058246911993",
+      "bytes": 1964550
     },
     "human_trade/layer1_human/grounding/commodity_gazetteer.tsv": {
-      "sha256": "61fe1acd912823e8113c0a31b214251633fb5fad423ecf42f2ea5999ae1eafb1",
-      "bytes": 836856
+      "sha256": "eac33225777ea1d53eb3decd19cb4d2df94c6bfb61cc12a9fd9f2f9773bf13c9",
+      "bytes": 848448
     },
     "human_trade/layer1_human/grounding/commodity_rejections.tsv": {
       "sha256": "d2bf1ead2cdd76a6dc720fd891ba0c54c2c0d589fb6f6846a678d650d810faf6",
       "bytes": 2010
     },
     "human_trade/layer1_human/grounding/curated_concept_relations.tsv": {
-      "sha256": "bd1bd8dc1b93e24d63b5ea44fd7d0a2cde203dc4a0894c629eb4fbbaaa19b619",
-      "bytes": 4191
+      "sha256": "8e3dc0a65f4867e99b12ccf3b4c2d90dbf643bdfdfa2104e3c2f517d7a2e73f9",
+      "bytes": 18630
     },
     "human_trade/layer1_human/grounding/curated_doc_tier_decisions.tsv": {
       "sha256": "44f1a0efbc591a64d8ddd0e908cce08e4b631542db1c4757ea0ef53759088c00",
@@ -162,13 +175,17 @@
       "sha256": "d2f8a731d761b21b59a61ec608231f0fa01136a2598c9a204d071e341f7f9efd",
       "bytes": 71480
     },
+    "human_trade/layer1_human/grounding/journal_attested_concepts.jsonl": {
+      "sha256": "e8ac5b07dd487dac413ce2edffcd277463bfa88c433c3ac4091cf6574317dc7a",
+      "bytes": 8268
+    },
     "human_trade/layer1_human/grounding/ledger_attested_concepts.jsonl": {
-      "sha256": "b53b088bac2b2c1b0bae2dd77b886a7ec45b1ac403af997f720ade43c577b9d6",
-      "bytes": 312351
+      "sha256": "a7bc2146f87216838a0eb60731d6da0c8b3b8eb0730a4bd210bc603a3ba46b70",
+      "bytes": 343999
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "5031ca34d6bf18beab9a4cbac42199188ce41975fe687f2760fcb16287415599",
-      "bytes": 4349105
+      "sha256": "a76b65010eff3713c38313d2b59c6bc84705536f19a19189095e44ac5c06624a",
+      "bytes": 4378542
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
       "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
@@ -211,15 +228,15 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "5031ca34d6bf18beab9a4cbac42199188ce41975fe687f2760fcb16287415599",
-      "bytes": 4349105
+      "sha256": "a76b65010eff3713c38313d2b59c6bc84705536f19a19189095e44ac5c06624a",
+      "bytes": 4378542
     },
     "docs/data/open-empire.ttl.gz": {
-      "sha256": "d5fb5aadee2cd95a773a2a51d95668ec5a1c81ad272378046a0ff41c03558d64",
-      "bytes": 499586
+      "sha256": "15919a71aaa82054d6df6cffbecb52c496c9ec546c46f75c3b6713d3245cf1d1",
+      "bytes": 509879
     },
     "docs/void.ttl": {
-      "sha256": "1e446990fffc2d69e6ab2c808eb3e266d849606f753b590d48ccc1e65009d9a4",
+      "sha256": "0bc23f2b0b425881e35a4dbf1cb9499fb96eaa698ef05db687011f8ba0218718",
       "bytes": 559
     },
     "docs/.nojekyll": {
@@ -247,16 +264,28 @@
       "bytes": 8080
     },
     "layer2_llm/cust4/CUST4_INGEST_REPORT.md": {
-      "sha256": "124c99319a41a05eeefc74895fbca070031e18e2a2b96756f02ebfc78acdc636",
-      "bytes": 15544
+      "sha256": "5e1490f4ee09ac2a5e94890848092c8593b51f58410c5722e55fa50c64ec6600",
+      "bytes": 15583
     },
     "layer2_llm/cust4/CUST4_TWO_READINGS_REPORT.md": {
-      "sha256": "243b4bece0353fa4ec3cf3e73d3e8b5a1a37a432c08febf5e7c548f50116bfb4",
-      "bytes": 10565
+      "sha256": "3b63b41a8034054f07b33c345361f714095257ef19a7e86092e12c931ef8c382",
+      "bytes": 11934
+    },
+    "layer2_llm/cust4/CUST4_VS_PRINTED_REPORT.md": {
+      "sha256": "c289d360a0239ede632d0aabc35686132c16cbca4eacb439e606ca8508a5629e",
+      "bytes": 2593
+    },
+    "layer2_llm/cust4/CUST4_VS_UKTRADE_REPORT.md": {
+      "sha256": "ffa586354ac7fa7c9b70c4bba8d082c85773babf136963c5c9b00cb05dbc9768",
+      "bytes": 23100
     },
     "layer2_llm/cust4/README.md": {
-      "sha256": "aa6b8e99a59e81fc28bc964f314eb5c68bb5fa318c87909b5823323fe8b5006e",
-      "bytes": 39369
+      "sha256": "1d50cf4a4576016a3a3f7c5a510be1c23b2256e88275451d7fe255799816ed81",
+      "bytes": 46006
+    },
+    "layer2_llm/cust4/UKTRADE_UPSTREAM_NOTES.md": {
+      "sha256": "65f3edad02120481cdbf487bcd99a1c325d0bd180a66dc314fa9d979d75b12ce",
+      "bytes": 3528
     },
     "layer2_llm/cust4/curated_cust4_abbreviations.tsv": {
       "sha256": "ac9c6816251a8dfb4e9ccfb1990f12e175e489b99d4f093dd905a9784c4d3982",
@@ -295,8 +324,8 @@
       "bytes": 913
     },
     "layer2_llm/cust4/curated_cust4_origin_crosswalk.tsv": {
-      "sha256": "a8ae489229b36faeb4443d2ce1dfeb13f982fe0793ef362f462ee8adc04cf01a",
-      "bytes": 182722
+      "sha256": "c970b9f2f3a1f8fdd570344393cbfbf77272ae9ad4680fb480ef192b927c37aa",
+      "bytes": 182876
     },
     "layer2_llm/cust4/curated_cust4_origin_totals.tsv": {
       "sha256": "6077046f5b83fab19a7dd6da13b88f13784fdf6c514995baffa4cf09518eaf16",
@@ -314,6 +343,22 @@
       "sha256": "50f2dfc2e27429586547cce72945b5441b62c8a096722c8dce4073ba207ac155",
       "bytes": 5415
     },
+    "layer2_llm/cust4/curated_uktrade_article_groups.tsv": {
+      "sha256": "79bb6c6a61909e79ba2cc1b30203121c33ba29b273d1e9060a70b55c01a693cb",
+      "bytes": 93231
+    },
+    "layer2_llm/cust4/curated_uktrade_group_names.tsv": {
+      "sha256": "2c35e2c78b2c2359a4d5f7be2f685fd217a33f2ccd9dc42ad7408277134c7e61",
+      "bytes": 6544
+    },
+    "layer2_llm/cust4/curated_uktrade_label_crosswalk.tsv": {
+      "sha256": "f6884c71e4ad50af756432953214b96f75e4c84592ff9572999039754f649ea8",
+      "bytes": 325330
+    },
+    "layer2_llm/cust4/curated_uktrade_origin_crosswalk.tsv": {
+      "sha256": "fbfece7508bccdacec6b28989f36f4ac253a0f37e47a2c6066dba9b7152c50e1",
+      "bytes": 33190
+    },
     "layer2_llm/cust4/cust4_figure_corrections.tsv": {
       "sha256": "662d12bf31a3cd197f0323e8c3f7a3684fec21c34d9076a029ae8c327e85c8d9",
       "bytes": 25567
@@ -323,12 +368,12 @@
       "bytes": 16344765
     },
     "layer2_llm/cust4/cust4_observations.tsv.gz": {
-      "sha256": "69fb9c0e50e964bae30d15348f06ce75ffc7a464bb3e1f330a0be6c1f4586d09",
-      "bytes": 16954228
+      "sha256": "10a7a298e8e29e191d3ae334d2289e0df883c9da1f3d195c3e7b8d2aab668ec0",
+      "bytes": 16955742
     },
     "layer2_llm/cust4/cust4_origins.tsv": {
-      "sha256": "b39e32c7ed28e535a59bff72f7fcc26aa0d902e77b71a80fd378948fbf3d4746",
-      "bytes": 162139
+      "sha256": "2b83cde789645abd862181124625b3d68ad557b1b6bc074b0547869b896d346d",
+      "bytes": 162099
     },
     "layer2_llm/cust4/cust4_repeated_images.tsv": {
       "sha256": "cfd4f7b856a19644bb802fb9dba576832992a2bf67a8636006636165d1ccac09",
@@ -339,12 +384,24 @@
       "bytes": 1854368
     },
     "layer2_llm/cust4/cust4_two_readings.tsv": {
-      "sha256": "9fbff51bc5ce30bdd64d6b57f8433fc5a6a7f33d8054c06211988fa9e904596e",
-      "bytes": 110827
+      "sha256": "c3e4d564ca682bdcfd17aaa516fcad47f47313682e01103ffc4943e2af49048f",
+      "bytes": 90965
+    },
+    "layer2_llm/cust4/cust4_uktrade_labels_unmapped.tsv": {
+      "sha256": "11aa6993ca6f972686a205c216d9537557c1ad5af09dd948a6f8f71c6f6d4be9",
+      "bytes": 249586
     },
     "layer2_llm/cust4/cust4_units.tsv": {
       "sha256": "a7c533812ee816abcdf72f442fdb7bbcd509b4e91d9f4eaef19d3c0a7818864b",
       "bytes": 63160
+    },
+    "layer2_llm/cust4/cust4_vs_printed.tsv": {
+      "sha256": "209869a3e0a3afe7c8af17d94622a0a786bf883c45aa66a58caef89c2b551686",
+      "bytes": 281892
+    },
+    "layer2_llm/cust4/cust4_vs_uktrade.tsv": {
+      "sha256": "2e30a8704f2fac19bc39daa9bf248eaf2558e434cec10f2387755b053ec68337",
+      "bytes": 7855321
     },
     "layer2_llm/ttj/README.md": {
       "sha256": "84cc9be1521bb8ded9b4ee03151373dd4d93670aba0fab13c2f28dc17279431d",
@@ -470,13 +527,65 @@
       "sha256": "f93d3224de81187ce10394e18bfabb64231d3012ad7fd76d5938b2f3cabb6593",
       "bytes": 113822
     },
+    "layer2_llm/ta/README.md": {
+      "sha256": "bf86efb6db74cbda9fd24070eef4163aa9e475268123a3ddd6bfd9323dce4b3c",
+      "bytes": 7740
+    },
+    "layer2_llm/ta/TA_FERTILISER_REPORT.md": {
+      "sha256": "997ae2ba85166dedfa478d371d17e6772ca5029927dfbbb1740377acb7a85017",
+      "bytes": 7547
+    },
+    "layer2_llm/ta/bluebook_fertiliser_imports.tsv": {
+      "sha256": "46af429b96b21791fc88b794f36a95facfa23e4e873cbafa46328fdc0f9b227a",
+      "bytes": 195553
+    },
+    "layer2_llm/ta/curated_ta_bluebook_articles.tsv": {
+      "sha256": "b70d9b18457ae4c224600bf9ec8ce99e76983b2d55b0b8184cd2479e5622586e",
+      "bytes": 3606
+    },
+    "layer2_llm/ta/curated_ta_fertiliser_forms.tsv": {
+      "sha256": "63478fbdb7ca8f8334d4598258db69a1b73d435153e6c98c2d8338d99e6696ee",
+      "bytes": 13462
+    },
+    "layer2_llm/ta/curated_ta_green_manures.tsv": {
+      "sha256": "3372de6f975bd456a59b7628632b91aeb368918a9d5881d048e82940c41ba2fd",
+      "bytes": 1808
+    },
+    "layer2_llm/ta/curated_ta_minted_concepts.tsv": {
+      "sha256": "080812672cfa4c77e2f69cc29350d9f3496ca34bca484c4e2c2a1a914ea1faed",
+      "bytes": 7679
+    },
+    "layer2_llm/ta/ta_bluebook_fertiliser_join.tsv": {
+      "sha256": "0a4468c3430beed8d4c1423e9074d11ab685acec9ef7d30ebe4501531147ca3c",
+      "bytes": 37239
+    },
+    "layer2_llm/ta/ta_fertiliser_class_years.tsv": {
+      "sha256": "4f3f0bc2855fd79690357114c721e2fb75ccb886fb85002deda247eb24fcbe85",
+      "bytes": 2969
+    },
+    "layer2_llm/ta/ta_fertiliser_review_queue.tsv": {
+      "sha256": "bf5ea8f069a924f2902546af1ce114f879387a5f6a27f09d3bc4f6d8742bf27d",
+      "bytes": 16140
+    },
+    "layer2_llm/ta/ta_fertiliser_terms.tsv": {
+      "sha256": "b2bc7a42952b885e38fd0f8e3dd10167a3534ab47ae227b1f2d2687ccdf5f54c",
+      "bytes": 78580
+    },
+    "layer2_llm/ta/ta_fertiliser_years.tsv": {
+      "sha256": "d5c5c9527b3c40d402782c51c73b6b002d70dfead886ac3d0852056f7fdb2316",
+      "bytes": 203884
+    },
+    "layer2_llm/ta/wikidata_item_drafts.md": {
+      "sha256": "f7322cb1c74bef9d7102151057c2497221d67cf13da578cd4edf0e42b45512e5",
+      "bytes": 9085
+    },
     "ports/PORT_GAZETTEER_REPORT.md": {
       "sha256": "923adf530d7d5575de69946b2c8159f5c670624f4ce7a47b7eaeed3796ac143a",
       "bytes": 2590
     },
     "ports/README.md": {
-      "sha256": "df975eb7d1f63ce5e3274be577c656ab2ca7406c391a21484bacdc3771b99568",
-      "bytes": 25843
+      "sha256": "b3d88d65d9115bde3bc03df48c97e6b7cae8cac6caca21e2aabc5fa04ea2a6ee",
+      "bytes": 28445
     },
     "ports/britannica_port_articles.tsv": {
       "sha256": "742296df852e0ec4a2b5db1b2e53d650c33abc6d5c69c9d240c3351880a1a538",
@@ -505,6 +614,26 @@
     "ports/curated_urquhart_1869_links.tsv": {
       "sha256": "3ef2ed4206d5edcd7b38a7598beb3fd0f0ebc659a3dbd93c807389f2cba90fcf",
       "bytes": 9019
+    },
+    "ports/curated_urquhart_1875_chapters.tsv": {
+      "sha256": "3e5b7618fa67d0433072d1e2bbdf43b3e3ae771e6c9647c34e668b642236d6b6",
+      "bytes": 6134
+    },
+    "ports/curated_urquhart_1875_links.tsv": {
+      "sha256": "40084a6aa37849000e133b536b37e142fee58fde22a119f99d8113b28eae1d06",
+      "bytes": 24323
+    },
+    "ports/curated_urquhart_1892_chapters.tsv": {
+      "sha256": "30b373d731c2cd599f6aedc87ae2c7c6f25be0b0cbe7ec0f8909d38d20b91914",
+      "bytes": 6689
+    },
+    "ports/curated_urquhart_1892_links.tsv": {
+      "sha256": "d675ddd062ed013bb9dd5ed55a56b075266ce09ac8d672ffeaaeff3104c9181b",
+      "bytes": 22749
+    },
+    "ports/curated_urquhart_chapter_starts.tsv": {
+      "sha256": "8de07283b9dbdc6dcafd4da9a33eb9189f08d5e3cd2b86e7e03ddf2a916591d2",
+      "bytes": 7833
     },
     "ports/enslaved_org_ports.tsv": {
       "sha256": "3364e0ba1a82a9488cea0f5e29a81b3a015aabf5d0f7d917edc3637447841489",
@@ -549,6 +678,30 @@
     "ports/urquhart_1869_ports.tsv": {
       "sha256": "6f042a782e05492d24faaa4dc130311ead04e9f4392b77ca0eef96d1e96a0ade",
       "bytes": 294804
+    },
+    "ports/urquhart_1875_index_names.tsv": {
+      "sha256": "432b397bc36282b0987e7324630b0805bd10626d3bf34847c3dd2b2ba469100b",
+      "bytes": 123808
+    },
+    "ports/urquhart_1875_links.tsv": {
+      "sha256": "5fd82451c370b929da27abb0d5dd2ec0681e16c53175528dacbf7e057fc5ac2d",
+      "bytes": 971834
+    },
+    "ports/urquhart_1875_ports.tsv": {
+      "sha256": "6ef857c4af58829beed9da149a8127f8b5fd2e98381c89861a89e002d8ca5d55",
+      "bytes": 846768
+    },
+    "ports/urquhart_1892_index_names.tsv": {
+      "sha256": "064a726d8d2764423d05972ba6bd10ed88f73a8421011d7c4deffc4ab39b4da5",
+      "bytes": 159582
+    },
+    "ports/urquhart_1892_links.tsv": {
+      "sha256": "201dd22cea7a94df8eee57b944a1fd480eb533804c589f145e716f7ddbebd135",
+      "bytes": 1033795
+    },
+    "ports/urquhart_1892_ports.tsv": {
+      "sha256": "f6602736ad7d8d6ccbd305549b3ee40731726bf1694c9ffd0511c7ebeb0c8dbe",
+      "bytes": 905006
     },
     "ports/urquhart_1910_index_names.tsv": {
       "sha256": "9033078238b063eb36a2f1b906adc08133f0458c677607b57dec1a1b0aa11b5a",

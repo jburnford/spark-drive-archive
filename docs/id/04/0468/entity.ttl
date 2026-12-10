@@ -7,6 +7,7 @@
 <id/04/0468/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Pyrites of Iron or Copper"@en ;
     skos:broader <id/grp/grp_metallic_ores/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:1727 Pyrites of Iron or Copper or Sulphur Ore): Both are pyrites of iron or copper. CUST 4 prints 'Pyrites of Iron or Copper (Sulphur Ore)' in 1840 to 1870 and 'Pyrites of Iron or Copper' from 1862 to 1899; in 1870, the one year with both, they share no origin and destination cell."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0468" ;
     skos:prefLabel "Pyrites of Iron or Copper"@en ;
@@ -22,6 +23,7 @@
     <ontology/madeOfMaterial/#resource> <http://www.wikidata.org/entity/Q677>, <http://www.wikidata.org/entity/Q753> ;
     <ontology/observationCount/#resource> "79"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_ore" ;
+    <ontology/sameCommodityAs/#resource> <id/17/1727/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_28_Metalliferous_Ores" ;
     <ontology/substanceHead/#resource> "Pyrites of Iron or Copper" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

@@ -7,6 +7,7 @@
 <id/13/1320/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Prints and Engravings"@en ;
     skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0687 Prints Engravings and Photographs): CUST 4 has 'Prints and Engravings' in 1867, 1875 and 1880, and 'Prints, Engravings and Photographs' in 1865 to 1870 and 1882 to 1899; in 1867, the one year with both, they share no origin and destination cell."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1320" ;
     skos:prefLabel "Prints and Engravings"@en ;
@@ -19,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "industrial_manufactured" ;
     <ontology/lastAttested/#resource> "1881"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/06/0687/#concept> ;
     <ontology/observationCount/#resource> "14"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
     <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" ;

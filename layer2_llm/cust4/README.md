@@ -88,6 +88,15 @@ that could not be read; the rates are close to those of the parts admitted befor
   page with no commodity heading, no quantity and a different country on at least 80% of its lines is read as such a
   summary: its lines are `country_total` (flag `summary_of_countries_page`) and not counted. Counted, the 1880
   summary alone added £532M to the year.
+- The abstract at the end of a volume (1870 to 1899) gives each article's total from all countries, entered under an
+  origin such as "United Kingdom", "Abstract", "All Countries" or "Abstract of Imports into the United Kingdom"; the
+  1830 and 1840 ledgers close with a duty account under "United Kingdom". These origins are `total` in the origin
+  crosswalk, and their lines are kept with `row_kind = abstract_total` (flag `origin_is_abstract_or_total`) and not
+  counted: 3,507 lines, worth from £303M (1870) to £765M (1885) a year. Counted as entries, any sum across origins
+  counted each year's imports twice or more (the abstract's own sums, such as 1885's "Value of Goods, free of duty",
+  are among its lines). "United Kingdom" is never a true origin in these ledgers: it appears only on
+  those closing pages, and no line under it is a re-import. The abstract's lines are still the totals that figures
+  are checked against (*Checks against the ledgers' totals*).
 - The account totals entered under a heading are marked `not_commodity` in the heading crosswalk: the 1870
   "Foreign, Year" and "British Possessions, Year" lines (with the quarters), the 1880 "Foreign and Colonial Produce
   and Manufactures" line closing each country's account, and the 1820 "Official Value of Imports" summary lines.
@@ -106,7 +115,7 @@ that could not be read; the rates are close to those of the parts admitted befor
   filled; `amount_basis` says which. Compound quantities (cwt. qr. lb.) are not converted.
 - **Values and duties** are kept as written and also given in decimal pounds (`value_pounds`, `duty_pounds`).
 - **A line with nothing entered** is kept as one row with `row_kind = listed_no_entry`. Country totals have
-  `row_kind = country_total`.
+  `row_kind = country_total`; the abstract and other totals over countries have `row_kind = abstract_total`.
 
 ## Ledger layouts
 
@@ -230,9 +239,11 @@ reason per row, and `cust4_origins.tsv` lists every wording with its link and th
 - "United Netherlands" (1830 only) is the United Kingdom of the Netherlands of 1815-1839 (present Netherlands and
   Belgium), not the Netherlands of other years; the chart over time shows it as a place of its own, even when places
   are joined by country (below).
-- Totals, the abstracts at the end of a volume ("All Countries", "Abstract United Kingdom"), "Prize Goods" and
-  similar headings are `not_place`. Wordings too general to place ("British
-  Settlements", the Southern Whale Fishery) are `unresolved`.
+- Totals, subtotals and the abstracts at the end of a volume ("All Countries", "Abstract United Kingdom", "United
+  Kingdom", "Total", "Europe (Total)") are `total`: they are the ledger's own sums over countries, and their lines are
+  kept as `row_kind = abstract_total` (see *Parts in the build*). "Prize Goods", the customs sales of seized goods and
+  other headings that are real goods with no place are `not_place`, and their lines stay entries. Wordings too general
+  to place ("British Settlements", the Southern Whale Fishery) are `unresolved`.
 
 The website's map is built from these two files, and is linked to a treemap of commodities by sector: choosing a
 place shows what came from it, and choosing a commodity shows where it came from. Lines marked `not_commodity` (country

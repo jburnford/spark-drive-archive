@@ -7,6 +7,7 @@
 <id/05/0546/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Buttons and Studs, not of Metal"@en ;
     skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:1076 Buttons): CUST 4 has 'Buttons' from 1830 to 1841, then 'Buttons (and Studs) of Metal' from 1842 and 'Buttons and Studs, not of Metal' from 1855; 'Buttons' never occurs in the same year as either sort."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0546" ;
     skos:prefLabel "Buttons and Studs, not of Metal"@en ;
@@ -19,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "industrial_manufactured" ;
     <ontology/lastAttested/#resource> "1911"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/10/1076/#concept> ;
     <ontology/observationCount/#resource> "66"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
     <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" ;

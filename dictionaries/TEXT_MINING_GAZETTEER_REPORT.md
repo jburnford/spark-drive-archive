@@ -1,13 +1,14 @@
 # 19th-Century Commodity Text-Mining Gazetteer & Extended SKOS Report
 
-Generated 2026-12-07 by `scripts/build_commodity_gazetteer.py` for downstream NER and text mining across open 19th-century botanical, commercial, and archival corpora (zero quantity estimation).
+Generated 2026-12-09 by `scripts/build_commodity_gazetteer.py` for downstream NER and text mining across open 19th-century botanical, commercial, and archival corpora (zero quantity estimation).
 
 ## Coverage Summary
 - **Layer-1 Customs-Enumerated Core (`htc:0001`–`htc:2066`):** **2,066** concepts (enriched with 278 additional vernacular `altLabel`s from Danika's Drugs Project & 1866 Customs List)
 - **Document-Attested Non-Enumerated Tier (`htc:doc_*`):** **394** concepts (43 from Danika's Drugs / 1866 Customs List + 351 from the 6 commercial dictionaries; **95** grounded to verified Wikidata QIDs; **166** with verified CoL/Wikidata Linnaean taxa)
-- **Ledger-Attested Tier (`htc:led_*`):** **139** concepts for commodities entered under their own heading in the CUST 4 import ledgers (Layer 2) and named by neither tier above (`layer2_llm/cust4/curated_cust4_minted_concepts.tsv`)
-- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **2,599** concepts across the three tiers
-- **Total Text-Mining Surface Forms (`commodity_gazetteer.tsv`):** **3,921** form-concept pairs over **3,753** distinct normalised strings (`prefLabel` + `altLabel` + Latin binomials + curated `text_form` and `source_plant` forms; **53** flagged `ambiguous_alone`). A hit is a retrieval candidate, not a classified shipment.
+- **Ledger-Attested Tier (`htc:led_*`):** **153** concepts for commodities entered under their own heading in the CUST 4 import ledgers or the Ceylon Blue Books' trade ledgers (Layer 2) and named by neither tier above (`layer2_llm/cust4/curated_cust4_minted_concepts.tsv`, `layer2_llm/ta/curated_ta_minted_concepts.tsv`)
+- **Journal-Attested Tier (`htc:jnl_*`):** **4** fertilisers named in *The Tropical Agriculturist* and entered under no heading of their own in the trade ledgers read so far (`layer2_llm/ta/curated_ta_minted_concepts.tsv`, which also mints the ledger-attested fertilisers of the Ceylon Blue Books)
+- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **2,617** concepts across the four tiers
+- **Total Text-Mining Surface Forms (`commodity_gazetteer.tsv`):** **3,970** form-concept pairs over **3,802** distinct normalised strings (`prefLabel` + `altLabel` + Latin binomials + curated `text_form` and `source_plant` forms; **53** flagged `ambiguous_alone`). A hit is a retrieval candidate, not a classified shipment.
 
 ## Document-Attested Concepts by Subsumed Customs Catch-All
 | Catch-All Customs Heading | Document-Attested Concepts |

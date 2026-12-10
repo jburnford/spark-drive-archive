@@ -17,6 +17,7 @@
     <ontology/ghostAcresDomain/#resource> "food_grain" ;
     <ontology/groundingStatus/#resource> "local_concept_only" ;
     <ontology/harvestMode/#resource> "cultivated" ;
+    <ontology/hasNarrowerKind/#resource> <id/15/1523/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;

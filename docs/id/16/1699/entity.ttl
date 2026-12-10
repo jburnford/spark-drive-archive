@@ -7,6 +7,7 @@
 <id/16/1699/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Bugle Great"@en ;
     skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:2010 Bugles): CUST 4 has 'Bugle, Great' from 1809 to 1820 and 'Bugles' or 'Bugle of all sorts' from 1823 to 1841; the two headings never occur in the same year."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1699" ;
     skos:prefLabel "Bugle Great"@en ;
@@ -19,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "industrial_manufactured" ;
     <ontology/lastAttested/#resource> "1800"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/20/2010/#concept> ;
     <ontology/observationCount/#resource> "6"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
     <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" ;

@@ -16,6 +16,7 @@
     <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
     <ontology/groundingStatus/#resource> "local_concept_only" ;
     <ontology/harvestMode/#resource> "wild_hunted_fished" ;
+    <ontology/hasNarrowerKind/#resource> <id/06/0660/#concept> ;
     <ontology/inferredPrimarySource/#resource> <ontology/series_csp_canadian_exports_blankseries/#resource> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_wild_hunted" ;

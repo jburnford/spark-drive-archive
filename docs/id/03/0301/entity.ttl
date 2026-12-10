@@ -7,6 +7,7 @@
 <id/03/0301/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Plate of Silver gilt or ungilt"@en ;
     skos:broader <id/grp/grp_metals_semi_finished/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:1208 Plate Silver): Both are silver plate. CUST 4 has 'Plate of Silver, gilt or ungilt' in every ledger year from 1809 to 1875 except 1842, and 'Plate of Silver' in 1842 and from 1870 to 1899; in 1870 and 1875, the years with both, they share none of their origin and destination cells."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0301" ;
     skos:prefLabel "Plate of Silver gilt or ungilt"@en ;
@@ -21,6 +22,7 @@
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "126"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "smelted_semi" ;
+    <ontology/sameCommodityAs/#resource> <id/12/1208/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_67_68_Metals" ;
     <ontology/substanceHead/#resource> "Plate of Silver gilt or ungilt" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

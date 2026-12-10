@@ -7,6 +7,7 @@
 <id/10/1044/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Pictures Oil Paintings"@en ;
     skos:broader <id/grp/grp_glass_ceramics_paper_woodware/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0459 Pictures): CUST 4 has 'Pictures' from 1809 to 1860 (by size) and 'Pictures, Oil Paintings' from 1862 to 1870; the two never occur in the same year."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1044" ;
     skos:prefLabel "Pictures Oil Paintings"@en ;
@@ -19,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "industrial_manufactured" ;
     <ontology/lastAttested/#resource> "1866"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/04/0459/#concept> ;
     <ontology/observationCount/#resource> "23"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
     <ontology/sitcCode/#resource> "SITC4_64_66_89_Paper_Glass_Misc_Manufactures" ;

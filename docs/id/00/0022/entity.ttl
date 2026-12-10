@@ -10,6 +10,7 @@
     skos:broader <id/grp/grp_animal_fats_tallow/#concept> ;
     skos:closeMatch <http://vocab.getty.edu/aat/300182830> ;
     skos:definition "the most important animal fat or commerce, obtained chiefly from oxen and sheep. Our home production is estimated at 120,000 tons a-year, besides which, we import large quantities from abroad. Our foreign imports, in 1856, exceeded 60,000 tons. In former years it was larger. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 383]"@en ;
+    skos:editorialNote "Curated link (narrower kind of htc:0030 Tallow and Stearine): CUST 4 has 'Tallow' from 1809 to 1890 and 'Stearine' from 1855 to 1870; from 1875 it has 'Tallow and Stearine'. 'Tallow' still occurs in 1887 and 1890, but shares no origin and destination cell with the joint heading."@en ;
     skos:exactMatch <http://www.wikidata.org/entity/Q863266> ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0022" ;
@@ -27,6 +28,7 @@
     <ontology/landBasis/#resource> "terrestrial_pasture" ;
     <ontology/lastAttested/#resource> "1898"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/00/0030/#concept> ;
     <ontology/observationCount/#resource> "745"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_41_Animal_Oils_and_Fats" ;

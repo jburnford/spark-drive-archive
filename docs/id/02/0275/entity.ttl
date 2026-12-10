@@ -10,7 +10,7 @@
     skos:broader <id/grp/grp_vegetable_tannins/#concept> ;
     skos:closeMatch <http://vocab.getty.edu/aat/300013357> ;
     skos:definition "absurdly called Terra Japonica, is an extract made from the wood of the tree _mimosa catechu_, which grows in Bombay, Bengal, and other parts of India. It is prepared by boiling the chips of the interior of the trunk in water, evaporating the solution to the consistence of syrup over the fire, and then exposing it in the sun to harden. It occurs in flat rough cakes, and under two forms. The first, or the Bombay, is of uniform texture, of a dark red colour, and of specific gravity 1·39. The second is more friable and less solid. It has a chocolate colour, and is marked inside with red streaks. Its specific gravity is 1·28. According to Sir H. Davy, these two species are composed as follows:-- [Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (Project Gutenberg #44562)]"@en ;
-    skos:editorialNote "Curated fields — definition use: Auto-match had picked an export-statistics sentence; Ure's CATECHU entry defines cutch."@en ;
+    skos:editorialNote "Curated fields — definition use: Auto-match had picked an export-statistics sentence; Ure's CATECHU entry defines cutch."@en, "Curated link (narrower kind of htc:0206 Cutch and Gambier): CUST 4 has 'Cutch' or 'Terra Japonica' from 1812 to 1880 and 'Gambier' from 1862 to 1880; from 1882 to 1899 it has 'Cutch and Gambier' instead, never in the same year as either."@en ;
     skos:exactMatch <http://www.wikidata.org/entity/Q2046743> ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0275" ;
@@ -28,6 +28,7 @@
     <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1918"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/02/0206/#concept> ;
     <ontology/observationCount/#resource> "140"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" ;

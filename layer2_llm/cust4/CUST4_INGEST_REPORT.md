@@ -312,6 +312,7 @@ The last column tests this layer's figure against the ledger's own sums on that 
 - `heading_not_read`: 11,503
 - `ledger_page_not_read`: 142,837
 - `line_entered_twice`: 16
+- `origin_is_abstract_or_total`: 3,507
 - `qty_british_plus_foreign_ne_total`: 192
 - `quantity_corrected_to_total`: 8
 - `real_value_not_lsd`: 629

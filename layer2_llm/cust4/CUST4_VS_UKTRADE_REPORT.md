@@ -8,9 +8,9 @@ Ledger years compared: 1870, 1875, 1880, 1882, 1885, 1887, 1890, 1895, 1899. The
 
 | | Ledger lines |
 |---|---|
-| Entries with a concept, 1870–1899 | 63,616 |
+| Entries with a concept, 1870–1899 | 60,587 |
 | of them, from an origin the print names that year (by itself or within a whole) | 55,223 |
-| with at least one printed reading | 15,126 (23.8% of all, 27.4% of those from a named origin) |
+| with at least one printed reading | 15,126 (25.0% of all, 27.4% of those from a named origin) |
 | – compared line for line | 12,486 |
 | – compared as parts of an origin the print gives whole | 2,640 |
 | Before the label repair and the crosswalks | 8,765 (of 52,673 with a unique year, origin and concept; 7,295 quantities and 8,754 values) |

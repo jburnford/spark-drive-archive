@@ -8,6 +8,7 @@
     rdfs:label "Tow"@en ;
     skos:broader <id/grp/grp_bast_plant_fibres/#concept> ;
     skos:definition "the waste fibres or refuse after carding flax and bemp which is made into bags, sheeting, and yarn, and used for various other purposes; some kinds are called codilia; wo imported, in 1856, about 11,000 tons; to draw a vessel along by means of a rope. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 398]"@en ;
+    skos:editorialNote "Curated link (narrower kind of htc:0575 Flax and Tow): CUST 4 has 'Tow' from 1809 to 1823 and 'Flax, and Tow or Codilla of Hemp and Flax' from 1824 to 1850 (later split by fibre); the two never occur in the same year."@en ;
     skos:exactMatch <http://www.wikidata.org/entity/Q1143410> ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1156" ;
@@ -24,6 +25,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1898"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/05/0575/#concept> ;
     <ontology/observationCount/#resource> "19"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;

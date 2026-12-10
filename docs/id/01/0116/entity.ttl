@@ -8,6 +8,7 @@
     rdfs:label "Flax Seeds"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300400469>, <http://www.wikidata.org/entity/Q40763>, <http://zbw.eu/stw/descriptor/14079-5> ;
     skos:broader <id/sub/sub_oilseeds_wd_q40763/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0075 Flaxseed and Linseed): CUST 4 enters 'Flax or Linseed' in every ledger year except 1855 to 1870; in exactly those years it divides the seed into 'Seeds, Flax' and 'Linseed'. Flaxseed and linseed are the seed of one plant."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0116" ;
     skos:prefLabel "Flax Seeds"@en ;
@@ -22,6 +23,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1898"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/00/0075/#concept> ;
     <ontology/observationCount/#resource> "271"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
     <ontology/sitcCode/#resource> "SITC4_22_Oil_Seeds_and_Oleaginous_Fruits" ;

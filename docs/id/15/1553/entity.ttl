@@ -10,6 +10,7 @@
     skos:broader <id/sub/sub_fruits_nut_wd_q1093742/#concept> ;
     skos:closeMatch <http://vocab.getty.edu/aat/300266423> ;
     skos:definition "(GER. *Limonen*. DU. *Limoenen*. - DA. *Limoner*. - SW. *Lemoner*. FR. *Lemons*, *Citrons*. IT. *Limoni*. SP. *Limones*. PORT. *Limões*. RUS. *Limoni*. POL. *Limoni*. LAT. *Citrea mala*,) the fruit of the lemon-tree, growing in great abundance in Spain and Portugal, whence we import them, packed in chests and boxes. The ports of Lisbon and Malaga are the principal shipping places of lemons; the shipping of fruit from these places commences about the middle of September, and continues until the February following, after which time the article becomes scarce and dear. The lemon-tree is a native of Media and Assyria, and thrives extremely well in warm climates. Besides the two countries already mentioned, this tree is cultivated in Italy, Provence, Languedoc, and other parts of the south of France. The varieties of the lemon are numerous. [Thomas Mortimer (rev. Dickinson), A General Commercial Dictionary (1823), scan p. 572]"@en ;
+    skos:editorialNote "Curated link (narrower kind of htc:0385 Lemons and Oranges): CUST 4 has 'Lemons and Oranges' from 1809 to 1890 and separate 'Oranges' and 'Lemons' in 1895 and 1899; the joint and separate headings never occur in the same year."@en ;
     skos:exactMatch <http://www.wikidata.org/entity/Q1093742> ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1553" ;
@@ -26,6 +27,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1896"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/03/0385/#concept> ;
     <ontology/observationCount/#resource> "9"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_05_Vegetables_and_Fruit" ;

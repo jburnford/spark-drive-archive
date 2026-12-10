@@ -8,7 +8,7 @@
     rdfs:label "Skins Undressed Mink"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_3609>, <http://vocab.getty.edu/aat/300011844>, <http://www.wikidata.org/entity/Q3291230>, <http://zbw.eu/stw/descriptor/14127-6> ;
     skos:broader <id/sub/sub_raw_hides__wd_q3291230/#concept> ;
-    skos:editorialNote "Curated fields — definition drop: Tanners' definition of small-animal skins (sheep, goats, dogs) attached to bear/wolf/otter/mink fur pelts. | bridge_1866 set_relation: Species-specific or qualified heading is narrower than the 1866 concept (consistent with sibling headings)."@en ;
+    skos:editorialNote "Curated fields — definition drop: Tanners' definition of small-animal skins (sheep, goats, dogs) attached to bear/wolf/otter/mink fur pelts. | bridge_1866 set_relation: Species-specific or qualified heading is narrower than the 1866 concept (consistent with sibling headings)."@en, "Curated link (narrower kind of htc:0406 Mink Furs): CUST 4 writes 'Skins, undrest, Mink' in 1809 to 1812 and 1842 to 1860, and 'Furs, Mink' (a few 'dressed') in 1820 to 1850. They occur together in 1830 and 1845 to 1850 and share 4 origin and destination cells."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0660" ;
     skos:prefLabel "Skins Undressed Mink"@en ;
@@ -23,6 +23,7 @@
     <ontology/landBasis/#resource> "terrestrial_wild_hunted" ;
     <ontology/lastAttested/#resource> "1859"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/04/0406/#concept> ;
     <ontology/observationCount/#resource> "51"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
     <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" ;
