@@ -9,7 +9,7 @@
     "curated_doc_tier_decisions.tsv": 299,
     "curated_end_use_link_decisions.tsv": 120,
     "curated_field_fixes.tsv": 172,
-    "curated_gazetteer_forms.tsv": 314,
+    "curated_gazetteer_forms.tsv": 315,
     "curated_overrides.tsv": 290,
     "curated_place_links.tsv": 5,
     "curated_scoped_readings.tsv": 3,
@@ -46,7 +46,7 @@
     "curated_urquhart_chapter_starts.tsv": 58,
     "curated_archive_abbreviations.tsv": 6,
     "curated_archive_collections.tsv": 17,
-    "curated_archive_goods_crosswalk.tsv": 892,
+    "curated_archive_goods_crosswalk.tsv": 893,
     "curated_archive_place_crosswalk.tsv": 265,
     "curated_archive_qualifiers.tsv": 9,
     "curated_cust4_port_fixes.tsv": 6,
@@ -115,12 +115,12 @@
       "bytes": 4461126
     },
     "human_trade/layer1_human/grounding/commodity_gazetteer.jsonl": {
-      "sha256": "0db4840bd8fc4ff19fc1483f09fd934055acb08a1e35bebf417b058246911993",
-      "bytes": 1964550
+      "sha256": "d6bcbed1473d73b2f5b513441e967974fbd72216ae49848b76043b299f225ccd",
+      "bytes": 1964551
     },
     "human_trade/layer1_human/grounding/commodity_gazetteer.tsv": {
-      "sha256": "eac33225777ea1d53eb3decd19cb4d2df94c6bfb61cc12a9fd9f2f9773bf13c9",
-      "bytes": 848448
+      "sha256": "e40b3e18324e668f49323ef598bcc6003a7f5dafc776f2194f9f8890d02affb9",
+      "bytes": 848449
     },
     "human_trade/layer1_human/grounding/commodity_rejections.tsv": {
       "sha256": "d2bf1ead2cdd76a6dc720fd891ba0c54c2c0d589fb6f6846a678d650d810faf6",
@@ -143,8 +143,8 @@
       "bytes": 26601
     },
     "human_trade/layer1_human/grounding/curated_gazetteer_forms.tsv": {
-      "sha256": "96f058379e59ffb8be0f09fe8db0760d76977fea5afc0024d2b573a65f541325",
-      "bytes": 85503
+      "sha256": "fca0b67e55ed0b78246491a828c37cbab322c2e2cb5c303825f3e6836ae3abb9",
+      "bytes": 85798
     },
     "human_trade/layer1_human/grounding/curated_overrides.tsv": {
       "sha256": "78594de7195f47a432875c4b96e8f9ae128bfd025e2ee7df763e3bfbcf6315aa",
@@ -199,7 +199,7 @@
       "bytes": 343999
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "8ae3b99488b65c875e27e180c0ab549e169ad31242cd4cd10c96c130638dce0e",
+      "sha256": "110ffb1869a8142d6f2e3c73aee093e53d1bb970c2106241e50daef541c572ce",
       "bytes": 4379288
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
@@ -243,7 +243,7 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "8ae3b99488b65c875e27e180c0ab549e169ad31242cd4cd10c96c130638dce0e",
+      "sha256": "110ffb1869a8142d6f2e3c73aee093e53d1bb970c2106241e50daef541c572ce",
       "bytes": 4379288
     },
     "docs/data/open-empire.ttl.gz": {
@@ -447,7 +447,7 @@
       "bytes": 5348
     },
     "layer2_llm/archive/ARCHIVE_INGEST_REPORT.md": {
-      "sha256": "06c984f19c9dc4adf22849ea4ef6284d7238f95babbc8337c0d179e3b44a3aca",
+      "sha256": "cc20b805ad53b55fb52575d213a51be5b837256de011cbf3af835e5419efdf43",
       "bytes": 2792
     },
     "layer2_llm/archive/README.md": {
@@ -455,28 +455,28 @@
       "bytes": 4717
     },
     "layer2_llm/archive/archive_commodity_places.tsv": {
-      "sha256": "8c0680c9aa759f56cf49f033141c0301f5509001ae72befd86d7eb5c1b061a63",
-      "bytes": 3449468
+      "sha256": "70b96f63b226a4630f58448d5b7799135166b35bf0661c4bc6d303d821eed1da",
+      "bytes": 3463797
     },
     "layer2_llm/archive/archive_commodity_years.tsv": {
-      "sha256": "5360228d5bcb8629bc4fd8207c1c5dfb94f9c9feb56abb28764c1c42533b1fcf",
-      "bytes": 1763435
+      "sha256": "a510b4932132efe845e89c1e2200ad6b9118261341a17dc234958a2ce55320d4",
+      "bytes": 1763061
     },
     "layer2_llm/archive/archive_place_review_queue.tsv": {
-      "sha256": "34d67679d1b022b96f972e9c206572dd9517cb1b21afbf4a0f44c01946ff8d75",
-      "bytes": 52121
+      "sha256": "da2091f3fde8a99fa1be774774f09ccb3c993c5ede0f3aec95b13b1b1b721364",
+      "bytes": 51865
     },
     "layer2_llm/archive/archive_places.tsv": {
-      "sha256": "205fcfd12c6faab5ce799529feeb0dea08a7d5287f1a08bcefa90a8607d695e6",
-      "bytes": 96016
+      "sha256": "5691c949a2ec3683b976255020260dd22ef2940858be99c5c4712693c57340fb",
+      "bytes": 96908
     },
     "layer2_llm/archive/archive_review_queue.tsv": {
       "sha256": "25b809f50233a5456f14b198d0f5992c13f735f0613b610f3cdb0946ad85db05",
       "bytes": 292959
     },
     "layer2_llm/archive/archive_terms.tsv": {
-      "sha256": "04bbdca615841c953724307d5cb5075b3f7bf31caf5944f1c83d16897f03416f",
-      "bytes": 231807
+      "sha256": "434913363771481d977c7dc924990d14cf0c6205d452d2699e551cda4eb0288c",
+      "bytes": 231801
     },
     "layer2_llm/archive/curated_archive_abbreviations.tsv": {
       "sha256": "3518f432a44ad029b192ab1166bd7f8c6f780fd9ec1ceae9d5ef2ced1e2db560",
@@ -487,8 +487,8 @@
       "bytes": 2401
     },
     "layer2_llm/archive/curated_archive_goods_crosswalk.tsv": {
-      "sha256": "ba3ab6496ee5ac6ad8895d03517e02dacda177f63f86d837a3b0b35468c42d24",
-      "bytes": 118300
+      "sha256": "cc216b1edd93018bb7f3d44f1eb8bda9c0fc3f65958f1ae0dc57d0e63a3311e3",
+      "bytes": 118578
     },
     "layer2_llm/archive/curated_archive_place_crosswalk.tsv": {
       "sha256": "89b8ef6d9674107c233b2bca8f730ba0e7b36f1a066a0e4440209d22922eb992",
@@ -739,8 +739,8 @@
       "bytes": 368724
     },
     "docs/data/archive-pages.json": {
-      "sha256": "00bc579136074317bc9df811d6db89db78244deca07a7d1d9d2cad2598de3368",
-      "bytes": 742258
+      "sha256": "5343d047cfbd00ade9692e8d9d10321f189318497c83f295e1c80f7c68dfae35",
+      "bytes": 744925
     },
     "docs/data/cust4-map.json": {
       "sha256": "161a619b6d5cae04e2671720bd5d811a865354ce0c9d997679c8c60f2d3a2046",
