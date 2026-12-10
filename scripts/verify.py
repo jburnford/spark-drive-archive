@@ -148,7 +148,8 @@ def main():
     if (arch / "archive_commodity_years.tsv").exists():
         import csv
         ids = {l.split("\t")[0] for l in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")}
-        ids |= {json.loads(l)["concept_id"] for l in open(GROUND / "document_attested_concepts.jsonl", encoding="utf-8") if l.strip()}
+        for tier in ("document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl", "journal_attested_concepts.jsonl"):
+            ids |= {json.loads(l)["concept_id"] for l in open(GROUND / tier, encoding="utf-8") if l.strip()}
         with open(arch / "archive_commodity_years.tsv", encoding="utf-8", newline="") as fh:
             arows = list(csv.DictReader(fh, delimiter="\t"))
         check(f"archive layer: every row is marked llm_extracted and names a concept of the vocabulary ({len(arows):,})",
