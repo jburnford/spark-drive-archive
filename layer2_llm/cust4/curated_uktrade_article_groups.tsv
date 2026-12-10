@@ -1,0 +1,528 @@
+article_key	article_example	group	keep_under	basis	reason
+wrought or manufactured	Wrought or manufactured	Metal, Unenumerated	iron and steel | iron | iron manufactures | steel	curated	The ledger heading 'Metal, Unenumerated, wrought or manufactured'. Left alone under Iron and Steel, where the Annual Statement has its own 'wrought or manufactured' block that the ledger words otherwise (Manufactures of Iron or Steel).
+1st class				curated	Kept out: A duty class of sugar (1870); printed under several stale headings and in two units, so the article alone does not say which commodity it is.
+2nd class				curated	Kept out: As 1st class.
+3rd class				curated	Kept out: As 1st class.
+4th class				curated	Kept out: As 1st class.
+tow				curated	Kept out: Flax and hemp both have a tow line; the article alone does not say which.
+skins				curated	Kept out: A heading fragment, not the fur line the ledger wording suggests.
+feathers and down				curated	Kept out: A group heading; the ledger line with these words is one sort (for beds).
+cocoa nuts				curated	Kept out: The fruit (counted in number), not cocoa-nut oil.
+cocoanuts				curated	Kept out: The fruit (counted in number), not cocoa-nut oil.
+of coir				curated	Kept out: Probably manufactures of coir, not the fibre.
+artificial				curated	Kept out: Printed under cheese and butter (imitation), not artificial flowers.
+manufacture thereof				curated	Kept out: The tail of a broken heading.
+old fit only for re manufacture				curated	Kept out: Copper, iron and other metals each have this line; the article alone does not say which.
+old fit only to be re manufactured				curated	Kept out: Copper, iron and other metals each have this line; the article alone does not say which.
+in plates and sheets				curated	Kept out: Several metals have this line.
+teeth elephants c				curated	Kept out: The ledger has two ivory headings this could be.
+unenumerated				curated	Kept out: Generic.
+other sorts				curated	Kept out: Generic.
+manufactures of				curated	Kept out: Generic.
+ore of				curated	Kept out: Generic.
+raw				curated	Kept out: Generic.
+yarn				curated	Kept out: Generic.
+manufactured				curated	Kept out: Generic.
+unmanufactured				curated	Kept out: Generic.
+dressed				curated	Kept out: Generic.
+undressed				curated	Kept out: Generic.
+refined				curated	Kept out: Generic.
+unrefined				curated	Kept out: Generic.
+fresh				curated	Kept out: Generic.
+salted				curated	Kept out: Generic.
+wet				curated	Kept out: Generic.
+dry				curated	Kept out: Generic.
+goods not being either in part or wholly manufactured unenumerated	Goods, not being either in part or wholly manufactured, unenumerated	Goods		curated	Names its own group; printed last in the volume, so the parser leaves it under Zinc or Woollen Yarn.
+goods being either in part or wholly manufactured unenumerated	Goods, being either in part or wholly manufactured, unenumerated	Goods		curated	Names its own group; printed last in the volume, so the parser leaves it under Zinc or Woollen Yarn.
+knubs or husks of silk and waste	Knubs or Husks of Silk and Waste	Silk		curated	Names its own group (Silk).
+teeth elephants sea cow sea horse or sea morse	Teeth, Elephants', Sea Cow, Sea Horse or Sea Morse	Teeth		curated	Names its own group; the print files it under Ivory, the ledger under Teeth.
+bones for manure whether burnt or not	Bones for Manure (whether burnt or not)	Bones		curated	Names its own group; the print files it under Manures, the ledger under Bones.
+unenumerated old fit only to be re manufactured	Unenumerated, Old, fit only to be re-manufactured	Metal		curated	'Unenumerated ... old' is the Metal block only (Copper's old metal is printed without 'unenumerated', Iron's as 'old broken').
+linen and cotton rags	Linen and Cotton Rags	Rags and other materials for making paper	paper making materials	curated	Rags are the paper-making materials block, whatever heading is carried onto them; left alone under the later heading Paper-making Materials, which has its own ledger heading.
+acetic	Acetic	Ether		ledger_group	Under this group it is the ledger heading 'Ether, Acetic'; under no other group is it a ledger heading.
+almonds bitter	Almonds, Bitter	Almonds		ledger_group	Under this group it is the ledger heading 'Almonds, Bitter'; under no other group is it a ledger heading.
+alpaca llama and vicuna	Alpaca, Llama, and Vicuna	Wool		ledger_group	Under this group it is the ledger heading 'Wool, Alpaca, Vicuna and Llama'; under no other group is it a ledger heading.
+alpaca vicu a and llama	Alpaca, Vicuña, and Llama	Wool		ledger_group	Under this group it is the ledger heading 'Wool, Alpaca, Vicuña and Llama'; under no other group is it a ledger heading.
+alpaca vicuna and llama	Alpaca, Vicuna, and Llama	Wool		ledger_group	Under this group it is the ledger heading 'Wool, Alpaca, Vicuna and Llama'; under no other group is it a ledger heading.
+and vegetables preserved in salt	and Vegetables preserved in Salt	Pickles		ledger_group	Under this group it is the ledger heading 'Pickles and Vegetables preserved in Salt'; under no other group is it a ledger heading.
+aniline	Aniline	Dye Stuffs		ledger_group	Under this group it is the ledger heading 'Dye Stuffs, Aniline'; under no other group is it a ledger heading.
+animal	Animal	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Animal'; under no other group is it a ledger heading.
+animi	Animi	Gum		ledger_group	Under this group it is the ledger heading 'Gum, Animi'; under no other group is it a ledger heading.
+apples dried	Apples, Dried	Apples		ledger_group	Under this group it is the ledger heading 'Apples, Dried'; under no other group is it a ledger heading.
+applicable to manufacturing purposes	Applicable to Manufacturing Purposes	Bones		ledger_group	Under this group it is the ledger heading 'Bones, applicable to Manufacturing purposes'; under no other group is it a ledger heading.
+arabic	Arabic	Gum		ledger_group	Under this group it is the ledger heading 'Gum, Arabic'; under no other group is it a ledger heading.
+art works or other than pictures	Art, Works or, other than PICTURES	Art		ledger_group	Under this group it is the ledger heading 'Art, Works of, other than Pictures'; under no other group is it a ledger heading.
+articles manufactured of skins and furs	Articles manufactured of Skins and Furs	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Articles manufactured of Skins or Furs'; under no other group is it a ledger heading.
+bacon	Bacon	Bacon		ledger_group	Under this group it is the ledger heading 'Bacon'; under no other group is it a ledger heading.
+bar angle bolt and rod	Bar, angle, bolt, and rod	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Bar, Angle, Bolt, and Rod'; under no other group is it a ledger heading.
+bark	Bark	Dye-stuffs, and Substances for Tanning or Dyeing	drugs	ledger_group	Under this group it is the ledger heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Bark'; under no other group is it a ledger heading.
+barley	Barley	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Barley'; under no other group is it a ledger heading.
+barley meal	Barley Meal	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Barley Meal'; under no other group is it a ledger heading.
+bars	Bars	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Bar'; under no other group is it a ledger heading.
+bean meal	Bean meal	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Bean Meal'; under no other group is it a ledger heading.
+beans kidney or french	Beans, Kidney or French	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Beans, Kidney or French'; under no other group is it a ledger heading.
+beans not kidney or french	Beans (not Kidney or French)	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Beans (not Kidney or French)'; under no other group is it a ledger heading.
+bear	Bear	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Bear'; under no other group is it a ledger heading.
+beaver	Beaver	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Beaver'; under no other group is it a ledger heading.
+beef fresh	Beef, Fresh	Beef		ledger_group	Under this group it is the ledger heading 'Beef, Fresh'; under no other group is it a ledger heading.
+beef salted	Beef, Salted	Beef		ledger_group	Under this group it is the ledger heading 'Beef, Salted'; under no other group is it a ledger heading.
+bell	Bell	Metal		ledger_group	Under this group it is the ledger heading 'Metal, Bell'; under no other group is it a ledger heading.
+bones for manure	Bones for Manure	Bones		ledger_group	Under this group it is the ledger heading 'Bones, for Manure'; under no other group is it a ledger heading.
+books bound and unbound including maps and charts	BOOKS, Bound and Unbound, including Maps and Charts	Books		ledger_group	Under this group it is the ledger heading 'Books, bound and unbound, including Maps and Charts'; under no other group is it a ledger heading.
+books bound or unbound including maps and charts	BOOKS, Bound or Unbound. including MAPS and CHARTS	Books		ledger_group	Under this group it is the ledger heading 'Books, bound and unbound, including Maps and Charts'; under no other group is it a ledger heading.
+boots and shoes	Boots and Shoes	Leather Manufactures		ledger_group	Under this group it is the ledger heading 'Leather, Manufactures—Boots and Shoes'; under no other group is it a ledger heading.
+borax	Borax	Borax		ledger_group	Under this group it is the ledger heading 'Borax'; under no other group is it a ledger heading.
+bottles	Bottles	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Bottles'; under no other group is it a ledger heading.
+bottles of green or common glass	Bottles of Green or Common Glass	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Bottles, of Green or Common Glass'; under no other group is it a ledger heading.
+brandy	Brandy	Spirits		ledger_group	Under this group it is the ledger heading 'Spirits, Brandy'; under no other group is it a ledger heading.
+brimstone	BRIMSTONE	Brimstone		ledger_group	Under this group it is the ledger heading 'Brimstone'; under no other group is it a ledger heading.
+bristles	BRISTLES	Bristles		ledger_group	Under this group it is the ledger heading 'Bristles'; under no other group is it a ledger heading.
+broad stuffs silk and satin	Broad Stuffs : Silk and Satin	Silk Manufactures		ledger_group	Under this group it is the ledger heading 'Silk Manufactures, Broad Stuffs Silk and Satin'; under no other group is it a ledger heading.
+broad stuffs silk or satin	Broad Stuffs: Silk or Satin	Silk Manufactures		ledger_group	Under this group it is the ledger heading 'Silk Manufactures, Broad Stuffs Silk and Satin'; under no other group is it a ledger heading.
+bromide	Bromide	Ethyl		ledger_group	Under this group it is the ledger heading 'Ethyl, Bromide of'; under no other group is it a ledger heading.
+buckwheat	Buckwheat	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Buckwheat'; under no other group is it a ledger heading.
+buckwheat meal	Buckwheat Meal	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Buckwheat Meal'; under no other group is it a ledger heading.
+buffalo	Buffalo	Horns		ledger_group	Under this group it is the ledger heading 'Horns, Buffalo'; under no other group is it a ledger heading.
+burgundy	Burgundy	Wine, in Bottles—Sparkling Red	wine	ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Sparkling Red—Burgundy'; under no other group is it a ledger heading.
+butyric	Butyric	Ether		ledger_group	Under this group it is the ledger heading 'Ether, Butyric'; under no other group is it a ledger heading.
+calves	Calves	Animals		ledger_group	Under this group it is the ledger heading 'Animals, Calves'; under no other group is it a ledger heading.
+camphor unrefined	CAMPHOR, Unrefined	Camphor		ledger_group	Under this group it is the ledger heading 'Camphor, Unrefined'; under no other group is it a ledger heading.
+canary	Canary	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Canary'; under no other group is it a ledger heading.
+candles of all sorts	CANDLES, of all Sorts	Candles		ledger_group	Under this group it is the ledger heading 'Candles, of all sorts'; under no other group is it a ledger heading.
+cane and other sorts	Cane, and other sorts	Sugar—Unrefined		ledger_group	Under this group it is the ledger heading 'Sugar, Unrefined, Cane, and other sorts'; under no other group is it a ledger heading.
+carpets and rugs	Carpets and Rugs	Woollen Manufactures		ledger_group	Under this group it is the ledger heading 'Woollen Manufactures, Of Wool (other than Goats')—Carpets and Rugs'; under no other group is it a ledger heading.
+cassia lignea	Cassia Lignea	Cassia		ledger_group	Under this group it is the ledger heading 'Cassia, Lignea'; under no other group is it a ledger heading.
+cast	CAST	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Cast'; under no other group is it a ledger heading.
+castor	Castor	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Castor'; under no other group is it a ledger heading.
+cavendish or negrohead	Cavendish or Negrohead	Tobacco—Manufactured		ledger_group	Under this group it is the ledger heading 'Tobacco, Manufactured, Cavendish or Negrohead'; under no other group is it a ledger heading.
+chemical essential or perfumed	Chemical, Essential or Perfumed	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Chemical, Essential, or Perfumed'; under no other group is it a ledger heading.
+chemical manufactures and products	CHEMICAL MANUFACTURES and PRODUCTS	Chemical Manufactures and Products, unenumerated		ledger_group	Under this group it is the ledger heading 'Chemical Manufactures and Products, unenumerated'; under no other group is it a ledger heading.
+chicory and coffee mixed	CHICORY AND COFFEE, mixed	Coffee		ledger_group	Under this group it is the ledger heading 'Coffee, and Chicory, mixed'; under no other group is it a ledger heading.
+chloride	Chloride	Ethyl		ledger_group	Under this group it is the ledger heading 'Ethyl, Chloride of'; under no other group is it a ledger heading.
+chromate of	Chromate of	Iron		ledger_group	Under this group it is the ledger heading 'Iron Chromate'; under no other group is it a ledger heading.
+cider and perry	CIDER and PERRY	Cider and Perry		ledger_group	Under this group it is the ledger heading 'Cider and Perry'; under no other group is it a ledger heading.
+cigars	Cigars	Tobacco, Manufactured		ledger_group	Under this group it is the ledger heading 'Tobacco, Manufactured, Cigars'; under no other group is it a ledger heading.
+cinnamon	Cinnamon	Spices		ledger_group	Under this group it is the ledger heading 'Spices, Cinnamon'; under no other group is it a ledger heading.
+clocks	CLOCKS	Clocks		ledger_group	Under this group it is the ledger heading 'Clocks'; under no other group is it a ledger heading.
+clocks and parts thereof	CLOCKS, and PARTS THEREOF	Clocks		ledger_group	Under this group it is the ledger heading 'Clocks, and parts thereof'; under no other group is it a ledger heading.
+clocks parts thereof	CLOCKS, parts thereof	Clocks		ledger_group	Under this group it is the ledger heading 'Clocks, and parts thereof'; under no other group is it a ledger heading.
+cloths	Cloths	Woollen Manufactures		ledger_group	Under this group it is the ledger heading 'Woollen Manufactures, of Wool (other than Goats')—Cloths'; under no other group is it a ledger heading.
+cloths and stuffs	Cloths and Stuffs	Woollen Manufactures		ledger_group	Under this group it is the ledger heading 'Woollen Manufactures, Cloths and Stuffs'; under no other group is it a ledger heading.
+clover	Clover	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Clover'; under no other group is it a ledger heading.
+clover and grass	Clover and Grass	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Clover and Grass'; under no other group is it a ledger heading.
+coco a	COCO A	Nuts		ledger_group	Under this group it is the ledger heading 'Nuts, Coco'; under no other group is it a ledger heading.
+cocoa nut	Cocoa-nut	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Cocoa Nut'; under no other group is it a ledger heading.
+cocoa or chocolate ground prepared or in any way manufactured	Cocoa or Chocolate, ground, prepared or in any way manufactured	Cocoa		ledger_group	Under this group it is the ledger heading 'Cocoa, Or Chocolate, ground, prepared, or in any way manufactured'; under no other group is it a ledger heading.
+coffee and chicory mixed	COFFEE and CHICORY, mixed	Coffee		ledger_group	Under this group it is the ledger heading 'Coffee, and Chicory, mixed'; under no other group is it a ledger heading.
+coffee raw	COFFEE: „ Raw	Coffee		ledger_group	Under this group it is the ledger heading 'Coffee Raw'; under no other group is it a ledger heading.
+collodion	COLLODION	Collodion		ledger_group	Under this group it is the ledger heading 'Collodion'; under no other group is it a ledger heading.
+confectionery containing not more than 50 chocolate	CONFECTIONERY, containing not more than 50 % Chocolate	Confectionery		ledger_group	Under this group it is the ledger heading 'Confectionery - containing not more than 50% Chocolate'; under no other group is it a ledger heading.
+copal	Copal	Gum		ledger_group	Under this group it is the ledger heading 'Gum, Copal'; under no other group is it a ledger heading.
+copper ore of	Copper, Ore of	Copper		ledger_group	Under this group it is the ledger heading 'Copper, Ore of'; under no other group is it a ledger heading.
+cordage twine and cable yarn	CORDAGE, TWINE, and CABLE YARN	Cordage, Twine, and Cable Yarn		ledger_group	Under this group it is the ledger heading 'Cordage, Twine, and Cable Yarn'; under no other group is it a ledger heading.
+corks ready made	CORKS, ready-made	Corks		ledger_group	Under this group it is the ledger heading 'Corks, ready made'; under no other group is it a ledger heading.
+corn wheat	Corn, Wheat	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Wheat'; under no other group is it a ledger heading.
+cotton cake	Cotton Cake	Oil Seed Cake		ledger_group	Under this group it is the ledger heading 'Oil Seed Cake, Cotton Cake'; under no other group is it a ledger heading.
+cotton rags	Cotton Rags	Rags, &c., for making Paper		ledger_group	Under this group it is the ledger heading 'Rags, &c., for making Paper, Cotton'; under no other group is it a ledger heading.
+cotton seed cake	Cotton Seed Cake	Oil Seed Cake		ledger_group	Under this group it is the ledger heading 'Oil Seed Cake, Cotton Cake'; under no other group is it a ledger heading.
+cow ox bull or elk	Cow, Ox, Bull, or Elk	Hair		ledger_group	Under this group it is the ledger heading 'Hair, Cow, Ox, Bull, or Elk'; under no other group is it a ledger heading.
+cream of tartar	CREAM OF TARTAR	Cream Tartar		ledger_group	Under this group it is the ledger heading 'Cream of Tartar'; under no other group is it a ledger heading.
+crude in cakes	Crude, in cakes	Zinc		ledger_group	Under this group it is the ledger heading 'Zinc, Crude, in Cakes'; under no other group is it a ledger heading.
+cured or salted	Cured or Salted	Fish		ledger_group	Under this group it is the ledger heading 'Fish, Cured or Salted'; under no other group is it a ledger heading.
+cured or salted sardines	Cured or Salted, Sardines	Fish		ledger_group	Under this group it is the ledger heading 'Fish, Cured or Salted—Sardines'; under no other group is it a ledger heading.
+cured or salted unenumerated	Cured or salted, unenumerated	Fish		ledger_group	Under this group it is the ledger heading 'Fish, Cured or Salted—Unenumerated'; under no other group is it a ledger heading.
+cured sardines	Cured, Sardines	Fish, Cured or Salted		ledger_group	Under this group it is the ledger heading 'Fish, Cured or Salted—Sardines'; under no other group is it a ledger heading.
+currants	Currants	Currants		ledger_group	Under this group it is the ledger heading 'Currants'; under no other group is it a ledger heading.
+cutch	CUTCH	Cutch		ledger_group	Under this group it is the ledger heading 'Cutch'; under no other group is it a ledger heading.
+cutch and gambier	Cutch and Gambier	Dye-stuffs, and Substances for Tanning or Dyeing		ledger_group	Under this group it is the ledger heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Cutch and Gambier'; under no other group is it a ledger heading.
+dates	Dates	Dates		ledger_group	Under this group it is the ledger heading 'Dates'; under no other group is it a ledger heading.
+deer	Deer	Horns		ledger_group	Under this group it is the ledger heading 'Horns, Deer'; under no other group is it a ledger heading.
+drugs unenumerated	DRUGS, Unenumerated	Drugs		ledger_group	Under this group it is the ledger heading 'Drugs, unenumerated'; under no other group is it a ledger heading.
+dust	Dust	Cochineal		ledger_group	Under this group it is the ledger heading 'Cochineal, Dust'; under no other group is it a ledger heading.
+dye stuffs and substances used in tanning unenumerated	DYE STUFFS, and Substances used in Tanning, Unenumerated	Dye Stuffs		ledger_group	Under this group it is the ledger heading 'Dye Stuffs, and substances used in Tanning, unenumerated'; under no other group is it a ledger heading.
+dyes obtained from coal tar alizarine	Dyes obtained from Coal Tar, Alizarine	Dye-stuffs, and Substances for Tanning or Dyeing		ledger_group	Under this group it is the ledger heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Dyes obtained from Coal Tar: Alizarine'; under no other group is it a ledger heading.
+dyes obtained from coal tar aniline	Dyes obtained from Coal Tar, Aniline	Dye-stuffs, and Substances for Tanning or Dyeing		ledger_group	Under this group it is the ledger heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Dyes obtained from Coal Tar: Aniline'; under no other group is it a ledger heading.
+dyes obtained from coal tar other coal tar dyes	Dyes obtained from Coal Tar, other Coal Tar Dyes	Dye-stuffs, and Substances for Tanning or Dyeing		ledger_group	Under this group it is the ledger heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Dyes obtained from Coal Tar: Other Coal Tar Dyes'; under no other group is it a ledger heading.
+elephants sea cow and sea horse	Elephants', Sea Cow, and Sea Horse	Teeth		ledger_group	Under this group it is the ledger heading 'Teeth, Elephants', Sea Cow, and Sea Horse'; under no other group is it a ledger heading.
+emery stone	Emery Stone	Stones		ledger_group	Under this group it is the ledger heading 'Stones, Emery Stone'; under no other group is it a ledger heading.
+ermine	Ermine	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Ermine'; under no other group is it a ledger heading.
+esparto	Esparto	Rags		ledger_group	Under this group it is the ledger heading 'Rags, Esparto'; under no other group is it a ledger heading.
+ethyl iodide of	ETHYL, IODIDE OF	Ethyl		ledger_group	Under this group it is the ledger heading 'Ethyl, Iodide of'; under no other group is it a ledger heading.
+extract of bark or other vegetable substance to be used in tanning or dyeing	EXTRACT of BARK or other Vegetable Substance to be used in Tanning or Dyeing	Extracts		ledger_group	Under this group it is the ledger heading 'Extracts, Of Bark or other Vegetable Substances to be used in Tanning or Dyeing'; under no other group is it a ledger heading.
+extracts of other sorts unenumerated	EXTRACTS, of other Sorts, un- enumerated	Extracts		ledger_group	Under this group it is the ledger heading 'Extracts, of other sorts, unenumerated'; under no other group is it a ledger heading.
+fancy silk net or tricot	Fancy Silk Net or Tricot	Silk Manufactures of Europe		ledger_group	Under this group it is the ledger heading 'Silk Manufactures of Europe, Fancy Silk Net, or Tricot'; under no other group is it a ledger heading.
+figs	Figs	Figs and Fig Cake		ledger_group	Under this group it is the ledger heading 'Figs and Fig Cake'; under no other group is it a ledger heading.
+figs and fig cake	Figs and Fig Cake	Figs and Fig Cake		ledger_group	Under this group it is the ledger heading 'Figs and Fig Cake'; under no other group is it a ledger heading.
+firewood	Firewood	Wood and Timber		ledger_group	Under this group it is the ledger heading 'Wood and Timber, Firewood'; under no other group is it a ledger heading.
+fish cod liver	Fish: Cod Liver	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Fish Oil, Cod Liver'; under no other group is it a ledger heading.
+fish sperm or head matter	Fish, Sperm or Head-matter	Oil		ledger_group	Under this group it is the ledger heading 'Oil, Fish, Sperm or head matter'; under no other group is it a ledger heading.
+fish spermaceti or head matter	Fish ; Spermaceti, or Head Matter	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Fish Oil: Spermaceti or Head Matter'; under no other group is it a ledger heading.
+fish train or blubber	Fish, Train or Blubber	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Fish Oil, Train, or Blubber'; under no other group is it a ledger heading.
+flax and linseed	Flax and Linseed	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Flax or Linseed'; under no other group is it a ledger heading.
+flax dressed or undressed	FLAX, Dressed or Undressed	Flax		ledger_group	Under this group it is the ledger heading 'Flax, dressed or undressed'; under no other group is it a ledger heading.
+flax or linseed	Flax or Linseed	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Flax or Linseed'; under no other group is it a ledger heading.
+flint glass	Flint Glass	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Flint'; under no other group is it a ledger heading.
+flint glass cut coloured or ornamented	Flint Glass, Cut, Coloured, or Ornamented	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Flint, cut, coloured, or ornamented'; under no other group is it a ledger heading.
+flint glass plain including bottles	Flint Glass, Plain, including Bottles	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Flint, Plain, including Bottles'; under no other group is it a ledger heading.
+for agricultural purposes	For Agricultural purposes	Straw		ledger_group	Under this group it is the ledger heading 'Straw, For Agricultural purposes'; under no other group is it a ledger heading.
+for beds in beds or otherwise	For Beds, in Beds or otherwise	Feathers		ledger_group	Under this group it is the ledger heading 'Feathers, for Beds, in Beds or otherwise'; under no other group is it a ledger heading.
+for fancy purposes	For Fancy purposes	Woollen Yarn	wool	ledger_group	Under this group it is the ledger heading 'Woollen Yarn, for fancy purposes'; under no other group is it a ledger heading.
+for printing or writing	For Printing or Writing	Paper		ledger_group	Under this group it is the ledger heading 'Paper, Printing or Writing'; under no other group is it a ledger heading.
+for tanners and dyers use	For Tanners' and Dyers' Use	Bark		ledger_group	Under this group it is the ledger heading 'Bark, for Tanners' and Dyers' use'; under no other group is it a ledger heading.
+for tanners or dyers use unenumerated	For Tanners' or Dyers' Use, Unenumerated	Bark		ledger_group	Under this group it is the ledger heading 'Bark, For Tanners' and Dyers' use, unenumerated'; under no other group is it a ledger heading.
+for the manufacture of caffeine	For the Manufacture of Caffeine	Tea		ledger_group	Under this group it is the ledger heading 'Tea, for the Manufacture of Caffeine'; under no other group is it a ledger heading.
+for weaving	For Weaving	Woollen Yarn		ledger_group	Under this group it is the ledger heading 'Woollen Yarn, For Weaving'; under no other group is it a ledger heading.
+fox silver	Fox, Silver	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Fox, Silver'; under no other group is it a ledger heading.
+fresh not of british taking	Fresh (not of British taking)	Fish		ledger_group	Under this group it is the ledger heading 'Fish, Fresh not of British taking'; under no other group is it a ledger heading.
+fresh or slightly salted	Fresh or Slightly Salted	Beef		ledger_group	Under this group it is the ledger heading 'Beef, Fresh, or slightly Salted'; under no other group is it a ledger heading.
+fruit unenumerated preserved without sugar	FRUIT: ,, Unenumerated, Preserved without Sugar	Fruit		ledger_group	Under this group it is the ledger heading 'Fruit, Unenumerated, Preserved without sugar'; under no other group is it a ledger heading.
+fruits	Fruits	Fruits and Vegetables preserved in Sugar		ledger_group	Under this group it is the ledger heading 'Fruits and Vegetables preserved in Sugar'; under no other group is it a ledger heading.
+fruits and vegetables preserved in sugar	FRUITS AND VEGETABLES preserved in Sugar	Fruits and Vegetables preserved in Sugar		ledger_group	Under this group it is the ledger heading 'Fruits and Vegetables preserved in Sugar'; under no other group is it a ledger heading.
+furniture hardwoods and veneers mahogany	Furniture, Hardwoods and Veneers : Mahogany	Wood and Timber - Furniture Hardwoods and Veneers		ledger_group	Under this group it is the ledger heading 'Wood and Timber - Furniture Hardwoods and Veneers, Mahogany'; under no other group is it a ledger heading.
+furniture hardwoods and veneers unenumerated	Furniture, Hardwoods and Veneers : Unenumerated	Wood and Timber - Furniture Hardwoods and Veneers		ledger_group	Under this group it is the ledger heading 'Wood and Timber - Furniture Hardwoods and Veneers, Unenumerated'; under no other group is it a ledger heading.
+furs rabbit skins	Furs, Rabbit Skins	Skins and Furs		ledger_group	Under this group it is the ledger heading 'Skins and Furs, Furs—Rabbit Skins'; under no other group is it a ledger heading.
+furs seal skins	Furs, Seal Skins	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Seal'; under no other group is it a ledger heading.
+fustic	Fustic	Fustic		ledger_group	Under this group it is the ledger heading 'Fustic'; under no other group is it a ledger heading.
+galls	GALLS	Galls		ledger_group	Under this group it is the ledger heading 'Galls'; under no other group is it a ledger heading.
+gambier	GAMBIER	Gambier		ledger_group	Under this group it is the ledger heading 'Gambier'; under no other group is it a ledger heading.
+garancine	Garancine	Madder		ledger_group	Under this group it is the ledger heading 'Madder, Garancine'; under no other group is it a ledger heading.
+garden	Garden	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Garden'; under no other group is it a ledger heading.
+garden unenumerated	Garden, unenumerated	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Garden, unenumerated'; under no other group is it a ledger heading.
+gauze or crape	Gauze or Crape	Silk Manufactures of Europe		ledger_group	Under this group it is the ledger heading 'Silk Manufactures of Europe, Gauze or Crape'; under no other group is it a ledger heading.
+geldings	Geldings	Animals		ledger_group	Under this group it is the ledger heading 'Animals, Geldings'; under no other group is it a ledger heading.
+geneva	Geneva	Spirits		ledger_group	Under this group it is the ledger heading 'Spirits, Geneva'; under no other group is it a ledger heading.
+gloves	Gloves	Leather Manufactures		ledger_group	Under this group it is the ledger heading 'Leather, Manufactures—Gloves'; under no other group is it a ledger heading.
+glucose	Glucose	Sugar		ledger_group	Under this group it is the ledger heading 'Sugar, Glucose'; under no other group is it a ledger heading.
+glucose solid and liquid	Glucose (Solid and Liquid)	Sugar		ledger_group	Under this group it is the ledger heading 'Sugar, Glucose (Solid or Liquid)'; under no other group is it a ledger heading.
+glucose solid or liquid	Glucose, Solid or Liquid	Sugar		ledger_group	Under this group it is the ledger heading 'Sugar, Glucose (Solid or Liquid)'; under no other group is it a ledger heading.
+goats wool mohair	Goats' wool, Mohair	Wool—Goats' Wool or Hair		ledger_group	Under this group it is the ledger heading 'Wool, Goats' Wool or Hair—Mohair'; under no other group is it a ledger heading.
+goats wool or hair mohair	Goats' Wool or Hair, Mohair	Wool		ledger_group	Under this group it is the ledger heading 'Wool, Goats' Wool or Hair—Mohair'; under no other group is it a ledger heading.
+gold leaves of	GOLD, LEAVES OF	Gold		ledger_group	Under this group it is the ledger heading 'Gold, Leaves of'; under no other group is it a ledger heading.
+goods unenumerated manufactured	"GOODS, Unenumerated: 
+„ Manufactured"	Goods		ledger_group	Under this group it is the ledger heading 'Goods, Manufactured, unenumerated'; under no other group is it a ledger heading.
+goods unenumerated unmanufactured	GOODS, Unenumerated, Unmanufactured	Goods		ledger_group	Under this group it is the ledger heading 'Goods, Unmanufactured, unenumerated'; under no other group is it a ledger heading.
+granilla	Granilla	Cochineal		ledger_group	Under this group it is the ledger heading 'Cochineal, Granilla'; under no other group is it a ledger heading.
+grapes	Grapes	Grapes	fruit	ledger_group	Under this group it is the ledger heading 'Grapes'; under no other group is it a ledger heading.
+grapes raw	Grapes, Raw	Fruit		ledger_group	Under this group it is the ledger heading 'Fruit, Grapes, Raw'; under no other group is it a ledger heading.
+grass of all sorts	Grass, of all Sorts	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Grass, of all sorts'; under no other group is it a ledger heading.
+grease	GREASE	Grease		ledger_group	Under this group it is the ledger heading 'Grease'; under no other group is it a ledger heading.
+ground nuts	Ground Nuts	Nuts		ledger_group	Under this group it is the ledger heading 'Nuts, Ground Nuts'; under no other group is it a ledger heading.
+guano	Guano	Guano		ledger_group	Under this group it is the ledger heading 'Guano'; under no other group is it a ledger heading.
+gunpowder	GUNPOWDER	Gunpowder		ledger_group	Under this group it is the ledger heading 'Gunpowder'; under no other group is it a ledger heading.
+gutta percha	GUTTA PERCHA	Gutta Percha		ledger_group	Under this group it is the ledger heading 'Gutta Percha'; under no other group is it a ledger heading.
+gutta percha manufactures of	GUTTA PERCHA, Manufactures of	Gutta Percha		ledger_group	Under this group it is the ledger heading 'Gutta Percha, Manufactures of'; under no other group is it a ledger heading.
+hams	HAMS	Hams		ledger_group	Under this group it is the ledger heading 'Hams'; under no other group is it a ledger heading.
+hangings	Hangings	Paper		ledger_group	Under this group it is the ledger heading 'Paper, Hangings'; under no other group is it a ledger heading.
+harmoniums and seraphines	Harmoniums and Seraphines	Musical Instruments		ledger_group	Under this group it is the ledger heading 'Musical Instruments, Harmoniums and Seraphines'; under no other group is it a ledger heading.
+hay	HAY	Hay		ledger_group	Under this group it is the ledger heading 'Hay'; under no other group is it a ledger heading.
+hemp dressed or undressed	HEMP, Dressed or Undressed	Hemp		ledger_group	Under this group it is the ledger heading 'Hemp, dressed or undressed'; under no other group is it a ledger heading.
+hock	Hock	Wine, in Bottles—Sparkling White		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Sparkling White—Hock'; under no other group is it a ledger heading.
+hops	HOPS	Hops		ledger_group	Under this group it is the ledger heading 'Hops'; under no other group is it a ledger heading.
+horns tips and pieces of horn and hoofs	HORNS, tips and pieces of Horn and Hoofs	Horns		ledger_group	Under this group it is the ledger heading 'Horns, Tips, and pieces of Horn, and Hoofs'; under no other group is it a ledger heading.
+horns tips and pieces of horns and hoofs	HORNS, tips and pieces of Horns and Hoofs	Horns		ledger_group	Under this group it is the ledger heading 'Horns, Tips, and pieces of Horn, and Hoofs'; under no other group is it a ledger heading.
+hosiery	Hosiery	Woollen Manufactures	cotton manufactures	ledger_group	Under this group it is the ledger heading 'Woollen Manufactures, Hosiery'; under no other group is it a ledger heading.
+hosiery of all sorts	Hosiery, of all Sorts	Cotton Manufactures		ledger_group	Under this group it is the ledger heading 'Cotton Manufactures, Hosiery, of all sorts'; under no other group is it a ledger heading.
+house frames fittings and joiners work	House Frames, Fittings, and Joiners' Work	Wood		ledger_group	Under this group it is the ledger heading 'Wood, House Frames, Fittings, and Joiners' Work'; under no other group is it a ledger heading.
+house frames fittings joiners and cabinet work	House frames, fittings, joiners' and cabinet work	Wood		ledger_group	Under this group it is the ledger heading 'Wood, House Frames, Fittings, and Joiners' and Cabinet Work'; under no other group is it a ledger heading.
+husks and shells	Husks and Shells	Cocoa		ledger_group	Under this group it is the ledger heading 'Cocoa, Husks and Shells'; under no other group is it a ledger heading.
+imitation lard	Imitation Lard	Lard		ledger_group	Under this group it is the ledger heading 'Lard, Imitation'; under no other group is it a ledger heading.
+in any way dressed not leather	In any way Dressed, (not Leather)	Skins and Furs		ledger_group	Under this group it is the ledger heading 'Skins and Furs, Skins—In any way dressed (not leather)'; under no other group is it a ledger heading.
+in blocks ingots bars or slabs	In Blocks, Ingots, Bars, or Slabs	Tin		ledger_group	Under this group it is the ledger heading 'Tin, in Blocks, Ingots, Bars, or Slabs'; under no other group is it a ledger heading.
+in blocks ingots bars or slabs and regulus	In Blocks, Ingots, Bars, or Slabs, and Regulus	Tin		ledger_group	Under this group it is the ledger heading 'Tin, In Blocks, Ingots Bars Slabs and Regulus'; under no other group is it a ledger heading.
+in bottles still	in Bottles, Still	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles, Still'; under no other group is it a ledger heading.
+in casks	In Casks	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Casks'; under no other group is it a ledger heading.
+in lumps and loaves	In Lumps and Loaves	Sugar - Refined		ledger_group	Under this group it is the ledger heading 'Sugar, Refined, in Lumps and Loaves'; under no other group is it a ledger heading.
+in lumps or loaves	In Lumps or Loaves	Sugar - Refined		ledger_group	Under this group it is the ledger heading 'Sugar, Refined, in Lumps and Loaves'; under no other group is it a ledger heading.
+in the husk	In the Husk	Rice		ledger_group	Under this group it is the ledger heading 'Rice: in the Husk'; under no other group is it a ledger heading.
+iodide of	Iodide of	Ethyl		ledger_group	Under this group it is the ledger heading 'Ethyl, Iodide of'; under no other group is it a ledger heading.
+iron bar angle bolt and rod	Iron, Bar, angle, bolt, and rod	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Bar, Angle, Bolt, and Rod'; under no other group is it a ledger heading.
+iron ore	Iron Ore	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Ore of'; under no other group is it a ledger heading.
+iron ore of including chrome	Iron, Ore of (including Chrome)	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Ore (including Chrome)'; under no other group is it a ledger heading.
+iron ore of including chrome ore	Iron, Ore of (including Chrome Ore)	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Ore (including Chrome)'; under no other group is it a ledger heading.
+isinglass	ISINGLASS	Isinglass		ledger_group	Under this group it is the ledger heading 'Isinglass'; under no other group is it a ledger heading.
+juice	Juice	Liquorice		ledger_group	Under this group it is the ledger heading 'Liquorice Juice'; under no other group is it a ledger heading.
+jute yarn	Jute Yarn	Jute		ledger_group	Under this group it is the ledger heading 'Jute, Yarn'; under no other group is it a ledger heading.
+kid undressed	Kid, Undressed	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Kid, Undressed'; under no other group is it a ledger heading.
+kiln dried roasted or ground	Kiln Dried, Roasted, or Ground	Coffee		ledger_group	Under this group it is the ledger heading 'Coffee, Kiln-dried, Roasted, or Ground'; under no other group is it a ledger heading.
+kowrie	Kowrie	Gum		ledger_group	Under this group it is the ledger heading 'Gum, Kowrie'; under no other group is it a ledger heading.
+lac dye	Lac Dye	Gum		ledger_group	Under this group it is the ledger heading 'Gum, Lac, Lac Dye'; under no other group is it a ledger heading.
+lac seed shell stick and dye	Lac, Seed, Shell, Stick, and Dye	Gum		ledger_group	Under this group it is the ledger heading 'Gum, Lac, Seed, Shell, Stick, and Dye'; under no other group is it a ledger heading.
+lac seed shell stick or dye	Lac, Seed, Shell, Stick or Dye	Gum		ledger_group	Under this group it is the ledger heading 'Gum, Lac, Seed, Shell, Stick, and Dye'; under no other group is it a ledger heading.
+lace and articles thereof	LACE, and Articles thereof	Lace		ledger_group	Under this group it is the ledger heading 'Lace, and articles thereof'; under no other group is it a ledger heading.
+lamb undressed	Lamb, Undressed	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Lamb, Undressed'; under no other group is it a ledger heading.
+lambs	Lambs	Animals, living		ledger_group	Under this group it is the ledger heading 'Animals, living, Lambs'; under no other group is it a ledger heading.
+lathwood	Lathwood	Wood and Timber		ledger_group	Under this group it is the ledger heading 'Wood and Timber, Lathwood'; under no other group is it a ledger heading.
+lead ore of	Lead, Ore of	Lead		ledger_group	Under this group it is the ledger heading 'Lead, Ore of'; under no other group is it a ledger heading.
+lead white	LEAD, WHITE	Lead		ledger_group	Under this group it is the ledger heading 'Lead, White'; under no other group is it a ledger heading.
+leaf not gold	Leaf, not Gold	Metal		ledger_group	Under this group it is the ledger heading 'Metal, Leaf, not Gold'; under no other group is it a ledger heading.
+leaves of	Leaves of	Gold		ledger_group	Under this group it is the ledger heading 'Gold, Leaves of'; under no other group is it a ledger heading.
+linen rags	Linen Rags	Rags, &c., for making Paper		ledger_group	Under this group it is the ledger heading 'Rags, &c., for making Paper, Linen'; under no other group is it a ledger heading.
+linen yarn	LINEN YARN	Linen		ledger_group	Under this group it is the ledger heading 'Linen, Yarn'; under no other group is it a ledger heading.
+linseed cake	Linseed Cake	Oil Seed Cake		ledger_group	Under this group it is the ledger heading 'Oil Seed Cake, Linseed'; under no other group is it a ledger heading.
+liquorice	LIQUORICE	Liquorice		ledger_group	Under this group it is the ledger heading 'Liquorice'; under no other group is it a ledger heading.
+locust beans	LOCUST BEANS	Locust Beans		ledger_group	Under this group it is the ledger heading 'Locust Beans'; under no other group is it a ledger heading.
+lucifers of wood	LUCIFERS OF WOOD	Lucifers		ledger_group	Under this group it is the ledger heading 'Lucifers, of Wood'; under no other group is it a ledger heading.
+machine or imitation lace	Machine or Imitation Lace	Lace		ledger_group	Under this group it is the ledger heading 'Lace, Machine or Imitation'; under no other group is it a ledger heading.
+madder	MADDER	Madder		ledger_group	Under this group it is the ledger heading 'Madder'; under no other group is it a ledger heading.
+madder madder root garancine and munjeet	Madder, Madder Root, Garancine, and Munjeet	Dye-stuffs, and Substances for Tanning or Dyeing		ledger_group	Under this group it is the ledger heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Madder, Madder Root, Garancine, and Munjeet'; under no other group is it a ledger heading.
+maize meal or indian corn meal	Maize Meal or Indian Corn Meal	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Maize or Indian Corn Meal'; under no other group is it a ledger heading.
+maize or indian corn	Maize or Indian Corn	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Maize or Indian Corn'; under no other group is it a ledger heading.
+maize or indian corn meal	Maize or Indian Corn Meal	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Maize or Indian Corn Meal'; under no other group is it a ledger heading.
+malt	MALT	Malt		ledger_group	Under this group it is the ledger heading 'Malt'; under no other group is it a ledger heading.
+manganese ore	MANGANESE ORE	Manganese		ledger_group	Under this group it is the ledger heading 'Manganese, Ore of'; under no other group is it a ledger heading.
+manganese ore of	MANGANESE, Ore of	Manganese		ledger_group	Under this group it is the ledger heading 'Manganese, Ore of'; under no other group is it a ledger heading.
+manufactured cavendish or negrohead	Manufactured : Cavendish or Negrohead	Tobacco		ledger_group	Under this group it is the ledger heading 'Tobacco, Manufactured, Cavendish or Negrohead'; under no other group is it a ledger heading.
+manufactured cigars	Manufactured : Cigars	Tobacco		ledger_group	Under this group it is the ledger heading 'Tobacco, Manufactured, Cigars'; under no other group is it a ledger heading.
+manufactured snuff	Manufactured : Snuff	Tobacco		ledger_group	Under this group it is the ledger heading 'Tobacco, Manufactured, Snuff'; under no other group is it a ledger heading.
+manufactures broad stuffs silk and satin	Manufactures, Broad Stuffs, Silk and Satin	Silk		ledger_group	Under this group it is the ledger heading 'Silk Manufactures, Broad Stuffs Silk and Satin'; under no other group is it a ledger heading.
+manufactures broad stuffs silk or satin	Manufactures, Broad Stuffs, Silk or Satin	Silk		ledger_group	Under this group it is the ledger heading 'Silk Manufactures, Broad Stuffs Silk and Satin'; under no other group is it a ledger heading.
+manufactures broad stuffs velvet plain or figured	Manufactures, Broad Stuffs, Velvet, plain or figured	Silk Manufactures of Europe		ledger_group	Under this group it is the ledger heading 'Silk Manufactures of Europe, Broad Stuffs, Velvet, Plain or Figured'; under no other group is it a ledger heading.
+manufactures including manufactures of linen mixed with cotton	Manufactures, including manu- factures of linen mixed with cotton	Linen		ledger_group	Under this group it is the ledger heading 'Linen, Manufactures, including Manufactures of Linen mixed with Cotton'; under no other group is it a ledger heading.
+manufactures of hair not being of goats hair or wool	Manufactures of Hair, not being of Goats' Hair or Wool	Hair		ledger_group	Under this group it is the ledger heading 'Hair, Manufactures of, not being Goats' Wool'; under no other group is it a ledger heading.
+manufactures of including rugs	Manufactures of, including Rugs	Skins and Furs		ledger_group	Under this group it is the ledger heading 'Skins and Furs, Manufactures of Skins and Furs, including Rugs'; under no other group is it a ledger heading.
+manufactures of iron and steel unenumerated	Manufactures of Iron and Steel, Unenumerated	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Manufactures of Iron or Steel, unenumerated'; under no other group is it a ledger heading.
+manufactures of iron or steel unenumerated	Manufactures of Iron or Steel, unenumerated	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Manufactures of Iron or Steel, unenumerated'; under no other group is it a ledger heading.
+manufactures of not being goats hair or wool	Manufactures of, not being Goats' Hair or Wool	Hair		ledger_group	Under this group it is the ledger heading 'Hair, Manufactures of, not being Goats' Wool'; under no other group is it a ledger heading.
+manufactures of not being of goats hair or wool	Manufactures of, not being of Goats' Hair or     Wool	Hair		ledger_group	Under this group it is the ledger heading 'Hair, Manufactures of, not being Goats' Wool'; under no other group is it a ledger heading.
+manufactures of skins and furs including rugs	Manufactures of Skins and Furs, including Rugs	Skins and Furs		ledger_group	Under this group it is the ledger heading 'Skins and Furs, Manufactures of Skins and Furs, including Rugs'; under no other group is it a ledger heading.
+manufactures of skins and furs including skin rugs	Manufactures of Skins and Furs, including Skin Rugs	Skins and Furs		ledger_group	Under this group it is the ledger heading 'Skins and Furs, Manufactures of Skins and Furs, including Rugs'; under no other group is it a ledger heading.
+manufactures ribbons other kinds	Manufactures, Ribbons, other Kinds	Silk		ledger_group	Under this group it is the ledger heading 'Silk, Manufactures, Ribbons, Other kinds'; under no other group is it a ledger heading.
+marble in rough blocks or slabs	Marble, in Rough Blocks or Slabs	Stones		ledger_group	Under this group it is the ledger heading 'Stones, Marble: In rough blocks or slabs'; under no other group is it a ledger heading.
+mares	Mares	Animals		ledger_group	Under this group it is the ledger heading 'Animals, Mares'; under no other group is it a ledger heading.
+margarine	MARGARINE	Margarine		ledger_group	Under this group it is the ledger heading 'Margarine'; under no other group is it a ledger heading.
+marten	Marten	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Marten'; under no other group is it a ledger heading.
+matches	MATCHES	Matches		ledger_group	Under this group it is the ledger heading 'Matches'; under no other group is it a ledger heading.
+meal unenumerated	Meal, unenumerated	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Meal, unenumerated'; under no other group is it a ledger heading.
+metal unenumerated unwrought	Metal, Unenumerated, Un- wrought	Metal		ledger_group	Under this group it is the ledger heading 'Metal, Unenumerated, unwrought'; under no other group is it a ledger heading.
+metal wrought or manufactured	"METAL"" Wrought or Manufactured"	Metal, Unenumerated		ledger_group	Under this group it is the ledger heading 'Metal, Unenumerated, wrought or manufactured'; under no other group is it a ledger heading.
+metals	Metals	Buttons and Studs		ledger_group	Under this group it is the ledger heading 'Buttons and Studs, of Metal'; under no other group is it a ledger heading.
+milk condensed	MILK, condensed	Milk		ledger_group	Under this group it is the ledger heading 'Milk, Condensed'; under no other group is it a ledger heading.
+millboard and pasteboard	Millboard and Pasteboard	Paper		ledger_group	Under this group it is the ledger heading 'Paper, Millboard and Pasteboard'; under no other group is it a ledger heading.
+molasses	Molasses	Sugar		ledger_group	Under this group it is the ledger heading 'Sugar, Molasses'; under no other group is it a ledger heading.
+moselle	Moselle	Wine, in Bottles—Sparkling White	wine	ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Sparkling White—Moselle'; under no other group is it a ledger heading.
+mother of pearl shells	MOTHER OF PEARL SHELLS	Mother-of-Pearl Shells		ledger_group	Under this group it is the ledger heading 'Mother-of-Pearl Shells'; under no other group is it a ledger heading.
+mum and spruce	Mum and Spruce	Beer and Ale		ledger_group	Under this group it is the ledger heading 'Beer and Ale, Mum and Spruce'; under no other group is it a ledger heading.
+munjeet	Munjeet	Madder		ledger_group	Under this group it is the ledger heading 'Madder, Munjeet'; under no other group is it a ledger heading.
+musical boxes	Musical Boxes	Musical Instruments		ledger_group	Under this group it is the ledger heading 'Musical Instruments, Musical Boxes'; under no other group is it a ledger heading.
+musical instruments	MUSICAL INSTRUMENTS	Musical Instruments		ledger_group	Under this group it is the ledger heading 'Musical Instruments'; under no other group is it a ledger heading.
+musquash	Musquash	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Musquash'; under no other group is it a ledger heading.
+mustard	Mustard	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Mustard'; under no other group is it a ledger heading.
+mutton fresh	Mutton, Fresh	Mutton		ledger_group	Under this group it is the ledger heading 'Mutton, Fresh'; under no other group is it a ledger heading.
+myrabolams	MYRABOLAMS	Myrabolams		ledger_group	Under this group it is the ledger heading 'Myrabolams'; under no other group is it a ledger heading.
+myrobalan	Myrobalan	Dye-stuffs, and Substances for Tanning or Dyeing		ledger_group	Under this group it is the ledger heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Myrobalans'; under no other group is it a ledger heading.
+myrobalans	Myrobalans	Dye-stuffs, and Substances for Tanning or Dyeing		ledger_group	Under this group it is the ledger heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Myrobalans'; under no other group is it a ledger heading.
+naphtha crude	NAPHTHA (Crude)	Naphtha		ledger_group	Under this group it is the ledger heading 'Naphtha, Crude'; under no other group is it a ledger heading.
+naphtha purified so as to be potable	NAPHTHA, purified, so as to be potable	Naphtha		ledger_group	Under this group it is the ledger heading 'Naphtha, Purified, so as to be potable'; under no other group is it a ledger heading.
+naphtha wood not potable	NAPHTHA, WOOD, not potable	Naphtha		ledger_group	Under this group it is the ledger heading 'Naphtha, Wood, not potable'; under no other group is it a ledger heading.
+nitre cubic	NITRE, CUBIC	Nitre		ledger_group	Under this group it is the ledger heading 'Nitre Cubic'; under no other group is it a ledger heading.
+not in the husk	Not in the Husk	Rice		ledger_group	Under this group it is the ledger heading 'Rice not in the Husk'; under no other group is it a ledger heading.
+not otherwise described	Not otherwise described	Varnish		ledger_group	Under this group it is the ledger heading 'Varnish, not otherwise described'; under no other group is it a ledger heading.
+not rough nor in the husk	Not Rough nor in the Husk	Rice		ledger_group	Under this group it is the ledger heading 'Rice, Not Rough, nor in the Husk'; under no other group is it a ledger heading.
+nutmegs	Nutmegs	Nutmegs		ledger_group	Under this group it is the ledger heading 'Nutmegs'; under no other group is it a ledger heading.
+nuts chesnuts	Nuts, Chesnuts	Nuts		ledger_group	Under this group it is the ledger heading 'Nuts, Chesnuts'; under no other group is it a ledger heading.
+nuts other sorts unenumerated	Nuts, other sorts, Unenumerated	Nuts		ledger_group	Under this group it is the ledger heading 'Nuts, Other sorts unenumerated'; under no other group is it a ledger heading.
+nuts used as fruit	Nuts, used as Fruit	Fruit		ledger_group	Under this group it is the ledger heading 'Fruit, Nuts, used as fruit'; under no other group is it a ledger heading.
+oatmeal	Oatmeal	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Oatmeal'; under no other group is it a ledger heading.
+oatmeal and groats	Oatmeal and Groats	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Oatmeal and Groats'; under no other group is it a ledger heading.
+oats	Oats	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Oats'; under no other group is it a ledger heading.
+of all kinds	Of all Kinds	Shells		ledger_group	Under this group it is the ledger heading 'Shells, of all kinds'; under no other group is it a ledger heading.
+of countries out of europe	Of Countries out of Europe	Silk - Manufactures		ledger_group	Under this group it is the ledger heading 'Silk Manufactures of Countries out of Europe'; under no other group is it a ledger heading.
+of felt	Of Felt	Hats or Bonnets		ledger_group	Under this group it is the ledger heading 'Hats or Bonnets, of Felt'; under no other group is it a ledger heading.
+of glass	Of Glass	Beads		ledger_group	Under this group it is the ledger heading 'Beads, of Glass'; under no other group is it a ledger heading.
+of silver gilt or ungilt	Of Silver, gilt or ungilt	Plate		ledger_group	Under this group it is the ledger heading 'Plate, of Silver, gilt or ungilt'; under no other group is it a ledger heading.
+oil castor	OIL, CASTOR	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Castor'; under no other group is it a ledger heading.
+oil paintings	Oil Paintings	Pictures		ledger_group	Under this group it is the ledger heading 'Pictures, Oil Paintings'; under no other group is it a ledger heading.
+oil seed cake	OIL SEED CAKE	Oil Seed Cake		ledger_group	Under this group it is the ledger heading 'Oil Seed Cake'; under no other group is it a ledger heading.
+old broken iron and steel	Old broken Iron and Steel	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Old broken, and old Steel'; under no other group is it a ledger heading.
+olive	Olive	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Olive'; under no other group is it a ledger heading.
+orchal	ORCHAL	Orchal		ledger_group	Under this group it is the ledger heading 'Orchal'; under no other group is it a ledger heading.
+ore including chrome	Ore (including Chrome)	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Ore (including Chrome)'; under no other group is it a ledger heading.
+ore of including chrome	Ore of (including Chrome)	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Ore (including Chrome)'; under no other group is it a ledger heading.
+ornamental	Ornamental	Feathers and Down		ledger_group	Under this group it is the ledger heading 'Feathers and Down, Ornamental'; under no other group is it a ledger heading.
+other goats wool or hair	Other Goats' Wool or Hair	Wool		ledger_group	Under this group it is the ledger heading 'Wool, Goats' Wool or Hair—Other Goats' Wool'; under no other group is it a ledger heading.
+other kinds and flocks	Other kinds, and Flocks	Wool		ledger_group	Under this group it is the ledger heading 'Wool, Other kinds; and Flocks'; under no other group is it a ledger heading.
+other kinds and wool flocks	Other Kinds and Wool Flocks	Wool		ledger_group	Under this group it is the ledger heading 'Wool, Other kinds; and Flocks'; under no other group is it a ledger heading.
+other materials and pulp of rags	Other Materials, and Pulp of Rags	Rags		ledger_group	Under this group it is the ledger heading 'Rags: Other material and pulp'; under no other group is it a ledger heading.
+other paper making materials	Other Paper-making Materials	Paper-making materials		ledger_group	Under this group it is the ledger heading 'Paper-making materials, Other Materials'; under no other group is it a ledger heading.
+other plate whether silvered or not	Other Plate, whether silvered or not	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Plate, Other Plate, whether silvered or not'; under no other group is it a ledger heading.
+other sorts including candy	Other Sorts, including Candy	Sugar, Refined		ledger_group	Under this group it is the ledger heading 'Sugar, Refined, Other sorts, including Candy'; under no other group is it a ledger heading.
+other sorts unenumerated not fruit	Other Sorts, unenumerated (not Fruit)	Nuts		ledger_group	Under this group it is the ledger heading 'Nuts, Other sorts, unenumerated (not Fruit)'; under no other group is it a ledger heading.
+otter common	Otter, Common	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Otter, Common'; under no other group is it a ledger heading.
+otter sea	Otter, Sea	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Otter, Sea'; under no other group is it a ledger heading.
+oxen and bulls	Oxen and Bulls	Animals		ledger_group	Under this group it is the ledger heading 'Animals, Oxen and Bulls'; under no other group is it a ledger heading.
+oxide or white of	Oxide, or White of	Zinc		ledger_group	Under this group it is the ledger heading 'Zinc, Oxide, or White of'; under no other group is it a ledger heading.
+painters colours and pigments unenumerated	PAINTERS' COLOURS AND PIGMENTS, Unenumerated	Painters' Colours and Pigments		ledger_group	Under this group it is the ledger heading 'Painters' Colours and Pigments, unenumerated'; under no other group is it a ledger heading.
+palm	Palm	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Palm'; under no other group is it a ledger heading.
+parasols and umbrellas	Parasols and Umbrellas	Silk Manufactures of Europe		ledger_group	Under this group it is the ledger heading 'Silk Manufactures of Europe, Parasols and Umbrellas'; under no other group is it a ledger heading.
+part wrought	Part Wrought	Copper		ledger_group	Under this group it is the ledger heading 'Copper, Part Wrought'; under no other group is it a ledger heading.
+paste or chocolate	Paste or Chocolate	Cocoa		ledger_group	Under this group it is the ledger heading 'Cocoa, Paste or Chocolate'; under no other group is it a ledger heading.
+pea meal	Pea meal	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Pea Meal'; under no other group is it a ledger heading.
+peas	Peas	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Peas'; under no other group is it a ledger heading.
+pease	Pease	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Pease'; under no other group is it a ledger heading.
+pepper	Pepper	Spices		ledger_group	Under this group it is the ledger heading 'Spices, Pepper'; under no other group is it a ledger heading.
+perfumed	Perfumed	Spirits		ledger_group	Under this group it is the ledger heading 'Spirits, Perfumed Spirits'; under no other group is it a ledger heading.
+perfumery and articles used in the manufacture thereof	PERFUMERY, and Articles used in the Manufacture thereof	Perfumery		ledger_group	Under this group it is the ledger heading 'Perfumery, and Articles used in the manufacture thereof'; under no other group is it a ledger heading.
+perfumery unenumerated	PERFUMERY, Unenumerated	Perfumery		ledger_group	Under this group it is the ledger heading 'Perfumery, unenumerated'; under no other group is it a ledger heading.
+peruvian	Peruvian	Bark		ledger_group	Under this group it is the ledger heading 'Bark, Peruvian'; under no other group is it a ledger heading.
+petroleum	Petroleum	Petroleum		ledger_group	Under this group it is the ledger heading 'Petroleum'; under no other group is it a ledger heading.
+petroleum illuminating	PETROLEUM, Illuminating	Petroleum		ledger_group	Under this group it is the ledger heading 'Petroleum, Illuminating'; under no other group is it a ledger heading.
+petroleum lubricating	PETROLEUM, Lubricating	Petroleum		ledger_group	Under this group it is the ledger heading 'Petroleum, Lubricating'; under no other group is it a ledger heading.
+pianofortes	Pianofortes	Musical Instruments		ledger_group	Under this group it is the ledger heading 'Musical Instruments, Pianofortes'; under no other group is it a ledger heading.
+pictures and drawings by hand	PICTURES AND DRAWINGS, by hand	Pictures and Drawings		ledger_group	Under this group it is the ledger heading 'Pictures and Drawings, by hand'; under no other group is it a ledger heading.
+piece goods of india and china	Piece Goods of India and China	Cotton, Manufactures		ledger_group	Under this group it is the ledger heading 'Cotton, Manufactures, Piece Goods of India and China'; under no other group is it a ledger heading.
+piece goods other than muslins	Piece Goods, other than Muslins	Cotton Manufactures		ledger_group	Under this group it is the ledger heading 'Cotton Manufactures—Piece Goods—other than Muslins'; under no other group is it a ledger heading.
+pig and puddled	Pig, and puddled	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Pig and Puddled'; under no other group is it a ledger heading.
+pig and sheet	Pig and Sheet	Lead		ledger_group	Under this group it is the ledger heading 'Lead, Pig or Sheet'; under no other group is it a ledger heading.
+pig or sheet	Pig or Sheet	Lead		ledger_group	Under this group it is the ledger heading 'Lead, Pig or Sheet'; under no other group is it a ledger heading.
+pillow lace	Pillow Lace	Lace		ledger_group	Under this group it is the ledger heading 'Lace, Pillow'; under no other group is it a ledger heading.
+pitch	PITCH	Pitch		ledger_group	Under this group it is the ledger heading 'Pitch'; under no other group is it a ledger heading.
+plants shrubs trees and flower roots	PLANTS, SHRUBS, TREES, and FLOWER ROOTS	Plants		ledger_group	Under this group it is the ledger heading 'Plants, Shrubs, Trees, and Flower Roots'; under no other group is it a ledger heading.
+plate fluted rolled or rough	Plate, Fluted, Rolled, or Rough	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Plate, viz., fluted, rolled or rough'; under no other group is it a ledger heading.
+plate glass cast or rolled	Plate Glass, Cast or Rolled	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Plate, Cast, or Rolled'; under no other group is it a ledger heading.
+plate of silver gilt or ungilt	PLATE OF SILVER, Gilt or Ungilt	Plate		ledger_group	Under this group it is the ledger heading 'Plate, of Silver, gilt or ungilt'; under no other group is it a ledger heading.
+plate whether silvered or not	Plate, whether Silvered or not	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Plate whether silvered or not'; under no other group is it a ledger heading.
+plated and gilt ware	PLATED AND GILT WARE	Plated and Gilt ware		ledger_group	Under this group it is the ledger heading 'Plated and Gilt ware'; under no other group is it a ledger heading.
+platina wrought or unwrought	PLATINA. Wrought or Unwrought	Platina		ledger_group	Under this group it is the ledger heading 'Platina, wrought or unwrought'; under no other group is it a ledger heading.
+plumbago	PLUMBAGO	Plumbago		ledger_group	Under this group it is the ledger heading 'Plumbago'; under no other group is it a ledger heading.
+plums dried or preserved	Plums, Dried or Preserved	Plums		ledger_group	Under this group it is the ledger heading 'Plums, Dried or Preserved'; under no other group is it a ledger heading.
+plums french and prunelloes	Plums (French) and Prunelloes	Plums		ledger_group	Under this group it is the ledger heading 'Plums, French, and Prunelloes'; under no other group is it a ledger heading.
+plums preserved in sugar	Plums preserved in Sugar	Plums		ledger_group	Under this group it is the ledger heading 'Plums, Preserved in Sugar'; under no other group is it a ledger heading.
+plums raw	Plums, Raw	Fruit		ledger_group	Under this group it is the ledger heading 'Fruit, Plums, Raw'; under no other group is it a ledger heading.
+pongees and pongee handkerchiefs	Pongees, and Pongee Handkerchiefs	Silk and Silk Manufactures — Manufactures of India, and Countries not of Europe		ledger_group	Under this group it is the ledger heading 'Silk and Silk Manufactures, Manufactures of India, and Countries not of Europe, Pongees and Pongee Handkerchiefs'; under no other group is it a ledger heading.
+poppy	Poppy	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Poppy'; under no other group is it a ledger heading.
+pork fresh	Pork, Fresh	Pork		ledger_group	Under this group it is the ledger heading 'Pork, Fresh'; under no other group is it a ledger heading.
+potatoes	POTATOES	Potatoes		ledger_group	Under this group it is the ledger heading 'Potatoes'; under no other group is it a ledger heading.
+poultry and game alive or dead	POULTRY AND GAME, alive or dead	Poultry and Game		ledger_group	Under this group it is the ledger heading 'Poultry and Game, alive or dead'; under no other group is it a ledger heading.
+precious stones unset	PRECIOUS STONES, unset	Precious Stones		ledger_group	Under this group it is the ledger heading 'Precious Stones, unset'; under no other group is it a ledger heading.
+preserved otherwise than by salting	Preserved, otherwise than by Salting	Meat, unenumerated		ledger_group	Under this group it is the ledger heading 'Meat, unenumerated, Preserved otherwise than by Salting'; under no other group is it a ledger heading.
+preserved without sugar	Preserved without Sugar	Fruit, unenumerated		ledger_group	Under this group it is the ledger heading 'Fruit, Unenumerated, Preserved without sugar'; under no other group is it a ledger heading.
+printed or coated	Printed or Coated	Paper		ledger_group	Under this group it is the ledger heading 'Paper, Printed or Coated'; under no other group is it a ledger heading.
+prints engravings and photographs	PRINTS, ENGRAVINGS and PHOTOGRAPHS	Prints, Engravings, and Photographs		ledger_group	Under this group it is the ledger heading 'Prints, Engravings, and Photographs'; under no other group is it a ledger heading.
+prunes	Prunes	Prunes		ledger_group	Under this group it is the ledger heading 'Prunes'; under no other group is it a ledger heading.
+pulp of	Pulp of	Rags, &c., for making Paper		ledger_group	Under this group it is the ledger heading 'Rags, &c., for making Paper, Pulp of'; under no other group is it a ledger heading.
+pyrites of iron and copper	Pyrites of Iron and Copper	Pyrites		ledger_group	Under this group it is the ledger heading 'Pyrites, of Iron or Copper'; under no other group is it a ledger heading.
+quercitron	Quercitron	Bark		ledger_group	Under this group it is the ledger heading 'Bark, Quercitron'; under no other group is it a ledger heading.
+quicksilver	Quicksilver	Quicksilver		ledger_group	Under this group it is the ledger heading 'Quicksilver'; under no other group is it a ledger heading.
+rabbits dead	Rabbits (Dead)	Rabbits		ledger_group	Under this group it is the ledger heading 'Rabbits (dead)'; under no other group is it a ledger heading.
+racoon	Racoon	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Racoon'; under no other group is it a ledger heading.
+raisins	Raisins	Raisins		ledger_group	Under this group it is the ledger heading 'Raisins'; under no other group is it a ledger heading.
+rape	Rape	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Rape'; under no other group is it a ledger heading.
+red in bottles still	Red, in Bottles, Still	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Still—Red'; under no other group is it a ledger heading.
+red in casks	Red, in Casks	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Cask—Red'; under no other group is it a ledger heading.
+regulus	Regulus	Copper		ledger_group	Under this group it is the ledger heading 'Copper, Regulus of'; under no other group is it a ledger heading.
+rhubarb	RHUBARB	Rhubarb		ledger_group	Under this group it is the ledger heading 'Rhubarb'; under no other group is it a ledger heading.
+ribbons of other kinds	Ribbons, of other Kinds	Silk Manufactures		ledger_group	Under this group it is the ledger heading 'Silk, Manufactures, Ribbons, Other kinds'; under no other group is it a ledger heading.
+ribbons other kinds	Ribbons, Other Kinds	Silk Manufactures		ledger_group	Under this group it is the ledger heading 'Silk, Manufactures, Ribbons, Other kinds'; under no other group is it a ledger heading.
+ribbons silk or satin	Ribbons, Silk or Satin	Silk Manufactures of Europe		ledger_group	Under this group it is the ledger heading 'Silk, Manufactures, Ribbons, Silk or Satin'; under no other group is it a ledger heading.
+rice	RICE	Rice		ledger_group	Under this group it is the ledger heading 'Rice'; under no other group is it a ledger heading.
+roasted or ground	Roasted or Ground	Chicory		ledger_group	Under this group it is the ledger heading 'Chicory, Roasted or Ground'; under no other group is it a ledger heading.
+rosewood	Rosewood	Wood		ledger_group	Under this group it is the ledger heading 'Wood, Rosewood'; under no other group is it a ledger heading.
+rosin	ROSIN	Rosin		ledger_group	Under this group it is the ledger heading 'Rosin'; under no other group is it a ledger heading.
+rough and in the husk	Rough and in the Husk	Rice		ledger_group	Under this group it is the ledger heading 'Rice, Rough, and in the Husk'; under no other group is it a ledger heading.
+rum	Rum	Spirits		ledger_group	Under this group it is the ledger heading 'Spirits, Rum'; under no other group is it a ledger heading.
+rum imitation	Rum, Imitation	Spirits		ledger_group	Under this group it is the ledger heading 'Spirits, Rum, Imitation'; under no other group is it a ledger heading.
+rye	Rye	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Rye'; under no other group is it a ledger heading.
+rye meal	Rye meal	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Rye Meal'; under no other group is it a ledger heading.
+sable	Sable	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Sable'; under no other group is it a ledger heading.
+safety	Safety	Matches		ledger_group	Under this group it is the ledger heading 'Matches, Safety'; under no other group is it a ledger heading.
+sago and sago flour	SAGO and SAGO FLOUR	Sago		ledger_group	Under this group it is the ledger heading 'Sago and Sago Flour'; under no other group is it a ledger heading.
+sago sago meal and flour	Sago, Sago Meal and Flour	Sago		ledger_group	Under this group it is the ledger heading 'Sago, Flour or Meal'; under no other group is it a ledger heading.
+salted not hams	Salted (not hams)	Pork		ledger_group	Under this group it is the ledger heading 'Pork, Salted (not Hams)'; under no other group is it a ledger heading.
+salted or fresh	Salted or Fresh	Meat, unenumerated		ledger_group	Under this group it is the ledger heading 'Meat, unenumerated, Salted or Fresh'; under no other group is it a ledger heading.
+saltpetre	SALTPETRE	Saltpetre		ledger_group	Under this group it is the ledger heading 'Saltpetre'; under no other group is it a ledger heading.
+sapan wood	Sapan Wood	Sapan Wood		ledger_group	Under this group it is the ledger heading 'Sapan Wood'; under no other group is it a ledger heading.
+sardines	Sardines	Fish, Cured or Salted		ledger_group	Under this group it is the ledger heading 'Fish, Cured or Salted—Sardines'; under no other group is it a ledger heading.
+seal	Seal	Skins		ledger_group	Under this group it is the ledger heading 'Skins, Seal'; under no other group is it a ledger heading.
+seed cake of other sorts	Seed Cake of other sorts	Oil-Seed Cake		ledger_group	Under this group it is the ledger heading 'Oil Seed Cake, Seed Cake, of other sorts'; under no other group is it a ledger heading.
+sheep or lambs wool	Sheep or Lambs' Wool	Wool		ledger_group	Under this group it is the ledger heading 'Wool, Sheep or Lambs' Wool'; under no other group is it a ledger heading.
+shell fish all sorts	Shell fish, all sorts	Fish, Fresh		ledger_group	Under this group it is the ledger heading 'Fish, Fresh, Shell Fish of all sorts'; under no other group is it a ledger heading.
+shell fish of all sorts	Shell Fish of all sorts	Fish, Fresh		ledger_group	Under this group it is the ledger heading 'Fish, Fresh, Shell Fish of all sorts'; under no other group is it a ledger heading.
+shell fish oysters for breeding purposes	Shell Fish, Oysters for Breeding Purposes	Fish, Fresh		ledger_group	Under this group it is the ledger heading 'Fish, Fresh—Shell Fish—Oysters, For Breeding purposes'; under no other group is it a ledger heading.
+shell fish oysters for food	Shell Fish, Oysters for Food	Fish, Fresh		ledger_group	Under this group it is the ledger heading 'Fish, Fresh—Shell Fish—Oysters, For Food'; under no other group is it a ledger heading.
+silver ore	SILVER ORE	Silver		ledger_group	Under this group it is the ledger heading 'Silver Ore'; under no other group is it a ledger heading.
+silvered glass or mirrors	Silvered Glass or Mirrors	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Silvered, or Mirrors'; under no other group is it a ledger heading.
+skins in any way dressed not leather	Skins in any way dressed (not Leather)	Skins and Furs		ledger_group	Under this group it is the ledger heading 'Skins and Furs, Skins—In any way dressed (not leather)'; under no other group is it a ledger heading.
+small nuts	Small Nuts	Nuts		ledger_group	Under this group it is the ledger heading 'Nuts, Small'; under no other group is it a ledger heading.
+snuff	Snuff	Tobacco		ledger_group	Under this group it is the ledger heading 'Tobacco, Manufactured, Snuff'; under no other group is it a ledger heading.
+specimens illustrative of natural science	SPECIMENS, illustrative of NATURAL SCIENCE	Specimens illustrative of Natural Science		ledger_group	Under this group it is the ledger heading 'Specimens illustrative of Natural Science'; under no other group is it a ledger heading.
+spermaceti and head matter	Spermaceti, and Head Matter	Oil		ledger_group	Under this group it is the ledger heading 'Oil, Spermaceti or Head matter'; under no other group is it a ledger heading.
+spermaceti or head matter	Spermaceti or Head Matter	Oil		ledger_group	Under this group it is the ledger heading 'Oil, Spermaceti or Head matter'; under no other group is it a ledger heading.
+sponge	SPONGE	Sponge		ledger_group	Under this group it is the ledger heading 'Sponge'; under no other group is it a ledger heading.
+spun silk yarn dyed or not dyed	Spun Silk Yarn, dyed or not dyed	Silk		ledger_group	Under this group it is the ledger heading 'Silk, Spun Silk Yarn, dyed or not dyed'; under no other group is it a ledger heading.
+staves	Staves	Wood		ledger_group	Under this group it is the ledger heading 'Wood Staves'; under no other group is it a ledger heading.
+staves of all dimensions	Staves, of all Dimensions	Wood		ledger_group	Under this group it is the ledger heading 'Wood, Staves of all dimensions'; under no other group is it a ledger heading.
+strawboard and millboard	Strawboard and Millboard	Paper		ledger_group	Under this group it is the ledger heading 'Paper, Strawboard and Millboard'; under no other group is it a ledger heading.
+strawboard or millboard	Strawboard or Millboard	Paper		ledger_group	Under this group it is the ledger heading 'Paper, Strawboard and Millboard'; under no other group is it a ledger heading.
+stuffs	Stuffs	Woollen Manufactures		ledger_group	Under this group it is the ledger heading 'Woollen Manufactures, of Wool (other than Goats')—Stuffs'; under no other group is it a ledger heading.
+sugar unrefined	Sugar, Unrefined	Sugar		ledger_group	Under this group it is the ledger heading 'Sugar Unrefined'; under no other group is it a ledger heading.
+sulphuric	Sulphuric	Ether		ledger_group	Under this group it is the ledger heading 'Ether, Sulphuric'; under no other group is it a ledger heading.
+sumach	Sumach	Dye-stuffs, and Substances for Tanning or Dyeing		ledger_group	Under this group it is the ledger heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Sumach'; under no other group is it a ledger heading.
+swine	Swine	Animals		ledger_group	Under this group it is the ledger heading 'Animals, Swine'; under no other group is it a ledger heading.
+swine and hogs	Swine and Hogs	Animals, living		ledger_group	Under this group it is the ledger heading 'Animals, living, Swine and Hogs'; under no other group is it a ledger heading.
+swords cutlasses bayonets and arms of other sorts unenumerated	Swords, Cutlasses, Bayonets, and Arms of other     Sorts, Unenumerated	Arms		ledger_group	Under this group it is the ledger heading 'Arms; Swords Cutlasses bayonets and Arms of other sorts unenumerated'; under no other group is it a ledger heading.
+tafia	Tafia	Spirits		ledger_group	Under this group it is the ledger heading 'Spirits, Tafia'; under no other group is it a ledger heading.
+tallow and stearine	TALLOW and STEARINE	Tallow and Stearine		ledger_group	Under this group it is the ledger heading 'Tallow and Stearine'; under no other group is it a ledger heading.
+tamarinds	Tamarinds	Tamarinds		ledger_group	Under this group it is the ledger heading 'Tamarinds'; under no other group is it a ledger heading.
+tanned not otherwise dressed	Tanned, not otherwise Dressed	Hides		ledger_group	Under this group it is the ledger heading 'Hides, Tanned, not otherwise dressed'; under no other group is it a ledger heading.
+tar	TAR	Tar		ledger_group	Under this group it is the ledger heading 'Tar'; under no other group is it a ledger heading.
+tares	Tares	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Tares'; under no other group is it a ledger heading.
+tares and lentils	Tares and Lentils	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Tares and Lentils'; under no other group is it a ledger heading.
+tea	TEA	Tea		ledger_group	Under this group it is the ledger heading 'Tea'; under no other group is it a ledger heading.
+teeth elephants and c	Teeth, Elephants', &c.	Teeth		ledger_group	Under this group it is the ledger heading 'Teeth, Elephants''; under no other group is it a ledger heading.
+teeth elephants sea cow and sea horse	TEETH, Elephants', Sea Cow, and Sea Horse	Teeth		ledger_group	Under this group it is the ledger heading 'Teeth, Elephants', Sea Cow, and Sea Horse'; under no other group is it a ledger heading.
+thrown	Thrown	Silk		ledger_group	Under this group it is the ledger heading 'Silk, Thrown'; under no other group is it a ledger heading.
+thrown dyed or not	Thrown, dyed or not	Silk		ledger_group	Under this group it is the ledger heading 'Silk—Thrown, dyed or not dyed'; under no other group is it a ledger heading.
+thrown dyed or not dyed	Thrown, Dyed, or not Dyed	Silk		ledger_group	Under this group it is the ledger heading 'Silk—Thrown, dyed or not dyed'; under no other group is it a ledger heading.
+tin ore of	Tin, Ore of	Tin		ledger_group	Under this group it is the ledger heading 'Tin, Ore'; under no other group is it a ledger heading.
+tips and pieces of horn and hoofs	Tips and Pieces of Horn and Hoofs	Horns		ledger_group	Under this group it is the ledger heading 'Horns, Tips, and pieces of Horn, and Hoofs'; under no other group is it a ledger heading.
+torn up to be used as wool	Torn up, to be used as Wool	Rags, &c., Woollen	rags and other materials for making paper	ledger_group	Under this group it is the ledger heading 'Rags, &c., Woollen, torn up, to be used as Wool'; under no other group is it a ledger heading.
+tortoise shell	Tortoise Shell	Tortoise and Turtle Shell, unmanufactured		ledger_group	Under this group it is the ledger heading 'Tortoise and Turtle Shell, unmanufactured, Tortoise Shell'; under no other group is it a ledger heading.
+tow or codilla of flax	Tow or Codilla of Flax	Flax		ledger_group	Under this group it is the ledger heading 'Flax, Tow, or Codilla of Flax'; under no other group is it a ledger heading.
+tow or codilla of hemp	Tow or Codilla of Hemp	Hemp		ledger_group	Under this group it is the ledger heading 'Hemp, Tow, or Codilla of Hemp'; under no other group is it a ledger heading.
+toys	TOYS	Toys		ledger_group	Under this group it is the ledger heading 'Toys'; under no other group is it a ledger heading.
+train or blubber	Train or Blubber	Oil		ledger_group	Under this group it is the ledger heading 'Oils, Fish Oil, Train, or Blubber'; under no other group is it a ledger heading.
+turpentine	Turpentine	Oils		ledger_group	Under this group it is the ledger heading 'Oils, Turpentine'; under no other group is it a ledger heading.
+turtle shell	Turtle Shell	Tortoise and Turtle Shell, unmanufactured		ledger_group	Under this group it is the ledger heading 'Tortoise and Turtle Shell, unmanufactured, Tortoise Shell'; under no other group is it a ledger heading.
+unbleached	Unbleached	Wax, Bees'		ledger_group	Under this group it is the ledger heading 'Wax, Bees', Unbleached'; under no other group is it a ledger heading.
+unenumerated and horn tips and pieces of horns	Unenumerated, and Horn Tips and Pieces of Horns	Horns		ledger_group	Under this group it is the ledger heading 'Horns, unenumerated, Horn Tips, and Pieces'; under no other group is it a ledger heading.
+unenumerated being furs	Unenumerated, being Furs	Skins, Furs, &c.		ledger_group	Under this group it is the ledger heading 'Skins, Furs, &c., Unenumerated, being Furs'; under no other group is it a ledger heading.
+unenumerated dried	Unenumerated, Dried	Fruit		ledger_group	Under this group it is the ledger heading 'Fruit, Unenumerated, viz.:—Dried'; under no other group is it a ledger heading.
+unenumerated for expressing oil therefrom	Unenumerated, for expressing Oil therefrom	Seeds		ledger_group	Under this group it is the ledger heading 'Seeds, Unenumerated, for expressing Oil therefrom'; under no other group is it a ledger heading.
+unenumerated not sweetened or mixed	Unenumerated, not Sweetened, or Mixed	Spirits		ledger_group	Under this group it is the ledger heading 'Spirits, Unenumerated, not Sweetened or Mixed'; under no other group is it a ledger heading.
+unenumerated preserved without sugar	Unenumerated : Preserved without Sugar	Fruit		ledger_group	Under this group it is the ledger heading 'Fruit, Unenumerated, Preserved without sugar'; under no other group is it a ledger heading.
+unenumerated salted or fresh	Unenumerated, Salted or Fresh	Meat		ledger_group	Under this group it is the ledger heading 'Meat, unenumerated, Salted or Fresh'; under no other group is it a ledger heading.
+unenumerated sweetened or mixed tested	Unenumerated, Sweetened, or Mixed (Tested)	Spirits		ledger_group	Under this group it is the ledger heading 'Spirits, Unenumerated, Sweetened or Mixed—Tested'; under no other group is it a ledger heading.
+unenumerated unwrought	Unenumerated, Unwrought	Metal		ledger_group	Under this group it is the ledger heading 'Metal, Unenumerated, unwrought'; under no other group is it a ledger heading.
+unenumerated wrought or manufactured	Unenumerated, Wrought or Manufactured	Metal		ledger_group	Under this group it is the ledger heading 'Metal, Unenumerated, wrought or manufactured'; under no other group is it a ledger heading.
+unprinted	Unprinted	Paper		ledger_group	Under this group it is the ledger heading 'Paper, Unprinted'; under no other group is it a ledger heading.
+unrefined beetroot	Unrefined, Beetroot	Sugar		ledger_group	Under this group it is the ledger heading 'Sugar, Unrefined, Beetroot'; under no other group is it a ledger heading.
+unrefined cane and other sorts	Unrefined, Cane, and other Sorts	Sugar		ledger_group	Under this group it is the ledger heading 'Sugar, Unrefined, Cane, and other sorts'; under no other group is it a ledger heading.
+unwrought and part wrought	Unwrought and Part Wrought	Copper		ledger_group	Under this group it is the ledger heading 'Copper, Unwrought, or part wrought'; under no other group is it a ledger heading.
+unwrought in bars	Unwrought, in Bars	Iron		ledger_group	Under this group it is the ledger heading 'Iron, Bars, unwrought'; under no other group is it a ledger heading.
+varnished japanned or enamelled	Varnished, Japanned, or Enamelled	Leather		ledger_group	Under this group it is the ledger heading 'Leather, Varnished, japanned or enamelled'; under no other group is it a ledger heading.
+vegetable substances applicable to the same uses as hemp or flax	Vegetable Substances applicable to the same uses as Hemp or Flax	Hemp		ledger_group	Under this group it is the ledger heading 'Hemp, Vegetable substances applicable to the same uses as Hemp or Flax'; under no other group is it a ledger heading.
+vegetables raw unenumerated	VEGETABLES, raw, unenumerated	Vegetables		ledger_group	Under this group it is the ledger heading 'Vegetables, Raw, unenumerated'; under no other group is it a ledger heading.
+velvet plain or figured	Velvet, plain or figured	Silk Manufactures of Europe		ledger_group	Under this group it is the ledger heading 'Silk Manufactures of Europe, Velvet, Plain or Figured'; under no other group is it a ledger heading.
+watches and parts thereof	WATCHES, and parts thereof	Watches		ledger_group	Under this group it is the ledger heading 'Watches and parts thereof'; under no other group is it a ledger heading.
+whalebone	WHALEBONE	Whalebone		ledger_group	Under this group it is the ledger heading 'Whalebone'; under no other group is it a ledger heading.
+whalefins	WHALEFINS	Whalefins		ledger_group	Under this group it is the ledger heading 'Whalefins'; under no other group is it a ledger heading.
+wheat	Wheat	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Wheat'; under no other group is it a ledger heading.
+wheat meal and flour	Wheat Meal and Flour	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Wheat Meal or Flour'; under no other group is it a ledger heading.
+wheat meal or flour	Wheat Meal or Flour	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Wheat Meal or Flour'; under no other group is it a ledger heading.
+wheatmeal and flour	Wheatmeal and Flour	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Wheatmeal or Flour'; under no other group is it a ledger heading.
+wheatmeal or flour	Wheatmeal or Flour	Corn		ledger_group	Under this group it is the ledger heading 'Corn, Wheatmeal or Flour'; under no other group is it a ledger heading.
+white in bottles sparkling burgundy	White, in Bottles : Sparkling : Burgundy	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Sparkling White—Burgundy'; under no other group is it a ledger heading.
+white in bottles sparkling champagne	White, in Bottles : Sparkling : Champagne	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Sparkling White—Champagne'; under no other group is it a ledger heading.
+white in bottles sparkling hock	White, in Bottles : Sparkling : Hock	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Sparkling White—Hock'; under no other group is it a ledger heading.
+white in bottles sparkling moselle	White, in Bottles : Sparkling : Moselle	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Sparkling White—Moselle'; under no other group is it a ledger heading.
+white in bottles sparkling other sorts	White, in Bottles, Sparkling: Other Sorts	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Sparkling White—Other sorts'; under no other group is it a ledger heading.
+white in bottles sparkling saumur	White, in Bottles : Sparkling : Saumur	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Sparkling White—Saumur'; under no other group is it a ledger heading.
+white in bottles still	White, in Bottles, Still	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Bottles—Still—White'; under no other group is it a ledger heading.
+white in casks	White, in Casks	Wine		ledger_group	Under this group it is the ledger heading 'Wine, in Cask—White'; under no other group is it a ledger heading.
+window and german sheet including shades and cylinders	Window and German Sheet, including Shades and Cylinders	Glass		ledger_group	Under this group it is the ledger heading 'Glass, Window and German Sheet, including Shades and Cylinders'; under no other group is it a ledger heading.
+wood pulp board	Wood Pulp Board	Paper		ledger_group	Under this group it is the ledger heading 'Paper, Wood Pulp Boards'; under no other group is it a ledger heading.
+wood pulp boards	Wood Pulp Boards	Paper		ledger_group	Under this group it is the ledger heading 'Paper, Wood Pulp Boards'; under no other group is it a ledger heading.
+woollen rags fit only for manure	Woollen Rags, fit only for Manure	Rags, &c., for making Paper		ledger_group	Under this group it is the ledger heading 'Rags, &c., Woollen, fit only for Manure'; under no other group is it a ledger heading.
+yeast	YEAST	Yeast		ledger_group	Under this group it is the ledger heading 'Yeast'; under no other group is it a ledger heading.
+yeast dried	YEAST, Dried	Yeast		ledger_group	Under this group it is the ledger heading 'Yeast, dried'; under no other group is it a ledger heading.
+zinc ore of	Zinc, Ore of	Zinc		ledger_group	Under this group it is the ledger heading 'Zinc, Ore'; under no other group is it a ledger heading.

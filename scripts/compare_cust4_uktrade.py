@@ -14,14 +14,24 @@ machine readings of print, not truth: each engine misreads too. What counts is h
     and the ledger reading differs; either this layer misread the ledger or the compilers changed the figure;
   - the printed readings disagree among themselves and none agrees with the ledger, or there is only one: undecided.
 
-Matching never uses figures. A printed line belongs to a concept when its label (group and article) is the label of
-that concept in Layer 1's registry or a ledger heading this layer mapped to it (labels that point to two concepts are
-dropped); the origin is matched on its first two words without small words. Only keys with one ledger line, and one
-line per printed reading, are compared.
+Matching never uses figures (scripts/cust4_uktrade_labels.py):
+
+  - every raw row of the per-engine tables is repaired on its own, so each engine's reading of each volume stays a
+    separate witness (uk-trade-db's voted country_year_final is not used: it folds the witnesses into one);
+  - a repaired printed label (group, article, unit) reaches a concept through curated_uktrade_label_crosswalk.tsv.
+    A printed line and a ledger line are compared when both are the concept itself (relation exact), or when the
+    crosswalk names the ledger line's own heading as the line the printed label is. No printed lines are summed;
+  - a printed unit that measures something else than the ledger line's unit sets the reading aside;
+  - the origin is the same origin by curated_uktrade_origin_crosswalk.tsv and this layer's origin crosswalk. Where
+    the print gives one line for an origin the ledger keeps in parts (the United States, Russia, ...), the printed
+    line is compared with the sum of the named ledger accounts, and those comparisons are reported apart;
+  - only a ledger line that is the only one for its year, origin and line, and one line per printed reading, are
+    compared.
 
 Inputs: layer2_llm/cust4/cust4_observations.tsv.gz and the uk-trade-db DuckDB (OE_UKTRADE_DB, default
 ~/uk_trade_db/db/uk_trade.duckdb: the raw per-engine tables country_obs, country_obs_inf, country_obs_tn,
-country_obs_tn_inf). Outputs (layer2_llm/cust4/): cust4_vs_uktrade.tsv and CUST4_VS_UKTRADE_REPORT.md.
+country_obs_tn_inf) with its reference/ directory. Outputs (layer2_llm/cust4/): cust4_vs_uktrade.tsv and
+CUST4_VS_UKTRADE_REPORT.md.
 """
 import csv
 import gzip
@@ -36,46 +46,20 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import cust4_uktrade_labels as U  # noqa: E402
 from compare_cust4_printed import (CHECK_ANSWERS, CHECK_SHEET, check_sheet_rows, classify, ledger_amount,  # noqa: E402,F401
-                                   ledger_value, origin_key)
+                                   ledger_value)
 
 OUT = ROOT / "layer2_llm" / "cust4"
 OBS = OUT / "cust4_observations.tsv.gz"
-REGISTRY = ROOT / "human_trade" / "layer1_human" / "grounding" / "htc_id_registry.tsv"
-DB = Path(os.environ.get("OE_UKTRADE_DB", str(Path.home() / "uk_trade_db" / "db" / "uk_trade.duckdb")))
-TABLES = {"country_obs": "Chandra", "country_obs_inf": "Infinity", "country_obs_tn": "Chandra",
-          "country_obs_tn_inf": "Infinity"}
-LABEL_SMALL = {"of", "and", "the", "or", "a", "in", "for", "to", "including", "all", "sorts"}
 AGREE = {"agree", "agree, rounded", "other unit"}
 OUTCOMES = ["a printed reading agrees",
             "printed readings agree with each other, not with the ledger",
             "printed readings disagree, none with the ledger",
             "one printed reading, differing"]
-
-
-def norm_label(s):
-    s = re.sub(r"(\w)-\s+(\w)", r"\1\2", (s or "").lower().replace("&", " and "))
-    words = [re.sub(r"[^a-z]", "", w) for w in s.split()]
-    return "".join(w for w in words if w and w not in LABEL_SMALL)
-
-
-def label_keys(group, article):
-    g, a = (group or "").strip(), (article or "").strip()
-    keys = [norm_label(f"{g} {a}"), norm_label(f"{a} {g}")] if a else [norm_label(g)]
-    if a:
-        keys.append(norm_label(a))
-    return [k for k in keys if k]
-
-
-def concept_lookup(ledger_rows):
-    seen = defaultdict(set)
-    for r in csv.DictReader(open(REGISTRY, encoding="utf-8"), delimiter="\t"):
-        seen[norm_label(r["commodity_as_printed"])].add(r["concept_id"])
-    for r in ledger_rows:
-        for lab in (r["heading_full"], r["heading_core"], f'{r["commodity_group_as_printed"]} {r["heading_full"]}'):
-            if norm_label(lab):
-                seen[norm_label(lab)].add(r["concept_id"])
-    return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+# the comparison before the label repair and the crosswalks (commit 50978bb): ledger lines with a printed reading,
+# of the ledger lines with a unique year, origin and concept; quantities and values compared
+BEFORE = {"lines": 8765, "of": 52673, "quantities": 7295, "values": 8754}
 
 
 def printed_number(v):
@@ -101,46 +85,97 @@ def main():
             if r["row_kind"] == "entry" and r["concept_id"] and "1868" <= r["year"] <= "1900":
                 ledger_rows.append(r)
     years = sorted({int(r["year"]) for r in ledger_rows})
-    lookup = concept_lookup(ledger_rows)
-    ledger = defaultdict(list)
+    origins = U.Origins()
+    stats = Counter()
+    ledger = defaultdict(list)  # (year, origin id, line) -> ledger rows
     for r in ledger_rows:
-        ledger[(int(r["year"]), origin_key(r["origin_as_printed"]), r["concept_id"])].append(r)
+        o = origins.origin_id(r["origin_as_printed"])
+        if o:
+            for line in set(U.ledger_lines(r)):
+                ledger[(int(r["year"]), o, line)].append(r)
 
-    con = duckdb.connect(str(DB), read_only=True)
-    readings = defaultdict(lambda: defaultdict(list))  # key -> (engine, volume) -> [(quantity, value, unit, label)]
+    printed = U.read_printed(years)
+    stats["rows read (every year these volumes print)"] = len(printed)
+    stats.update(U.repair(printed, origins.stands_alone))
+    crosswalk = U.load_label_crosswalk()
+    printed_origins = set()
     unmapped = Counter()
-    for table, engine in TABLES.items():
-        q = (f"select volume, article_group, article, country_raw, unit, year, quantity, value from {table} "
-             f"where flow = 'import' and year in ({','.join(map(str, years))})")
-        for vol, grp, art, country, unit, year, qty, val in con.execute(q).fetchall():
-            c = next((lookup[k] for k in label_keys(grp, art) if k in lookup), None)
-            if not c:
-                unmapped[(grp, art)] += 1
-                continue
-            if (unit or "").strip().lower() in ("value", "£", "val"):
-                qty = None
-            readings[(year, origin_key(country or ""), c)][(engine, vol)].append(
-                (qty, val, unit, f"{grp or ''} / {art or ''}".strip(" /")))
+    # ledger record ids (one, or the parts of a summed origin) -> witness -> [(quantity, value, unit, label)]
+    readings = defaultdict(lambda: defaultdict(list))
+    sums = {}
+    for p in printed:
+        if p["year"] not in years or U.lkey(p["country"]) == "total":
+            continue
+        stats["printed lines in the ledger years"] += 1
+        if p["skip"]:
+            stats[f"printed lines set aside: {p['skip']}"] += 1
+            continue
+        o = origins.origin_id(p["country"] or "")
+        if o:
+            printed_origins.add((p["year"], o))
+        unit = U.unit_key(p["unit"])
+        row = U.crosswalk_row(crosswalk, p["group"], p["article"], unit)
+        lines = U.printed_lines(row)
+        if not lines:
+            unmapped[(U.lkey(p["group"]), U.lkey(p["article"]))] += 1
+            continue
+        stats["printed lines mapped to a concept"] += 1
+        if not o:
+            stats["printed lines mapped, without a single origin (totals, 'Other Countries')"] += 1
+            continue
+        whole = origins.sums.get((o, p["year"]))
+        targets = []
+        for part in (whole[0] if whole else (o,)):
+            found = {r["record_id"]: r for line in lines for r in ledger.get((p["year"], part, line), [])}
+            if len(found) > 1:
+                targets = None  # more than one ledger line could be this printed line
+                break
+            targets += list(found.values())
+        if not targets:
+            stats["printed lines mapped, no single ledger line for the origin and year"] += 1
+            continue
+        if any(U.units_conflict(unit, U.unit_key(t["unit_norm"])) for t in targets):
+            stats["printed lines set aside: unit measures something else than the ledger line's"] += 1
+            continue
+        # a whole set against its parts is a comparison of its own, even where the ledger has one part only
+        key = (whole[1] if whole else "",) + tuple(sorted(t["record_id"] for t in targets))
+        sums[key] = (targets, whole[1] if whole else "")
+        qty = None if unit == "value" else p["quantity"]
+        readings[key][(p["engine"], p["volume"])].append(
+            (qty, p["value"], p["unit"], f'{p["group"] or ""} / {p["article"] or ""}'.strip(" /")))
 
     rows = []
-    for key in sorted(k for k in readings if k in ledger):
-        if len(ledger[key]) != 1:
-            continue
-        l = ledger[key][0]
+    for key in sorted(readings):
+        targets, rule = sums[key]
         wit = {w: v[0] for w, v in readings[key].items() if len(v) == 1}  # a witness with two lines is ambiguous
         if not wit:
             continue
+        l = targets[0]
         for field, fi in (("amount", 0), ("value", 1)):
-            ls = (l["amount_as_printed"] if field == "amount" else
-                  l["real_value_as_printed"] or l["value_as_printed"]).strip()  # values after 1854 are real values
-            x = ledger_amount(ls, l["unit_norm"]) if field == "amount" else ledger_value(ls)
-            if x is None or x == 0:
+            xs, shown = [], []
+            for t in targets:
+                ls = (t["amount_as_printed"] if field == "amount" else
+                      t["real_value_as_printed"] or t["value_as_printed"]).strip()  # values after 1854 are real values
+                xs.append(ledger_amount(ls, t["unit_norm"]) if field == "amount" else ledger_value(ls))
+                shown.append(ls)
+            if any(x is None for x in xs) or (field == "amount" and len({t["unit_norm"] for t in targets}) > 1):
+                continue
+            x = sum(xs)
+            if x == 0:
                 continue
             got = [(w, printed_number(v[fi])) for w, v in sorted(wit.items())]
             got = [(w, n) for w, n in got if n is not None]
             if not got:
                 continue
-            cls = {w: classify(x, n) for w, n in got}
+            parts = sum(1 for v in xs if v.denominator != 1)
+
+            def cls_of(n):
+                c = classify(x, n)
+                # each account is rounded before the print adds them up: allow one unit for each rounded part
+                if c not in AGREE and parts > 1 and abs(float(x) - n) < parts:
+                    return "agree, rounded"
+                return c
+            cls = {w: cls_of(n) for w, n in got}
             nums = Counter(n for _, n in got)
             agreeing = [w for w in cls if cls[w] in AGREE]
             if agreeing:
@@ -153,22 +188,33 @@ def main():
                 outcome = OUTCOMES[2]
             top, top_n = nums.most_common(1)[0]
             engines = {w[0] for w, n in got if n == top}
-            rows.append({"year": key[0], "origin": l["origin_as_printed"], "concept_id": key[2],
-                         "heading": l["heading_full"], "field": field, "unit": l["unit_norm"],
-                         "ledger_reading": ls, "printed_readings": "; ".join(f"{w[0]} {w[1]}: {n}" for w, n in got),
+            rows.append({"year": int(l["year"]), "origin": " + ".join(t["origin_as_printed"] for t in targets),
+                         "concept_id": l["concept_id"], "heading": l["heading_full"], "field": field,
+                         "unit": l["unit_norm"], "ledger_reading": " + ".join(shown),
+                         "printed_readings": "; ".join(f"{w[0]} {w[1]}: {n}" for w, n in got),
                          "n_readings": len(got), "n_agreeing": len(agreeing), "outcome": outcome,
                          "printed_modal": top, "modal_engines": "+".join(sorted(engines)),
-                         "modal_class": classify(x, top),
+                         "modal_class": cls_of(top),
                          "rel_diff": f"{abs(float(x) - top) / max(float(x), top, 1e-9):.4f}",
-                         "record_id": l["record_id"], "tna_ref": l["tna_ref"], "ledger_page": l["ledger_page"]})
+                         "printed_label": min(Counter(v[3] for v in wit.values()).items(),
+                                              key=lambda t: (-t[1], t[0]))[0],
+                         "origin_rule": rule, "ledger_lines": len(targets),
+                         "record_id": ";".join(t["record_id"] for t in targets), "tna_ref": l["tna_ref"],
+                         "ledger_page": l["ledger_page"]})
     with open(OUT / "cust4_vs_uktrade.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, list(rows[0].keys()), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    report(rows, years, ledger, unmapped)
+    # what the print could carry: ledger lines whose origin the print names that year (itself or within a whole)
+    named = set(printed_origins)
+    for (whole, y), (parts, _) in origins.sums.items():
+        if (y, whole) in printed_origins:
+            named |= {(y, p) for p in parts}
+    reach = sum(1 for r in ledger_rows if (int(r["year"]), origins.origin_id(r["origin_as_printed"])) in named)
+    report(rows, ledger_rows, reach, unmapped, stats)
 
 
-def report(rows, years, ledger, unmapped):
+def report(rows, ledger_rows, reach, unmapped, stats):
     def table(sel):
         out = ["| Year | Figures | " + " | ".join(OUTCOMES) + " | Borne out |", "|---" * (len(OUTCOMES) + 3) + "|"]
         for y in sorted({r["year"] for r in sel}) + ["All"]:
@@ -196,29 +242,71 @@ def report(rows, years, ledger, unmapped):
                 ", ".join(f"{b} {by[b]:,}" for _, b in bands) + ". By kind: " +
                 ", ".join(f"{k} {v:,}" for k, v in kinds.most_common()) + ".\n"]
 
-    amt = [r for r in rows if r["field"] == "amount"]
-    val = [r for r in rows if r["field"] == "value"]
-    n_keys = sum(1 for k in ledger if len(ledger[k]) == 1)
+    one = [r for r in rows if not r["origin_rule"]]
+    summed = [r for r in rows if r["origin_rule"]]
+    amt = [r for r in one if r["field"] == "amount"]
+    val = [r for r in one if r["field"] == "value"]
+    ids_one = {r["record_id"] for r in one}
+    ids_sum = {i for r in summed for i in r["record_id"].split(";")}
+    n_all = len(ledger_rows)
+    found = len(ids_one | ids_sum)
     lines = ["# CUST 4 ledgers (this layer) against the printed Annual Statements as read by two open models\n",
              "Generated by `scripts/compare_cust4_uktrade.py`; every figure is in `cust4_vs_uktrade.tsv`. The "
              "printed readings are the raw per-engine tables of uk-trade-db (Chandra and Infinity-Parser over the "
              "Annual Statements and the Accounts of Trade and Navigation): a trade year printed in several volumes "
              "has a reading per engine per printing. Rounding and units are set aside as in "
-             "`compare_cust4_printed.py`.\n",
-             f"Ledger years compared: {', '.join(map(str, sorted({r['year'] for r in rows})))}. Ledger lines with a "
-             f"unique year, origin and concept: {n_keys:,}; with at least one printed reading: "
-             f"{len({r['record_id'] for r in rows}):,}.\n",
-             "## Quantities\n", *table(amt), "", *flagged_section(amt),
-             "## Values\n",
-             "The ledgers and the print may value goods differently in some years, so a year where most values differ "
-             "is a difference of method, not of reading.\n", *table(val), "", *flagged_section(val)]
-    lines += answers_section(rows)
+             "`compare_cust4_printed.py`. Matching is by label, unit and origin only, never by figures "
+             "(`scripts/cust4_uktrade_labels.py`, `curated_uktrade_label_crosswalk.tsv`, "
+             "`curated_uktrade_article_groups.tsv`, `curated_uktrade_group_names.tsv`, "
+             "`curated_uktrade_origin_crosswalk.tsv`).\n",
+             "## How many ledger lines find their printed line\n",
+             f"Ledger years compared: {', '.join(map(str, sorted({r['year'] for r in rows})))}. The print gives a "
+             "line of its own only to the main commodities and the main origins of each; the rest it gathers under "
+             "'Other Countries' and unenumerated headings, so most ledger lines have no printed line to find.\n",
+             "| | Ledger lines |", "|---|---|",
+             f"| Entries with a concept, {min(r['year'] for r in ledger_rows)}–{max(r['year'] for r in ledger_rows)} "
+             f"| {n_all:,} |",
+             f"| of them, from an origin the print names that year (by itself or within a whole) | {reach:,} |",
+             f"| with at least one printed reading | {found:,} ({100 * found / n_all:.1f}% of all, "
+             f"{100 * found / reach:.1f}% of those from a named origin) |",
+             f"| – compared line for line | {len(ids_one):,} |",
+             f"| – compared as parts of an origin the print gives whole | {len(ids_sum - ids_one):,} |",
+             f"| Before the label repair and the crosswalks | {BEFORE['lines']:,} (of {BEFORE['of']:,} with a unique "
+             f"year, origin and concept; {BEFORE['quantities']:,} quantities and {BEFORE['values']:,} values) |", "",
+             "| The printed side, in the ledger years | Lines |", "|---|---|"]
+    lines += [f"| {k} | {v:,} |" for k, v in sorted(stats.items(), key=lambda t: -t[1]) if k.startswith("printed")]
+    lines += ["", "The label repair runs over every row of the volumes read, in reading order, before any year is "
+              "picked out. A row may be touched by more than one repair; a row 'given the ledger's group' had a "
+              "stale heading or only a differently worded one.\n",
+              "| Label repair | Rows |", "|---|---|"]
+    lines += [f"| {k} | {v:,} |" for k, v in sorted(stats.items(), key=lambda t: -t[1]) if k.startswith("rows")]
+    lines += ["",
+              "## Quantities, line for line\n", *table(amt), "", *flagged_section(amt),
+              "## Values, line for line\n",
+              "The ledgers and the print may value goods differently in some years, so a year where most values differ "
+              "is a difference of method, not of reading.\n", *table(val), "", *flagged_section(val),
+              "## Origins the print gives whole\n",
+              "Where the print has one line for an origin that the ledger keeps as several accounts "
+              "(`curated_uktrade_origin_crosswalk.tsv`, kind sum_of), the printed line is set against the sum of the "
+              "ledger's accounts. An agreement bears out every account in the sum; a difference may also be an "
+              "account this layer lacks or files under another heading, so these are kept apart from the tables "
+              "above.\n",
+              "### Quantities\n", *table([r for r in summed if r["field"] == "amount"]), "",
+              "### Values\n", *table([r for r in summed if r["field"] == "value"]), ""]
+    by_rule = Counter(r["origin_rule"] for r in summed if r["field"] == "value")
+    lines += ["| Whole and its parts | Values compared |", "|---|---|"] + \
+             [f"| {k} | {v:,} |" for k, v in by_rule.most_common()] + [""]
+    lines += answers_section(one)
     lines += ["## Printed labels not mapped to a concept\n",
-              f"{len(unmapped):,} printed labels ({sum(unmapped.values()):,} lines) found no concept; the most "
-              "frequent:\n", "| Printed label | Lines |", "|---|---|"]
+              f"{len(unmapped):,} repaired printed labels ({sum(unmapped.values()):,} lines) reach no concept "
+              "(`cust4_uktrade_labels_unmapped.tsv` lists them with the nearest ledger headings); the most "
+              "frequent:\n", "| Printed label (group / article, as keys) | Lines |", "|---|---|"]
     lines += [f"| {g} / {a} | {n:,} |" for (g, a), n in unmapped.most_common(25)]
     (OUT / "CUST4_VS_UKTRADE_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    for name, sel in (("quantities", amt), ("values", val)):
+    print(f"ledger lines {n_all:,}; from a named origin {reach:,}; with a printed reading {found:,} "
+          f"(line for line {len(ids_one):,}, in sums {len(ids_sum - ids_one):,})")
+    for name, sel in (("quantities", amt), ("values", val), ("summed quantities", [r for r in summed if r["field"] == "amount"]),
+                      ("summed values", [r for r in summed if r["field"] == "value"])):
         c = Counter(r["outcome"] for r in sel)
         print(f"{name} {len(sel):,}: " + ", ".join(f"{k} {c[k]:,}" for k in OUTCOMES))
 
