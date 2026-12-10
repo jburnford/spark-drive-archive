@@ -130,6 +130,7 @@ def main():
         wit = {w: v[0] for w, v in readings[key].items() if len(v) == 1}  # a witness with two lines is ambiguous
         if not wit:
             continue
+        v_line = ledger_value((l["real_value_as_printed"] or l["value_as_printed"]).strip())  # the line's £ value
         for field, fi in (("amount", 0), ("value", 1)):
             ls = (l["amount_as_printed"] if field == "amount" else
                   l["real_value_as_printed"] or l["value_as_printed"]).strip()  # values after 1854 are real values
@@ -153,6 +154,16 @@ def main():
                 outcome = OUTCOMES[2]
             top, top_n = nums.most_common(1)[0]
             engines = {w[0] for w, n in got if n == top}
+            # pounds the difference moves: a value's own difference; a quantity's priced at the line's unit price
+            # (the line's value over the larger of the two quantities)
+            stake = ""
+            if outcome != OUTCOMES[0]:
+                if field == "value":
+                    stake = f"{abs(float(x) - top):.0f}"
+                elif v_line and top > 0 and classify(x, top) not in AGREE:
+                    # priced at the lower of the two implied unit prices, so a quantity difference never counts
+                    # for more than the line's value however far apart the two figures are
+                    stake = f"{abs(float(x) - top) * float(v_line) / max(float(x), top):.0f}"
             rows.append({"year": key[0], "origin": l["origin_as_printed"], "concept_id": key[2],
                          "heading": l["heading_full"], "field": field, "unit": l["unit_norm"],
                          "ledger_reading": ls, "printed_readings": "; ".join(f"{w[0]} {w[1]}: {n}" for w, n in got),
@@ -160,6 +171,7 @@ def main():
                          "printed_modal": top, "modal_engines": "+".join(sorted(engines)),
                          "modal_class": classify(x, top),
                          "rel_diff": f"{abs(float(x) - top) / max(float(x), top, 1e-9):.4f}",
+                         "line_value": f"{float(v_line):.0f}" if v_line else "", "pounds_at_stake": stake,
                          "record_id": l["record_id"], "tna_ref": l["tna_ref"], "ledger_page": l["ledger_page"]})
     with open(OUT / "cust4_vs_uktrade.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, list(rows[0].keys()), delimiter="\t", lineterminator="\n")
@@ -196,6 +208,40 @@ def report(rows, years, ledger, unmapped):
                 ", ".join(f"{b} {by[b]:,}" for _, b in bands) + ". By kind: " +
                 ", ".join(f"{k} {v:,}" for k, v in kinds.most_common()) + ".\n"]
 
+    def misreading(r):
+        """A difference of the kind a misreading makes; larger ones are mostly lines matched to the wrong printed
+        line, a matching fault, and are not weighed."""
+        return r["modal_class"] in ("one digit differs", "differs by under 1%")
+
+    def money_section(sel, what):
+        """The differences weighed in pounds, against the value of the trade compared."""
+        bands = [(100, "under £100"), (1_000, "£100–1,000"), (10_000, "£1,000–10,000"),
+                 (100_000, "£10,000–100,000"), (float("inf"), "£100,000 or more")]
+        band = lambda r: next(b for t, b in bands if float(r["pounds_at_stake"]) < t)
+        out = [f"| Year | Trade compared | " + " | ".join(b for _, b in bands) +
+               " | £ at stake, agreed print | Share of trade | £ at stake, undecided |", "|---" * (len(bands) + 5) + "|"]
+        for y in sorted({r["year"] for r in sel}) + ["All"]:
+            s = sel if y == "All" else [r for r in sel if r["year"] == y]
+            total = sum(float(r["line_value"] or 0) for r in s)
+            f = [r for r in s if r["outcome"] == OUTCOMES[1] and r["pounds_at_stake"] and misreading(r)]
+            u = [r for r in s if r["outcome"] in OUTCOMES[2:] and r["pounds_at_stake"] and misreading(r)]
+            c = Counter(band(r) for r in f)
+            fs, us = sum(float(r["pounds_at_stake"]) for r in f), sum(float(r["pounds_at_stake"]) for r in u)
+            out.append(f"| {y} | £{total:,.0f} | " + " | ".join(f"{c[b]:,}" for _, b in bands) +
+                       f" | £{fs:,.0f} | {100 * fs / total if total else 0:.2f}% | £{us:,.0f} |")
+        skipped = sum(1 for r in sel if r["outcome"] != OUTCOMES[0] and not misreading(r))
+        return [f"### {what} weighed in pounds\n",
+                "A percentage overstates an error on a small line: 90% of 100 lb is nothing in British trade, 10% "
+                "of a million tons is a great deal. Here each difference is put in pounds sterling: a value's own "
+                "difference, a quantity's priced at its line's unit price (the line's value over the larger of the "
+                "two quantities, so no quantity difference counts for more than the line is worth). Only "
+                "differences of the kind a misreading makes are weighed (one digit, or under 1%); the "
+                f"{skipped:,} larger ones are mostly lines matched to the wrong printed line and are left out. The bands count the figures where two or more printed readings agree with each other "
+                "and not with the ledger; 'Share of trade' is their pounds at stake over the value of all the lines "
+                "compared that year (one ledger reading in about three such differences proved right on the page, "
+                "so these are upper bounds on this layer's errors). The undecided column adds the figures with "
+                "disagreeing or single printed readings.\n", *out, ""]
+
     amt = [r for r in rows if r["field"] == "amount"]
     val = [r for r in rows if r["field"] == "value"]
     n_keys = sum(1 for k in ledger if len(ledger[k]) == 1)
@@ -208,10 +254,11 @@ def report(rows, years, ledger, unmapped):
              f"Ledger years compared: {', '.join(map(str, sorted({r['year'] for r in rows})))}. Ledger lines with a "
              f"unique year, origin and concept: {n_keys:,}; with at least one printed reading: "
              f"{len({r['record_id'] for r in rows}):,}.\n",
-             "## Quantities\n", *table(amt), "", *flagged_section(amt),
+             "## Quantities\n", *table(amt), "", *flagged_section(amt), *money_section(amt, "Quantities"),
              "## Values\n",
              "The ledgers and the print may value goods differently in some years, so a year where most values differ "
-             "is a difference of method, not of reading.\n", *table(val), "", *flagged_section(val)]
+             "is a difference of method, not of reading.\n", *table(val), "", *flagged_section(val),
+             *money_section([r for r in val if r["year"] != 1870], "Values (1870 left out: valued differently)")]
     lines += answers_section(rows)
     lines += ["## Printed labels not mapped to a concept\n",
               f"{len(unmapped):,} printed labels ({sum(unmapped.values()):,} lines) found no concept; the most "

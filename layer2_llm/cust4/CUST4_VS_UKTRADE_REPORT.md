@@ -20,6 +20,22 @@ Ledger years compared: 1870, 1875, 1880, 1882, 1885, 1887, 1890, 1895, 1899. Led
 
 448 of 7,295 figures (6.14%, 95% 5.61–6.72%) are read the same way in two or more printed readings and differently in the ledger; in 417 of them both engines agree on the printed figure. By size of the difference: under 1% 176, 1–10% 91, 10% or more 181. By kind: one digit differs 323, differs by 1% or more 115, differs by under 1% 10.
 
+### Quantities weighed in pounds
+
+A percentage overstates an error on a small line: 90% of 100 lb is nothing in British trade, 10% of a million tons is a great deal. Here each difference is put in pounds sterling: a value's own difference, a quantity's priced at its line's unit price (the line's value over the larger of the two quantities, so no quantity difference counts for more than the line is worth). Only differences of the kind a misreading makes are weighed (one digit, or under 1%); the 342 larger ones are mostly lines matched to the wrong printed line and are left out. The bands count the figures where two or more printed readings agree with each other and not with the ledger; 'Share of trade' is their pounds at stake over the value of all the lines compared that year (one ledger reading in about three such differences proved right on the page, so these are upper bounds on this layer's errors). The undecided column adds the figures with disagreeing or single printed readings.
+
+| Year | Trade compared | under £100 | £100–1,000 | £1,000–10,000 | £10,000–100,000 | £100,000 or more | £ at stake, agreed print | Share of trade | £ at stake, undecided |
+|---|---|---|---|---|---|---|---|---|---|
+| 1875 | £101,505,062 | 3 | 2 | 2 | 2 | 0 | £63,184 | 0.06% | £12,684 |
+| 1880 | £116,021,022 | 14 | 10 | 8 | 8 | 1 | £383,556 | 0.33% | £127,766 |
+| 1882 | £106,248,335 | 15 | 8 | 10 | 3 | 0 | £169,300 | 0.16% | £71,232 |
+| 1885 | £111,206,365 | 18 | 10 | 4 | 3 | 0 | £83,841 | 0.08% | £287,252 |
+| 1887 | £76,596,024 | 11 | 2 | 5 | 2 | 0 | £124,376 | 0.16% | £77,683 |
+| 1890 | £132,902,103 | 37 | 17 | 9 | 5 | 2 | £659,689 | 0.50% | £30,906 |
+| 1895 | £154,493,628 | 24 | 16 | 6 | 2 | 0 | £117,219 | 0.08% | £42,260 |
+| 1899 | £154,408,008 | 38 | 18 | 14 | 3 | 1 | £281,783 | 0.18% | £312,822 |
+| All | £953,380,547 | 160 | 83 | 58 | 28 | 4 | £1,882,948 | 0.20% | £962,605 |
+
 ## Values
 
 The ledgers and the print may value goods differently in some years, so a year where most values differ is a difference of method, not of reading.
@@ -38,6 +54,22 @@ The ledgers and the print may value goods differently in some years, so a year w
 | All | 8,754 | 7,184 | 675 | 245 | 650 | 82.1% |
 
 675 of 8,754 figures (7.71%, 95% 7.17–8.29%) are read the same way in two or more printed readings and differently in the ledger; in 641 of them both engines agree on the printed figure. By size of the difference: under 1% 212, 1–10% 100, 10% or more 363. By kind: one digit differs 353, differs by 1% or more 309, differs by under 1% 13.
+
+### Values (1870 left out: valued differently) weighed in pounds
+
+A percentage overstates an error on a small line: 90% of 100 lb is nothing in British trade, 10% of a million tons is a great deal. Here each difference is put in pounds sterling: a value's own difference, a quantity's priced at its line's unit price (the line's value over the larger of the two quantities, so no quantity difference counts for more than the line is worth). Only differences of the kind a misreading makes are weighed (one digit, or under 1%); the 460 larger ones are mostly lines matched to the wrong printed line and are left out. The bands count the figures where two or more printed readings agree with each other and not with the ledger; 'Share of trade' is their pounds at stake over the value of all the lines compared that year (one ledger reading in about three such differences proved right on the page, so these are upper bounds on this layer's errors). The undecided column adds the figures with disagreeing or single printed readings.
+
+| Year | Trade compared | under £100 | £100–1,000 | £1,000–10,000 | £10,000–100,000 | £100,000 or more | £ at stake, agreed print | Share of trade | £ at stake, undecided |
+|---|---|---|---|---|---|---|---|---|---|
+| 1875 | £109,414,129 | 6 | 2 | 7 | 1 | 0 | £46,222 | 0.04% | £93,118 |
+| 1880 | £120,840,369 | 17 | 5 | 8 | 1 | 1 | £253,851 | 0.21% | £18,133 |
+| 1882 | £114,497,735 | 22 | 7 | 5 | 4 | 0 | £109,804 | 0.10% | £108,796 |
+| 1885 | £118,263,289 | 18 | 6 | 7 | 3 | 0 | £92,486 | 0.08% | £68,470 |
+| 1887 | £87,865,204 | 14 | 1 | 4 | 1 | 0 | £37,537 | 0.04% | £57,249 |
+| 1890 | £148,914,444 | 58 | 25 | 13 | 5 | 2 | £834,406 | 0.56% | £849,546 |
+| 1895 | £171,013,963 | 39 | 15 | 4 | 1 | 0 | £52,805 | 0.03% | £192,242 |
+| 1899 | £163,984,593 | 37 | 13 | 2 | 7 | 0 | £276,992 | 0.17% | £2,258,866 |
+| All | £1,034,793,726 | 211 | 74 | 50 | 23 | 3 | £1,704,103 | 0.16% | £3,646,420 |
 
 ## On the rows checked on the ledger page
 
@@ -94,8 +126,8 @@ The one-digit differences against the hand transcription of the print (`cust4_vs
 | CORDAGE / Cables (not of Iron), Twine, and Cable Yarn | 297 |
 | CHEESE / Imitation Cheese (including Lard Cheese, and all kinds of Artificial or Imitation Cheese) | 291 |
 | Cotton / Eastern Coast of Africa | 279 |
-| COPPER, ORE OF / Cables (not of Iron), Twine, and Cable Yarn | 278 |
 | ZINC / Unmanufactured | 278 |
+| COPPER, ORE OF / Cables (not of Iron), Twine, and Cable Yarn | 278 |
 | Oil / None | 274 |
 | GLASS / Eastern Coast of Africa | 273 |
 | Cotton / Rape | 268 |
