@@ -1,0 +1,29 @@
+# Dependencies only: this repository is a set of scripts and data, not an installable package.
+#   Verify the published files:  pip install .            then  python scripts/verify.py
+#   Rebuild from the sources:     pip install ".[build]"   then  scripts/build_all.sh
+# Versions are pinned exactly because the published Turtle, JSON-LD and TSV files are compared byte for byte
+# (MANIFEST.json hashes), and serialisation can change between library releases.
+# Tested on Python 3.12 (the version CI runs).
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-empire"
+version = "7.1"
+description = "Open Empire: historical trade SKOS vocabulary, open corpora and entity spine"
+license = "CC0-1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "rdflib==7.4.0",
+]
+
+[project.optional-dependencies]
+build = [
+    "duckdb==1.5.3",
+    "shapely==2.1.1",
+]
+
+[tool.setuptools]
+packages = []
