@@ -84,7 +84,9 @@ that could not be read; the rates are close to those of the parts admitted befor
   except 1812 (93%) and 1815 (97%).
 - Burma is entered under Bengal ('Bengal and Pegu', 'Bengal and Burmah', linked to the Bengal Presidency as the
   wider part) until 1880. From 1882 it has its own heading: 'British Burmah' in 1882 and 1885 is linked to Lower
-  Burma, and from 1887, after the annexation of Upper Burma, 'British Burmah' and 'Burmah' are linked to Myanmar.
+  Burma, and from 1887, after the annexation of Upper Burma, 'British Burmah' and 'Burmah' are linked to Burma
+  (British India) (Q2376315, at Rangoon), the item Layer 1 and the archive layer use for 1886–1937. 'The Birman
+  Empire' (1830–60) is the Konbaung kingdom (Q1062422, at Amarapura). Neither is linked to modern Myanmar.
 - Lines with no heading and no quantity whose value equals the sum of the other lines of their country (same year and
   division, possibly in the next part file) are the ledger's own total of that country, read as a line. They are kept
   as `country_total` (flag `unheaded_line_equals_country_sum`) and not counted: 1812 alone has 267, worth £42M.
