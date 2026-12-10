@@ -28,3 +28,7 @@ human_trade/raw_sources/
 # Superseded intermediate snapshots
 human_trade/layer1_human/grounding/commodities_concepts_v3.jsonl
 human_trade/layer1_human/grounding/open_empire_layer1_skos_v3.html
+
+# pip install . leaves these behind
+build/
+*.egg-info/

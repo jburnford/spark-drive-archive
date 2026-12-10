@@ -2,6 +2,7 @@
 """Build the GitHub Pages records from the released graphs (no private inputs or network)."""
 import csv
 import gzip
+import io
 import json
 import sys
 from collections import defaultdict
@@ -123,7 +124,12 @@ PREFIXES = {"skos": str(SKOS), "rdfs": str(RDFS), "owl": str(OWL), "dcterms": st
 def write_downloads(graph):
     bulk = DOCS / "data" / "open-empire.ttl.gz"
     bulk.parent.mkdir(exist_ok=True)
-    bulk.write_bytes(gzip.compress(turtle_text(graph, PREFIXES).encode("utf-8"), mtime=0))
+    # GzipFile rather than gzip.compress: from Python 3.12 gzip.compress(mtime=0) lets zlib write the
+    # header, whose OS byte differs from GzipFile's, so the same Turtle gave different bytes by Python version.
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0) as gz:
+        gz.write(turtle_text(graph, PREFIXES).encode("utf-8"))
+    bulk.write_bytes(buf.getvalue())
     void = f'''@base <{SITE}> .
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .

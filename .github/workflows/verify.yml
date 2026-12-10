@@ -1,0 +1,35 @@
+name: verify
+
+# Checks the published files on every push and pull request. Needs no restricted source.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install pinned dependencies
+        run: pip install .
+
+      - name: Verify published files
+        run: python scripts/verify.py
+
+      - name: Entity pages match a fresh build
+        run: |
+          python scripts/build_entity_pages.py
+          if [ -n "$(git status --porcelain docs/)" ]; then
+            echo "::error::docs/ is stale: run python scripts/build_entity_pages.py and commit the result"
+            git status --porcelain docs/ | head -50
+            exit 1
+          fi

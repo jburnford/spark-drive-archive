@@ -45,9 +45,10 @@ Run `python scripts/build_entity_pages.py` to generate the static pages from the
 
 ## Build, Version and Verification
 - **Version 7.1** (`MANIFEST.json`): one record of the vocabulary version, namespaces, Wikidata snapshot, curated-table sizes and a SHA-256 for every published file.
-- **Verify the published files** without any restricted source: `pip install rdflib && python scripts/verify.py` (file hashes, Turtle = JSON-LD, core ⊂ extended, the end-use graph joins to the vocabulary by IRI, tier filters, clean hierarchy, plausible dates).
-- **Rebuild everything** in dependency order: `scripts/build_all.sh` (needs the raw sources and external data roots; override with `OE_WD_SLIM_GLOB`, `OE_OCR_ROOT`, `OE_GUTENBERG_ROOT`, `OE_CUST4_ROOT`). Outputs are deterministic.
+- **Verify the published files** without any restricted source: `pip install . && python scripts/verify.py` (dependencies pinned in `pyproject.toml`; GitHub Actions runs the same check on every push, and also fails if the entity pages under `docs/` differ from a fresh build) (file hashes, Turtle = JSON-LD, core ⊂ extended, the end-use graph joins to the vocabulary by IRI, tier filters, clean hierarchy, plausible dates).
+- **Rebuild everything** in dependency order: `pip install ".[build]"`, then `scripts/build_all.sh` (needs the raw sources and external data roots; override with `OE_WD_SLIM_GLOB`, `OE_OCR_ROOT`, `OE_GUTENBERG_ROOT`, `OE_CUST4_ROOT`). Outputs are deterministic.
 - `archive/end_use_pilot/` holds the superseded 3-industry pilot. Do not load it alongside the end-use network.
+- `archive/superseded_scripts/` holds the Layer-1 grounding and SKOS scripts from before v4; the build no longer runs them.
 
 ## Repository Layout
 - `SOURCES.md` — Provenance, license/rights tier, and publishability rules for every collection (including the 6 Wave 1b commercial dictionaries).
