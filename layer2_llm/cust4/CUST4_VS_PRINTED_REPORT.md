@@ -35,10 +35,11 @@ The ledgers and the print value goods differently in some years (the print's com
 
 ## Checked on the ledger page
 
-The 77 quantities that differ in one digit are in `cust4_vs_printed_to_check.csv` for checking on the ledger page image; 29 answered so far.
+The 77 quantities that differ in one digit are in `cust4_vs_printed_to_check.csv` for checking on the ledger page image; 55 answered so far.
 
 | On the ledger page | Figures |
 |---|---|
-| the page bears out the printed figure: this layer misread the ledger | 20 |
-| the page bears out this layer's reading: the difference is in the print, its transcription or the compiling | 9 |
+| the page bears out the printed figure: this layer misread the ledger | 34 |
+| the page bears out this layer's reading: the difference is in the print, its transcription or the compiling | 20 |
+| the page has a third figure: this layer misread the ledger, and the print differs from it | 1 |
 

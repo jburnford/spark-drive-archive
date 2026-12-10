@@ -127,6 +127,31 @@ The one-digit differences against the hand transcription of the print (`cust4_vs
 | 1857 | | 1202 | (no model reading matched) | |
 | 1885 | 32910 | 32210 (ledger misread) | Chandra as_1885: 46484; Infinity as_1885: 46484 | printed readings agree with each other, not with the ledger |
 | 1895 | | 1653 | (no model reading matched) | |
+| 1875 | | 5816 | (no model reading matched) | |
+| 1899 | 1848 | 1878 (ledger misread) | Chandra as_1899: 1878; Infinity as_1899: 1878 | printed readings agree with each other, not with the ledger |
+| 1867 | | 72914 | (no model reading matched) | |
+| 1895 | | 446 | (no model reading matched) | |
+| 1885 | 157283 | 159283 (ledger misread) | Chandra as_1885: 159293; Infinity as_1885: 159283 | printed readings disagree, none with the ledger |
+| 1895 | 5660 | 5600 (ledger misread) | Chandra as_1897: 5600; Infinity as_1897: 5600; Infinity as_1899: 5600; Infinity tn_1899: 5600 | printed readings agree with each other, not with the ledger |
+| 1885 | 28552 | 28252 (ledger misread) | Chandra as_1885: 28252 | one printed reading, differing |
+| 1890 | 334811 | 337811 (ledger misread) | Chandra as_1890: 397811; Infinity as_1890: 337811 | printed readings disagree, none with the ledger |
+| 1885 | | 1002 | (no model reading matched) | |
+| 1895 | 2514 | 2514 (ledger reading right) | Chandra as_1897: 2514; Infinity as_1899: 2514 | a printed reading agrees |
+| 1895 | 13330 | 13330 (ledger reading right) | Chandra as_1895: 13330; Chandra as_1897: 13330; Infinity as_1895: 13330; Infinity as_1899: 13330 | a printed reading agrees |
+| 1895 | | 99774 | (no model reading matched) | |
+| 1895 | | 11880 | (no model reading matched) | |
+| 1899 | | 1225 | (no model reading matched) | |
+| 1885 | | 18618 | (no model reading matched) | |
+| 1899 | 60707 | 60707 (ledger reading right) | Chandra as_1899: 69707; Chandra tn_1901: 60707; Infinity as_1899: 69707 | a printed reading agrees |
+| 1882 | | 5258770 | (no model reading matched) | |
+| 1885 | | 29588 | (no model reading matched) | |
+| 1887 | | 63316 | (no model reading matched) | |
+| 1857 | | 3651 | (no model reading matched) | |
+| 1890 | 6748231 | 6748231 (ledger reading right) | Chandra as_1890: 6743231; Infinity as_1890: 6743231 | printed readings agree with each other, not with the ledger |
+| 1882 | | 93705 | (no model reading matched) | |
+| 1899 | 476570 | 476870 (ledger misread) | Chandra as_1899: 476870; Infinity as_1899: 476870 | printed readings agree with each other, not with the ledger |
+| 1867 | | 9690 | (no model reading matched) | |
+| 1895 | | 6457 | (no model reading matched) | |
 
 ## Printed labels not mapped to a concept
 
