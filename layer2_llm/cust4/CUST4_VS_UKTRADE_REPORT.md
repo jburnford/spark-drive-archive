@@ -152,6 +152,9 @@ The one-digit differences against the hand transcription of the print (`cust4_vs
 | 1899 | 476570 | 476870 (ledger misread) | Chandra as_1899: 476870; Infinity as_1899: 476870 | printed readings agree with each other, not with the ledger |
 | 1867 | | 9690 | (no model reading matched) | |
 | 1895 | | 6457 | (no model reading matched) | |
+| 1895 | | 67626 | (no model reading matched) | |
+| 1895 | | 77572 | (no model reading matched) | |
+| 1885 | 35425 | 35435 (ledger misread) | Chandra as_1885: 35435 | one printed reading, differing |
 
 ## Printed labels not mapped to a concept
 
