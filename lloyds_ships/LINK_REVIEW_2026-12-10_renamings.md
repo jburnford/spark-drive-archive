@@ -1,0 +1,79 @@
+# Renaming pass, 2026-12-10
+
+The registers print former names ("(ex William D. Lawrence)", "(late Atlantic)") and, in the 1860s-70s, later ones ("Now named Joquina").
+
+- `renamings.py` (new) reads them from `ships_*.tsv` and `ships_late_*.tsv` into `renamings.tsv` (entry_id, vol, kind former/later, other_name, text): 20,532 names from 18,062 entries, mostly 1886-1900 ("ex"), about 2,200 in 1851-1876 ("late", "Now named"). Run it after the parsers and before `link_ships.py`.
+- `link_ships.py`: new renaming pass after the two linking rounds, before gap fill (`--no-renames` turns it off). An entry joins the one ship that carried the other name in an earlier (former) or later (later) volume, when build year agrees within a year, tonnage within 10% or place built agrees, tonnages are not more than 25% apart, official numbers do not differ, and the usual guard allows it. Links are marked `renamed` in `ship_links.tsv`.
+- Result: 3,088 of 20,528 notes joined a ship (15,433 found no ship of that name, mostly because the earlier volume is missing; 501 ambiguous; 1,476 refused because both ships already held that volume). 1,069 of the joins bridge 1886+ to 1830-1876. Ships 257,692 -> 254,598; one-volume ids 149,145 -> 147,029.
+- Example: William D. Lawrence (1874, Maitland NS, 2,459 tons) is now one ship in nine volumes, 1874-76 under that name and 1886-1899 as Kommandør Svend Føyn.
+- Check: 12 renaming links drawn at random (seed 7); all 12 agree on place and year built and on tonnage within 5%; three looked at on the page images (Olive S. Southard/Frey, Russia ex Richard Hutchison, Blanch/Anna ex Blanch) are the same ship. Official numbers on renaming links under one flag: 62 same, 18 differ (incl. one-digit misreadings); 71 more differ because the flag changed with the sale (a new national number), which the evaluation's measure 1 counts as "different" - that is why its same-number share fell from 78.0% to 77.5%.
+- Backup before this: `pre_renames_2026-12-10/` (its `link_ships.py` copy already has the pass; `--no-renames` gives the earlier run).
+
+## 1889 fix (same day)
+
+- 1889 is the Google scan (`lloydsregisters28unkngoog`, `parse_late.py` family "b"). About half its table rows were dropped. Causes: on many pages the scan cut off the left margin, so the entry-number, official-number and signal columns are missing (checked on PDF p.573: River Ganges, River Garry etc. have no number visible); elsewhere the entry number was read into the name cell ("5 Philomel"); and three-letter signal codes ("QMD") made the parser reject the id cell.
+- `parse_late.py`: family "b" now splits a number off the name cell, accepts 3-letter signal codes, and takes a row with no number when it opens with a name or dash and has a tonnage and a build year. The dash rule also recovers 7 rows in 1892St and 70 in 1893St ("135 —"). Other volumes unchanged.
+- 1889: 8,324 -> 11,947 entries (2,369 without a number); linked to another volume 6,110 -> 8,092. Overall 846,914 entries -> 256,019 ships; registry 268,734 live ids. Run `renamings.py` again after any reparse: entry ids shift.
+- Recovered rows are no worse on tonnage than the numbered ones (16% vs 22% more than 25% off their ship's median). The 22% is itself high: 1889 prints net, gross and under-deck tonnage and the parser may not always take the one the other volumes print. Not looked into.
+- Backup before this: `pre_1889fix_2026-12-10/`.
+
+# Tonnage: net for 1892-1900, 2026-12-10
+
+**What was wrong.** The registers print more than one tonnage, and not in the same order:
+
+- **1830-1890, including 1889 and the Universal Register (1886, 1890):** register (net) tonnage comes first. The 1889 header reads "Register Tonnage / Gross / Under Deck".
+- **1892-1900, sailing and steam:** the books print gross first, then under deck, then net. The 1892 steamers header reads "Regist'd Tonnage: Gross / Under deck / Net". The 1896 sailing header reads "Total / Sous le Pont - Net". Sailing books often print net alone ("-125") or space out its digits ("-4 9 5").
+
+The parser took the first figure in every book. So 1892-1900 carried gross while every earlier book carried net. For a steamer the two differ by about a third, so the 1890 and 1892 entries for the same steamer looked like different ships. Checked on the page images: 1892St p.300, 1896SV p.300.
+
+**Evidence.** Linked entries were compared with the same ship's 1886-1890 tonnage (within 5%):
+
+| | Gross (old reading) | Net (new reading) |
+|---|---|---|
+| 1892-1898 steamers | about 3% | about 80% |
+| 1892-1900 sailing | about 55% | 70-90% |
+
+Where only one figure could be read, it matched 1886-1890 within 10% for about 89% of sailing entries but only about 12% of steamer entries.
+
+**Change.**
+- `parse_late.py` (families a and s):
+  - `tons` = net, the last figure;
+  - new columns `tons_gross` and `tons_basis` (net / gross / register);
+  - a lone figure is kept for sailing ships (as gross), but left blank for steamers.
+- `link_ships.py`: `tpair()`. Two entries that both print gross (1892-1900) are compared on gross, so a steamer that lost its net line in the OCR still links within the 1890s. All other pairs compare `tons`. This applies in the scoring, the twin pass and the gap fill.
+- `registry.py`: an entry whose old key held gross is found again by it. See "Registry" below.
+
+**Before → after** (`backups/pre_netfix_2026-12-10/` → now):
+
+| | Before | After |
+|---|---|---|
+| Ship ids | 256,019 | 251,980 |
+| Entries linked to another volume | 82.2% | 82.6% |
+| Ships in 3+ volumes | 83,484 | 84,304 |
+| Tonnage more than 25% from the ship's median | 9.6% | 8.0% |
+| Build year conflicts | 2.09% | 2.13% |
+| Official numbers on links: same | 77.4% | 77.3% |
+| Official numbers on links: different | 11.05% | 11.16% |
+| Ships sharing 1890 and 1892St | 2,550 | 3,745 |
+| Ships sharing 1889 and 1892St | 2,474 | 3,086 |
+| Ships sharing 1890 and 1892SV | 9,442 | 9,830 |
+| Ships sharing 1896SV and 1897SV | 11,804 | 12,343 |
+| Ships sharing 1899SV and 1900SV | 5,147 | 5,255 |
+| Same number, same name, left apart | 2,296 | 2,212 |
+
+Every volume from 1886 on links as well as or better than before: 1890 from 73% to 76%, 1897SV from 85% to 88%.
+
+**The intermediate run, and what it showed.** A first run used net only. It lost 1-3 points in the 1893-1898 steamer books and in 1899-1900 sailing. Steamers with no readable net, and rig words read as names ("WoodBn") that had linked on identical gross, lost their only tonnage. Comparing gross within the 1890s brought those back.
+
+**Checked.** A sample of new 1890↔1892St joins: same name, identical net tonnage, same year and place (Kaffir 189, Cachar 2231, Arlando 660 ...). Of 144 new pairs where both entries carry an official number:
+- 86 agree;
+- most of the other 58 are one or two misread digits (Atrato 93512/95512, Capulet 87956/87958), with identical tonnage, year and name.
+
+**Not checked.** Whether the slight rise in "different" official numbers (11.05% to 11.16%) holds any wrong joins beyond such misreadings. The 1892-1900 tonnage column was only checked on two page images.
+
+**Registry.** The registry's entry key includes tons. The first three runs today minted new ids for most 1892-1900 entries, leaving their old ids "live" with no entries (297,219 live). Repaired:
+1. Replayed run 7 from `pre_1889fix_2026-12-10` and the `pre_netfix` linking. The ids came out identical to the saved run 7; 26 place keys differ by spellings learned since.
+2. Ran once with `registry.py`, which now also tries the old (gross) key. Result: 266,451 live ids.
+3. Of 90,215 entries from 1892-1900 whose key changed, 89,111 (98.8%) keep their old id. The 857 that moved belong to ships the linking regrouped.
+
+The discarded registry files are in `backups/registry_runs8-10_discarded/`. Ids minted in those discarded runs no longer exist; none had been used outside this folder.
