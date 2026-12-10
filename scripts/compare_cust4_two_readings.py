@@ -21,7 +21,8 @@ for this layer's errors only); `cust4_two_readings_to_check.csv` lists every dis
 which reading is the machine's, for deciding on the page images.
 
 Outputs (layer2_llm/cust4/): cust4_two_readings.tsv (every compared figure on which the readings differ, with the
-evidence and verdict) and CUST4_TWO_READINGS_REPORT.md (the scores). Regenerated on every run.
+evidence and verdict), CUST4_TWO_READINGS_REPORT.md (the scores) and cust4_two_readings_error_sizes.html (a
+histogram of the misreadings by pounds at stake). Regenerated on every run.
 """
 import csv
 import gzip
@@ -478,6 +479,10 @@ def load_hand():
             d = HAND_DIV[r["destination_as_printed"]]
             if d == "England" and int(r["year_start"]) >= 1830:
                 d = "United Kingdom"  # the ledgers from 1830 have one division; Layer 1 labels it England
+            # The hand series sometimes gives one name to two rows in a division: the same line copied twice, or two
+            # ledger lines under one name (1837 Canada has two "Lathwood 5ft long or upwards", one of them the
+            # ledger's "under 5 feet"). Keep every row; main() compares the division only if the rows agree.
+            ln.setdefault("copies", defaultdict(list))[d].append((r["amount_as_printed"], r["value_as_printed"]))
             ln["amount"][d] = r["amount_as_printed"]
             ln["value"][d] = r["value_as_printed"]
             ln["rows"][d] = r["record_id"]
@@ -494,23 +499,46 @@ def load_hand_checked():
     return {(r["record_id"].strip(), r["field"].strip()): r["evidence"].strip() for r in read_tsv(HAND_CHECKED)}
 
 
+CHECK_ANSWERS = Path(os.environ.get("OE_CHECK_ANSWERS",
+                                   "/mnt/data/jic823/oe_trial/check_answers/two_readings_answers.jsonl"))
+
+
+def check_sheet_rows():
+    """The check sheet's rows, with the answers logged by scripts/check_two_readings_app.py laid over them (the
+    log is kept outside the repository copy, so answers survive a sync that overwrites the sheet)."""
+    if not CHECK_SHEET.exists():
+        return []
+    with open(CHECK_SHEET, encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    if CHECK_ANSWERS.is_file():
+        log = {}
+        for line in CHECK_ANSWERS.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                a = json.loads(line)
+                log[a["key"]] = a
+        for r in rows:
+            a = log.get("|".join((r["record_id"], r["field"], r["reading_1"], r["reading_2"])))
+            if a:
+                for f in ("which_is_right", "unsure", "figure_on_page", "notes"):
+                    r[f] = a.get(f, "")
+    return rows
+
+
 def load_curated():
     """Verdicts decided outside the sums and rates: the answers on the page-image check sheet, and
     curated_cust4_two_reading_verdicts.tsv (record_id, field, verdict 'layer' / 'hand' / 'both' / 'not_same_line',
     evidence), which must look for both readers' errors alike."""
     out = {}
-    if CHECK_SHEET.exists():
-        with open(CHECK_SHEET, encoding="utf-8", newline="") as fh:
-            for i, r in enumerate(csv.DictReader(fh), 2):
-                a = (r.get("which_is_right") or "").strip().lower()
-                if not a:
-                    continue
-                if a not in {"1", "2", "neither", "both", "illegible", "not found"}:
-                    raise SystemExit(f"{CHECK_SHEET.name} line {i}: which_is_right must be 1, 2, neither, both, "
-                                     "illegible or not found")
-                out[(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"])))] = (
-                    "image:" + a, r["reading_1"], r["reading_2"], (r.get("figure_on_page") or "").strip(),
-                    (r.get("notes") or "").strip())
+    for i, r in enumerate(check_sheet_rows(), 2):
+        a = (r.get("which_is_right") or "").strip().lower()
+        if not a:
+            continue
+        if a not in {"1", "2", "neither", "both", "illegible", "not found"}:
+            raise SystemExit(f"{CHECK_SHEET.name} line {i}: which_is_right must be 1, 2, neither, both, "
+                             "illegible or not found")
+        out[(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"])))] = (
+            "image:" + a, r["reading_1"], r["reading_2"], (r.get("figure_on_page") or "").strip(),
+            (r.get("notes") or "").strip(), (r.get("unsure") or "").strip().lower() in ("yes", "1", "true"))
     if VERDICTS.exists():
         for i, r in enumerate(read_tsv(VERDICTS), 2):
             v = r["verdict"].strip()
@@ -827,6 +855,7 @@ def compare_timber(curated, used_curated, hand_checked):
             continue
         ln, lc = mine[0], cands[0]
         counts["compared"] += 1
+        counts["pounds"] += (ln["v"] or 0) / 960
         # the closest pair of readings the two notations allow: neither reader is held to the other's notation
         dist, _, _, lq, hq = min((abs(l - h), i, j, l, h) for i, l in enumerate(lc) for j, h in enumerate(hand))
         if dist < tol:
@@ -839,12 +868,13 @@ def compare_timber(curated, used_curated, hand_checked):
         if cv:
             used_curated.add((ln["record_id"], "amount"))
             if cv[0].startswith("image:"):
-                ans, r1, r2, on_page, cnote = cv
+                ans, r1, r2, on_page, cnote, unsure = cv
                 right = {"1": r1, "2": r2}.get(ans[6:])
                 verdict = ("hand" if right == ln["amount"] else "layer" if right == hand_reading else
                            "both" if ans[6:] == "neither" else "same_on_page" if ans[6:] == "both" else None)
-                basis, strength = "page_image", "strong"
-                note = f"checked on the page image: {ans[6:]}" + (f", the page reads {on_page}" if on_page else "")
+                basis, strength = "page_image", ("not sure" if unsure else "strong")
+                note = f"checked on the page image: {ans[6:]}" + (" (not sure)" if unsure else "") + \
+                    (f", the page reads {on_page}" if on_page else "")
             else:
                 verdict, note = cv
                 basis, strength = "curated", "strong"
@@ -880,7 +910,8 @@ def compare_timber(curated, used_curated, hand_checked):
                                                                                  digits(hand_reading)) else "other",
                      "misread_by": verdict or "undecided", "evidence": basis, "strength": strength, "note": note,
                      "record_id": ln["record_id"], "hand_record_id": f"{TIMBER_SHEET}:{y}:{rec['group']}:{rec['colony']}",
-                     "source": "timber workbook"})
+                     "source": "timber workbook",
+                     "_size": (float(dist / max(lq, hq)), float(dist / max(lq, hq)) * ln["v"] / 960 if ln["v"] else None)})
     return rows, counts
 
 
@@ -927,6 +958,7 @@ def main():
     n_fig = Counter()
     line_err = Counter()
     excluded_pairs = 0
+    skipped_fig = 0
     for h, l in pairs:
         line_flags = set()
         pf = Counter()
@@ -935,7 +967,15 @@ def main():
                 a, b = l[field].get(div, "").strip(), h[field].get(div, "").strip()
                 if not a or not b or (field == "amount" and is_value_unit(l["unit"])):
                     continue
+                copies = h.get("copies", {}).get(div, [])
+                fi = 0 if field == "amount" else 1
+                if any(not same(field, c[fi], b, l["unit"]) for c in copies if c[fi].strip()):
+                    # which of the hand's rows is this ledger line cannot be told without looking at the figures
+                    skipped_fig += 1
+                    continue
                 pf[field] += 1
+                lv = line_farthings(l["value"].get(div, ""), h["value"].get(div, ""))
+                pf["pounds"] += (lv or 0) / 960
                 c = compare(field, a, b, l["unit"])
                 if c != "differ":
                     pf["rounded"] += c == "rounded"
@@ -948,7 +988,7 @@ def main():
                     cv = curated[ck]
                     used_curated.add(ck)
                     if cv[0].startswith("image:"):
-                        ans, r1, r2, on_page, cnote = cv
+                        ans, r1, r2, on_page, cnote, unsure = cv
                         ans = ans[6:]
                         right = {"1": r1, "2": r2}.get(ans)
                         if ans in ("1", "2"):
@@ -959,9 +999,9 @@ def main():
                             verdict = None  # the page bears both readings out: a notation the comparison missed
                         else:
                             verdict = None
-                        basis, strength = "page_image", "strong"
-                        note = f"checked on the page image: {ans}" + (f", the page reads {on_page}" if on_page else "") + \
-                            (f"; {cnote}" if cnote else "")
+                        basis, strength = "page_image", ("not sure" if unsure else "strong")
+                        note = f"checked on the page image: {ans}" + (" (not sure)" if unsure else "") + \
+                            (f", the page reads {on_page}" if on_page else "") + (f"; {cnote}" if cnote else "")
                         if ans == "both":
                             verdict, note = "same_on_page", note
                     else:
@@ -1008,6 +1048,7 @@ def main():
                              "origin": l["origin"], "heading": l["heading"], "hand_name": h["name"],
                              "concept_id": l["concept"], "division": div, "field": field, "unit": l["unit"],
                              "machine_reading": a, "hand_reading": b, "kind": kind, "misread_by": verdict,
+                             "_size": size_of(field, a, b, l["unit"], lv),
                              "evidence": basis, "strength": strength, "note": note, "record_id": rid,
                              "hand_record_id": h["rows"].get(div, ""), "_pair": id(h)})
         pair_rows = [r for r in rows if r.get("_pair") == id(h)]
@@ -1020,7 +1061,7 @@ def main():
         if any(r["misread_by"] == "not_same_line" for r in pair_rows):
             excluded_pairs += 1
             pf["excluded"] = pf["amount"] + pf["value"]
-            pf["amount"] = pf["value"] = pf["rounded"] = 0
+            pf["amount"] = pf["value"] = pf["rounded"] = pf["pounds"] = 0
         n_fig.update(pf)
         n_fig["era_" + era(l["year"])] += pf["amount"] + pf["value"]
     timber_rows, timber_counts = [], None
@@ -1032,9 +1073,13 @@ def main():
 
     for r in rows:
         r["source"] = "Layer 1 CUST 4 series"
+    for r in rows + timber_rows:
+        rel, pounds = r["_size"]
+        r["rel_diff"] = f"{rel:.4f}" if rel is not None else ""
+        r["pounds_at_stake"] = f"{pounds:.2f}" if pounds is not None else ""
     cols = ["source", "year", "tna_ref", "ledger_page", "origin", "heading", "hand_name", "concept_id", "division",
-            "field", "unit", "machine_reading", "hand_reading", "kind", "misread_by", "evidence", "strength", "note",
-            "record_id", "hand_record_id"]
+            "field", "unit", "machine_reading", "hand_reading", "rel_diff", "pounds_at_stake", "kind", "misread_by",
+            "evidence", "strength", "note", "record_id", "hand_record_id"]
     with open(OUT / "cust4_two_readings.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, cols, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         w.writeheader()
@@ -1043,23 +1088,169 @@ def main():
             w.writerow(r)
 
     write_check_sheet(rows + timber_rows)
-    report(rows, len(pairs) - excluded_pairs, excluded_pairs, n_fig, skipped, timber_rows, timber_counts)
+    write_error_sizes(rows)
+    report(rows, len(pairs) - excluded_pairs, excluded_pairs, n_fig, skipped, timber_rows, timber_counts, skipped_fig)
+
+
+ERROR_SIZE_BANDS = [(1, "Under £1"), (10, "£1–10"), (100, "£10–100"), (1000, "£100–1,000"), (None, "£1,000 or more")]
+
+
+def write_error_sizes(rows):
+    """cust4_two_readings_error_sizes.html: a histogram of Layer 1's misreadings by pounds at stake, one column per
+    reader in each band and the undecided ones as an outline; rebuilt on every run with the page answers so far."""
+    labels = [b for _, b in ERROR_SIZE_BANDS] + ["No value on line"]
+
+    def band(pounds):
+        if pounds is None:
+            return len(ERROR_SIZE_BANDS)
+        return next(i for i, (lim, _) in enumerate(ERROR_SIZE_BANDS) if lim is None or pounds < lim)
+
+    l1 = [r for r in rows if r["source"].startswith("Layer 1")]
+    data = {k: [0] * len(labels) for k in ("gemini", "hand", "undecided")}
+    for r in l1:
+        k = {"layer": "gemini", "hand": "hand", "undecided": "undecided"}.get(r["misread_by"])
+        if k:
+            data[k][band(r["_size"][1])] += 1
+    big = {w: Counter(r["year"] for r in l1 if r["misread_by"] == w and (r["_size"][1] or 0) >= 100)
+           for w in ("layer", "hand")}
+    years = lambda c: ", ".join(f"{y} ({n})" if n > 1 else y for y, n in sorted(c.items())) or "none"
+    both = sum(r["misread_by"] == "both" for r in l1)
+    unsure = sum(r["strength"] == "not sure" and r["misread_by"] in ("layer", "hand") for r in l1)
+    note = (f"Above £100 the hand transcription misread {sum(big['hand'].values())} figures and Gemini "
+            f"{sum(big['layer'].values())}. By ledger year, Gemini: {years(big['layer'])}; the hand: "
+            f"{years(big['hand'])}. Not shown: {both} figures both misread. {unsure} of the misreadings counted "
+            f"{'rests' if unsure == 1 else 'rest'} on a page answer marked not sure. Lines with no value (quantities only) cannot be weighed in pounds.")
+    checked = sum(1 for r in check_sheet_rows() if r.get("which_is_right"))
+    top = max(max(v) for v in data.values()) or 1
+    step = 5 if top <= 20 else 10 if top <= 60 else 20
+    ticks = list(range(0, -(-top // step) * step + 1, step))
+    page = (ERROR_SIZE_PAGE.replace("__DATA__", json.dumps(data)).replace("__MAX__", str(max(ticks[-1], top * 1.12)))
+            .replace("__TICKS__", json.dumps(ticks)).replace("__CHECKED__", f"{checked:,}").replace("__NOTE__", note))
+    (OUT / "cust4_two_readings_error_sizes.html").write_text(page, encoding="utf-8")
+
+
+ERROR_SIZE_PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CUST 4: misreadings by pounds at stake</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e6e6e6; --series-1: #257de0; --series-2: #f47230;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #2e2e2e; --series-1: #338ced; --series-2: #e76624;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #2e2e2e; --series-1: #338ced; --series-2: #e76624;
+}
+body { margin: 0; }
+.viz-root { background: var(--surface-1); color: var(--text-primary); font: 14px/1.45 system-ui, sans-serif;
+  padding: 20px 24px; max-width: 900px; }
+h1 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); margin: 0 0 14px; max-width: 760px; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 6px; font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw.undec { border: 1.5px dashed var(--text-secondary); box-sizing: border-box; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 12px; }
+svg .val { fill: var(--text-primary); font-size: 11.5px; }
+svg .cat { fill: var(--text-primary); font-size: 12.5px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--grid); border-radius: 6px; padding: 6px 9px; font-size: 12.5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; white-space: nowrap; }
+details { margin-top: 14px; }
+summary { cursor: pointer; color: var(--text-secondary); }
+table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 12px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+.note { color: var(--text-secondary); font-size: 12.5px; margin-top: 12px; max-width: 760px; }
+</style></head>
+<body><div class="viz-root">
+<h1>Misreadings by pounds at stake</h1>
+<p class="sub">CUST 4, British North America, 1809–1852 (Layer 1 hand series): figures where the Gemini layer and
+the hand transcription disagree, by how many pounds the misreading moves the line's value, in bands a factor of ten
+apart. Each misreading is put to the reader a check showed wrong: ledger sums, the official rate, or the page image
+(__CHECKED__ rows checked on the page so far).</p>
+<div class="legend">
+  <span><i class="sw" style="background:var(--series-1)"></i>Gemini misread</span>
+  <span><i class="sw" style="background:var(--series-2)"></i>Hand transcription misread</span>
+  <span><i class="sw undec"></i>Not yet decided</span>
+</div>
+<svg id="chart" viewBox="0 0 860 372" role="img" aria-label="Grouped column chart of misreadings by pounds at stake"></svg>
+<div class="tip" id="tip"></div>
+<p class="note">__NOTE__</p>
+<details><summary>Table view</summary>
+<table id="tbl"><thead><tr><th>Pounds at stake</th><th>Gemini misread</th><th>Hand misread</th><th>Not yet decided</th></tr></thead><tbody></tbody></table>
+</details>
+</div>
+<script>
+const BINS = ["Under £1", "£1–10", "£10–100", "£100–1,000", "£1,000 or more", "No value on line"];
+const DATA = __DATA__;
+const W = 860, H = 372, L = 44, R = 8, T = 30, B = 46;
+const max = __MAX__, ticks = __TICKS__;
+const svg = document.getElementById("chart"), ns = "http://www.w3.org/2000/svg";
+const el = (n, a, p = svg) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+const y = v => T + (H - T - B) * (1 - v / max);
+for (const t of ticks) {
+  el("line", {x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: "var(--grid)", "stroke-width": 1});
+  el("text", {x: L - 8, y: y(t) + 4, "text-anchor": "end"}).textContent = t;
+}
+const n = BINS.length, gapBefore = 26;               // extra air before the "no value" group
+const slot = (W - L - R - gapBefore) / n, bw = 22, gap = 2;
+const series = [["gemini", "var(--series-1)", "Gemini misread"], ["hand", "var(--series-2)", "Hand transcription misread"],
+                ["undecided", null, "Not yet decided"]];
+const tip = document.getElementById("tip");
+const roundTop = (x, y0, w, h, r) => h <= 0 ? "" :
+  `M${x},${y0 + h}V${y0 + Math.min(r, h)}Q${x},${y0} ${x + Math.min(r, w / 2)},${y0}H${x + w - Math.min(r, w / 2)}Q${x + w},${y0} ${x + w},${y0 + Math.min(r, h)}V${y0 + h}Z`;
+BINS.forEach((bin, i) => {
+  const cx = L + slot * i + slot / 2 + (i === n - 1 ? gapBefore : 0);
+  const x0 = cx - (3 * bw + 2 * gap) / 2;
+  series.forEach(([key, color, label], s) => {
+    const v = DATA[key][i], x = x0 + s * (bw + gap), top = y(v), h = y(0) - top;
+    if (v > 0) {
+      el("path", color ? {d: roundTop(x, top, bw, h, 4), fill: color}
+                       : {d: roundTop(x + 0.75, top + 0.75, bw - 1.5, h - 0.75, 4), fill: "none",
+                          stroke: "var(--text-secondary)", "stroke-width": 1.5, "stroke-dasharray": "3 2"});
+      el("text", {x: x + bw / 2, y: top - 5, "text-anchor": "middle", class: "val"}).textContent = v;
+    }
+    const hit = el("rect", {x: x - 1, y: T, width: bw + 2, height: y(0) - T, fill: "transparent"});
+    hit.addEventListener("mousemove", e => { tip.style.display = "block";
+      tip.innerHTML = `<b>${bin}</b><br>${label}: ${v}`;
+      tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
+    hit.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
+  el("text", {x: cx, y: H - B + 20, "text-anchor": "middle", class: "cat"}).textContent = bin;
+});
+el("line", {x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: "var(--text-secondary)", "stroke-width": 1});
+const sep = L + slot * (n - 1) + gapBefore / 2;
+el("line", {x1: sep, x2: sep, y1: T + 10, y2: y(0), stroke: "var(--grid)", "stroke-width": 1});
+el("text", {x: 6, y: 12}).textContent = "Misread figures";
+const tb = document.querySelector("#tbl tbody");
+BINS.forEach((b, i) => { const r = tb.insertRow(); [b, DATA.gemini[i], DATA.hand[i], DATA.undecided[i]].forEach(v => r.insertCell().textContent = v); });
+</script>
+</body></html>
+"""
 
 
 def write_check_sheet(rows):
     """cust4_two_readings_to_check.csv: every disagreement between the readers (except pairs that are different
     entries), for checking on the page image. The two readings are shown in an order fixed by a hash of the record,
-    not by reader, so the checker does not know which is the machine's. Answers already given are kept when the
+    not by reader, so the checker does not know which is the machine's; rows run from the most pounds at stake to
+    the least. Answers already given are kept when the
     sheet is rewritten. which_is_right: 1, 2, neither (give figure_on_page), both (the page bears both out: a
     notation), illegible, or not found."""
-    old = {}
-    if CHECK_SHEET.exists():
-        with open(CHECK_SHEET, encoding="utf-8", newline="") as fh:
-            for r in csv.DictReader(fh):
-                old[(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"])))] = r
+    old = {(r["record_id"], r["field"], frozenset((r["reading_1"], r["reading_2"]))): r for r in check_sheet_rows()}
     cols = ["check_no", "year", "tna_ref", "ledger_page", "image_on_spark", "line_on_image", "line_above",
-            "line_below", "origin", "heading", "division", "field", "unit", "reading_1", "reading_2",
-            "which_is_right", "figure_on_page", "notes", "record_id"]
+            "line_below", "origin", "heading", "division", "field", "unit", "pounds_at_stake", "reading_1", "reading_2",
+            "which_is_right", "unsure", "figure_on_page", "notes", "record_id"]
     out, seen = [], set()
     for r in rows:
         key = (r["record_id"], r["field"], frozenset((r["machine_reading"], r["hand_reading"])))
@@ -1078,10 +1269,14 @@ def write_check_sheet(rows):
                     "line_above": PAGE[(l["vol"], l["image"])].get(rows_on[i - 1], "") if i > 0 else "",
                     "line_below": PAGE[(l["vol"], l["image"])].get(rows_on[i + 1], "") if 0 <= i < len(rows_on) - 1 else "",
                     "origin": r["origin"], "heading": r["heading"], "division": r["division"], "field": r["field"],
-                    "unit": r["unit"], "reading_1": r1, "reading_2": r2,
-                    "which_is_right": prev.get("which_is_right", ""), "figure_on_page": prev.get("figure_on_page", ""),
+                    "unit": r["unit"], "pounds_at_stake": r["pounds_at_stake"], "reading_1": r1, "reading_2": r2,
+                    "which_is_right": prev.get("which_is_right", ""), "unsure": prev.get("unsure", ""),
+                    "figure_on_page": prev.get("figure_on_page", ""),
                     "notes": prev.get("notes", ""), "record_id": r["record_id"]})
-    out.sort(key=lambda x: (x["year"], x["tna_ref"], x["image_on_spark"], x["line_on_image"], x["division"], x["field"]))
+    # largest first: the pounds a disagreement moves the figure by (unweighable ones last), so that checking the top
+    # of the sheet settles most of the money at stake
+    out.sort(key=lambda x: (-float(x["pounds_at_stake"] or -1), x["year"], x["tna_ref"], x["image_on_spark"],
+                            x["line_on_image"], x["division"], x["field"]))
     for n, x in enumerate(out, 1):
         x["check_no"] = n
     with open(CHECK_SHEET, "w", encoding="utf-8", newline="") as fh:
@@ -1091,6 +1286,121 @@ def write_check_sheet(rows):
 
 
 TIMBER_PERIODS = [("1825-1829", 1825, 1829), ("1830-1852", 1830, 1852), ("1853-1899", 1853, 1899)]
+
+
+def without_unsure(rows_in, other, ratio_bound):
+    """The test again without the page answers marked not sure, to show whether they move the result."""
+    unsure = [r for r in rows_in if r["strength"] == "not sure" and r["misread_by"] in ("layer", "hand")]
+    if not unsure:
+        return []
+    L = sum(r["misread_by"] == "layer" for r in rows_in if r not in unsure)
+    H = sum(r["misread_by"] == "hand" for r in rows_in if r not in unsure)
+    u = Counter(r["misread_by"] for r in unsure)
+    tail = (f"this layer misread {L:,} and {other} {H:,}: the chance of this layer losing {L:,} or fewer if both "
+            f"erred equally often is {binom_tail(L, L + H):.2g}, its error rate at most "
+            f"{ratio_bound(L, L + H):.2f} times {other}'s (95%)" if L + H else "no disagreement is decided")
+    return [f"**Without the answers marked not sure.** {len(unsure):,} page-image answers were marked not sure "
+            f"(the better of two plausible readings; {u['layer']:,} against this layer, {u['hand']:,} against "
+            f"{other}). Without them, {tail}.\n"]
+
+
+MATERIAL_SHARE, MATERIAL_POUNDS = 0.01, 10  # a misreading that matters: 1% of the figure and £10 or more
+
+
+def size_of(field, a, b, unit, line_farthings):
+    """How far apart two readings are: (share of the larger, pounds at stake). For a value the pounds are the
+    difference itself; for a quantity they are its share times the line's value, so quantities in any unit are
+    weighed in money. None where a reading is not a number or the line has no value."""
+    if field == "value":
+        x, y = pence(a), pence(b)
+        if x is None or y is None or not max(x, y):
+            return None, None
+        return abs(x - y) / max(x, y), abs(x - y) / 960
+    ra, rb = readings(a, unit), readings(b, unit)
+    if not ra or not rb:
+        return None, None
+    d, x, y = min((abs(p - q), p, q) for p in ra for q in rb)
+    if not max(x, y):
+        return None, None
+    rel = float(d / max(x, y))
+    return rel, (rel * line_farthings / 960 if line_farthings else None)
+
+
+def line_farthings(*values):
+    """The line's value for weighing a quantity: the smaller of the readings given (a misread value should not
+    inflate the stake)."""
+    v = [x for x in (pence(s) for s in values) if x]
+    return min(v) if v else None
+
+
+def money_section(rows_in, pounds_compared, other, ratio_bound):
+    """The disagreements weighed by what they do to the figures: pounds misstated per pound compared (a quantity
+    weighed by its line's value), and the test again on material misreadings only (MATERIAL_SHARE of the figure and
+    MATERIAL_POUNDS or more), since a slip in the shillings or the cwt hardly moves a trade series."""
+    def stake(r):
+        return r["_size"][1] or 0.0
+
+    def material(r):
+        rel, pounds = r["_size"]
+        return rel is not None and rel >= MATERIAL_SHARE and (pounds is None or pounds >= MATERIAL_POUNDS)
+    by = defaultdict(float)
+    mat = Counter()
+    for r in rows_in:
+        v = r["misread_by"] if r["misread_by"] in ("layer", "hand", "both") else "undecided"
+        by[v] += stake(r)
+        if material(r):
+            mat[v] += 1
+    T = pounds_compared
+    if not T:
+        return []
+
+    def per(x):
+        return f"{100 * x / T:.3f}%"
+    unknown = sum(1 for r in rows_in if r["_size"][1] is None)
+    Lm, Hm = mat["layer"], mat["hand"]
+    out = [f"**Weighed in money.** The figures compared stand for £{T:,.0f}. A misreading is weighed by the pounds it "
+           "moves the figure (a quantity: the share it is out, times the line's value):\n",
+           "| Reader | Pounds misstated, decided | Per pound compared | With every undecided disagreement counted against it |",
+           "|---|---|---|---|",
+           f"| This layer | £{by['layer'] + by['both']:,.0f} | {per(by['layer'] + by['both'])} | "
+           f"{per(by['layer'] + by['both'] + by['undecided'])} |",
+           f"| {other[0].upper() + other[1:]} | £{by['hand'] + by['both']:,.0f} | {per(by['hand'] + by['both'])} | "
+           f"{per(by['hand'] + by['both'] + by['undecided'])} |", "",
+           f"Undecided disagreements put £{by['undecided']:,.0f} at stake; the check sheet lists the largest first." +
+           (" `cust4_two_readings_error_sizes.html` draws these misreadings as a histogram by pounds at stake."
+            if other == "the hand transcription" else "")
+           + (f" {unknown:,} disagreements on lines with no value cannot be weighed." if unknown else "") + "\n",
+           f"**Material misreadings only** ({100 * MATERIAL_SHARE:g}% of the figure and £{MATERIAL_POUNDS} or more): this "
+           f"layer {Lm:,}, {other} {Hm:,}, undecided {mat['undecided']:,}" +
+           (f"; the chance of this layer losing {Lm:,} or fewer of {Lm + Hm:,} if both erred equally often is "
+            f"{binom_tail(Lm, Lm + Hm):.2g}, its rate at most {ratio_bound(Lm, Lm + Hm):.2f} times {other}'s (95%)."
+            if Lm + Hm else ".") + "\n"]
+    return out
+
+
+def prf_table(N, L, H, B, U, X, hand_label):
+    """Precision, recall and F of each reader on the matched figures, as ranges. On lines matched one to one a
+    misreading costs precision and recall alike; a figure this layer marked not legible is an abstention, which
+    costs recall only. With no reading taken as right, the low end counts every undecided disagreement (and, for the
+    hand, every figure this layer could not read) as that reader's error, the high end none of them."""
+    def f(p, r):
+        return 2 * p * r / (p + r) if p + r else 0.0
+
+    def row(label, given, wrong, open_):
+        p_lo, p_hi = (given - wrong - open_) / given, (given - wrong) / given
+        r_lo, r_hi = (given - wrong - open_) / N, (given - wrong) / N
+        return (f"| {label} | {given:,} | {100 * p_lo:.1f}-{100 * p_hi:.1f}% | {100 * r_lo:.1f}-{100 * r_hi:.1f}% | "
+                f"{100 * f(p_lo, r_lo):.1f}-{100 * f(p_hi, r_hi):.1f}% |")
+    if not N:
+        return []
+    return ["**Precision, recall and F** on these figures (ranges: low end with every undecided disagreement counted "
+            "as that reader's error, high end with none; a figure this layer marked not legible is an abstention, "
+            "which lowers its recall but not its precision, and is undecided for the other reader). They narrow to "
+            "single figures as the check sheet is answered. Lines that either reader left out, added, or could not "
+            "be paired are not in them.\n",
+            "| Reader | Figures given a reading | Precision | Recall | F |", "|---|---|---|---|---|",
+            row("This layer (machine reading)", N - X, L + B, U),
+            row(hand_label, N, H + B, U + X), ""]
 
 
 def timber_section(trows, counts, pct, ci, ratio_bound):
@@ -1134,11 +1444,13 @@ def timber_section(trows, counts, pct, ci, ratio_bound):
            f"| Differ: no check decides | {U:,} | {pct(U, N)} |", "",
            "| Reader | Decided misreadings | Rate | 95% interval | Undecided counted against it |", "|---|---|---|---|---|",
            f"| This layer | {L + B:,} | {pct(L + B, N)} | {ci(L + B, N)} | {pct(L + B + U, N)} |",
-           f"| Workbook | {H + B:,} | {pct(H + B, N)} | {ci(H + B, N)} | {pct(H + B + U, N)} |", ""]
+           f"| Workbook | {H + B:,} | {pct(H + B, N)} | {ci(H + B, N)} | {pct(H + B + U, N)} |", ""] + prf_table(N, L, H, B, U, X, "Workbook")
     if dec:
         out.append(f"**Test.** Of {dec:,} decided disagreements this layer misread {L:,} and the workbook {H:,}: the "
                    f"chance of this layer losing {L:,} or fewer if both erred equally often is {binom_tail(L, dec):.2g}; "
                    f"its error rate is at most **{ratio_bound(L, dec):.2f} times** the workbook's (95%).\n")
+    out += without_unsure(rin, "the workbook", ratio_bound)
+    out += money_section(rin, counts["pounds"], "the workbook", ratio_bound)
     out += ["| Period | This layer misread | Workbook misread | Undecided | Not legible |", "|---|---|---|---|---|"]
     for name, _, _ in TIMBER_PERIODS:
         c = per[name]
@@ -1149,7 +1461,7 @@ def timber_section(trows, counts, pct, ci, ratio_bound):
     return out + [""]
 
 
-def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_counts=None):
+def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_counts=None, n_two_rows=0):
     rows_in = [r for r in rows if r["misread_by"] not in ("not_same_line", "same_on_page")]
     N = n_fig["amount"] + n_fig["value"]
     v = Counter(r["misread_by"] for r in rows_in)
@@ -1200,7 +1512,11 @@ def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_cou
            f"- Left out: {n_excluded:,} matched lines ({n_fig['excluded']:,} figures) where the hand figure is this "
            "line plus another ledger line of the same kind of goods (the hand series adds several headings under one "
            "name: its 'Oars' is the ledger's Oars and Oars Free). Hand lines not matched: " +
-           "; ".join(f"{k} {n:,}" for k, n in skipped.most_common()) + ".\n",
+           "; ".join(f"{k} {n:,}" for k, n in skipped.most_common()) + ". "
+           f"Also left out: {n_two_rows:,} figures where the hand series gives one name to two rows of different "
+           "figures in a division (the same line copied twice with a difference, or two ledger lines under one name, "
+           "as 1837 Canada's two 'Lathwood 5ft long or upwards', one of them the ledger's 'under 5 feet'): which row "
+           "is the ledger line could be told only from the figures.\n",
            "## Result\n",
            "| | Figures | Share of figures compared |", "|---|---|---|",
            f"| Read alike | {N - len(rows_in):,} | {pct(N - len(rows_in), N)} |",
@@ -1215,12 +1531,15 @@ def report(rows, n_lines, n_excluded, n_fig, skipped, timber_rows=(), timber_cou
            "|---|---|---|---|---|",
            f"| This layer (machine reading) | {L + B:,} | {pct(L + B, N)} | {ci(L + B, N)} | {pct(L + B + U, N)} |",
            f"| Hand transcription | {H + B:,} | {pct(H + B, N)} | {ci(H + B, N)} | {pct(H + B + U, N)} |", "",
+           *prf_table(N, L, H, B, U, X, "Hand transcription"),
            f"**Test.** Of the {dec:,} disagreements a check decides for one reader, this layer misread {L:,} and the "
            f"hand transcription {H:,}. If the two erred equally often, each would go either way with even odds: the "
            f"chance of this layer losing {L:,} or fewer is {binom_tail(L, dec):.2g}, and of losing {L:,} or more "
            f"{1 - binom_tail(L - 1, dec) if L else 1:.2g}. The share this layer loses is {pct(L, dec)} "
            f"(95% interval {ci(L, dec)}), so its error rate is at most **{ratio_bound(L, dec):.2f} times** the hand "
            f"transcription's (95%).\n",
+           *without_unsure(rows_in, "the hand transcription", ratio_bound),
+           *money_section(rows_in, n_fig["pounds"], "the hand transcription", ratio_bound),
            f"**By line** (figures on one line are not independent): of {len(by_line):,} lines with a disagreement, "
            f"{only_l:,} have only figures this layer misread and {only_h:,} only figures the hand misread "
            f"({lines_with['undecided']:,} have an undecided one). The same test on lines: chance of this layer losing "
