@@ -9,6 +9,7 @@
     skos:altLabel "natural rubber"@en, "rubber"@en ;
     skos:broader <id/sub/sub_latexes_el_wd_q131877/#concept> ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_6678>, <http://vocab.getty.edu/aat/300012941>, <http://vocab.getty.edu/aat/300263583>, <http://www.wikidata.org/entity/Q131877>, <http://zbw.eu/stw/descriptor/14151-2> ;
+    skos:editorialNote "Curated link (same commodity as htc:0015 Caoutchouc): The ledger itself names them as one: CUST 4 writes 'India Rubber or Caoutchouc' or 'India Rubbers' from 1809 to 1841 and 'Caoutchouc' from 1842 to 1899, never in the same year, from 20 of the same origins. In the Annual Statement of Trade the two headings never share a table year and cell."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0142" ;
     skos:prefLabel "India Rubber"@en ;
@@ -26,6 +27,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "239"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/00/0015/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_23_Crude_Rubber" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q156538> ;
     <ontology/substanceHead/#resource> "India Rubber" ;

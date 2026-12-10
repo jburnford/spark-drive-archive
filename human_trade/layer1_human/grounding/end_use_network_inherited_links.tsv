@@ -1,0 +1,26 @@
+industry_id	industry_label	commodity_id	commodity_label	via_relation	linked_commodity_id	linked_commodity_label	production_role
+oe:ind_brewing_distilling	Brewing, Malting & Distilling	htc:0013	Barley and Rye	includes_kind	htc:0007	Barley	primary_feedstock
+oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0206	Cutch and Gambier	includes_kind	htc:0275	Cutch	dye_or_colorant
+oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0308	Wool Cotton	same_commodity	htc:0141	Cotton Raw	primary_feedstock
+oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:1726	Manganese	same_commodity	htc:0299	Manganese Ore	bleaching_agent
+oe:ind_candle_manufacture	Candle Manufacture	htc:0030	Tallow and Stearine	includes_kind	htc:0022	Tallow	primary_feedstock
+oe:ind_candle_manufacture	Candle Manufacture	htc:0030	Tallow and Stearine	includes_kind	htc:0910	Stearine	primary_feedstock
+oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	htc:0030	Tallow and Stearine	includes_kind	htc:0022	Tallow	solvent_or_fuel
+oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	htc:0240	Masts and Spars	includes_kind	htc:0126	Masts	primary_feedstock
+oe:ind_glass_ceramics	Glassmaking, Pottery & Porcelain	htc:1726	Manganese	same_commodity	htc:0299	Manganese Ore	bleaching_agent
+oe:ind_hats_brushes_upholstery	Hat-Making, Brushes, Upholstery & Turnery	htc:1181	Tortoise Shell	same_commodity	htc:0942	Tortoise or Turtle Shell Unmanufactured	primary_feedstock
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0030	Tallow and Stearine	includes_kind	htc:0022	Tallow	tanning_or_curing
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0206	Cutch and Gambier	includes_kind	htc:0275	Cutch	tanning_or_curing
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0690	Goat Skins	same_commodity	htc:0028	Skins Furs Pelts Goat undressed	primary_feedstock
+oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	htc:1726	Manganese	same_commodity	htc:0299	Manganese Ore	primary_feedstock
+oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	htc:0142	India Rubber	same_commodity	htc:0015	Caoutchouc	primary_feedstock
+oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	htc:0569	Seed Oil of All Kinds	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
+oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	htc:0790	Seed Oil	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
+oe:ind_soap_manufacture	Soap Manufacture	htc:0030	Tallow and Stearine	includes_kind	htc:0022	Tallow	primary_feedstock
+oe:ind_soap_manufacture	Soap Manufacture	htc:0030	Tallow and Stearine	includes_kind	htc:0910	Stearine	primary_feedstock
+oe:ind_soap_manufacture	Soap Manufacture	htc:0569	Seed Oil of All Kinds	same_commodity	htc:1504	Oil Seed	primary_feedstock
+oe:ind_soap_manufacture	Soap Manufacture	htc:0790	Seed Oil	same_commodity	htc:1504	Oil Seed	primary_feedstock
+oe:ind_soap_manufacture	Soap Manufacture	htc:0965	Oil Coco-nut	same_commodity	htc:0625	Cocoa-nut Oil	primary_feedstock
+oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:0142	India Rubber	same_commodity	htc:0015	Caoutchouc	primary_feedstock
+oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:0569	Seed Oil of All Kinds	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
+oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:0790	Seed Oil	same_commodity	htc:1504	Oil Seed	solvent_or_fuel

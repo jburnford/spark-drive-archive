@@ -222,7 +222,8 @@ def main():
             frows = list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
         with open(ROOT / "ports" / "urquhart_1910_ports.jsonl", encoding="utf-8") as fh:
             uq_ports = {json.loads(l)["urquhart_id"] for l in fh if l.strip()}
-        levels = {"same_concept", "term_covers_group", "same_group", "term_covers_sector", "residual_heading_in_group"}
+        levels = {"same_concept", "same_commodity", "includes_kind", "term_covers_group", "same_group", "term_covers_sector",
+                  "residual_heading_in_group"}
         check(f"CUST 4 1899 supplying ports: every link names a port of Urquhart and a match level ({len(srows):,})",
               all(r["urquhart_id"] in uq_ports and r["match_level"] in levels for r in srows))
         flow_keys = {(r["origin_key"], r["concept_id"], r["ledger_filing"]) for r in frows}

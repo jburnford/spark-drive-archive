@@ -1529,6 +1529,30 @@ def main():
         d = (l.get("curation") or {}).get("action")
         l["review_status"] = "reviewed" if d else ("mined_multiple_quotes" if len(l["evidence_quotes"]) > 1 else "mined_single_quote")
 
+    # 1b. Headings that reach an industry through a curated relation, not a quotation of their own: the same goods
+    # under another heading (same_commodity_as), or a heading that includes linked goods (a joint heading such as
+    # 'Tallow and Stearine', or a heading with narrower kinds). Read through concept_series.py, the resolver every
+    # join shares; kept apart from the quoted links so that the evidence stays the evidence.
+    import concept_series
+    series = concept_series.load(GROUND)
+    linked = {(l["industry_id"], l["commodity_id"]) for l in links}
+    inherited = {}
+    for l in links:
+        for cid in sorted(set(series.series(l["commodity_id"])) | {c for c in series.label if l["commodity_id"] in series.includes(c)}):
+            rel = series.relation(cid, l["commodity_id"])
+            k = (l["industry_id"], cid)
+            if k in linked or rel not in ("same_commodity", "includes_kind"):
+                continue
+            inherited.setdefault(k, []).append((rel, l["commodity_id"], l["commodity_label"], l["production_role"]))
+    with open(GROUND / "end_use_network_inherited_links.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["industry_id", "industry_label", "commodity_id", "commodity_label", "via_relation",
+                    "linked_commodity_id", "linked_commodity_label", "production_role"])
+        for (ind, cid), vias in sorted(inherited.items()):
+            for rel, lid, llab, role in sorted(vias):
+                w.writerow([ind, INDUSTRIES[ind]["label"], cid, series.label.get(cid, ""), rel, lid, llab, role])
+    print(f"Inherited links (through curated relations): {len(inherited):,}", flush=True)
+
     # 1. Export flat TSV + JSONL
     (GROUND / "end_use_network_links.jsonl").write_text(
         "\n".join(json.dumps(r, ensure_ascii=False) for r in links) + "\n", encoding="utf-8"
