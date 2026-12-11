@@ -423,6 +423,8 @@ def printed_lines(row):
     """The lines of the ledger a crosswalk row may be compared with: (concept_id, '') for the concept itself (one
     concept, relation exact) and (concept_id, heading signature) for each named ledger heading. A heading the
     ledger files under two concepts (by origin or year) is named with both, ' | ' between them."""
+    if row and row["relation"] == "same_heading":  # a ledger heading with no concept yet: its words alone
+        return [("*", sig(h)) for h in (row.get("ledger_heading") or "").split(" | ") if sig(h)]
     if not row or row["relation"] not in ("exact", "narrower", "broader") or not row["concept_id"]:
         return []
     concepts = [c.strip() for c in row["concept_id"].split(" | ") if c.strip()]
@@ -430,6 +432,9 @@ def printed_lines(row):
     for h in (row.get("ledger_heading") or "").split(" | "):
         if h.strip():
             out += [(c, sig(h)) for c in concepts]
+            # the named heading by its words alone: the ledger files one wording under different concepts in
+            # different years, and the wording, not the concept, is what says this is the line
+            out.append(("*", sig(h)))
     return out
 
 
@@ -438,7 +443,7 @@ def ledger_lines(r):
     out = [(r["concept_id"], "")] if r["mapping_relation"] == "exact" else []
     for h in {r["heading_full"], r["heading_core"]}:
         if sig(h):
-            out.append((r["concept_id"], sig(h)))
+            out += [(r["concept_id"], sig(h)), ("*", sig(h))]
     return out
 
 

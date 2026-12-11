@@ -60,6 +60,8 @@ OUTCOMES = ["a printed reading agrees",
 # the comparison before the label repair and the crosswalks (commit 50978bb): ledger lines with a printed reading,
 # of the ledger lines with a unique year, origin and concept; quantities and values compared
 BEFORE = {"lines": 8765, "of": 52673, "quantities": 7295, "values": 8754}
+# and before the wider matching of 2026-12-10 (headings the ledger words differently, headings with no concept yet)
+BEFORE_WIDER = {"lines": 14881, "quantities": 10333, "values": 12233}
 
 
 def printed_number(v):
@@ -82,7 +84,7 @@ def main():
     ledger_rows = []
     with gzip.open(OBS, "rt", encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
-            if r["row_kind"] == "entry" and r["concept_id"] and "1868" <= r["year"] <= "1900":
+            if r["row_kind"] == "entry" and "1868" <= r["year"] <= "1900":
                 ledger_rows.append(r)
     years = sorted({int(r["year"]) for r in ledger_rows})
     origins = U.Origins()
@@ -313,15 +315,18 @@ def report(rows, ledger_rows, reach, unmapped, stats):
              "line of its own only to the main commodities and the main origins of each; the rest it gathers under "
              "'Other Countries' and unenumerated headings, so most ledger lines have no printed line to find.\n",
              "| | Ledger lines |", "|---|---|",
-             f"| Entries with a concept, {min(r['year'] for r in ledger_rows)}–{max(r['year'] for r in ledger_rows)} "
-             f"| {n_all:,} |",
+             f"| Entries, {min(r['year'] for r in ledger_rows)}–{max(r['year'] for r in ledger_rows)} "
+             f"({sum(1 for r in ledger_rows if r['concept_id']):,} with a concept; one without is reached by its "
+             f"heading's words alone) | {n_all:,} |",
              f"| of them, from an origin the print names that year (by itself or within a whole) | {reach:,} |",
              f"| with at least one printed reading | {found:,} ({100 * found / n_all:.1f}% of all, "
              f"{100 * found / reach:.1f}% of those from a named origin) |",
              f"| – compared line for line | {len(ids_one):,} |",
              f"| – compared as parts of an origin the print gives whole | {len(ids_sum - ids_one):,} |",
              f"| Before the label repair and the crosswalks | {BEFORE['lines']:,} (of {BEFORE['of']:,} with a unique "
-             f"year, origin and concept; {BEFORE['quantities']:,} quantities and {BEFORE['values']:,} values) |", "",
+             f"year, origin and concept; {BEFORE['quantities']:,} quantities and {BEFORE['values']:,} values) |",
+             f"| Before the wider matching of headings (2026-12-10) | {BEFORE_WIDER['lines']:,} "
+             f"({BEFORE_WIDER['quantities']:,} quantities and {BEFORE_WIDER['values']:,} values line for line) |", "",
              "| The printed side, in the ledger years | Lines |", "|---|---|"]
     lines += [f"| {k} | {v:,} |" for k, v in sorted(stats.items(), key=lambda t: -t[1]) if k.startswith("printed")]
     lines += ["", "The label repair runs over every row of the volumes read, in reading order, before any year is "

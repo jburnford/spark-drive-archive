@@ -10,23 +10,24 @@ Ledger years compared: 1870, 1875, 1880, 1882, 1885, 1887, 1890, 1895, 1899. The
 
 | | Ledger lines |
 |---|---|
-| Entries with a concept, 1870–1899 | 60,587 |
-| of them, from an origin the print names that year (by itself or within a whole) | 55,220 |
-| with at least one printed reading | 14,881 (24.6% of all, 26.9% of those from a named origin) |
-| – compared line for line | 12,246 |
-| – compared as parts of an origin the print gives whole | 2,635 |
+| Entries, 1870–1899 (60,784 with a concept; one without is reached by its heading's words alone) | 68,410 |
+| of them, from an origin the print names that year (by itself or within a whole) | 62,145 |
+| with at least one printed reading | 16,272 (23.8% of all, 26.2% of those from a named origin) |
+| – compared line for line | 13,444 |
+| – compared as parts of an origin the print gives whole | 2,828 |
 | Before the label repair and the crosswalks | 8,765 (of 52,673 with a unique year, origin and concept; 7,295 quantities and 8,754 values) |
+| Before the wider matching of headings (2026-12-10) | 14,881 (10,333 quantities and 12,233 values line for line) |
 
 | The printed side, in the ledger years | Lines |
 |---|---|
 | printed lines in the ledger years | 98,338 |
-| printed lines mapped to a concept | 55,382 |
-| printed lines mapped, no single ledger line for the origin and year | 14,042 |
+| printed lines mapped to a concept | 58,121 |
 | printed lines set aside: label runs on past its total | 13,545 |
-| printed lines mapped, without a single origin (totals, 'Other Countries') | 7,068 |
+| printed lines mapped, no single ledger line for the origin and year | 12,573 |
+| printed lines mapped, without a single origin (totals, 'Other Countries') | 7,379 |
 | printed lines set aside: label superseded upstream | 5,603 |
 | printed lines set aside: label returns after other labels | 3,623 |
-| printed lines set aside: unit measures something else than the ledger line's | 50 |
+| printed lines set aside: unit measures something else than the ledger line's | 75 |
 | printed lines set aside: article lost under a region header | 1 |
 
 The label repair runs over every row of the volumes read, in reading order, before any year is picked out. A row may be touched by more than one repair; a row 'given the ledger's group' had a stale heading or only a differently worded one.
@@ -34,7 +35,7 @@ The label repair runs over every row of the volumes read, in reading order, befo
 | Label repair | Rows |
 |---|---|
 | rows read (every year these volumes print) | 322,371 |
-| rows given the ledger's group for their article | 103,223 |
+| rows given the ledger's group for their article | 103,716 |
 | rows under a label that runs on past its total (set aside upstream) | 60,876 |
 | rows under a label superseded upstream | 27,133 |
 | rows under a region header read as an article | 25,060 |
@@ -49,33 +50,33 @@ The label repair runs over every row of the volumes read, in reading order, befo
 
 | Year | Figures | a printed reading agrees | printed readings agree with each other, not with the ledger | printed readings disagree, none with the ledger | one printed reading, differing | Borne out |
 |---|---|---|---|---|---|---|
-| 1875 | 631 | 580 | 16 | 2 | 33 | 91.9% |
-| 1880 | 612 | 520 | 52 | 13 | 27 | 85.0% |
-| 1882 | 707 | 621 | 44 | 9 | 33 | 87.8% |
-| 1885 | 1,277 | 1,134 | 50 | 2 | 91 | 88.8% |
-| 1887 | 1,058 | 999 | 36 | 0 | 23 | 94.4% |
-| 1890 | 1,389 | 1,245 | 83 | 12 | 49 | 89.6% |
-| 1895 | 2,415 | 2,170 | 91 | 69 | 85 | 89.9% |
-| 1899 | 2,244 | 1,859 | 133 | 119 | 133 | 82.8% |
-| All | 10,333 | 9,128 | 505 | 226 | 474 | 88.3% |
+| 1875 | 681 | 630 | 16 | 2 | 33 | 92.5% |
+| 1880 | 633 | 541 | 52 | 13 | 27 | 85.5% |
+| 1882 | 752 | 656 | 50 | 11 | 35 | 87.2% |
+| 1885 | 1,345 | 1,197 | 54 | 2 | 92 | 89.0% |
+| 1887 | 1,097 | 1,037 | 36 | 0 | 24 | 94.5% |
+| 1890 | 1,491 | 1,328 | 92 | 13 | 58 | 89.1% |
+| 1895 | 2,718 | 2,451 | 106 | 75 | 86 | 90.2% |
+| 1899 | 2,485 | 2,074 | 149 | 125 | 137 | 83.5% |
+| All | 11,202 | 9,914 | 555 | 241 | 492 | 88.5% |
 
-505 of 10,333 figures (4.89%, 95% 4.49–5.32%) are read the same way in two or more printed readings and differently in the ledger; in 465 of them both engines agree on the printed figure. By size of the difference: under 1% 244, 1–10% 138, 10% or more 123. By kind: one digit differs 430, differs by 1% or more 62, differs by under 1% 13.
+555 of 11,202 figures (4.95%, 95% 4.57–5.37%) are read the same way in two or more printed readings and differently in the ledger; in 504 of them both engines agree on the printed figure. By size of the difference: under 1% 266, 1–10% 147, 10% or more 142. By kind: one digit differs 470, differs by 1% or more 70, differs by under 1% 15.
 
 ### Quantities weighed in pounds
 
-A percentage overstates an error on a small line: 90% of 100 lb is nothing in British trade, 10% of a million tons is a great deal. Here each difference is put in pounds sterling: a value's own difference, a quantity's priced at its line's unit price (the line's value over the larger of the two quantities, so no quantity difference counts for more than the line is worth). Only differences of the kind a misreading makes are weighed (one digit, or under 1%); the 211 larger ones are mostly lines matched to the wrong printed line and are left out. The bands count the figures where two or more printed readings agree with each other and not with the ledger; 'Share of trade' is their pounds at stake over the value of all the lines compared that year (one ledger reading in about three such differences proved right on the page, so these are upper bounds on this layer's errors). The undecided column adds the figures with disagreeing or single printed readings.
+A percentage overstates an error on a small line: 90% of 100 lb is nothing in British trade, 10% of a million tons is a great deal. Here each difference is put in pounds sterling: a value's own difference, a quantity's priced at its line's unit price (the line's value over the larger of the two quantities, so no quantity difference counts for more than the line is worth). Only differences of the kind a misreading makes are weighed (one digit, or under 1%); the 229 larger ones are mostly lines matched to the wrong printed line and are left out. The bands count the figures where two or more printed readings agree with each other and not with the ledger; 'Share of trade' is their pounds at stake over the value of all the lines compared that year (one ledger reading in about three such differences proved right on the page, so these are upper bounds on this layer's errors). The undecided column adds the figures with disagreeing or single printed readings.
 
 | Year | Trade compared | under £100 | £100–1,000 | £1,000–10,000 | £10,000–100,000 | £100,000 or more | £ at stake, agreed print | Share of trade | £ at stake, undecided |
 |---|---|---|---|---|---|---|---|---|---|
-| 1875 | £120,508,157 | 7 | 3 | 1 | 2 | 0 | £62,229 | 0.05% | £30,882 |
-| 1880 | £170,108,847 | 17 | 11 | 15 | 5 | 2 | £593,201 | 0.35% | £233,333 |
-| 1882 | £186,699,927 | 20 | 10 | 6 | 3 | 0 | £129,197 | 0.07% | £674,975 |
-| 1885 | £171,653,096 | 18 | 10 | 6 | 2 | 0 | £42,931 | 0.03% | £379,281 |
-| 1887 | £117,962,528 | 17 | 7 | 6 | 4 | 0 | £154,246 | 0.13% | £67,939 |
-| 1890 | £192,943,233 | 42 | 19 | 12 | 3 | 0 | £138,023 | 0.07% | £59,103 |
-| 1895 | £302,979,188 | 55 | 15 | 10 | 2 | 0 | £113,283 | 0.04% | £259,939 |
-| 1899 | £271,544,010 | 66 | 25 | 19 | 2 | 1 | £279,696 | 0.10% | £876,909 |
-| All | £1,534,398,986 | 242 | 100 | 75 | 23 | 3 | £1,512,806 | 0.10% | £2,582,361 |
+| 1875 | £128,601,418 | 7 | 3 | 1 | 2 | 0 | £62,229 | 0.05% | £30,882 |
+| 1880 | £177,611,037 | 17 | 11 | 15 | 5 | 2 | £593,201 | 0.33% | £233,333 |
+| 1882 | £211,456,591 | 22 | 11 | 7 | 3 | 1 | £1,690,982 | 0.80% | £675,125 |
+| 1885 | £195,074,214 | 18 | 13 | 6 | 3 | 0 | £58,012 | 0.03% | £379,712 |
+| 1887 | £121,626,224 | 17 | 7 | 6 | 4 | 0 | £154,246 | 0.13% | £67,939 |
+| 1890 | £211,404,014 | 46 | 19 | 15 | 3 | 0 | £145,786 | 0.07% | £64,674 |
+| 1895 | £315,916,322 | 60 | 21 | 12 | 2 | 0 | £122,924 | 0.04% | £246,586 |
+| 1899 | £294,263,267 | 72 | 30 | 21 | 2 | 1 | £289,190 | 0.10% | £1,075,802 |
+| All | £1,655,953,087 | 259 | 115 | 83 | 24 | 4 | £3,116,570 | 0.19% | £2,774,053 |
 
 ## Values, line for line
 
@@ -83,34 +84,34 @@ The ledgers and the print may value goods differently in some years, so a year w
 
 | Year | Figures | a printed reading agrees | printed readings agree with each other, not with the ledger | printed readings disagree, none with the ledger | one printed reading, differing | Borne out |
 |---|---|---|---|---|---|---|
-| 1870 | 569 | 167 | 202 | 34 | 166 | 29.3% |
-| 1875 | 711 | 668 | 19 | 3 | 21 | 94.0% |
-| 1880 | 689 | 619 | 30 | 7 | 33 | 89.8% |
-| 1882 | 817 | 704 | 48 | 14 | 51 | 86.2% |
-| 1885 | 1,404 | 1,284 | 48 | 3 | 69 | 91.5% |
-| 1887 | 1,199 | 1,116 | 43 | 2 | 38 | 93.1% |
-| 1890 | 1,600 | 1,392 | 130 | 6 | 72 | 87.0% |
-| 1895 | 2,746 | 2,442 | 105 | 97 | 102 | 88.9% |
-| 1899 | 2,498 | 1,957 | 127 | 190 | 224 | 78.3% |
-| All | 12,233 | 10,349 | 752 | 356 | 776 | 84.6% |
+| 1870 | 604 | 171 | 221 | 37 | 175 | 28.3% |
+| 1875 | 773 | 724 | 23 | 3 | 23 | 93.7% |
+| 1880 | 723 | 648 | 33 | 8 | 34 | 89.6% |
+| 1882 | 877 | 751 | 56 | 16 | 54 | 85.6% |
+| 1885 | 1,492 | 1,368 | 51 | 3 | 70 | 91.7% |
+| 1887 | 1,249 | 1,165 | 43 | 2 | 39 | 93.3% |
+| 1890 | 1,724 | 1,484 | 148 | 6 | 86 | 86.1% |
+| 1895 | 3,141 | 2,806 | 117 | 110 | 108 | 89.3% |
+| 1899 | 2,847 | 2,239 | 148 | 211 | 249 | 78.6% |
+| All | 13,430 | 11,356 | 840 | 396 | 838 | 84.6% |
 
-752 of 12,233 figures (6.15%, 95% 5.74–6.59%) are read the same way in two or more printed readings and differently in the ledger; in 722 of them both engines agree on the printed figure. By size of the difference: under 1% 273, 1–10% 152, 10% or more 327. By kind: one digit differs 493, differs by 1% or more 250, differs by under 1% 9.
+840 of 13,430 figures (6.25%, 95% 5.86–6.68%) are read the same way in two or more printed readings and differently in the ledger; in 806 of them both engines agree on the printed figure. By size of the difference: under 1% 307, 1–10% 168, 10% or more 365. By kind: one digit differs 550, differs by 1% or more 279, differs by under 1% 11.
 
 ### Values (1870 left out: valued differently) weighed in pounds
 
-A percentage overstates an error on a small line: 90% of 100 lb is nothing in British trade, 10% of a million tons is a great deal. Here each difference is put in pounds sterling: a value's own difference, a quantity's priced at its line's unit price (the line's value over the larger of the two quantities, so no quantity difference counts for more than the line is worth). Only differences of the kind a misreading makes are weighed (one digit, or under 1%); the 292 larger ones are mostly lines matched to the wrong printed line and are left out. The bands count the figures where two or more printed readings agree with each other and not with the ledger; 'Share of trade' is their pounds at stake over the value of all the lines compared that year (one ledger reading in about three such differences proved right on the page, so these are upper bounds on this layer's errors). The undecided column adds the figures with disagreeing or single printed readings.
+A percentage overstates an error on a small line: 90% of 100 lb is nothing in British trade, 10% of a million tons is a great deal. Here each difference is put in pounds sterling: a value's own difference, a quantity's priced at its line's unit price (the line's value over the larger of the two quantities, so no quantity difference counts for more than the line is worth). Only differences of the kind a misreading makes are weighed (one digit, or under 1%); the 322 larger ones are mostly lines matched to the wrong printed line and are left out. The bands count the figures where two or more printed readings agree with each other and not with the ledger; 'Share of trade' is their pounds at stake over the value of all the lines compared that year (one ledger reading in about three such differences proved right on the page, so these are upper bounds on this layer's errors). The undecided column adds the figures with disagreeing or single printed readings.
 
 | Year | Trade compared | under £100 | £100–1,000 | £1,000–10,000 | £10,000–100,000 | £100,000 or more | £ at stake, agreed print | Share of trade | £ at stake, undecided |
 |---|---|---|---|---|---|---|---|---|---|
-| 1875 | £128,835,022 | 7 | 2 | 6 | 1 | 0 | £35,793 | 0.03% | £90,515 |
-| 1880 | £176,426,262 | 14 | 4 | 6 | 4 | 1 | £339,256 | 0.19% | £55,277 |
-| 1882 | £198,931,352 | 28 | 7 | 6 | 2 | 0 | £83,378 | 0.04% | £214,612 |
-| 1885 | £180,947,812 | 21 | 6 | 9 | 1 | 0 | £61,851 | 0.03% | £154,166 |
-| 1887 | £131,047,072 | 25 | 8 | 6 | 1 | 0 | £43,540 | 0.03% | £16,515 |
-| 1890 | £210,031,123 | 61 | 32 | 22 | 8 | 1 | £637,332 | 0.30% | £1,812,591 |
-| 1895 | £328,147,787 | 62 | 18 | 10 | 3 | 1 | £363,440 | 0.11% | £503,046 |
-| 1899 | £285,514,975 | 69 | 22 | 11 | 10 | 0 | £401,509 | 0.14% | £2,521,312 |
-| All | £1,639,881,405 | 287 | 99 | 76 | 30 | 3 | £1,966,099 | 0.12% | £5,368,034 |
+| 1875 | £138,145,938 | 8 | 2 | 8 | 2 | 0 | £69,815 | 0.05% | £123,515 |
+| 1880 | £188,603,211 | 14 | 4 | 9 | 4 | 1 | £348,259 | 0.18% | £55,307 |
+| 1882 | £225,535,747 | 31 | 11 | 6 | 3 | 0 | £105,231 | 0.05% | £266,639 |
+| 1885 | £205,875,436 | 23 | 7 | 9 | 1 | 0 | £62,482 | 0.03% | £154,466 |
+| 1887 | £136,101,756 | 25 | 8 | 6 | 1 | 0 | £43,540 | 0.03% | £16,518 |
+| 1890 | £230,880,043 | 71 | 33 | 23 | 8 | 1 | £642,699 | 0.28% | £1,813,949 |
+| 1895 | £346,558,773 | 66 | 21 | 11 | 5 | 1 | £451,633 | 0.13% | £532,743 |
+| 1899 | £315,978,300 | 81 | 26 | 13 | 11 | 0 | £473,434 | 0.15% | £2,530,715 |
+| All | £1,787,679,204 | 319 | 112 | 85 | 35 | 3 | £2,197,093 | 0.12% | £5,493,852 |
 
 ## Origins the print gives whole
 
@@ -120,48 +121,48 @@ Where the print has one line for an origin that the ledger keeps as several acco
 
 | Year | Figures | a printed reading agrees | printed readings agree with each other, not with the ledger | printed readings disagree, none with the ledger | one printed reading, differing | Borne out |
 |---|---|---|---|---|---|---|
-| 1875 | 146 | 139 | 3 | 0 | 4 | 95.2% |
-| 1880 | 168 | 127 | 20 | 4 | 17 | 75.6% |
-| 1882 | 175 | 150 | 9 | 4 | 12 | 85.7% |
-| 1885 | 283 | 224 | 21 | 3 | 35 | 79.2% |
-| 1887 | 113 | 95 | 12 | 1 | 5 | 84.1% |
-| 1890 | 300 | 226 | 50 | 5 | 19 | 75.3% |
-| 1895 | 237 | 225 | 8 | 3 | 1 | 94.9% |
-| 1899 | 212 | 168 | 19 | 9 | 16 | 79.2% |
-| All | 1,634 | 1,354 | 142 | 29 | 109 | 82.9% |
+| 1875 | 154 | 147 | 3 | 0 | 4 | 95.5% |
+| 1880 | 177 | 133 | 22 | 4 | 18 | 75.1% |
+| 1882 | 187 | 159 | 10 | 4 | 14 | 85.0% |
+| 1885 | 303 | 239 | 25 | 3 | 36 | 78.9% |
+| 1887 | 116 | 98 | 12 | 1 | 5 | 84.5% |
+| 1890 | 320 | 240 | 55 | 5 | 20 | 75.0% |
+| 1895 | 265 | 251 | 10 | 3 | 1 | 94.7% |
+| 1899 | 239 | 188 | 22 | 11 | 18 | 78.7% |
+| All | 1,761 | 1,455 | 159 | 31 | 116 | 82.6% |
 
 ### Values
 
 | Year | Figures | a printed reading agrees | printed readings agree with each other, not with the ledger | printed readings disagree, none with the ledger | one printed reading, differing | Borne out |
 |---|---|---|---|---|---|---|
-| 1870 | 158 | 39 | 55 | 12 | 52 | 24.7% |
-| 1875 | 164 | 150 | 7 | 0 | 7 | 91.5% |
-| 1880 | 188 | 147 | 24 | 5 | 12 | 78.2% |
-| 1882 | 194 | 152 | 21 | 7 | 14 | 78.4% |
-| 1885 | 327 | 257 | 29 | 8 | 33 | 78.6% |
-| 1887 | 133 | 110 | 15 | 0 | 8 | 82.7% |
-| 1890 | 348 | 263 | 50 | 9 | 26 | 75.6% |
-| 1895 | 267 | 244 | 10 | 6 | 7 | 91.4% |
-| 1899 | 235 | 175 | 16 | 22 | 22 | 74.5% |
-| All | 2,014 | 1,537 | 227 | 69 | 181 | 76.3% |
+| 1870 | 165 | 40 | 59 | 12 | 54 | 24.2% |
+| 1875 | 174 | 159 | 8 | 0 | 7 | 91.4% |
+| 1880 | 199 | 158 | 24 | 5 | 12 | 79.4% |
+| 1882 | 208 | 163 | 22 | 7 | 16 | 78.4% |
+| 1885 | 350 | 276 | 32 | 8 | 34 | 78.9% |
+| 1887 | 137 | 114 | 15 | 0 | 8 | 83.2% |
+| 1890 | 372 | 281 | 56 | 9 | 26 | 75.5% |
+| 1895 | 301 | 274 | 10 | 9 | 8 | 91.0% |
+| 1899 | 271 | 201 | 17 | 25 | 28 | 74.2% |
+| All | 2,177 | 1,666 | 243 | 75 | 193 | 76.5% |
 
 | Whole and its parts | Values compared |
 |---|---|
-| united states = united states atlantic + united states pacific | 851 |
-| russia = russia northern ports + russia southern ports | 416 |
-| turkey = turkey european + turkey asiatic | 211 |
-| british north america = canada + newfoundland | 197 |
-| british possessions in south africa = cape of good hope + natal | 139 |
-| france = france ports without mediterranean + france ports within mediterranean | 101 |
-| china = china + hong kong + macao | 59 |
-| russia = russia ports within baltic + russia ports on white sea and arctic ocean + russia ports on black sea and sea of azof | 27 |
+| united states = united states atlantic + united states pacific | 951 |
+| russia = russia northern ports + russia southern ports | 444 |
+| british north america = canada + newfoundland | 218 |
+| turkey = turkey european + turkey asiatic | 215 |
+| british possessions in south africa = cape of good hope + natal | 142 |
+| france = france ports without mediterranean + france ports within mediterranean | 105 |
+| china = china + hong kong + macao | 61 |
+| russia = russia ports within baltic + russia ports on white sea and arctic ocean + russia ports on black sea and sea of azof | 28 |
 | sweden = sweden ports without baltic + sweden ports within baltic | 13 |
 
 ## Wrong-line errors
 
 Does this layer ever give a line the figure of the line above or below it? A ledger figure is counted when it is exactly the printed figure of a line one or two rows away on the same ledger page and not its own line's printed figure. Only neighbours that themselves have a printed reading can be tested, so this grows with the matching.
 
-Figures tested: 21,997 (2,687 that differ from their own line's print, 19,310 that agree). Matching a neighbour's printed figure: 5.
+Figures tested: 24,028 (2,929 that differ from their own line's print, 21,099 that agree). Matching a neighbour's printed figure: 5.
 
 A match is a wrong-line error by this layer only if the neighbour's own ledger figure is not also the same number; where the neighbour's ledger figure is something else and its printed reading carries this line's figure, the slip is in the reading of the print.
 
@@ -223,7 +224,7 @@ The one-digit differences against the hand transcription of the print (`cust4_vs
 | 1895 | 11880 | 11880 (ledger reading right) | Chandra as_1895: 11880; Chandra as_1899: 11111; Infinity as_1895: 8717 | a printed reading agrees |
 | 1899 | 1225 | 1225 (ledger reading right) | Chandra tn_1901: 1228 | one printed reading, differing |
 | 1885 | 18618 | 18618 (ledger reading right) | Chandra as_1885: 18618; Infinity as_1885: 18618 | a printed reading agrees |
-| 1899 | 60707 | 60707 (ledger reading right) | Chandra tn_1901: 60707; Infinity as_1899: 69707 | a printed reading agrees |
+| 1899 | 60707 | 60707 (ledger reading right) | Chandra as_1899: 69707; Chandra tn_1901: 60707; Infinity as_1899: 69707 | a printed reading agrees |
 | 1882 | 5258770 | 5258770 (ledger reading right) | Chandra as_1882: 5259770 | one printed reading, differing |
 | 1885 | 29558 | 29588 (ledger misread) | Chandra as_1885: 29588 | one printed reading, differing |
 | 1887 | | 63316 | (no model reading matched) | |
@@ -239,32 +240,32 @@ The one-digit differences against the hand transcription of the print (`cust4_vs
 
 ## Printed labels not mapped to a concept
 
-1,115 repaired printed labels (20,184 lines) reach no concept (`cust4_uktrade_labels_unmapped.tsv` lists them with the nearest ledger headings); the most frequent:
+1,028 repaired printed labels (17,445 lines) reach no concept (`cust4_uktrade_labels_unmapped.tsv` lists them with the nearest ledger headings); the most frequent:
 
 | Printed label (group / article, as keys) | Lines |
 |---|---|
 | hats or bonnets / dry | 264 |
 | zinc / unmanufactured | 256 |
-| drugs / unenumerated including medicinal preparations not liable to duty | 246 |
 | cotton / unenumerated other sorts | 241 |
 | wood and timber / unenumerated not being ash beech birch elm oak or wainscot | 231 |
 | lead / undressed | 192 |
 | hats or bonnets / wet | 189 |
 | sugar / mahogany unenumerated not being ash beech birch elm oak or wainscot | 154 |
-| copper ore of / regulus and precipitate | 152 |
 | hemp / dry | 152 |
 | sugar / wax | 147 |
 | tobacco / total of all kinds | 136 |
 | hats or bonnets / dressed or undressed | 131 |
 | cotton / shells of all kinds | 127 |
 | zinc / articles imported by parcel post | 115 |
-| animals living / stallions | 112 |
 | hemp / wet | 108 |
-| copper ore of / unwrought in bars blocks or slabs cakes or ingots | 104 |
 | beef / other sorts | 104 |
 | animals living /  | 102 |
-| hats or bonnets / unenumerated vegetable substances applicable to the same uses as hemp or flax | 102 |
 | cotton manufactures / unenumerated including medi cinal preparations not liable to duty | 102 |
+| hats or bonnets / unenumerated vegetable substances applicable to the same uses as hemp or flax | 102 |
 | zinc / goods unenumerated | 101 |
 | sugar / unrefined of all kinds | 98 |
 | glass / dry | 98 |
+| lead / dressed | 97 |
+| nuts and kernels / seed | 91 |
+| bark / indigo | 90 |
+| china or porcelain and earthenware / unenumerated including medi cinal preparations not liable to duty | 90 |
