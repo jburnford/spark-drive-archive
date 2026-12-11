@@ -116,3 +116,70 @@ Fetched from plato. Each was complete: every 100-page chunk is present and match
 - `registry.py` bug fixed. An old id retired into an id minted in the same run was followed by a second ship and crashed the run (KeyError). Now a chain stops at an id in use in this run, and an id in use is never retired.
 
 **Not checked.** No 1883 links were checked against the page images.
+
+# Six more volumes: 1868, 1869, 1877, 1881, 1885, 1894 Sailing (2026-12-11)
+
+Fetched from plato. Each was complete: every chunk is present and matches the manifest page count. Backup: `pre_sixmore_2026-12-11/`.
+
+**Layouts.**
+- 1868 and 1869 use the 1860s "dim" layout. They print no official numbers.
+- 1877, 1881 and 1885 use the 1883 layout. Entry number, official number and signal letters share the first cell. Chandra often drops that cell, so the 1883 rule for rows without an id column now covers these three volumes as well.
+- 1894 Sailing is family a, like the other 1890s sailing books.
+
+**Official numbers.** They are read from the first note for 1877-1885. The signal letters may be printed without stops, as in 1885 ("29847 QHJS"). Entries with a number: 1877, 6,687; 1881, 6,578; 1885, 7,973. 1883 is unchanged at 6,312.
+
+**Scans.** Repeated pages again: 1869 has 32 extra copies of 3 pages, 1885 has 32 copies across 22 pages. As in 1883, the real pages they replace are presumably missing from these copies.
+
+**Unchanged.** Every existing volume's `entries_*.tsv` is byte-identical to before.
+
+**Before → after.**
+
+| | Before | After |
+|---|---|---|
+| Entries | 889,180 | 982,922 |
+| Ship ids | 264,987 | 277,001 |
+| Ships in 3+ volumes | 86,114 | 90,715 |
+| Entries linked to another volume | 82.3% | 83.1% |
+
+Linked % rises in the neighbouring volumes:
+
+| Volume | Before | After |
+|---|---|---|
+| 1876 | 85 | 89 |
+| 1883 | 63 | 78 |
+| 1886 | 71 | 73 |
+| 1892SV | 74 | 78 |
+| 1896SV | 84 | 87 |
+
+The new volumes link 79-89%. Ships shared between neighbouring volumes:
+
+| Pair | Ships |
+|---|---|
+| 1867-68 | 8,522 |
+| 1868-69 | 8,407 |
+| 1869-70 | 7,732 |
+| 1876-77 | 10,654 |
+| 1877-81 | 9,169 |
+| 1881-83 | 7,815 |
+| 1883-85 | 8,216 |
+| 1885-86 | 7,781 |
+| 1892SV-94SV | 11,203 |
+| 1894SV-96SV | 12,700 |
+
+"Missing between" for 1892-1900 sailing is now 15.8%. The evaluation series were renamed and widened ("1864-1886", "1892-1900 sailing"), so these lines are not directly comparable with earlier runs.
+
+**Weaker.**
+- Build-year conflicts: 2.17% → 2.33%.
+- Tonnage conflicts: 8.21% → 8.72%.
+- Different official numbers on links: 11.38% → 12.14%.
+
+The rise in different numbers comes from 1876-1883, where linked entries' numbers disagree 23-27%. In 1883-1886 it is 12-15%, and in the 1890s sailing books 5-6%. A sample of disagreeing 1877↔1881 pairs shows the same name, tonnage, year and place, with numbers that are:
+- misread digits (74182/47182 with the same signal letters V.M.N.J.);
+- tonnage read as the number (1-3% of numbers);
+- most often, apparently a neighbouring row's number, where Chandra shifted the id column by a row (Powhatten 66324/51116).
+
+So for 1877-1883 the official numbers are weak evidence; the links rest on the other facts. Not fixed: filtering numbers equal to the entry's tonnage would remove only 1-3%.
+
+**Registry** (run 10): 259,022 ships kept their ids, 17,883 minted, 4,051 old ids merged; 294,972 live ids.
+
+**Not checked.** No links from the new volumes were checked against the page images.
