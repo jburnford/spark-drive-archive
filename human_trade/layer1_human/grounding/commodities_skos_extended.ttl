@@ -59657,12 +59657,13 @@ wd:Q957914 a crm:E55_Type ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "led_pearl_barley" ;
     skos:prefLabel "Pearl Barley"@en ;
-    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Cereals, Grains, Flour & Meal; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Barley Pearled). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept of its own in the hand-transcribed customs vocabulary or the document-attested tier; it is a narrower kind of Barley Pot and Pearl (htc:0481). Placed by hand in Cereals, Grains, Flour & Meal; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Barley Pearled, 1855 to 1870). That heading is a later wording of Pearl Barley, which the ledgers print from 1809 to 1850 and which is filed under Barley Pot and Pearl (htc:0481), so the ledger lines now go to that concept. This concept is kept because its identifier is published and used by the Britannica articles; pearl barley is a narrower kind of Barley Pot and Pearl."@en ;
     <ontology/attestationBasis/#resource> "ledger_attested" ;
     <ontology/ghostAcresDomain/#resource> "food_grain" ;
     <ontology/groundingStatus/#resource> "ledger_attested_local" ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/narrowerKindOf/#resource> <id/04/0481/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" .
 
 <id/led/led_peel_of_oranges_and_lemons/#concept> a crm:E55_Type, skos:Concept ;
@@ -60326,11 +60327,12 @@ wd:Q957914 a crm:E55_Type ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "led_tobacco_manufactured_and_segars" ;
     skos:prefLabel "Tobacco, Manufactured, and Segars"@en ;
-    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Tobacco, Cigars & Snuff; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Tobacco Manufactured and Segars; Tobacco Manufactured or Segars). No concept in the customs vocabulary or the book-derived tier stands for it. It gathers several ledger headings that differ only in kind or wording. Placed in the group whose other headings it most resembles."@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Tobacco, Cigars & Snuff; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Tobacco Manufactured and Segars; Tobacco Manufactured or Segars; also spelt Cigars), 1823 to 1860. No concept in the customs vocabulary or the book-derived tier stands for the joint heading. From 1862 the ledgers divide it into Cigars (htc:0160), Cavendish or Negrohead (htc:0627) and Other Sorts (htc:0145), its narrower kinds. Snuff is not part of it: the ledgers enter Snuff (htc:0256) beside it for the same origins and years. Placed in the group whose other headings it most resembles."@en ;
     <ontology/attestationBasis/#resource> "ledger_attested" ;
     <ontology/ghostAcresDomain/#resource> "food_colonial_grocery" ;
     <ontology/groundingStatus/#resource> "ledger_attested_local" ;
     <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/hasNarrowerKind/#resource> <id/01/0145/#concept>, <id/01/0160/#concept>, <id/06/0627/#concept> ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_12_Tobacco" .
 
