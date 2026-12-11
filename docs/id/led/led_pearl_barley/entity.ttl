@@ -11,10 +11,11 @@
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "led_pearl_barley" ;
     skos:prefLabel "Pearl Barley"@en ;
-    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. Placed by hand in Cereals, Grains, Flour & Meal; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Barley Pearled). No concept in the customs vocabulary or the book-derived tier stands for it. Placed in the group whose other headings it most resembles."@en ;
+    skos:scopeNote "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept of its own in the hand-transcribed customs vocabulary or the document-attested tier; it is a narrower kind of Barley Pot and Pearl (htc:0481). Placed by hand in Cereals, Grains, Flour & Meal; its facets are those shared by that group's customs headings and are not attested for this commodity individually. Entered under its own heading in the CUST 4 import ledgers (Barley Pearled, 1855 to 1870). That heading is a later wording of Pearl Barley, which the ledgers print from 1809 to 1850 and which is filed under Barley Pot and Pearl (htc:0481), so the ledger lines now go to that concept. This concept is kept because its identifier is published and used by the Britannica articles; pearl barley is a narrower kind of Barley Pot and Pearl."@en ;
     <ontology/attestationBasis/#resource> "ledger_attested" ;
     <ontology/ghostAcresDomain/#resource> "food_grain" ;
     <ontology/groundingStatus/#resource> "ledger_attested_local" ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/narrowerKindOf/#resource> <id/04/0481/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" .

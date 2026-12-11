@@ -1059,6 +1059,9 @@ def main():
     # 5b. Ledger-attested tier (`htc:led_*`): commodities entered under their own heading in the CUST 4 import
     #     ledgers (Layer 2, LLM-extracted) that neither the customs vocabulary nor the document tier names.
     #     Each is a curated row of layer2_llm/cust4/curated_cust4_minted_concepts.tsv, placed in a commodity group.
+    #     Optional narrower_kind_of / has_narrower_kinds (|-separated concept ids of any tier) link a minted heading to
+    #     the concepts it is a sort of or that are sorts of it (oe:narrowerKindOf / oe:hasNarrowerKind; read by
+    #     scripts/concept_series.py). A link between two minted concepts is written on both.
     led_concepts = []
     led_path = ROOT / "layer2_llm" / "cust4" / "curated_cust4_minted_concepts.tsv"
     if led_path.exists():
@@ -1069,6 +1072,14 @@ def main():
             domain_mode.setdefault(g[0], g[1])
         with open(led_path, encoding="utf-8", newline="") as fh:
             led_rows = list(csv.DictReader(fh, delimiter="\t"))
+        any_label = {c["concept_id"]: c["skos_prefLabel"] for c in l1_concepts + doc_concepts}
+        any_label.update({r["concept_id"].strip(): r["pref_label"].strip() for r in led_rows})
+        def _refs(r, col, where):
+            out = [t.strip() for t in (r.get(col) or "").split("|") if t.strip()]
+            for t in out:
+                if t not in any_label or t == r["concept_id"].strip():
+                    raise ValueError(f"{where}: {col} {t!r} is not another concept")
+            return out
         for i, r in enumerate(led_rows, 2):
             cid, lbl, grp = r["concept_id"].strip(), r["pref_label"].strip(), r["group_id"].replace("htc:", "").strip()
             where = f"curated_cust4_minted_concepts.tsv line {i}"
@@ -1080,6 +1091,7 @@ def main():
                 raise ValueError(f"{where}: {lbl!r} is already the label of a concept; map the heading to that concept")
             if not r["rationale"].strip():
                 raise ValueError(f"{where}: no rationale")
+            kind_of, kinds = _refs(r, "narrower_kind_of", where), _refs(r, "has_narrower_kinds", where)
             taken.add(cid); known_labels.add(v4.norm_key(lbl))
             sec = v4.GROUPS[grp][1]
             gd = group_defaults.get(grp, {})
@@ -1094,9 +1106,12 @@ def main():
                 "skos_definition": None,
                 "skos_scopeNote": (
                     "Ledger-attested commodity: entered under its own heading in the CUST 4 import ledgers of the "
-                    "United Kingdom (The National Archives), read by a language model (Layer 2). It has no concept in "
-                    "the hand-transcribed customs vocabulary or the document-attested tier. "
-                    f"Placed by hand in {v4.GROUPS[grp][0]}; its facets are those shared by that group's customs "
+                    "United Kingdom (The National Archives), read by a language model (Layer 2). "
+                    + ("It has no concept in the hand-transcribed customs vocabulary or the document-attested tier. "
+                       if not kind_of else
+                       "It has no concept of its own in the hand-transcribed customs vocabulary or the document-attested "
+                       "tier; it is a narrower kind of " + "; ".join(f"{any_label[t]} ({t})" for t in kind_of) + ". ")
+                    + f"Placed by hand in {v4.GROUPS[grp][0]}; its facets are those shared by that group's customs "
                     "headings and are not attested for this commodity individually. " + r["rationale"].strip()),
                 "curation": {"action": "minted", "target": "", "rationale": r["rationale"].strip()},
                 "total_rows": 0,
@@ -1121,7 +1136,15 @@ def main():
                 "source_taxa": [], "made_of_material": [], "material_concepts": [], "combines_concepts": [],
                 "related_concepts": [],
                 "status": "ledger_attested_local",
+                **({"narrower_kind_of": kind_of} if kind_of else {}),
+                **({"has_narrower_kinds": kinds} if kinds else {}),
             })
+        by_led = {c["concept_id"]: c for c in led_concepts}
+        for c in led_concepts:
+            for key, inverse in (("narrower_kind_of", "has_narrower_kinds"), ("has_narrower_kinds", "narrower_kind_of")):
+                for t in c.get(key, []):
+                    if t in by_led and c["concept_id"] not in by_led[t].get(inverse, []):
+                        by_led[t].setdefault(inverse, []).append(c["concept_id"])
 
     # 5c. Fertiliser concepts minted from the Tropical Agriculturist pilot (layer2_llm/ta/curated_ta_minted_concepts.tsv).
     #     htc:led_* where the Ceylon Blue Books' trade ledgers enter the commodity under its own heading (ledger tier);
@@ -1216,6 +1239,8 @@ def main():
         # A combined heading lists the minted concepts whose figures it includes.
         by_id = {c["concept_id"]: c for c in led_concepts + jnl_concepts}
         for c in led_concepts + jnl_concepts:
+            if c["concept_id"] not in new_ids:
+                continue
             for target in c.get("narrower_kind_of", []):
                 if target not in by_id:
                     raise ValueError(f"{c['concept_id']}: narrower_kind_of {target} must be a ledger- or journal-attested concept")

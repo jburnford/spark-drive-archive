@@ -216,11 +216,13 @@ def main(test=False):
             assigned[s] = f"{PREFIX}{nxt:07d}"; nxt += 1; how[s] = "minted"
         st[how[s]] += 1
     # ids of earlier runs now inside another ship
+    # (an id held by a ship of this run, including one minted just now, is never retired; a chain stops at a new id)
+    in_use = set(assigned.values())
     for s, (i, n, votes) in claim.items():
         keep = assigned[s]
         for old in votes:
-            while reg[old]["merged_into"]: old = reg[old]["merged_into"]
-            if old != keep and old not in taken: reg[old]["merged_into"] = keep; st["merged_into_another"] += 1
+            while old in reg and reg[old]["merged_into"]: old = reg[old]["merged_into"]
+            if old != keep and old not in in_use and old in reg: reg[old]["merged_into"] = keep; st["merged_into_another"] += 1
     newent = {}
     for s in order:
         es = sorted(ships[s], key=lambda e: e["year"]); i = assigned[s]; f = F[s]

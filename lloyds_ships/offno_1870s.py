@@ -1,4 +1,4 @@
-"""Official numbers for the 1872-1875 volumes, which the early parser leaves inside the name cell or the notes.
+"""Official numbers for the 1872-1876 and 1883 volumes, which the early parser leaves inside the name cell or the notes.
 
 Reads ships_<year>_lloyds_register.tsv, writes official_nos_1870s.tsv (entry_id, official_no, where_found).
 The number is the first free-standing number of 3 to 5 digits in the name cell; failing that, in the first note
@@ -12,6 +12,14 @@ def find(text):
         if text[max(0, m.start() - 4):m.start()].strip().lower().endswith(("no", "no.")): continue
         return n
     return ""
+F1883 = re.compile(r"(\d{3,6})(?:\s+[A-Z]\.\s?[A-Z]\.\s?[A-Z]\.\s?[A-Z]\.?)?")
+def official_1883(row):
+    """1883 prints the official number as the first note, alone or before the signal letters ("14458 L.N.F.T.").
+    Tonnage figures there come in pairs ("141 134") and are not taken."""
+    rest = row["rest"]
+    if "notes:" not in rest: return "", ""
+    m = F1883.fullmatch(rest.split("notes:", 1)[1].split("¦")[0].strip())
+    return (m.group(1), "first_note") if m else ("", "")
 def official(row):
     name = row["name_rig_master"].split("¦")[0]
     n = find(name)
@@ -25,9 +33,9 @@ def official(row):
 if __name__ == "__main__":
     with open("official_nos_1870s.tsv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n"); w.writerow(["entry_id", "official_no", "where_found"])
-        for y in (1872, 1873, 1874, 1875, 1876):
+        for y in (1872, 1873, 1874, 1875, 1876, 1883):
             rows = list(csv.DictReader(open(f"ships_{y}_lloyds_register.tsv", encoding="utf-8"), delimiter="\t")); k = 0
             for n, r in enumerate(rows):
-                o, src = official(r)
+                o, src = official_1883(r) if y == 1883 else official(r)
                 if o: w.writerow([f"{y}_{n:05d}", o, src]); k += 1
             print(y, len(rows), "rows,", k, f"with a candidate official number ({100*k/len(rows):.0f}%)")
