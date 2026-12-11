@@ -304,7 +304,7 @@ The last column tests this layer's figure against the ledger's own sums on that 
 - `duty_lsd_out_of_range`: 2
 - `duty_not_lsd`: 483
 - `facing_page_of_previous_image`: 8,939
-- `figure_corrected_hand_checked`: 14
+- `figure_corrected_hand_checked`: 15
 - `figure_corrected_near_total`: 1
 - `figure_corrected_near_total_hand`: 1
 - `figure_corrected_to_total`: 70

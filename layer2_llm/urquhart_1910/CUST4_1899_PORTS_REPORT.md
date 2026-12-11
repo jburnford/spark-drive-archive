@@ -2,13 +2,13 @@
 
 Made by `scripts/link_cust4_urquhart_ports.py`. See README.md (section *Supplying ports*) for the method.
 
-The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 6,374 flows (origin and commodity), £448,761,656 declared value, from 112 origins.
+The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 6,374 flows (origin and commodity), £448,764,656 declared value, from 112 origins.
 
 ## Coverage by value
 
 | link_status | value | share |
 |---|---:|---:|
-| ports_found | £422,863,460 | 94.2% |
+| ports_found | £422,866,460 | 94.2% |
 | no_port_exports_it | £23,526,289 | 5.2% |
 | ports_without_export_lists | £685,761 | 0.2% |
 | region_without_ports | £0 | 0.0% |
@@ -20,7 +20,7 @@ The 1899 ledger, lines mapped to a commodity, without the abstract for all count
 | same_commodity | £18,558,415 | 4.1% |
 | includes_kind | £5,680,540 | 1.3% |
 | term_covers_group | £44,450,541 | 9.9% |
-| same_group | £166,165,252 | 37.0% |
+| same_group | £166,168,252 | 37.0% |
 | term_covers_sector | £17,121,652 | 3.8% |
 | residual_heading_in_group | £19,925,059 | 4.4% |
 | none | £25,898,196 | 5.8% |
