@@ -199,6 +199,15 @@ by `scripts/build_commodity_gazetteer.py`. The hand-transcribed customs vocabula
 - Several ledger headings that differ only in kind or wording share one concept (*Furs, Mole* and
   *Skins, Dog* under one concept for minor furs and skins).
 - A minted concept has no Wikidata link and no facets of its own; it inherits its group's shared facets.
+- Two optional columns link a minted concept to concepts of any tier: `narrower_kind_of` (it is one sort of
+  the target heading) and `has_narrower_kinds` (the targets are sorts of it). Ids are separated by `|`. The
+  joint heading *Tobacco, Manufactured, and Segars* (1823 to 1860) has as narrower kinds the sorts the
+  ledgers enter from 1862 (Cigars, Cavendish or Negrohead, Other Sorts). These links are what
+  `scripts/concept_series.py` follows when it joins sources.
+- A minted concept whose heading turns out to be a wording of an existing concept is not deleted, because
+  its identifier is published. The heading is mapped to the existing concept in the crosswalk, and the
+  minted concept stays, linked to it (*Barley Pearled*, 1855 to 1870, is the later wording of *Pearl
+  Barley*, `htc:0481`; `htc:led_pearl_barley` is kept as a narrower kind of it).
 
 ## The crosswalk table
 

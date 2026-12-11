@@ -139,10 +139,10 @@ Ledger lines with a commodity: **294,608** under **69,593** distinct headings (1
 
 | Basis | Headings | Ledger lines | Share of lines |
 |---|---|---|---|
-| curated_crosswalk | 30,795 | 99,916 | 33.9% |
+| curated_crosswalk | 30,808 | 99,929 | 33.9% |
 | exact_heading | 8,337 | 96,741 | 32.8% |
 | rule_class_word_dropped | 279 | 2,992 | 1.0% |
-| rule_same_words_reordered | 3,226 | 22,681 | 7.7% |
+| rule_same_words_reordered | 3,213 | 22,668 | 7.7% |
 | gazetteer_form | 109 | 2,169 | 0.7% |
 | hand_transcription_figures | 1,978 | 10,947 | 3.7% |
 | rule_class_prefix_remainder | 199 | 1,458 | 0.5% |
