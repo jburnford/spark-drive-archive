@@ -263,8 +263,8 @@ The one-digit differences against the hand transcription of the print (`cust4_vs
 | cotton manufactures / unenumerated including medi cinal preparations not liable to duty | 102 |
 | hats or bonnets / unenumerated vegetable substances applicable to the same uses as hemp or flax | 102 |
 | zinc / goods unenumerated | 101 |
-| glass / dry | 98 |
 | sugar / unrefined of all kinds | 98 |
+| glass / dry | 98 |
 | lead / dressed | 97 |
 | nuts and kernels / seed | 91 |
 | bark / indigo | 90 |
