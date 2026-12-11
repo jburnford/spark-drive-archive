@@ -12,7 +12,7 @@ SRC = "/home/jic823/lloyds_1830s"
 PDFROOT = "/mnt/data/jic823/Lloyd's Register of Ships/Volumes"
 DIRS = {"1830S": "HECROS1830S", "1830U": "HECROS1830U", "1831S": "HECROS1831Ship", "1831U": "HECROS1831U", "1832S": "HECROS1832S", "1832U": "HECROS1832U",
         "1833S": "HECROS1833S", "1833U": "HECROS1833U", "1834": "hecros1834", "1849": "HECORS1849", "1873": "lloydsregisters29unkngoog", "1889": "lloydsregisters28unkngoog",
-        "1892St": "HECROS1892ST", "1893St": "HECROS1893ST", "1894St": "HECROS1894ST", "1898St": "HECROS1898ST", "1862": "HECROS-1862-63", "1895St": "Lloyds-Register-of-Shipping-1895-Steamers", "1900SV": "HECROSSV1900"}
+        "1892St": "HECROS1892ST", "1893St": "HECROS1893ST", "1894St": "HECROS1894ST", "1898St": "HECROS1898ST", "1900St": "HECROS1900ST", "1862": "HECROS-1862-63", "1895St": "Lloyds-Register-of-Shipping-1895-Steamers", "1900SV": "HECROSSV1900"}
 def vdir(v): return DIRS.get(v, "HECROS" + v)
 def ships_file(v):
     if v[:4] >= "1886" and v != "1876": return f"ships_late_{v}.tsv"

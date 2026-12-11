@@ -77,3 +77,42 @@ Every volume from 1886 on links as well as or better than before: 1890 from 73% 
 3. Of 90,215 entries from 1892-1900 whose key changed, 89,111 (98.8%) keep their old id. The 857 that moved belong to ships the linking regrouped.
 
 The discarded registry files are in `backups/registry_runs8-10_discarded/`. Ids minted in those discarded runs no longer exist; none had been used outside this folder.
+
+# Three more volumes: 1865, 1883, 1900 Steamers (2026-12-10)
+
+Fetched from plato. Each was complete: every 100-page chunk is present and matches the manifest page count (870, 1,210 and 1,172 pages).
+
+**Registration.**
+- 1865 and 1883 are registered as "dim" in `parse_1830s.py`.
+- 1900 Steamers is registered as family s in `parse_late.py`.
+- `link_ships.py`: 1865 goes into the main series between 1864 and 1866, and 1883 between 1876 and 1886. The steamer series is now 1883, 1886, 1890, 1892St … 1898St, 1900St.
+- `evaluate_links.py` and `locate_entry.py` are updated to match.
+- Every existing volume's `entries_*.tsv` is byte-identical to before.
+
+**1883 (printed heading "1883-4").**
+- *Official numbers.* 1883 prints the official number as the first note, alone or before the signal letters ("14458 L.N.F.T."). `offno_1870s.py` now reads it for 1883 by that rule only, because the 1870s rule would take tonnage figures. 6,312 entries carry a number.
+- *Missing id column.* On about one page in six, Chandra dropped the column holding the entry number, official number and signal letters. The parser skipped those rows. A rule limited to 1883 now accepts a row that opens with a name and has a tonnage and a build year: 12,412 → 15,366 entries, with no earlier row lost. A sample of the recovered rows looks right (Banri Maru, Bothwell Castle, Dacca, Easdale). A few have shifted columns.
+- *Faulty scan.* The scan itself is faulty. PDF pages 301-329 are the same two pages, EAR (Earl of Mar & Kellie) and EAG (Eagle Wing), photographed over and over; checked on the page images. In all, 52 extra copies of 9 pages, so about 50 real pages (very roughly 1,000 entries) are missing from this copy. Only another copy of the book can supply them.
+- *Result.* 63% of entries link to another volume. Ships shared with 1876: 5,426; with 1886: 5,650. The seven-year gap to 1876 accounts for part of this. Official numbers on 1883's links agree with 1876, 1886 and 1890 in 77-80% of cases, the usual rate. This is not independent: the linker also uses these numbers.
+- *Missing between.* Ships in 1876 and 1886 but not 1883: 32%, down from 50% before the id-column fix.
+
+**1865.** 12,876 entries; 85% link. Shared with 1864: 8,207; with 1866: 8,232. Like 1862-63, it has many rows that are numbered but not parsed (2,815).
+
+**1900 Steamers.** 14,731 entries; 53% link (6,772 ships shared with 1898St). About a quarter show gross but no readable net line. These link within the 1890s on gross.
+
+**Totals.**
+
+| | Before | After |
+|---|---|---|
+| Entries | 846,914 | 889,180 |
+| Ship ids | 251,980 | 264,987 |
+| Ships in 3+ volumes | 84,304 | 86,114 |
+| Official numbers on links: same | 77.3% | 77.3% |
+| Official numbers on links: different | 11.16% | 11.38% |
+| Tonnage conflicts | 7.97% | 8.21% |
+
+**Registry.**
+- Restored to the state before these volumes, then updated once (run 9): 249,129 ships kept their ids, 15,804 minted (mostly one-volume ships of the new volumes), 1,115 old ids merged; 281,140 live ids.
+- `registry.py` bug fixed. An old id retired into an id minted in the same run was followed by a second ship and crashed the run (KeyError). Now a chain stops at an id in use in this run, and an id in use is never retired.
+
+**Not checked.** No 1883 links were checked against the page images.
