@@ -16,6 +16,8 @@ at figures, and are rewritten on each run:
       is named as the line it is compared with), or as a label of that concept in Layer 1's registry (relation
       exact). A printed unit that measures something else than every unit the ledger gives the heading is a reason
       to doubt the label, and the row is written with relation 'none'.
+  crosswalk, basis 'same_words', relation 'same_heading': the label has the same words as a ledger heading of
+      1870-1899 that has no concept yet; it is compared with the ledger lines of that heading only.
 
 Labels that reach no concept are listed, most frequent first, in cust4_uktrade_labels_unmapped.tsv with the nearest
 ledger headings by shared words, for curating by hand.
@@ -44,6 +46,7 @@ def ledger_vocabulary():
     """The mapped ledger headings of the comparison years by word signature, and the ledger years."""
     heads = defaultdict(lambda: {"n": 0, "units": Tally(), "concepts": Tally(), "rel": Tally(),
                                  "wording": Tally(), "groups": Tally()})
+    bare = defaultdict(lambda: {"n": 0, "units": Tally(), "wording": Tally()})  # headings with no concept yet
     years = set()
     with gzip.open(OBS, "rt", encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
@@ -51,6 +54,10 @@ def ledger_vocabulary():
                 continue
             years.add(int(r["year"]))
             if not r["concept_id"]:
+                if U.sig(r["heading_full"]):
+                    bare[U.sig(r["heading_full"])]["n"] += 1
+                    bare[U.sig(r["heading_full"])]["units"][U.unit_key(r["unit_norm"])] += 1
+                    bare[U.sig(r["heading_full"])]["wording"][r["heading_full"]] += 1
                 continue
             h = heads[U.sig(r["heading_full"])]
             h["n"] += 1
@@ -59,7 +66,7 @@ def ledger_vocabulary():
             h["rel"][r["mapping_relation"]] += 1
             h["wording"][r["heading_full"]] += 1
             h["groups"][r["commodity_group_as_printed"]] += 1
-    return heads, sorted(years)
+    return heads, {k: v for k, v in bare.items() if k not in heads}, sorted(years)
 
 
 class Tally(Counter):
@@ -134,7 +141,7 @@ def article_groups(rows, heads):
     return out
 
 
-def crosswalk(rows, heads, years):
+def crosswalk(rows, heads, bare, years):
     hand = [r for r in U.read_tsv(U.LABEL_CROSSWALK) if r["basis"] == "curated"] if U.LABEL_CROSSWALK.exists() else []
     held = {(r["group_key"], r["article_key"], r["unit"]) for r in hand}
     registry = defaultdict(set)
@@ -176,6 +183,17 @@ def crosswalk(rows, heads, years):
                 row.update(relation="none", reason=row["reason"] + f" But the printed unit ({u}) measures something "
                            f"else than the ledger's ({', '.join(k or 'none' for k in sorted(units))}): not mapped.")
             out.append(row)
+        elif s in bare and not h and not registry.get(s):
+            # the label is word for word a ledger heading that has no concept yet: compared by that heading alone
+            b = bare[s]
+            w = b["wording"].top()
+            row.update(concept_id="", concept_label="", relation="same_heading", ledger_heading=w,
+                       reason=f"Same words as the ledger heading '{w}', which has no concept yet; compared with "
+                              f"that heading only.")
+            if all(U.units_conflict(u, lu) for lu in b["units"]):
+                row.update(relation="none", reason=row["reason"] + f" But the printed unit ({u}) measures something "
+                           f"else than the ledger's ({', '.join(k or 'none' for k in sorted(b['units']))}): not mapped.")
+            out.append(row)
         elif len(registry.get(s, ())) == 1 and not h:
             cid = next(iter(registry[s]))
             row.update(concept_id=cid, concept_label=reg_label[cid], relation="exact", ledger_heading="",
@@ -201,7 +219,7 @@ def crosswalk(rows, heads, years):
 
 
 def main():
-    heads, years = ledger_vocabulary()
+    heads, bare, years = ledger_vocabulary()
     rows = U.read_printed(years)
     origins = U.Origins()
     U.apply_group_repairs(rows)
@@ -210,7 +228,7 @@ def main():
     ag = article_groups(rows, heads)
     U.apply_article_groups(rows)
     U.flag_repeated_labels(rows)
-    xw, unmapped = crosswalk(rows, heads, set(years))
+    xw, unmapped = crosswalk(rows, heads, bare, set(years))
     c = Tally((r["basis"], r["relation"]) for r in xw)
     print(f"article groups: {len(ag):,} ({Tally(r['basis'] for r in ag)})")
     print(f"crosswalk rows: {len(xw):,} " + ", ".join(f"{b} {r} {n:,}" for (b, r), n in sorted(c.items())))
