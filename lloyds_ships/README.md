@@ -22,11 +22,13 @@ Run in the working folder, in this order:
 | 7 | `evaluate_links.py ship_entries_linked.tsv "label"` | `link_evaluation.txt` |
 | 8 | `registry.py` | `ship_registry.tsv`, `ship_registry_entries.tsv` |
 
-**Step 6, memory.** With about 850,000 entries the linker peaks at around 15 GB with 4 workers. Sixteen workers ran a 21 GB machine out of memory.
+**Step 6, memory.** With about 980,000 entries the linker peaks near 20 GB with 4 workers; use 3 on a 21 GB machine. Sixteen workers ran it out of memory.
 
 **Step 8, back up first.** The registry recognises an entry partly by its tonnage and printed name. Back up `ship_registry_entries.tsv` before reparsing, so ids can be recovered if a parsed field changes.
 
 `parse_chandra.py` reads Chandra's table output. `check_sample.py` and `locate_entry.py` find entries on the page images for checking. `diagnose_links.py`, `official_no_test.py` and `link_quebec.py` are checks and side studies.
+
+Continuity checks (why a ship in one year's book is not found in the next): `consecutive_pairs.py` (ships found again in the next volume, before and after a change), `alignment_check.py` (whether one-name-one-master ships carry the same facts in consecutive books), `easy_pairs.py`, `why_not_next.py`, `trace_missing.py` and `drift_survey.py`. `realign.py` re-pairs drifted table halves; it was tried and is switched off (`REALIGN` in `parse_1830s.py`).
 
 ## Tonnage
 
@@ -40,3 +42,4 @@ See `LINK_REVIEW_2026-12-10_renamings.md`.
 
 - `LINK_REVIEW_2026-12-09.md`: the independent review of the linking, its evaluation, the volumes added since, and the 1862-63 diagnosis.
 - `LINK_REVIEW_2026-12-10_renamings.md`: the renaming pass, the 1889 row loss, and the tonnage fix, each with before and after figures.
+- `LINK_REVIEW_2026-12-11_continuity.md`: why consecutive volumes link less than they should (columns slipping in Chandra's tables, numberless 1890s rows, the 1834 book), the table realignment that was tried, and the slips rule in the linker, with before and after figures.

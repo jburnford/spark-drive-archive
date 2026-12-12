@@ -14,6 +14,11 @@ Nothing is corrected here: every value is as Chandra read it."""
 import glob, re, csv, sys, collections
 sys.path.insert(0, "/home/jic823/lloyds_1890_chandra")
 from parse_chandra import tables
+from realign import realign
+# Table realignment (realign.py) is off: tried 2026-12-11, it raised year and place agreement between consecutive books by
+# only 1-3 points and lowered tons agreement in 1838 and the 1860s. Most disagreements are single columns slipping by a
+# row, which link_ships.py now allows for instead. See LINK_REVIEW_2026-12-11_continuity.md.
+REALIGN = False
 VOLS = [("HECROS1830S", 1830, "shipowners", "old"), ("HECROS1831Ship", 1831, "shipowners", "old"), ("HECROS1832S", 1832, "shipowners", "old"), ("HECROS1833S", 1833, "shipowners", "old"),
         ("HECROS1830U", 1830, "underwriters", "old"), ("HECROS1831U", 1831, "underwriters", "old"), ("HECROS1832U", 1832, "underwriters", "old"), ("HECROS1833U", 1833, "underwriters", "old"),
         ("hecros1834", 1834, "lloyds_register", "new"), ("HECROS1835", 1835, "lloyds_register", "new"), ("HECROS1836", 1836, "lloyds_register", "new"), ("HECROS1837", 1837, "lloyds_register", "new"), ("HECROS1838", 1838, "lloyds_register", "new"), ("HECROS1839", 1839, "lloyds_register", "new"), ("HECROS1840", 1840, "lloyds_register", "new"), ("HECROS1841", 1841, "lloyds_register", "new"), ("HECROS1842", 1842, "lloyds_register", "new"), ("HECROS1844", 1844, "lloyds_register", "new"), ("HECROS1845", 1845, "lloyds_register", "new"), ("HECROS1846", 1846, "lloyds_register", "new"), ("HECROS1847", 1847, "lloyds_register", "new"), ("HECROS1848", 1848, "lloyds_register", "new"), ("HECORS1849", 1849, "lloyds_register", "new"), ("HECROS1850", 1850, "lloyds_register", "new"), ("HECROS1851", 1851, "lloyds_register", "new"), ("HECROS1852", 1852, "lloyds_register", "new"), ("HECROS1856", 1856, "lloyds_register", "new")] + [(f"HECROS{y}", y, "lloyds_register", "new") for y in (1853, 1854, 1855, 1857, 1858, 1859, 1860, 1861)] + [(f"HECROS{y}", y, "lloyds_register", "dim") for y in (1864, 1866, 1867, 1870, 1871, 1872, 1874, 1875)] + [("lloydsregisters29unkngoog", 1873, "lloyds_register", "dim"), ("HECROS-1862-63", 1862, "lloyds_register", "dim"), ("HECROS1863", 1863, "lloyds_register", "dim"), ("HECROS1876", 1876, "lloyds_register", "dim"), ("HECROS1865", 1865, "lloyds_register", "dim"), ("HECROS1883", 1883, "lloyds_register", "dim"), ("HECROS1868", 1868, "lloyds_register", "dim"), ("HECROS1869", 1869, "lloyds_register", "dim"), ("HECROS1877", 1877, "lloyds_register", "dim"), ("HECROS1881", 1881, "lloyds_register", "dim"), ("HECROS1885", 1885, "lloyds_register", "dim")]
@@ -116,6 +121,9 @@ if __name__ == "__main__":
         for f in sorted(glob.glob(f"{vol}/p*/*/*.md")):
             chunk = f.split("/")[1]
             for nt, (pos, head, rows) in enumerate(tables(open(f, encoding="utf-8").read())):
+                # 1834-1869: put the right-hand cells back beside their own ship where Chandra let them drift (realign.py, 2026-12-11)
+                if REALIGN and 1834 <= year <= 1869 and layout in ("new", "dim"):
+                    rows, mb, mo = realign(rows); st["realigned_build"] += mb; st["realigned_owner"] += mo; st["tables_realigned"] += bool(mb or mo)
                 for r in rows:
                     st["rows"] += 1
                     p = parse_row(r, layout)

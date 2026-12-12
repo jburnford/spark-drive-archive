@@ -34,6 +34,11 @@ Changes made in the link review of 2026-12-09 (each can be switched off to measu
             alphabetical run and two of place built, master, owner, home port agreeing); and the ship is the only one
             that entry could fill. (A first version let the home port alone do; on the pages it joined the iron
             steamer Constance, Stockton 1858, to the ship Indemnity, Sunderland 1858.)
+  slips     (2026-12-11) a tons, build year or place built that conflicts but equals the figure on a neighbouring row
+            (two entries either side in the same 100-page block, of another name) counts as no evidence instead of
+            evidence against, when the masters (or official numbers) agree. Chandra often lets a single column slip a row against the names: between consecutive
+            books, 55-75% of the tons and year conflicts of ships with one name and one master in both match a
+            neighbour's figure, against about 10% by chance. Checked on the page images (1858 p.504, 1850 p.457).
 Scoring runs on several processes; the result does not depend on their number.
 """
 import csv, re, collections, difflib, itertools, sys, os, argparse, statistics, time, zlib
@@ -47,7 +52,7 @@ SERIES = [["1830S", "1831S", "1832S", "1833S", "1834", "1835", "1836", "1837", "
 ap = argparse.ArgumentParser()
 ap.add_argument("--entries", default="."); ap.add_argument("--out", default="ship_entries_linked.tsv"); ap.add_argument("--links", default=None)
 ap.add_argument("--vols", default=""); ap.add_argument("--workers", type=int, default=max(1, min(16, (os.cpu_count() or 2) - 2)))
-for f in ("repeats", "offno", "guard", "gapfill", "renames"): ap.add_argument(f"--no-{f}", action="store_true")
+for f in ("repeats", "offno", "guard", "gapfill", "renames", "slips"): ap.add_argument(f"--no-{f}", action="store_true")
 ap.add_argument("--holdout", action="store_true", help="hide half the official numbers (those evaluate_links.py checks against)")
 A = ap.parse_args() if __name__ == "__main__" else ap.parse_args([])
 VOLS = tuple(v for v in ALL_VOLS if not A.vols or v in A.vols.split(","))
@@ -102,6 +107,12 @@ def load():
             r["_on"] = on if (not A.no_offno and re.fullmatch(r"\d{3,6}", on) and not (A.holdout and zlib.crc32(r["entry_id"].encode()) % 2 == 0)) else ""; r["_fl"] = flag_of(r.get("flag", "") or "")
             r["_rep"] = True
             E.append(r)
+    # the figures of the rows round each entry, for the slips rule
+    K = 2
+    for k, r in enumerate(E):
+        nb = [E[j] for j in range(max(0, k - K), min(len(E), k + K + 1)) if j != k and E[j]["vol"] == r["vol"] and E[j]["chunk"] == r["chunk"] and E[j]["_n"] != r["_n"]]
+        r["_nt"] = tuple(x["_t"] for x in nb if x["_t"]); r["_ng"] = tuple(x["_g"] for x in nb if x["_g"])
+        r["_ny"] = tuple(x["_y"] for x in nb if x["_y"]); r["_nw"] = tuple(x["_w"] for x in nb if len(x["_w"]) > 2)
 
 def tpair(a, b):
     """Tonnages to compare. From 1892 the books print gross as well as net (register) tonnage; tons holds net, the figure
@@ -109,19 +120,31 @@ def tpair(a, b):
     their net line in the OCR."""
     return (a["_g"], b["_g"]) if a["_g"] and b["_g"] else (a["_t"], b["_t"])
 
+def slipped(a, b, f):
+    """Does the conflicting figure f of a and b equal a figure on a neighbouring row of the other (a column slipped a row)?
+    Only when the masters agree or the official numbers are the same: the master sits in the left-hand block with the
+    name and does not slip, so the excuse rests on evidence the slip cannot have touched. (Without this, 2026-12-11,
+    Durham B. Child, Inverness 1838, joined Durham of 1829 through an 1840 entry that had itself slipped.)"""
+    if A.no_slips: return False
+    if not ((a["_m"] and b["_m"] and contr(a["_m"], b["_m"])) or on_rel(a, b) == "same"): return False
+    if f == "t":
+        g = bool(a["_g"] and b["_g"]); ta, tb = tpair(a, b); na, nb = (a["_ng"], b["_ng"]) if g else (a["_nt"], b["_nt"])
+        return any(abs(x - ta) <= .03 * ta for x in nb) or any(abs(x - tb) <= .03 * tb for x in na)
+    if f == "y": return a["_y"] in b["_ny"] or b["_y"] in a["_ny"]
+    return any(contr(a["_w"], x) for x in b["_nw"]) or any(contr(b["_w"], x) for x in a["_nw"])
 def score(a, b):
     s = 0; ev = []
     ta, tb = tpair(a, b)
     if ta and tb:
         d = abs(ta - tb) / max(ta, tb)
-        s += 3 if d == 0 else 2 if d <= .03 else 1 if d <= .10 else -3 if d > .25 else 0
+        s += 3 if d == 0 else 2 if d <= .03 else 1 if d <= .10 else (0 if slipped(a, b, "t") else -3) if d > .25 else 0
         if d <= .10: ev.append("tons")
     if a["_y"] and b["_y"]:
         d = abs(a["_y"] - b["_y"]); slack = 1 if (a["vol"] + b["vol"]).count("U") else 0
-        s += 3 if d <= slack else 2 if d <= slack + 1 else -4 if d > 2 + slack else 0
+        s += 3 if d <= slack else 2 if d <= slack + 1 else (0 if slipped(a, b, "y") else -4) if d > 2 + slack else 0
         if d <= slack + 1: ev.append("built_year")
     c = contr(a["_w"], b["_w"]) if len(a["_w"]) > 2 and len(b["_w"]) > 2 else None
-    if c is not None: s += 2 if c else -2; ev += ["built_where"] if c else []
+    if c is not None: s += 2 if c else (0 if slipped(a, b, "w") else -2); ev += ["built_where"] if c else []
     if a["_m"] and b["_m"] and contr(a["_m"], b["_m"]): s += 2; ev.append("master")
     if a["_o"] and b["_o"] and len(a["_o"]) > 3 and contr(a["_o"], b["_o"]): s += 1; ev.append("owner")
     if a["_p"] and b["_p"] and contr(a["_p"], b["_p"]): s += 2; ev.append("home_port")
