@@ -10,7 +10,11 @@ Writes ships_late_<year><book>.tsv and, for the linker, entries_<year><book>.tsv
 import glob, re, csv, sys, collections
 sys.path.insert(0, "/home/jic823/lloyds_1890_chandra")
 from parse_chandra import tables
-VOLS = [("HECROS1886", 1886, "", "c"), ("lloydsregisters28unkngoog", 1889, "", "b"), ("HECROS1890", 1890, "", "c"), ("HECROS1892SV", 1892, "SV", "a"), ("HECROS1894SV", 1894, "SV", "a"), ("HECROS1892ST", 1892, "St", "s"), ("HECROS1893ST", 1893, "St", "s"), ("HECROS1894ST", 1894, "St", "s"), ("Lloyds-Register-of-Shipping-1895-Steamers", 1895, "St", "s"),
+# Invented tables (2026-12-13): on some blank or unreadable pages Chandra made up a table (a form with "Name Address City
+# State Zip Phone" or "Name Age Sex Height Weight Hair Eyes" heads and "John Smith, 123 Main St" rows, a list of Chrysler
+# cars ...). invented_tables.py finds them; their rows are left out. Run it as a script for the list.
+from invented_tables import invented
+VOLS = [("HECROS1886", 1886, "", "c"), ("lloydsregisters28unkngoog", 1889, "", "b"), ("HECROS1890", 1890, "", "c"), ("HECROS1892SV", 1892, "SV", "a"), ("HECROS1893SV", 1893, "SV", "a"), ("HECROS1894SV", 1894, "SV", "a"), ("HECROS1892ST", 1892, "St", "s"), ("HECROS1893ST", 1893, "St", "s"), ("HECROS1894ST", 1894, "St", "s"), ("Lloyds-Register-of-Shipping-1895-Steamers", 1895, "St", "s"),
         ("HECROS1896SV", 1896, "SV", "a"), ("HECROS1897SV", 1897, "SV", "a"), ("HECROS1898SV", 1898, "SV", "a"), ("HECROS1898ST", 1898, "St", "s"), ("HECROS1899SV", 1899, "SV", "a"), ("HECROSSV1900", 1900, "SV", "a"), ("HECROS1900ST", 1900, "St", "s")]
 tag = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 lines = lambda s: [x for x in (tag(p) for p in s.split(" | ")) if x]
@@ -167,6 +171,44 @@ def parse_row(r, fam):
         if len(rest) >= 3: o["builder"] = rest[0]
     return o
 COLS = ["volume", "year", "chunk", "table", "no", "official_no", "signal", "name", "master", "material_rig", "tons", "tons_other", "tons_gross", "tons_basis", "built_year", "builder", "built_where", "owners", "port", "flag", "cells"]
+
+# Dropped ditto dash (2026-12-13). The register prints a dash for "same name as above"; in the 1890s sailing books
+# Chandra often drops it (1893 most of all), so the row's name cell opens with the master ("Mikulich", "F. Torp 82-84",
+# "C. Martens -86"), or is empty and the rig is read as the name ("WoodBk"). Such a row is carried when its name is out
+# of alphabetical order with its neighbours (not on a longest in-order run of the 10 rows either side, or a first
+# letter fewer than a quarter of those rows share) and looks like a
+# master: initials, dates, "ex", a number, a note word, or a single word. Out-of-order names that look like ship names
+# ("Annie Reed") are left as printed.
+TRK = str.maketrans("öäåøüéèêàç", "oaaoueeeac")
+def _k(s): return re.sub(r"[^a-z]", "", s.lower().replace("æ", "ae").translate(TRK))
+MASTERISH = re.compile(r"^[A-Z][a-zé]{0,3}\.\s?[A-Z]|\b\d\d-\d\d\b|\s-\d\d\b|\(ex|\bF?&?YM\b|\bss\b|\d|^(?:Cont|Lost|Wrecked|Now|\(?CONDEMNED|\(?BROKEN)|^[A-ZÄÖÜÅØÉ][\w'éèøåäöü-]+$")
+def _on_run(keys, W=10):
+    ok = []
+    for i in range(len(keys)):
+        lo = max(0, i - W); ks = keys[lo:i + W + 1]; m = len(ks); f = [1] * m; b = [1] * m
+        for a in range(m):
+            for c in range(a):
+                if ks[c] <= ks[a] and f[c] + 1 > f[a]: f[a] = f[c] + 1
+        for a in range(m - 1, -1, -1):
+            for c in range(a + 1, m):
+                if ks[a] <= ks[c] and b[c] + 1 > b[a]: b[a] = b[c] + 1
+        ok.append(f[i - lo] + b[i - lo] - 1 == max(f))
+    return ok
+def dashless(names):
+    """For each name: "rig" (empty name cell), "master" (dash dropped) or ""."""
+    out = []
+    for x in names:
+        out.append("" if re.fullmatch(r"[—–\-. ]+", x) or not re.search(r"[A-Za-z]{2}", x) else ("rig" if RIG_A.fullmatch(x.strip()) else None))
+    idx = [i for i, c in enumerate(out) if c is None]
+    keys = [_k(names[i]) for i in idx]
+    # a name whose first letter is not one that at least a quarter of its 20 neighbours share is out of place too
+    # (several masters in a row can themselves be in alphabetical order)
+    for j, (i, ok) in enumerate(zip(idx, _on_run(keys))):
+        near = collections.Counter(k[:1] for k in keys[max(0, j - 10):j + 11])
+        if ok and near[keys[j][:1]] * 4 >= sum(near.values()): out[i] = ""
+        else: out[i] = "master" if MASTERISH.search(names[i].strip()) else ""
+    return out
+
 if __name__ == "__main__":
     only = sys.argv[1:]
     for vol, year, book, fam in VOLS:
@@ -176,6 +218,7 @@ if __name__ == "__main__":
         for f in sorted(glob.glob(f"{vol}/p*/*/*.md")):
             chunk = f.split("/")[1]
             for nt, (pos, head, rows) in enumerate(tables(open(f, encoding="utf-8").read())):
+                if invented(head, rows): st["invented_tables_left_out"] += 1; st["invented_rows_left_out"] += len(rows); continue
                 for r in rows:
                     o = parse_row(r, fam)
                     if o is None or not o["name"]: continue
@@ -187,13 +230,19 @@ if __name__ == "__main__":
             w = csv.DictWriter(fh, COLS, delimiter="\t"); w.writeheader(); w.writerows(out)
         # entries for the linker: a dash for a name means the name above
         E = []; prev = ""
+        dl = dashless([o["name"] for o in out]) if fam == "a" else [""] * len(out)
         for n, o in enumerate(out):
             nm = o["name"]; basis = "printed"
             if re.fullmatch(r"[—–\-. ]+", nm) or not re.search(r"[A-Za-z]{2}", nm): nm, basis = prev, ("carried" if prev else "none")
+            elif dl[n] and prev:
+                if dl[n] == "rig" and not o["material_rig"]: o["material_rig"] = nm
+                if dl[n] == "master" and not o["master"]: o["master"] = re.sub(r"\s*(\d\d)?-\d\d(-\d\d)?\b.*$|\s*\(ex.*$|\s+\d\d\b.*$", "", nm).strip()
+                nm, basis = prev, "carried_no_dash"
             else: prev = nm
             E.append({"entry_id": f"{key}_{n:05d}", "vol": key, "year": year, "book": "lloyds_register", "chunk": o["chunk"], "no_as_printed": o["no"], "ship_name": nm, "name_basis": basis,
                       "rig": o["material_rig"], "master": o["master"], "tons": o["tons"], "tons_basis": o["tons_basis"], "tons_gross": o["tons_gross"], "built_where": o["built_where"], "built_when": o["built_year"], "owners": o["owners"],
                       "port_belonging_to": o["port"], "survey_port": "", "destined_voyage": "", "official_no": o["official_no"], "signal": o["signal"], "flag": o["flag"]})
         with open(f"entries_{key}.tsv", "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, list(E[0]), delimiter="\t"); w.writeheader(); w.writerows(E)
-        print(key, f"{len(out):,} entries |", " ".join(f"{k} {100*st[k]//len(out)}%" for k in ("official_no", "signal", "master", "material_rig", "tons", "built_year", "built_where", "owners", "port", "flag")))
+        print(key, f"{len(out):,} entries |", " ".join(f"{k} {100*st[k]//len(out)}%" for k in ("official_no", "signal", "master", "material_rig", "tons", "built_year", "built_where", "owners", "port", "flag")),
+              "| invented tables left out", st["invented_tables_left_out"], "rows", st["invented_rows_left_out"])

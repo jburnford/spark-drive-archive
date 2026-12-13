@@ -43,3 +43,4 @@ See `LINK_REVIEW_2026-12-10_renamings.md`.
 - `LINK_REVIEW_2026-12-09.md`: the independent review of the linking, its evaluation, the volumes added since, and the 1862-63 diagnosis.
 - `LINK_REVIEW_2026-12-10_renamings.md`: the renaming pass, the 1889 row loss, and the tonnage fix, each with before and after figures.
 - `LINK_REVIEW_2026-12-11_continuity.md`: why consecutive volumes link less than they should (columns slipping in Chandra's tables, numberless 1890s rows, the 1834 book), the table realignment that was tried, and the slips rule in the linker, with before and after figures.
+- `LINK_REVIEW_2026-12-13_dashless.md`: 1879 and 1893 Sailing added, and the dropped ditto dash in the 1890s sailing books (masters read as ship names), with before and after figures.
