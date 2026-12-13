@@ -10,6 +10,10 @@ Writes ships_late_<year><book>.tsv and, for the linker, entries_<year><book>.tsv
 import glob, re, csv, sys, collections
 sys.path.insert(0, "/home/jic823/lloyds_1890_chandra")
 from parse_chandra import tables
+# Invented tables (2026-12-13): on some blank or unreadable pages Chandra made up a table (a form with "Name Address City
+# State Zip Phone" or "Name Age Sex Height Weight Hair Eyes" heads and "John Smith, 123 Main St" rows, a list of Chrysler
+# cars ...). invented_tables.py finds them; their rows are left out. Run it as a script for the list.
+from invented_tables import invented
 VOLS = [("HECROS1886", 1886, "", "c"), ("lloydsregisters28unkngoog", 1889, "", "b"), ("HECROS1890", 1890, "", "c"), ("HECROS1892SV", 1892, "SV", "a"), ("HECROS1893SV", 1893, "SV", "a"), ("HECROS1894SV", 1894, "SV", "a"), ("HECROS1892ST", 1892, "St", "s"), ("HECROS1893ST", 1893, "St", "s"), ("HECROS1894ST", 1894, "St", "s"), ("Lloyds-Register-of-Shipping-1895-Steamers", 1895, "St", "s"),
         ("HECROS1896SV", 1896, "SV", "a"), ("HECROS1897SV", 1897, "SV", "a"), ("HECROS1898SV", 1898, "SV", "a"), ("HECROS1898ST", 1898, "St", "s"), ("HECROS1899SV", 1899, "SV", "a"), ("HECROSSV1900", 1900, "SV", "a"), ("HECROS1900ST", 1900, "St", "s")]
 tag = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
@@ -214,6 +218,7 @@ if __name__ == "__main__":
         for f in sorted(glob.glob(f"{vol}/p*/*/*.md")):
             chunk = f.split("/")[1]
             for nt, (pos, head, rows) in enumerate(tables(open(f, encoding="utf-8").read())):
+                if invented(head, rows): st["invented_tables_left_out"] += 1; st["invented_rows_left_out"] += len(rows); continue
                 for r in rows:
                     o = parse_row(r, fam)
                     if o is None or not o["name"]: continue
@@ -239,4 +244,5 @@ if __name__ == "__main__":
                       "port_belonging_to": o["port"], "survey_port": "", "destined_voyage": "", "official_no": o["official_no"], "signal": o["signal"], "flag": o["flag"]})
         with open(f"entries_{key}.tsv", "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, list(E[0]), delimiter="\t"); w.writeheader(); w.writerows(E)
-        print(key, f"{len(out):,} entries |", " ".join(f"{k} {100*st[k]//len(out)}%" for k in ("official_no", "signal", "master", "material_rig", "tons", "built_year", "built_where", "owners", "port", "flag")))
+        print(key, f"{len(out):,} entries |", " ".join(f"{k} {100*st[k]//len(out)}%" for k in ("official_no", "signal", "master", "material_rig", "tons", "built_year", "built_where", "owners", "port", "flag")),
+              "| invented tables left out", st["invented_tables_left_out"], "rows", st["invented_rows_left_out"])

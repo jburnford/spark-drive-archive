@@ -15,6 +15,10 @@ import glob, re, csv, sys, collections
 sys.path.insert(0, "/home/jic823/lloyds_1890_chandra")
 from parse_chandra import tables
 from realign import realign
+# Invented tables (2026-12-13): on some blank or unreadable pages Chandra made up a table (a form with "Name Address City
+# State Zip Phone" or "Name Age Sex Height Weight Hair Eyes" heads and "John Smith, 123 Main St" rows, a list of Chrysler
+# cars ...). invented_tables.py finds them; their rows are left out. Run it as a script for the list.
+from invented_tables import invented
 # Table realignment (realign.py) is off: tried 2026-12-11, it raised year and place agreement between consecutive books by
 # only 1-3 points and lowered tons agreement in 1838 and the 1860s. Most disagreements are single columns slipping by a
 # row, which link_ships.py now allows for instead. See LINK_REVIEW_2026-12-11_continuity.md.
@@ -121,6 +125,7 @@ if __name__ == "__main__":
         for f in sorted(glob.glob(f"{vol}/p*/*/*.md")):
             chunk = f.split("/")[1]
             for nt, (pos, head, rows) in enumerate(tables(open(f, encoding="utf-8").read())):
+                if invented(head, rows): st["invented_tables_left_out"] += 1; st["invented_rows_left_out"] += len(rows); continue
                 # 1834-1869: put the right-hand cells back beside their own ship where Chandra let them drift (realign.py, 2026-12-11)
                 if REALIGN and 1834 <= year <= 1869 and layout in ("new", "dim"):
                     rows, mb, mo = realign(rows); st["realigned_build"] += mb; st["realigned_owner"] += mo; st["tables_realigned"] += bool(mb or mo)
