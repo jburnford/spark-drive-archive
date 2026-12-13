@@ -248,10 +248,16 @@ class NameIndex:
                 continue  # names another kind of street ("LAWRENCE LANE" for Lawrence road)
             if not typ and types and nc.endswith(stem):
                 continue  # "CHARING CROSS ROAD" is not Charing Cross
-            if stem in c:
+            # the label's name is this name, give or take a little OCR junk ("DORSET SQUARE
+            # FP"), not a longer one ("KENSINGTON PALACE GARDENS" is not Kensington); a name
+            # that is all street word ("The Grove") must read just that
+            whole = (nc == stem or (stem in nc and len(stem) >= 0.8 * len(nc))
+                     or (not nc and re.sub(r"^THE", "", c) == stem))
+            if whole:
                 out.append((k, 3 if typ and typ in types else 2))
             elif len(stem) > 6 and any(common_prefix(nc[s:], stem) >= need
-                                       for s in range(0, len(nc) - 4) if nc[s] == stem[0]):
+                                       and len(nc) - s <= len(stem) + 2
+                                       for s in range(0, min(4, len(nc) - 4)) if nc[s] == stem[0]):
                 # a fragment, or spaced letters misread ("LAWREN N C ROAD")
                 out.append((k, 1))
         return out
@@ -642,11 +648,10 @@ def main():
             found = [f for f in found if f[1] >= 2]  # no grid ref: whole names only
         best = max((sc for _, sc in found), default=0)
         ks, chains = pick_cluster(G, found)
-        if area == "grid":
-            # the street's own grid squares already rule out its namesakes, and a long
-            # street's labels can sit more than LINK_M apart: keep every label inside them
-            ks = [k for k, _ in found]
-        elif area is None and chains > 1:
+        # A line drawn from labels uses one chain (labels at most LINK_M apart), so it never
+        # joins namesakes across the squares; every label inside the squares still counts
+        # when checking an OpenStreetMap line (osm_pass reads s["_found"]).
+        if area is None and chains > 1:
             ks = []  # no grid ref and the name is printed in more than one place
         rec = dict(src=s["src"], street_key=s["key"], area=s["area"], map_ref=s["ref"],
                    area_check=area or "none", labels=len(ks), chains=chains, best_score=best,
