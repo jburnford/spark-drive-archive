@@ -10,6 +10,13 @@ Output: layer2_llm/urquhart_1910/
           urquhart_trade_terms.tsv          every distinct term, how often it is printed, and the concept it reaches
           urquhart_trade_review_queue.tsv   terms with no concept, most frequent first, with candidate concepts
           URQUHART_TRADE_REPORT.md
+        and, read by the same rules and the same crosswalk, the lists of the earlier editions (1st ed. 1869,
+        3rd ed. 1875, 7th ed. 1892; ports/urquhart_{year}_ports.jsonl):
+          urquhart_{year}_trade_items.tsv          as urquhart_trade_items.tsv, for that edition
+          urquhart_{year}_trade_review_queue.tsv   that edition's terms with no concept
+        The crosswalk was curated on the 1910 terms; its rows are checked for staleness against 1910 only, and
+        curated_urquhart_trade_lists.tsv (keyed by 1910 port) applies to 1910 only. Earlier editions link to the
+        1910 ports, and through them to the port gazetteer, in ports/urquhart_{year}_links.tsv.
 
 Principles (those of the CUST 4 layer):
   * The book's wording is kept verbatim (`list_as_printed`, `item_as_printed`). Everything else is derived and
@@ -39,6 +46,7 @@ GROUND = ROOT / "human_trade" / "layer1_human" / "grounding"
 PORTS = ROOT / "ports" / "urquhart_1910_ports.jsonl"
 SOURCE = ("G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed. (1910). "
           "Machine transcription of the page images; not checked by hand.")
+EARLIER = {1869: "1st ed. (1869)", 1875: "3rd ed. (1875)", 1892: "7th ed. (1892)"}
 
 STOP = {"and", "or", "of", "the", "in", "for", "other", "all", "kinds", "various", "a", "from", "to"}
 # words that end an open list rather than name goods
@@ -254,12 +262,21 @@ def items_of(list_text):
 
 def main():
     targets, by_label, forms = load_vocabulary()
+    build_edition(1910, targets, by_label, forms)
+    for year in EARLIER:
+        build_edition(year, targets, by_label, forms)
+
+
+def build_edition(year, targets, by_label, forms):
+    latest = year == 1910
     xw_keys, xw_patterns = load_crosswalk(targets)
     xw_sing = {}
     for k, r in xw_keys.items():
         xw_sing.setdefault(sing_key(k), r)
-    ports = [json.loads(l) for l in open(PORTS, encoding="utf-8") if l.strip()]
-    list_fixes = load_list_fixes(ports)
+    ports = [json.loads(l) for l in open(ROOT / "ports" / f"urquhart_{year}_ports.jsonl", encoding="utf-8") if l.strip()]
+    list_fixes = load_list_fixes(ports) if latest else {}
+    source = SOURCE if latest else (f"G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, "
+                                    f"{EARLIER[year]}. Machine transcription of the page images; not checked by hand.")
     by_name = defaultdict(list)
     for p in ports:
         for nm in {p.get("port_name"), p.get("name_as_printed")} | set(p.get("other_names") or []):
@@ -344,7 +361,7 @@ def main():
                 cands = same if len(cands) > 1 and same else cands
                 if len(cands) == 1 and cands[0].get(direction):
                     list_text, _ = end_of_list(cands[0][direction])
-                    flags.append("list_of_" + cands[0]["urquhart_id"].replace("urquhart1910:", ""))
+                    flags.append("list_of_" + cands[0]["urquhart_id"].split(":", 1)[1])
                 else:
                     unresolved.append(f"{p['urquhart_id']} {direction}: {list_text}")
                     list_text = ""
@@ -377,7 +394,7 @@ def main():
                     t["ports"].add(p["urquhart_id"])
                     t[direction] += 1
 
-    for kind, rows in (("crosswalk", list(xw_keys.values()) + xw_patterns),):
+    for kind, rows in (("crosswalk", list(xw_keys.values()) + xw_patterns),) if latest else ():
         stale = [r for r in rows if not r["_used"]]
         if stale:
             msg = "; ".join(f"line {r['_line']} {r['term_key']!r}" for r in stale[:30])
@@ -416,6 +433,15 @@ def main():
                  "term_as_read", "term_key", "split_rule", "target_id", "target_label", "target_level", "target_tier",
                  "group_id", "group_label", "sector_id", "sector_label", "mapping_basis", "mapping_relation",
                  "list_flags", "list_as_printed"]
+    if not latest:
+        write_tsv(OUT / f"urquhart_{year}_trade_items.tsv", item_cols, items, source)
+        write_tsv(OUT / f"urquhart_{year}_trade_review_queue.tsv",
+                  ["term_key", "term_example", "mentions", "ports", "in_imports", "in_exports", "candidates"], queue, source)
+        n_goods = sum(1 for r in items if r["mapping_basis"] not in {"not_commodity", "unspecific"})
+        n_linked = sum(1 for r in items if r["mapping_basis"] not in {"not_commodity", "unspecific"} and r["target_id"])
+        print(f"{year}: lists {stats['lists']:,}  items {len(items):,}  goods {n_goods:,}  linked {n_linked:,} "
+              f"({100 * n_linked / max(1, n_goods):.1f}%)  queue {len(queue):,}")
+        return
     write_tsv(OUT / "urquhart_trade_items.tsv", item_cols, items, SOURCE)
     term_cols = ["term_key", "term_example", "mentions", "ports", "in_imports", "in_exports", "target_id",
                  "target_label", "target_level", "mapping_basis", "mapping_relation"]

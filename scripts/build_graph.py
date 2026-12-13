@@ -1,0 +1,439 @@
+#!/usr/bin/env python3
+"""Build the Global Ghost Acres working graph: CSV files for `neo4j-admin database import`.
+
+The graph is a working store for questions that cross layers ("where did the inputs of calico printing come from in
+1870 and 1899?"). It is rebuilt from scratch from the repository's tables every time and never edited by hand: fixes
+go into the curated tables, as everywhere else. The published RDF remains the public form of the data.
+
+Slice 1 (this script): the vocabulary, the end-use network, the CUST 4 ledgers, Urquhart's port lists (1869, 1875,
+1892, 1910) and the text-mined claims (first pass).
+
+Nodes                                   Relationships
+  Commodity  {id: htc:…}                  (Commodity)-[:SAME_GOODS_AS]->(Commodity)   same_commodity_as
+  Industry   {id: oe:ind_…}               (Commodity)-[:INCLUDES]->(Commodity)        narrower kinds, combined parts
+  Place      {id: QID or minted id}       (Commodity)-[:USED_IN {role, quote, citation}]->(Industry)
+  Port       {id: oep:port_…}             (Port)-[:IS_PLACE]->(Place)
+  Source     {id: src:…}                  (Flow|Listing|Claim)-[:OF]->(Commodity)
+  Flow       CUST 4: value of one          (Flow)-[:FROM {relation}]->(Place)
+             commodity from one origin     (Listing)-[:AT]->(Port)
+             in one year                   (Claim)-[:NAMES_PLACE {role, as_printed, grounded_by}]->(Place)
+  Listing    one item of a port's          (Flow|Listing|Claim)-[:IN]->(Source)
+             Urquhart import/export list
+  Claim      one text-mined claim, with
+             its verbatim quote
+
+How a claim reaches a commodity: its printed commodity, normalised, is a form in the commodity gazetteer (not one
+flagged ambiguous when alone). How it reaches a place: (1) a name the project has already decided (archive places,
+CUST 4 origins, the handbook grounding, the port gazetteer and its variants); (2) a reviewed decision in
+curated_calico_text_place_links.tsv whose context (a US state, or a place already placed in the same section, or a
+colony named by the page heading) is found in the claim's section. Names reached neither way stay on the claim as
+printed (`places_unplaced`).
+
+Inputs outside the repository (untracked review folders; override with --reviews):
+  reviews/2026-12-11/text_pilot/   claims, sections, curated_calico_text_place_links.tsv
+  reviews/2026-12-10/source_candidates_production.tsv   volume years and titles
+  reviews/2026-12-08/handbook_place_pilot/full_run/      handbook place grounding
+
+Usage: python3 scripts/build_graph.py [--out build/graph] [--reviews /home/jic823/spark-drive-archive/reviews]
+"""
+import argparse
+import csv
+import glob
+import gzip
+import json
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_cust4_layer import norm_key as cust4_key  # noqa: E402  the ledger's own origin key
+
+GROUND = ROOT / "human_trade" / "layer1_human" / "grounding"
+TIERS = ["commodities_concepts.jsonl", "ledger_attested_concepts.jsonl", "document_attested_concepts.jsonl",
+         "journal_attested_concepts.jsonl"]
+URQUHART = {1869: "1st ed. (1869)", 1875: "3rd ed. (1875)", 1892: "7th ed. (1892)", 1910: "14th ed. (1910)"}
+CLAIM_RUNS = ["runs/full_v8_nibi", "runs/inc_*"]  # the full first pass and the Chandra increments; not test runs
+
+csv.field_size_limit(10 ** 9)
+
+
+def read_tsv(path):
+    with open(path, encoding="utf-8", newline="") as fh:
+        lines = [l for l in fh if not l.startswith("#")]
+    return list(csv.DictReader(lines, delimiter="\t"))
+
+
+def nk(s):
+    """Name key for place names (as the calico grounding used it)."""
+    s = re.sub(r"[*_.]", "", (s or "").lower()).strip()
+    s = re.sub(r"^the ", "", s)
+    return re.sub(r"\s+", " ", s)
+
+
+def ck(s):
+    """Commodity key: lower case, letters and digits, single spaces; the gazetteer's surface_norm."""
+    s = (s or "").lower().replace("&", " and ")
+    s = re.sub(r"[‐-―-]", " ", s)
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def singular(k):
+    w = k.split()
+    if not w:
+        return k
+    t = w[-1]
+    if len(t) > 4 and t.endswith("ies"):
+        t = t[:-3] + "y"
+    elif len(t) > 3 and t.endswith("es") and t[-3] in "sxz":
+        t = t[:-2]
+    elif len(t) > 3 and t.endswith("s") and not t.endswith("ss"):
+        t = t[:-1]
+    return " ".join(w[:-1] + [t])
+
+
+class Writer:
+    def __init__(self, out):
+        self.out = out
+        self.files = {}
+        self.counts = Counter()
+
+    def write(self, name, header, row):
+        if name not in self.files:
+            fh = open(self.out / f"{name}.csv", "w", encoding="utf-8", newline="")
+            w = csv.writer(fh)
+            w.writerow(header)
+            self.files[name] = (fh, w)
+        self.files[name][1].writerow(["" if v is None else v for v in row])
+        self.counts[name] += 1
+
+    def close(self):
+        for fh, _ in self.files.values():
+            fh.close()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT / "build" / "graph"))
+    ap.add_argument("--reviews", default=os.environ.get("OE_REVIEWS_ROOT", "/home/jic823/spark-drive-archive/reviews"))
+    a = ap.parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for f in out.glob("*.csv"):
+        f.unlink()
+    rev = Path(a.reviews)
+    text = rev / "2026-12-11" / "text_pilot"
+    W = Writer(out)
+
+    # ------------------------------------------------------------------ commodities
+    concepts = {}
+    for f in TIERS:
+        for line in open(GROUND / f, encoding="utf-8"):
+            if line.strip():
+                c = json.loads(line)
+                concepts[c["concept_id"]] = c
+    for cid, c in concepts.items():
+        o = c.get("ontology") or {}
+        wd = (c.get("wikidata_anchor") or {}).get("qid") or ""
+        W.write("commodity", ["id:ID", "label", "tier", "group_id", "group_label", "sector_id", "sector_label",
+                              "qid", ":LABEL"],
+                [cid, c.get("skos_prefLabel", ""), c.get("attestation_basis") or "customs_enumerated",
+                 o.get("group_id", ""), o.get("group_label", ""), o.get("sector_id", ""), o.get("sector_label", ""),
+                 wd, "Commodity"])
+    rel_seen = set()
+    for cid, c in concepts.items():
+        for t in c.get("same_commodity_as") or []:
+            if t in concepts and (t, cid) not in rel_seen:
+                rel_seen.add((cid, t))
+                W.write("rel_same_goods", [":START_ID", ":END_ID", ":TYPE"], [cid, t, "SAME_GOODS_AS"])
+        down = set((c.get("has_narrower_kinds") or []) + (c.get("combines_concepts") or []))
+        for t in sorted(down):
+            if t in concepts:
+                W.write("rel_includes", [":START_ID", ":END_ID", ":TYPE"], [cid, t, "INCLUDES"])
+        for t in c.get("narrower_kind_of") or []:
+            if t in concepts and cid not in set((concepts[t].get("has_narrower_kinds") or [])
+                                                + (concepts[t].get("combines_concepts") or [])):
+                W.write("rel_includes", [":START_ID", ":END_ID", ":TYPE"], [t, cid, "INCLUDES"])
+
+    # ------------------------------------------------------------------ industries and end use
+    industries = {}
+    for r in read_tsv(GROUND / "end_use_network_links.tsv"):
+        industries.setdefault(r["industry_id"], (r["industry_label"], r["industry_sector"]))
+        if r["commodity_id"] in concepts:
+            W.write("rel_used_in", [":START_ID", ":END_ID", ":TYPE", "role", "role_label", "books:int",
+                                    "mentions:int", "citation", "uri", "quote"],
+                    [r["commodity_id"], r["industry_id"], "USED_IN", r["production_role"],
+                     r["production_role_label"], r["book_count"] or None, r["mention_count"] or None,
+                     r["primary_citation"], r["primary_uri"], r["primary_quote"]])
+    for iid, (lab, sec) in industries.items():
+        W.write("industry", ["id:ID", "label", "sector", ":LABEL"], [iid, lab, sec, "Industry"])
+
+    # ------------------------------------------------------------------ places
+    places = {}  # id -> [label, lat, lon, qid]
+
+    def place(pid, label, lat, lon, qid=""):
+        if not pid:
+            return None
+        p = places.setdefault(pid, [label or pid, None, None, qid])
+        if p[1] is None and lat not in ("", None):
+            p[1], p[2] = float(lat), float(lon)
+        if label and p[0] == pid:
+            p[0] = label
+        return pid
+
+    # ------------------------------------------------------------------ ports
+    gaz = {r["port_id"]: r for r in read_tsv(ROOT / "ports" / "port_gazetteer.tsv")}
+    for pid, r in gaz.items():
+        if r["wikidata_qid"]:
+            place(r["wikidata_qid"], r["wd_label"] or r["port_name"], r["lat"], r["lon"], r["wikidata_qid"])
+            W.write("rel_is_place", [":START_ID", ":END_ID", ":TYPE"], [pid, r["wikidata_qid"], "IS_PLACE"])
+
+    sources = {}
+
+    def source(sid, title, year, kind):
+        sources.setdefault(sid, (title, year, kind))
+        return sid
+
+    # ------------------------------------------------------------------ CUST 4 flows
+    origins = {r["origin_key"]: r for r in read_tsv(ROOT / "layer2_llm" / "cust4" / "cust4_origins.tsv")}
+    agg = {}
+    with gzip.open(ROOT / "layer2_llm" / "cust4" / "cust4_observations.tsv.gz", "rt", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            if r["row_kind"] != "entry" or r["concept_id"] not in concepts:
+                continue
+            k = (int(r["year"]), r["concept_id"], cust4_key(r["origin_as_printed"]))
+            g = agg.setdefault(k, {"lines": 0, "valued": 0, "value": 0.0, "printed": Counter(), "headings": Counter()})
+            g["lines"] += 1
+            g["printed"][r["origin_as_printed"]] += 1
+            g["headings"][r["heading_full"]] += 1
+            v = r["value_pounds"] or r["real_value_pounds"]
+            if v:
+                g["valued"] += 1
+                g["value"] += float(v)
+    for (year, cid, okey), g in sorted(agg.items()):
+        fid = f"flow:{year}:{cid}:{okey}"
+        sid = source(f"src:cust4:{year}", f"TNA CUST 4 import ledger, {year}", year, "cust4_ledger")
+        W.write("flow", ["id:ID", "year:int", "origin_key", "origin_as_printed", "headings", "lines:int",
+                         "valued_lines:int", "value:float", ":LABEL"],
+                [fid, year, okey, " | ".join(g["printed"]), " | ".join(g["headings"]), g["lines"], g["valued"],
+                 round(g["value"], 2) if g["valued"] else None, "Flow"])
+        W.write("rel_of", [":START_ID", ":END_ID", ":TYPE"], [fid, cid, "OF"])
+        W.write("rel_in", [":START_ID", ":END_ID", ":TYPE"], [fid, sid, "IN"])
+        o = origins.get(okey)
+        if o and o["link"] == "place" and o["place_id"]:
+            place(o["place_id"], o["place_label"], o["lat"], o["lon"], o["place_id"] if o["place_id"].startswith("Q") else "")
+            W.write("rel_from", [":START_ID", ":END_ID", ":TYPE", "relation"], [fid, o["place_id"], "FROM", o["relation"]])
+
+    # ------------------------------------------------------------------ Urquhart listings
+    uq_port = {r["urquhart_1910_id"]: pid for pid, r in gaz.items() if r.get("urquhart_1910_id")}
+    for year, ed in URQUHART.items():
+        sid = source(f"src:urquhart:{year}", f"G. D. Urquhart, Dues and Charges on Shipping, {ed}", year, "urquhart")
+        if year == 1910:
+            items = read_tsv(ROOT / "layer2_llm" / "urquhart_1910" / "urquhart_trade_items.tsv")
+            port_of = uq_port
+        else:
+            items = read_tsv(ROOT / "layer2_llm" / "urquhart_1910" / f"urquhart_{year}_trade_items.tsv")
+            port_of = {r[f"urquhart{year}_id"]: r["port_id"]
+                       for r in read_tsv(ROOT / "ports" / f"urquhart_{year}_links.tsv") if r.get("port_id")}
+        for r in items:
+            lid = f"list:{year}:{r['urquhart_id']}:{r['direction']}:{r['item_seq']}"
+            W.write("listing", ["id:ID", "edition:int", "urquhart_id", "port_name", "country", "page", "direction",
+                                "item_as_printed", "term", "target_id", "target_label", "target_level", "basis",
+                                "list_as_printed", ":LABEL"],
+                    [lid, year, r["urquhart_id"], r["port_name"], r["country"], r["printed_page"], r["direction"],
+                     r["item_as_printed"], r["term_as_read"], r["target_id"], r["target_label"], r["target_level"],
+                     r["mapping_basis"], r["list_as_printed"], "Listing"])
+            W.write("rel_in", [":START_ID", ":END_ID", ":TYPE"], [lid, sid, "IN"])
+            if r["target_id"] in concepts:
+                W.write("rel_of", [":START_ID", ":END_ID", ":TYPE"], [lid, r["target_id"], "OF"])
+            pid = port_of.get(r["urquhart_id"])
+            if pid in gaz:
+                W.write("rel_at", [":START_ID", ":END_ID", ":TYPE"], [lid, pid, "AT"])
+
+    # ------------------------------------------------------------------ text claims
+    look, coords = defaultdict(list), {}
+
+    def add(key, qid, label, lat, lon, how):
+        if not qid:
+            return
+        if lat not in ("", None):
+            coords.setdefault(qid, (float(lat), float(lon)))
+        look[nk(key)].append((qid, label, how))
+
+    for r in read_tsv(ROOT / "layer2_llm" / "archive" / "archive_places.tsv"):
+        add(r["place_as_printed"], r["wikidata_qid"] or r["place_id"], r["place_label"], r["lat"], r["lon"], "archive_places")
+    for r in origins.values():
+        if r["link"] == "place":
+            add(r["origin_as_printed"], r["place_id"], r["place_label"], r["lat"], r["lon"], "cust4_origins")
+    hb = rev / "2026-12-08" / "handbook_place_pilot" / "full_run"
+    for line in open(hb / "qid_coords.tsv", encoding="utf-8"):
+        p = line.rstrip("\n").split("\t")
+        if len(p) == 3 and p[1]:
+            coords.setdefault(p[0], (float(p[1]), float(p[2])))
+    for r in read_tsv(hb / "places_grounded_all.tsv"):
+        if r["decision"] == "place" and r["qid"]:
+            add(r["place_key"], r["qid"], r["wd_label"], "", None, "handbook_grounding")
+    for r in read_tsv(ROOT / "ports" / "port_name_variants.tsv"):
+        g = gaz.get(r["port_id"])
+        if g and g["place_kind"] == "port" and g["lat"]:
+            add(r["name_as_recorded"], g["wikidata_qid"] or g["port_id"], g["port_name"], g["lat"], g["lon"], "port_gazetteer")
+    curated = defaultdict(list)
+    for r in read_tsv(text / "curated_calico_text_place_links.tsv"):
+        curated[nk(r["name_as_printed"])].append(r)
+
+    def decided(name):
+        for key in name:
+            cands = look.get(nk(key), [])
+            pt = next((coords[c[0]] for c in cands if c[0] in coords), None)
+            if cands and pt:
+                q, lab, how = cands[0]
+                return q, lab, pt, how
+        return None
+
+    gzf = {}
+    for r in read_tsv(GROUND / "commodity_gazetteer.tsv"):
+        if r["ambiguous_alone"].strip().lower() in ("true", "1", "yes"):
+            continue
+        gzf.setdefault(r["surface_norm"], set()).add(r["concept_id"])
+    gz_sing = {}
+    for k, v in gzf.items():
+        gz_sing.setdefault(singular(k), set()).update(v)
+
+    def commodity_of(printed):
+        k = ck(printed)
+        if k in gzf and len(gzf[k]) == 1:
+            return next(iter(gzf[k])), "gazetteer_form"
+        s = singular(k)
+        if s in gz_sing and len(gz_sing[s]) == 1:
+            return next(iter(gz_sing[s])), "gazetteer_form_singular"
+        return None, ""
+
+    vols = {}
+    for r in read_tsv(rev / "2026-12-10" / "source_candidates_production.tsv"):
+        m = re.search(r"\d{4}", r["year"] or "")
+        vols[r["identifier_or_url"].strip()] = (r["title"], int(m.group()) if m else None)
+
+    def vol_year(v):
+        if v in vols and vols[v][1]:
+            return vols[v][1]
+        m = re.search(r"(18[2-9]\d|19[0-4]\d)", v)
+        return int(m.group()) if m else None
+
+    claim_files = sorted(f for pat in CLAIM_RUNS for f in glob.glob(str(text / pat / "claims.jsonl")))
+    section_files = [text / "sections_full_v8.jsonl"] + sorted(Path(p) for p in glob.glob(str(text / "increments/*/sections.jsonl")))
+    claims = []
+    for f in claim_files:
+        run = Path(f).parent.name
+        for line in open(f, encoding="utf-8"):
+            c = json.loads(line)
+            k = c["claim"]
+            if k.get("polarity") != "affirmed" or not c["gates"].get("quote_found"):
+                continue
+            c["_run"] = run
+            claims.append(c)
+    # context of each section: the places already decided in it, and its headings
+    anchors = defaultdict(Counter)
+    for c in claims:
+        for p in c["claim"].get("places") or []:
+            hit = decided((p.get("read_as"), p.get("as_printed")))
+            if hit:
+                anchors[c["section_id"]][hit[1]] += 1
+    need = {c["section_id"] for c in claims}
+    heads = {}
+    for f in section_files:
+        if not f.exists():
+            continue
+        for line in open(f, encoding="utf-8"):
+            d = json.loads(line)
+            if d["section_id"] in need and d["section_id"] not in heads:
+                h = d.get("headings") or []
+                ph = d.get("page_heads") or []
+                heads[d["section_id"]] = " | ".join(map(str, (h if isinstance(h, list) else [h]) + (ph if isinstance(ph, list) else [ph])))
+
+    def by_context(name, sec):
+        ctx_heads = heads.get(sec, "").lower()
+        ctx_anchors = {a.lower() for a, _ in anchors[sec].most_common(3)}
+        for key in name:
+            for r in curated.get(nk(key), []):
+                cx = r["context"].strip().lower()
+                if not cx or cx in ctx_anchors or re.search(r"\b" + re.escape(cx) + r"\b", ctx_heads):
+                    return r["qid"], r["wd_label"], (float(r["lat"]), float(r["lon"])), "curated_text_place_links", r["relation"]
+        return None
+
+    stats = Counter()
+    unlinked = Counter()
+    for i, c in enumerate(claims):
+        k = c["claim"]
+        cid = f"claim:{c['_run']}:{c['section_id']}:{c.get('i', i)}"
+        vol = c["volume_id"]
+        y = vol_year(vol)
+        sid = source(f"src:vol:{vol}", vols.get(vol, (vol, None))[0] or vol, y, "text_volume")
+        concept, basis = commodity_of(k.get("commodity_as_printed"))
+        unplaced = []
+        for p in k.get("places") or []:
+            name = (p.get("read_as"), p.get("as_printed"))
+            hit = decided(name)
+            relation = "same"
+            if hit:
+                q, lab, pt, how = hit
+            else:
+                hit = by_context(name, c["section_id"])
+                if hit:
+                    q, lab, pt, how, relation = hit
+            if not hit:
+                unplaced.append(p.get("as_printed") or p.get("read_as") or "")
+                stats["place_unplaced"] += 1
+                continue
+            stats["place_" + how] += 1
+            place(q, lab, pt[0], pt[1], q if q.startswith("Q") else "")
+            W.write("rel_names_place", [":START_ID", ":END_ID", ":TYPE", "role", "as_printed", "grounded_by", "relation"],
+                    [cid, q, "NAMES_PLACE", p.get("role", ""), p.get("as_printed", ""), how, relation])
+        W.write("claim", ["id:ID", "claim_type", "commodity_as_printed", "commodity_basis", "quote", "page",
+                          "period", "time_sense", "volume_id", "year_printed:int", "run", "section_id",
+                          "review_status", "places_unplaced", ":LABEL"],
+                [cid, k["claim_type"], k.get("commodity_as_printed", ""), basis, k["quote"], k.get("page", ""),
+                 k.get("period_as_printed", ""), k.get("time_sense", ""), vol, y, c["_run"], c["section_id"],
+                 c.get("review_status", ""), " | ".join(unplaced), "Claim"])
+        W.write("rel_in", [":START_ID", ":END_ID", ":TYPE"], [cid, sid, "IN"])
+        if concept:
+            stats["commodity_linked"] += 1
+            W.write("rel_of", [":START_ID", ":END_ID", ":TYPE"], [cid, concept, "OF"])
+        else:
+            stats["commodity_unlinked"] += 1
+            unlinked[ck(k.get("commodity_as_printed"))] += 1
+
+    # ------------------------------------------------------------------ places and sources last (collected above)
+    # a port with no Wikidata item is its own place (some origins and printed names are linked to it): one node
+    # with both labels
+    for pid, r in gaz.items():
+        W.write("port", ["id:ID", "name", "place_kind", "lat:float", "lon:float", "qid", ":LABEL"],
+                [pid, r["port_name"], r["place_kind"], r["lat"] or None, r["lon"] or None, r["wikidata_qid"],
+                 "Port;Place" if pid in places else "Port"])
+    for pid, (lab, lat, lon, qid) in places.items():
+        if pid in gaz:
+            continue
+        W.write("place", ["id:ID", "label", "lat:float", "lon:float", "qid", ":LABEL"], [pid, lab, lat, lon, qid, "Place"])
+    for sid, (title, year, kind) in sources.items():
+        W.write("source", ["id:ID", "title", "year:int", "kind", ":LABEL"], [sid, title, year, kind, "Source"])
+    W.close()
+    # printed commodity names no claim could link: candidates for curated_gazetteer_forms.tsv (not loaded)
+    with open(out / "claim_commodities_unlinked.tsv", "w", encoding="utf-8") as fh:
+        fh.write("# Printed commodity names of text claims that reach no concept (not ambiguous_alone gazetteer forms).\n"
+                 "# Review candidates for human_trade/layer1_human/grounding/curated_gazetteer_forms.tsv.\n"
+                 "commodity_norm\tclaims\n")
+        for k, n in unlinked.most_common():
+            if k:
+                fh.write(f"{k}\t{n}\n")
+
+    print(f"claims {len(claims):,} from {len(claim_files)} files; sections with headings {len(heads):,}")
+    for k, v in sorted(stats.items()):
+        print(f"  {k:32s} {v:8,}")
+    for k, v in sorted(W.counts.items()):
+        print(f"  {k + '.csv':32s} {v:8,}")
+
+
+if __name__ == "__main__":
+    main()
