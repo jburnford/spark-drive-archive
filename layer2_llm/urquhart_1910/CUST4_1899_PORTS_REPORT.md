@@ -16,11 +16,11 @@ The 1899 ledger, lines mapped to a commodity, without the abstract for all count
 
 | strongest match | value | share |
 |---|---:|---:|
-| same_concept | £150,962,001 | 33.6% |
+| same_concept | £150,966,540 | 33.6% |
 | same_commodity | £18,558,415 | 4.1% |
-| includes_kind | £5,680,540 | 1.3% |
+| includes_kind | £5,680,599 | 1.3% |
 | term_covers_group | £44,450,541 | 9.9% |
-| same_group | £166,168,252 | 37.0% |
+| same_group | £166,163,654 | 37.0% |
 | term_covers_sector | £17,121,652 | 3.8% |
 | residual_heading_in_group | £19,925,059 | 4.4% |
 | none | £25,898,196 | 5.8% |

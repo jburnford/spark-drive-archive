@@ -33,13 +33,13 @@ and a **year** (of the trade, or of the printing).
 |---|---|---|---|
 | Vocabulary | 2,066 customs concepts + ledger, document and journal tiers; groups, sectors | `human_trade/layer1_human/grounding/commodities_concepts.jsonl`, `*_attested_concepts.jsonl` | concept |
 | Concept series | which concepts are the same goods, or include each other | `scripts/concept_series.py` (from `curated_concept_relations.tsv`) | concept |
-| Commodity gazetteer | 3,970 printed forms → concept, for text mining | `.../grounding/commodity_gazetteer.tsv` | form → concept |
+| Commodity gazetteer | 3,990 printed forms → concept, for text mining | `.../grounding/commodity_gazetteer.tsv` | form → concept |
 | End-use network | which commodities each of 18 industries used, with quotes | `.../grounding/end_use_network_links.tsv` | industry, concept |
 | Layer 1 (hand-transcribed) | British, Canadian and other trade tables | `human_trade/layer1_human/human_trade_observations.tsv.gz` | concept, place, year |
 | CUST 4 ledgers | UK imports by commodity and origin, 1809–1899 (machine-read) | `layer2_llm/cust4/cust4_observations.tsv.gz`; origins → places in `cust4_origins.tsv` | concept, origin, year |
 | Urquhart, *Dues and Charges on Shipping* | each port's printed import and export lists, 1869, 1875, 1892, 1910 | items linked to concepts in `layer2_llm/urquhart_1910/urquhart_trade_items.tsv` (1910) and `urquhart_{year}_trade_items.tsv` (1869, 1875, 1892); earlier editions linked to 1910 ports in `ports/urquhart_{year}_links.tsv` | port, concept, edition |
 | Port gazetteer | one entity per port across TTJ, CLIWOC, Lloyd's, Urquhart, enslaved.org | `ports/port_gazetteer.tsv`, `port_name_variants.tsv` | port, QID |
-| Text claims (first pass) | Qwen-read claims from period books: produced_in, exported_from, shipped_via… with verbatim quotes | `reviews/2026-12-11/text_pilot/runs/*/claims.jsonl`, `increments/*/claims.jsonl` (untracked); place decisions in `curated_calico_text_place_links.tsv` | printed commodity, printed place, volume year |
+| Text claims (first pass) | Qwen-read claims from period books: produced_in, exported_from, shipped_via… with verbatim quotes | `reviews/2026-12-11/text_pilot/runs/*/claims.jsonl`, `increments/*/claims.jsonl` (untracked); place decisions in `curated_calico_text_place_links.tsv`; printing year of each volume in `layer2_llm/text/text_volumes.tsv` | printed commodity, printed place, volume year |
 | Raw OCR | the full text the claims came from; always grep it before trusting a claim's absence | spark: `/mnt/data/jic823/trade_sources/_ocr_chandra2/` | volume, page |
 | Archive pages | counts of pages naming a commodity and place in archival collections | `layer2_llm/archive/` | concept, place, year |
 | *Tropical Agriculturist* | fertilisers named by year; Ceylon fertiliser imports | `layer2_llm/ta/` | concept, year |
@@ -59,15 +59,19 @@ text claims (with quote, page and printing year), all tied to places and sources
 - **Commodity chain in one call:** `bash scripts/cypher.sh < scripts/queries/commodity_chain.cypher`,
   after setting `$industry` (an exact `Industry.label`) and `$years` at the top. It returns the
   inputs with their evidence, CUST 4 value by origin, Urquhart ports by edition (new or dropped by
-  1892), and text claims by place and period.
+  1892), and text claims by place and period. Every row says how it reached the input (`how`):
+  the input itself, the same goods, a narrower kind, a joint heading that includes it, or another good
+  printed with it under a joint heading (Madder Root for Madder). Read the last two before adding them up.
 - **Rebuild** (after any table changes): `python3 scripts/build_graph.py && bash scripts/load_graph_spark.sh`
   (about a minute). The graph is never edited by hand: fix the curated tables, then rebuild.
 - **Model:** `(Flow|Listing|Claim)-[:OF]->(Commodity)`, `(Flow)-[:FROM]->(Place)`,
   `(Listing)-[:AT]->(Port)-[:IS_PLACE]->(Place)`, `(Claim)-[:NAMES_PLACE]->(Place)`,
   `(Flow|Listing|Claim)-[:IN]->(Source)`, `(Commodity)-[:USED_IN]->(Industry)`,
-  `(Commodity)-[:SAME_GOODS_AS|INCLUDES]-(Commodity)`. Details in `scripts/build_graph.py`.
-- **Limits:** a claim reaches a commodity only through an unambiguous gazetteer form. Names that
-  reach none are listed in `build/graph/claim_commodities_unlinked.tsv`, so absence in the graph is
+  `(Commodity)-[:SAME_GOODS_AS|INCLUDES]-(Commodity)`, `(Commodity)-[:FORM_OF]->(Substance)`,
+  `(Claim)-[:OF_SUBSTANCE]->(Substance)`. Details in `scripts/build_graph.py`.
+- **Limits:** a claim reaches a commodity only through a gazetteer form that names one concept, or a
+  substance group when the form names several concepts of one group or the printed word is the group's
+  own name ("rubber", "tin"; broad groups such as *wood* or *seed* excluded). Names that reach none are listed in `build/graph/claim_commodities_unlinked.tsv`, so absence in the graph is
   not absence in the sources: grep the raw OCR. Urquhart's broad terms (*gum*, *grain*) reach a
   commodity group, not a concept (`Listing.target_level`).
 

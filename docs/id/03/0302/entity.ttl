@@ -9,7 +9,7 @@
     skos:broadMatch <http://vocab.getty.edu/aat/300013029>, <http://www.wikidata.org/entity/Q189720> ;
     skos:broader <id/sub/sub_natural_dy_wd_q189720/#concept> ;
     skos:definition "the root of *Rubia tinctoria*, which enters largely into commerce, furnishing a fine scarlet colour to dyers and calico-printers. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 248]"@en ;
-    skos:editorialNote "Curated fields — source_taxon remove: Indian mulberry (al dye), tangential."@en ;
+    skos:editorialNote "Curated fields — source_taxon remove: Indian mulberry (al dye), tangential."@en, "Curated link (narrower kind of htc:0634 Madder and Madder Root): The Annual Statement of Trade prints one heading 'Madder and Madder Root' (Layer 1 rows 1860-1899, e.g. 1870 and 1899) where the CUST 4 ledgers print 'Madder' and 'Madder Root' as separate headings every year to 1880; the joint heading names both, so each one's figures are within its total. The sum against the ledgers has not been tested."@en, "Curated link (narrower kind of htc:1458 Madder Madder Root Garancine and Munjeet): From 1882 the CUST 4 ledgers print one heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Madder, Madder Root, Garancine, and Munjeet' (45 lines, 1882-1899) where to 1880 they printed 'Madder', 'Madder Root', 'Garancine' and 'Munjeet' separately; the joint heading names all four, so each one's figures are within its total. The sum against the earlier separate headings has not been tested."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0302" ;
     skos:prefLabel "Madder"@en ;
@@ -25,6 +25,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1881"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/06/0634/#concept>, <id/14/1458/#concept> ;
     <ontology/observationCount/#resource> "126"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_53_Dyeing_Tanning_Colouring" ;

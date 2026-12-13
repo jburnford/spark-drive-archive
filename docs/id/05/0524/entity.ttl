@@ -8,6 +8,7 @@
     rdfs:label "Madder Garancine"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300013029>, <http://www.wikidata.org/entity/Q189720> ;
     skos:broader <id/sub/sub_natural_dy_wd_q189720/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:1458 Madder Madder Root Garancine and Munjeet): From 1882 the CUST 4 ledgers print one heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Madder, Madder Root, Garancine, and Munjeet' (45 lines, 1882-1899) where to 1880 they printed 'Madder', 'Madder Root', 'Garancine' and 'Munjeet' separately; the joint heading names all four, so each one's figures are within its total. The sum against the earlier separate headings has not been tested."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0524" ;
     skos:prefLabel "Madder Garancine"@en ;
@@ -21,6 +22,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1881"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/14/1458/#concept> ;
     <ontology/observationCount/#resource> "69"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_53_Dyeing_Tanning_Colouring" ;
