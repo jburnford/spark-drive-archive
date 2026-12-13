@@ -1,0 +1,115 @@
+# Global Ghost Acres — guide for agents
+
+Read this before research or code in this repository. `README.md` describes what is published;
+this file says how to work. (The `CLAUDE.md` one directory up describes the user's other projects:
+SaskGraphRAG, OLMoCR, the Atlantic World graph. None of it applies here.)
+
+## The question
+
+How did each part of the British world get past the ecological limits it could not meet at home
+(climate, disease, food, soil, energy, labour)? Britain's ghost acres had ghost acres of their own.
+Every layer here exists to map **where the inputs of production came from, and how that changed**.
+
+- **Map production, not markets.** Trace a commodity's inputs to the places that grew, mined or
+  shipped them. Leave export markets out unless asked. Don't estimate acreage or yields: the user
+  wants mapping and understanding, not an economic historian's estimate.
+- **Findings come from joining sources.** No single source answers a question. A commodity
+  question is not answered until every layer below has been checked (see *Commodity-chain
+  recipe*). The `CUST 4` ledgers are the easiest layer to query and the most tempting to stop at.
+  Don't stop there.
+- **Training proposes, sources decide.** A model may suggest a link; nothing becomes a finding
+  without a dated primary-source passage, cited by volume and page or entry.
+- **Places as they were.** Link places to the polity of their year, not the modern state
+  (Ceylon is British Ceylon, Q918153, not Sri Lanka). Reuse the QID Layer 1 or the empire-evolution
+  tables already use before searching. Never take an identifier from memory.
+
+## Layers and how they join
+
+Three keys join everything: a commodity **concept** (`htc:NNNN`, `htc:led_*`, `htc:doc_*`,
+`htc:jnl_*`), a **place** (Wikidata QID as it was, or a minted id; ports also have `oep:port_*`),
+and a **year** (of the trade, or of the printing).
+
+| Layer | What it says | Where | Keys |
+|---|---|---|---|
+| Vocabulary | 2,066 customs concepts + ledger, document and journal tiers; groups, sectors | `human_trade/layer1_human/grounding/commodities_concepts.jsonl`, `*_attested_concepts.jsonl` | concept |
+| Concept series | which concepts are the same goods, or include each other | `scripts/concept_series.py` (from `curated_concept_relations.tsv`) | concept |
+| Commodity gazetteer | 3,970 printed forms → concept, for text mining | `.../grounding/commodity_gazetteer.tsv` | form → concept |
+| End-use network | which commodities each of 18 industries used, with quotes | `.../grounding/end_use_network_links.tsv` | industry, concept |
+| Layer 1 (hand-transcribed) | British, Canadian and other trade tables | `human_trade/layer1_human/human_trade_observations.tsv.gz` | concept, place, year |
+| CUST 4 ledgers | UK imports by commodity and origin, 1809–1899 (machine-read) | `layer2_llm/cust4/cust4_observations.tsv.gz`; origins → places in `cust4_origins.tsv` | concept, origin, year |
+| Urquhart, *Dues and Charges on Shipping* | each port's printed import and export lists, 1869, 1875, 1892, 1910 | items linked to concepts in `layer2_llm/urquhart_1910/urquhart_trade_items.tsv` (1910) and `urquhart_{year}_trade_items.tsv` (1869, 1875, 1892); earlier editions linked to 1910 ports in `ports/urquhart_{year}_links.tsv` | port, concept, edition |
+| Port gazetteer | one entity per port across TTJ, CLIWOC, Lloyd's, Urquhart, enslaved.org | `ports/port_gazetteer.tsv`, `port_name_variants.tsv` | port, QID |
+| Text claims (first pass) | Qwen-read claims from period books: produced_in, exported_from, shipped_via… with verbatim quotes | `reviews/2026-12-11/text_pilot/runs/*/claims.jsonl`, `increments/*/claims.jsonl` (untracked); place decisions in `curated_calico_text_place_links.tsv` | printed commodity, printed place, volume year |
+| Raw OCR | the full text the claims came from; always grep it before trusting a claim's absence | spark: `/mnt/data/jic823/trade_sources/_ocr_chandra2/` | volume, page |
+| Archive pages | counts of pages naming a commodity and place in archival collections | `layer2_llm/archive/` | concept, place, year |
+| *Tropical Agriculturist* | fertilisers named by year; Ceylon fertiliser imports | `layer2_llm/ta/` | concept, year |
+| *Timber Trades Journal* | timber shipments between ports, 1874–1900 (counts, not quantities) | `layer2_llm/ttj/` | port, concept, year |
+| Lloyd's Register | ship entities across 70 volumes | `lloyds_ships/` (scripts; outputs on spark, see its README) | ship, port |
+
+Text claims are finding aids, not findings: check each one you use against its quote and page.
+
+## The working graph (start here for any cross-layer question)
+
+A Neo4j database on spark joins the layers: commodities and their series, the 18 industries and their
+inputs, CUST 4 flows (value by commodity, origin and year), Urquhart listings (port, item, edition) and
+text claims (with quote, page and printing year), all tied to places and sources.
+
+- **Query:** `bash scripts/cypher.sh 'MATCH … RETURN …;'` or `bash scripts/cypher.sh < file.cypher`
+  (runs `cypher-shell` on spark over ssh; read-only use).
+- **Commodity chain in one call:** `bash scripts/cypher.sh < scripts/queries/commodity_chain.cypher`,
+  after setting `$industry` (an exact `Industry.label`) and `$years` at the top. It returns the
+  inputs with their evidence, CUST 4 value by origin, Urquhart ports by edition (new or dropped by
+  1892), and text claims by place and period.
+- **Rebuild** (after any table changes): `python3 scripts/build_graph.py && bash scripts/load_graph_spark.sh`
+  (about a minute). The graph is never edited by hand: fix the curated tables, then rebuild.
+- **Model:** `(Flow|Listing|Claim)-[:OF]->(Commodity)`, `(Flow)-[:FROM]->(Place)`,
+  `(Listing)-[:AT]->(Port)-[:IS_PLACE]->(Place)`, `(Claim)-[:NAMES_PLACE]->(Place)`,
+  `(Flow|Listing|Claim)-[:IN]->(Source)`, `(Commodity)-[:USED_IN]->(Industry)`,
+  `(Commodity)-[:SAME_GOODS_AS|INCLUDES]-(Commodity)`. Details in `scripts/build_graph.py`.
+- **Limits:** a claim reaches a commodity only through an unambiguous gazetteer form. Names that
+  reach none are listed in `build/graph/claim_commodities_unlinked.tsv`, so absence in the graph is
+  not absence in the sources: grep the raw OCR. Urquhart's broad terms (*gum*, *grain*) reach a
+  commodity group, not a concept (`Listing.target_level`).
+
+## Commodity-chain recipe
+
+For "follow the production of X between years A and B" (steps 1–5 are the four tables of
+`commodity_chain.cypher`; then read the sources behind them):
+
+1. **Inputs.** End-use network for X's industry (`industry_label`), each with its quote. Add inputs
+   the sources name that the network lacks, with a dated quote.
+2. **Series.** For each input, `concept_series.series()` and `includes()`, so that renamed or
+   combined ledger headings (Tallow / Tallow and Stearine) are not missed.
+3. **CUST 4.** Value by origin in A and B, with origins placed as they were.
+4. **Ports.** Urquhart export lists in the nearest editions (1869/1875 for the 1870s, 1892 for the
+   1890s, 1910): which ports shipped the input, and which were dropped or new between editions.
+5. **Text claims.** produced_in / exported_from / shipped_via for the input, dated by printing; place
+   names grounded as above. Then grep the raw OCR for what the claims missed.
+6. **Other layers** where they apply: archive page counts, *TA*, *TTJ*, Layer 1 colonial tables.
+7. **Explain the change** with dated quotes (e.g. Thorpe 1890 on alizarin replacing madder).
+
+Report what each layer added. If the answer rests on CUST 4 alone, it is not done.
+
+## Working rules
+
+- **Shared checkout.** Several sessions use this checkout and the spark trial copy. Work in your own
+  worktree (`/home/jic823/oe-worktrees/<name>`), never revert files another session changed, and
+  commit or push only when the user asks.
+- **Curated tables, not hand patches.** Fixes go into `curated_*.tsv` with a rationale, and builders
+  regenerate outputs. `scripts/build_all.sh` rebuilds everything (on spark, where the raw sources
+  are); `python scripts/verify.py` must pass before merging.
+- **Wikidata.** Ground with the local snapshot on spark
+  (`/mnt/data/jic823/wikidata/20261109/slim/`, duckdb via `/mnt/data/jic823/wikidata/venv/bin/python`)
+  plus a context check, or with the wd-mcp vector search for a handful of names. Never use the
+  `wbsearchentities` REST API. Bulk wd-mcp calls are refused (HTTP 429).
+- **Identifiers are permanent.** IRIs live under `https://jimclifford.ca/spark-drive-archive/`; the
+  repository name is part of them. Don't rename the repository or move the namespace.
+- **Rights.** Raw scans, vendor corpora and private transcriptions never enter the repository
+  (`SOURCES.md`). Archive layers publish counts only.
+- **Python packages.** Ask the user to run `pip install` themselves.
+
+## Machines
+
+- **spark** (`ssh spark`): raw sources, OCR, Wikidata snapshot, builds, Docker. `/mnt/data/jic823/`.
+- **Nibi, Trillium, Narval** (Alliance clusters): GPU OCR (Chandra 2) and Qwen extraction.
+- **plato**: rsync from spark into `/project/clifford` (home quota 300 GB).
