@@ -106,11 +106,11 @@ def render(graph, subject, labels, local_id):
     definition_html = "".join(f"<p>{escape(str(v))}</p>" for v in definitions)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(label)} · Open Empire</title><link rel="stylesheet" href="{root}records.css">
+<title>{escape(label)} · Global Ghost Acres</title><link rel="stylesheet" href="{root}records.css">
 <link rel="canonical" href="{escape(uri.split('#')[0])}">
 <link rel="alternate" type="text/turtle" href="entity.ttl">
 <script type="application/ld+json">{embedded}</script></head>
-<body><header><nav><a href="{root}">Open Empire vocabulary</a></nav></header>
+<body><header><nav><a href="{root}">Global Ghost Acres vocabulary</a></nav></header>
 <main id="{fragment}"><p class="notation">{escape(local_id)}</p><h1>{escape(label)}</h1>
 {definition_html}<dl>{''.join(details)}</dl>
 <footer><a href="{escape(uri)}">Permanent identifier</a> · <a href="entity.ttl">Download this record (Turtle)</a> · <a href="{root}{CROSSWALK}">Identifier crosswalk</a></footer>
@@ -122,7 +122,7 @@ PREFIXES = {"skos": str(SKOS), "rdfs": str(RDFS), "owl": str(OWL), "dcterms": st
 
 
 def write_downloads(graph):
-    bulk = DOCS / "data" / "open-empire.ttl.gz"
+    bulk = DOCS / "data" / "global-ghost-acres.ttl.gz"
     bulk.parent.mkdir(exist_ok=True)
     # GzipFile rather than gzip.compress: from Python 3.12 gzip.compress(mtime=0) lets zlib write the
     # header, whose OS byte differs from GzipFile's, so the same Turtle gave different bytes by Python version.
@@ -130,15 +130,18 @@ def write_downloads(graph):
     with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0) as gz:
         gz.write(turtle_text(graph, PREFIXES).encode("utf-8"))
     bulk.write_bytes(buf.getvalue())
+    # The graph was published as open-empire.ttl.gz before the project was renamed (version 7.2);
+    # the old name is kept, byte for byte, so existing links keep working.
+    (DOCS / "data" / "open-empire.ttl.gz").write_bytes(buf.getvalue())
     void = f'''@base <{SITE}> .
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
 <void.ttl#dataset> a void:Dataset ;
-    dcterms:title "Open Empire historical trade vocabulary and industry network"@en ;
+    dcterms:title "Global Ghost Acres historical trade vocabulary and industry network"@en ;
     foaf:homepage <{SITE}> ;
-    void:dataDump <data/open-empire.ttl.gz> ;
+    void:dataDump <data/global-ghost-acres.ttl.gz> ;
     void:triples {len(graph)} ;
     void:exampleResource <id/00/0056/#concept> ;
     void:vocabulary <{SKOS}> .

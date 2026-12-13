@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Polite, resumable Internet Archive open-corpus fetcher for Open Empire.
+Polite, resumable Internet Archive open-corpus fetcher for Global Ghost Acres (formerly Open Empire;
+the corpus directory keeps its old name).
 
 Supports:
   --mode ocr   : metadata JSON + _djvu.txt (secondary cross-check reading only)
@@ -31,7 +32,7 @@ RAW_ROOT = CORPUS_ROOT / "raw"
 LOG_ROOT = CORPUS_ROOT / "logs"
 LEDGER_PATH = LOG_ROOT / "download_ledger.tsv"
 
-USER_AGENT = "OpenEmpireResearchBot/0.2 (University of Saskatchewan HGIS Lab; jim.clifford@usask.ca)"
+USER_AGENT = "GlobalGhostAcresResearchBot/0.2 (University of Saskatchewan HGIS Lab; jim.clifford@usask.ca)"
 
 
 def sha256_file(path: Path) -> str:

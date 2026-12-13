@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 OUT_DIR = Path(__file__).resolve().parents[1] / "manifests"
-USER_AGENT = "OpenEmpireResearchBot/0.2 (University of Saskatchewan HGIS Lab; jim.clifford@usask.ca)"
+USER_AGENT = "GlobalGhostAcresResearchBot/0.2 (University of Saskatchewan HGIS Lab; jim.clifford@usask.ca)"
 
 FIELDS = ["identifier", "title", "date", "year", "creator", "collection", "imagecount", "item_size", "volume", "access-restricted-item"]
 

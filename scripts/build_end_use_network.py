@@ -1581,8 +1581,8 @@ def main():
     jld_graph = [
         {
             "@id": "oe:industry_scheme", "@type": "skos:ConceptScheme",
-            "rdfs:label": {"@value": "Open Empire 19th-Century Manufacturing End-Use Scheme", "@language": "en"},
-            "dcterms:title": {"@value": "Open Empire 19th-Century Manufacturing End-Use Scheme", "@language": "en"},
+            "rdfs:label": {"@value": "Global Ghost Acres 19th-Century Manufacturing End-Use Scheme", "@language": "en"},
+            "dcterms:title": {"@value": "Global Ghost Acres 19th-Century Manufacturing End-Use Scheme", "@language": "en"},
             "dcterms:created": {"@value": TODAY, "@type": "xsd:date"},
             "skos:hasTopConcept": [{"@id": k} for k in top_ids],
         },

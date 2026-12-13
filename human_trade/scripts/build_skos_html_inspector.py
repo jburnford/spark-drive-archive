@@ -706,7 +706,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Empire — Layer-1 Archival Commodity SKOS Vocabulary Inspector</title>
+<title>Global Ghost Acres — Layer-1 Archival Commodity SKOS Vocabulary Inspector</title>
 <style>
 :root {{
   --bg: #f8f6f1;
@@ -882,12 +882,12 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
 </head>
 <body>
 <header>
-  <h1>Open Empire — 19th-Century Archival Trade SKOS Vocabulary &amp; Text-Mining Gazetteer</h1>
+  <h1>Global Ghost Acres — 19th-Century Archival Trade SKOS Vocabulary &amp; Text-Mining Gazetteer</h1>
   <p>4-tier historical commodity SKOS vocabulary (9 Macro-Sectors → 44 Commodity Groups → {len(sub_ids)} Substance Groups → <strong>2,066 Layer-1 customs-enumerated</strong> + <strong>{len(doc_concepts):,} document-attested text-mining</strong> + <strong>{len(led_concepts):,} ledger-attested</strong> + <strong>{len(jnl_concepts):,} journal-attested</strong> <code>htc:</code> concepts, <strong>{gaz_cnt:,}</strong> gazetteer surface forms; dual-typed as <code>skos:Concept</code> &amp; <code>crm:E55_Type</code> for LINCS / CIDOC CRM compatibility), enriched from 6 19th-century commercial dictionaries, Danika's Drugs Project (<em>British Pharmacopoeia</em> 1867 / Savory 1865 / 1866 Customs List), Wikidata, AGROVOC, STW, Getty AAT, and Catalogue of Life. Generated {date.today().isoformat()}.</p>
   <p class="about">Vocabulary version {VOCAB_VERSION} · Project lead: Jim Clifford, HGIS Lab, University of Saskatchewan ·
     Public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>); <a href="{REPO_URL}/blob/main/CITATION.cff">please cite</a> ·
     <a href="{REPO_URL}">Code, data &amp; documentation on GitHub</a> ·
-    Download: <a href="{SITE}data/open-empire.ttl.gz">full graph (Turtle, gzip)</a>,
+    Download: <a href="{SITE}data/global-ghost-acres.ttl.gz">full graph (Turtle, gzip)</a>,
     <a href="{SITE}void.ttl">dataset description (VoID)</a>,
     <a href="{SITE}identifier-crosswalk.tsv">identifier crosswalk</a>,
     <a href="{RAW_URL}/commodities_skos_extended.ttl">SKOS vocabulary (Turtle)</a>,

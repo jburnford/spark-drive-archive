@@ -1,4 +1,4 @@
-# Sources and Publishability (`open_empire`)
+# Sources and Publishability (Global Ghost Acres)
 
 This repository tracks **Tier 1 (Open Public Sources)** metadata, manifests, scripts, and derived lexicons, plus **extracted structured data & ontologies** derived from Layer-1 human-transcribed trade tables.
 

@@ -2,7 +2,7 @@
 """
 Discover open public-domain historical serials and archival volumes on the
 Internet Archive (including BHL and Colonial Office collections) across
-Waves 1-3 for the Open Empire project.
+Waves 1-3 for the Global Ghost Acres project (formerly Open Empire).
 
 Writes raw discovery JSONL and clean summary TSVs into ../manifests/discovery/.
 """
@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 OUT_DIR = BASE_DIR / "manifests" / "discovery"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-USER_AGENT = "OpenEmpireResearchBot/0.1 (University of Saskatchewan HGIS Lab; jim.clifford@usask.ca)"
+USER_AGENT = "GlobalGhostAcresResearchBot/0.1 (University of Saskatchewan HGIS Lab; jim.clifford@usask.ca)"
 
 FIELDS = [
     "identifier",
