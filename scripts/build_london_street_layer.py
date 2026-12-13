@@ -435,6 +435,7 @@ def cross_key(name):
 OSM_SKIP = {"proposed", "construction", "platform", "bus_guideway", "raceway", "abandoned",
             "disused", "elevator", "escalator"}
 OSM_LINK_M = 30.0
+OSM_PLACE_FULL_M = 2500  # a Kelly's place keeps a whole OSM street up to this extent
 LABEL_ON_LINE_M = 25.0
 LABEL_BEARING_DEG = 20.0
 
@@ -454,13 +455,70 @@ def load_osm(pbf, cache):
     return g
 
 
-def longest_line(geom):
+def longest_line(geom, route=False, snap=15.0):
+    """The longest piece of a (multi)line. With `route`, for a whole OSM street kept in a
+    Kelly's place: the longest route through its pieces (split ways, dual carriageways),
+    ends joined within `snap` m, falling back to the longest piece."""
     if geom is None or geom.is_empty:
         return None
     if geom.geom_type == "LineString":
         return geom
-    parts = [p for p in getattr(geom, "geoms", []) if p.geom_type == "LineString"]
-    return max(parts, key=lambda p: p.length) if parts else None
+    parts = [p for p in getattr(geom, "geoms", []) if p.geom_type == "LineString" and p.length > 0]
+    if not parts:
+        return None
+    best_part = max(parts, key=lambda p: p.length)
+    if len(parts) == 1 or not route:
+        return best_part
+    # nodes: part ends, clustered within `snap`
+    ends = [Point(p.coords[0]) for p in parts] + [Point(p.coords[-1]) for p in parts]
+    tree = shapely.STRtree(ends)
+    i, j = tree.query(ends, predicate="dwithin", distance=snap)
+    uf = UF(len(ends))
+    for a, b in zip(i, j):
+        uf.union(a, b)
+    n = len(parts)
+    adj = collections.defaultdict(list)
+    for k, p in enumerate(parts):
+        u, v = uf.find(k), uf.find(k + n)
+        if u != v:
+            adj[u].append((v, k, False))
+            adj[v].append((u, k, True))
+    if not adj:
+        return best_part
+    import heapq
+
+    def dijkstra(src):
+        dist, prev = {src: 0.0}, {}
+        h = [(0.0, src)]
+        while h:
+            d, u = heapq.heappop(h)
+            if d > dist[u]:
+                continue
+            for v, k, rev in adj[u]:
+                nd = d + parts[k].length
+                if nd < dist.get(v, float("inf")):
+                    dist[v], prev[v] = nd, (u, k, rev)
+                    heapq.heappush(h, (nd, v))
+        return dist, prev
+
+    start = uf.find(max(range(n), key=lambda k: parts[k].length))
+    d0, _ = dijkstra(start)
+    a = max(d0, key=d0.get)
+    d1, prev = dijkstra(a)
+    b = max(d1, key=d1.get)
+    if d1[b] <= best_part.length:
+        return best_part
+    seq, node = [], b
+    while node != a:
+        u, k, rev = prev[node]
+        seq.append((k, rev))
+        node = u
+    coords = []
+    for k, rev in reversed(seq):
+        c = list(parts[k].coords)[::-1] if rev else list(parts[k].coords)  # walk the piece u -> v
+        coords.extend(c[1:] if coords and Point(c[0]).distance(Point(coords[-1])) < 1e-6 else c)
+    line = LineString(coords)
+    return line if line.length > best_part.length else best_part
 
 
 def osm_components(osm):
@@ -506,6 +564,42 @@ def labels_on(G, found, geom):
     return n
 
 
+def load_osm_places(pbf, cache):
+    """OpenStreetMap place nodes (town, suburb, village ...) with their names, in BNG."""
+    if cache.exists():
+        return pd.read_parquet(cache)
+    P = pyogrio.read_dataframe(pbf, layer="points", columns=["name", "place"],
+                               where="place IS NOT NULL AND name IS NOT NULL").to_crs(27700)
+    P["x"], P["y"] = P.geometry.x, P.geometry.y
+    P = pd.DataFrame(P[["name", "place", "x", "y"]])
+    P.to_parquet(cache)
+    return P
+
+
+PLACE_RANK = {"town": 0, "village": 1, "suburb": 2, "hamlet": 3, "quarter": 4, "neighbourhood": 5,
+              "locality": 6}
+
+
+def place_anchor(name, P, near):
+    """Where a directory's place lies today, from OSM place nodes: "EAST HAM" -> East Ham.
+    Of same-named nodes (Plaistow, Essex and Plaistow, Kent) the one nearest `near` wins.
+    A joint place ("NEW AND OLD BRENTFORD") takes the mean of its parts' nodes."""
+    idx = collections.defaultdict(list)
+    for r in P.itertuples():
+        idx[r.name.upper()].append((PLACE_RANK.get(r.place, 9), r.x, r.y))
+    pts = []
+    for part in re.split(r"\s+AND\s+|,|&", name.upper()):
+        part = part.strip(" .•")
+        for v in (part, re.sub(r"^(NEW|OLD|UPPER|LOWER|GREAT|LITTLE)\s+", "", part)):
+            if v in idx:
+                pts.append(min(idx[v], key=lambda c: (math.hypot(c[1] - near[0], c[2] - near[1]) // 3000,
+                                                      c[0]))[1:])
+                break
+    if not pts:
+        return None
+    return float(np.mean([p[0] for p in pts])), float(np.mean([p[1] for p in pts]))
+
+
 def osm_pass(streets, lines, G, osm):
     comps = osm_components(osm)
     pending = []
@@ -519,24 +613,29 @@ def osm_pass(streets, lines, G, osm):
         for c in comps.get(name_parts(s["key"]), []):
             if not c.intersects(area):
                 continue
-            clipped = c.intersection(area.buffer(150))
+            # A Kelly's place is a fitted circle, which can cut a long street short (Stratford
+            # High Street, Bow Bridge to Broadway). Keep the whole OSM street there when it is
+            # no longer than OSM_PLACE_FULL_M end to end; grid squares (PO) still clip.
+            x0, y0, x1, y1 = c.bounds
+            whole = s.get("_area_kind") == "place" and math.hypot(x1 - x0, y1 - y0) <= OSM_PLACE_FULL_M
+            clipped = c if whole else c.intersection(area.buffer(150))
             if clipped.is_empty:
                 continue
-            cands.append((labels_on(G, s["_found"], clipped), clipped))
+            cands.append((labels_on(G, s["_found"], clipped), clipped, whole))
         if not cands:
             rec["osm_check"] = "no_osm_way"
             stats["no_osm_way"] += 1
             continue
         cands.sort(key=lambda c: (c[0], c[1].length), reverse=True)
-        n_lab, geom = cands[0]
+        n_lab, geom, whole = cands[0]
         if n_lab >= 1:
-            ln = longest_line(geom)
+            ln = longest_line(geom, route=whole)
             if ln is not None:
                 lines[(s["src"], s["key"], s["area"])] = ln
                 rec.update(source="osm_labels", osm_check=f"labels:{n_lab}", length_m=round(ln.length))
                 stats["osm_labels"] += 1
                 continue
-        pending.append((s, [c[1] for c in cands]))
+        pending.append((s, [(c[1], c[2]) for c in cands]))
 
     # no label on the way: accept it if it meets two or more of the directory's cross streets
     by_name = collections.defaultdict(list)
@@ -548,14 +647,14 @@ def osm_pass(streets, lines, G, osm):
                    for r in s["rows"] if r["kind"] == "cross_street"}
         crosses.discard("")
         crosses.discard(s["key"])
-        best = (0, None)
-        for gm in geoms:
+        best = (0, None, False)
+        for gm, whole in geoms:
             met = sum(1 for ck in crosses
                       if any(gm.distance(l2) <= OSM_LINK_M for l2 in by_name.get(name_parts(ck), [])))
             if met > best[0]:
-                best = (met, gm)
+                best = (met, gm, whole)
         if best[0] >= 2:
-            ln = longest_line(best[1])
+            ln = longest_line(best[1], route=best[2])
             if ln is not None:
                 lines[(s["src"], s["key"], s["area"])] = ln
                 rec.update(source="osm_junctions", osm_check=f"junctions:{best[0]}",
@@ -620,6 +719,26 @@ def main():
             mx, my = np.median(a[:, 0]), np.median(a[:, 1])
             d = np.hypot(a[:, 0] - mx, a[:, 1] - my)
             places[p] = (mx, my, float(min(max(np.percentile(d, 90) * 2.0, 1500), 3500)), len(v))
+    # Check each fitted centre against where the place lies (OSM place node). A centre fitted
+    # from a few same-named streets elsewhere ("EAST HAM" fitted at Bow, because the five-foot
+    # plan barely reaches East Ham) is replaced by the node, with a tighter radius.
+    place_check = {}
+    if args.osm:
+        P = load_osm_places(args.osm, out / "osm_places.parquet")
+        centre = (float(np.median([v[0] for v in places.values()])),
+                  float(np.median([v[1] for v in places.values()])))
+        for p in {s["area"] for s in streets if s["src"] == "kelly1896"}:
+            fit = places.get(p)
+            anc = place_anchor(p, P, fit[:2] if fit else centre)
+            if anc is None:
+                place_check[p] = "fitted_unchecked" if fit else "none"
+            elif fit and math.hypot(fit[0] - anc[0], fit[1] - anc[1]) <= ANCHOR_AGREE_M:
+                place_check[p] = "fitted_checked"
+            else:
+                place_check[p] = "moved_to_osm_place" if fit else "osm_place"
+                places[p] = (anc[0], anc[1], ANCHOR_RADIUS_M, fit[3] if fit else 0)
+        print("places:", dict(collections.Counter(place_check.values())),
+              "moved:", sorted(k for k, v in place_check.items() if v == "moved_to_osm_place"))
 
     # match and draw
     lines = {}
@@ -669,6 +788,7 @@ def main():
             s["_area"] = Point(pl[0], pl[1]).buffer(pl[2])
         elif ks:
             s["_area"] = lines[(s["src"], s["key"], s["area"])].buffer(300)
+        s["_area_kind"] = area
         s["_found"] = found
         s["_rec"] = rec
         recs.append(rec)
@@ -766,7 +886,8 @@ def main():
     json.dump(dict(type="FeatureCollection", name="streets_1890s_from_labels",
                    crs={"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::27700"}},
                    features=feats), open(out / "streets_1890s_from_labels.geojson", "w"))
-    json.dump(dict(grid=grid, places={k: dict(x=v[0], y=v[1], radius=v[2], n=v[3])
+    json.dump(dict(grid=grid, places={k: dict(x=v[0], y=v[1], radius=v[2], n=v[3],
+                                              check=place_check.get(k, ""))
                                       for k, v in places.items()}),
               open(out / "calibration.json", "w"), indent=1)
 
@@ -788,7 +909,9 @@ def main():
               file=sys.stderr)
 
 
-EXTEND = 400.0
+EXTEND = 400
+ANCHOR_AGREE_M = 2000   # a fitted place centre this close to its OSM place node is kept
+ANCHOR_RADIUS_M = 1800  # search radius around an OSM place node used instead.0
 
 
 def extend(ln, dist):

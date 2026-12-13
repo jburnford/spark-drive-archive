@@ -1,0 +1,34 @@
+map_type	industry_ids	relation	candidate_industry	note
+Brewing	oe:ind_brewing_distilling	narrower		Breweries and malthouses.
+Distillery	oe:ind_brewing_distilling	narrower		The class also holds vinegar and water distilleries; the label terms override it for those.
+Soap Candle Tallow and Oil	oe:ind_soap_manufacture;oe:ind_candle_manufacture	one_of		The class joins two industries of the scheme and also holds tallow melters and oil mills. The label decides which applies; with a generic label both are kept as alternatives.
+Varnish Colour and Paint	oe:ind_varnish_paint_lacquer	exact
+Leather and Skins	oe:ind_leather_tanning	broader		Also holds fur and sealskin dressers, which are not tanning.
+Rubber and Gutta-Percha	oe:ind_rubber_waterproofing	exact
+Glass	oe:ind_glass_ceramics	narrower
+Paper	oe:ind_paper_making	broader		Also holds paper staining and box making, which use paper rather than make it.
+Rope	oe:ind_cordage_shipbuilding	narrower
+Shipyard	oe:ind_cordage_shipbuilding	narrower
+Arms and Munitions	oe:ind_gunpowder_matches	related		Only cartridge and percussion-cap works fall in the scheme's industry; small-arms makers do not.
+Metal	oe:ind_metallurgy_tinplate	broader		Foundries, iron works, lead and tin works.
+Chemical			Chemical manufacture (acids, alkali, manures)	The scheme has no general chemical industry. Labels place match, dye and drug works in their industries.
+Food			Food preserving, condiments and confectionery	Labels place sugar refineries and confectioners in their industries.
+Grain Mill			Flour and rice milling
+Granary			(storage, not an industry)
+Timber Mill			Sawmilling and timber
+Timber Yard			Sawmilling and timber
+Cooperage			Cooperage
+Coal Gas			Gas manufacture (coal gas, coke, tar)
+Oil and Petroleum			Oil refining and seed crushing	Mixed: petroleum stores, oil refineries and oil mills.
+Tar			Tar distilling and asphalt
+Asphalt			Tar distilling and asphalt
+Engineering			Engineering and machine making
+Electrical			Electrical and telegraph engineering
+Building			Building materials (cement, lime, brick)
+Cloth and Clothing			Clothing and textile making	Labels place hat makers and dyers in their industries.
+Fiber			Fibre spinning and matting (jute, hemp, coir)
+Furnishings			Furniture, floorcloth and furnishings
+Printing			Printing and publishing
+Tobacco			Tobacco and snuff manufacture
+General				A catch-all class; only the label can place these.
+Error				The original coder flagged these records; they are kept but not placed.

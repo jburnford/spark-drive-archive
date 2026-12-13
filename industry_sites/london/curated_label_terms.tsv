@@ -1,0 +1,177 @@
+term_id	pattern	exclude	target_id	target_label	role	note
+brewery	\bbrew(ery|ing)\b|\bale brewery\b|\blager beer\b	vinegar|brewing materials	oe:ind_brewing_distilling	Brewing, Malting & Distilling	industry	A maker of brewing materials supplied brewers; it is not a brewery.
+brewery_beer	\bbrewery\b|\blager beer\b|\bbeer\b	vinegar|ginger beer	htc:sub_alcoholic__wd_q44	Beer (substance group)	made	
+malthouse	\bmalt ?house|\bmaltkiln\b|\bmalt factory\b		oe:ind_brewing_distilling	Brewing, Malting & Distilling	industry	
+malt	\bmalt\b		htc:0239	Malt	made	
+distillery	\bdist[ie]ll?ery\b	tar|resin|turpentine|vinegar|water|naphtha	oe:ind_brewing_distilling	Brewing, Malting & Distilling	industry	Tar, vinegar and water distilleries are not spirit distilleries.
+distillery_spirits	\bdist[ie]ll?ery\b	tar|resin|turpentine|vinegar|water|naphtha	htc:0697	Spirits	made	
+gin	\bgin\b		htc:0503	Gin	made	
+vinegar	\bvinegar\b		htc:0125	Vinegar	made	
+mineral_water	\bmineral water|\bsoda ?water|\blemonade\b|\bginger beer\b|\bsalutaris water		htc:1574	Aerated and Mineral Waters	made	
+sugar_refinery	\bsugar\b		oe:ind_sugar_refining	Sugar Refining	industry	
+sugar	\bsugar\b		htc:0360	Sugar	made_or_worked	A refinery works raw sugar and makes refined; the vocabulary concept covers both.
+confectionery	\bconfection|\bsweet factory\b		oe:ind_chocolate_confectionery	Chocolate & Confectionery	industry	
+confectionery_goods	\bconfection|\bsweet factory\b		htc:0483	Confectionery	made	
+chocolate	\bchocolate\b		oe:ind_chocolate_confectionery	Chocolate & Confectionery	industry	
+chocolate_goods	\bchocolate\b		htc:0985	Cocoa Paste or Chocolate	made	
+cocoa	\bcocoa\b	cocoa ?nut	oe:ind_chocolate_confectionery	Chocolate & Confectionery	industry	
+cocoa_goods	\bcocoa\b	cocoa ?nut	htc:0138	Cocoa	worked	
+biscuit	\bbiscuit		htc:0114	Biscuits	made	
+pickle	\bpickle		htc:1062	Pickles	made	
+sauce	\bsauce\b		htc:sub_spices_con_hd_sauces_or_condiments	Sauces Or Condiments (substance group)	made	
+mustard	\bmus?t?ard\b		htc:1950	Mustard	made	"The Products field spells it ""Musard"" once."
+pepper	\bpepper\b		htc:0149	Pepper (Spice)	worked	
+flour	\bflour\b	flour cloth	htc:0009	Flour	made	"Excludes floor cloth by the word boundary; ""Flour Cloths"" in the Products field is floor cloth."
+corn_mill	\bcorn\b		htc:sub_cereals_gr_wd_q12117	Cereal (substance group)	worked	Corn in English usage of the period is grain in general, not maize.
+rice	\brice\b		htc:0164	Rice	worked	
+starch	\bstarch\b		htc:0168	Starch	made	
+grain	\bgrain\b|\bgranar(y|ies)\b		htc:sub_cereals_gr_wd_q12117	Cereal (substance group)	worked	
+hay	\bhay\b|\bforage\b		htc:0061	Hay	worked	
+ice	\bice factory\b		htc:0584	Ice	made	
+soap	\bsoap\b		oe:ind_soap_manufacture	Soap Manufacture	industry	
+soap_goods	\bsoap\b		htc:0094	Soap	made	
+candle	\bcandles?\b|\bnight light\b|\bozokerit\b		oe:ind_candle_manufacture	Candle Manufacture	industry	
+candle_goods	\bcandles?\b|\bnight light\b		htc:0148	Candles	made	
+tallow	\btallow\b|\bfat melting\b		htc:0022	Tallow	made_or_worked	Tallow melters render fat into tallow; soap and candle makers work it.
+stearine	\bstearine\b		htc:0910	Stearine	made	
+palm	\bpalm candle\b		htc:0181	Palm Oil	worked	
+oil_mill	\boil mills?\b|\bmills \(oil\)		htc:sub_vegetable__wd_q7445643	Seed Oil (substance group)	made	An oil mill crushed seed for oil; the label does not name the seed.
+grease	\bgrease\b		htc:0419	Grease	made	
+paraffin	\bparaffin\b		htc:0835	Paraffin	made_or_worked	
+petroleum	\bpetroleum\b		htc:0742	Petroleum	worked	
+naphtha	\bnapht?ha\b		htc:1216	Naphtha	made	
+match	\bmatch(es)?\b|\blucifer\b|\bfusee\b|\bvesta\b		oe:ind_gunpowder_matches	Gunpowder, Explosives & Lucifer Matches	industry	
+match_goods	\bmatch(es)?\b|\blucifer\b|\bfusee\b|\bvesta\b		htc:0804	Matches	made	
+percussion	\bpercussion cap		oe:ind_gunpowder_matches	Gunpowder, Explosives & Lucifer Matches	industry	
+percussion_goods	\bpercussion cap		htc:0913	Percussion Caps	made	
+cartridge	\bcartridge|\brocket\b		oe:ind_gunpowder_matches	Gunpowder, Explosives & Lucifer Matches	industry	
+saltpetre	\bsaltpet(re|er)\b		htc:0328	Saltpetre	made_or_worked	
+sulphur	\bsulphur\b		htc:0430	Brimstone	worked	
+vitriol	\boil of vitriol\b		htc:0975	Sulphuric Acid	made	
+acetic	\bacetic acid\b		htc:1692	Chemical Manufactures Acetic Acid	made	
+ammonia	\bammonia\b		htc:doc_ammonia	Ammonia	made	
+caustic_soda	\bcaustic soda\b		htc:1365	Soda Caustic	made	
+soda	\bsoda\b	soda ?water|caustic soda	htc:sub_industrial_wd_q190227	Sodium Carbonate (substance group)	made	
+dye_woollen_silk	\bsilk dye\b|\bdye works \(woll?en|\bwool\b.*\bdye		oe:ind_woollen_silk_dyeing	Woollen, Silk & Worsted Dyeing	industry	Only where the label names wool or silk; other dye works are left to review.
+dye_cloth_print	\bprint works\b|\bprinting works \(fabric\)	silk	oe:ind_calico_printing	Calico Cloth & Calico Printing	industry	Cloth printing, not letterpress. Silk printing is not calico printing and is left to review.
+dye	\bdye|\bdyeing\b		htc:sub_natural_dy_wd_q189720	Dye (substance group)	made_or_worked	
+orchil	\borchil\b		htc:0471	Orchal	made	
+aniline	\baniline\b		htc:0587	Aniline	made_or_worked	
+iodine	\biod(ate|ine)\b		htc:doc_iodine	Iodine	worked	
+drug	\bdrugs?\b		oe:ind_pharmaceuticals	Pharmaceuticals & Druggists' Preparations	industry	
+drug_goods	\bdrugs?\b		htc:sub_drugs_medi_wd_q12140	Medication (substance group)	made_or_worked	
+plumbago	\bplumba?r?go\b|\bblack ?lead\b		htc:0130	Plumbago	worked	Plumbargo is a spelling in the 1890s layer.
+emery	\bemery\b		htc:1602	Stones Emery Stones	worked	
+lampblack	\blamp ?black\b|\bvegetable black\b|\bblack works\b		htc:1997	Lampblack	made	
+animal_charcoal	\banimal charcoal\b		htc:doc_bone_black	Bone Black	made	Animal charcoal is bone black.
+charcoal	\bcharcoal\b	animal charcoal	htc:1248	Charcoal	made	
+bone	\bbones?\b		htc:0357	Bones	worked	
+blood	\bblood\b		htc:doc_blood	Blood	worked	
+fish_manure	\bfish manure\b		htc:led_fish_manure	Fish manure	made	
+guano	\bguano\b		htc:0271	Guano	worked	
+manure	\bmanure\b|\bfert[ia]li[sz]ers?\b	fish manure	htc:0448	Manure Unenumerated	made	
+glue	\bg?llue\b|\bglue\b	marine glue	htc:1427	Glue	made	"The Products field spells it ""Gllue"" once. Marine glue was a caulking compound, not animal glue."
+size	\bsize\b|\bgelatine\b		htc:1015	Glue Size and Gelatine	made	
+gum	\bgum\b		htc:sub_gums_resin_wd_q903081	Natural Gum (substance group)	worked	
+tar	\btar\b		htc:0207	Tar	made_or_worked	
+pitch	\bpitch\b		htc:0543	Pitch	made	
+creosote	\bcreos[eo]te\b		htc:doc_creosote	Creosote	made_or_worked	
+turpentine	\bturpentine\b		htc:0684	Turpentine	made	
+resin	\bresin\b		htc:0562	Rosin	made_or_worked	
+asphalt	\basphalte?\b		htc:0467	Asphalt or Bitumen	worked	
+coke	\bcoke\b		htc:1050	Coke	made_or_worked	
+coal	\bcoal wharf\b		htc:sub_fossil_fue_wd_q24489	Coal (substance group)	worked	
+whiting	\bwhit(ing|ening)\b		htc:2039	Whiting	made	
+cement	\bcement\b		htc:0540	Cement	made	
+slate	\bslate\b		htc:0724	Slate	worked	
+marble	\bmarble\b	marble laundry	htc:0946	Stones Marble	worked	
+stone	\bstone\b	artificial stone|silicated stone|indurated stone	htc:0205	Stone	worked	
+brick	\bbricks?\b|\btiles?\b		htc:0631	Bricks	made	
+pottery	\bpotter(y|ies)\b|\bearthenware\b|\bterra ?cotta\b|\bdrain pipes\b		oe:ind_glass_ceramics	Glassmaking, Pottery & Porcelain	industry	
+pottery_goods	\bpotter(y|ies)\b|\bearthenware\b|\bterra ?cotta\b|\bdrain pipes\b		htc:sub_glass_cera_wd_q1377111	Earthenware (substance group)	made	
+glass	\bglass\b		oe:ind_glass_ceramics	Glassmaking, Pottery & Porcelain	industry	
+glass_bottle	\bglass bottle		htc:0452	Glass Bottles	made	
+plate_glass	\bplate glass\b		htc:0907	Plate Glass	made	
+glass_goods	\bglass\b	glass bottle|plate glass	htc:sub_glass_cera_wd_q11469	Glass (substance group)	made	
+asbestos	\basbestos\b		htc:0921	Asbestos Raw	worked	
+enamel	\benamel		htc:led_enamel	Enamel	made_or_worked	
+varnish	\bvarnish\b		oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	industry	
+varnish_goods	\bvarnish\b		htc:1902	Varnish	made	
+japan	\bjapan(n)?(ing)?\b|\blacquer\b		oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	industry	Japanning is lacquer work.
+white_lead	\bwhite ?lead\b		oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	industry	
+white_lead_goods	\bwhite ?lead\b		htc:1683	Painters Colours and Pigments White Lead	made	
+colour	\bcolou?rs?\b		oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	industry	
+colour_goods	\bcolou?rs?\b		htc:sub_natural_dy_hd_painters_colours_and_pigments	Painters Colours And Pigments (substance group)	made	
+paint	\bpaint\b		oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	industry	
+paint_goods	\bpaint\b		htc:1339	Paint	made	
+ink	\bink\b		htc:1656	Ink	made	
+lead	\blead\b	white ?lead|black ?lead	oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	industry	
+lead_metal	\blead\b	white ?lead|black ?lead	htc:sub_metals_sem_wd_q708	Lead (substance group)	made_or_worked	
+tin	\btin\b		oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	industry	
+tin_metal	\btin\b		htc:sub_metals_sem_wd_q1096	Tin (substance group)	worked	
+zinc	\bzinc\b|\bspelter\b		oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	industry	
+zinc_metal	\bzinc\b|\bspelter\b		htc:sub_metals_sem_wd_q758	Zinc (substance group)	made_or_worked	
+copper	\bcopper\b		oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	industry	
+copper_metal	\bcopper\b		htc:sub_metals_sem_wd_q753	Copper (substance group)	worked	
+brass	\bbrass\b		oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	industry	
+iron	\biron(works)?\b		oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	industry	
+iron_metal	\biron(works)?\b		htc:sub_metals_sem_wd_q677	Iron (substance group)	made_or_worked	
+steel	\bsteel\b		htc:sub_metals_sem_wd_q11427	Steel (substance group)	made_or_worked	
+foundry	\bfoundry\b|\bforge\b|\bsmelting\b|\bgalvani[sz]	type foundry|bell foundry	oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	industry	
+type	\btype foundry\b		htc:2024	Type	made	
+antimony	\bantimony\b		oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	industry	
+rubber	\bindia ?rubber\b|\bindiarubber\b|\brubber\b|\bvulcani[sz]ed\b|\bkamptulicon\b		oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	industry	
+rubber_material	\bindia ?rubber\b|\bindiarubber\b|\brubber\b|\bvulcani[sz]ed\b		htc:0142	India Rubber	worked	
+gutta	\bgutta.?percha\b		oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	industry	
+gutta_material	\bgutta.?percha\b		htc:0696	Gutta Percha	worked	
+waterproof	\bwaterproof|\brainproof\b|\boil ?skin\b		oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	industry	
+telegraph_cable	\btelegraph cable\b|\belectric cable\b|\btelegraph and electric cable\b		htc:1674	Electrical Goods and Apparatus Telegraph and Telephone Cables	made	
+floorcloth	\bfloor ?cloth|\blinoleum\b|\bkamptulicon\b|\bflour cloths\b		htc:1811	Floorcloth Linoleum and Kamptulicon	made	Flour Cloths in the Products field is floor cloth.
+oilcloth	\boil ?cloth\b		htc:1491	Oil Cloth	made	
+cork	\bcork\b		htc:sub_wood_pulp__wd_q49444	Cork (substance group)	worked	
+paper_mill	\bpaper (mills?|manufactory|works)\b	wall ?paper	oe:ind_paper_making	Paper Making & Cardboard	industry	
+paper	\bpaper\b	paper staining|paper hangings|wall ?paper	htc:sub_glass_cera_wd_q11472	Paper (substance group)	made_or_worked	
+paper_hangings	\bpaper staining\b|\bpaper hangings\b|\bwall ?paper\b		htc:0614	Paper Hangings	made	
+pasteboard	\bpasteboard\b		htc:0636	Paper Millboard and Pasteboard	made	
+parchment	\bparchment\b		htc:led_parchment	Parchment	made	
+vellum	\bvellum\b		htc:led_vellum	Vellum	made	
+pencil	\bpencils?\b		htc:led_pencils	Pencils	made	
+rope	\bropes?\b|\bropery\b|\bcordage\b|\bline manufactory\b		oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	industry	
+rope_goods	\bropes?\b|\bropery\b|\bcordage\b|\bline manufactory\b	wire rope	htc:sub_yarns_cord_wd_q31029	Rope (substance group)	made	Wire rope is iron, not fibre.
+shipbuilding	\bship ?building\b|\bship repairing\b|\bshipyard\b|\bdry ?dock\b|\bdockyard\b|\bgraving dock\b|\bgraying dock\b|\bbarge ?building\b|\bboat ?building\b|\byacht\b|\bmast\b|\bblock works\b		oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	industry	Graying Dock is the map's spelling of graving dock.
+oakum	\boakum\b		oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	industry	
+oakum_goods	\boakum\b		htc:1086	Oakum	made	
+jute	\bjute\b		htc:sub_bast_plant_wd_q107211	Jute (substance group)	worked	
+hemp	\bhemp\b		htc:sub_bast_plant_wd_q13414920	Hemp Fiber (substance group)	worked	
+coir	\bcocoa ?nut fib(re|er)\b|\bcocoanut fibre\b|\bcoconut fiber\b		htc:1543	Coir Fibre	worked	Ceylon Mills (mat making) is not linked to coir: the label does not name the fibre.
+mat	\bmats?\b|\bmatting\b		htc:0495	Mats and Matting	made	
+cotton_waste	\bcotton waste\b		htc:0309	Cotton Waste	worked	
+cotton	\bcotton\b	cotton waste	htc:sub_bast_plant_wd_q11457	Cotton (substance group)	worked	
+silk	\bsilk\b		htc:sub_animal_fib_wd_q37681	Silk (substance group)	worked	
+wool	\bwool\b	wood wool	htc:sub_animal_fib_wd_q42329	Wool (substance group)	worked	
+hair	\bhair\b		htc:sub_animal_fib_wd_q28472	Hair (substance group)	worked	
+flock	\bflock\b		htc:0583	Wool Other kinds and Flocks	made	
+felt	\bfelt\b		htc:0974	Manufactures of Felt	made	
+hat	\bhats?\b		oe:ind_hats_brushes_upholstery	Hat-Making, Brushes, Upholstery & Turnery	industry	
+hat_goods	\bhats?\b		htc:sub_woven_fabr_wd_q80151	Hat (substance group)	made	
+brush	\bbrush(es)?\b		oe:ind_hats_brushes_upholstery	Hat-Making, Brushes, Upholstery & Turnery	industry	
+brush_goods	\bbrush(es)?\b		htc:0863	Brooms and Brushes	made	
+bedding	\bbedding\b|\bmattress\b		oe:ind_hats_brushes_upholstery	Hat-Making, Brushes, Upholstery & Turnery	industry	
+tannery	\btann(i)?ery\b|\btanning\b|\bcurriery\b|\bchamois\b		oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	industry	
+leather	\bleather\b|\bchamois\b	leather cloth	htc:sub_tanned_lea_wd_q286	Leather (substance group)	made_or_worked	Leather cloth was a coated fabric, not leather.
+fur	\bfurs?\b|\bhudson bay\b		htc:sub_furs_marin_wd_q197204	Fur (substance group)	worked	
+sealskin	\bseal ?skins?\b|\bsealskins\b		htc:sub_furs_marin_wd_q302780	Sealskin (substance group)	worked	
+footwear	\bboots?\b|\bshoes?\b	horse ?shoe	htc:sub_woven_fabr_wd_q161928	Footwear (substance group)	made	
+carpet	\bcarpets?\b	carpet beating|cork carpet	htc:sub_woven_fabr_wd_q163446	Carpet (substance group)	made	
+rug	\brugs?\b		htc:0850	Woollen Manufactures Carpets and Rugs	made	
+sack	\bsacks?\b|\bbag\b		htc:2026	Bags, Empty	made	
+tobacco	\btobacco\b|\bsnuff\b|\bcigar		htc:sub_tobacco_wd_q1566	Tobacco (substance group)	worked	
+sawmill	\bsaw ?mi?ll?s?\b|\bsawing\b|\bplann?ing\b|\btimber\b	marble and stone	htc:sub_sawn_lumbe_wd_q354757	Lumber (substance group)	made_or_worked	The Marble and Stone Steam Saw Mills sawed stone.
+cask	\bcooperage\b|\bcasks?\b	metallic cask|matalic cask	htc:1305	Casks Empty	made	
+firewood	\bfirewood\b		htc:0044	Firewood	made	
+hoop	\bwooden hoop\b		htc:1271	Wood and Timber Hoops	made	
+piano	\bpiano(forte)?\b		htc:1313	Musical Instruments Pianofortes	made	
+carriage	\bcarriages?\b|\bcoach\b	locomotive	htc:sub_metal_mach_wd_q235356	Carriage (substance group)	made	Railway carriage works are left out: the substance group is the road carriage.
+cart	\bcarts?\b		htc:sub_metal_mach_wd_q234668	Cart (substance group)	made	
+wagon	\bwagons?\b		htc:0858	Wagons	made	
+locomotive	\blocomotives?\b|\blocamotives\b		htc:1617	Machinery and Millwork Steam Engines Locomotives	made	
