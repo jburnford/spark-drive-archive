@@ -10,7 +10,8 @@ Slice 1 (this script): the vocabulary, the end-use network, the CUST 4 ledgers, 
 
 Nodes                                   Relationships
   Commodity  {id: htc:…}                  (Commodity)-[:SAME_GOODS_AS]->(Commodity)   same_commodity_as
-  Industry   {id: oe:ind_…}               (Commodity)-[:INCLUDES]->(Commodity)        narrower kinds, combined parts
+  Substance  {id: htc:sub_…}              (Commodity)-[:INCLUDES]->(Commodity)        narrower kinds, combined parts
+  Industry   {id: oe:ind_…}               (Commodity)-[:FORM_OF]->(Substance)         the vocabulary's substance group
   Place      {id: QID or minted id}       (Commodity)-[:USED_IN {role, quote, citation}]->(Industry)
   Port       {id: oep:port_…}             (Port)-[:IS_PLACE]->(Place)
   Source     {id: src:…}                  (Flow|Listing|Claim)-[:OF]->(Commodity)
@@ -19,19 +20,23 @@ Nodes                                   Relationships
              in one year                   (Claim)-[:NAMES_PLACE {role, as_printed, grounded_by}]->(Place)
   Listing    one item of a port's          (Flow|Listing|Claim)-[:IN]->(Source)
              Urquhart import/export list
-  Claim      one text-mined claim, with
+  Claim      one text-mined claim, with     (Claim)-[:OF_SUBSTANCE]->(Substance)     when no single heading fits
              its verbatim quote
 
-How a claim reaches a commodity: its printed commodity, normalised, is a form in the commodity gazetteer (not one
-flagged ambiguous when alone). How it reaches a place: (1) a name the project has already decided (archive places,
+How a claim reaches a commodity: its printed commodity, normalised (accents folded), is a form in the commodity
+gazetteer (not one flagged ambiguous when alone) that names one concept. Failing that it reaches a substance group
+(only those labelled "(substance group)", less the broad ones in BROAD_SUBSTANCES): when the form names several
+concepts that all belong to that one group ("rubber"), or when the printed name is the group's own name ("tin",
+"silk", "iron ore"). How it reaches a place: (1) a name the project has already decided (archive places,
 CUST 4 origins, the handbook grounding, the port gazetteer and its variants); (2) a reviewed decision in
 curated_calico_text_place_links.tsv whose context (a US state, or a place already placed in the same section, or a
 colony named by the page heading) is found in the claim's section. Names reached neither way stay on the claim as
 printed (`places_unplaced`).
 
+Volume titles and printing years: layer2_llm/text/text_volumes.tsv.
+
 Inputs outside the repository (untracked review folders; override with --reviews):
   reviews/2026-12-11/text_pilot/   claims, sections, curated_calico_text_place_links.tsv
-  reviews/2026-12-10/source_candidates_production.tsv   volume years and titles
   reviews/2026-12-08/handbook_place_pilot/full_run/      handbook place grounding
 
 Usage: python3 scripts/build_graph.py [--out build/graph] [--reviews /home/jic823/spark-drive-archive/reviews]
@@ -44,6 +49,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -56,6 +62,10 @@ TIERS = ["commodities_concepts.jsonl", "ledger_attested_concepts.jsonl", "docume
          "journal_attested_concepts.jsonl"]
 URQUHART = {1869: "1st ed. (1869)", 1875: "3rd ed. (1875)", 1892: "7th ed. (1892)", 1910: "14th ed. (1910)"}
 CLAIM_RUNS = ["runs/full_v8_nibi", "runs/inc_*"]  # the full first pass and the Chandra increments; not test runs
+# Substance groups whose name is too broad, or names a use rather than a material, for a claim's printed word to be
+# taken as that group: "wood" is the cooperage group, "seed", "ore", "metal", "dye" and "textile" cover many goods.
+BROAD_SUBSTANCES = {"seed", "ore", "metal", "machine", "ship", "match", "mat", "wood", "dye", "textile", "liquor",
+                    "painters colours", "painters colours and pigments", "medication", "vegetable", "fruit"}
 
 csv.field_size_limit(10 ** 9)
 
@@ -73,9 +83,12 @@ def nk(s):
     return re.sub(r"\s+", " ", s)
 
 
-def ck(s):
-    """Commodity key: lower case, letters and digits, single spaces; the gazetteer's surface_norm."""
+def ck(s, fold=False):
+    """Commodity key: lower case, letters and digits, single spaces; the gazetteer's surface_norm. With fold,
+    accents are dropped first (bêche-de-mer -> beche de mer) instead of splitting the word."""
     s = (s or "").lower().replace("&", " and ")
+    if fold:
+        s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     s = re.sub(r"[‐-―-]", " ", s)
     s = re.sub(r"[^a-z0-9 ]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
@@ -143,6 +156,34 @@ def main():
                 [cid, c.get("skos_prefLabel", ""), c.get("attestation_basis") or "customs_enumerated",
                  o.get("group_id", ""), o.get("group_label", ""), o.get("sector_id", ""), o.get("sector_label", ""),
                  wd, "Commodity"])
+    # substance groups: the vocabulary's broader_id when it is a htc:sub_… group (labels from the extended scheme)
+    sub_label = {}
+    ext = json.load(open(GROUND / "commodities_skos_extended.jsonld", encoding="utf-8"))
+    for n in ext["@graph"] if isinstance(ext, dict) else ext:
+        i = n.get("@id", "")
+        if i.startswith("htc:sub/"):
+            lab = n.get("skos:prefLabel")
+            sub_label["htc:" + i.split("/")[1]] = lab.get("@value") if isinstance(lab, dict) else (lab or "")
+    sub_of, sub_members = {}, defaultdict(set)
+    for cid, c in concepts.items():
+        b = (c.get("ontology") or {}).get("broader_id") or ""
+        if b.startswith("htc:sub_"):
+            sub_of[cid] = b
+            sub_members[b].add(cid)
+            W.write("rel_form_of", [":START_ID", ":END_ID", ":TYPE"], [cid, b, "FORM_OF"])
+    sub_name = {}  # usable substance groups: normalised name -> id
+    for sid_, members in sorted(sub_members.items()):
+        full = sub_label.get(sid_, sid_)
+        name = re.sub(r"\s*\((substance )?group\)$", "", full)
+        tight = full.endswith("(substance group)") and ck(name) not in BROAD_SUBSTANCES
+        if tight:
+            sub_name.setdefault(ck(name), sid_)
+        m = re.search(r"_wd_(q\d+)$", sid_)
+        W.write("substance", ["id:ID", "label", "qid", "members:int", "claims_may_link:boolean", ":LABEL"],
+                [sid_, name, m.group(1).upper() if m else "", len(members), str(tight).lower(), "Substance"])
+    usable_sub = set(sub_name.values())
+    sub_name_flat = {k.replace(" ", ""): v for k, v in sub_name.items()}  # "cotton seed oil" = "cottonseed oil"
+
     rel_seen = set()
     for cid, c in concepts.items():
         for t in c.get("same_commodity_as") or []:
@@ -293,34 +334,52 @@ def main():
                 return q, lab, pt, how
         return None
 
-    gzf = {}
+    gzf, plant_form = {}, set()
     for r in read_tsv(GROUND / "commodity_gazetteer.tsv"):
         if r["ambiguous_alone"].strip().lower() in ("true", "1", "yes"):
             continue
         gzf.setdefault(r["surface_norm"], set()).add(r["concept_id"])
+        if r["form_type"] == "source_plant":
+            plant_form.add((r["surface_norm"], r["concept_id"]))
     gz_sing = {}
     for k, v in gzf.items():
         gz_sing.setdefault(singular(k), set()).update(v)
+    plant_sing = {(singular(f), c) for f, c in plant_form}
 
     def commodity_of(printed):
-        k = ck(printed)
-        if k in gzf and len(gzf[k]) == 1:
-            return next(iter(gzf[k])), "gazetteer_form"
-        s = singular(k)
-        if s in gz_sing and len(gz_sing[s]) == 1:
-            return next(iter(gz_sing[s])), "gazetteer_form_singular"
-        return None, ""
+        """(concept, None, basis) or (None, substance, basis) or (None, None, "")."""
+        keys = []
+        for k in (ck(printed), ck(printed, fold=True)):
+            if k and k not in keys:
+                keys.append(k)
+        for k in keys:
+            if k in gzf and len(gzf[k]) == 1:
+                c = next(iter(gzf[k]))
+                return c, None, "gazetteer_source_plant" if (k, c) in plant_form else "gazetteer_form"
+            s = singular(k)
+            if s in gz_sing and len(gz_sing[s]) == 1:
+                c = next(iter(gz_sing[s]))
+                return c, None, "gazetteer_source_plant" if (s, c) in plant_sing else "gazetteer_form_singular"
+        for k in keys:
+            for cands, how in ((gzf.get(k), "gazetteer_forms_one_substance"),
+                               (gz_sing.get(singular(k)), "gazetteer_forms_one_substance")):
+                subs = {sub_of.get(c) for c in cands or ()}
+                if cands and len(subs) == 1 and next(iter(subs)) in usable_sub:
+                    return None, next(iter(subs)), how
+            for n in (k, singular(k)):
+                if n in sub_name:
+                    return None, sub_name[n], "substance_name"
+                if n.replace(" ", "") in sub_name_flat:
+                    return None, sub_name_flat[n.replace(" ", "")], "substance_name"
+        return None, None, ""
 
-    vols = {}
-    for r in read_tsv(rev / "2026-12-10" / "source_candidates_production.tsv"):
-        m = re.search(r"\d{4}", r["year"] or "")
-        vols[r["identifier_or_url"].strip()] = (r["title"], int(m.group()) if m else None)
+    # the year each volume was printed, with its basis (never guessed from the identifier: Cornell and DLI ids
+    # contain digits that look like years)
+    vols = {r["volume_id"]: (r["title"], int(r["year_printed"]) if r["year_printed"] else None, r["year_basis"])
+            for r in read_tsv(ROOT / "layer2_llm" / "text" / "text_volumes.tsv")}
 
     def vol_year(v):
-        if v in vols and vols[v][1]:
-            return vols[v][1]
-        m = re.search(r"(18[2-9]\d|19[0-4]\d)", v)
-        return int(m.group()) if m else None
+        return vols[v][1] if v in vols else None
 
     claim_files = sorted(f for pat in CLAIM_RUNS for f in glob.glob(str(text / pat / "claims.jsonl")))
     section_files = [text / "sections_full_v8.jsonl"] + sorted(Path(p) for p in glob.glob(str(text / "increments/*/sections.jsonl")))
@@ -370,8 +429,10 @@ def main():
         cid = f"claim:{c['_run']}:{c['section_id']}:{c.get('i', i)}"
         vol = c["volume_id"]
         y = vol_year(vol)
-        sid = source(f"src:vol:{vol}", vols.get(vol, (vol, None))[0] or vol, y, "text_volume")
-        concept, basis = commodity_of(k.get("commodity_as_printed"))
+        sid = source(f"src:vol:{vol}", (vols.get(vol) or (vol,))[0] or vol, y, "text_volume")
+        if y is None:
+            stats["claim_volume_undated"] += 1
+        concept, substance, basis = commodity_of(k.get("commodity_as_printed"))
         unplaced = []
         for p in k.get("places") or []:
             name = (p.get("read_as"), p.get("as_printed"))
@@ -399,8 +460,11 @@ def main():
                  c.get("review_status", ""), " | ".join(unplaced), "Claim"])
         W.write("rel_in", [":START_ID", ":END_ID", ":TYPE"], [cid, sid, "IN"])
         if concept:
-            stats["commodity_linked"] += 1
+            stats["commodity_linked_" + basis] += 1
             W.write("rel_of", [":START_ID", ":END_ID", ":TYPE"], [cid, concept, "OF"])
+        elif substance:
+            stats["commodity_substance_" + basis] += 1
+            W.write("rel_of_substance", [":START_ID", ":END_ID", ":TYPE"], [cid, substance, "OF_SUBSTANCE"])
         else:
             stats["commodity_unlinked"] += 1
             unlinked[ck(k.get("commodity_as_printed"))] += 1
@@ -421,7 +485,7 @@ def main():
     W.close()
     # printed commodity names no claim could link: candidates for curated_gazetteer_forms.tsv (not loaded)
     with open(out / "claim_commodities_unlinked.tsv", "w", encoding="utf-8") as fh:
-        fh.write("# Printed commodity names of text claims that reach no concept (not ambiguous_alone gazetteer forms).\n"
+        fh.write("# Printed commodity names of text claims that reach no concept or substance group.\n"
                  "# Review candidates for human_trade/layer1_human/grounding/curated_gazetteer_forms.tsv.\n"
                  "commodity_norm\tclaims\n")
         for k, n in unlinked.most_common():

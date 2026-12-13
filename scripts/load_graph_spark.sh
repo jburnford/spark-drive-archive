@@ -26,7 +26,7 @@ ssh spark bash -s <<EOF
 set -euo pipefail
 cd $BASE/import
 docker rm -f $NAME >/dev/null 2>&1 || true
-nodes=\$(for f in commodity industry place port source flow listing claim; do printf -- ' --nodes=/import/%s.csv' \$f; done)
+nodes=\$(for f in commodity substance industry place port source flow listing claim; do printf -- ' --nodes=/import/%s.csv' \$f; done)
 rels=\$(for f in rel_*.csv; do printf -- ' --relationships=/import/%s' \$f; done)
 docker run --rm --user \$(id -u):\$(id -g) -v $BASE/data:/data -v $BASE/import:/import -v $BASE/logs:/logs $IMAGE \
   neo4j-admin database import full neo4j --overwrite-destination=true --multiline-fields=true \
@@ -49,6 +49,7 @@ CREATE CONSTRAINT commodity_id IF NOT EXISTS FOR (n:Commodity) REQUIRE n.id IS U
 CREATE CONSTRAINT place_id IF NOT EXISTS FOR (n:Place) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT port_id IF NOT EXISTS FOR (n:Port) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT industry_id IF NOT EXISTS FOR (n:Industry) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT substance_id IF NOT EXISTS FOR (n:Substance) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT source_id IF NOT EXISTS FOR (n:Source) REQUIRE n.id IS UNIQUE;
 CREATE INDEX flow_year IF NOT EXISTS FOR (n:Flow) ON (n.year);
 CREATE INDEX listing_edition IF NOT EXISTS FOR (n:Listing) ON (n.edition);

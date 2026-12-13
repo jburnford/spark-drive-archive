@@ -2,16 +2,16 @@
 
 250,293 page mentions of 80,250 goods wordings, from 12 collections. A page mention is one page naming one wording; it is not a quantity.
 
-- Mapped to a concept: 101,141 (40%), reaching 962 concepts.
+- Mapped to a concept: 101,207 (40%), reaching 964 concepts.
 - Set aside as not a commodity: 10,705; needing a new concept: 2,744.
-- Unmatched: 135,703 (54%). Wordings on at least 5 pages are in `archive_review_queue.tsv`.
+- Unmatched: 135,637 (54%). Wordings on at least 5 pages are in `archive_review_queue.tsv`.
 - Undated pages: 43,337 (17%) of page mentions carry no year.
 - Not literally on the page: 69,135 (28%) of page mentions are wordings the model normalised; they cannot be checked against the text by search.
 
 | How mapped | Page mentions |
 |---|---|
 | curated | 46,735 |
-| gazetteer_form | 41,034 |
+| gazetteer_form | 41,100 |
 | timber_term | 6,162 |
 | timber_species_and_form | 4,200 |
 | qualified_timber_term | 2,105 |
@@ -24,7 +24,7 @@
 | 2022_glasgow_scottish_business_archives | University of Glasgow, Scottish Business Archives | 51,793 | 55% |
 | 2019_kew_garden_archive | Royal Botanic Gardens, Kew | 9,969 | 34% |
 | 2019_lma_churchill_sims | London Metropolitan Archives | 5,678 | 44% |
-| 2026_price_archive_p666 | Price Brothers Archive (Fonds P-666) | 5,516 | 49% |
+| 2026_price_archive_p666 | Price Brothers Archive (Fonds P-666) | 5,516 | 50% |
 | 2019_reading_peak_frean | University of Reading Special Collections | 2,690 | 26% |
 | 2019_merseyside_maritime_museum | Merseyside Maritime Museum Archive | 1,977 | 68% |
 | 2012_09_21_canon_114_0921 | Royal Botanic Gardens, Kew (attribution not confirmed) | 1,470 | 35% |

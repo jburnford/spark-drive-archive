@@ -2,6 +2,10 @@ industry_id	industry_label	commodity_id	commodity_label	via_relation	linked_comm
 oe:ind_brewing_distilling	Brewing, Malting & Distilling	htc:0013	Barley and Rye	includes_kind	htc:0007	Barley	primary_feedstock
 oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0206	Cutch and Gambier	includes_kind	htc:0275	Cutch	dye_or_colorant
 oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0308	Wool Cotton	same_commodity	htc:0141	Cotton Raw	primary_feedstock
+oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0634	Madder and Madder Root	includes_kind	htc:0302	Madder	dye_or_colorant
+oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:1458	Madder Madder Root Garancine and Munjeet	includes_kind	htc:0302	Madder	dye_or_colorant
+oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:1458	Madder Madder Root Garancine and Munjeet	includes_kind	htc:0524	Madder Garancine	dye_or_colorant
+oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:1458	Madder Madder Root Garancine and Munjeet	includes_kind	htc:0986	Madder Munjeet	dye_or_colorant
 oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:1726	Manganese	same_commodity	htc:0299	Manganese Ore	bleaching_agent
 oe:ind_candle_manufacture	Candle Manufacture	htc:0030	Tallow and Stearine	includes_kind	htc:0022	Tallow	primary_feedstock
 oe:ind_candle_manufacture	Candle Manufacture	htc:0030	Tallow and Stearine	includes_kind	htc:0910	Stearine	primary_feedstock
@@ -24,3 +28,5 @@ oe:ind_soap_manufacture	Soap Manufacture	htc:0965	Oil Coco-nut	same_commodity	ht
 oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:0142	India Rubber	same_commodity	htc:0015	Caoutchouc	primary_feedstock
 oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:0569	Seed Oil of All Kinds	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
 oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:0790	Seed Oil	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
+oe:ind_woollen_silk_dyeing	Woollen, Silk & Worsted Dyeing	htc:0634	Madder and Madder Root	includes_kind	htc:0302	Madder	dye_or_colorant
+oe:ind_woollen_silk_dyeing	Woollen, Silk & Worsted Dyeing	htc:1458	Madder Madder Root Garancine and Munjeet	includes_kind	htc:0302	Madder	dye_or_colorant
