@@ -1,6 +1,6 @@
 {
-  "vocabulary": "Open Empire historical trade commodities",
-  "vocabulary_version": "7.1",
+  "vocabulary": "Global Ghost Acres historical trade commodities",
+  "vocabulary_version": "7.2",
   "namespace": "https://jimclifford.ca/spark-drive-archive/id/",
   "ontology_namespace": "https://jimclifford.ca/spark-drive-archive/ontology/",
   "wikidata_snapshot": "2026-11-09",
@@ -60,7 +60,7 @@
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
-    "sha256": "4edc9206ed4baa41940af6334af36d1c018f3d9b5532ef1441296cc8c210aa3c",
+    "sha256": "9ba03669fac5fd9cf6771ba5edcf73d528e91cdaeaf1ebda5e72a6c7f56fb556",
     "count": 3874,
     "crosswalk": "docs/identifier-crosswalk.tsv"
   },
@@ -91,7 +91,7 @@
       "bytes": 4009682
     },
     "human_trade/layer1_human/grounding/commodities_mappings.sssom.tsv": {
-      "sha256": "807bf829543d51b7521b852726c2cf3059176957fdbea6b93fcfb7d5e3fbb6f0",
+      "sha256": "cf11fef79a4f99f517f18c3573d5f0afa3f66796ae0d9171a2533fb61ef55f8e",
       "bytes": 604311
     },
     "human_trade/layer1_human/grounding/commodities_review_queue.tsv": {
@@ -99,20 +99,20 @@
       "bytes": 83529
     },
     "human_trade/layer1_human/grounding/commodities_skos.jsonld": {
-      "sha256": "e69d30b68505f217332c27946ce291d876fa0ea85f5c7633eca12198c1155d51",
-      "bytes": 4273892
+      "sha256": "768c5f863de771def1e441a20f658baa3918a50dffaf359953d4ba78bc9f2ac1",
+      "bytes": 4273906
     },
     "human_trade/layer1_human/grounding/commodities_skos.ttl": {
-      "sha256": "5353f8ac02905d5c2262b60c234c9fadf259a2eacc7d59a951c3e0d0d36d2ceb",
-      "bytes": 3582924
+      "sha256": "fb0b765970805c972c4ef360498962eff8246e95db1894b8260ce946953fa417",
+      "bytes": 3582938
     },
     "human_trade/layer1_human/grounding/commodities_skos_extended.jsonld": {
-      "sha256": "9db055e90705f6a9f0efb9798eb88f2664509a8fa0aba9e2b9cc5d2067ed2623",
-      "bytes": 5421206
+      "sha256": "2afd3822d43c94da201a9af50bb3def6aa2ac3df6ed74ca0e487954d32159c67",
+      "bytes": 5421220
     },
     "human_trade/layer1_human/grounding/commodities_skos_extended.ttl": {
-      "sha256": "054bc9bdfd9b27b2a0ef8c1bb52f44f467b0c6caa8525156042db47c20b9539f",
-      "bytes": 4461807
+      "sha256": "b6869be307e3746938717da011c9c2721fe122dedb9ab9f633c8a9128fe941db",
+      "bytes": 4461821
     },
     "human_trade/layer1_human/grounding/commodity_gazetteer.jsonl": {
       "sha256": "d6bcbed1473d73b2f5b513441e967974fbd72216ae49848b76043b299f225ccd",
@@ -179,12 +179,12 @@
       "bytes": 197569
     },
     "human_trade/layer1_human/grounding/end_use_network_skos.jsonld": {
-      "sha256": "f1ec87cc78afa41326e5df6fb8ef9906bb5a04ad25f94c05e216370e23823ecc",
-      "bytes": 949377
+      "sha256": "df84736a7e4a9a7cf22fe886dd07465c71c6fae841ca2ac6d1bd96c732218f6e",
+      "bytes": 949391
     },
     "human_trade/layer1_human/grounding/end_use_network_skos.ttl": {
-      "sha256": "36c149e28cbc3d9c768bcaa696077e257b217e46bbd9aae9352db005326318c4",
-      "bytes": 745425
+      "sha256": "ef65b0f630e685c5cf475687661d092452765dd28e271de2aa8920f89d8f31fd",
+      "bytes": 745439
     },
     "human_trade/layer1_human/grounding/htc_id_registry.tsv": {
       "sha256": "d2f8a731d761b21b59a61ec608231f0fa01136a2598c9a204d071e341f7f9efd",
@@ -199,8 +199,8 @@
       "bytes": 345036
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "1cd2aa456b6262ed4f1237cf6b689b2f2d409dc00743ea37fe5db13940432920",
-      "bytes": 4379536
+      "sha256": "c6ad9629a11d80fe20d0cc73eaa0f32b1ef5f501a5f87ed304235c7e73fccfa3",
+      "bytes": 4379557
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
       "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
@@ -243,16 +243,20 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "1cd2aa456b6262ed4f1237cf6b689b2f2d409dc00743ea37fe5db13940432920",
-      "bytes": 4379536
+      "sha256": "c6ad9629a11d80fe20d0cc73eaa0f32b1ef5f501a5f87ed304235c7e73fccfa3",
+      "bytes": 4379557
+    },
+    "docs/data/global-ghost-acres.ttl.gz": {
+      "sha256": "fe91770e71b6e1e735024af89ba909b0a4a28947cbcf0f4e643d3bbf867be99d",
+      "bytes": 512060
     },
     "docs/data/open-empire.ttl.gz": {
-      "sha256": "5a2459ae812557a743f9348a87532f4ee35bc8053280d7f61f87ebc2c4018bb1",
-      "bytes": 512061
+      "sha256": "fe91770e71b6e1e735024af89ba909b0a4a28947cbcf0f4e643d3bbf867be99d",
+      "bytes": 512060
     },
     "docs/void.ttl": {
-      "sha256": "ee13521878746e195189d9d7e767a84655a6121647d9a0d4c9ab772c294c64ad",
-      "bytes": 559
+      "sha256": "3ee7a235ecf7e97ad0e50622b6092bf074782faa20a7ffdd7546fdc4d193f8c5",
+      "bytes": 573
     },
     "docs/.nojekyll": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -423,7 +427,7 @@
       "bytes": 8544843
     },
     "layer2_llm/ttj/README.md": {
-      "sha256": "84cc9be1521bb8ded9b4ee03151373dd4d93670aba0fab13c2f28dc17279431d",
+      "sha256": "f84154c2ee0ef5018bf1c5d2136529a5f65479bda5863f3676343346d9db26b3",
       "bytes": 3200
     },
     "layer2_llm/ttj/TTJ_INGEST_REPORT.md": {
@@ -595,16 +599,16 @@
       "bytes": 203884
     },
     "layer2_llm/ta/wikidata_item_drafts.md": {
-      "sha256": "f7322cb1c74bef9d7102151057c2497221d67cf13da578cd4edf0e42b45512e5",
-      "bytes": 9085
+      "sha256": "9d591546940638328957a77c79f93abc2a5d19ae2429ed393051bed537031ac6",
+      "bytes": 9092
     },
     "ports/PORT_GAZETTEER_REPORT.md": {
       "sha256": "923adf530d7d5575de69946b2c8159f5c670624f4ce7a47b7eaeed3796ac143a",
       "bytes": 2590
     },
     "ports/README.md": {
-      "sha256": "b3d88d65d9115bde3bc03df48c97e6b7cae8cac6caca21e2aabc5fa04ea2a6ee",
-      "bytes": 28445
+      "sha256": "68341533abcb0aa1574e7b5e79ef87c88b5a8ca6cda1485838e7cb6e3c1b15ef",
+      "bytes": 28452
     },
     "ports/britannica_port_articles.tsv": {
       "sha256": "742296df852e0ec4a2b5db1b2e53d650c33abc6d5c69c9d240c3351880a1a538",
@@ -671,8 +675,8 @@
       "bytes": 849518
     },
     "ports/port_gazetteer_linked_places.json": {
-      "sha256": "40752d024fdf546bae9c71d1f9b3bd85859a678c3af02a15875064c717255d08",
-      "bytes": 4653759
+      "sha256": "20ba1361048dba7f3369f131e091b9e8207d9b273c968862b6f2ea89af99684b",
+      "bytes": 4654403
     },
     "ports/port_name_variants.tsv": {
       "sha256": "78cff0de2a45f0269a1b2fbd805f083d5dc289c74bb5596514f74a97f9eee699",
