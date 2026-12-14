@@ -93,7 +93,8 @@ def main():
     with gzip.open(CUST4, "rt", encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             # the abstract for all countries is row_kind abstract_total, so it is left out here
-            if r["year"] != YEAR or r["row_kind"] != "entry" or not r["concept_id"]:
+            if r["year"] != YEAR or r["row_kind"] != "entry" or not r["concept_id"] \
+                    or "value_withheld" in r["qa_flags"] or "year_withheld" in r["qa_flags"]:  # cust4_values_withheld.tsv
                 continue
             ok = norm_key(r["origin_as_printed"])
             # a line filed under its class's catch-all ('Animals, living: Oxen' -> 'Animals Unenumerated') stands

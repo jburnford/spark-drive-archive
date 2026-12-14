@@ -431,6 +431,7 @@ The last column tests this layer's figure against the ledger's own sums on that 
 - `value_london_plus_outports_ne_england`: 254
 - `value_lsd_out_of_range`: 1
 - `value_not_lsd`: 538
+- `value_withheld`: 4,463
 
 ## Review queue
 
