@@ -95925,11 +95925,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_53_Dyeing_Tanning_Colouring",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1649 Annatto Roll and Flag): The CUST 4 ledgers print one heading 'Annatto, Roll and Flag' 1842-1860 (CUST 4/37 to 4/55) and separate 'Annatto, Flag' and 'Annatto, Roll' headings 1862-1870 (CUST 4/57, 4/60); the joint heading names both, so flag figures are within its total. The sum has not been tested.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:16/1649/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -95974,11 +95985,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_53_Dyeing_Tanning_Colouring",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1649 Annatto Roll and Flag): The CUST 4 ledgers print one heading 'Annatto, Roll and Flag' 1842-1860 (CUST 4/37 to 4/55) and separate 'Annatto, Flag' and 'Annatto, Roll' headings 1862-1870 (CUST 4/57, 4/60); the joint heading names both, so roll figures are within its total. The sum has not been tested.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:16/1649/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -104092,6 +104114,19 @@
           "@id": "oe:series_kew_cust_4/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:16/1698/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:14/1492/#concept"
+        },
+        {
+          "@id": "htc:14/1493/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q425902"
@@ -106669,6 +106704,10 @@
         {
           "@value": "Curated classification (group=grp_natural_dyestuffs): Named dye or pigment (annotto, orchella, weld, rock moss = orchil lichen per Mortimer 1823 s.v. ROCK MOSS 'See ORCHILLA', vermilion, zaffre, verdigris, lampblack) left in the residual bin. Layer-1 observations: 6 rows, 1800–1834. Series: KEW_CUST 5 ×4; KEW_CUST 4 ×2. Units: CWTS (Hundredweights) ×4; Hundredweights.Quarters.Pounds ×2. Top routes: Canada → England ×2; World → United Kingdom ×1; Portugal and Madeira → United Kingdom ×1; Ireland → United Kingdom ×1.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:1649 Annatto Roll and Flag): The ledgers print 'Annotto' 1809-1840, split only into two duty classes (flag / not flag from 1823, roll / not roll in the 1830s), then 'Annotto, roll and flag' from 1842 (CUST 4/37). Both headings cover all annatto imported; one series.",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -106690,6 +106729,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:16/1649/#concept"
         }
       ],
       "oe:sourceTaxon/#resource": [

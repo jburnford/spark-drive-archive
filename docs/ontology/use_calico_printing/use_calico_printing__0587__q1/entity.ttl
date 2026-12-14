@@ -1,0 +1,12 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<ontology/use_calico_printing/use_calico_printing__0587__q1/#resource> dcterms:bibliographicCitation "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. I (London: Longmans, Green, 1890), s.v. ANILINE SALT, scan p. 182" ;
+    dcterms:source <https://archive.org/details/b21713595_0001/page/n182/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Aniline used in Calico Cloth & Calico Printing: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. I (London: Longmans, Green, 1890), s.v. ANILINE SALT, scan p. 182"@en ;
+    <ontology/quoteText/#resource> "It is prepared in large quantities for the use of calico printers, who employ it in the production of aniline black."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .

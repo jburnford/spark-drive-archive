@@ -2,13 +2,13 @@
 
 Generated 2026-12-07 by `scripts/build_end_use_network.py` across **6,648 full-text pages** from 6 19th-century commercial & manufacturing books (Ure 1840, Simmonds 1854 & 1892, McCulloch 1880, Mortimer 1823, Watt 1908). Every quote is verbatim from the cited book; links were mined by keyword co-occurrence and then hand-reviewed (see `curated_end_use_link_decisions.tsv`) — co-occurrence alone is not proof of use.
 
-**Totals:** **18** industries · **320** commodity→industry links · **198** distinct commodities (`150` Layer-1 customs + `48` Document-Attested) · **2,326** keyword-matched sentences (mentions; the links file shows up to 3 verbatim quotes per link).
+**Totals:** **18** industries · **321** commodity→industry links · **199** distinct commodities (`151` Layer-1 customs + `48` Document-Attested) · **2,328** keyword-matched sentences (mentions; the links file shows up to 3 verbatim quotes per link).
 
 ## Overview Table
 | Industry | Sector | Inputs | Layer-1 | Doc-Attested | Sentences | Top Multi-Book Inputs |
 |---|---|---:|---:|---:|---:|---|
 | **Soap Manufacture** (`oe:ind_soap_manufacture`) | Oils, Soap & Lighting | **23** | 20 | 3 | 184 | Pearl and Pot Ashes, Olive Oil, Palm Oil, Tallow, Alkali, Rosin |
-| **Calico Cloth & Calico Printing** (`oe:ind_calico_printing`) | Textiles & Dyeing | **48** | 38 | 10 | 420 | Madder, Pearl and Pot Ashes, Cotton Raw, Alum Roach, Bleaching Materials, Sugar of Lead |
+| **Calico Cloth & Calico Printing** (`oe:ind_calico_printing`) | Textiles & Dyeing | **49** | 39 | 10 | 422 | Madder, Pearl and Pot Ashes, Cotton Raw, Alum Roach, Bleaching Materials, Sugar of Lead |
 | **Woollen, Silk & Worsted Dyeing** (`oe:ind_woollen_silk_dyeing`) | Textiles & Dyeing | **23** | 22 | 1 | 140 | Wool, Indigo, Alum Roach, Cochineal, Orchal, Silk Raw |
 | **Chocolate & Confectionery** (`oe:ind_chocolate_confectionery`) | Food, Drink & Groceries | **15** | 12 | 3 | 51 | Vanilla, Cocoa, Sugar, Cassia Buds, Aniseed, Fresh Milk |
 | **Leather Tanning, Tawing & Currying** (`oe:ind_leather_tanning`) | Hides, Leather & Animal Trades | **19** | 18 | 1 | 110 | Shumach, Cutch, Valonia, Galls, Divi Divi, Alum Roach |

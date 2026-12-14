@@ -1225,6 +1225,8 @@ def iter_all_corpus_pages():
 
 
 LINK_DECISIONS_PATH = GROUND / "curated_end_use_link_decisions.tsv"
+ADDED_LINKS_PATH = GROUND / "curated_end_use_added_links.tsv"
+TEXT_OCR_ROOT = Path(os.environ.get("OE_TEXT_OCR_ROOT", "/mnt/data/jic823/trade_sources/_ocr_chandra2"))
 
 
 def _alnum(t: str) -> str:
@@ -1366,6 +1368,60 @@ def apply_curated_link_decisions(links):
     if stale:
         print(f"NOTE: {len(stale)} curated link decisions matched no mined link: {stale[:10]}", flush=True)
     return out
+
+
+def apply_curated_added_links(links):
+    """Add links read by hand in books outside the six mined ones (curated_end_use_added_links.tsv). Each row
+    carries a verbatim quote, its page and the year the book was printed. When the book's OCR is on this machine
+    the quote is checked against it, and a quote that is not found stops the build."""
+    if not ADDED_LINKS_PATH.exists():
+        return links
+    concepts = {}
+    for fn in ("commodities_concepts.jsonl", "document_attested_concepts.jsonl", "ledger_attested_concepts.jsonl"):
+        for line in open(GROUND / fn, encoding="utf-8"):
+            if line.strip():
+                c = json.loads(line)
+                concepts[c["concept_id"]] = c
+    index = {(l["industry_id"], l["commodity_id"]): l for l in links}
+    n_checked = 0
+    with open(ADDED_LINKS_PATH, encoding="utf-8") as fh:
+        for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"):
+            for k in ("industry_id", "commodity_id", "production_role", "work", "citation", "uri", "year_printed", "quote", "rationale"):
+                if not (r.get(k) or "").strip():
+                    raise ValueError(f"curated_end_use_added_links.tsv: missing {k} in {r}")
+            if r["industry_id"] not in INDUSTRIES:
+                raise ValueError(f"curated_end_use_added_links.tsv: unknown industry {r['industry_id']}")
+            if r["production_role"] not in ROLE_LABELS:
+                raise ValueError(f"curated_end_use_added_links.tsv: unknown role {r['production_role']}")
+            c = concepts.get(r["commodity_id"])
+            if not c:
+                raise ValueError(f"curated_end_use_added_links.tsv: concept {r['commodity_id']} not found")
+            m = re.search(r"archive\.org/details/([^/]+)/", r["uri"])
+            ocr = TEXT_OCR_ROOT / m.group(1) / m.group(1) / f"{m.group(1)}.md" if m else None
+            if ocr and ocr.exists():
+                if _alnum(r["quote"]) not in _alnum(ocr.read_text(encoding="utf-8", errors="ignore")):
+                    raise ValueError(f"curated_end_use_added_links.tsv: quote not found in {ocr}: {r['quote'][:80]}")
+                n_checked += 1
+            q = {"work": r["work"], "citation": r["citation"], "uri": r["uri"], "quote": r["quote"], "mode": "direct_sentence"}
+            key = (r["industry_id"], r["commodity_id"])
+            l = index.get(key)
+            if l is None:
+                a = c.get("wikidata_anchor") or {}
+                l = {"industry_id": r["industry_id"], "industry_label": INDUSTRIES[r["industry_id"]]["label"],
+                     "industry_sector": INDUSTRIES[r["industry_id"]]["sector"], "commodity_id": c["concept_id"],
+                     "commodity_label": c["skos_prefLabel"], "attestation_basis": c.get("attestation_basis", "customs_enumerated"),
+                     "layer1_rows": c.get("total_rows", 0), "commodity_group": c["ontology"]["group_label"],
+                     "production_role": r["production_role"], "production_role_label": ROLE_LABELS[r["production_role"]],
+                     "wikidata_qid": a.get("qid", ""), "book_count": 0, "books": [], "mention_count": 0,
+                     "evidence_quotes": [], "curation": {"action": "add", "rationale": r["rationale"]}}
+                index[key] = l
+                links.append(l)
+            if r["quote"] not in {x["quote"] for x in l["evidence_quotes"]}:
+                l["evidence_quotes"].append(q)
+                l["mention_count"] += 1
+            l["books"] = sorted(set(l["books"]) | {r["work"]}); l["book_count"] = len(l["books"])
+    print(f"Added links: quotes checked against OCR for {n_checked} rows.", flush=True)
+    return links
 
 
 EVIDENCE_TERMS = [
@@ -1524,6 +1580,7 @@ def main():
         })
 
     links = apply_curated_link_decisions(links)
+    links = apply_curated_added_links(links)
     links = cite_gutenberg_quotes_by_entry(links)
     for l in links:
         d = (l.get("curation") or {}).get("action")

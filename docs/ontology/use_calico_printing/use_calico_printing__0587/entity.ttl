@@ -1,0 +1,14 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<ontology/use_calico_printing/use_calico_printing__0587/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Aniline used in Calico Cloth & Calico Printing"@en ;
+    skos:editorialNote "Review decision (add): The six mined books give no calico-printing quote for aniline: the mined link matched 'mauve' as a colour word and was dropped. Two dated books outside them name aniline as a calico printers' material, read 13 Dec 2026; CUST 4 prints an 'Aniline' heading by 1899."@en ;
+    <ontology/assertsCommodity/#resource> <id/05/0587/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_calico_printing/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_calico_printing/use_calico_printing__0587__q1/#resource>, <ontology/use_calico_printing/use_calico_printing__0587__q2/#resource> ;
+    <ontology/productionRole/#resource> "dye_or_colorant" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
