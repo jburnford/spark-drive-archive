@@ -4,10 +4,6 @@ fruit	htc:0445	Almonds	remainder	The words after the class name the commodity it
 fruit	htc:0385	Lemons and Oranges	remainder	The words after the class name the commodity itself (Fruit, Oranges and Lemons), so the line goes to 'Lemons and Oranges' rather than to the class concept 'Fruit'.
 fruit	htc:0058	Apples Raw	remainder	The words after the class name the commodity itself (Fruit, Apples, Raw), so the line goes to 'Apples Raw' rather than to the class concept 'Fruit'.
 drugs	htc:0285	Opium	remainder	The words after the class name the commodity itself (Drugs, Opium), so the line goes to 'Opium' rather than to the class concept 'Drugs Unenumerated'.
-animals	htc:0345	Sheep and Lambs	remainder	The words after the class name the commodity itself (Animals, Sheep and Lambs), so the line goes to 'Sheep and Lambs' rather than to the class concept 'Animals Unenumerated'.
-animals	htc:0201	Oxen and Bulls	remainder	The words after the class name the commodity itself (Animals, Oxen and Bulls), so the line goes to 'Oxen and Bulls' rather than to the class concept 'Animals Unenumerated'.
-animals	htc:0069	Cows	remainder	The words after the class name the commodity itself (Animals, Cows), so the line goes to 'Cows' rather than to the class concept 'Animals Unenumerated'.
-animals	htc:0037	Swine	remainder	The words after the class name the commodity itself (Animals, Swine), so the line goes to 'Swine' rather than to the class concept 'Animals Unenumerated'.
 fruit	htc:0659	Oranges	remainder	The words after the class name the commodity itself (Fruit, Oranges), so the line goes to 'Oranges' rather than to the class concept 'Fruit'.
 animals	htc:0552	Calves	remainder	The words after the class name the commodity itself (Animals, Calves), so the line goes to 'Calves' rather than to the class concept 'Animals Unenumerated'.
 fish	htc:0826	Sardines Cured or Salted	remainder	The words after the class name the commodity itself (Fish, Cured or Salted—Sardines), so the line goes to 'Sardines Cured or Salted' rather than to the class concept 'Fish'.
@@ -28,12 +24,10 @@ wool	htc:2005	Goats	class	Goats' wool, not goats: the class concept Wool is righ
 spirits	htc:1191	Imitation Rum	remainder	The words after the class name the commodity itself (Spirits, Imitation Rum), so the line goes to 'Imitation Rum' rather than to the class concept 'Spirits'.
 fish	htc:0317	Salmon Fresh	remainder	The words after the class name the commodity itself (Fish, Fresh, Salmon), so the line goes to 'Salmon Fresh' rather than to the class concept 'Fish'.
 fruit	htc:1159	Cherries Raw	remainder	The words after the class name the commodity itself (Fruit, Cherries, Raw), so the line goes to 'Cherries Raw' rather than to the class concept 'Fruit'.
-wool	htc:0017	Sheep	class	Sheep's wool, not sheep: the class concept Wool is right. Example: Wool, Sheep.
 dye stuffs	htc:0062	Indigo	remainder	The words after the class name the commodity itself (Dye Stuffs, Indigo), so the line goes to 'Indigo' rather than to the class concept 'Dye Stuffs Unenumerated'.
 fruit	htc:0962	Nuts	remainder	The words after the class name the commodity itself (Fruit, Nuts), so the line goes to 'Nuts' rather than to the class concept 'Fruit'.
 oil	htc:0277	Animals Unenumerated	class	Animal oil, not animals. Example: Oil, Animal, unenumerated.
 skins furs and c	htc:2028	Bear	class	Bear skins, not bears. Example: Skins Furs &c, Bear.
-dye stuffs	htc:0118	Cochineal	remainder	The words after the class name the commodity itself (Dye Stuffs, Cochineal), so the line goes to 'Cochineal' rather than to the class concept 'Dye Stuffs Unenumerated'.
 oil	htc:0562	Rosin	class	Rosin oil, not rosin. Example: Oil, Rosin.
 dye stuffs	htc:0206	Cutch and Gambier	remainder	The words after the class name the commodity itself (Dye Stuffs, Cutch & Gambier), so the line goes to 'Cutch and Gambier' rather than to the class concept 'Dye Stuffs Unenumerated'.
 lace and articles thereof	htc:1856	Pillow Lace of Silk	remainder	The words after the class name the commodity itself (Lace and Articles thereof, Pillow Lace of Silk), so the line goes to 'Pillow Lace of Silk' rather than to the class concept 'Lace and Articles thereof'.
@@ -91,3 +85,19 @@ wood	htc:0133	Timber Walnut	remainder	The words after the class name the commodi
 wool	htc:0916	Woollen Yarn For Fancy Purposes	remainder	The words after the class name the commodity itself (Wool—Woollen Yarn, for fancy purposes), so the line goes to 'Woollen Yarn For Fancy Purposes' rather than to the class concept 'Wool'.
 wool	htc:0880	Woollen Yarn For Weaving	remainder	The words after the class name the commodity itself (Wool—Woollen Yarn, for Weaving), so the line goes to 'Woollen Yarn For Weaving' rather than to the class concept 'Wool'.
 wool	htc:1073	Woollen Yarn Unenumerated	remainder	The words after the class name the commodity itself (Wool—Woollen Yarn, Unenumerated), so the line goes to 'Woollen Yarn Unenumerated' rather than to the class concept 'Wool'.
+rags and other materials for making paper	htc:0664	Rags Woollen	remainder	The words after the class name the commodity itself (Rags & other Materials for making paper: Rags, Woollen; CUST 4/36, 1841), so the line goes to 'Rags Woollen' rather than to the class concept 'Rags'.
+oil	htc:0954	Linseed Seeds	class	Linseed oil, not linseed. Example: Oil, of Seed of Linseed.
+oil	htc:0980	Mace	class	Oil of mace, not mace. Example: Oil, of Mace (1817, CUST 4/12).
+fish	htc:1640	Herrings White	remainder	The words after the class name the commodity itself (Fish, Herrings, White; 1816-1822, CUST 4/11-17), so the line goes to 'Herrings White' rather than to the class concept 'Fish'.
+oil	htc:0207	Tar	class	Tar oil, not tar. Example: Oil, Tar.
+cotton manufactures	htc:1897	Piece Goods of India Muslin	remainder	The words after the class name the commodity itself (Cotton Manufactures, Piece Goods of India, Muslins; 1815-1827, e.g. CUST 4/22), so the line goes to 'Piece Goods of India Muslin' rather than to the class concept 'Cotton Manufactures'.
+wood and timber	htc:0126	Masts	remainder	The words after the class name the commodity itself (Wood & Timber, Masts; 1822-1831, CUST 4/17-26), so the line goes to 'Masts' rather than to the class concept.
+fish	htc:1545	Herrings Fresh and Cured	remainder	The words after the class name the commodity itself (Fish, fresh or cured, Herrings; 1844, CUST 4/39), so the line goes to 'Herrings Fresh and Cured' rather than to the class concept 'Fish'.
+fish	htc:1728	Salmon Fresh and Cured	remainder	The words after the class name the commodity itself (Fish, fresh or cured, Salmon; 1844, CUST 4/39), so the line goes to 'Salmon Fresh and Cured' rather than to the class concept 'Fish'.
+dye stuffs	htc:0302	Madder	remainder	The words after the class name the commodity itself (Dye Stuffs, Madder; 1892, CUST 4/87), so the line goes to 'Madder' rather than to the class concept 'Dye Stuffs Unenumerated'.
+skins and furs	htc:0017	Sheep	class	Sheep skins, not sheep: the class concept is right. Example: Skins & Furs, Sheep (1814, CUST 4/9).
+oils	htc:0980	Mace	class	Oil of mace, not mace. Example: Oils, of Mace (1814, CUST 4/9; 1863-1881).
+wood	htc:0333	Laths	remainder	The words after the class name the commodity itself (Wood, Laths; 1821, CUST 4/16), so the line goes to 'Laths' rather than to the class concept 'Wood Unenumerated'.
+animals	htc:0017	Sheep	remainder	The words after the class name the commodity itself (Animals, Sheep; 1842-1899 printings, newly reached with 1852-1897 volumes), so the line goes to 'Sheep' rather than to the class concept 'Animals Unenumerated'.
+oils	htc:0231	Seeds Rape	class	Rapeseed oil, not rape seed. Example: Oils, Seed, Rape seed (1863-1870, CUST 4/58-65).
+lace and articles thereof	htc:1215	Lace Machine or Imitation Lace	remainder	The words after the class name the commodity itself (Lace & Articles thereof, Machine or Imitation Lace; 1860-1881, CUST 4/55-76), so the line goes to 'Lace Machine or Imitation Lace' rather than to the class concept 'Lace and Articles thereof'.

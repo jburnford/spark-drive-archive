@@ -944,7 +944,7 @@ def mark_unheaded_pages(obs, flags_count):
         lines = {r["row_idx"]: r for r in unheaded}
         if not any(r["row_kind"] == "entry" for r in unheaded) or len(headed) > SUMMARY_HEADED_SHARE * len(lines):
             continue
-        if (len(lines) >= SUMMARY_MIN_LINES and not any(r["amount_as_printed"] for r in unheaded)
+        if (len(lines) >= SUMMARY_MIN_LINES and not any(r.get("amount_as_printed") for r in unheaded)
                 and len({norm_key(r["origin_as_printed"]) for r in lines.values()}) >= SUMMARY_DISTINCT_SHARE * len(lines)):
             if mark(unheaded, "country_total", "summary_of_countries_page"):
                 summary[pg[0]] += 1
