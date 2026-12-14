@@ -1,0 +1,367 @@
+# Volumes read by the text-mining first pass (Qwen claims), with the year each was printed. Read by scripts/build_graph.py.
+# year_basis: source_candidates (curated source list) | ia_metadata_date (Internet Archive item date) | id_names_list_year (Colonial Office List year) |
+#   title_page_imprint (imprint read from the OCR title page; evidence quotes it) | title_page_of_part_1 (same volume, first part) | issue_date (journal issue) |
+#   same_work_ia_date (another volume of the same work) | id_names_year (identifier only; no imprint found).
+# A Colonial Office List is dated by its list year (printed in that year). Do not guess years from identifiers: Cornell (cu31924…) and DLI ids contain digits that look like years.
+volume_id	title	year_printed	year_basis	evidence
+10225289bsb	Statistics of the colonies of the British empire	1839	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+10280866bsb	History of the British Colonies: in five volumes. 5	1835	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+10280875bsb	The British Colonial Library: In 12 volumes. 9	1837	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+10280883bsb	The British Colonial Library, comprising a popular and authentic description of all the Co	1837	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+1882_parts_X-XVI_commercial_nos_27-45_googlebooks_michigan	Reports from Her Majesty's Consuls, commercial nos. 27-45, 1882	1882	title_page_imprint	s of Parliament by Command of Her Majesty.* JULY, 1882. --- LONDON: PRINTED BY HARRISON AND SONS, PRINTERS IN ORDINARY TO HER MAJESTY. 1882. Dig
+BNADIGKOSTBARE0097	Een noodlijdende kolonie	1901	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+CAT31330751	The agricultural situation in Rumania, with special reference to cereal production (USDA)	1922	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+CAT85816474	Cattle ranges of the Southwest: a history of the exhaustion of the pasturage and suggestions for its restoration (USDA Farmers' Bulletin 72)	1898	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+CustomsDecennialReports18921901Vol1	Decennial reports 1892-1901, Vol. 1: Northern and Yangtze ports	1904	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+CustomsDecennialReports18921901Vol2	Decennial Reports 1892–1901, vol. 2: Southern ports (Imperial Maritime Customs, Statistical Series no. 6)	1906	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+IA41545824_0015	Die Forstwirtschaft im Schutzgebiet Togo	1911	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+TheHandbookOfSoapManufacture	The handbook of soap manufacture	1908	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+abacmanilahemp00edwarich	Abacá (Manila hemp) (Philippine Bureau of Agriculture Farmers' Bulletin)	1910	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+abe6791.0002.001.umich.edu	Commercial directory of the American republics, : comprising the manufacturers, merchants,	1897	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+aboutorchidschat00boyl	About orchids: a chat	1893	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+agriculturalbul01unkngoog	Agricultural Bulletin of the Straits and Federated Malay States (1902 volume)	1902	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+allaboutaloeand00ferggoog	All about aloe and ramie fibres: dye and tanning stuffs; drugs, &c.	1890	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+allaboutcoconut00ferggoog	All about the coconut palm (Cocos nucifera)	1898	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+allaboutcoffee00ukeruoft	All about coffee	1922	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+allaboutgoldgem00ferggoog	All about gold, gems, and pearls (also minerals generally) in Ceylon and southern India	1888	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+amanualcinchona00kinggoog	A manual of cinchona cultivation in India	1880	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+angloegyptiansud01gleiuoft	The Anglo-Egyptian Sudan: a compendium prepared by officers of the Sudan Government, vol. 1	1905	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+angoragoatpublis00cron	The Angora goat (South African Angora Goat Breeders' Association)	1898	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+animalfatsoilsth00andrich	Animal fats and oils, their practical production, purification and uses for a great variet	1898	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+animalvegetablef00wrigrich	Animal and vegetable fixed oils, fats, butters, and waxes: their preparation and propertie	1894	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+apracticaltreat00redwgoog	A practical treatise on mineral oils and their by-products, including a short history of the Scotch shale oil industry	1897	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+argentinerepubli00bure	Argentine Republic (Bureau of the American Republics handbook)	1903	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+avisittochilean00russgoog	A visit to Chile and the nitrate fields of Tarapacá	1890	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+avoyagetoarctic01lindgoog	A voyage to the Arctic in the whaler Aurora	1911	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+b20411285	The cinchona planter's manual	1881	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+b21365015	Report of Board appointed to inquire into the prevalence and prevention of lead poisoning at the Broken Hill silver-lead mines	1893	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+b21528317	Facts about champagne and other sparkling wines	1879	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+b21698491_0001	Chemical technology and analysis of oils, fats and waxes	1909	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b21698491_0002	Chemical technology and analysis of oils, fats and waxes	1909	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b21698491_0003	Chemical technology and analysis of oils, fats and waxes	1909	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b21713595_0001	A dictionary of applied chemistry/ by T.E. Thorpe   assisted by eminent contributors	1893	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b21713595_0002	A dictionary of applied chemistry/ by T.E. Thorpe   assisted by eminent contributors	1893	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b21713595_0003		1893	same_work_ia_date	third volume of b21713595 (IA date of _0001 and _0002: 1893)
+b28120620_0001	Chemical technology and analysis of oils, fats, and waxes	1904	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b28120620_0002	Chemical technology and analysis of oils, fats, and waxes	1904	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b29009194	A visit to the native cinchona forests of South America	1880	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+b2930345x	A dictionary of arts, manufactures, and mines: containing a clear exposition of their prin	1839	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b31355080_0002	A dictionary of applied chemistry	1912	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b31355080_0003	A dictionary of applied chemistry	1912	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b31355080_0004	A dictionary of applied chemistry	1912	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+b31355080_0005	A dictionary of applied chemistry	1912	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+beitragezurkultu00stuh	Beiträge zur Kulturgeschichte von Ostafrika: die Einführung und wirtschaftliche Bedeutung der Nutzpflanzen und Haustiere	1909	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+berichteberland00amangoog	Berichte über Land- und Forstwirtschaft in Deutsch-Ostafrika, Band 2 (1904–06)	1906	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+biostor-176446	Notes on gutta percha and caoutchouc-yielding trees	1879	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+biostor-79547	Habits and economic relations of the guano birds of Peru	1919	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+bookofcorn00myri	The book of corn: a complete treatise upon the culture, marketing and uses of maize in America and elsewhere	1903	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+bookofwheatecono00dondrich	The book of wheat: an economic history and practical manual of the wheat industry	1908	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+bullbai005	Report on the dairy industry of Denmark (USDA Bureau of Animal Industry Bulletin 5)	1893	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+bullbai065	The poultry and egg industry of leading European countries (USDA BAI Bulletin 65)	1904	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+bulletinofintern2809inte	Bulletin of the International Bureau of the American Republics, vol. 28 (Jan–Mar 1909)	1909	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cantorlectureso03britgoog	Cantor lectures on oils and fats: their uses and applications	1904	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+castoroilindustr867shra	The castor-oil industry	1920	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cd6320_1912_final_report_census_of_production_1907	Final Report on the First Census of Production of the United Kingdom (1907), Cd. 6320	1912	title_page_imprint	ica, the Continent of Europe and Abroad of T. FISHER UNWIN, LONDON, W.C. PRINTED BY DARLING AND SON, LTD., BACON STREET, E. 1912. [Cd
+cd6320_census_of_production_1907	Final Report on the First Census of Production of the United Kingdom (1907), Cd. 6320	1912	title_page_imprint	ica, the Continent of Europe and Abroad of T. FISHER UNWIN, LONDON, W.C. PRINTED BY DARLING AND SON, LTD., BACON STREET, E. 1912. [Cd
+census1900_volume-10-p2	Twelfth Census of the United States, 1900: volume-10-p2	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 10 part 1, PDF text)
+census1900_volume-10-p3	Twelfth Census of the United States, 1900: volume-10-p3	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 10 part 1, PDF text)
+census1900_volume-10-p4	Twelfth Census of the United States, 1900: volume-10-p4	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 10 part 1, PDF text)
+census1900_volume-10-p5	Twelfth Census of the United States, 1900: volume-10-p5	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 10 part 1, PDF text)
+census1900_volume-10-p6	Twelfth Census of the United States, 1900: volume-10-p6	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 10 part 1, PDF text)
+census1900_volume-10-p7	Twelfth Census of the United States, 1900: volume-10-p7	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 10 part 1, PDF text)
+census1900_volume-6-p2	Twelfth Census of the United States, 1900: volume-6-p2	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 6 part 1, OCR)
+census1900_volume-6-p5	Twelfth Census of the United States, 1900: volume-6-p5	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 6 part 1, OCR)
+census1900_volume-6-p6	Twelfth Census of the United States, 1900: volume-6-p6	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 6 part 1, OCR)
+census1900_volume-6-p7	Twelfth Census of the United States, 1900: volume-6-p7	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 6 part 1, OCR)
+census1900_volume-6-p8	Twelfth Census of the United States, 1900: volume-6-p8	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 6 part 1, OCR)
+census1900_volume-6-p9	Twelfth Census of the United States, 1900: volume-6-p9	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 6 part 1, OCR)
+census1900_volume-7-p3	Twelfth Census of the United States, 1900: volume-7-p3	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 7 part 1, PDF text)
+census1900_volume-7-p4	Twelfth Census of the United States, 1900: volume-7-p4	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 7 part 1, PDF text)
+census1900_volume-8-p3	Twelfth Census of the United States, 1900: volume-8-p3	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 8 part 1, PDF text)
+census1900_volume-8-p4	Twelfth Census of the United States, 1900: volume-8-p4	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 8 part 1, PDF text)
+census1900_volume-8-p5	Twelfth Census of the United States, 1900: volume-8-p5	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 8 part 1, PDF text)
+census1900_volume-8-p6	Twelfth Census of the United States, 1900: volume-8-p6	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 8 part 1, PDF text)
+census1900_volume-8-p7	Twelfth Census of the United States, 1900: volume-8-p7	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 8 part 1, PDF text)
+census1900_volume-8-p8	Twelfth Census of the United States, 1900: volume-8-p8	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 8 part 1, PDF text)
+census1900_volume-9-p10	Twelfth Census of the United States, 1900: volume-9-p10	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 9 part 1, PDF text)
+census1900_volume-9-p5	Twelfth Census of the United States, 1900: volume-9-p5	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 9 part 1, PDF text)
+census1900_volume-9-p6	Twelfth Census of the United States, 1900: volume-9-p6	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 9 part 1, PDF text)
+census1900_volume-9-p7	Twelfth Census of the United States, 1900: volume-9-p7	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 9 part 1, PDF text)
+census1900_volume-9-p8	Twelfth Census of the United States, 1900: volume-9-p8	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 9 part 1, PDF text)
+census1900_volume-9-p9	Twelfth Census of the United States, 1900: volume-9-p9	1902	title_page_of_part_1	Washington, United States Census Office, 1902 (title page of vol. 9 part 1, PDF text)
+channelislandsth00goodiala	The Channel Islands and their agriculture	1890	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+chemicaltechnol00warbgoog	Chemical technology and analysis of oils, fats and waxes	1921	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+chemicaltechnol01warbgoog	Chemical technology and analysis of oils, fats and waxes	1921	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+chilehandbook00inteuoft	Chile: a hand book	1909	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cihm_82881	The apple in Canada: its cultivation and improvement	1916	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cocoacons00hallrich	Cocoa	1914	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+colombiaahandbo00cologoog	Colombia: a handbook (Bureau of the American Republics)	1892	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+colonial_office_list_1867	The Colonial Office List for 1867	1867	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1877	The Colonial Office List for 1877	1877	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1879	The Colonial Office List for 1879	1879	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1880	The Colonial Office List for 1880	1880	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1883	The Colonial Office List for 1883	1883	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1886	The Colonial Office List for 1886	1886	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1888	The Colonial Office List for 1888	1888	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1889	The Colonial Office List for 1889	1889	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1890	The Colonial Office List for 1890	1890	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1894	The Colonial Office List for 1894	1894	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1896	The Colonial Office List for 1896	1896	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1897	The Colonial Office List for 1897	1897	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1898	The Colonial Office List for 1898	1898	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1899	The Colonial Office List for 1899	1899	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1900	The Colonial Office List for 1900	1900	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1905	The Colonial Office List for 1905	1905	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1906	The Colonial Office List for 1906	1906	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1907	The Colonial Office List for 1907	1907	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1908	The Colonial Office List for 1908	1908	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1909	The Colonial Office List for 1909	1909	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1910	The Colonial Office List for 1910	1910	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1911	The Colonial Office List for 1911	1911	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1912	The Colonial Office List for 1912	1912	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1913	The Colonial Office List for 1913	1913	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1914	The Colonial Office List for 1914	1914	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1915	The Colonial Office List for 1915	1915	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1917	The Colonial Office List for 1917	1917	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1918	The Colonial Office List for 1918	1918	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1919	The Colonial Office List for 1919	1919	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1920	The Colonial Office List for 1920	1920	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1921	The Colonial Office List for 1921	1921	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1922	The Colonial Office List for 1922	1922	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1923	The Colonial Office List for 1923	1923	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1924	The Colonial Office List for 1924	1924	id_names_list_year	the identifier names the year of the list
+colonial_office_list_1925	The Colonial Office List for 1925	1925	id_names_list_year	the identifier names the year of the list
+colonyofbritishh00morruoft	The colony of British Honduras: its resources and prospects	1883	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+comisaria-especial-de-uraba-intendencia-nacional-del-choco-cartas-y-riquezas-de-	Comisaría especial de Urabá, Intendencia nacional del Chocó: cartas y riquezas de esta importante región	1915	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+commercialsponge00moor	The commercial sponges and the sponge fisheries	1910	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+communicationsth0000unse_t0y7	Communications, (The resources of the Empire series [vol. X])	1924	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+congoreportofcom00cong	The Congo: a report of the Commission of enquiry appointed by the Congo Free State government (English translation)	1906	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cooperationindan00hertrich	Co-operation in Danish agriculture	1918	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cottonindustryes00hamm	The cotton industry: an essay in American economic history. Part I, The cotton culture and the cotton trade	1897	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cottoninegyptthe00scharich	Cotton in Egypt and the Anglo-Egyptian Sudan	1913	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cottonplantitshiunit	The cotton plant: its history, botany, chemistry, culture, enemies, and uses (USDA OES Bulletin 33)	1896	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924000340053	The agricultural and forest products of British West Africa	1911	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924000402507	Sketch of the forestry of West Africa with particular reference to its present principal commercial products	1887	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924000680490	Commercial botany of the nineteenth century. A record of progress in the utilisation of ve	1890	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+cu31924003383837	Beet-sugar industry and flax cultivation in foreign countries: reports from the consuls of the United States	1891	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924003690272	The sheep and wool industry of Australasia	1914	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924013797695	Report of the Commissioner of Corporations on the beef industry	1905	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924013863067	The world's cane sugar industry, past and present	1912	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924019964976	Bolivia: geographical sketch, natural resources, laws, economic conditions	1904	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924020402545	Mexico: a geographical sketch, with special reference to economic conditions	1900	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924021200054	Ecuador (Bulletin of the Bureau of the American Republics)	1894	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924024077806	History of Behar indigo factories; Reminiscences of Behar; Tirhoot and its inhabitants	1908	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924027013444	Norway: official publication for the Paris exhibition, 1900	1900	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924030179265	Handbook of commercial geography ..	1892	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+cu31924060308800	Graphite: its properties, occurrence, refining and uses	1907	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924092538473	The industries of Russia, vol. III: Agriculture and forestry (World's Columbian Exposition)	1893	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+cu31924094658048	Report by Mr. James M. Sinclair on the hog-raising and pork-packing industry in the United States	1895	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+culturemanufactu00reidrich	The culture and manufacture of indigo; with a description of a planter's life and resources	1887	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+dairysuggestions00fras	Dairy suggestions from European conditions as seen in the British Isles, Holland and Denmark (Illinois AES Circular)	1909	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+descriptivecatal00dodg	A descriptive catalogue of useful fiber plants of the world (USDA Fiber Investigations Report 9)	1897	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+descriptivecatal09dodg	A descriptive catalogue of useful fiber plants of the world	1897	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+diamondminesofso00willuoft	The diamond mines of South Africa	1902	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+dictionaryofappl01thoruoft	A dictionary of applied chemistry;	1912	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+dli.bengal.10689.3389	Chemical Technology And Analysis - Vol.1 - 5th ed.	1913	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+dli.bengal.10689.3402	Chemical Technology And Analysis - Vol.2 - 5th ed.	1914	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+dli.bengal.10689.4403	Leather, Hides, Skins And Tanning Materials	1924	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+dli.bengal.10689.4512	Tanning Materials	1921	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+dli.ernet.211647	Ferrous Metals	1924	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+drkwvangorkomsoo02gorkuoft	Dr. K.W. van Gorkom's Oost-Indische cultures, deel II (new edition, ed. H. C. Prinsen Geerligs)	1917	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+drkwvangorkomsoo03gorkuoft	Dr. K.W. van Gorkom's Oost-Indische cultures, deel III (new edition, ed. H. C. Prinsen Geerligs)	1917	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+easternhemlockts152frot	The eastern hemlock (USDA Bulletin 152)	1915	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+fallofcongoarabs00hind	The fall of the Congo Arabs	1897	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+figitshistorycul00eise	The fig: its history, culture, and curing	1901	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+finlanditsforest00browrich	Finland: its forests and forest management	1883	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+fisheriesfishery0502good	The fisheries and fishery industries of the United States, Sect. V vol. 2	1887	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+fisheriesguanoin00coke	The fisheries and the guano industry of Peru	1910	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+forestresourceso0001raph	Forest resources of the world, vol. 1	1923	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+forestryconditio00beckrich	Forestry conditions in Sweden, Norway, Great Britain and France	1921	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+forestsnorthernr00browrich	Forests and forestry of northern Russia and lands beyond	1884	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+furbearinganimal00polarich	Fur-bearing animals in nature and in commerce	1892	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+gatewaytosaharaa00furl	The gateway to the Sahara: adventures and observations in Tripoli	1914	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+greatnitratefiel00interich	The great nitrate fields of Chile (Bulletin of the International Bureau of the American Republics reprint)	1909	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+guidedelasectio00liebgoog	Guide de la section de l'État indépendant du Congo à l'Exposition de Bruxelles-Tervueren en 1897	1897	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+guttaperchaandr00labogoog	The Gutta Percha and Rubber of the Philippine Islands	1903	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+haitiahandbook00haitgoog	Haiti: a handbook (Bulletin of the Bureau of the American Republics)	1893	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+handbookcommerc00chisgoog	Handbook of commercial geography	1903	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+handbookcommerc00unkngoog	Handbook of commercial geography	1916	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+handbookofcomm00chis	Handbook of commercial geography	1922	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+handbookofcomme00chis	Handbook of commercial geography	1908	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+handbookofriverp00mulhuoft	Handbook of the River Plate, comprising the Argentine Republic, Uruguay and Paraguay (6th ed.)	1892	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+historyoffrozenm00crituoft	A history of the frozen meat trade	1912	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+historyoflumberi01defeuoft	History of the lumber industry of America, vol. 1	1906	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+historyofwhalefi00jenk	A history of the whale fisheries from the Basque fisheries of the tenth century to the hunting of the finner whale at the present date	1921	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+historypresentst00gibs	The history and present state of the sheep-breeding industry in the Argentine Republic	1893	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+hndbk-jamaica-1896	The Handbook of Jamaica for 1896	1896	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+hopitsculturecur00myririch	The hop; its culture and cure, marketing and manufacture	1899	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+illustratedsketc00spea	Illustrated sketches of Death Valley and other borax deserts of the Pacific Coast	1892	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+in.ernet.dli.2015.109980	The mica deposits of India (Memoirs of the Geological Survey of India vol. 34 pt. 2)	1902	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+in.ernet.dli.2015.149932	The Resources Of The Empire And Their Development	1923	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+in.ernet.dli.2015.190173	Handbook Of Commercial Geography	1920	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+in.ernet.dli.2015.206119	Chemicals	1924	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+in.ernet.dli.2015.23293	Textile Soaps And Oils  Ed. 2	1914	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+in.ernet.dli.2015.35005	Report on lac and shellac (Indian Forest Records)	1921	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+in.ernet.dli.2015.44485	Report on the cultivation of, and trade in, jute in Bengal	1874	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+in.ernet.dli.2015.48296	Chemical Technology And Analysis  Vol. 1	1913	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+in.ernet.dli.2015.56712	Indian Munitions Board: review of the trade in Indian hides, skins and leather	1919	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+indiarubbergutta00seeluoft	Indiarubber and gutta percha (English edition of Le caoutchouc et la gutta-percha)	1910	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+informationconce00thom	Information concerning the Angora goat (USDA BAI Bulletin 27)	1901	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+is_115	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1878	title_page_imprint	STOCKHOLM, TRYCKT I CENTRAL-TRYCKERIET, 1878
+is_116	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1879	title_page_imprint	STOCKHOLM, CENTRAL-TRYCKERIET, 1879
+is_118	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1891	title_page_imprint	ler for 1890 m. M. Udgivet ved Departementet for det Indre. KRISTIANIA. 1891. Pri
+is_119	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1892	title_page_imprint	ler for 1891 m. M. Udgivet ved Departementet for det Indre. KRISTIANIA. 1892. Pri
+is_120	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1895	title_page_imprint	ler for 1892 m. M. Udgivet ved Departementet for det Indre. KRISTIANIA. 1895. Pri
+is_122	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1895	title_page_imprint	for 1894 m. M. Udgivet ved Departementet for det Indre. --- Kristiania. I Kommission hos H. Aschehoug & Co. Johannes Bjørnstads Bogtrykkeri. 1895. Pri
+is_123	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1897	title_page_imprint	for 1895 m. M. Udgivet ved Departementet for det Indre. --- KRISTIANIA. i Kommission hos H. Aschehoug & Co. 1897. 1--
+is_124	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1898	title_page_imprint	for 1896 m. M. Udgivet ved Departementet for det Indre. --- Kristiania. I Kommission hos H. Aschehoug & Co. 1898. 1--
+is_125	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1899	title_page_imprint	ral ornament.](dce5275d034f529f6675a9673da28d97_8_img.webp) Kristiania. I Kommission hos H. Aschehoug & Co. 1899. 1--
+is_126	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1899	title_page_imprint	ler for 1898 m. M. Udgivet ved Departementet for det Indre. Kristiania. I Kommission hos H. Aschehoug & Co. Johannes Bjørnstade Bogtrykkeri. 1899. 1--
+is_128	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1901	title_page_imprint	 i aaret 1900. Udgivet ved departementet for det indre. --- Kristiani .. I kommission hos H. Aschehoug & Co. Johannes Bjørnstads bogtrykkeri. 1901. 1--
+is_129	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1902	title_page_imprint	s-like motif.](bf195577138f1fa1618afd28b837eae2_5_img.webp) Kristiania. I kommission hos H. Aschehoug & co. Johannes Bjørnstads bogtrykkeri 1902. 1--
+is_130	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1903	title_page_imprint	ral patterns.](22f01ff8df2d3caeb4bebc209165a042_6_img.webp) Kristiania. I kommission hos H. Aschehoug & Co. Johannes Bjørnstads bogtrykkeri. 1903. 1--
+is_131	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1904	title_page_imprint	tementet for udenrigske sager, handel, sjøfart og industri. Kristiania. I kommission hos H. Aschehoug & Co. Johannes Bjørnstads bogtrykkeri. 1904. 1--
+is_132	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1905	title_page_imprint	tementet for udenrigske sager, handel, sjøfart og industri. Kristiania. Johannes Bjørnstads Bogtrykkeri. 1905. 1--
+is_134	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1906	title_page_imprint	f0e9cc5c54e6bac10e67_5_img.webp) Trykt i Centraltrykkeriet, Kristiania 1906. 2--
+is_135	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1907	title_page_imprint	8cdf55f15cc0c3df9375_6_img.webp) Trykt i Centraltrykkeriet, Kristiania 1907. 2--
+is_136	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1908	title_page_imprint	53d060092456726f3657_6_img.webp) Trykt i Centraltrykkeriet, Kristiania 1908. 2--
+is_137	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1909	title_page_imprint	below the publisher information. Trykt i Centraltrykkeriet, Kristiania 1909. 2--
+is_139	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1911	title_page_imprint	y representing a sun or a crown. Trykt i Centraltrykkeriet, Kristiania 1911. 2--
+is_140	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1912	title_page_imprint	ly representing a crest or logo. Trykt i Centraltrykkeriet, Kristiania 1912 2---
+is_141	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1913	title_page_imprint	bccd05c89a6d881db1fb_5_img.webp) Trykt i Centraltrykkeriet, Kristiania 1913. 2--
+is_142	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1914	title_page_imprint	d a crown-like element above it. Trykt i Centraltrykkeriet, Kristiania 1914. 2--
+is_143	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1915	title_page_imprint	h a crown and a sunburst design. Trykt i Centraltrykkeriet, Kristiania 1915. 2--
+is_144	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1916	title_page_imprint	rst pattern with radiating lines. Trykt i Centraltrykkeriet Kristiania 1916. 2--
+is_145	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1918	title_page_imprint	red in a simple, line-art style. Trykt i Centraltrykkeriet, Kristiania 1918. 2--
+islandofformosap00daviuoft	The island of Formosa past and present: history, people, resources and commercial prospects; tea, camphor, sugar, gold...	1903	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+ivoryelephantar00kunz	Ivory and the elephant in art, in archaeology, and in science	1916	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+ivorytraderinnor00hard	An ivory trader in North Kenia	1903	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+journaldagricult03vilb	Journal d'agriculture tropicale, année 3 (1903, nos. 19–30)	1903	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+journaldagricult07vilb	Journal d'agriculture tropicale, année 7 (1907)	1907	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+journaldagricult10unse	Journal d'agriculture tropicale, année 10 (1910)	1910	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+jstor-30061923	The nitrate deposits of Chile	1910	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+keppen-mining-and-metallurgy	Industries of Russia, vol. IV: Mining and metallurgy	1893	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+labourinportugue00cadb	Labour in Portuguese West Africa	1910	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+labradorcountryp00grenuoft	Labrador: the country and the people	1909	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+laerne-c.-f.-delden-van-brazil-and-java-report-on-coffee-culture	Brazil and Java: report on coffee-culture in America, Asia and Africa (English edition)	1885	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+lagricultureprat102fran	L'Agriculture pratique des pays chauds, année 10, pt. 2 (1910)	1910	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+lagricultureprat1902fran	L'Agriculture pratique des pays chauds (Bulletin du Jardin colonial), 1902–1903	1902	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+lagricultureprat51fran	L'Agriculture pratique des pays chauds, année 5, pt. 1 (1905)	1905	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+lebrsiletjavara00lagoog	Le Brésil et Java: rapport sur la culture du café en Amérique, Asie et Afrique (French ed.; English ed. London 1885)	1885	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+lechneligesacul00lamegoog	Le chêne-liège, sa culture et son exploitation	1893	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+leligesacultur00freiuoft	Le liège: sa culture, son commerce, son industrie	1915	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+lequinquinacult00prudgoog	Le quinquina: culture, préparation, commerce	1902	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+lesarbresguttape00leco	Les arbres à gutta-percha: leur culture	1899	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+lesplantescaout00jumegoog	Les plantes à caoutchouc et à gutta: exploitation, culture et commerce dans tous les pays chauds	1903	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+licoriceplantrep00unit	The licorice plant; reports from the consuls of the United States	1885	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+ltatindpendantdu00waut	L'État indépendant du Congo: historique, géographie physique, ethnographie, situation économique	1899	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+lumberindustry01smitgoog	The lumber industry, Part I: Standing timber (Bureau of Corporations)	1913	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+manualofcinchona00kinguoft	A manual of cinchona cultivation in India	1880	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+manufactureoflea01davi	The manufacture of leather	1885	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+margarine00clayuoft	Margarine	1920	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+mineralresources021910	Mineral Resources of the United States, 1910, Part II: Nonmetals	1911	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+mineralresources1900dayd	Mineral Resources of the United States, 1900	1901	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+mineralresources89dayd	Mineral Resources of the United States, 1889 and 1890	1892	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+mobot31753002257175	Bulletin of miscellaneous information /Royal Botanic Gardens, Kew.	1900	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+mobot31753002257183	Bulletin of miscellaneous information /Royal Botanic Gardens, Kew.	1900	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+mobot31753002257191	Bulletin of miscellaneous information /Royal Botanic Gardens, Kew.	1900	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+mobot31753002257209	Bulletin of miscellaneous information /Royal Botanic Gardens, Kew.	1900	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+mobot31753002257217	Bulletin of miscellaneous information /Royal Botanic Gardens, Kew.	1900	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+mobot31753002257225	Bulletin of miscellaneous information /Royal Botanic Gardens, Kew.	1900	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+mobot31753002257233	Bulletin of miscellaneous information /Royal Botanic Gardens, Kew.	1900	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+mobot31753002257241	Bulletin of miscellaneous information /Royal Botanic Gardens, Kew.	1900	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+mobot31753002257274	Bulletin of miscellaneous information /Royal Botanic Gardens, Kew.	1900	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+modernslavery00nevirich	A modern slavery	1906	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+modernsoapscandl00lambrich	Modern soaps, candles and glycerin; a practical manual of modern methods of utilization of	1920	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+modernsoapscandl00lambuoft	Modern soaps, candles, and glycerin, a practical manual of modern methods of utilization o	1918	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+modernwhalingbea00burnrich	Modern whaling & bear-hunting	1917	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+modernwhalingbea00burnuoft	Modern whaling and bear-hunting	1917	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+navalstoreshist00gambgoog	Naval stores: history, production, distribution and consumption	1921	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+navalstoresindus229scho	The naval stores industry (USDA Bulletin 229)	1915	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+newzealandfores00hutc	New Zealand forestry. Part 1: Kauri forests and forests of the north	1919	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+nos_i_c3a_1871	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1872	title_page_imprint	AARET 1871. --- UDGIVEN AF DEPARTEMENTET FOR DET INDRE. --- CHRISTIANIA. TRYKT I DET STEENSKE BOGTRYKKERI. 1872. 1--
+nos_i_c3a_1872	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1873	title_page_imprint	AARET 1872. --- UDGIVEN AF DEPARTEMENTET FOR DET INDRE. --- CHRISTIANIA. TRYKT I DET STEENSKE BOGTRYKKERI. 1873. 1--
+nos_i_c3a_1873	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1874	title_page_imprint	73.** --- UDGIVEN AF **DEPARTEMENTET FOR DET INDRE.** --- **CHRISTIANIA.** **TRYKT I DET STEENSKE BOGTRYKKERI.** **1874.** 1
+nos_i_c3a_1874	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1875	title_page_imprint	AARET 1874. --- UDGIVEN AF DEPARTEMENTET FOR DET INDRE. --- CHRISTIANIA. TRYKT I DET STEENSKE BOGTRYKKERI. 1875. 1--
+nos_i_c3a_1875	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1877	title_page_imprint	RET 1875. --- UDGIVNE AF DET STATISTISKE CENTRALBUREAU. --- CHRISTIANIA. TRYKT I DET STEENSKE BOGTRYKKERI. 1877. 1--
+nos_i_c3a_1876	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1877	title_page_imprint	RET 1876. --- UDGIVNE AF DET STATISTISKE CENTRALBUREAU. --- CHRISTIANIA. TRYKT I DET STEENSKE BOGTRYKKERI. 1877. 1--
+nos_ii_c16_1880	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1881	title_page_imprint	al oval ornament and symmetrical flourishes on either side. CHRISTIANIA. TRYKT I RINGVOLDS BOGTRYKKERI. 1881. 1--
+nos_ii_c16_1881	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1882	title_page_imprint	ne efter Foranstaltning af **Departementet for det Indre.** CHRISTIANIA. TRYKT I RINGVOLDS BOGTRYKKERI. 1882. 1--
+nos_ii_c16_1882	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1883	title_page_imprint	fter Foranstaltning af **Departementet for det Indre.** --- KRISTIANIA. TRYKT I RINGVOLDS BOGTRYKKERI. 1883. 1--
+nos_ii_c16_1883	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1884	title_page_imprint	flourish, flanked by symmetrical scrollwork on either side. KRISTIANIA. TRYKT I RINGVOLDS BOGTRYKKERI. 1884. 1--
+nos_iii_001	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1885	title_page_imprint	r Foranstaltning af Departementet for det Indre. 4de Hefte. KRISTIANIA. TRYKT I RINGVOLDS BOGTRYKKERL. 1885. Pri
+nos_iii_017	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1886	title_page_imprint	anstaltning af **Departementet for det Indre.** 3die Hefte. KRISTIANIA. TRYKT I RINGVOLDS BOGTRYKKERI. 1886. Pri
+nos_iii_041	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1887	title_page_imprint	r Foranstaltning af Departementet for det Indre. 5te Hefte. KRISTIANIA. TRYKT I RINGVOLDS BOGTRYKKERI. 1887. Pri
+nos_iii_060	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1888	title_page_imprint	ranstaltning af Departementet for det Indre. 4de Hefte. --- KRISTIANIA. TRYKT I RINGVOLDS BOGTRYKKERL. 1888. Pri
+nos_iii_096	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1889	title_page_imprint	 oval ornament and symmetrical flourishes on either side. **KRISTIANIA.** I Kommission hos H. Aschehoug & Co. Trykt i Ringvolds Bogtrykkeri. 1889. 1--
+nos_iii_124	Norwegian and Swedish consular reports (Beretninger om Handel og Skibsfart / Uddrag af Aarsberetninger)	1890	title_page_imprint	 oval ornament and symmetrical flourishes on either side. **KRISTIANIA.** I Kommission hos H. Aschehoug & Co. Trykt i Ringvolds Bogtrykkeri. 1890. 1--
+onteacultivation00derorich	On the tea cultivation in western Ssuch'uan; and, The tea trade with Tibet via Tachienlu	1895	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+ostrichesandost00hartgoog	Ostriches and ostrich farming	1877	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+ourvanishingwil00horn	Our vanishing wild life: its extermination and preservation	1913	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+paraguay00inte	Paraguay (International Bureau of the American Republics)	1902	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+paraguayacommer00commgoog	Paraguay: a commercial handbook	1920	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+pbc.gda.pl.Nr_01_86471	Der Tropenpflanzer : Zeitschrift für tropische Landwirtschaft : Organ des Kolonial-wirtsch	1900	issue_date	Berlin, Januar 1900
+pbc.gda.pl.Nr_02_86472	Der Tropenpflanzer : Zeitschrift für tropische Landwirtschaft : Organ des Kolonial-wirtsch	1900	issue_date	Berlin, Februar 1900
+pbc.gda.pl.Nr_03_86473	Der Tropenpflanzer : Zeitschrift für tropische Landwirtschaft : Organ des Kolonial-wirtsch	1900	issue_date	Berlin, März 1900
+pbc.gda.pl.Nr_04_86474	Der Tropenpflanzer : Zeitschrift für tropische Landwirtschaft : Organ des Kolonial-wirtsch	1900	issue_date	Berlin, April 1900
+pbc.gda.pl.Nr_05_86476	Der Tropenpflanzer : Zeitschrift für tropische Landwirtschaft : Organ des Kolonial-wirtsch	1900	issue_date	Berlin, Mai 1900
+pbc.gda.pl.Nr_09_86481	Der Tropenpflanzer : Zeitschrift für tropische Landwirtschaft : Organ des Kolonial-wirtsch	1900	issue_date	Berlin, September 1900
+pbc.gda.pl.Nr_11_86485	Der Tropenpflanzer : Zeitschrift für tropische Landwirtschaft : Organ des Kolonial-wirtsch	1900	issue_date	Berlin, November 1900
+pbc.gda.pl.Nr_12_86487	Der Tropenpflanzer : Zeitschrift für tropische Landwirtschaft : Organ des Kolonial-wirtsch	1900	issue_date	Berlin, Dezember 1900
+pearlspearlingli00stre	Pearls and pearling life	1886	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+peruinguanoagebe00duffrich	Peru in the guano age; being a short account of a recent visit to the guano deposits	1877	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+peruvianbarkapo00markgoog	Peruvian bark: a popular account of the introduction of chinchona cultivation into British India, 1860-1880	1880	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+phosphatesofamer00wyatrich	The phosphates of America: where and how they occur; how they are mined; and what they cost	1891	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+preciousstonesge00strerich	Precious stones and gems, their history, sources and characteristics	1898	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+preservation-of-wild-animals-in-africa-1896-1900	Africa: Correspondence respecting the Preservation of Wild Animals (FO 881/7322)	1896	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+productionproper00ingarich	Production and properties of zinc; a treatise on the occurrence and distribution of zinc ore	1902	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+productionproper00ingauoft	Production and properties of zinc	1902	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+prospectsperuen01duffgoog	The prospects of Peru: the end of the guano age and a description thereof	1881	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+putumayodevilspa00hardrich	The Putumayo, the devil's paradise	1913	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+raisinindustrypr00eiserich	The raisin industry: a practical treatise on the raisin grapes, their history, culture and curing	1890	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+redrubberstoryof00more_0	Red rubber: the story of the rubber slave trade flourishing on the Congo	1906	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+regionofeternalf00marv	The region of the eternal fire; an account of a journey to the petroleum region of the Caspian in 1883	1891	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+relatingtosugari00sedgrich	Relating to the sugar industry in Peru (with special mention of Hacienda Cartavio)	1905	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportinregardt00statgoog	Report in regard to the range and ranch cattle business of the United States	1885	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportofchemical1908beam	Report of the chemical section (4th Report of the Wellcome Tropical Research Laboratories, Khartoum)	1911	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportofproceedi00newsrich	Report of the proceedings of a conference respecting the rabbit pest in New South Wales	1897	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportonconditio00burt	Report on the conditions of coloured labour on the cocoa plantations of S. Thomé and Principe	1907	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportoncottonpr1880hilg	Report on cotton production in the United States (Tenth Census, vols. 5-6)	1884	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportonculturec00killrich	Report on the culture and curing of tobacco in the United States (10th Census)	1884	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportoncultureo00mcmu	Report on the culture of sumac in Sicily, and its preparation for market in Europe and the United States	1880	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportonflaxcult04dodg	A report on flax culture for fiber in the United States, including special reports on flax culture in Ireland, Belgium and Austria, with statements on Russia	1892	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportonflaxhemp01dodg	A report on flax, hemp, ramie, and jute, with considerations upon flax and hemp culture in Europe (USDA Fiber Investigations Report 1)	1892	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportonforestso00sarguoft	Report on the forests of North America, exclusive of Mexico (10th Census, vol. 9)	1884	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+reportonproducti00peck	Report on the production, technology, and uses of petroleum and its products (10th Census, 1880)	1885	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+riotintomineitsh00nashrich	The Rio Tinto mine; its history and romance	1904	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+roe1a_crops_fruits_1924	The Resources of the Empire (Federation of British Industries)	1924	title_page_imprint	LONDON: ERNEST BENN LIMITED, 8 Bouverie Street ... 1924
+roe1b_meat_fish_dairy_1924	The Resources of the Empire (Federation of British Industries)	1924	title_page_imprint	LONDON: ERNEST BENN LIMITED, 8 Bouverie Street ... 1924
+roe2_timber_duly_1924	The Resources of the Empire (Federation of British Industries)	1924	title_page_imprint	LONDON: ERNEST BENN LIMITED, 8 Bouverie Street ... 1924
+roe5_rubber_tea_cacao_1923	The Resources of the Empire (Federation of British Industries)	1923	title_page_imprint	LONDON: ERNEST BENN LIMITED, 8 Bouverie Street ... 1923
+roe6_leather_snow_1924	The Resources of the Empire (Federation of British Industries)	1924	title_page_imprint	LONDON: ERNEST BENN LIMITED, 8 Bouverie Street ... 1924
+roe9_oils_fats_waxes_1924	The Resources of the Empire (Federation of British Industries)	1924	id_names_year	Resources of the Empire series, other volumes printed by Ernest Benn 1923-24; this volume has no imprint in the OCR
+rubberindustryin00akerrich	The rubber industry in Brazil and the Orient	1914	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+rubberindustryof00woodrich	The rubber industry of the Amazon and how its supremacy can be maintained	1915	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+ruraldenmarkitsl00hagguoft	Rural Denmark and its lessons	1911	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+russiaswheatsurp42rubi	Russia's wheat surplus: conditions under which it is produced (USDA Bureau of Statistics Bulletin 42)	1906	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+russiaswheattrad65rubi	Russia's wheat trade (USDA Bureau of Statistics Bulletin 65)	1908	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+sketchforestryw00mologoog	Sketch of the forestry of West Africa, with particular reference to its present principal commercial products	1887	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+soapsapractical00hursgoog	Soaps: a practical manual on the manufacture of domestic, toilet and other soaps	1907	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+soapsapractical01hursgoog	Soaps: A Practical Manual of the Manufacture of Domestic, Toilet and Other Soaps	1898	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+spices00ridl	Spices	1912	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+sugarbeetindustr00wile	The sugar-beet industry: culture of the sugar beet and manufacture of beet sugar (USDA Division of Chemistry Bulletin 27)	1890	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+swedenasproducer00unse	Sweden as producer of wood goods, pulp, paper, tar and other forest-products	1920	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+swedenitspeople00sundgoog	Sweden: its people and its industry (historical and statistical handbook)	1904	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+tdl.33956-der-tropenpflanzer-zeitschrift-fur-tropische-landwirtschaft	Der Tropenpflanzer, Jahrgang 18 (1914)	1914	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+textilesoapsoils00hurs	Textile soaps and oils; a handbook on the preparation, properties, and analysis of the soa	1904	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+teysmannia06bata	Teysmannia, vol. 6 (1895)	1895	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+teysmannia21bata	Teysmannia, vol. 21 (1910)	1910	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+tindepositsworl00fawngoog	Tin deposits of the world, with a chapter on tin smelting	1907	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+uruguayahandboo00repugoog	Uruguay [a handbook] (Bureau of the American Republics)	1893	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+vegetablefatsoil00andrich	Vegetable fats and oils, their practical preparation, purification, properties, adulterati	1917	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+vegetablesfatsoi00andrich	Vegetables fats and oils, their practical preparation, purification, properties, adulterat	1902	ia_metadata_date	Internet Archive item metadata (date), trade_sources/_manifest_ia.jsonl
+venezuelageograp00inte	Venezuela: geographical sketch, natural resources, laws, economic conditions	1904	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+volatileoils00gild	The volatile oils	1900	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+woodproductsdist00dumeuoft	Wood products, distillates and extracts	1908	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+worldscottoncrop0000john	The world's cotton crops	1915	source_candidates	reviews/2026-12-10/source_candidates_production.tsv
+yoa1899	Yearbook of the United States Department of Agriculture 1899	1900	source_candidates	reviews/2026-12-10/source_candidates_production.tsv

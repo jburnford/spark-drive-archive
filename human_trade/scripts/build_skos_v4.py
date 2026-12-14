@@ -52,7 +52,7 @@ CEYLON_SPINE = Path("/home/jic823/Documents/ceylon/spine")
 SKOS_XLSX = BASE / "raw_sources" / "SKOS_from_Custom_Records.xlsx"
 WD_SLIM_GLOB = os.environ.get("OE_WD_SLIM_GLOB", "/mnt/data/jic823/wikidata/20261109/slim/*.parquet")
 WD_API = "https://www.wikidata.org/w/api.php"
-UA = "OpenEmpireSKOSv4/0.4 (University of Saskatchewan HGIS Lab; jim.clifford@usask.ca)"
+UA = "GlobalGhostAcresSKOSv4/0.4 (University of Saskatchewan HGIS Lab; jim.clifford@usask.ca)"
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
 BASE_URI = NAMESPACES["htc"]
@@ -2391,7 +2391,7 @@ def main():
         for s in c["provenance"]["series"] + c["provenance"]["inferred_series"]:
             series_nodes[slugify(s)] = s
 
-    scheme_title = "Open Empire Layer-1 Human-Transcribed Trade Commodities SKOS Vocabulary (LINCS / CIDOC CRM E55_Type Compatible)"
+    scheme_title = "Global Ghost Acres Layer-1 Human-Transcribed Trade Commodities SKOS Vocabulary (LINCS / CIDOC CRM E55_Type Compatible)"
     scheme_desc = (
         "Four-tier historical archival SKOS vocabulary and thesaurus (9 Macro-Sectors -> 44 Commodity Groups -> "
         "Canonical Substance Groups -> 2,066 persistent verbatim British & Canadian customs headings, dual-typed as "

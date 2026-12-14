@@ -1,4 +1,6 @@
-# Open Empire (`spark-drive-archive`): Historical Trade SKOS Vocabulary, Open Corpora & Entity Spine
+# Global Ghost Acres (`spark-drive-archive`): Historical Trade SKOS Vocabulary, Open Corpora & Entity Spine
+
+*Global Ghost Acres* was called *Open Empire* until version 7.2 (December 2026). Only the name changed: every identifier, IRI and `htc:` key is the same, the `oe:` prefix still abbreviates the ontology namespace, and the full graph is still published under its old filename, `docs/data/open-empire.ttl.gz`, alongside the new one. Paths on the lab's servers (for example `open_empire_corpus`) keep their old names.
 
 **Live Interactive SKOS Vocabulary & Visual Tree:** https://jimclifford.ca/spark-drive-archive/
 
@@ -20,12 +22,12 @@ Machine readings are checked against independent evidence, and neither the machi
 
 ## Licence, Citation and How This Was Made
 - **Licence:** everything in this repository (code, data, vocabulary, mappings and documentation) is dedicated to the public domain under [CC0 1.0](LICENSE). The cited dictionaries were already in the public domain.
-- **Please cite** (a request, not a condition; see `CITATION.cff`): Jim Clifford (project lead), *Open Empire: 19th-Century Archival Trade SKOS Vocabulary and Text-Mining Gazetteer*, version 7.1, HGIS Lab, University of Saskatchewan, 2026. https://jimclifford.ca/spark-drive-archive/
+- **Please cite** (a request, not a condition; see `CITATION.cff`): Jim Clifford (project lead), *Global Ghost Acres: 19th-Century Archival Trade SKOS Vocabulary and Text-Mining Gazetteer*, version 7.2, HGIS Lab, University of Saskatchewan, 2026. https://jimclifford.ca/spark-drive-archive/
 - **How it was made:** the research design is the project lead's: the decision to build from the primary sources, the questions that drove the work (above all, what was hidden inside the unenumerated commodity headings), the approach of working from both directions (from the customs commodities out to their uses, and from the major industries back to their inputs), and the plan to ground as much as possible in Wikidata. The Layer-1 trade observations were transcribed by hand by paid research assistants. The pipeline code, the classification rules, the editorial and scope notes and this documentation were written by large language models, working to the project lead's instructions and reviewed by the project lead. Definitions and end-use quotes are verbatim from the cited dictionaries; they were selected by keyword matching and only partly hand-checked (see `review_status` in the end-use files).
 
 ## Published identifiers
 
-Each project entity has a citable page on GitHub Pages with embedded JSON-LD and a linked Turtle representation (`entity.ttl`). The [compressed full graph](docs/data/open-empire.ttl.gz) and [VoID dataset description](docs/void.ttl) support bulk reuse. Open a commodity ID in the inspector to visit its record. For example, the permanent identifier for Hops is [Hops (htc:0056)](https://jimclifford.ca/spark-drive-archive/id/00/0056/#concept).
+Each project entity has a citable page on GitHub Pages with embedded JSON-LD and a linked Turtle representation (`entity.ttl`). The [compressed full graph](docs/data/global-ghost-acres.ttl.gz) and [VoID dataset description](docs/void.ttl) support bulk reuse. Open a commodity ID in the inspector to visit its record. For example, the permanent identifier for Hops is [Hops (htc:0056)](https://jimclifford.ca/spark-drive-archive/id/00/0056/#concept).
 
 The project tables retain short keys such as `htc:0056`. Use the [identifier crosswalk](docs/identifier-crosswalk.tsv) to translate the previous USask IRIs to the canonical public IRIs. In the RDF and SSSOM exports, the corresponding compact IRI includes its fragment, for example `htc:00/0056/#concept`. The crosswalk records the migration at version 7.0 and should be retained with future releases.
 
@@ -44,7 +46,7 @@ Run `python scripts/build_entity_pages.py` to generate the static pages from the
 3. **Layer Separation:** Layer-1 (`human_transcribed`) extracted trade records are kept strictly distinct from Layer-2 (`llm_extracted`) archival extractions. Layer 2 began in December 2026 with the TNA `CUST 4` import ledgers (`layer2_llm/cust4/`).
 
 ## Build, Version and Verification
-- **Version 7.1** (`MANIFEST.json`): one record of the vocabulary version, namespaces, Wikidata snapshot, curated-table sizes and a SHA-256 for every published file.
+- **Version 7.2** (`MANIFEST.json`): one record of the vocabulary version, namespaces, Wikidata snapshot, curated-table sizes and a SHA-256 for every published file.
 - **Verify the published files** without any restricted source: `pip install . && python scripts/verify.py` (dependencies pinned in `pyproject.toml`; GitHub Actions runs the same check on every push, and also fails if the entity pages under `docs/` differ from a fresh build) (file hashes, Turtle = JSON-LD, core ⊂ extended, the end-use graph joins to the vocabulary by IRI, tier filters, clean hierarchy, plausible dates).
 - **Rebuild everything** in dependency order: `pip install ".[build]"`, then `scripts/build_all.sh` (needs the raw sources and external data roots; override with `OE_WD_SLIM_GLOB`, `OE_OCR_ROOT`, `OE_GUTENBERG_ROOT`, `OE_CUST4_ROOT`). Outputs are deterministic.
 - `archive/end_use_pilot/` holds the superseded 3-industry pilot. Do not load it alongside the end-use network.

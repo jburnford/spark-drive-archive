@@ -42,7 +42,7 @@ def verify_pages(manifest, extended, network, check):
     void = Namespace("http://rdfs.org/ns/void#")
     description = Graph().parse(DOCS / "void.ttl", format="turtle")
     dataset = URIRef(site + "void.ttl#dataset")
-    download = "data/open-empire.ttl.gz"
+    download = "data/global-ghost-acres.ttl.gz"
     bulk = Graph().parse(data=gzip.decompress((DOCS / download).read_bytes()), format="turtle")
     check("VoID describes the full download", (dataset, RDF.type, void.Dataset) in description
           and (dataset, void.dataDump, URIRef(site + download)) in description

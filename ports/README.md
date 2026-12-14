@@ -1,6 +1,6 @@
 # Port gazetteer
 
-Ports named in the port-level sources Open Empire draws on, each with a point and, where one fits, a link
+Ports named in the port-level sources Global Ghost Acres draws on, each with a point and, where one fits, a link
 to Wikidata. Built by `scripts/build_port_gazetteer.py`.
 
 | Source | Period | What it gives |

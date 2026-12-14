@@ -554,11 +554,11 @@
       "@id": "htc:scheme/#resource",
       "@type": "skos:ConceptScheme",
       "rdfs:label": {
-        "@value": "Open Empire Layer-1 Human-Transcribed Trade Commodities SKOS Vocabulary (LINCS / CIDOC CRM E55_Type Compatible)",
+        "@value": "Global Ghost Acres Layer-1 Human-Transcribed Trade Commodities SKOS Vocabulary (LINCS / CIDOC CRM E55_Type Compatible)",
         "@language": "en"
       },
       "dcterms:title": {
-        "@value": "Open Empire Layer-1 Human-Transcribed Trade Commodities SKOS Vocabulary (LINCS / CIDOC CRM E55_Type Compatible)",
+        "@value": "Global Ghost Acres Layer-1 Human-Transcribed Trade Commodities SKOS Vocabulary (LINCS / CIDOC CRM E55_Type Compatible)",
         "@language": "en"
       },
       "dcterms:description": {
@@ -573,10 +573,10 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "dcterms:created": {
-        "@value": "2026-12-10",
+        "@value": "2026-12-13",
         "@type": "xsd:date"
       },
-      "owl:versionInfo": "7.1",
+      "owl:versionInfo": "7.2",
       "skos:hasTopConcept": [
         {
           "@id": "htc:sec/sec_botanicals_dyes_chemicals/#concept"
@@ -24140,6 +24140,16 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_53_Dyeing_Tanning_Colouring",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0634 Madder and Madder Root): The Annual Statement of Trade prints one heading 'Madder and Madder Root' (Layer 1 rows 1860-1899, e.g. 1870 and 1899) where the CUST 4 ledgers print 'Madder' and 'Madder Root' as separate headings every year to 1880; the joint heading names both, so each one's figures are within its total. The sum against the ledgers has not been tested.",
+          "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:1458 Madder Madder Root Garancine and Munjeet): From 1882 the CUST 4 ledgers print one heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Madder, Madder Root, Garancine, and Munjeet' (45 lines, 1882-1899) where to 1880 they printed 'Madder', 'Madder Root', 'Garancine' and 'Munjeet' separately; the joint heading names all four, so each one's figures are within its total. The sum against the earlier separate headings has not been tested.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
@@ -24151,6 +24161,14 @@
         },
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:06/0634/#concept"
+        },
+        {
+          "@id": "htc:14/1458/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -28251,6 +28269,14 @@
         {
           "@value": "Curated fields — source_taxon remove: Indian mulberry (al dye), tangential.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0634 Madder and Madder Root): The Annual Statement of Trade prints one heading 'Madder and Madder Root' (Layer 1 rows 1860-1899, e.g. 1870 and 1899) where the CUST 4 ledgers print 'Madder' and 'Madder Root' as separate headings every year to 1880; the joint heading names both, so each one's figures are within its total. The sum against the ledgers has not been tested.",
+          "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:1458 Madder Madder Root Garancine and Munjeet): From 1882 the CUST 4 ledgers print one heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Madder, Madder Root, Garancine, and Munjeet' (45 lines, 1882-1899) where to 1880 they printed 'Madder', 'Madder Root', 'Garancine' and 'Munjeet' separately; the joint heading names all four, so each one's figures are within its total. The sum against the earlier separate headings has not been tested.",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -28280,6 +28306,14 @@
       "skos:related": [
         {
           "@id": "htc:00/0062/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:06/0634/#concept"
+        },
+        {
+          "@id": "htc:14/1458/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -41936,11 +41970,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_53_Dyeing_Tanning_Colouring",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1458 Madder Madder Root Garancine and Munjeet): From 1882 the CUST 4 ledgers print one heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Madder, Madder Root, Garancine, and Munjeet' (45 lines, 1882-1899) where to 1880 they printed 'Madder', 'Madder Root', 'Garancine' and 'Munjeet' separately; the joint heading names all four, so each one's figures are within its total. The sum against the earlier separate headings has not been tested.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1855,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:14/1458/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -48376,6 +48421,14 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:02/0242/#concept"
+        },
+        {
+          "@id": "htc:03/0302/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -68378,6 +68431,10 @@
         {
           "@value": "Curated fields — source_taxon remove: Munjeet is Indian madder. | source_taxon add: Munjeet = Indian madder.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:1458 Madder Madder Root Garancine and Munjeet): From 1882 the CUST 4 ledgers print one heading 'Dye-stuffs, and Substances for Tanning or Dyeing, Madder, Madder Root, Garancine, and Munjeet' (45 lines, 1882-1899) where to 1880 they printed 'Madder', 'Madder Root', 'Garancine' and 'Munjeet' separately; the joint heading names all four, so each one's figures are within its total. The sum against the earlier separate headings has not been tested.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1861,
@@ -68385,6 +68442,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:14/1458/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -94090,6 +94152,20 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:02/0242/#concept"
+        },
+        {
+          "@id": "htc:03/0302/#concept"
+        },
+        {
+          "@id": "htc:05/0524/#concept"
+        },
+        {
+          "@id": "htc:09/0986/#concept"
         }
       ],
       "skos:broadMatch": [

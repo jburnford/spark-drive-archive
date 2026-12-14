@@ -4,9 +4,9 @@
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
 <void.ttl#dataset> a void:Dataset ;
-    dcterms:title "Open Empire historical trade vocabulary and industry network"@en ;
+    dcterms:title "Global Ghost Acres historical trade vocabulary and industry network"@en ;
     foaf:homepage <https://jimclifford.ca/spark-drive-archive/> ;
-    void:dataDump <data/open-empire.ttl.gz> ;
-    void:triples 72506 ;
+    void:dataDump <data/global-ghost-acres.ttl.gz> ;
+    void:triples 72524 ;
     void:exampleResource <id/00/0056/#concept> ;
     void:vocabulary <http://www.w3.org/2004/02/skos/core#> .

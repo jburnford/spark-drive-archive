@@ -5,7 +5,7 @@ Trades Journal*. Both ends of each voyage are known at port level: the port of l
 
 The data come from a separate project, [timber-data](https://github.com/jburnford/timber-data), where the
 journal pages were photographed, read by Gemini 2.5 Pro and parsed by a deterministic pipeline. This layer takes
-that project's aggregate graph (`kg/timber_kg.json`), links its ports and product names to Open Empire's place
+that project's aggregate graph (`kg/timber_kg.json`), links its ports and product names to the project's place
 and commodity vocabularies, and keeps the result apart from the hand-transcribed data and from the CUST 4
 ledgers. It is built by `scripts/build_ttj_layer.py`.
 

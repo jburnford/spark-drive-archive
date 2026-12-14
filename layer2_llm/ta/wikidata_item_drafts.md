@@ -24,7 +24,7 @@ All QIDs and property IDs came from the Wikidata MCP search on 2026-12-08 and we
   | natural product of taxon (P1582) | the plant |
   | has use (P366) | fertilizer (Q83323) or fodder (Q211439) |
   | different from (P1889) | items with similar names |
-  | exact match (P2888) | the Open Empire concept IRI |
+  | exact match (P2888) | the Global Ghost Acres concept IRI |
   | stated in (P248) | reference to the journal |
   | reference URL (P854) | reference to the concept page |
 
