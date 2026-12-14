@@ -28,7 +28,9 @@ RETURN c.id AS input_id, c.label AS input, u.role_label AS role, u.citation AS e
        [s IN sibs WHERE NOT s IN xs AND NOT s IN downs AND NOT s IN ups | s.label] AS printed_with_it
 ORDER BY role, input;
 
-// 2. CUST 4: value by origin (place as it was) in each year, by the heading it was printed under
+// 2. CUST 4: value by origin (place as it was) in each year, by the heading it was printed under.
+//    A commodity-year whose value is known to be short (f.withheld, see layer2_llm/cust4/cust4_values_withheld.tsv)
+//    is returned with value_pounds null and the reason in `withheld`: do not add it up or chart it.
 MATCH (c:Commodity)-[:USED_IN]->(:Industry {label: $industry})
 MATCH (c)-[:SAME_GOODS_AS*0..3]-(x:Commodity)
 OPTIONAL MATCH (x)-[:INCLUDES*0..3]->(down:Commodity)
@@ -44,8 +46,9 @@ WITH c, m.s AS s, m.how AS how
 MATCH (f:Flow)-[:OF]->(s) WHERE f.year IN $years AND f.value > 0
 OPTIONAL MATCH (f)-[r:FROM]->(p:Place)
 WITH c, how, s.label AS heading, f.year AS year, coalesce(p.label, f.origin_as_printed) AS origin,
-     r.relation AS relation, sum(f.value) AS value
-RETURN c.label AS input, how, heading, year, origin, relation, round(value) AS value_pounds
+     r.relation AS relation, f.withheld AS withheld, sum(f.value) AS value
+RETURN c.label AS input, how, heading, year, origin, relation,
+       CASE WHEN withheld IS NULL THEN round(value) END AS value_pounds, withheld
 ORDER BY input, how, heading, year, value_pounds DESC;
 
 // 3. Urquhart: ports whose printed export list names the input, by edition

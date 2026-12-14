@@ -9,6 +9,9 @@ Output: layer2_llm/cust4/
           cust4_headings.tsv          every distinct heading, how it was read, which concept it maps to and why
           cust4_units.tsv             every unit spelling and its normalised key
           cust4_repeated_images.tsv   page images transcribed twice, and the copy left out of the layer
+          cust4_values_withheld.tsv   commodity-years whose value total is known to be short or wrong, left out of
+                                      charts and maps (qa flag value_withheld or year_withheld); see
+                                      mark_values_withheld and curated_cust4_withheld.tsv
   (row_kind: entry; country_total, the ledger's own total of a country; origin_total, a combined account whose
    parts are also entered that year, see curated_cust4_origin_totals.tsv; other_account,
    a section that is a different account, see curated_cust4_other_accounts.tsv; repeated_line, a line
@@ -872,6 +875,114 @@ SUMMARY_MIN_LINES, SUMMARY_DISTINCT_SHARE, SUMMARY_HEADED_SHARE = 4, 0.8, 0.15
 FACING_MIN_LINES, FACING_MATCH_SHARE = 5, 0.3
 
 
+WITHHELD_SHARE = 0.10  # a commodity's year is withheld when lines whose value cannot be read hide this share of it
+UNREAD_VALUE = ("value_not_lsd", "value_lsd_out_of_range", "real_value_not_lsd", "real_value_lsd_out_of_range")
+
+
+def legible_pounds(printed):
+    """The pounds of a value printed as pounds.shillings.pence whose pounds are read and only the shillings or
+    pence are not (324109.1[?].6 -> 324109); None when the pounds themselves are unread."""
+    m = re.fullmatch(r"\s*(\d[\d,]*)\s*\.[^.]*\.[^.]*", printed or "")
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def mark_values_withheld(obs, labels, flags_count):
+    """Commodity-years whose value total is known to be wrong, so that charts and maps leave them out.
+
+    Automatic: a ledger line whose value is printed but cannot be read (a digit illegible in the OCR,
+    146[?]4[?][?].7.[?]) has no value, and the commodity's total for the year comes out short with nothing to
+    show it. For each line its widest division is taken (United Kingdom, Great Britain, England, as the map does);
+    the value hidden by an unread line is its pounds when those are legible and only shillings or pence are not
+    (2235.7.6[?]: 2,235), else its quantity at the average value per unit of the readable lines of the same
+    commodity, year and unit family. The estimate only decides the flag; no figure is
+    changed. A commodity-year is withheld when the estimate is WITHHELD_SHARE of its value or more, or when unread
+    lines that cannot be estimated (no quantity read) are WITHHELD_SHARE of its lines or more.
+    By hand: curated_cust4_withheld.tsv names commodity-years (or whole years, concept left empty) found wrong
+    by a person, with the reason.
+    Every row of a withheld commodity-year gets the flag value_withheld (whole year: year_withheld). Returns one
+    row per withheld commodity-year for cust4_values_withheld.tsv."""
+    scales = cust4_units.load_scales()
+    order = ("United Kingdom", "Great Britain", "England")
+    lines = defaultdict(dict)
+    for rec in obs:
+        if rec["row_kind"] == "entry" and rec["concept_id"]:
+            lines[rec["vol_id"], rec["image_seq"], rec["row_idx"]][rec["destination"]] = rec
+    cy = defaultdict(lambda: {"lines": 0, "value": 0.0, "qv": Counter(), "q": Counter(), "unread": 0,
+                              "unread_q": Counter(), "unread_qn": Counter(), "unread_noq": 0, "unread_lp": 0,
+                              "example": None})
+    for divs in lines.values():
+        rec = next((divs[d] for d in order if d in divs), None) or max(
+            divs.values(), key=lambda r: float(r["value_pounds"] or r["real_value_pounds"] or 0))
+        g = cy[rec["year"], rec["concept_id"]]
+        g["lines"] += 1
+        q = cust4_units.read_quantity(rec["amount_corrected"] or rec["amount_as_printed"], rec["unit_norm"], scales)
+        v = rec["value_pounds"] or rec["real_value_pounds"]
+        if v:
+            g["value"] += float(v)
+            if q:
+                g["qv"][q[0]] += float(v)
+                g["q"][q[0]] += float(q[1])
+        elif any(f in rec["qa_flags"].split(";") for f in UNREAD_VALUE):
+            g["unread"] += 1
+            lp = legible_pounds(rec["value_as_printed"] or rec["real_value_as_printed"])
+            if lp is not None:
+                g["unread_lp"] += lp
+            elif q:
+                g["unread_q"][q[0]] += float(q[1])
+                g["unread_qn"][q[0]] += 1
+            else:
+                g["unread_noq"] += 1
+            size = float(q[1]) if q else 0.0
+            if g["example"] is None or size > g["example"][0]:
+                g["example"] = (size, rec)
+    out = {}
+    for (year, cid), g in cy.items():
+        if not g["unread"]:
+            continue
+        est, noq = float(g["unread_lp"]), g["unread_noq"]
+        for fam, qty in g["unread_q"].items():
+            if g["q"][fam]:
+                est += qty * g["qv"][fam] / g["q"][fam]
+            else:
+                noq += g["unread_qn"][fam]
+        share = est / (g["value"] + est) if g["value"] + est else 1.0
+        if share >= WITHHELD_SHARE or noq >= WITHHELD_SHARE * g["lines"]:
+            ex = g["example"][1]
+            out[year, cid] = {
+                "year": year, "concept_id": cid, "concept_label": labels.get(cid, ""), "reason": "value_unread",
+                "ledger_lines": g["lines"], "lines_value_unread": g["unread"], "value_read": round(g["value"]),
+                "value_unread_estimate": round(est), "share_unread_estimate": f"{share:.2f}",
+                "example_record": ex["record_id"], "example_origin": ex["origin_as_printed"],
+                "example_value_as_printed": ex["value_as_printed"] or ex["real_value_as_printed"],
+                "rationale": "Lines whose value is printed but not read hide an estimated "
+                             f"{share:.0%} of the year's value (estimate from their legible pounds, "
+                             "or else their quantities)."}
+    hand_years = set()
+    for i, r in enumerate(read_tsv(OUT / "curated_cust4_withheld.tsv"), 2):
+        if not r["year"] or not r["reason"] or not r["rationale"].strip():
+            raise SystemExit(f"curated_cust4_withheld.tsv line {i}: year, reason and rationale are required")
+        cid = r["concept_id"]
+        if cid and labels.get(cid) != r["concept_label"]:
+            raise SystemExit(f"curated_cust4_withheld.tsv line {i}: {cid} is labelled {labels.get(cid)!r}, "
+                             f"not {r['concept_label']!r}")
+        if cid and (r["year"], cid) not in cy:
+            raise SystemExit(f"curated_cust4_withheld.tsv line {i}: no {cid} lines in {r['year']} (stale?)")
+        if not cid:
+            hand_years.add(r["year"])
+        row = out.setdefault((r["year"], cid), {"year": r["year"], "concept_id": cid,
+                                                "concept_label": r["concept_label"], "reason": r["reason"]})
+        if row["reason"] != r["reason"]:
+            row["reason"] = f"{row['reason']};{r['reason']}"
+        row["rationale"] = (row.get("rationale", "") + " " if row.get("rationale") else "") + r["rationale"].strip()
+    for rec in obs:
+        flag = ("year_withheld" if rec["year"] in hand_years else
+                "value_withheld" if (rec["year"], rec["concept_id"]) in out else "")
+        if flag:
+            rec["qa_flags"] = ";".join(x for x in (rec["qa_flags"], flag) if x)
+            flags_count[flag] += 1
+    return sorted(out.values(), key=lambda r: (r["year"], r["concept_id"]))
+
+
 def mark_abstract_lines(obs, origin_xw, flags_count):
     """Lines entered under an origin that is itself a sum over countries (action 'total' in the origin crosswalk:
     the abstract at the end of a volume, entered as "United Kingdom", "Abstract", "All Countries" and the like, and
@@ -1351,6 +1462,8 @@ def main():
     fixes += reconcile_quantities_with_abstracts(obs, load_origin_crosswalk(), flags_count)
     print("figures corrected:", dict(Counter((x["field"].split("_")[0], x["rule"]) for x in fixes)))
     mark_abstract_lines(obs, load_origin_crosswalk(), flags_count)
+    withheld = mark_values_withheld(obs, labels, flags_count)
+    print("commodity-years withheld from charts:", len(withheld))
 
     OUT.mkdir(parents=True, exist_ok=True)
     with gzip.GzipFile(OUT / "cust4_observations.tsv.gz", "wb", mtime=0) as gz:
@@ -1391,6 +1504,14 @@ def main():
         w = csv.DictWriter(fh, fieldnames=fix_cols, delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(fixes)
+
+    wh_cols = ["year", "concept_id", "concept_label", "reason", "ledger_lines", "lines_value_unread", "value_read",
+               "value_unread_estimate", "share_unread_estimate", "example_record", "example_origin",
+               "example_value_as_printed", "rationale"]
+    with open(OUT / "cust4_values_withheld.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=wh_cols, delimiter="\t", lineterminator="\n", restval="")
+        w.writeheader()
+        w.writerows(withheld)
 
     with open(OUT / "cust4_units.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")

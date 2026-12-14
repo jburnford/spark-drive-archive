@@ -387,6 +387,7 @@ def main():
             return None if q is None else (q[0], float(q[1]))
 
         lines, measures = {}, defaultdict(Counter)
+        withheld_cy = {}
         with gzip.open(obs_path, "rt", encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 if r["row_kind"] == "entry":  # every ledger line's unit is checked, in partial years too
@@ -401,6 +402,11 @@ def main():
                 # years only partly transcribed are kept out of the map and the chart for now: missing countries
                 # would make their shares and totals mislead
                 if r["year"] in led_partial:
+                    continue
+                # commodity-years whose value is known to be short (cust4_values_withheld.tsv): left out, so a chart
+                # shows a gap rather than a wrong figure
+                if "value_withheld" in r["qa_flags"] or "year_withheld" in r["qa_flags"]:
+                    withheld_cy.setdefault(r["year"], set()).add(r["concept_id"])
                     continue
                 key = (r["vol_id"], r["image_seq"], r["row_idx"])
                 l = lines.setdefault(key, {"o": okey(r["origin_as_printed"]), "y": r["year"], "c": r["concept_id"], "v": {},
@@ -521,6 +527,7 @@ def main():
         (DOCS_HTML.parent / "data" / "cust4-map.json").write_text(
             json.dumps({"years": map_years, "places": map_places, "unplaced": unplaced["y"], "subs": sub_labels,
                         "withheld": led_partial,
+                        "withheld_values": {y: sorted(c) for y, c in sorted(withheld_cy.items())},
                         "measures": {y: measures[y].most_common(1)[0][0] for y in map_years if measures[y]}},
                        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

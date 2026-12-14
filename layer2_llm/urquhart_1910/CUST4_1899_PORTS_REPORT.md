@@ -2,30 +2,30 @@
 
 Made by `scripts/link_cust4_urquhart_ports.py`. See README.md (section *Supplying ports*) for the method.
 
-The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,047 flows (origin and commodity), £481,538,743 declared value, from 112 origins.
+The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,016 flows (origin and commodity), £481,296,581 declared value, from 112 origins.
 
 ## Coverage by value
 
 | link_status | value | share |
 |---|---:|---:|
-| ports_found | £454,492,703 | 94.4% |
-| no_port_exports_it | £24,477,041 | 5.1% |
+| ports_found | £454,290,286 | 94.4% |
+| no_port_exports_it | £24,437,331 | 5.1% |
 | ports_without_export_lists | £875,546 | 0.2% |
 | region_without_ports | £0 | 0.0% |
-| no_urquhart_ports | £1,693,453 | 0.4% |
+| no_urquhart_ports | £1,693,418 | 0.4% |
 
 | strongest match | value | share |
 |---|---:|---:|
-| same_concept | £160,620,229 | 33.4% |
+| same_concept | £160,620,187 | 33.4% |
 | same_commodity | £18,568,874 | 3.9% |
 | includes_kind | £5,680,599 | 1.2% |
 | term_covers_group | £45,059,319 | 9.4% |
-| same_group | £185,431,010 | 38.5% |
+| same_group | £185,228,635 | 38.5% |
 | term_covers_sector | £17,292,822 | 3.6% |
 | residual_heading_in_group | £21,839,850 | 4.5% |
-| none | £27,046,040 | 5.6% |
+| none | £27,006,295 | 5.6% |
 
-Origins with no port in Urquhart: Channel Islands (£1,526,612); Madeira (£64,442); Gibraltar (£48,805); Whale Fisheries:- Northern (£35,592); Western coast of Africa not particularly designated (£11,316); Western Coast of Africa not particularly designated (£4,327); Spanish Possessions in Western Africa (Including Fernando Po) (£2,113); St. Helena (£246)
+Origins with no port in Urquhart: Channel Islands (£1,526,577); Madeira (£64,442); Gibraltar (£48,805); Whale Fisheries:- Northern (£35,592); Western coast of Africa not particularly designated (£11,316); Western Coast of Africa not particularly designated (£4,327); Spanish Possessions in Western Africa (Including Fernando Po) (£2,113); St. Helena (£246)
 
 ## The largest flows
 

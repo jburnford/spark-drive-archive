@@ -69,6 +69,10 @@ text claims (with quote, page and printing year), all tied to places and sources
   `(Flow|Listing|Claim)-[:IN]->(Source)`, `(Commodity)-[:USED_IN]->(Industry)`,
   `(Commodity)-[:SAME_GOODS_AS|INCLUDES]-(Commodity)`, `(Commodity)-[:FORM_OF]->(Substance)`,
   `(Claim)-[:OF_SUBSTANCE]->(Substance)`. Details in `scripts/build_graph.py`.
+- **Withheld values:** a commodity-year whose CUST 4 value is known to be short (a value the OCR could not
+  read, or an error found by hand in `curated_cust4_withheld.tsv`) is listed in `cust4_values_withheld.tsv`,
+  flagged `value_withheld` / `year_withheld` on its ledger lines and `withheld` on its Flows. Leave it out of
+  charts, maps and sums; the chain query returns its value as null.
 - **Limits:** a claim reaches a commodity only through a gazetteer form that names one concept, or a
   substance group when the form names several concepts of one group or the printed word is the group's
   own name ("rubber", "tin"; broad groups such as *wood* or *seed* excluded). Names that reach none are listed in `build/graph/claim_commodities_unlinked.tsv`, so absence in the graph is

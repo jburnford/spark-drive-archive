@@ -246,7 +246,12 @@ def main():
             if r["row_kind"] != "entry" or r["concept_id"] not in concepts:
                 continue
             k = (int(r["year"]), r["concept_id"], cust4_key(r["origin_as_printed"]))
-            g = agg.setdefault(k, {"lines": 0, "valued": 0, "value": 0.0, "printed": Counter(), "headings": Counter()})
+            g = agg.setdefault(k, {"lines": 0, "valued": 0, "value": 0.0, "printed": Counter(), "headings": Counter(),
+                                   "withheld": ""})
+            # a commodity-year whose value is known to be short (cust4_values_withheld.tsv): kept, but marked
+            for fl in ("year_withheld", "value_withheld"):
+                if fl in r["qa_flags"]:
+                    g["withheld"] = fl
             g["lines"] += 1
             g["printed"][r["origin_as_printed"]] += 1
             g["headings"][r["heading_full"]] += 1
@@ -258,9 +263,9 @@ def main():
         fid = f"flow:{year}:{cid}:{okey}"
         sid = source(f"src:cust4:{year}", f"TNA CUST 4 import ledger, {year}", year, "cust4_ledger")
         W.write("flow", ["id:ID", "year:int", "origin_key", "origin_as_printed", "headings", "lines:int",
-                         "valued_lines:int", "value:float", ":LABEL"],
+                         "valued_lines:int", "value:float", "withheld", ":LABEL"],
                 [fid, year, okey, " | ".join(g["printed"]), " | ".join(g["headings"]), g["lines"], g["valued"],
-                 round(g["value"], 2) if g["valued"] else None, "Flow"])
+                 round(g["value"], 2) if g["valued"] else None, g["withheld"] or None, "Flow"])
         W.write("rel_of", [":START_ID", ":END_ID", ":TYPE"], [fid, cid, "OF"])
         W.write("rel_in", [":START_ID", ":END_ID", ":TYPE"], [fid, sid, "IN"])
         o = origins.get(okey)
