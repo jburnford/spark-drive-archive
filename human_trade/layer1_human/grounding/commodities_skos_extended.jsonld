@@ -573,7 +573,7 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "dcterms:created": {
-        "@value": "2026-12-13",
+        "@value": "2026-12-14",
         "@type": "xsd:date"
       },
       "owl:versionInfo": "7.2",
@@ -17334,6 +17334,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1045 Cotton Raw, and Waste of): The 1872 ledger (CUST 4/67) and the 1871 Annual Statement print raw cotton and its waste on one line, \"Cotton Raw and Waste of\"; 1865-1870 print Cotton, Raw and Cotton, Raw, Waste of on separate lines for the same countries. Raw cotton is part of the joint heading's total.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -17344,6 +17350,11 @@
       "oe:sameCommodityAs/#resource": [
         {
           "@id": "htc:03/0308/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:10/1045/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -28885,6 +28896,12 @@
         "@value": "the blowings and refuse collected in cotton mills, used for paper-making and other purposes. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 458]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1045 Cotton Raw, and Waste of): The 1872 ledger (CUST 4/67) and the 1871 Annual Statement print raw cotton and its waste on one line, \"Cotton Raw and Waste of\"; 1865-1870 print the waste on its own line (Cotton, Raw, Waste of). Cotton waste is part of the joint heading's total.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n458"
@@ -28903,6 +28920,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:10/1045/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -71767,6 +71789,14 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:01/0141/#concept"
+        },
+        {
+          "@id": "htc:03/0309/#concept"
         }
       ],
       "skos:broadMatch": [

@@ -9,6 +9,7 @@
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_1926>, <http://vocab.getty.edu/aat/300183670>, <http://www.wikidata.org/entity/Q11457>, <http://zbw.eu/stw/descriptor/14055-5> ;
     skos:broader <id/sub/sub_bast_plant_wd_q11457/#concept> ;
     skos:definition "the blowings and refuse collected in cotton mills, used for paper-making and other purposes. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 458]"@en ;
+    skos:editorialNote "Curated link (narrower kind of htc:1045 Cotton Raw, and Waste of): The 1872 ledger (CUST 4/67) and the 1871 Annual Statement print raw cotton and its waste on one line, \"Cotton Raw and Waste of\"; 1865-1870 print the waste on its own line (Cotton, Raw, Waste of). Cotton waste is part of the joint heading's total."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0309" ;
     skos:prefLabel "Cotton Waste"@en ;
@@ -24,6 +25,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/10/1045/#concept> ;
     <ontology/observationCount/#resource> "124"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;
