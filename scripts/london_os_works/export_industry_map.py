@@ -2,8 +2,10 @@
 
 OS works and directory sites are classified with the draft list's words (the same matcher as
 scripts/test_draft_industry_list.py). A directory site matches an OS works that shares a draft
-industry (strict, when also placed by house number or junction) or a sector (loose), within
-100 m (house number), 150 m (junction) or 40 m of its street line (mid-street).
+industry, within 100 m (house number), 150 m (junction) or 40 m of its street line (mid-street):
+strict when placed by house number or junction, loose when placed only to the street. Nearness
+alone, or a shared sector (saw mills and steam printers are both "wood, paper and print"), is
+not a match: the two must make the same kind of thing.
 """
 from paths import HERE, LDN, ST, DIRS, TEST, WD  # noqa: E402,F401  (also puts scripts/ on sys.path)
 import csv, json, math, os, re, sys
@@ -98,7 +100,7 @@ S['inds'] = S.text.map(match)
 S['secs'] = [{sector_of[i] for i in ii} for ii in S.inds]
 
 # ---- match directory sites to OS works by shared industry / sector
-work_hits = defaultdict(list)   # record_id -> [(strict, site index)]
+work_hits = defaultdict(list)   # record_id -> [(strict, site index, distance m)]
 site_res = {}
 for ed in ('1893', '1865'):
     E = W[W.edition == ed].reset_index(drop=True)
@@ -112,23 +114,21 @@ for ed in ('1893', '1865'):
             geom, radius = Point(r.x, r.y), (150 if r.precision == 'at_junction' else 100)
         best = None
         for j in wt.query(geom, predicate='dwithin', distance=radius):
-            same_ind = bool(set(r.inds) & set(E.inds[j]))
-            same_sec = bool(r.secs & E.secs[j]) or not r.inds or not E.inds[j]
-            if not (same_ind or same_sec):
-                continue
-            strict = same_ind and r.precision != 'street'
+            if not set(r.inds) & set(E.inds[j]):
+                continue   # near is not enough: the entry must make what the works makes
+            strict = r.precision != 'street'
             d = geom.distance(E.geometry[j])
-            key = (not strict, not same_ind, d)
+            key = (not strict, d)
             if best is None or key < best[0]:
                 best = (key, j, strict, round(d))
         if best:
             _, j, strict, d = best
             rid = E.record_id[j]
             if ed == '1893':
-                work_hits[rid].append((strict, r.Index))
+                work_hits[rid].append((strict, r.Index, d))
             site_res.setdefault(r.Index, {})[ed] = (rid, E.map_name[j], d, strict)
         if ed == '1865' and best:
-            work_hits[E.record_id[best[1]]].append((best[2], r.Index))
+            work_hits[E.record_id[best[1]]].append((best[2], r.Index, best[3]))
 
 # ---- streets, entries and tests (unchanged from the street map)
 g = G.copy()
@@ -185,10 +185,11 @@ for r in Wll.itertuples():
     polys = [geom] if geom.geom_type == 'Polygon' else list(geom.geoms)
     hits = work_hits.get(r.record_id, [])
     if r.edition == '1893':
-        st = 0 if any(s for s, _ in hits) else 1 if hits else 2 if r.reachable else 3
+        st = 0 if any(h[0] for h in hits) else 1 if hits else 2 if r.reachable else 3
     else:
-        st = 0 if any(s for s, _ in hits) else 1 if hits else 2 if r.reachable else 3
-    first = sorted(hits, key=lambda h: not h[0])[0][1] if hits else None
+        st = 0 if any(h[0] for h in hits) else 1 if hits else 2 if r.reachable else 3
+    # the firm: strict before loose, a works-tier entry (manufacturer) before others, then nearest
+    first = min(hits, key=lambda h: (not h[0], S.tier[h[1]] != 'works', h[2]))[1] if hits else None
     firm = full_firm(S.name[first], S.entry_text[first]) if first is not None else ''
     trade = S.trade[first] if first is not None else ''
     works.append([r.edition, r.map_name, r.map_type, rec.products_field.get(r.record_id, ''),

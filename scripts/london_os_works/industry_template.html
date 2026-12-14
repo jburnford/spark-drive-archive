@@ -150,7 +150,7 @@ input[type=search] { width: 100%; padding: 7px 9px; border: 1px solid var(--line
       label with no process in it (<i>Crown Works</i>) takes the coder's type where that type
       points to one industry. <b>Agreement.</b> A directory dot matches an OS works of the same
       industry within 100 m (placed by house number), 150 m (at a junction), or when its street
-      passes within 40 m (placed mid-street; loose). Same sector only also counts as loose.
+      passes within 40 m (placed mid-street; loose).
       <br><br>Sources: OS works layers (your swipe map); PO London 1895 and Kelly's Suburban 1896
       (Leicester scans, CC BY-NC); streets from the EPFL OS text layer (internal) and
       OpenStreetMap (ODbL).</p>
@@ -176,7 +176,7 @@ const SRC = ['Post Office London 1895', "Kelly's Suburban 1896"];
 const VIA = ['its label', "the coder's type (label names no process)", "nothing: the label names no product and the coder's type is General",
   'a directory entry that names the works', "the coder's type, to its sector only (the type covers several industries)", 'a reading of the OS sheet by hand'];
 const GG = t => 'https://www.gracesguide.co.uk/' + encodeURI(t.trim().replace(/ /g, '_'));
-const WSTAT = ['Directory-first check: a directory factory of the same industry is placed on it', 'Directory-first check: a directory factory matches loosely (same sector, or placed mid-street)',
+const WSTAT = ['Directory-first check: a directory factory of the same industry is placed on it', 'Directory-first check: a directory factory of the same industry is placed only to the street here (loose)',
   'Directory-first check: a directory street is drawn past it, but no factory on that street matches', 'Directory-first check: not tested (no directory street drawn within 40 m)'];
 
 // ---- state
@@ -243,7 +243,7 @@ const wShapes = D.works.map(w => {
       : gname ? `<a href="${GG(gname)}" target="_blank" rel="noopener">${esc(gname)} ↗</a> <span class="pp-muted">(page title from the directory name; Grace's may have no page by that title)</span>` : '';
     const q = qid ? `<br>Wikidata (${esc(qis)}): <a href="https://www.wikidata.org/wiki/${qid}" target="_blank" rel="noopener">${esc(qlab)} · ${qid} ↗</a>${chk === 'probable' ? ' <span class="pp-muted">(probable)</span>' : ''}` : '';
     if (chk === 'loose') return `<div class="nm" style="border-left-style:dashed"><b>Nearby directory firm (loose match):</b> ${esc(lf)}${g ? "<br>Grace's Guide (company): " + g : ''}` +
-      `<br><span class="pp-muted">Same sector or placed only to the street, not to this works: it may not be this firm.</span></div>`;
+      `<br><span class="pp-muted">Same industry, but placed only to the street, not to this works: it may not be this firm.</span></div>`;
     return `<div class="nm"><b>Firm:</b> ${esc(lf)}${chk === 'probable' ? ' <span class="pp-muted">(probable)</span>' : ''}${g ? "<br>Grace's Guide (company): " + g : ''}${q}` + (note ? `<br><span class="pp-muted">${esc(note)}</span>` : '') + `</div>`;
   };
   const pop = () => `<b>${esc(name)}</b><br>OS map ${ed === '1893' ? '1893–95' : '1865–75'} · coder's type: ${esc(type)}` +
@@ -384,7 +384,7 @@ function legend() {
     row(NAMED, 'thick blue outline: named in the directory, found from the OS label (Silvertown pilot, gas works)', 1);
   else if (mode === 'match') L_.innerHTML =
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div><b style="font-size:12px">OS works (shapes)</b>' +
-    row(NAMED, 'named in the directory, found from the OS label (Silvertown pilot, gas works)', 1) + row(WCOL[0], 'a directory factory of the same industry is placed here', 1) + row(WCOL[1], 'one of the same sector is placed here', 1) + row(WCOL[2], 'a directory street is drawn here, but no factory on it', 1) + row(WCOL[3], 'grey: no directory street drawn here, so not tested', 1) +
+    row(NAMED, 'named in the directory, found from the OS label (Silvertown pilot, gas works)', 1) + row(WCOL[0], 'a directory factory of the same industry is placed here', 1) + row(WCOL[1], 'one of the same industry is placed only to the street here', 1) + row(WCOL[2], 'a directory street is drawn here, but no factory on it', 1) + row(WCOL[3], 'grey: no directory street drawn here, so not tested', 1) +
     '</div><div><b style="font-size:12px">Directory (dots)</b>' +
     row(MCOL[0], 'on an OS works, same industry') + row(MCOL[1], 'loose match') + row(MCOL[2], '1865–75 works only') + row(MCOL[3], 'not on the OS maps') + '</div></div>';
   else L_.innerHTML = row(NAMED, 'thick blue outline: named in the directory, found from the OS label', 1) + row(css('--e1893'), 'OS 1893–95 works', 1) + row(css('--e1865'), 'OS 1865–75 works (tick it under Show)', 1) +
