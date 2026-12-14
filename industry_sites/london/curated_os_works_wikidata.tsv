@@ -30,8 +30,8 @@ os1865_0706	Thames Tunnel Mill (Flour)	Q26665598	Thames Tunnel Mills	yes
 os1893_0171	Thames Tunnel Mill (Flour)	Q26665598	Thames Tunnel Mills	yes	
 os1865_0764	Horse Shoe Brewery	Q16994302	Horse Shoe Brewery	yes	
 os1893_0600	Horse Shoe Brewery	Q16994302	Horse Shoe Brewery	yes	
-os1865_0770	Royal Arsenal	Q67313854;Q26350129;Q27082006;Q27080556	Royal Arsenal buildings (4 listed)	yes	
-os1893_0651	Royal Arsenal	Q67313854;Q26350129;Q27082006;Q27080556	Royal Arsenal buildings (4 listed)	yes	
+os1865_0770	Royal Arsenal	Q2170996;Q67313854;Q26350129;Q27082006;Q27080556	Royal Arsenal (site) + 4 listed buildings	yes	Q2170996 is the Royal Arsenal itself (arsenal, inception 1671, has-part lists the four buildings); added 2026-12-13.
+os1893_0651	Royal Arsenal	Q2170996;Q67313854;Q26350129;Q27082006;Q27080556	Royal Arsenal (site) + 4 listed buildings	yes	Q2170996 is the Royal Arsenal itself (arsenal, inception 1671, has-part lists the four buildings); added 2026-12-13.
 os1893_0898	Distillery	Q26407116	Gilbey House	probable	Wikidata: former Gilbey's gin distillery; not checked against the directory.
 os1865_0852	Malthouse	Q130244127	Hammersmith Brewery	probable	Malthouse within the brewery site.
 os1893_1083	Malthouse	Q130244127	Hammersmith Brewery	probable	Malthouse within the brewery site.
@@ -39,8 +39,8 @@ os1893_0585	Cannon Brewery	Q27084038	The Cannon Brewery Building	yes
 os1893_0644	Deptford Distillery	Q26354163	Holland And Company's Distillery	probable	17 m from the shape.
 os1893_0852	Burrell's Wharf (Color Works)	Q5000413	Burrells Wharf	yes	
 os1893_0887	Albion Brewery	Q26318855	Albion Brewery (Entrance Block)	yes	
-os1865_0032	Vinegar, British Wine & Mineral Water Manufactory	Q26318063	The Vat House	probable	Wikidata: part of a former vinegar factory.
-os1893_0054	Vinegar, British Wine & Mineral Water Manufactory	Q26318063	The Vat House	probable	Wikidata: part of a former vinegar factory.
+os1865_0032	Vinegar, British Wine & Mineral Water Manufactory	Q116486774;Q26318063	Beaufoy Vinegar Factory / The Vat House	yes	Q116486774 Beaufoy Vinegar Factory (factory, South Lambeth Road, inception 1810/1812, demolished; alias British Vinegar Works); added 2026-12-13. Wikidata: part of a former vinegar factory.
+os1893_0054	Vinegar, British Wine & Mineral Water Manufactory	Q116486774;Q26318063	Beaufoy Vinegar Factory / The Vat House	yes	Q116486774 Beaufoy Vinegar Factory (factory, South Lambeth Road, inception 1810/1812, demolished; alias British Vinegar Works); added 2026-12-13. Wikidata: part of a former vinegar factory.
 os1893_0949	Great Eastern Railyard	Q7621999	Stratford Works	yes	"The sheet reads ""Stratford Works"" inside this shape; Wikidata's point for the workshops is 23 m outside its edge."
 os1865_0086	Courage`s Brewery	Q4752667	Anchor Brewhouse	probable	Wikidata: former brewery in Shad Thames; its point is 22 m outside this shape.
 os1893_0146	Courage`s Brewery	Q4752667	Anchor Brewhouse	probable	Wikidata: former brewery in Shad Thames; its point is 22 m outside this shape.
@@ -48,3 +48,8 @@ os1893_0049	Nine Elms Locomotive Works	Q7038300	Nine Elms Locomotive Works	proba
 os1865_0203	Blackwall Yard	Q880959	Blackwall Yard	probable	Agent research (east_inner batch) 2026-12-13. Polygon may cover Green's eastern half or the whole yard (Money_Wigram_and_Sons also on Grace's). Blackwall Yard Q880959 is 126 m from centroid of the 2.7 ha polygon (about 35 m beyond its equivalent radius); WD point is generic.
 os1893_0992	Telegraph Works	Q5376061	Enderby's Wharf	yes	Agent research (east_outer batch) 2026-12-13. works_qid Q5376061 is 13 m from centroid; it is typed as a wharf but described as the cable manufacturer's site. Duplicate company item Q106782555 'Telegraph Construction and Maintenance' also exists
 os1865_0208	Thames Iron Works	Q7100192	Orchard House Yard	yes	Agent research (east_outer batch) 2026-12-13. works_qid Q7100192 (shipyard, Middlesex side) is 38 m from centroid
+os1865_0800	Ram Brewery	Q17531955	Ram (youngs) Brewery Complex	yes	Q17531955 Ram (youngs) Brewery Complex: Listed brewery complex, works item (Agent research, big-sites batch, 2026-12-13.)
+os1893_0954	Ram Brewery	Q17531955;Q26670453	Ram (youngs) Brewery Complex / Stables At Ram (Youngs) Brewery Complex	yes	Q17531955 Ram (youngs) Brewery Complex: Listed brewery complex, works item; Q26670453 Stables At Ram (Youngs) Brewery Complex: Listed stables, part of the works (Agent research, big-sites batch, 2026-12-13.)
+os1893_1082	Griffin Brewery	Q5253950;Q26484356	Fuller's Brewery / Fullers Brewery, Middle Section, Containing Board Room	yes	Q5253950 Fuller's Brewery: Brewery item (owned by Q90901784); also typed public company on Wikidata; Q26484356 Fullers Brewery, Middle Section, Containing Board Room: Listed building part of the Griffin Brewery (Agent research, big-sites batch, 2026-12-13.)
+os1893_1045	Nelson Dockyard	Q26665603	263, Rotherhithe Street	yes	Q26665603 263, Rotherhithe Street: Listed building at the Nelson dry dock address (263-269 Rotherhithe street) (Agent research, big-sites batch, 2026-12-13.)
+os1865_0838	Nelson Dockyard	Q17531401	Nelson House Including Railings To Steps	probable	Q17531401 Nelson House Including Railings To Steps: Listed house at Nelson Dock, inside/adjoining the outline (Agent research, big-sites batch, 2026-12-13.)
