@@ -22,6 +22,7 @@
     <ontology/ghostAcresDomain/#resource> "tannins_leather" ;
     <ontology/groundingStatus/#resource> "grounded_wikidata_v4" ;
     <ontology/harvestMode/#resource> "animal_husbandry" ;
+    <ontology/hasNarrowerKind/#resource> <id/00/0020/#concept>, <id/00/0026/#concept>, <id/06/0681/#concept> ;
     <ontology/inferredPrimarySource/#resource> <ontology/series_csp_canadian_exports_blankseries/#resource> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_pasture" ;

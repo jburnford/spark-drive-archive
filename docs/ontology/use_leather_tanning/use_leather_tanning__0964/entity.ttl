@@ -1,0 +1,14 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<ontology/use_leather_tanning/use_leather_tanning__0964/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Extract of Bark or Other Vegetable Substance for Tanning or Dyeing used in Leather Tanning, Tawing & Currying"@en ;
+    skos:editorialNote "Review decision (add): The ledgers enter tanning extracts under their own heading from 1823 to 1899; Thorpe says hemlock bark reached Britain mainly as extract, and the same page says a mimosa extract had recently come into commerce."@en ;
+    <ontology/assertsCommodity/#resource> <id/09/0964/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__0964__q1/#resource> ;
+    <ontology/productionRole/#resource> "tanning_or_curing" ;
+    <ontology/reviewStatus/#resource> "reviewed" .

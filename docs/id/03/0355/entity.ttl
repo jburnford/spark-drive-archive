@@ -33,4 +33,5 @@
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q50852915>, <http://www.wikidata.org/entity/Q910384> ;
     <ontology/substanceHead/#resource> "Gambier" ;
-    <ontology/theodoridisBucket/#resource> "raw_materials" .
+    <ontology/theodoridisBucket/#resource> "raw_materials" ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .

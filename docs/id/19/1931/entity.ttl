@@ -25,4 +25,5 @@
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" ;
     <ontology/substanceHead/#resource> "Bark for Tanning Quebracho" ;
-    <ontology/theodoridisBucket/#resource> "raw_materials" .
+    <ontology/theodoridisBucket/#resource> "raw_materials" ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .

@@ -1,0 +1,12 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<ontology/use_leather_tanning/use_leather_tanning__1931__q1/#resource> dcterms:bibliographicCitation "Charles Thomas Davis, The Manufacture of Leather (Philadelphia: Henry Carey Baird; London: Sampson Low, 1885), p. 125, scan p. 140" ;
+    dcterms:source <https://archive.org/details/manufactureoflea01davi/page/n140/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Bark for Tanning Quebracho used in Leather Tanning, Tawing & Currying: Charles Thomas Davis, The Manufacture of Leather (Philadelphia: Henry Carey Baird; London: Sampson Low, 1885), p. 125, scan p. 140"@en ;
+    <ontology/quoteText/#resource> "Catechu, gambier, and the other exotic substances have thus far been only experimentally used in the United States, but much more largely in Great Britain; while quebracho and chestnut bark have only lately been employed on a large scale in England, Germany, and France."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .

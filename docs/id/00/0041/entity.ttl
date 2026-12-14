@@ -8,6 +8,7 @@
     rdfs:label "Bark For Tanners and Dyers Use"@en ;
     skos:altLabel "tanbark"@en, "tanning bark"@en ;
     skos:broader <id/sub/sub_vegetable__wd_q1510340/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0765 Dye Stuffs Bark): Bark for tanning or dyeing: CUST 4 enters it as 'Bark, for tanners' and dyers' use' to 1881, and from 1882 to 1899 as 'Dye-stuffs, and substances for tanning or dyeing: Bark', when the ledgers grouped tanning and dye stuffs under one class. The two wordings never occur in the same year."@en ;
     skos:exactMatch <http://www.wikidata.org/entity/Q1510340> ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0041" ;
@@ -26,6 +27,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "540"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/07/0765/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" ;
     <ontology/substanceHead/#resource> "Bark For Tanners and Dyers Use" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" ;

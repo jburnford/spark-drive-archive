@@ -8,7 +8,7 @@
     rdfs:label "Hides not Tanned Tawed Curried or in any way Dressed Wet"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_3609>, <http://vocab.getty.edu/aat/300011844>, <http://www.wikidata.org/entity/Q3291230>, <http://zbw.eu/stw/descriptor/14127-6> ;
     skos:broader <id/sub/sub_raw_hides__wd_q3291230/#concept> ;
-    skos:editorialNote "Curated classification (group=grp_raw_hides_skins; processing_state=raw_unprocessed): Heading reads 'Hides NOT Tanned, Tawed, Curried or in any way Dressed' — i.e. raw hides; classifier ignored the negation. Layer-1 observations: 12 rows, 1856–1856. Series: HCPP_Annual Statement of Trade ×12. Units: CWTS (Hundredweights) ×12. Top routes: Brazil → United Kingdom ×1; Denmark → United Kingdom ×1; France → United Kingdom ×1; Holland → United Kingdom ×1."@en ;
+    skos:editorialNote "Curated classification (group=grp_raw_hides_skins; processing_state=raw_unprocessed): Heading reads 'Hides NOT Tanned, Tawed, Curried or in any way Dressed' — i.e. raw hides; classifier ignored the negation. Layer-1 observations: 12 rows, 1856–1856. Series: HCPP_Annual Statement of Trade ×12. Units: CWTS (Hundredweights) ×12. Top routes: Brazil → United Kingdom ×1; Denmark → United Kingdom ×1; France → United Kingdom ×1; Holland → United Kingdom ×1."@en, "Curated link (same commodity as htc:0026 Hides Raw Wet): Wet (salted) raw hides under two wordings: 'Hides not tanned, tawed, curried, or in any way dressed: wet' in CUST 4 from 1824 to 1870, and 'Hides, raw: wet' from 1870 to 1899. The 1870 ledger (CUST 4/65) uses both wordings in the same parts, for different countries; from 1872 only the second."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1388" ;
     skos:prefLabel "Hides not Tanned Tawed Curried or in any way Dressed Wet"@en ;
@@ -24,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "12"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/00/0026/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" ;
     <ontology/substanceHead/#resource> "Hides not Tanned Tawed Curried or in any way Dressed Wet" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

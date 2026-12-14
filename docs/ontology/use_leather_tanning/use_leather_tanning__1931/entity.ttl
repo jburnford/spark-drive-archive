@@ -1,0 +1,14 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<ontology/use_leather_tanning/use_leather_tanning__1931/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Bark for Tanning Quebracho used in Leather Tanning, Tawing & Currying"@en ;
+    skos:editorialNote "Review decision (add): Quebracho has no heading in the nineteenth-century ledgers (it entered under bark or extracts for tanning); Davis dates its use on a large scale in England to the early 1880s."@en ;
+    <ontology/assertsCommodity/#resource> <id/19/1931/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__1931__q1/#resource> ;
+    <ontology/productionRole/#resource> "tanning_or_curing" ;
+    <ontology/reviewStatus/#resource> "reviewed" .

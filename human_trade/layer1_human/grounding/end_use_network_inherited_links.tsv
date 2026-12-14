@@ -18,9 +18,18 @@ oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	htc:0030	Tal
 oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	htc:0240	Masts and Spars	includes_kind	htc:0126	Masts	primary_feedstock
 oe:ind_glass_ceramics	Glassmaking, Pottery & Porcelain	htc:1726	Manganese	same_commodity	htc:0299	Manganese Ore	bleaching_agent
 oe:ind_hats_brushes_upholstery	Hat-Making, Brushes, Upholstery & Turnery	htc:1181	Tortoise Shell	same_commodity	htc:0942	Tortoise or Turtle Shell Unmanufactured	primary_feedstock
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0023	Hides Untanned Dry	same_commodity	htc:0020	Hides Raw Dry	primary_feedstock
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0030	Tallow and Stearine	includes_kind	htc:0022	Tallow	tanning_or_curing
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0053	Hides Untanned Wet	same_commodity	htc:0026	Hides Raw Wet	primary_feedstock
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0060	Hides	includes_kind	htc:0020	Hides Raw Dry	primary_feedstock
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0060	Hides	includes_kind	htc:0026	Hides Raw Wet	primary_feedstock
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0060	Hides	includes_kind	htc:0681	Hides Raw Buffalo Cow or Ox	primary_feedstock
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0206	Cutch and Gambier	includes_kind	htc:0275	Cutch	tanning_or_curing
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0206	Cutch and Gambier	includes_kind	htc:0355	Gambier	tanning_or_curing
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0690	Goat Skins	same_commodity	htc:0028	Skins Furs Pelts Goat undressed	primary_feedstock
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0765	Dye Stuffs Bark	same_commodity	htc:0041	Bark For Tanners and Dyers Use	tanning_or_curing
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:1347	Hides not Tanned Tawed Curried or in any way Dressed Dry	same_commodity	htc:0020	Hides Raw Dry	primary_feedstock
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:1388	Hides not Tanned Tawed Curried or in any way Dressed Wet	same_commodity	htc:0026	Hides Raw Wet	primary_feedstock
 oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	htc:1726	Manganese	same_commodity	htc:0299	Manganese Ore	primary_feedstock
 oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	htc:0142	India Rubber	same_commodity	htc:0015	Caoutchouc	primary_feedstock
 oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	htc:0569	Seed Oil of All Kinds	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
