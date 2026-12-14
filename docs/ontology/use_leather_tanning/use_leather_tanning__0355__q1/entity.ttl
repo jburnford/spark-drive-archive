@@ -1,0 +1,12 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<ontology/use_leather_tanning/use_leather_tanning__0355__q1/#resource> dcterms:bibliographicCitation "Ure's Dictionary of Arts, Manufactures, and Mines, 7th ed., ed. Robert Hunt, vol. II (London: Longmans, Green, 1878), s.v. GAMBIR, or GAMBIER, scan p. 549" ;
+    dcterms:source <https://archive.org/details/b21780560_0002/page/n549/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Gambier used in Leather Tanning, Tawing & Currying: Ure's Dictionary of Arts, Manufactures, and Mines, 7th ed., ed. Robert Hunt, vol. II (London: Longmans, Green, 1878), s.v. GAMBIR, or GAMBIER, scan p. 549"@en ;
+    <ontology/quoteText/#resource> "It is principally imported from Singapore, and is used principally for tanning, under the name of Terra Japonica."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .

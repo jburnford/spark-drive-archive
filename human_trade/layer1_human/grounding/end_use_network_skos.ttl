@@ -36,6 +36,10 @@
     rdfs:label "Lard"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_perfumery_cosmetics/#concept>, <ontology/ind_pharmaceuticals/#concept>, <ontology/ind_soap_manufacture/#concept> .
 
+<id/00/0026/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Hides Raw Wet"@en ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .
+
 <id/00/0028/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Skins Furs Pelts Goat undressed"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .
@@ -248,6 +252,10 @@
     rdfs:label "Manufactures Lime"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_calico_printing/#concept>, <ontology/ind_metallurgy_tinplate/#concept>, <ontology/ind_sugar_refining/#concept> .
 
+<id/03/0355/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Gambier"@en ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .
+
 <id/03/0360/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Sugar"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_brewing_distilling/#concept>, <ontology/ind_chocolate_confectionery/#concept>, <ontology/ind_pharmaceuticals/#concept> .
@@ -348,6 +356,10 @@
     rdfs:label "Gum Lac, Seed, Shell, Stick, and Dye"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_calico_printing/#concept>, <ontology/ind_hats_brushes_upholstery/#concept>, <ontology/ind_varnish_paint_lacquer/#concept>, <ontology/ind_woollen_silk_dyeing/#concept> .
 
+<id/06/0681/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Hides Raw Buffalo Cow or Ox"@en ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .
+
 <id/06/0682/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Rhubarb"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
@@ -436,6 +448,10 @@
     rdfs:label "Quinine Sulphate of"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
 
+<id/09/0964/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Extract of Bark or Other Vegetable Substance for Tanning or Dyeing"@en ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .
+
 <id/09/0975/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Sulphuric Acid"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_calico_printing/#concept>, <ontology/ind_hats_brushes_upholstery/#concept>, <ontology/ind_leather_tanning/#concept>, <ontology/ind_metallurgy_tinplate/#concept>, <ontology/ind_woollen_silk_dyeing/#concept> .
@@ -499,6 +515,10 @@
 <id/13/1322/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Bleaching Materials"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_calico_printing/#concept>, <ontology/ind_paper_making/#concept> .
+
+<id/13/1335/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Bark for Tanning Oak"@en ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .
 
 <id/13/1349/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Scammony"@en ;
@@ -595,6 +615,10 @@
 <id/19/1914/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Olibanum"@en ;
     <ontology/usedInIndustry/#resource> <ontology/ind_perfumery_cosmetics/#concept>, <ontology/ind_pharmaceuticals/#concept> .
+
+<id/19/1931/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Bark for Tanning Quebracho"@en ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .
 
 <id/19/1932/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Alum Roach"@en ;
@@ -889,7 +913,7 @@
     skos:inScheme <ontology/industry_scheme/#resource> ;
     skos:prefLabel "Leather Tanning, Tawing & Currying"@en ;
     skos:topConceptOf <ontology/industry_scheme/#resource> ;
-    <ontology/usesCommodityInput/#resource> <id/00/0020/#concept>, <id/00/0022/#concept>, <id/00/0028/#concept>, <id/00/0034/#concept>, <id/00/0036/#concept>, <id/00/0041/#concept>, <id/00/0072/#concept>, <id/01/0109/#concept>, <id/01/0132/#concept>, <id/01/0180/#concept>, <id/02/0250/#concept>, <id/02/0257/#concept>, <id/02/0275/#concept>, <id/07/0730/#concept>, <id/08/0884/#concept>, <id/09/0975/#concept>, <id/19/1932/#concept>, <id/20/2002/#concept>, <id/doc/doc_mimosa_bark/#concept> .
+    <ontology/usesCommodityInput/#resource> <id/00/0020/#concept>, <id/00/0022/#concept>, <id/00/0026/#concept>, <id/00/0028/#concept>, <id/00/0034/#concept>, <id/00/0036/#concept>, <id/00/0041/#concept>, <id/00/0072/#concept>, <id/01/0109/#concept>, <id/01/0132/#concept>, <id/01/0180/#concept>, <id/02/0250/#concept>, <id/02/0257/#concept>, <id/02/0275/#concept>, <id/03/0355/#concept>, <id/06/0681/#concept>, <id/07/0730/#concept>, <id/08/0884/#concept>, <id/09/0964/#concept>, <id/09/0975/#concept>, <id/13/1335/#concept>, <id/19/1931/#concept>, <id/19/1932/#concept>, <id/20/2002/#concept>, <id/doc/doc_mimosa_bark/#concept> .
 
 <ontology/ind_metallurgy_tinplate/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Metallurgy, Smelting, Brass & Tinplate"@en ;
@@ -3643,6 +3667,22 @@
     <ontology/quoteText/#resource> "With this view the hides are hung upon the poles in the close stove room, then laid upon the table, and besmeared with the tallow melted till it begins to crackle."@en ;
     <ontology/retrievalMode/#resource> "essay_context" .
 
+<ontology/use_leather_tanning/use_leather_tanning__0026/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Hides Raw Wet used in Leather Tanning, Tawing & Currying"@en ;
+    skos:editorialNote "Review decision (add): The ledgers divide raw hides into dry and wet (salted) from 1824; the six mined books link only the dry heading. Thorpe describes salted hides from Europe and the Americas as the tanner's raw material."@en ;
+    <ontology/assertsCommodity/#resource> <id/00/0026/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__0026__q1/#resource> ;
+    <ontology/productionRole/#resource> "primary_feedstock" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
+
+<ontology/use_leather_tanning/use_leather_tanning__0026__q1/#resource> dcterms:bibliographicCitation "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461" ;
+    dcterms:source <https://archive.org/details/b21713595_0002/page/n461/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Hides Raw Wet used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461"@en ;
+    <ontology/quoteText/#resource> "Most of those from animals killed in this country are either fresh or very slightly salted, but those from greater distances are treated in various ways to preserve them. Perhaps the simplest and best is the use of salt, either sprinkled on the flesh side repeatedly, or used in the form of brine. In this way most European hides, and many of those from North and South America, are cured."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .
+
 <ontology/use_leather_tanning/use_leather_tanning__0028/#resource> a <ontology/EndUseAssertion/#resource> ;
     rdfs:label "Skins Furs Pelts Goat undressed used in Leather Tanning, Tawing & Currying"@en ;
     <ontology/assertsCommodity/#resource> <id/00/0028/#concept> ;
@@ -3899,6 +3939,45 @@
     <ontology/quoteText/#resource> "It seems possible that if the bark or wood were utilised as in preparing Catechu, a pure tanning extract might be obtained."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
+<ontology/use_leather_tanning/use_leather_tanning__0355/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Gambier used in Leather Tanning, Tawing & Currying"@en ;
+    skos:editorialNote "Review decision (add): Gambier has its own ledger heading from 1861 to 1881 and is joined with cutch from 1882; the six mined books link cutch to tanning but not gambier."@en ;
+    <ontology/assertsCommodity/#resource> <id/03/0355/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__0355__q1/#resource>, <ontology/use_leather_tanning/use_leather_tanning__0355__q2/#resource> ;
+    <ontology/productionRole/#resource> "tanning_or_curing" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
+
+<ontology/use_leather_tanning/use_leather_tanning__0355__q1/#resource> dcterms:bibliographicCitation "Ure's Dictionary of Arts, Manufactures, and Mines, 7th ed., ed. Robert Hunt, vol. II (London: Longmans, Green, 1878), s.v. GAMBIR, or GAMBIER, scan p. 549" ;
+    dcterms:source <https://archive.org/details/b21780560_0002/page/n549/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Gambier used in Leather Tanning, Tawing & Currying: Ure's Dictionary of Arts, Manufactures, and Mines, 7th ed., ed. Robert Hunt, vol. II (London: Longmans, Green, 1878), s.v. GAMBIR, or GAMBIER, scan p. 549"@en ;
+    <ontology/quoteText/#resource> "It is principally imported from Singapore, and is used principally for tanning, under the name of Terra Japonica."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .
+
+<ontology/use_leather_tanning/use_leather_tanning__0355__q2/#resource> dcterms:bibliographicCitation "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465" ;
+    dcterms:source <https://archive.org/details/b21713595_0002/page/n465/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Gambier used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465"@en ;
+    <ontology/quoteText/#resource> "Gambier (Terra Japonica), pale catechu, an inspissated extract from the leaves of Uncaria Gambir of the East Indies, contains 30-40 p.c. of a peculiar catechol tannin, which penetrates leather rapidly"@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .
+
+<ontology/use_leather_tanning/use_leather_tanning__0681/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Hides Raw Buffalo Cow or Ox used in Leather Tanning, Tawing & Currying"@en ;
+    skos:editorialNote "Review decision (add): The ledger heading for raw cattle hides from 1809 to 1822, before the ledgers divided raw hides into dry and wet. Thorpe describes imported ox hides being prepared for tanning."@en ;
+    <ontology/assertsCommodity/#resource> <id/06/0681/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__0681__q1/#resource> ;
+    <ontology/productionRole/#resource> "primary_feedstock" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
+
+<ontology/use_leather_tanning/use_leather_tanning__0681__q1/#resource> dcterms:bibliographicCitation "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461" ;
+    dcterms:source <https://archive.org/details/b21713595_0002/page/n461/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Hides Raw Buffalo Cow or Ox used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461"@en ;
+    <ontology/quoteText/#resource> "for the sun-dried kips of India or the heavy ox hides of Texas and South and Central America, such treatment would be quite ineffectual, and the method has usually been adopted in this country of soaking for two or three weeks in water"@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .
+
 <ontology/use_leather_tanning/use_leather_tanning__0730/#resource> a <ontology/EndUseAssertion/#resource> ;
     rdfs:label "Divi Divi used in Leather Tanning, Tawing & Currying"@en ;
     <ontology/assertsCommodity/#resource> <id/07/0730/#concept> ;
@@ -3944,6 +4023,22 @@
     <ontology/quoteText/#resource> "Lamb skins are sometimes steeped during eight days in a bath prepared with unbolted rye flour and cold water, in which they are daily moved about two or three times."@en ;
     <ontology/retrievalMode/#resource> "essay_context" .
 
+<ontology/use_leather_tanning/use_leather_tanning__0964/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Extract of Bark or Other Vegetable Substance for Tanning or Dyeing used in Leather Tanning, Tawing & Currying"@en ;
+    skos:editorialNote "Review decision (add): The ledgers enter tanning extracts under their own heading from 1823 to 1899; Thorpe says hemlock bark reached Britain mainly as extract, and the same page says a mimosa extract had recently come into commerce."@en ;
+    <ontology/assertsCommodity/#resource> <id/09/0964/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__0964__q1/#resource> ;
+    <ontology/productionRole/#resource> "tanning_or_curing" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
+
+<ontology/use_leather_tanning/use_leather_tanning__0964__q1/#resource> dcterms:bibliographicCitation "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465" ;
+    dcterms:source <https://archive.org/details/b21713595_0002/page/n465/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Extract of Bark or Other Vegetable Substance for Tanning or Dyeing used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465"@en ;
+    <ontology/quoteText/#resource> "Hemlock bark, known in this country principally in the form of extract, is produced by the hemlock pine, Abies, or Tsuga Canadensis, of North America."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .
+
 <ontology/use_leather_tanning/use_leather_tanning__0975/#resource> a <ontology/EndUseAssertion/#resource> ;
     rdfs:label "Sulphuric Acid used in Leather Tanning, Tawing & Currying"@en ;
     skos:editorialNote "Review decision (prune): Quote(s) removed that do not show this use (trade list, different substance, or the commodity as a comparison)."@en ;
@@ -3958,6 +4053,38 @@
     a <ontology/EvidenceQuote/#resource> ;
     rdfs:label "Evidence for Sulphuric Acid used in Leather Tanning, Tawing & Currying: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. LEATHER"@en ;
     <ontology/quoteText/#resource> "Curaudau has employed with advantage a steep of dilute sulphuric acid. Morocco leather.--The true morocco leather is goat skin tanned and then dyed on the side of the grain."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .
+
+<ontology/use_leather_tanning/use_leather_tanning__1335/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Bark for Tanning Oak used in Leather Tanning, Tawing & Currying"@en ;
+    skos:editorialNote "Review decision (add): Oak bark has its own ledger heading from 1809 to 1831 (with cork-tree bark), beside the heading for other bark for tanning or dyeing; the six mined books link only the latter."@en ;
+    <ontology/assertsCommodity/#resource> <id/13/1335/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__1335__q1/#resource> ;
+    <ontology/productionRole/#resource> "tanning_or_curing" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
+
+<ontology/use_leather_tanning/use_leather_tanning__1335__q1/#resource> dcterms:bibliographicCitation "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465" ;
+    dcterms:source <https://archive.org/details/b21713595_0002/page/n465/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Bark for Tanning Oak used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465"@en ;
+    <ontology/quoteText/#resource> "Oak bark is one of the oldest and best of tanning materials, producing excellent but not heavy leather; and, from its comparative weakness in tannin (8-12 p.c.) its action is somewhat slow."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .
+
+<ontology/use_leather_tanning/use_leather_tanning__1931/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Bark for Tanning Quebracho used in Leather Tanning, Tawing & Currying"@en ;
+    skos:editorialNote "Review decision (add): Quebracho has no heading in the nineteenth-century ledgers (it entered under bark or extracts for tanning); Davis dates its use on a large scale in England to the early 1880s."@en ;
+    <ontology/assertsCommodity/#resource> <id/19/1931/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__1931__q1/#resource> ;
+    <ontology/productionRole/#resource> "tanning_or_curing" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
+
+<ontology/use_leather_tanning/use_leather_tanning__1931__q1/#resource> dcterms:bibliographicCitation "Charles Thomas Davis, The Manufacture of Leather (Philadelphia: Henry Carey Baird; London: Sampson Low, 1885), p. 125, scan p. 140" ;
+    dcterms:source <https://archive.org/details/manufactureoflea01davi/page/n140/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Bark for Tanning Quebracho used in Leather Tanning, Tawing & Currying: Charles Thomas Davis, The Manufacture of Leather (Philadelphia: Henry Carey Baird; London: Sampson Low, 1885), p. 125, scan p. 140"@en ;
+    <ontology/quoteText/#resource> "Catechu, gambier, and the other exotic substances have thus far been only experimentally used in the United States, but much more largely in Great Britain; while quebracho and chestnut bark have only lately been employed on a large scale in England, Germany, and France."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_leather_tanning/use_leather_tanning__1932/#resource> a <ontology/EndUseAssertion/#resource> ;
@@ -4022,15 +4149,22 @@
     rdfs:label "Mimosa Bark used in Leather Tanning, Tawing & Currying"@en ;
     <ontology/assertsCommodity/#resource> <id/doc/doc_mimosa_bark/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
-    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__doc_mimosa_bark__q1/#resource> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__doc_mimosa_bark__q1/#resource>, <ontology/use_leather_tanning/use_leather_tanning__doc_mimosa_bark__q2/#resource> ;
     <ontology/productionRole/#resource> "tanning_or_curing" ;
-    <ontology/reviewStatus/#resource> "mined_single_quote" .
+    <ontology/reviewStatus/#resource> "mined_multiple_quotes" .
 
 <ontology/use_leather_tanning/use_leather_tanning__doc_mimosa_bark__q1/#resource> dcterms:bibliographicCitation "P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854; Project Gutenberg #15191), section MIMOSA BARK" ;
     dcterms:source <https://www.gutenberg.org/ebooks/15191> ;
     a <ontology/EvidenceQuote/#resource> ;
     rdfs:label "Evidence for Mimosa Bark used in Leather Tanning, Tawing & Currying: P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854; Project Gutenberg #15191), section MIMOSA BARK"@en ;
     <ontology/quoteText/#resource> "MIMOSA BARK: The bark of the Mimosa decurrens, which abounds in Australia and Van Diemen's Land, is found to be a very powerful tanning agent."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .
+
+<ontology/use_leather_tanning/use_leather_tanning__doc_mimosa_bark__q2/#resource> dcterms:bibliographicCitation "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465" ;
+    dcterms:source <https://archive.org/details/b21713595_0002/page/n465/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Mimosa Bark used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465"@en ;
+    <ontology/quoteText/#resource> "Mimosa bark, the product of several species of acacia, principally Australian, contains 20-30 p.c. of a red tannin derived from pyrocatechol, and yielding no bloom, but giving considerable weight and firmness to the leather."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_metallurgy_tinplate/use_metallurgy_tinplate__0065/#resource> a <ontology/EndUseAssertion/#resource> ;

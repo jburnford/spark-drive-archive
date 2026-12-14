@@ -8,6 +8,7 @@
     rdfs:label "Hides Untanned Wet"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_3609>, <http://vocab.getty.edu/aat/300011844>, <http://www.wikidata.org/entity/Q3291230>, <http://zbw.eu/stw/descriptor/14127-6> ;
     skos:broader <id/sub/sub_raw_hides__wd_q3291230/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0026 Hides Raw Wet): 'Hides, untanned: wet' is a shorter wording of the wet raw-hides heading, used on some ledger pages between 1825 and 1877 beside 'Hides not tanned … wet' and 'Hides, raw: wet'."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0053" ;
     skos:prefLabel "Hides Untanned Wet"@en ;
@@ -23,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "485"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/00/0026/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" ;
     <ontology/substanceHead/#resource> "Hides Untanned Wet" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

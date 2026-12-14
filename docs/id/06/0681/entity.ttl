@@ -8,6 +8,7 @@
     rdfs:label "Hides Raw Buffalo Cow or Ox"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_3609>, <http://vocab.getty.edu/aat/300011844>, <http://www.wikidata.org/entity/Q3291230>, <http://zbw.eu/stw/descriptor/14127-6> ;
     skos:broader <id/sub/sub_raw_hides__wd_q3291230/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0060 Hides): Raw cattle hides (1809 to 1822) are a kind of hides, entered under the ledgers' class heading 'Hides'."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0681" ;
     skos:prefLabel "Hides Raw Buffalo Cow or Ox"@en ;
@@ -21,8 +22,10 @@
     <ontology/landBasis/#resource> "terrestrial_pasture" ;
     <ontology/lastAttested/#resource> "1822"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/00/0060/#concept> ;
     <ontology/observationCount/#resource> "49"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
     <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" ;
     <ontology/substanceHead/#resource> "Hides Raw Buffalo Cow or Ox" ;
-    <ontology/theodoridisBucket/#resource> "raw_materials" .
+    <ontology/theodoridisBucket/#resource> "raw_materials" ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_leather_tanning/#concept> .

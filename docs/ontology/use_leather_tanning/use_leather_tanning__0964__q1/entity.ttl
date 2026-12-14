@@ -1,0 +1,12 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<ontology/use_leather_tanning/use_leather_tanning__0964__q1/#resource> dcterms:bibliographicCitation "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465" ;
+    dcterms:source <https://archive.org/details/b21713595_0002/page/n465/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Extract of Bark or Other Vegetable Substance for Tanning or Dyeing used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465"@en ;
+    <ontology/quoteText/#resource> "Hemlock bark, known in this country principally in the form of extract, is produced by the hemlock pine, Abies, or Tsuga Canadensis, of North America."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .

@@ -8040,10 +8040,13 @@
         "@id": "oe:ind_leather_tanning/#concept"
       },
       "oe:productionRole/#resource": "tanning_or_curing",
-      "oe:reviewStatus/#resource": "mined_single_quote",
+      "oe:reviewStatus/#resource": "mined_multiple_quotes",
       "oe:hasEvidence/#resource": [
         {
           "@id": "oe:use_leather_tanning/use_leather_tanning__doc_mimosa_bark__q1/#resource"
+        },
+        {
+          "@id": "oe:use_leather_tanning/use_leather_tanning__doc_mimosa_bark__q2/#resource"
         }
       ]
     },
@@ -8061,6 +8064,23 @@
       "dcterms:bibliographicCitation": "P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854; Project Gutenberg #15191), section MIMOSA BARK",
       "dcterms:source": {
         "@id": "https://www.gutenberg.org/ebooks/15191"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__doc_mimosa_bark__q2/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Mimosa Bark used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "Mimosa bark, the product of several species of acacia, principally Australian, contains 20-30 p.c. of a red tannin derived from pyrocatechol, and yielding no bloom, but giving considerable weight and firmness to the leather.",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/b21713595_0002/page/n465/mode/1up"
       },
       "oe:retrievalMode/#resource": "direct_sentence"
     },
@@ -17743,6 +17763,278 @@
       "oe:retrievalMode/#resource": "direct_sentence"
     },
     {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__0026/#resource",
+      "@type": "oe:EndUseAssertion/#resource",
+      "rdfs:label": {
+        "@value": "Hides Raw Wet used in Leather Tanning, Tawing & Currying",
+        "@language": "en"
+      },
+      "oe:assertsCommodity/#resource": {
+        "@id": "htc:00/0026/#concept"
+      },
+      "oe:assertsIndustry/#resource": {
+        "@id": "oe:ind_leather_tanning/#concept"
+      },
+      "oe:productionRole/#resource": "primary_feedstock",
+      "oe:reviewStatus/#resource": "reviewed",
+      "oe:hasEvidence/#resource": [
+        {
+          "@id": "oe:use_leather_tanning/use_leather_tanning__0026__q1/#resource"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (add): The ledgers divide raw hides into dry and wet (salted) from 1824; the six mined books link only the dry heading. Thorpe describes salted hides from Europe and the Americas as the tanner's raw material.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__0026__q1/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Hides Raw Wet used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "Most of those from animals killed in this country are either fresh or very slightly salted, but those from greater distances are treated in various ways to preserve them. Perhaps the simplest and best is the use of salt, either sprinkled on the flesh side repeatedly, or used in the form of brine. In this way most European hides, and many of those from North and South America, are cured.",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/b21713595_0002/page/n461/mode/1up"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__0681/#resource",
+      "@type": "oe:EndUseAssertion/#resource",
+      "rdfs:label": {
+        "@value": "Hides Raw Buffalo Cow or Ox used in Leather Tanning, Tawing & Currying",
+        "@language": "en"
+      },
+      "oe:assertsCommodity/#resource": {
+        "@id": "htc:06/0681/#concept"
+      },
+      "oe:assertsIndustry/#resource": {
+        "@id": "oe:ind_leather_tanning/#concept"
+      },
+      "oe:productionRole/#resource": "primary_feedstock",
+      "oe:reviewStatus/#resource": "reviewed",
+      "oe:hasEvidence/#resource": [
+        {
+          "@id": "oe:use_leather_tanning/use_leather_tanning__0681__q1/#resource"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (add): The ledger heading for raw cattle hides from 1809 to 1822, before the ledgers divided raw hides into dry and wet. Thorpe describes imported ox hides being prepared for tanning.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__0681__q1/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Hides Raw Buffalo Cow or Ox used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "for the sun-dried kips of India or the heavy ox hides of Texas and South and Central America, such treatment would be quite ineffectual, and the method has usually been adopted in this country of soaking for two or three weeks in water",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/b21713595_0002/page/n461/mode/1up"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__1335/#resource",
+      "@type": "oe:EndUseAssertion/#resource",
+      "rdfs:label": {
+        "@value": "Bark for Tanning Oak used in Leather Tanning, Tawing & Currying",
+        "@language": "en"
+      },
+      "oe:assertsCommodity/#resource": {
+        "@id": "htc:13/1335/#concept"
+      },
+      "oe:assertsIndustry/#resource": {
+        "@id": "oe:ind_leather_tanning/#concept"
+      },
+      "oe:productionRole/#resource": "tanning_or_curing",
+      "oe:reviewStatus/#resource": "reviewed",
+      "oe:hasEvidence/#resource": [
+        {
+          "@id": "oe:use_leather_tanning/use_leather_tanning__1335__q1/#resource"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (add): Oak bark has its own ledger heading from 1809 to 1831 (with cork-tree bark), beside the heading for other bark for tanning or dyeing; the six mined books link only the latter.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__1335__q1/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Bark for Tanning Oak used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "Oak bark is one of the oldest and best of tanning materials, producing excellent but not heavy leather; and, from its comparative weakness in tannin (8-12 p.c.) its action is somewhat slow.",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/b21713595_0002/page/n465/mode/1up"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__0355/#resource",
+      "@type": "oe:EndUseAssertion/#resource",
+      "rdfs:label": {
+        "@value": "Gambier used in Leather Tanning, Tawing & Currying",
+        "@language": "en"
+      },
+      "oe:assertsCommodity/#resource": {
+        "@id": "htc:03/0355/#concept"
+      },
+      "oe:assertsIndustry/#resource": {
+        "@id": "oe:ind_leather_tanning/#concept"
+      },
+      "oe:productionRole/#resource": "tanning_or_curing",
+      "oe:reviewStatus/#resource": "reviewed",
+      "oe:hasEvidence/#resource": [
+        {
+          "@id": "oe:use_leather_tanning/use_leather_tanning__0355__q1/#resource"
+        },
+        {
+          "@id": "oe:use_leather_tanning/use_leather_tanning__0355__q2/#resource"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (add): Gambier has its own ledger heading from 1861 to 1881 and is joined with cutch from 1882; the six mined books link cutch to tanning but not gambier.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__0355__q1/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Gambier used in Leather Tanning, Tawing & Currying: Ure's Dictionary of Arts, Manufactures, and Mines, 7th ed., ed. Robert Hunt, vol. II (London: Longmans, Green, 1878), s.v. GAMBIR, or GAMBIER, scan p. 549",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "It is principally imported from Singapore, and is used principally for tanning, under the name of Terra Japonica.",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "Ure's Dictionary of Arts, Manufactures, and Mines, 7th ed., ed. Robert Hunt, vol. II (London: Longmans, Green, 1878), s.v. GAMBIR, or GAMBIER, scan p. 549",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/b21780560_0002/page/n549/mode/1up"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__0355__q2/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Gambier used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "Gambier (Terra Japonica), pale catechu, an inspissated extract from the leaves of Uncaria Gambir of the East Indies, contains 30-40 p.c. of a peculiar catechol tannin, which penetrates leather rapidly",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/b21713595_0002/page/n465/mode/1up"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__0964/#resource",
+      "@type": "oe:EndUseAssertion/#resource",
+      "rdfs:label": {
+        "@value": "Extract of Bark or Other Vegetable Substance for Tanning or Dyeing used in Leather Tanning, Tawing & Currying",
+        "@language": "en"
+      },
+      "oe:assertsCommodity/#resource": {
+        "@id": "htc:09/0964/#concept"
+      },
+      "oe:assertsIndustry/#resource": {
+        "@id": "oe:ind_leather_tanning/#concept"
+      },
+      "oe:productionRole/#resource": "tanning_or_curing",
+      "oe:reviewStatus/#resource": "reviewed",
+      "oe:hasEvidence/#resource": [
+        {
+          "@id": "oe:use_leather_tanning/use_leather_tanning__0964__q1/#resource"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (add): The ledgers enter tanning extracts under their own heading from 1823 to 1899; Thorpe says hemlock bark reached Britain mainly as extract, and the same page says a mimosa extract had recently come into commerce.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__0964__q1/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Extract of Bark or Other Vegetable Substance for Tanning or Dyeing used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "Hemlock bark, known in this country principally in the form of extract, is produced by the hemlock pine, Abies, or Tsuga Canadensis, of North America.",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 465",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/b21713595_0002/page/n465/mode/1up"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__1931/#resource",
+      "@type": "oe:EndUseAssertion/#resource",
+      "rdfs:label": {
+        "@value": "Bark for Tanning Quebracho used in Leather Tanning, Tawing & Currying",
+        "@language": "en"
+      },
+      "oe:assertsCommodity/#resource": {
+        "@id": "htc:19/1931/#concept"
+      },
+      "oe:assertsIndustry/#resource": {
+        "@id": "oe:ind_leather_tanning/#concept"
+      },
+      "oe:productionRole/#resource": "tanning_or_curing",
+      "oe:reviewStatus/#resource": "reviewed",
+      "oe:hasEvidence/#resource": [
+        {
+          "@id": "oe:use_leather_tanning/use_leather_tanning__1931__q1/#resource"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (add): Quebracho has no heading in the nineteenth-century ledgers (it entered under bark or extracts for tanning); Davis dates its use on a large scale in England to the early 1880s.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "oe:use_leather_tanning/use_leather_tanning__1931__q1/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Bark for Tanning Quebracho used in Leather Tanning, Tawing & Currying: Charles Thomas Davis, The Manufacture of Leather (Philadelphia: Henry Carey Baird; London: Sampson Low, 1885), p. 125, scan p. 140",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "Catechu, gambier, and the other exotic substances have thus far been only experimentally used in the United States, but much more largely in Great Britain; while quebracho and chestnut bark have only lately been employed on a large scale in England, Germany, and France.",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "Charles Thomas Davis, The Manufacture of Leather (Philadelphia: Henry Carey Baird; London: Sampson Low, 1885), p. 125, scan p. 140",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/manufactureoflea01davi/page/n140/mode/1up"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
       "@id": "oe:ind_soap_manufacture/#concept",
       "@type": [
         "skos:Concept",
@@ -18261,6 +18553,24 @@
         },
         {
           "@id": "htc:02/0250/#concept"
+        },
+        {
+          "@id": "htc:00/0026/#concept"
+        },
+        {
+          "@id": "htc:06/0681/#concept"
+        },
+        {
+          "@id": "htc:13/1335/#concept"
+        },
+        {
+          "@id": "htc:03/0355/#concept"
+        },
+        {
+          "@id": "htc:09/0964/#concept"
+        },
+        {
+          "@id": "htc:19/1931/#concept"
         }
       ]
     },
@@ -19322,6 +19632,22 @@
       ]
     },
     {
+      "@id": "htc:00/0026/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Hides Raw Wet",
+        "@language": "en"
+      },
+      "oe:usedInIndustry/#resource": [
+        {
+          "@id": "oe:ind_leather_tanning/#concept"
+        }
+      ]
+    },
+    {
       "@id": "htc:00/0028/#concept",
       "@type": [
         "skos:Concept",
@@ -20278,6 +20604,22 @@
       ]
     },
     {
+      "@id": "htc:03/0355/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Gambier",
+        "@language": "en"
+      },
+      "oe:usedInIndustry/#resource": [
+        {
+          "@id": "oe:ind_leather_tanning/#concept"
+        }
+      ]
+    },
+    {
       "@id": "htc:03/0360/#concept",
       "@type": [
         "skos:Concept",
@@ -20753,6 +21095,22 @@
       ]
     },
     {
+      "@id": "htc:06/0681/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Hides Raw Buffalo Cow or Ox",
+        "@language": "en"
+      },
+      "oe:usedInIndustry/#resource": [
+        {
+          "@id": "oe:ind_leather_tanning/#concept"
+        }
+      ]
+    },
+    {
       "@id": "htc:06/0682/#concept",
       "@type": [
         "skos:Concept",
@@ -21126,6 +21484,22 @@
       ]
     },
     {
+      "@id": "htc:09/0964/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Extract of Bark or Other Vegetable Substance for Tanning or Dyeing",
+        "@language": "en"
+      },
+      "oe:usedInIndustry/#resource": [
+        {
+          "@id": "oe:ind_leather_tanning/#concept"
+        }
+      ]
+    },
+    {
       "@id": "htc:09/0975/#concept",
       "@type": [
         "skos:Concept",
@@ -21414,6 +21788,22 @@
         },
         {
           "@id": "oe:ind_paper_making/#concept"
+        }
+      ]
+    },
+    {
+      "@id": "htc:13/1335/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Bark for Tanning Oak",
+        "@language": "en"
+      },
+      "oe:usedInIndustry/#resource": [
+        {
+          "@id": "oe:ind_leather_tanning/#concept"
         }
       ]
     },
@@ -21846,6 +22236,22 @@
         },
         {
           "@id": "oe:ind_pharmaceuticals/#concept"
+        }
+      ]
+    },
+    {
+      "@id": "htc:19/1931/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Bark for Tanning Quebracho",
+        "@language": "en"
+      },
+      "oe:usedInIndustry/#resource": [
+        {
+          "@id": "oe:ind_leather_tanning/#concept"
         }
       ]
     },

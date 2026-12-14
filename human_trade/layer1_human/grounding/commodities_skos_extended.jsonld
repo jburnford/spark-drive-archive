@@ -8291,11 +8291,30 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_21_Hides_Skins_Furskins_Raw",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0060 Hides): Raw dry hides are a kind of hides. 'Hides' alone is the class heading of the ledgers and the word Urquhart and the books use for hides of every kind.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1853,
       "oe:lastAttested/#resource": 1909,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0023/#concept"
+        },
+        {
+          "@id": "htc:13/1347/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0060/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -8640,6 +8659,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_21_Hides_Skins_Furskins_Raw",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0020 Hides Raw Dry): 'Hides, untanned: dry' is a shorter wording of the dry raw-hides heading, used on some ledger pages between 1825 and 1862 beside 'Hides not tanned … dry'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1826,
       "oe:lastAttested/#resource": 1920,
       "prov:hadPrimarySource": [
@@ -8651,6 +8676,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0020/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -8874,11 +8904,30 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_21_Hides_Skins_Furskins_Raw",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0060 Hides): Raw wet (salted) hides are a kind of hides. 'Hides' alone is the class heading of the ledgers and the word Urquhart and the books use for hides of every kind.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1853,
       "oe:lastAttested/#resource": 1909,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0053/#concept"
+        },
+        {
+          "@id": "htc:13/1388/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0060/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -9958,6 +10007,12 @@
           "@language": "en"
         }
       ],
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0765 Dye Stuffs Bark): Bark for tanning or dyeing: CUST 4 enters it as 'Bark, for tanners' and dyers' use' to 1881, and from 1882 to 1899 as 'Dye-stuffs, and substances for tanning or dyeing: Bark', when the ledgers grouped tanning and dye stuffs under one class. The two wordings never occur in the same year.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1821,
       "oe:lastAttested/#resource": 1918,
       "prov:hadPrimarySource": [
@@ -9991,6 +10046,11 @@
         },
         {
           "@id": "htc:02/0266/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0765/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -10832,6 +10892,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_21_Hides_Skins_Furskins_Raw",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0026 Hides Raw Wet): 'Hides, untanned: wet' is a shorter wording of the wet raw-hides heading, used on some ledger pages between 1825 and 1877 beside 'Hides not tanned … wet' and 'Hides, raw: wet'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1827,
       "oe:lastAttested/#resource": 1920,
       "prov:hadPrimarySource": [
@@ -10840,6 +10906,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0026/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -11312,6 +11383,17 @@
       "skos:related": [
         {
           "@id": "htc:01/0106/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:00/0020/#concept"
+        },
+        {
+          "@id": "htc:00/0026/#concept"
+        },
+        {
+          "@id": "htc:06/0681/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -51249,6 +51331,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_21_Hides_Skins_Furskins_Raw",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0060 Hides): Raw cattle hides (1809 to 1822) are a kind of hides, entered under the ledgers' class heading 'Hides'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1822,
       "prov:hadPrimarySource": [
@@ -51257,6 +51345,11 @@
         },
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0060/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -56195,6 +56288,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0041/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -88215,6 +88313,10 @@
         {
           "@value": "Curated classification (group=grp_raw_hides_skins; processing_state=raw_unprocessed): Heading reads 'Hides NOT Tanned, Tawed, Curried or in any way Dressed' — i.e. raw hides; classifier ignored the negation. Layer-1 observations: 13 rows, 1856–1856. Series: HCPP_Annual Statement of Trade ×13. Units: CWTS (Hundredweights) ×13. Top routes: Brazil → United Kingdom ×1; Denmark → United Kingdom ×1; France → United Kingdom ×1; Holland → United Kingdom ×1.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:0020 Hides Raw Dry): Dry raw hides under two wordings: 'Hides not tanned, tawed, curried, or in any way dressed: dry' in CUST 4 from 1824 to 1870, and 'Hides, raw: dry' from 1870 to 1899. The 1870 ledger (CUST 4/65) uses both wordings in the same parts, for different countries; from 1872 only the second.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1856,
@@ -88222,6 +88324,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0020/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -90535,6 +90642,10 @@
         {
           "@value": "Curated classification (group=grp_raw_hides_skins; processing_state=raw_unprocessed): Heading reads 'Hides NOT Tanned, Tawed, Curried or in any way Dressed' — i.e. raw hides; classifier ignored the negation. Layer-1 observations: 12 rows, 1856–1856. Series: HCPP_Annual Statement of Trade ×12. Units: CWTS (Hundredweights) ×12. Top routes: Brazil → United Kingdom ×1; Denmark → United Kingdom ×1; France → United Kingdom ×1; Holland → United Kingdom ×1.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:0026 Hides Raw Wet): Wet (salted) raw hides under two wordings: 'Hides not tanned, tawed, curried, or in any way dressed: wet' in CUST 4 from 1824 to 1870, and 'Hides, raw: wet' from 1870 to 1899. The 1870 ledger (CUST 4/65) uses both wordings in the same parts, for different countries; from 1872 only the second.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1856,
@@ -90542,6 +90653,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0026/#concept"
         }
       ],
       "skos:broadMatch": [

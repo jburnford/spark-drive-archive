@@ -8,6 +8,7 @@
     rdfs:label "Hides Raw Dry"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_3609>, <http://vocab.getty.edu/aat/300011844>, <http://www.wikidata.org/entity/Q3291230>, <http://zbw.eu/stw/descriptor/14127-6> ;
     skos:broader <id/sub/sub_raw_hides__wd_q3291230/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0060 Hides): Raw dry hides are a kind of hides. 'Hides' alone is the class heading of the ledgers and the word Urquhart and the books use for hides of every kind."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0020" ;
     skos:prefLabel "Hides Raw Dry"@en ;
@@ -21,8 +22,10 @@
     <ontology/landBasis/#resource> "terrestrial_pasture" ;
     <ontology/lastAttested/#resource> "1909"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/00/0060/#concept> ;
     <ontology/observationCount/#resource> "829"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "dried_cured" ;
+    <ontology/sameCommodityAs/#resource> <id/00/0023/#concept>, <id/13/1347/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" ;
     <ontology/substanceHead/#resource> "Hides Raw Dry" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" ;

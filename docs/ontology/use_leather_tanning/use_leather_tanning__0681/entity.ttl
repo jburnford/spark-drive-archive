@@ -1,0 +1,14 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<ontology/use_leather_tanning/use_leather_tanning__0681/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Hides Raw Buffalo Cow or Ox used in Leather Tanning, Tawing & Currying"@en ;
+    skos:editorialNote "Review decision (add): The ledger heading for raw cattle hides from 1809 to 1822, before the ledgers divided raw hides into dry and wet. Thorpe describes imported ox hides being prepared for tanning."@en ;
+    <ontology/assertsCommodity/#resource> <id/06/0681/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/ind_leather_tanning/#concept> ;
+    <ontology/hasEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__0681__q1/#resource> ;
+    <ontology/productionRole/#resource> "primary_feedstock" ;
+    <ontology/reviewStatus/#resource> "reviewed" .

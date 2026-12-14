@@ -1,0 +1,12 @@
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<ontology/use_leather_tanning/use_leather_tanning__0026__q1/#resource> dcterms:bibliographicCitation "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461" ;
+    dcterms:source <https://archive.org/details/b21713595_0002/page/n461/mode/1up> ;
+    a <ontology/EvidenceQuote/#resource> ;
+    rdfs:label "Evidence for Hides Raw Wet used in Leather Tanning, Tawing & Currying: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. II (London: Longmans, Green, 1891), s.v. LEATHER, scan p. 461"@en ;
+    <ontology/quoteText/#resource> "Most of those from animals killed in this country are either fresh or very slightly salted, but those from greater distances are treated in various ways to preserve them. Perhaps the simplest and best is the use of salt, either sprinkled on the flesh side repeatedly, or used in the form of brine. In this way most European hides, and many of those from North and South America, are cured."@en ;
+    <ontology/retrievalMode/#resource> "direct_sentence" .

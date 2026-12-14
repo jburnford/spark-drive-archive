@@ -1,8 +1,8 @@
 # 19th-Century Industrial End-Use Network Report (18 Major Manufacturing Industries)
 
-Generated 2026-12-07 by `scripts/build_end_use_network.py` across **6,648 full-text pages** from 6 19th-century commercial & manufacturing books (Ure 1840, Simmonds 1854 & 1892, McCulloch 1880, Mortimer 1823, Watt 1908). Every quote is verbatim from the cited book; links were mined by keyword co-occurrence and then hand-reviewed (see `curated_end_use_link_decisions.tsv`) — co-occurrence alone is not proof of use.
+Generated 2026-12-14 by `scripts/build_end_use_network.py` across **6,648 full-text pages** from 6 19th-century commercial & manufacturing books (Ure 1840, Simmonds 1854 & 1892, McCulloch 1880, Mortimer 1823, Watt 1908). Every quote is verbatim from the cited book; links were mined by keyword co-occurrence and then hand-reviewed (see `curated_end_use_link_decisions.tsv`) — co-occurrence alone is not proof of use.
 
-**Totals:** **18** industries · **321** commodity→industry links · **199** distinct commodities (`151` Layer-1 customs + `48` Document-Attested) · **2,328** keyword-matched sentences (mentions; the links file shows up to 3 verbatim quotes per link).
+**Totals:** **18** industries · **327** commodity→industry links · **205** distinct commodities (`157` Layer-1 customs + `48` Document-Attested) · **2,336** keyword-matched sentences (mentions; the links file shows up to 3 verbatim quotes per link).
 
 ## Overview Table
 | Industry | Sector | Inputs | Layer-1 | Doc-Attested | Sentences | Top Multi-Book Inputs |
@@ -11,7 +11,7 @@ Generated 2026-12-07 by `scripts/build_end_use_network.py` across **6,648 full-t
 | **Calico Cloth & Calico Printing** (`oe:ind_calico_printing`) | Textiles & Dyeing | **49** | 39 | 10 | 422 | Madder, Pearl and Pot Ashes, Cotton Raw, Alum Roach, Bleaching Materials, Sugar of Lead |
 | **Woollen, Silk & Worsted Dyeing** (`oe:ind_woollen_silk_dyeing`) | Textiles & Dyeing | **23** | 22 | 1 | 140 | Wool, Indigo, Alum Roach, Cochineal, Orchal, Silk Raw |
 | **Chocolate & Confectionery** (`oe:ind_chocolate_confectionery`) | Food, Drink & Groceries | **15** | 12 | 3 | 51 | Vanilla, Cocoa, Sugar, Cassia Buds, Aniseed, Fresh Milk |
-| **Leather Tanning, Tawing & Currying** (`oe:ind_leather_tanning`) | Hides, Leather & Animal Trades | **19** | 18 | 1 | 110 | Shumach, Cutch, Valonia, Galls, Divi Divi, Alum Roach |
+| **Leather Tanning, Tawing & Currying** (`oe:ind_leather_tanning`) | Hides, Leather & Animal Trades | **25** | 24 | 1 | 118 | Shumach, Cutch, Valonia, Galls, Divi Divi, Alum Roach |
 | **Candle Manufacture** (`oe:ind_candle_manufacture`) | Oils, Soap & Lighting | **5** | 5 | 0 | 44 | Tallow, Stearine, Train Blubber and Spermaceti (Whale Oils), Paraffin, Bees Wax |
 | **Paper Making & Cardboard** (`oe:ind_paper_making`) | Forestry, Paper & Print | **11** | 11 | 0 | 23 | Esparto and other Vegetable Fibres for making Paper, Starch, Glue Size and Gelatine, Alkali, Bleaching Materials, Flax |
 | **Varnish, Paint & Lacquer** (`oe:ind_varnish_paint_lacquer`) | Chemicals, Resins & Coatings | **28** | 19 | 9 | 241 | Gum Copal, Spirits, Turpentine Oil, Asphalt or Bitumen, Gum Lac, Seed, Shell, Stick, and Dye, Oil Seed |
