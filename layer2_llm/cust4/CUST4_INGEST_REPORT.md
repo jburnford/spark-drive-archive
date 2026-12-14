@@ -38,7 +38,9 @@ Layer-2 (`llm_extracted`) rows from the TNA CUST 4 import ledgers, built by `scr
 | 1840_CUST-4-35_03 | CUST 4/35 | 1840 | 1,766 |
 | 1840_CUST-4-35_04 | CUST 4/35 | 1840 | 2,069 |
 | 1840_CUST-4-35_05 | CUST 4/35 | 1840 | 1,638 |
-| 1841_CUST-4-36_01 | CUST 4/36 | 1841 | 1,264 |
+| 1841_CUST-4-36_01 | CUST 4/36 | 1841 | 3,508 |
+| 1841_CUST-4-36_02 | CUST 4/36 | 1841 | 3,225 |
+| 1841_CUST-4-36_03 | CUST 4/36 | 1841 | 2,893 |
 | 1842_CUST-4-37_01 | CUST 4/37 | 1842 | 3,788 |
 | 1842_CUST-4-37_02 | CUST 4/37 | 1842 | 3,638 |
 | 1842_CUST-4-37_03 | CUST 4/37 | 1842 | 3,165 |
@@ -101,6 +103,9 @@ Layer-2 (`llm_extracted`) rows from the TNA CUST 4 import ledgers, built by `scr
 | 1870_CUST-4-65_07 | CUST 4/65 | 1870 | 915 |
 | 1870_CUST-4-65_08 | CUST 4/65 | 1870 | 1,349 |
 | 1870_CUST-4-65_09 | CUST 4/65 | 1870 | 2,281 |
+| 1872_CUST-4-67_01 | CUST 4/67 | 1872 | 2,998 |
+| 1872_CUST-4-67_02 | CUST 4/67 | 1872 | 2,639 |
+| 1872_CUST-4-67_03 | CUST 4/67 | 1872 | 2,497 |
 | 1875_CUST-4-70_01 | CUST 4/70 | 1875 | 2,806 |
 | 1875_CUST-4-70_02 | CUST 4/70 | 1875 | 2,391 |
 | 1875_CUST-4-70_03 | CUST 4/70 | 1875 | 2,092 |
@@ -133,22 +138,22 @@ Layer-2 (`llm_extracted`) rows from the TNA CUST 4 import ledgers, built by `scr
 | 1899_CUST-4-94_03 | CUST 4/94 | 1899 | 1,582 |
 | 1899_CUST-4-94_04 | CUST 4/94 | 1899 | 2,495 |
 
-Ledger lines with a commodity: **294,608** under **69,593** distinct headings (17,867 after status wording and abbreviations are read). Observation rows written: **383,101**.
+Ledger lines with a commodity: **310,782** under **72,026** distinct headings (18,344 after status wording and abbreviations are read). Observation rows written: **399,597**.
 
 ## How headings reached a concept
 
 | Basis | Headings | Ledger lines | Share of lines |
 |---|---|---|---|
-| curated_crosswalk | 30,808 | 99,929 | 33.9% |
-| exact_heading | 8,337 | 96,741 | 32.8% |
-| rule_class_word_dropped | 279 | 2,992 | 1.0% |
-| rule_same_words_reordered | 3,213 | 22,668 | 7.7% |
-| gazetteer_form | 113 | 2,284 | 0.8% |
-| hand_transcription_figures | 1,978 | 10,947 | 3.7% |
-| rule_class_prefix_remainder | 199 | 1,458 | 0.5% |
-| rule_class_prefix | 11,891 | 22,758 | 7.7% |
-| not_commodity | 99 | 2,821 | 1.0% |
-| unmapped | 12,676 | 32,010 | 10.9% |
+| curated_crosswalk | 31,834 | 105,497 | 33.9% |
+| exact_heading | 8,625 | 102,662 | 33.0% |
+| rule_class_word_dropped | 290 | 3,122 | 1.0% |
+| rule_same_words_reordered | 3,409 | 24,032 | 7.7% |
+| gazetteer_form | 115 | 2,344 | 0.8% |
+| hand_transcription_figures | 2,001 | 11,478 | 3.7% |
+| rule_class_prefix_remainder | 201 | 1,515 | 0.5% |
+| rule_class_prefix | 12,211 | 23,289 | 7.5% |
+| not_commodity | 99 | 2,837 | 0.9% |
+| unmapped | 13,241 | 34,006 | 10.9% |
 
 ## Coverage by year
 
@@ -168,7 +173,7 @@ Ledger lines with a commodity: **294,608** under **69,593** distinct headings (1
 | 1835 | 9,015 | 8,675 (96.2%) | 16 | 0 | 324 (3.6%) |
 | 1837 | 9,342 | 8,991 (96.2%) | 20 | 0 | 331 (3.5%) |
 | 1840 | 9,471 | 9,315 (98.4%) | 22 | 0 | 134 (1.4%) |
-| 1841 | 1,255 | 1,241 (98.9%) | 0 | 0 | 14 (1.1%) |
+| 1841 | 9,518 | 9,243 (97.1%) | 13 | 0 | 262 (2.8%) |
 | 1842 | 10,482 | 9,317 (88.9%) | 16 | 0 | 1,149 (11.0%) |
 | 1845 | 10,874 | 10,245 (94.2%) | 13 | 0 | 616 (5.7%) |
 | 1847 | 5,741 | 5,231 (91.1%) | 3 | 0 | 507 (8.8%) |
@@ -180,6 +185,7 @@ Ledger lines with a commodity: **294,608** under **69,593** distinct headings (1
 | 1865 | 12,138 | 10,853 (89.4%) | 28 | 0 | 1,257 (10.4%) |
 | 1867 | 9,390 | 8,011 (85.3%) | 21 | 0 | 1,358 (14.5%) |
 | 1870 | 14,431 | 12,280 (85.1%) | 582 | 0 | 1,569 (10.9%) |
+| 1872 | 7,911 | 6,160 (77.9%) | 3 | 0 | 1,748 (22.1%) |
 | 1875 | 7,120 | 5,950 (83.6%) | 102 | 0 | 1,068 (15.0%) |
 | 1880 | 7,309 | 6,764 (92.5%) | 61 | 0 | 484 (6.6%) |
 | 1882 | 7,488 | 6,866 (91.7%) | 110 | 0 | 512 (6.8%) |
@@ -226,14 +232,14 @@ Some pages were photographed twice and both images transcribed. Images are compa
 
 | Qualifier | Ledger lines |
 |---|---|
-| british_plantation | 1,061 |
-| british_possessions | 1,748 |
-| british_taking | 438 |
+| british_plantation | 1,066 |
+| british_possessions | 1,806 |
+| british_taking | 490 |
 | foreign_plantation | 806 |
-| foreign_taking | 313 |
+| foreign_taking | 322 |
 | free | 127 |
 | irish_produce | 257 |
-| not_british_possessions | 2,936 |
+| not_british_possessions | 3,222 |
 | warehoused | 3,683 |
 
 ## Arithmetic the ledger should satisfy
@@ -244,7 +250,7 @@ Values are tested to the penny. Quantities by British and foreign ships are test
 |---|---|---|
 | london+outports=england | 8,293 | 6 |
 | england+scotland=gb | 9,068 | 11 |
-| british+foreign=total | 36,792 | 358 |
+| british+foreign=total | 37,732 | 379 |
 
 ## Agreement with the hand transcription
 
@@ -300,30 +306,30 @@ The last column tests this layer's figure against the ledger's own sums on that 
 ## Flags on observation rows
 
 - `british_and_foreign_without_total`: 589
-- `concept_set_by_origin`: 40
+- `concept_set_by_origin`: 43
 - `duty_lsd_out_of_range`: 2
-- `duty_not_lsd`: 483
+- `duty_not_lsd`: 519
 - `facing_page_of_previous_image`: 8,939
 - `figure_corrected_hand_checked`: 15
-- `figure_corrected_near_total`: 1
+- `figure_corrected_near_total`: 2
 - `figure_corrected_near_total_hand`: 1
-- `figure_corrected_to_total`: 70
+- `figure_corrected_to_total`: 74
 - `figure_corrected_to_total_hand`: 6
-- `heading_not_read`: 11,503
-- `ledger_page_not_read`: 142,837
+- `heading_not_read`: 11,599
+- `ledger_page_not_read`: 150,541
 - `line_entered_twice`: 16
-- `origin_is_abstract_or_total`: 3,507
-- `qty_british_plus_foreign_ne_total`: 358
-- `quantity_corrected_to_total`: 8
-- `real_value_not_lsd`: 629
-- `summary_of_countries_page`: 370
-- `unheaded_line_equals_country_sum`: 590
+- `origin_is_abstract_or_total`: 3,880
+- `qty_british_plus_foreign_ne_total`: 379
+- `quantity_corrected_to_total`: 9
+- `real_value_not_lsd`: 636
+- `summary_of_countries_page`: 417
+- `unheaded_line_equals_country_sum`: 639
 - `value_england_plus_scotland_ne_gb`: 40
-- `value_is_declared`: 61,220
+- `value_is_declared`: 69,320
 - `value_london_plus_outports_ne_england`: 22
 - `value_lsd_out_of_range`: 1
-- `value_not_lsd`: 136
+- `value_not_lsd`: 171
 
 ## Review queue
 
-6,770 heading keys (32,010 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.
+7,001 heading keys (34,006 ledger lines) have no concept yet; see `cust4_review_queue.tsv`, largest first.
