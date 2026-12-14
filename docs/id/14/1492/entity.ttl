@@ -8,6 +8,7 @@
     rdfs:label "Annatto Flag"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300013842>, <http://www.wikidata.org/entity/Q425902> ;
     skos:broader <id/sub/sub_natural_dy_wd_q425902/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:1649 Annatto Roll and Flag): The CUST 4 ledgers print one heading 'Annatto, Roll and Flag' 1842-1860 (CUST 4/37 to 4/55) and separate 'Annatto, Flag' and 'Annatto, Roll' headings 1862-1870 (CUST 4/57, 4/60); the joint heading names both, so flag figures are within its total. The sum has not been tested."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1492" ;
     skos:prefLabel "Annatto Flag"@en ;
@@ -21,6 +22,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1866"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/16/1649/#concept> ;
     <ontology/observationCount/#resource> "10"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_53_Dyeing_Tanning_Colouring" ;

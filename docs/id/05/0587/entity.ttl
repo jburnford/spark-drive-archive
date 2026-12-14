@@ -27,4 +27,5 @@
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_53_Dyeing_Tanning_Colouring" ;
     <ontology/substanceHead/#resource> "Aniline" ;
-    <ontology/theodoridisBucket/#resource> "raw_materials" .
+    <ontology/theodoridisBucket/#resource> "raw_materials" ;
+    <ontology/usedInIndustry/#resource> <ontology/ind_calico_printing/#concept> .

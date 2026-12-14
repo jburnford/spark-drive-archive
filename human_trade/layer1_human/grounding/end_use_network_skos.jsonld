@@ -17681,6 +17681,68 @@
       "oe:retrievalMode/#resource": "direct_sentence"
     },
     {
+      "@id": "oe:use_calico_printing/use_calico_printing__0587/#resource",
+      "@type": "oe:EndUseAssertion/#resource",
+      "rdfs:label": {
+        "@value": "Aniline used in Calico Cloth & Calico Printing",
+        "@language": "en"
+      },
+      "oe:assertsCommodity/#resource": {
+        "@id": "htc:05/0587/#concept"
+      },
+      "oe:assertsIndustry/#resource": {
+        "@id": "oe:ind_calico_printing/#concept"
+      },
+      "oe:productionRole/#resource": "dye_or_colorant",
+      "oe:reviewStatus/#resource": "reviewed",
+      "oe:hasEvidence/#resource": [
+        {
+          "@id": "oe:use_calico_printing/use_calico_printing__0587__q1/#resource"
+        },
+        {
+          "@id": "oe:use_calico_printing/use_calico_printing__0587__q2/#resource"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (add): The six mined books give no calico-printing quote for aniline: the mined link matched 'mauve' as a colour word and was dropped. Two dated books outside them name aniline as a calico printers' material, read 13 Dec 2026; CUST 4 prints an 'Aniline' heading by 1899.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "oe:use_calico_printing/use_calico_printing__0587__q1/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Aniline used in Calico Cloth & Calico Printing: T. E. Thorpe, A Dictionary of Applied Chemistry, vol. I (London: Longmans, Green, 1890), s.v. ANILINE SALT, scan p. 182",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "It is prepared in large quantities for the use of calico printers, who employ it in the production of aniline black.",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "T. E. Thorpe, A Dictionary of Applied Chemistry, vol. I (London: Longmans, Green, 1890), s.v. ANILINE SALT, scan p. 182",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/b21713595_0001/page/n182/mode/1up"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
+      "@id": "oe:use_calico_printing/use_calico_printing__0587__q2/#resource",
+      "@type": "oe:EvidenceQuote/#resource",
+      "rdfs:label": {
+        "@value": "Evidence for Aniline used in Calico Cloth & Calico Printing: Ure's Dictionary of Arts, Manufactures, and Mines, 7th ed., ed. Robert Hunt, vol. II (London: Longmans, Green, 1878), s.v. DYEING, scan p. 188",
+        "@language": "en"
+      },
+      "oe:quoteText/#resource": {
+        "@value": "We have not only the true aniline colours available for the use of the dyer and calico-printer, but we have the Murexide Dyes, and others of an analogous description—especially such as belong to the Picric Acid series—which, by intercombination, produce an almost infinite variety.",
+        "@language": "en"
+      },
+      "dcterms:bibliographicCitation": "Ure's Dictionary of Arts, Manufactures, and Mines, 7th ed., ed. Robert Hunt, vol. II (London: Longmans, Green, 1878), s.v. DYEING, scan p. 188",
+      "dcterms:source": {
+        "@id": "https://archive.org/details/b21780560_0002/page/n188/mode/1up"
+      },
+      "oe:retrievalMode/#resource": "direct_sentence"
+    },
+    {
       "@id": "oe:ind_soap_manufacture/#concept",
       "@type": [
         "skos:Concept",
@@ -17944,6 +18006,9 @@
         },
         {
           "@id": "htc:18/1899/#concept"
+        },
+        {
+          "@id": "htc:05/0587/#concept"
         }
       ]
     },
@@ -20611,6 +20676,22 @@
         },
         {
           "@id": "oe:ind_varnish_paint_lacquer/#concept"
+        }
+      ]
+    },
+    {
+      "@id": "htc:05/0587/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Aniline",
+        "@language": "en"
+      },
+      "oe:usedInIndustry/#resource": [
+        {
+          "@id": "oe:ind_calico_printing/#concept"
         }
       ]
     },
