@@ -1,0 +1,36 @@
+rule_id	pattern	category	scale	note
+brewer	\bbrewers?\b(?! ?' ?s? ?(engineer|agent|druggist|chemist|sundries|valuer|merchant))|\bmaltsters?\b|\bmalt (factor|maker|manufacturer)	Brewing	factory	
+distiller	\b(distillers?|rectifiers?)\b(?!.*\b(tar|water|turpentine)\b)	Distillery	factory	
+tar	\btar (distiller|works|manufacturer)|\bcreosote|\bpitch (manufacturer|works)	Tar	factory	
+asphalt	\basphalt	Asphalt	factory	
+sugar	\bsugar (refiner|boiler|manufacturer)|\bglucose	Food	factory	OS types sugar refineries as Food (10) or Building (4, a coder slip).
+food	\b(jam|preserve|pickle|sauce|vinegar|biscuit|cocoa|chocolate|mustard|mineral water|aerated water|lemonade|ginger beer|soda water|condensed milk|meat preserv|potted meat|isinglass|confectionery) ?(maker|manufacturer|works|factory)|\bwholesale confectioner|\bconfectioners? manufacturer|\bmanufacturing confectioner|\bstarch (maker|manufacturer)|\bvinegar	Food	factory	Retail confectioners are left out.
+mill	\b(flour|corn|rice|steam)? ?millers?\b|\bflour mill|\bcorn mill|\brice mill	Grain Mill	factory	
+soap	\bsoap|\bcandle|\btallow|\bmelters?\b|\bstearine|\bwax (bleacher|refiner|manufacturer)	Soap Candle Tallow and Oil	factory	
+oil	\boil (refiner|crusher|mill|boiler|manufacturer|distiller)|\bseed crusher|\bpetroleum|\blubricat	Oil and Petroleum	factory	Oilmen and oil and colourmen are shops and are left out.
+varnish	\bvarnish|\b(colour|paint|japan|enamel|lacquer|white lead|ultramarine|lamp black|printing ink|ink) ?(maker|manufacturer|grinder|works)	Varnish Colour and Paint	factory	OS puts some ink works under Chemical.
+match	\bmatch (maker|manufacturer|works|factory)|\blucifer	Chemical	factory	OS types match works as Chemical.
+chemical	\bchemical (manufacturer|works|maker)|\bmanufactur\w* chemist|\bmanure|\bglue|\bsize (maker|manufacturer)|\bbone (boiler|crusher|works)|\bgelatine|\bacid (maker|manufacturer)|\bammonia|\bdisinfectant (manufacturer)|\bbleach|\bdye (maker|manufacturer|works)|\baniline|\bblacking (maker|manufacturer)|\bblue (maker|manufacturer)|\bfirework|\bpyrotechn|\bdrug grinder|\bdrysalter	Chemical	factory	Fireworks go here, not Arms: OS has no firework works.
+arms	\bgunpowder|\bcartridge|\bpercussion cap|\bsmall arms|\bammunition|\bexplosive	Arms and Munitions	factory	
+leather	\btanners?\b|\bcurriers?\b|\bfellmongers?\b|\bleather (dresser|manufacturer|dyer|japanner|works|finisher)|\bskin (dresser|dyer)|\bmorocco|\bparchment|\bhide (merchant)?.*\bsalter	Leather and Skins	factory	
+rubber	\brubber|\bgutta|\bwaterproof (manufacturer|maker)|\bvulcanite|\bebonite	Rubber and Gutta-Percha	factory	
+glass	\bglass (maker|manufacturer|works|bottle|house)|\bbottle (maker|manufacturer|works)|\bflint glass	Glass	factory	Glass cutters, blowers and dealers are left out.
+paper	\bpaper (maker|manufacturer|mill|stainer)|\bmillboard|\bcardboard (maker|manufacturer)|\bpaper hanging (maker|manufacturer)	Paper	factory	
+rope	\brope (maker|manufacturer|works|walk)|\btwine (maker|manufacturer|spinner)|\bcordage|\bsail ?cloth	Rope	factory	
+ship	\bship ?builders?\b|\b(boat|barge|lighter|launch|yacht) builders?\b|\bshipwrights?\b|\bdry dock|\bship repairer	Shipyard	factory	
+electrical	\belectric(al)? (engineer|light|lamp|cable|accumulator|battery|works|manufacturer)|\btelegraph (engineer|works|manufacturer)|\binsulated wire|\bcable (maker|manufacturer|works)	Electrical	factory	
+gas	\bgas (company|works|light)|\bgaslight|\bcoke (manufacturer|works)	Coal Gas	factory	Gasfitters and gas engineers are left out.
+metal	\b(iron|brass|type|bell|steel|copper|lead|zinc|tin|white metal|art metal)? ?founders?\b|\bfoundry|\bsmelters?\b|\b(lead|zinc|tin|copper|antimony|metal|gold|silver) (refiner|smelter|roller|works|manufacturer|merchant and refiner)|\blead pipe|\bsheet lead|\bgalvani[sz]|\bwire (drawer|manufacturer|rope|works)|\b(iron|steel) (works|manufacturer|roller)|\b(chain|anchor|nail|rivet|bolt|stove|range|bedstead|hollow ?ware|tin ?plate|tin box|metal box) (maker|manufacturer|works)	Metal	factory	Tinplate workers and smiths are small shops and are left out.
+engineering_workshop	\bmachinists?\b|\b(bi)?cycle (manufacturer|maker)	Engineering	workshop	Machinists and cycle makers are mostly workshops.
+engineering	\b(engineers?|millwrights?|boiler ?makers?|machine (maker|manufacturer)|hydraulic|crane (maker|manufacturer)|lift (maker|manufacturer)|pump (maker|manufacturer)|press (maker|manufacturer)|agricultural implement|weighing machine (maker|manufacturer)|carriage (manufacturer|works)|wagon (builder|works)|van (builder|works)|cart (builder|works))\b	Engineering	factory	Civil, consulting, mining, sanitary, gas, analytical and electrical engineers are handled before or left out.
+building	\bcement|\blime (burner|works|merchant and burner)|\bbrick ?(maker|manufacturer|works|field)|\btile (maker|manufacturer)|\bterra ?cotta|\bpott(er|ery)\b|\bpotters\b|\bartificial stone|\bstone (works|sawing)|\bwhiting (maker|manufacturer)|\bplaster of paris|\bsanitary ware|\bdrain pipe|\bmarble works	Building	factory	
+timber	\bsaw ?mills?|\bsawing mills?|\bsteam (joinery|sawing)|\bjoinery works|\bveneer (cutter|mill|merchant)|\bmoulding (maker|manufacturer|works)	Timber Mill	factory	Timber merchants are a trade, not an industry, and are left out.
+cooper_workshop	\bcoopers?\b(?!.*\b(cask|vat))	Cooperage	workshop	A cooper is usually a workshop; cask manufacturers are counted as factories.
+cooper	\bcask (maker|manufacturer)|\bvat (maker|builder)	Cooperage	factory	
+cigar_workshop	\b(cigar|cigarette) (manufacturer|maker)	Tobacco	workshop	Cigar and cigarette making was mostly small workshops.
+tobacco	\b(tobacco|cigar|cigarette|snuff) (manufacturer|maker|works|factory|spinner)|\btobacco & cigar manufacturer	Tobacco	factory	Tobacconists and cigar importers are left out.
+fiber	\bjute|\bcoir|\bmat (maker|manufacturer)|\bmatting|\bhemp|\bflax|\bhorse ?hair|\bcurled hair|\bfibre|\bsack (maker|manufacturer)|\boakum	Fiber	factory	
+furniture_workshop	\b(cabinet|furniture|bedding|upholstery|blind|billiard table|chair) (manufacturer|maker)|\b(pianoforte|piano ?forte|piano|organ) (maker|manufacturer|builder)|\borgan builder	Furnishings	workshop	Cabinet, chair, piano and organ making; mostly workshops, some factories.
+furnishings	\bfloorcloth|\bfloor cloth|\blinoleum|\bcarpet (manufacturer|maker)|\bpaper hangings?	Furnishings	factory	OS types piano works as General.
+printing	\bprinting works|\bsteam printers?|\bletterpress|\blithographic (printer|works)|\bprinting (ink)? ?works	Printing	factory	Plain printers are mostly jobbing shops and are left out.
+clothing	\b(clothing|clothes|boot|shoe|hat|cap|shirt|mantle|umbrella|silk|woollen|cotton|felt|hosiery|collar|corset|stay|trimming|braid|lace|ribbon|wholesale clothier)\w* (manufacturer|works|factory)|\bsilk throwster|\bdye ?works	Cloth and Clothing	workshop	Boot and garment makers are counted only where the entry says manufacturer, works or factory.
