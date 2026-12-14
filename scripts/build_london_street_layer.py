@@ -28,6 +28,7 @@ import pandas as pd
 import geopandas as gpd
 import shapely
 import shapely.ops
+import shapely.wkt
 from shapely.geometry import LineString, Point
 from shapely.ops import nearest_points
 
@@ -248,6 +249,8 @@ class NameIndex:
                 continue  # names another kind of street ("LAWRENCE LANE" for Lawrence road)
             if not typ and types and nc.endswith(stem):
                 continue  # "CHARING CROSS ROAD" is not Charing Cross
+            if nc == stem + "S" and not stem.endswith("S"):
+                continue  # "KING'S" (King's Road, King's Cross) is not King street
             # the label's name is this name, give or take a little OCR junk ("DORSET SQUARE
             # FP"), not a longer one ("KENSINGTON PALACE GARDENS" is not Kensington); a name
             # that is all street word ("The Grove") must read just that
@@ -328,6 +331,16 @@ def cell_box(grid, col, row, margin=0.35):
     y1 = grid["y0"] + (row - 1 - margin) * grid["h"]
     y2 = grid["y0"] + (row + margin) * grid["h"]
     return min(x1, x2), max(x1, x2), min(y1, y2), max(y1, y2)
+
+
+def label_name(text):
+    """A label's name without its street word. Words after the street word are dropped, as
+    for directory names (name_parts): OCR junk or a qualifier ("KING STREET TRETET" is KING)."""
+    words = re.findall(r"[A-Za-z']+", text)
+    at = [i for i, w in enumerate(words) if w.upper() in TYPE_WORDS]
+    if at and at[0] > 0:
+        words = words[:at[0]]
+    return compact(" ".join(w for w in words if w.upper() not in TYPE_WORDS))
 
 
 # ---------------------------------------------------------------- 4. lines
@@ -664,6 +677,7 @@ def osm_pass(streets, lines, G, osm):
         rec["osm_check"] = f"rejected:labels0,junctions{best[0]}"
         stats["osm_rejected"] += 1
     print("osm:", dict(stats), file=sys.stderr)
+    return comps
 
 
 # ---------------------------------------------------------------- main
@@ -676,6 +690,10 @@ def main():
     ap.add_argument("--labels-cache", help="parquet of label groups (rebuilt if missing)")
     ap.add_argument("--osm", help="OpenStreetMap extract (.osm.pbf): lines for streets the "
                                   "labels confirm")
+    ap.add_argument("--curated-lines", default=str(Path(__file__).resolve().parent.parent /
+                                                   "industry_sites/london/curated_street_lines.tsv"),
+                    help="street lines drawn by hand where neither the labels nor OSM's names give "
+                         "the 1890s alignment (WKT, EPSG:27700, with a rationale)")
     args = ap.parse_args()
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -689,8 +707,7 @@ def main():
         G2 = G.copy()
         G2["types"] = G2.types.map(sorted)
         G2.to_parquet(cache)
-    G["nc"] = G.text.map(lambda t: compact(" ".join(w for w in re.findall(r"[A-Za-z']+", t)
-                                                    if w.upper() not in TYPE_WORDS)))
+    G["nc"] = G.text.map(label_name)
     names = NameIndex(G)
 
     po = load_po(args.po)
@@ -794,7 +811,18 @@ def main():
         recs.append(rec)
 
     if args.osm:
-        osm_pass(streets, lines, G, load_osm(args.osm, out / "osm_named_ways.parquet"))
+        OSM_BY_NAME.update(osm_pass(streets, lines, G, load_osm(args.osm, out / "osm_named_ways.parquet")))
+    if args.curated_lines and Path(args.curated_lines).exists():
+        cur = pd.read_csv(args.curated_lines, sep="\t", dtype=str).fillna("")
+        rec_by_key = {(s["src"], s["key"], s["area"]): s["_rec"] for s in streets}
+        for r in cur.itertuples():
+            k = (r.src, r.street_key, r.area)
+            if k not in rec_by_key:
+                print("curated line for a street not in the directories:", k, file=sys.stderr)
+                continue
+            ln = shapely.wkt.loads(r.wkt_27700)
+            lines[k] = ln
+            rec_by_key[k].update(source="curated", osm_check="curated", length_m=round(ln.length))
     R = pd.DataFrame(recs)
 
     # junctions and order check
@@ -804,6 +832,8 @@ def main():
     line_index = collections.defaultdict(list)
     for (src, key, area), ln in lines.items():
         line_index[name_parts(key)].append((area, ln))
+
+    key_now = None
 
     def cross_line(ckey, ln):
         """The cross street's line and where the two streets meet. Lines drawn from a few
@@ -826,6 +856,8 @@ def main():
                     cand = (d, Point((a.x + b.x) / 2, (a.y + b.y) / 2), "near")
                 else:
                     continue
+            if cand[0] > JUNCTION_GAP_M and not run_on_follows_street(ln, cand[1], key_now):
+                continue
             if cand[0] <= EXTEND and (best is None or cand[0] < best[0]):
                 best = cand
         return best
@@ -836,6 +868,7 @@ def main():
         ln = lines.get(k)
         if ln is None:
             continue
+        key_now = s["key"]
         seq = []  # (position in list, cross key, side)
         for n, r in enumerate(s["rows"]):
             if r["kind"] == "cross_street":
@@ -910,6 +943,25 @@ def main():
 
 
 EXTEND = 400
+# A junction found only by running both lines on is trusted up to this far from the drawn
+# street. Farther, the straight run-on leaves the street (King Street NW was run 150 m across
+# the blocks to Queen Street; Caledonian Road 395 m to a Frederick Street that does not meet it)
+# and house numbers were spread along it.
+JUNCTION_GAP_M = 80
+OSM_BY_NAME = {}   # name -> OSM street geometries (filled by osm_pass)
+
+
+def run_on_follows_street(ln, pt, key):
+    """A junction farther than JUNCTION_GAP_M is kept only when the straight run-on from the
+    nearer end of the line to it lies along an OpenStreetMap way of the same street name
+    (a straight road such as the Old Kent Road), within 25 m all the way."""
+    ways = OSM_BY_NAME.get(name_parts(key), [])
+    if not ways:
+        return False
+    a, b = Point(ln.coords[0]), Point(ln.coords[-1])
+    end = a if a.distance(pt) < b.distance(pt) else b
+    seg = LineString([end, pt])
+    return any(w.buffer(25).contains(seg) for w in ways)
 ANCHOR_AGREE_M = 2000   # a fitted place centre this close to its OSM place node is kept
 ANCHOR_RADIUS_M = 1800  # search radius around an OSM place node used instead.0
 
