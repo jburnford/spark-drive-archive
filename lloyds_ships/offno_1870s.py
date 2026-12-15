@@ -33,7 +33,7 @@ def official(row):
 if __name__ == "__main__":
     with open("official_nos_1870s.tsv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n"); w.writerow(["entry_id", "official_no", "where_found"])
-        for y in (1872, 1873, 1874, 1875, 1876, 1877, 1879, 1881, 1883, 1885):
+        for y in (1872, 1873, 1874, 1875, 1876, 1877, 1879, 1881, 1882, 1883, 1884, 1885):
             rows = list(csv.DictReader(open(f"ships_{y}_lloyds_register.tsv", encoding="utf-8"), delimiter="\t")); k = 0
             for n, r in enumerate(rows):
                 o, src = official_1883(r) if y >= 1877 else official(r)
