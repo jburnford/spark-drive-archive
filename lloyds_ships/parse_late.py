@@ -14,8 +14,8 @@ from parse_chandra import tables
 # State Zip Phone" or "Name Age Sex Height Weight Hair Eyes" heads and "John Smith, 123 Main St" rows, a list of Chrysler
 # cars ...). invented_tables.py finds them; their rows are left out. Run it as a script for the list.
 from invented_tables import invented
-VOLS = [("HECROS1886", 1886, "", "c"), ("lloydsregisters28unkngoog", 1889, "", "b"), ("HECROS1890", 1890, "", "c"), ("HECROS1892SV", 1892, "SV", "a"), ("HECROS1893SV", 1893, "SV", "a"), ("HECROS1894SV", 1894, "SV", "a"), ("HECROS1892ST", 1892, "St", "s"), ("HECROS1893ST", 1893, "St", "s"), ("HECROS1894ST", 1894, "St", "s"), ("Lloyds-Register-of-Shipping-1895-Steamers", 1895, "St", "s"),
-        ("HECROS1896SV", 1896, "SV", "a"), ("HECROS1897SV", 1897, "SV", "a"), ("HECROS1898SV", 1898, "SV", "a"), ("HECROS1898ST", 1898, "St", "s"), ("HECROS1899SV", 1899, "SV", "a"), ("HECROSSV1900", 1900, "SV", "a"), ("HECROS1900ST", 1900, "St", "s")]
+VOLS = [("HECROS1886", 1886, "", "c"), ("HECROS1887", 1887, "", "c"), ("HECROS1888", 1888, "", "b"), ("HESROSU1888", 1888, "UR", "c"), ("lloydsregisters28unkngoog", 1889, "", "b"), ("HECROS1890", 1890, "", "c"), ("HECROS1892SV", 1892, "SV", "a"), ("HECROS1893SV", 1893, "SV", "a"), ("HECROS1894SV", 1894, "SV", "a"), ("HECROS1892ST", 1892, "St", "s"), ("HECROS1893ST", 1893, "St", "s"), ("HECROS1894ST", 1894, "St", "s"), ("Lloyds-Register-of-Shipping-1895-Steamers", 1895, "St", "s"),
+        ("HECROS1896SV", 1896, "SV", "a"), ("HECROS1897SV", 1897, "SV", "a"), ("HECROS1897ST", 1897, "St", "s"), ("HECROS1898SV", 1898, "SV", "a"), ("HECROS1898ST", 1898, "St", "s"), ("HECROS1899SV", 1899, "SV", "a"), ("HECROS1899ST", 1899, "St", "s"), ("HECROSSV1900", 1900, "SV", "a"), ("HECROS1900ST", 1900, "St", "s")]
 tag = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 lines = lambda s: [x for x in (tag(p) for p in s.split(" | ")) if x]
 MAT = r"(?:Wood|Iron|Steel|Comp|Cmp|Irn|Stl)"
