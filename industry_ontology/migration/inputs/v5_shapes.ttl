@@ -1,0 +1,86 @@
+# Global Ghost Acres — v5 SHACL shapes (SKETCH, 2026-12-15)
+# Checks the rules in PLAN_v5.md "Model decisions" against v5_ontology_sketch.ttl, and later against build_v5.py output.
+# Scope: v5 records only. The published legacy network (18 industries, shortcut triples) keeps its checks in
+# scripts/verify.py; these shapes target assertions that name a process, and the new classes.
+# Run: pyshacl -s v5_shapes.ttl -df turtle v5_ontology_sketch.ttl   (pyshacl not yet installed)
+
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gga: <https://jimclifford.ca/spark-drive-archive/shapes/> .
+
+gga:prefixes sh:declare
+    [ sh:prefix "o" ; sh:namespace "https://jimclifford.ca/spark-drive-archive/ontology/"^^xsd:anyURI ] .
+
+# --- Dated assertions (inputs and outputs that name a process) ----------------------------------------------
+gga:DatedAssertionShape a sh:NodeShape ;
+    sh:targetSubjectsOf <ontology/assertsProcess/#resource> ;
+    sh:property [ sh:path <ontology/assertsProcess/#resource> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/assertsCommodity/#resource> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    # No edge without a quote: one preferred quote, any number of supporting or contradicting ones.
+    sh:property [ sh:path <ontology/preferredEvidence/#resource> ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path <ontology/assertionSlice/#resource> ; sh:maxCount 1 ] ;
+    sh:property [ sh:path <ontology/supplyOrigin/#resource> ; sh:maxCount 1 ; sh:in ( "home" "imported" ) ] ;
+    sh:property [ sh:path <ontology/productionRole/#resource> ;
+                  sh:in ( "primary_feedstock" "auxiliary" "fuel" "product" "by_product" "waste_sold" ) ] ;
+    sh:property [ sh:path <ontology/productionPlace/#resource> ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/materialOrigin/#resource> ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/shippedFrom/#resource> ; sh:nodeKind sh:IRI ] ;
+    # The preferred quote speaks for the assertion's slice.
+    sh:sparql [ sh:prefixes gga:prefixes ;
+        sh:message "preferred quote is from a different slice than the assertion" ;
+        sh:select """SELECT $this WHERE {
+            $this <https://jimclifford.ca/spark-drive-archive/ontology/assertionSlice/#resource> ?s ;
+                  <https://jimclifford.ca/spark-drive-archive/ontology/preferredEvidence/#resource> ?q .
+            ?q <https://jimclifford.ca/spark-drive-archive/ontology/evidenceSlice/#resource> ?qs .
+            FILTER (?qs != ?s) }""" ] ;
+    # A map label attests at most that the commodity was made there: no role, no origin, no place of material.
+    sh:sparql [ sh:prefixes gga:prefixes ;
+        sh:message "assertion resting on a map label carries a role or an origin" ;
+        sh:select """SELECT $this WHERE {
+            $this <https://jimclifford.ca/spark-drive-archive/ontology/preferredEvidence/#resource> ?q .
+            ?q <https://jimclifford.ca/spark-drive-archive/ontology/retrievalMode/#resource> "map_label" .
+            { $this <https://jimclifford.ca/spark-drive-archive/ontology/productionRole/#resource> ?x }
+            UNION { $this <https://jimclifford.ca/spark-drive-archive/ontology/supplyOrigin/#resource> ?x }
+            UNION { $this <https://jimclifford.ca/spark-drive-archive/ontology/materialOrigin/#resource> ?x } }""" ] .
+
+gga:OutputAssertionShape a sh:NodeShape ;
+    sh:targetClass <ontology/ProcessOutputAssertion/#resource> ;
+    sh:property [ sh:path <ontology/assertsProcess/#resource> ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/productionRole/#resource> ; sh:in ( "product" "by_product" "waste_sold" ) ] .
+
+# --- Evidence ---------------------------------------------------------------------------------------------
+gga:EvidenceQuoteShape a sh:NodeShape ;
+    sh:targetObjectsOf <ontology/preferredEvidence/#resource>, <ontology/contradictingEvidence/#resource> ;
+    sh:property [ sh:path <ontology/quoteText/#resource> ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dcterms:bibliographicCitation ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/retrievalMode/#resource> ; sh:minCount 1 ;
+                  sh:in ( "direct_sentence" "essay_context" "table_heading" "map_label" ) ] ;
+    sh:property [ sh:path <ontology/evidenceSlice/#resource> ; sh:maxCount 1 ] .
+# Published quotes reused as preferred evidence (0020 q2) are checked by the published build, not here:
+# their properties are not in the sketch file, so run these shapes over the sketch merged with the bulk Turtle.
+
+# --- Trades and processes ---------------------------------------------------------------------------------
+gga:ProcessShape a sh:NodeShape ;
+    sh:targetSubjectsOf <ontology/carriedOnIn/#resource> ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/carriedOnIn/#resource> ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path <ontology/productionFunction/#resource> ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/historicalDevelopment/#resource> ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/classificationBasis/#resource> ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/censusStatus/#resource> ; sh:maxCount 1 ; sh:in ( "historical" "overseas" "to_place" ) ] ;
+    # Census headings name workers: related, never broader or narrower.
+    sh:property [ sh:path skos:broader ; sh:maxCount 0 ] ;
+    sh:property [ sh:path skos:narrowMatch ; sh:maxCount 0 ] ;
+    sh:property [ sh:path skos:broadMatch ; sh:class skos:Concept ] .
+
+gga:TradeShape a sh:NodeShape ;
+    sh:targetObjectsOf <ontology/carriedOnIn/#resource> ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:broader ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path <ontology/censusStatus/#resource> ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "in_cop" "merged" "outside_cop" ) ] .

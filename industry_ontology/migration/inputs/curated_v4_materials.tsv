@@ -1,0 +1,404 @@
+material_id	material_label	kind	family	note
+mat:tallow	Tallow	substance	fats_oils	
+mat:stearine	Stearine	substance	fats_oils	
+mat:palm_oil	Palm oil	substance	fats_oils	
+mat:coconut_oil	Coconut oil	substance	fats_oils	
+mat:cottonseed_oil	Cottonseed oil	substance	fats_oils	Crude and refined are one material here; oil refining (E156) is the process between them.
+mat:linseed_oil	Linseed oil	substance	fats_oils	
+mat:seed_oils	Seed oils (kind not stated)	group	fats_oils	GROUP: the source names seed oils without saying which.
+mat:rape_oil	Rape oil	substance	fats_oils	
+mat:bones	Bones	substance	slaughterhouse_residues	
+mat:glue_pieces	Glue pieces (hide parings)	substance	slaughterhouse_residues	
+mat:glue	Glue	substance	slaughterhouse_residues	
+mat:size_gelatine	Size and gelatine	substance	slaughterhouse_residues	
+mat:bone_fat	Bone fat (bone grease)	substance	fats_oils	No heading of its own; grease headings cover it among other greases.
+mat:glycerine	Glycerine	substance	fats_oils	
+mat:coal	Coal	substance	coal_carbonisation	
+mat:coke	Coke	substance	coal_carbonisation	
+mat:coal_tar	Coal tar	substance	coal_carbonisation	
+mat:coal_tar_pitch	Coal-tar pitch	substance	coal_carbonisation	
+mat:wood_pitch	Wood pitch	substance	timber_wood	
+mat:naphtha	Naphtha (coal-tar; also wood naphtha)	substance	coal_carbonisation	The heading does not say coal or wood naphtha.
+mat:coal_tar_dyes	Coal-tar dyes	substance	dyestuffs_pigments	
+mat:alizarine	Alizarine (artificial)	substance	dyestuffs_pigments	
+mat:soda_ash	Soda ash	substance	alkali_acid	
+mat:alkali	Alkali (kind not stated)	group	alkali_acid	GROUP: the source says alkali without saying which.
+mat:caustic_soda	Caustic soda	substance	alkali_acid	
+mat:salt_cake	Salt cake (sulphate of soda)	substance	alkali_acid	
+mat:salt	Salt	substance	minerals_clays	
+mat:nitrate_of_soda	Nitrate of soda (cubic nitre)	substance	manure_materials	
+mat:saltpetre	Saltpetre (nitre)	substance	alkali_acid	
+mat:brimstone	Brimstone (sulphur)	substance	sulphur_materials	
+mat:pyrites	Pyrites	substance	sulphur_materials	
+mat:lime	Lime	substance	minerals_clays	
+mat:limestone	Limestone	substance	minerals_clays	Home material; the heading only includes it.
+mat:chalk	Chalk	substance	minerals_clays	
+mat:china_clay	China clay	substance	minerals_clays	
+mat:clay	Clay	substance	minerals_clays	
+mat:copper_ore	Copper ore	substance	metals_ores	
+mat:copper_regulus	Copper regulus (matte) and precipitate	substance	metals_ores	
+mat:copper	Copper (unwrought)	substance	metals_ores	
+mat:old_copper_brass	Old copper and scrap brass	substance	metals_ores	
+mat:zinc_ore	Zinc ore (blende, calamine)	substance	metals_ores	
+mat:spelter	Spelter (zinc)	substance	metals_ores	
+mat:pig_iron	Pig iron	substance	metals_ores	Haematite and phosphoric pig are not separated; see MODEL_v4 on grain.
+mat:spiegeleisen	Spiegeleisen and ferro-manganese	substance	metals_ores	
+mat:iron_ore	Iron ore	substance	metals_ores	Cleveland ironstone, Cumberland and Spanish haematite and Irish ore are one material; the place is on the edge.
+mat:scrap_iron	Scrap iron and steel	substance	metals_ores	
+mat:steel_ingots_bars	Steel ingots, blooms, billets and bars	substance	metals_ores	
+mat:tin	Tin (block tin)	substance	metals_ores	
+mat:lead_ore	Lead ore	substance	metals_ores	
+mat:pig_lead	Pig lead	substance	metals_ores	
+mat:white_lead	White lead	substance	lead_products	
+mat:wood_pulp	Wood pulp	substance	raw_fibres	
+mat:rags	Linen and cotton rags	substance	raw_fibres	
+mat:woollen_rags	Woollen rags	substance	animal_fibres_hair	The two headings divide one material by its use.
+mat:esparto	Esparto	substance	raw_fibres	
+mat:cotton_raw	Raw cotton	substance	raw_fibres	
+mat:hemp	Hemp	substance	raw_fibres	
+mat:jute	Jute	substance	raw_fibres	
+mat:jute_waste	Jute waste and cuttings	substance	raw_fibres	
+mat:cork	Cork (unmanufactured)	substance	timber_wood	
+mat:oil_cake	Oil cake	substance	oilseeds	
+mat:linseed	Linseed	substance	oilseeds	
+mat:cotton_seed	Cotton seed	substance	oilseeds	
+mat:rape_seed	Rape seed	substance	oilseeds	
+mat:whale_oil	Whale oil (train oil)	substance	fats_oils	
+mat:spermaceti	Spermaceti and sperm oil	substance	fats_oils	
+mat:starch	Starch	substance	starch_grain	
+mat:dextrine	Dextrine (British gum)	substance	starch_grain	
+mat:glucose	Glucose and invert sugar	substance	starch_grain	
+mat:raw_sugar	Raw sugar	substance	starch_grain	
+mat:turpentine_oil	Oil of turpentine	substance	resins_gums	
+mat:shellac	Shellac	substance	resins_gums	
+mat:lac_dye	Lac dye	substance	dyestuffs_pigments	
+mat:caoutchouc	Caoutchouc (india-rubber)	substance	latexes	
+mat:paraffin_wax	Paraffin wax	substance	mineral_oils	
+mat:tanning_bark	Tanning bark (oak and other)	substance	tanning_materials	
+mat:sal_ammoniac	Sal ammoniac	substance	alkali_acid	
+mat:sand	Sand	substance	minerals_clays	
+mat:yeast	Yeast	substance	foods	
+mat:bleaching_powder	Bleaching powder	substance	alkali_acid	
+mat:mineral_phosphate	Mineral phosphate (phosphate of lime)	substance	manure_materials	
+mat:horns_hoofs	Horns and hoofs	substance	slaughterhouse_residues	
+mat:flour	Wheat flour	substance	starch_grain	
+mat:peruvian_guano	Peruvian (nitrogenous) guano	substance	manure_materials	
+mat:phosphatic_guano	Phosphatic guano	substance	manure_materials	
+mat:madder	Madder	substance	dyestuffs_pigments	Garancine (htc:0524) and munjeet (htc:0986) stay separate materials: a preparation and another plant.
+mat:ivory	Ivory (elephants' teeth)	substance	ivory_horn_shell	
+mat:wool	Wool (sheep and lambs')	substance	animal_fibres_hair	
+mat:mohair_alpaca	Mohair, alpaca and other hair	substance	animal_fibres_hair	
+mat:raw_silk	Raw silk	substance	animal_fibres_hair	
+mat:flax	Flax	substance	raw_fibres	
+mat:timber_hewn	Timber, hewn (fir, oak and other)	substance	timber_wood	
+mat:timber_sawn	Sawn timber (deals, battens, planks)	substance	timber_wood	
+mat:hides	Hides (raw)	substance	hides_skins	
+mat:leather_undressed	Leather, undressed (tanned hides and skins)	substance	hides_skins	
+mat:leather_dressed	Leather, dressed (curried or tawed)	substance	hides_skins	
+mat:leather_japanned	Leather, varnished, japanned or enamelled	substance	hides_skins	
+mat:tobacco_leaf	Tobacco, unmanufactured	substance	foods	
+mat:quicksilver	Quicksilver (mercury)	substance	metals_ores	
+mat:oleine	"Oleine (commercial oleic acid, ""red oil"", ""wool oil"")"	substance	fats_oils	No heading. Evidence: Thorpe 1893 and Lewkowitsch 1904 name it as the candle works' liquid product.
+mat:rough_fat	Rough fat from slaughterhouses	substance	slaughterhouse_residues	Home material, never passed customs.
+mat:palm_kernel_oil	Palm-kernel oil	substance	fats_oils	"No heading found for the oil; ""Nuts and Kernels for expressing Oil"" (htc:0223) is the seed, not the oil."
+mat:ammoniacal_liquor	Ammoniacal (gas) liquor	substance	coal_carbonisation	"Home material; the 1907 Census prints ""Ammoniacal Liquor"" as a product line (Cd. 6320, p. 834)."
+mat:bone_tar	Bone tar	substance	slaughterhouse_residues	
+mat:spent_oxide	Spent oxide of the gasworks	substance	sulphur_materials	Home material.
+mat:benzol	Benzol	substance	coal_carbonisation	"The 1907 Census prints ""Benzol and Toluol"" as a product line (Cd. 6320, p. 547)."
+mat:anthracene	Anthracene	substance	coal_carbonisation	"The 1907 Census prints ""Anthracene"" as a product line (Cd. 6320, p. 547)."
+mat:nitrobenzol	Nitro-benzol	substance	coal_carbonisation	
+mat:black_ash	Black ash	substance	alkali_acid	Intermediate of the Leblanc process.
+mat:alkali_waste	Alkali waste (tank waste)	substance	alkali_acid	
+mat:burnt_ore	Burnt pyrites (burnt ore, purple ore)	substance	sulphur_materials	"The 1907 Census prints ""Pyrites, Burnt"" and ""Purple Iron Ore"" as product lines (Cd. 6320, p. 548)."
+mat:spent_tan	Spent tan	substance	tanning_materials	
+mat:brewers_grains	Brewers' grains	substance	starch_grain	
+mat:blast_furnace_slag	Blast-furnace slag	substance	metals_ores	
+mat:cinchona_alkaloids_other	Cinchona alkaloids other than quinine	substance	drugs_botanicals	
+mat:wood_for_distilling	Wood for distilling	substance	timber_wood	Home material.
+mat:stearine_pitch	Stearine pitch (from cotton-oil foots)	substance	fats_oils	
+mat:soap	Soap (kind not stated)	substance	fats_oils	Used where the source does not say hard or soft soap (soap split into hard and soft, 2026-12-14).
+mat:candles	Candles	substance	fats_oils	
+mat:lubricating_oils	Lubricating oils and greases	substance	fats_oils	"Product line of the 1907 Census (Cd. 6320, p. 554). ""Petroleum Lubricating"" (htc:1101) is the imported mineral oil, another material."
+mat:paints_colours	Paints and colours (manufactured)	substance	dyestuffs_pigments	
+mat:varnish	Varnish	substance	resins_gums	
+mat:explosives	Explosives and propellants	substance	alkali_acid	
+mat:gunpowder	Gunpowder	substance	alkali_acid	
+mat:matches	Matches	substance	other	
+mat:sheepskins	Sheepskins (undressed)	substance	hides_skins	
+mat:pulled_wool	Fellmongers' (skin) wool	substance	animal_fibres_hair	Home product of fellmongery (Cd. 6320, p. 656).
+mat:boots_shoes	Boots and shoes	substance	hides_skins	
+mat:wheat	Wheat	substance	starch_grain	
+mat:wheat_offals	Wheat offals (bran, sharps)	substance	starch_grain	
+mat:malt	Malt	substance	starch_grain	
+mat:barley	Barley	substance	starch_grain	
+mat:hops	Hops	substance	foods	
+mat:beer	Beer	substance	foods	
+mat:grain_unmalted	Unmalted grain (for distilling)	substance	starch_grain	"The Census names ""unmalted grain"" without the kind (Cd. 6320, p. 479)."
+mat:molasses	Molasses	substance	starch_grain	
+mat:spirits	Spirits	substance	spirits_solvents	
+mat:refined_sugar	Refined sugar	substance	starch_grain	
+mat:vinegar	Vinegar	substance	foods	
+mat:cocoa_chocolate	Cocoa, chocolate and confectionery	substance	foods	
+mat:margarine	Margarine	substance	fats_oils	
+mat:cattle_foods	Cattle foods (compound cakes and meals)	substance	oilseeds	Product of the 1907 Census trade (Cd. 6320, p. 469).
+mat:tobacco_manufactured	Manufactured tobacco, cigars and cigarettes	substance	foods	
+mat:cotton_yarn	Cotton yarn	substance	raw_fibres	
+mat:cotton_piece_goods	Cotton piece goods (grey)	substance	raw_fibres	
+mat:finished_piece_goods	Bleached, dyed and printed yarns and piece goods	substance	raw_fibres	Mostly finished on commission: the finisher does not own the goods (Cd. 6320, p. 331).
+mat:tops	Tops (combed wool)	substance	animal_fibres_hair	Product line of the 1907 Census (Cd. 6320, p. 294).
+mat:noils	Noils	substance	animal_fibres_hair	Product line of the 1907 Census (Cd. 6320, p. 294).
+mat:worsted_yarn	Worsted yarn	substance	animal_fibres_hair	
+mat:woollen_cloth	Woollen cloth (including shoddy cloths)	substance	animal_fibres_hair	
+mat:shoddy_mungo	Shoddy and mungo (pulled wool from rags)	substance	animal_fibres_hair	
+mat:thrown_silk	Thrown silk and spun silk yarn	substance	animal_fibres_hair	Product of the 1907 Census trade (Cd. 6320, p. 310).
+mat:linen_yarn	Linen yarn	substance	raw_fibres	
+mat:linen_piece_goods	Linen piece goods	substance	raw_fibres	
+mat:jute_yarn	Jute yarn	substance	raw_fibres	
+mat:cordage	Cordage, ropes and twine	substance	raw_fibres	
+mat:paper	Paper and board	substance	raw_fibres	
+mat:hats	Hats, bonnets and caps	substance	other	
+mat:brushes	Brushes and brooms	substance	other	
+mat:rubber_goods	India-rubber goods	substance	latexes	
+mat:joinery	Joinery and other wood manufactures	substance	timber_wood	Product of the 1907 Census trade (Cd. 6320, p. 697).
+mat:staves	Staves	substance	timber_wood	
+mat:cinchona_bark	Cinchona bark (Peruvian bark)	substance	drugs_botanicals	The period trade name is Peruvian bark; cinchona is the botanical and later name.
+mat:quinine_sulphate	Quinine sulphate	substance	drugs_botanicals	
+mat:casks	Casks, barrels and tubs	substance	timber_wood	
+mat:cut_corks	Cut corks and cork manufactures	substance	timber_wood	
+mat:china_earthenware	China and earthenware	substance	minerals_clays	
+mat:cement	Portland cement	substance	minerals_clays	
+mat:glass	Glass (window, plate and bottle)	substance	minerals_clays	
+mat:coal_gas	Coal gas	substance	coal_carbonisation	Not a traded good.
+mat:steel_ingots	Steel ingots	substance	metals_ores	
+mat:brass	Brass	substance	metals_ores	
+mat:tinplate	Tinplate	substance	metals_ores	
+mat:galvanized_sheets	Galvanized sheets	substance	metals_ores	
+mat:ships	Ships	substance	other	
+mat:ivory_articles	Articles of ivory, bone and horn	substance	ivory_horn_shell	Product of the 1907 Census trade (Cd. 6320, p. 803).
+mat:sulphuric_acid	Sulphuric acid	substance	alkali_acid	
+mat:soda_compounds	Soda compounds (as the 1907 Census groups them)	group	alkali_acid	GROUP: a Census product line covering soda ash, caustic, crystals and bicarbonate (Cd. 6320, p. 547).
+mat:sulphate_of_ammonia	Sulphate of ammonia	substance	manure_materials	
+mat:superphosphate	Superphosphate	substance	manure_materials	
+mat:kelp	Kelp	substance	alkali_acid	
+mat:iodine	Iodine	substance	alkali_acid	
+mat:tin_foil	Tin foil	substance	metals_ores	
+mat:colour_lakes	Coal-tar colour lakes	substance	dyestuffs_pigments	
+mat:acetic_acid	Acetic acid and acetates (wood distillation)	substance	timber_wood	
+mat:maize	Maize	substance	starch_grain	
+mat:rice	Rice	substance	starch_grain	
+mat:wood_charcoal	Wood charcoal	substance	timber_wood	
+mat:animal_charcoal	Animal charcoal (bone black, char)	substance	slaughterhouse_residues	
+mat:thames_mud	Alluvial mud and clay (cement)	substance	minerals_clays	Home material.
+mat:greaves_for_dogs	Greaves for Dogs	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:rosin	Rosin	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:soapers_salts_and_waste	Soapers' Salts and Waste	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:nitric_acid	Nitric acid	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:oleo_margarine_or_oleo_oil	Oleo Margarine or Oleo Oil	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:arachis_oil	Arachis Oil	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:fresh_milk	Fresh Milk	substance	foods	Named from its commodity heading; not reviewed as a material.
+mat:oil_lard	Oil Lard	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:olive_oil	Olive Oil	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:fish_oil	Fish Oil	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:blood	Blood	substance	slaughterhouse_residues	Named from its commodity heading; not reviewed as a material.
+mat:albumen	Albumen	substance	slaughterhouse_residues	Named from its commodity heading; not reviewed as a material.
+mat:dried_blood	Dried blood	substance	slaughterhouse_residues	Named from its commodity heading; not reviewed as a material.
+mat:phosphorus	Phosphorus	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:creosote	Creosote	substance	coal_carbonisation	Named from its commodity heading; not reviewed as a material.
+mat:carbolic_acid	Carbolic Acid	substance	coal_carbonisation	Named from its commodity heading; not reviewed as a material.
+mat:aniline	Aniline	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:asphalt_or_bitumen	Asphalt or Bitumen	substance	minerals_clays	Named from its commodity heading; not reviewed as a material.
+mat:isinglass	Isinglass	substance	fish_marine	Named from its commodity heading; not reviewed as a material.
+mat:gum_copal	Gum Copal	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:junk_and_oakum	Junk and Oakum	substance	fibres_rags	Named from its commodity heading; not reviewed as a material.
+mat:oakum	Oakum	substance	fibres_rags	Named from its commodity heading; not reviewed as a material.
+mat:niger_seed	Niger Seed	substance	oilseeds	Named from its commodity heading; not reviewed as a material.
+mat:lignum_quassia	Lignum Quassia	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:juniper_berries	Juniper Berries	substance	foods	Named from its commodity heading; not reviewed as a material.
+mat:cocculus_indicus	Cocculus Indicus	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:coriander	Coriander	substance	spices_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:liquorice	Liquorice	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:pearl_and_pot_ashes	Pearl and Pot Ashes	substance	timber_wood	"Named from its commodity heading; not reviewed as a material. Made by burning wood: ""The wood is burned in pits dug in the earth"" (Thorpe 1893, vol. 3, p. 285). Placed with forest products, as the period sources place it."
+mat:alum_roach	Alum Roach	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:sugar_of_lead	Sugar of Lead	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:bichromate_of_potash	Bichromate of Potash	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:indigo	Indigo	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:citric_acid	Citric Acid	substance	fruit_wine_acids	Named from its commodity heading; not reviewed as a material.
+mat:arsenic	Arsenic	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
+mat:prussian_blue	Prussian Blue	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:argol	Argol	substance	fruit_wine_acids	Named from its commodity heading; not reviewed as a material.
+mat:bark_quercitron	Bark Quercitron	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:dye_woods_logwood	Dye Woods Logwood	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:cochineal	Cochineal	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:gum_arabic	Gum Arabic	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:cutch	Cutch	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
+mat:berries_yellow	Berries Yellow	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:wood_and_timber_dye_woods_brazil_wood	Wood and Timber Dye Woods Brazil Wood	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:blue_vitriol	Blue Vitriol	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:manganese_ore	Manganese Ore	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
+mat:wood_and_timber_dye_woods_fustic	Wood and Timber Dye Woods Fustic	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:shumach	Shumach	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
+mat:muriatic_acid	Muriatic Acid	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:verdigris	Verdigris	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:gum_senegal	Gum Senegal	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:galls	Galls	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
+mat:madder_garancine	Madder Garancine	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:annatto_flag	Annatto Flag	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:safflower	Safflower	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:borax	Borax	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:madder_munjeet	Madder Munjeet	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:chlorate_of_potash	Chlorate of Potash	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:weld	Weld	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:bees_wax	Bees Wax	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:vanilla	Vanilla	substance	spices_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:cocoa	Cocoa	substance	foods	Named from its commodity heading; not reviewed as a material.
+mat:cassia_buds	Cassia Buds	substance	spices_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:aniseed	Aniseed	substance	spices_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:spices_cinnamon	Spices Cinnamon	substance	spices_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:spices_cloves	Spices Cloves	substance	spices_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:honey	Honey	substance	starch_grain	Named from its commodity heading; not reviewed as a material.
+mat:tar	Tar	group	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:wood_and_timber_hewn_teak	Wood and Timber Hewn Teak	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
+mat:timber_oak	Timber Oak	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
+mat:abaca	Abaca	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
+mat:masts	Masts	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
+mat:cordage_and_cables_coir	Cordage and Cables Coir	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
+mat:litharge	Litharge	substance	lead_products	Named from its commodity heading; not reviewed as a material.
+mat:cobalt_ore	Cobalt Ore	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
+mat:zaffre	Zaffre	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
+mat:canes_rattans_not_ground	Canes Rattans not Ground	substance	other	Named from its commodity heading; not reviewed as a material.
+mat:skins_furs_pelts_beaver	Skins Furs Pelts Beaver	substance	hides_skins	Named from its commodity heading; not reviewed as a material.
+mat:skins_furs_pelts_rabbit	Skins Furs Pelts Rabbit	substance	hides_skins	Named from its commodity heading; not reviewed as a material.
+mat:bristles	Bristles	substance	animal_fibres_hair	Named from its commodity heading; not reviewed as a material.
+mat:whale_fins	Whale Fins	substance	ivory_horn_shell	Named from its commodity heading; not reviewed as a material.
+mat:copperas	Copperas	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:piassava_fibre_and_other_fibres_for_brush_making	Piassava Fibre and other Fibres for Brush Making	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
+mat:horse_hair	Horse Hair	substance	animal_fibres_hair	Named from its commodity heading; not reviewed as a material.
+mat:kapok	Kapok	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
+mat:tortoise_or_turtle_shell_unmanufactured	Tortoise or Turtle Shell Unmanufactured	substance	ivory_horn_shell	Named from its commodity heading; not reviewed as a material.
+mat:valonia	Valonia	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
+mat:divi_divi	Divi Divi	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
+mat:myrabolans	Myrabolans	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
+mat:rye_meal	Rye meal	substance	starch_grain	Named from its commodity heading; not reviewed as a material.
+mat:mimosa_bark	Mimosa Bark	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
+mat:skins_furs_pelts_goat_undressed	Skins Furs Pelts Goat undressed	substance	hides_skins	Named from its commodity heading; not reviewed as a material.
+mat:bismuth	Bismuth	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
+mat:nickel_ore	Nickel Ore	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
+mat:plumbago	Plumbago	substance	minerals_clays	Named from its commodity heading; not reviewed as a material.
+mat:antimony_ore	Antimony Ore	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
+mat:smalts	Smalts	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
+mat:gum_benzoin	Gum Benzoin	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:lard	Lard	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:almonds	Almonds	substance	foods	Named from its commodity heading; not reviewed as a material.
+mat:otto_of_roses	Otto of Roses	substance	essential_oils	Named from its commodity heading; not reviewed as a material.
+mat:spices_nutmegs	Spices Nutmegs	substance	spices_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:sandal_wood	Sandal wood	substance	essential_oils	Named from its commodity heading; not reviewed as a material.
+mat:storax	Storax	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:ambergris	Ambergris	substance	animal_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:myrrh	Myrrh	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:alkanet	Alkanet	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:opium	Opium	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:morphia	Morphia	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:gamboge	Gamboge	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:senna	Senna	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:nux_vomica	Nux Vomica	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:oil_castor	Oil Castor	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:cream_of_tartar	Cream of Tartar	substance	fruit_wine_acids	Named from its commodity heading; not reviewed as a material.
+mat:rhubarb	Rhubarb	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:calomel	Calomel	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:cardamom	Cardamom	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:atropa_belladonna	Atropa Belladonna	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:aloes	Aloes	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:sarsaparilla	Sarsaparilla	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:olibanum	Olibanum	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:jalap	Jalap	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:gentian	Gentian	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:neem_oil	Neem Oil	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:oil_fish_cod_liver	Oil Fish Cod Liver	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:radix_ipecacoanhoe	Radix Ipecacoanhoe	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:scammony	Scammony	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:almond_oil	Almond Oil	substance	fats_oils	Named from its commodity heading; not reviewed as a material.
+mat:barilla	Barilla	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:bergamot	Bergamot	substance	essential_oils	Named from its commodity heading; not reviewed as a material.
+mat:musk	Musk	substance	animal_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:mineral_pigment_iron_oxides_ochres_c	Mineral Pigment Iron Oxides Ochres &c	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:spices_cassia_lignea	Spices Cassia Lignea	substance	spices_aromatics	Named from its commodity heading; not reviewed as a material.
+mat:sandarac	Sandarac	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:gum_mastic	Gum Mastic	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:umber	Umber	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:camphor_refined	Camphor Refined	substance	drugs_botanicals	Named from its commodity heading; not reviewed as a material.
+mat:amber	Amber	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:minium	Minium	substance	lead_products	Named from its commodity heading; not reviewed as a material.
+mat:vermillion	Vermillion	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:dammer	Dammer	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:turmeric	Turmeric	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:elemi	Elemi	substance	resins_gums	Named from its commodity heading; not reviewed as a material.
+mat:orchal	Orchal	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:woad	Woad	substance	dyestuffs_pigments	Named from its commodity heading; not reviewed as a material.
+mat:basic_slag	Basic slag	substance	minerals_clays	Named from its commodity heading; not reviewed as a material.
+mat:oxalic_acid	Oxalic Acid	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
+mat:soft_soap	Soft soap (potash soap)	substance	fats_oils	"No customs heading of its own: the ledgers print it under ""Soap"" (htc:0094) with hard soap (mat:hard_soap has its own ""Soap, Hard"" heading, htc:1268)."
+mat:caustic_potash	Caustic potash	substance	alkali_acid	No customs heading of its own.
+mat:muriate_of_potash	Muriate of potash (potassium chloride)	substance	alkali_acid	Stassfurt salt; Thorpe 1893, vol. 3, p. 282 names it as a base for making caustic potash.
+mat:boiled_off_liquor	Boiled-off liquor (silk soap liquor)	substance	fats_oils	A by-product of silk boiling-off, reused in silk dyeing (Hurst 1904, pp. 42, 53).
+mat:sour_milk_whey	Sour milk, buttermilk and sour whey (bleachers' sours)	substance	foods	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:sulphuret_of_lime	Sulphuret of lime (calcareous hepar: lime boiled with brimstone)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:stale_urine	Stale urine (lant)	substance	slaughterhouse_residues	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:fullers_earth	Fuller's earth	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:sulphate_of_potash	Sulphate of potash	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:seaweed	Sea-weed (wrack, fucus) for kelp	substance	fish_marine	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:wood_ashes	Wood ashes (for pot and pearl ash)	substance	timber_wood	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:gypsum	Gypsum and plaster of Paris (calcined sulphate of lime)	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:nitrate_of_silver	Nitrate of silver (marking ink)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:litmus	Litmus	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:tartaric_acid	Tartaric acid	substance	fruit_wine_acids	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:quillaia_bark	Quillaia (soap) bark	substance	drugs_botanicals	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:alum	Alum (common, made in Britain)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:alum_slate	Alum-slate (Whitby alum shale)	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:aluminous_coal_shale	Bituminous shale and slate-clay of the coal measures (alum ore)	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:alum_stone	Alum-stone (alunite, Tolfa)	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:barilla_plants	Barilla plants (Salsola, Salicornia)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:kermes	Kermes (grain)	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:archil	Archil (prepared lichen dye paste)	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:cudbear	Cudbear	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:camwood	Camwood (African red dyewood)	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:walnut_peels	Walnut peels and root	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:sheep_dung	Sheep dung	substance	manure_materials	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:tin_salts	Tin salts and spirits (proto- and perchloride of tin, stannate of soda)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:orpiment	Orpiment (yellow sulphide of arsenic)	substance	metals_ores	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:alder_bark	Alder bark	substance	tanning_materials	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:iron_liquor	Iron liquor (acetate/pyrolignite of iron)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:nitrate_of_lead	Nitrate of lead	substance	lead_products	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:red_sanders	Red sanders (red sandal wood)	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:chay_root	Chay root (Indian madder-like red root)	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:spent_madder	Spent (partly exhausted) madder	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:sapan_wood	Sapan wood and peachwood	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:lime_juice	Lime (lemon) juice	substance	fruit_wine_acids	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:gum_tragacanth	Gum tragacanth	substance	resins_gums	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:flummery	Flummery (wheat-starch scum)	substance	starch_grain	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:sulphate_of_zinc	Sulphate of zinc (white vitriol)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:red_liquor	Red liquor (acetate/pyrolignite of alumina)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:cow_dung	Cow dung (dung beck)	substance	manure_materials	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:dung_substitute	Dung substitutes (silicate, arseniate or phosphate of soda)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:prussiate_of_potash	Prussiate of potash (yellow)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:sulphate_of_alumina	Sulphate of alumina	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:oil_kind_not_stated	Oil (kind not stated)	substance	fats_oils	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:teazles	Teazles (fuller's thistle, Dipsacus fullonum)	substance	other	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:flax_tow	Flax tow (codilla)	substance	raw_fibres	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:china_grass	China grass (rhea, ramie)	substance	raw_fibres	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:silk_cocoons	Silk cocoons	substance	animal_fibres_hair	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:waste_silk	Waste silk (floss, husks and throwsters' refuse)	substance	animal_fibres_hair	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:silk_noils	Silk combing refuse (silk noils)	substance	animal_fibres_hair	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:cotton_waste	Cotton waste	substance	raw_fibres	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:new_zealand_flax	New Zealand flax (Phormium tenax)	substance	raw_fibres	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:peat	Peat	substance	other	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:calf_skins	Calf skins and kips (untanned)	substance	hides_skins	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:kid_skins	Kid and lamb skins (for gloves)	substance	hides_skins	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:cork_tree_bark	Cork-tree (inner) bark	substance	tanning_materials	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:larch_bark	Larch bark	substance	tanning_materials	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:willow_bark	Willow bark	substance	tanning_materials	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:birch_bark_oil	Oil of birch bark (for Russia leather)	substance	essential_oils	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:pigeon_dung	Pigeons' and dogs' dung (bate, puer)	substance	manure_materials	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:lamp_black	Lamp black and vegetable black	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:egg_yolks	Egg yolks	substance	foods	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:saffron	Saffron	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
+mat:hard_soap	Hard soap (soda soap: curd, mottled, yellow)	substance	fats_oils	"Split from mat:soap (soap split into hard and soft, 2026-12-14): made with soda lyes, grained with salt; the ledgers print ""Soap, Hard"" 1809-1870."

@@ -1,0 +1,16 @@
+k	kind	verdict	note
+gap:charcoal_burning	gap		
+gap:lampblack_making	gap	add	Added as proc:lampblack_making under Paint, Colour and Varnish; evidence includes the London OS black works (user, 2026-12-15)
+gap:millstones	gap	add	Folded into proc:stone_quarrying: Cd. 6320 prints Grindstones and Millstones as a quarry product (user, 2026-12-15)
+gap:musical_strings	gap	add	Added as proc:gut_string_making under Musical Instruments (user, 2026-12-15)
+gap:mustard_spice	gap	add	Folded into proc:spice_grinding, renamed Mustard and spice grinding (user, 2026-12-15)
+gap:sewage_manure	gap	add	Added as proc:sewage_manure_making under Local Authorities (user, 2026-12-15)
+gap:slaughtering	gap	add	Added as industry trade:slaughtering (outside_cop), knackering and tripe folded in (user, 2026-12-15)
+gap:textile_felt	gap	add	Added as industry trade:felt (outside_cop) (user, 2026-12-15)
+gap:tripe_dressing	gap	folded	Folded into proc:slaughtering as an offal product (user, 2026-12-15)
+trade:bleaching_dyeing_printing_and_finishing+proc:calico_printing	process	split	
+trade:carriage_cart_and_wagon+proc:carriage_building	process	keep	
+trade:jute_hemp_and_linen+proc:linen_weaving	process	split	
+trade:outside_census+proc:abrasive_paper	process	move	
+trade:outside_census+proc:animal_charcoal	process	fold	
+trade:outside_census+proc:floorcloth_linoleum	process	keep	

@@ -1,0 +1,127 @@
+process_id	process_label	industry_id	part_of_basis	note
+proc:tallow_melting	Tallow melting and fat rendering	cop:oil_and_tallow	named	
+proc:lubricant_making	Lubricating oil and grease making	cop:oil_and_tallow	product_line	"Cd. 6320, p. 554: ""Lubricating Oils and Greases"""
+proc:oil_refining	Vegetable oil refining	cop:seed_crushing	product_line	"Cd. 6320, p. 551: the seed-crushing total ""includes crude oil made at some factories and sold to others for refining, refined oil""; p. 554 excludes ""refining seed-oil"" from the oil and tallow trades. v3 had it under oil and tallow."
+proc:soap_making	Hard soap making (soda soaps)	cop:soap_and_candle	named	"Relabelled (soap split into hard and soft, 2026-12-14): soft (potash) soap is proc:soft_soap_boiling. Britannica 1823, s.v. SOAP: ""Hard soap is made with lees from ashes and tallow""."
+proc:candle_making	Candle making	cop:soap_and_candle	named	
+proc:high_explosives	High explosives (nitroglycerine, dynamite)	cop:explosives	named	
+proc:gunpowder	Gunpowder making	cop:explosives	product_line	"Cd. 6320, p. 567: ""Explosives and Propellants (including Gunpowder, Cordite, ...)"""
+proc:margarine_making	Margarine making	cop:butter_cheese_margarine	named	
+proc:lard_substitutes	Lard substitutes (compound lard)	cop:butter_cheese_margarine	assumed	
+proc:seed_crushing	Seed crushing	cop:seed_crushing	named	
+proc:cattle_food_compounding	Cattle food compounding	cop:cattle_food	named	
+proc:paint_colour	Paint and colour making	cop:paint_colour_varnish	named	
+proc:varnish_making	Varnish making	cop:paint_colour_varnish	named	
+proc:white_lead_making	White lead making	cop:lead_tin_zinc	product_line	"Cd. 6320, p. 252: ""The output of white lead shown above"""
+proc:tanning	Tanning	cop:leather	named	
+proc:tawing_light_leather	Tawing and light-leather dressing (alum, sheep and goat skins)	cop:leather	product_line	"Cd. 6320, p. 657: ""Leather, Dressed (including Hides Tawed, Curried, or otherwise dressed ... and Curried or Tawed Skins)"""
+proc:currying	Currying (dressing leather with oils and greases)	cop:leather	named	
+proc:leather_japanning	Leather japanning and enamelling	cop:leather	named	
+proc:fellmongery	Fellmongery (de-woolling sheepskins)	cop:fellmongery	named	
+proc:boot_shoe	Boot and shoe making	cop:boot_shoe	named	
+proc:wool_scouring	Wool scouring	cop:woollen_worsted	assumed	The Census phrase names sorting, combing, carding, spinning and weaving, not scouring.
+proc:wool_combing	Wool combing (tops and noils)	cop:woollen_worsted	named	
+proc:worsted_spinning_weaving	Worsted spinning and weaving	cop:woollen_worsted	named	
+proc:woollen_spinning_weaving	Woollen carding, spinning and weaving	cop:woollen_worsted	named	
+proc:shoddy_flock	Rag pulling: shoddy, mungo and flock	cop:woollen_worsted	product_line	"Cd. 6320, p. 294: ""Pulled Wool (Shoddy and Mungo)"" is an output line of the woollen and worsted trades; flocks for bedding fall under the Flock and Rag Trades (p. 329). v3 had the whole process under Flock and Rag."
+proc:cotton_spinning	Cotton spinning	cop:cotton	named	
+proc:cotton_weaving	Cotton weaving	cop:cotton	named	
+proc:flax_spinning	Flax spinning	cop:jute_hemp_linen	named	
+proc:linen_weaving	Linen weaving	cop:jute_hemp_linen	named	
+proc:jute_spinning_weaving	Jute spinning and weaving	cop:jute_hemp_linen	named	
+proc:silk_throwing	Silk throwing and spinning	cop:silk	named	
+proc:bleaching	Bleaching	cop:finishing	named	
+proc:dyeing	Dyeing (yarns and piece goods of wool, silk and cotton)	cop:finishing	named	
+proc:calico_printing	Calico printing	cop:finishing	named	
+proc:rope_twine	Rope and twine making	cop:rope_twine_net	named	
+proc:paper_making	Paper and board making	cop:paper	named	
+proc:hat_making	Hat making	cop:hat	named	
+proc:brush_making	Brush making	cop:brush	named	
+proc:upholstery	Upholstery stuffing	cop:furniture	named	
+proc:cane_working	Cane and rattan working	cop:basket	assumed	
+proc:ivory_turnery	Ivory, bone and horn working	cop:ivory_fancy	named	
+proc:rubber_goods	India-rubber and gutta-percha goods	cop:indiarubber	named	
+proc:floorcloth_linoleum	Floorcloth and linoleum making		none	No Census trade found by search.
+proc:sawmilling	Sawmilling (sawing and planing timber)	cop:timber	named	
+proc:joinery	Joinery and wood-working	cop:timber	named	
+proc:timber_preserving	Creosoting and preserving timber	cop:timber	product_line	Cd. 6320, p. 698 (as v3 read it; not re-read for v4)
+proc:cork_cutting	Cork cutting	cop:timber	product_line	"Cd. 6320, p. 697: ""Cork, Manufactures of"""
+proc:cooperage	Cooperage	cop:coopering	named	
+proc:sulphuric_acid_making	Sulphuric acid making	cop:chemicals	product_line	"Cd. 6320, p. 549: ""Sulphuric Acid: 129 firms stated that their total make"""
+proc:nitric_acid_making	Nitric acid making	cop:chemicals	assumed	
+proc:alkali_making	Alkali making (Leblanc process)	cop:chemicals	product_line	"Cd. 6320, p. 547: ""Soda Compounds"""
+proc:alkali_ammonia_soda	Alkali making (ammonia-soda process)	cop:chemicals	product_line	"Cd. 6320, p. 547: ""Soda Compounds"""
+proc:bleaching_powder_making	Bleaching powder making	cop:chemicals	product_line	"Cd. 6320, p. 547: ""Bleaching Powder"""
+proc:saltpetre_conversion	Saltpetre making from nitrate of soda	cop:chemicals	assumed	
+proc:ammonia_salts	Ammonia salts (sulphate of ammonia, sal ammoniac)	cop:chemicals	product_line	"Cd. 6320, p. 548: ""Ammonia, Sulphate of""; most of it was returned by gas undertakings and other trades (p. 557)"
+proc:tar_distilling	Tar distilling	cop:chemicals	named	
+proc:dyestuff_making	Coal-tar dyestuff making	cop:chemicals	assumed	
+proc:lake_making	Colour-lake making	cop:paint_colour_varnish	assumed	
+proc:wood_distilling	Wood distilling	cop:chemicals	product_line	"Cd. 6320, p. 549: ""wood distillation products, including acetic acid and mordants"""
+proc:prussiate_making	Prussiate making	cop:chemicals	assumed	
+proc:iodine_making	Iodine making from kelp	cop:chemicals	assumed	
+proc:drugs	Drugs and galenicals	cop:chemicals	named	
+proc:quinine_making	Quinine making (cinchona alkaloids)	cop:chemicals	assumed	
+proc:opium_alkaloids	Opium alkaloids (morphia)	cop:chemicals	assumed	
+proc:mercurials	Mercurials (calomel)	cop:chemicals	assumed	
+proc:perfumery	Perfumery and toilet soap	cop:chemicals	named	
+proc:manure_making	Manure (fertilizer) making	cop:fertilizer_glue	named	
+proc:bone_boiling	Bone boiling (bone fat, bone meal)	cop:fertilizer_glue	assumed	
+proc:glue_size_making	Glue and size making	cop:fertilizer_glue	named	
+proc:disinfectants_sheep_dip	Disinfectants and sheep dip	cop:fertilizer_glue	named	
+proc:animal_charcoal	Animal charcoal (bone black) burning		none	No Census trade found by search.
+proc:sugar_refining	Sugar refining	cop:sugar_glucose	named	
+proc:glucose_making	Glucose making	cop:sugar_glucose	named	
+proc:starch_making	Starch making	cop:farinaceous_household	assumed	"The Census phrase says ""farinaceous preparations""; starch as a line was not read."
+proc:malting	Malting	cop:brewing_malting	named	
+proc:brewing	Brewing	cop:brewing_malting	named	
+proc:spirit_distilling	Spirit distilling	cop:spirit_distilling	named	
+proc:rectifying_compounding	Spirit rectifying and compounding (gin)	cop:spirit_compounding	named	
+proc:vinegar_making	Vinegar making	cop:aerated_vinegar	named	
+proc:grain_milling	Grain milling (flour mills)	cop:grain_milling	named	
+proc:cocoa_confectionery	Cocoa, chocolate and confectionery	cop:cocoa_confectionery	named	
+proc:tobacco_manufacture	Tobacco manufacture	cop:tobacco	named	
+proc:match_making	Match making (lucifers)	cop:match	named	
+proc:gas_making	Gas making	cop:gas	named	
+proc:coke_making	Coke making	cop:coke_works	named	"Also carried on by ironmasters: ""ironmasters and other manufacturers also made foundry coke mainly for use in their own works"" (Cd. 6320, p. 45)."
+proc:iron_smelting	Iron smelting (blast furnaces)	cop:iron_steel	named	
+proc:steel_making	Steel making	cop:iron_steel	product_line	"Cd. 6320, p. 101: ""the total make of steel ingots"""
+proc:iron_founding	Iron founding	cop:iron_steel	named	
+proc:copper_smelting	Copper smelting	cop:copper_brass	named	
+proc:copper_wet_extraction	Copper extraction from burnt pyrites (wet process)	cop:chemicals	product_line	"Cd. 6320, p. 548: ""Copper, Unwrought"" and ""Purple Iron Ore"" made in chemical works. v3 had it under copper and brass."
+proc:brass_founding	Brass founding	cop:copper_brass	named	
+proc:zinc_smelting	Zinc smelting	cop:lead_tin_zinc	named	
+proc:lead_smelting_refining	Lead smelting and desilverising	cop:lead_tin_zinc	named	
+proc:tinplate_making	Tinplate making	cop:tinplate	named	
+proc:galvanising	Galvanising	cop:galvanized_hardware	named	
+proc:soldering_tinware	Soldering and tinware	cop:galvanized_hardware	assumed	
+proc:silver_refining	Silver refining	cop:gold_silver_refining	named	
+proc:antimony_smelting	Antimony smelting	cop:lead_tin_zinc	assumed	
+proc:nickel_cobalt_refining	Nickel and cobalt refining	cop:lead_tin_zinc	assumed	
+proc:metal_refining_minor	Refining of minor metals (unassigned)	cop:lead_tin_zinc	assumed	
+proc:type_founding	Type founding	cop:typefounding	named	
+proc:crucible_making	Crucible making		none	No Census trade read.
+proc:glass_making	Glass and bottle making	cop:glass_stone_misc	named	
+proc:mirror_silvering	Mirror silvering	cop:glass_stone_misc	assumed	
+proc:pottery	China and earthenware making	cop:china_earthenware	named	
+proc:cement_lime	Cement making	cop:cement	named	
+proc:asphalt_paving	Asphalt and tar paving		none	
+proc:abrasive_paper	Emery and glass paper making		none	
+proc:shipbuilding	Shipbuilding	cop:shipbuilding	named	
+proc:printing_ink	Printing-ink making	cop:ink_gum	named	
+proc:soft_soap_boiling	Soft soap boiling (potash soaps)	cop:soap_and_candle	assumed	"Hurst 1904, p. 25: ""Soft soap is a very important article in the soap trade"". Kept apart from hard soap because its alkali (potash, not soda) and its oils (drying oils, fish oils) differ."
+proc:caustic_potash_making	Caustic potash making	cop:chemicals	assumed	"Hurst 1904, p. 27: soft-soap makers buy caustic potash ""from the alkali-maker"". Earlier the soap-boiler made his own lye from pearlash and quicklime."
+proc:woollen_scouring_milling	Scouring and milling (fulling) woollen yarn and cloth	cop:woollen_worsted	assumed	Hurst 1904, p. 32, names three uses of soap in the woollen trades: scouring raw wool (proc:wool_scouring), scouring yarns and cloths, and milling or fulling cloth.
+proc:silk_boiling_off	Silk boiling-off (ungumming)	cop:silk	assumed	"Hurst 1904, p. 1: soap used ""in the ungumming or boiling-off of the raw silk"". Done by throwsters or by silk dyers; the Census phrase does not say which."
+proc:kelp_burning	Kelp burning	cop:chemicals	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:potash_making	Pot and pearl ash making from wood ashes	cop:chemicals	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:alum_making	Alum making	cop:chemicals	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:barilla_burning	Barilla burning (Spain, Levant)	cop:chemicals	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:archil_cudbear_making	Archil and cudbear making	cop:chemicals	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:garancine_making	Garancine and garanceux making	cop:chemicals	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:mordant_liquor_making	Mordant liquor making (red liquor, iron liquor)	cop:chemicals	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:woollen_cloth_dressing	Woollen cloth dressing (raising with teazles, shearing, roll-boiling, pressing)	cop:woollen_worsted	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:flax_retting_scutching	Flax rippling, retting and scutching	cop:jute_hemp_linen	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:silk_reeling	Silk reeling (winding raw silk off cocoons)	cop:silk	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:lace_net_making	Bobbin-net lace making (machine)	cop:cotton	assumed	Proposed from the Britannica textile pass (2026-12-14).
+proc:cotton_ginning	Cotton ginning (separating lint from seed)	cop:cotton	assumed	Proposed from the Britannica textile pass (2026-12-14).
