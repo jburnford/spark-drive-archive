@@ -108,5 +108,87 @@ test("rails of a kind not stated stay generic in the earliest slice",
      "4" in D.get(("steel_rolling_forging", "out", "rails"), {}).get("slices", "")
      and "4" not in D.get(("steel_rolling_forging", "out", "steel_rails"), {}).get("slices", "4"))
 
+# 12. seven-process pilot (migration/pilot_fixes.py, curated_v5_link_reviews.tsv, curated_v5_definitions.tsv)
+PILOT = ["proc:brewing", "proc:lime_burning", "proc:iron_smelting", "proc:grain_milling",
+         "proc:worsted_alpaca_mohair_spinning", "proc:soap_making", "proc:soft_soap_boiling", "proc:tanning"]
+REV = {r["link_id"]: r for r in rd("curated/curated_v5_link_reviews.tsv")}
+DEF = {r["concept_id"] for r in rd("curated/curated_v5_definitions.tsv")}
+unrev = [l["link_id"] for l in L.values() if l["process_id"] in PILOT and l["link_id"] not in REV]
+test("every pilot link has a review grade", not unrev, ", ".join(unrev))
+test("every pilot process has a definition, scope and exclusion note", all(p in DEF for p in PILOT))
+raw = [l["link_id"] for l in L.values() if l["process_id"] == "proc:worsted_alpaca_mohair_spinning"
+       and l["direction"] == "input" and l["material_ids"] in ("mat:wool", "mat:mohair_alpaca")]
+test("worsted spinning takes tops, not raw wool or alpaca (raw fibre goes to the trade or to combing)", not raw, ", ".join(raw))
+test("soda from barilla, kelp or black ash becomes part of hard soap (E777, E778, E851, E142)",
+     all(L[i]["relation"] == "transforms" for i in ("E777", "E778", "E851", "E142")))
+test("soap-makers' own soda making is alkali making (R1698, R1700)",
+     all(L[i]["process_id"] == "proc:alkali_making" for i in ("R1698", "R1700")))
+test("1797-1817 Britannica soap text does not count for the 1840 slice",
+     all(why_not(L[i]) == "text carried over" for i in ("E777", "E778", "E779", "E780", "E819", "E820", "E821",
+                                                         "E822", "E823", "E1231", "E1232", "E731")))
+test("1912 Thorpe sentences unchanged since 1891 do not count for 1907 (R0447, R0724-26, R2180)",
+     all(why_not(L[i]) == "text carried over" for i in ("R0447", "R0724", "R0725", "R0726", "R2180")))
+test("1840 hard soap, tanning and kelp burning keep a current output (E1237, E1253, E1255)",
+     all(L[i]["direction"] == "output" and not why_not(L[i]) for i in ("E1237", "E1253", "E1255")))
+test("E1236 (1842 TANNING) is the 1810 text and does not count", why_not(L["E1236"]) == "text carried over")
+test("Russia leather is foreign practice (E1193); divi-divi in 1842 is only possible (E1230)",
+     why_not(L["E1193"]) == "foreign practice" and L["E1230"]["practice"] == "possible")
+test("malt is not an output of brewing (R0007)", "mat:malt" not in L["R0007"]["material_ids"])
+
+# 12b. gap reading (migration/pilot_gaps.py)
+COV = {r["process_id"]: r for r in rd("build/v5_coverage.tsv")}
+test("lime burning, worsted spinning and soft soap are covered in every slice after the gap reading",
+     all(COV[p]["covered"] == "yes" for p in ("proc:lime_burning", "proc:worsted_alpaca_mohair_spinning", "proc:soft_soap_boiling")))
+test("fish oil in soft soap by 1898 is a former Scottish practice (E1250)", why_not(L["E1250"]) == "former practice")
+
+# 12c. Britannica 1823 check (migration/eb1823_carries.py)
+EB11 = rd("reading/eb_earlier_printings_EB11.tsv")
+test("every 1823 Britannica passage found in an earlier edition is counted as carried text, with its earlier printing",
+     bool(EB11) and all(why_not(L[r["link_id"]]) == "text carried over" and "Earlier printing:" in L[r["link_id"]]["notes"]
+                        for r in EB11 if r["earliest_code"]))
+test("E1109 cites the LINLITHGOW entry it quotes", "s.v. LINLITHGOW" in L["E1109"]["source_citation"]
+     and "/104.html" in L["E1109"]["source_citation"])
+
+# 12d. carried text counts when first printed inside its slice (eligibility.carried_from)
+_c = lambda ys, sl: why_not({"year_scope": ys, "slice": sl})
+test("text first printed inside the slice counts; before the slice, or undated, it does not",
+     _c("text carried over from Britannica 6th ed. (1823)", "s1840") == ""
+     and _c("text carried over from Britannica 4th ed. (1810)", "s1840") == "text carried over"
+     and _c("text carried over from Britannica 2nd ed. (1778-83)", "s1840") == "text carried over"
+     and _c("text carried over from Thorpe 1893 iii (1893)", "s1907") == "text carried over"
+     and _c("text carried over from an earlier printing", "s1890") == "text carried over")
+
+# 12e. Britannica 1842/1853-60 check (migration/eb_carries_1842_1860.py)
+EB15_16 = rd("reading/eb_earlier_printings_EB15.tsv") + rd("reading/eb_earlier_printings_EB16.tsv")
+FALSE_TRIGRAM, REVISED_EB = {"E900", "E902", "E935"}, {"E810", "E957", "E1140", "E1144", "E1145", "E1131", "E1142"}
+test("1842/1850s passages first printed in 1824 or 1842 count; those first printed before 1820 do not",
+     all(bool(why_not(L[r["link_id"]])) == (r["earliest_code"] in {"EB.1", "EB.4", "EB.5", "EB.7", "EB.9", "EB.10"})
+         for r in EB15_16 if r["earliest_code"] and r["link_id"] not in FALSE_TRIGRAM | REVISED_EB
+         and L[r["link_id"]]["evidence_kind"] != "foreign_practice" and not L[r["link_id"]]["practice"]))
+test("revised passages are noted but not carried (E810 citric/tartaric acid, E957 sapanwood)",
+     all(not L[i]["year_scope"].startswith("text carried over") and "revised" in L[i]["notes"] for i in REVISED_EB))
+test("false trigram matches fall back to the exact match: E900/E902 1842 (counts), E935 1810 (does not)",
+     "7th ed. (1842)" in L["E900"]["year_scope"] and not why_not(L["E902"]) and why_not(L["E935"]) == "text carried over")
+
+# 12f. U-grade recheck (migration/u_grade_recheck.py)
+test("E006 (Simmonds 1863 text) and E012 (McCulloch 1834 text) do not count for 1870-99",
+     why_not(L["E006"]) == "text carried over" and why_not(L["E012"]) == "text carried over")
+test("palm oil in hard soap, 1870-99, rests on Thorpe 1893 (E1256)", not why_not(L["E1256"]) and L["E1256"]["slice"] == "s1890")
+test("R0006 quotes Pereira's dated statement (1834) and counts", "1834" in L["R0006"]["quote"] and not why_not(L["R0006"]))
+test("E829 'crude soda' is soda ash, not black ash", L["E829"]["material_ids"] == "mat:soda_ash")
+test("every U-graded pilot link has been rechecked", all(r["review_round"] == "u_recheck_20261217"
+                                                        for r in REV.values() if r["grade"] == "U"))
+
+# 13. accepted IRI patterns (2026-12-17): permanent once published
+from export_rdf import iri  # noqa: E402
+B_ = "https://jimclifford.ca/spark-drive-archive/"
+test("IRI patterns are the accepted ones", [str(x) for x in (
+    iri("process", "proc:tanning"), iri("trade", "trade:leather"), iri("material", "mat:hides"),
+    iri("slice", "s1840"), iri("assertion", "E1236"), iri("assertion", "E825", 1), iri("evidence", "E1236"),
+    iri("commodity", "htc:0022"), iri("commodity", "htc:led_tanners_waste"))] == [B_ + x for x in (
+    "ontology/proc_tanning/#concept", "ontology/trade_leather/#concept", "ontology/mat_hides/#concept",
+    "ontology/slice_s1840/#concept", "ontology/v5_assertion/E1236/#resource", "ontology/v5_assertion/E825__m2/#resource",
+    "ontology/v5_assertion/E1236__q1/#resource", "id/00/0022/#concept", "id/led/led_tanners_waste/#concept")])
+
 print(f"\n{len(fails)} failed" if fails else "\nall release tests passed")
 sys.exit(1 if fails else 0)

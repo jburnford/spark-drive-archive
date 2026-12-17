@@ -6,7 +6,9 @@ page; it is only kept out of the counts.
 
 A link does not count when:
   - it describes foreign practice (evidence_kind foreign_practice);
-  - its text was carried over from an earlier printing (year_scope "text carried over from ...");
+  - its text was carried over from a printing before its slice (year_scope "text carried over from WORK (YEAR)",
+    YEAR before the slice starts, or no year given). Text first printed inside the slice counts, dated by that first
+    printing: an 1842 Britannica passage first printed in 1823 speaks for 1820-69; one first printed in 1810 does not;
   - the passage says the practice was former, failed, proposed or merely possible (column `practice`);
   - the passage describes a period before its slice (year_scope "describing 1800", "1820s (told in 1893)").
 
@@ -22,6 +24,7 @@ ROLE_BASIS = {"", "draft"}
 CARRIED = "text carried over"
 _TOLD = re.compile(r"\b(1\d{3})s?\s*\(told in")
 _DESCRIBING = re.compile(r"describing\D{0,12}(1\d{3})")
+_FIRST_PRINTED = re.compile(r"\((1\d{3})")
 
 
 def described_year(year_scope):
@@ -30,13 +33,23 @@ def described_year(year_scope):
     return int(m.group(1)) if m else None
 
 
+def carried_from(year_scope):
+    """Year of the earlier printing named in "text carried over from WORK (YEAR)"; None if not carried or no year."""
+    if not year_scope.startswith(CARRIED):
+        return None
+    years = _FIRST_PRINTED.findall(year_scope)
+    return int(years[-1]) if years else None
+
+
 def why_not(link):
     """'' when the link counts for its slice; otherwise the reason it does not."""
     if link.get("evidence_kind") == "foreign_practice":
         return "foreign practice"
     ys = link.get("year_scope", "") or ""
     if ys.startswith(CARRIED):
-        return "text carried over"
+        y = carried_from(ys)
+        if y is None or link.get("slice") not in SLICE_FROM or y < SLICE_FROM[link["slice"]]:
+            return "text carried over"
     if link.get("practice"):
         return link["practice"] + " practice"
     y = described_year(ys)

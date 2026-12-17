@@ -98,6 +98,20 @@ def main():
     withdrawn = rd("curated_v5_withdrawn_links.tsv")
     check(not ({l["link_id"] for l in links} & {w["link_id"] for w in withdrawn}), "a withdrawn link id is in use")
     check(all(w["reason"].strip() for w in withdrawn), "withdrawn link without a reason")
+    # Definitions (pilot 2026-12-17): one row per concept, every id named in a note must exist.
+    defs = rd("curated_v5_definitions.tsv")
+    known = set(P) | set(M) | set(T)
+    check(len({d["concept_id"] for d in defs}) == len(defs), "a concept has two definitions")
+    for d in defs:
+        check(d["concept_id"] in known, f"definition of unknown concept {d['concept_id']}")
+        check(d["definition"].strip() and d["definition_basis"].strip(), f"{d['concept_id']}: definition or basis missing")
+        for ref in re.findall(r"\b(?:proc|mat|trade):[a-z0-9_]+", d["scope_note"] + " " + d["exclusion_note"]):
+            check(ref in known, f"{d['concept_id']}: note names unknown {ref}")
+    reviews = rd("curated_v5_link_reviews.tsv")
+    ids = {l["link_id"] for l in links}
+    for r in reviews:
+        check(r["link_id"] in ids, f"review of unknown link {r['link_id']}")
+        check(r["grade"] in ("B", "C", "T", "U", "E"), f"{r['link_id']}: review grade {r['grade']!r}")
     for t in trades:
         check(t["census_status"] in TRADE_STATUS, f"{t['trade_id']}: census_status {t['census_status']!r}")
         check(t["sector_id"] in S, f"{t['trade_id']}: sector {t['sector_id']!r}")

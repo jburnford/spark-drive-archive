@@ -59,7 +59,7 @@ gga:EvidenceQuoteShape a sh:NodeShape ;
     sh:property [ sh:path <ontology/quoteText/#resource> ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path dcterms:bibliographicCitation ; sh:minCount 1 ] ;
     sh:property [ sh:path <ontology/retrievalMode/#resource> ; sh:minCount 1 ;
-                  sh:in ( "direct_sentence" "essay_context" "table_heading" "map_label" ) ] ;
+                  sh:in ( "direct_sentence" "essay_context" "table_heading" "map_label" "directory_entry" ) ] ;
     sh:property [ sh:path <ontology/evidenceSlice/#resource> ; sh:maxCount 1 ] .
 # Published quotes reused as preferred evidence (0020 q2) are checked by the published build, not here:
 # their properties are not in the sketch file, so run these shapes over the sketch merged with the bulk Turtle.
@@ -72,7 +72,7 @@ gga:ProcessShape a sh:NodeShape ;
     sh:property [ sh:path <ontology/productionFunction/#resource> ; sh:minCount 1 ] ;
     sh:property [ sh:path <ontology/historicalDevelopment/#resource> ; sh:minCount 1 ] ;
     sh:property [ sh:path <ontology/classificationBasis/#resource> ; sh:minCount 1 ] ;
-    sh:property [ sh:path <ontology/censusStatus/#resource> ; sh:maxCount 1 ; sh:in ( "historical" "overseas" "to_place" ) ] ;
+    sh:property [ sh:path <ontology/censusStatus/#resource> ; sh:in ( "historical" "overseas" "to_place" ) ] ;   # may repeat (overseas and historical)
     # Census headings name workers: related, never broader or narrower.
     sh:property [ sh:path skos:broader ; sh:maxCount 0 ] ;
     sh:property [ sh:path skos:narrowMatch ; sh:maxCount 0 ] ;
