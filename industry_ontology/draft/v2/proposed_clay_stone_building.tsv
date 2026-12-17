@@ -1,0 +1,196 @@
+process	role	material	slices	note	review_refs
+abrasive_paper	in	emery	4 9 7	Naxos emery	
+abrasive_paper	in	glass	4 9 7	ground glass	
+abrasive_paper	in	glue	4 9 7		
+abrasive_paper	in	paper	4 9 7		
+abrasive_paper	in	sand	4 9 7		
+abrasive_paper	out	emery_and_glass_paper	4 9 7		
+artificial_stone_concrete_goods_making	in	cement	9 7		
+artificial_stone_concrete_goods_making	in	road_metal_and_ballast	9 7		
+artificial_stone_concrete_goods_making	in	sand	9 7		
+artificial_stone_concrete_goods_making	out	artificial_stone_and_concrete_goods	9 7	paving flags, kerbs	
+asbestos_goods	in	asbestos	9 7		
+asbestos_goods	in	caoutchouc	9 7	jointings	
+asbestos_goods	in	cotton_yarn	9 7	engine packing	B180
+asbestos_goods	in	hemp	9 7		B180
+asbestos_goods	in	plumbago	9 7		B180
+asbestos_goods	in	tallow	9 7		B180
+asbestos_goods	out	asbestos_goods	9 7		
+asphalt_paving_block_making	in	asphalt_or_bitumen	4 9 7	Val de Travers, Seyssel, Trinidad	B211
+asphalt_paving_block_making	in	coal_tar	4 9 7	British asphalt	B212
+asphalt_paving_block_making	in	coal_tar_pitch	4 9 7		B212
+asphalt_paving_block_making	in	limestone_powder	9 7		
+asphalt_paving_block_making	in	sand	4 9 7		B212
+asphalt_paving_block_making	out	asphalt_paving	4 9 7		B211
+boiler_covering	in	asbestos	9 7		
+boiler_covering	in	clay	4 9 7		B181
+boiler_covering	in	cow_hair	4 9 7	hair felt lagging	B181
+boiler_covering	in	kieselguhr	9 7		
+boiler_covering	in	magnesia	7		
+boiler_covering	in	slag_wool	9 7		
+boiler_covering	out	boiler_and_pipe_covering	9 7		
+brick_making	in	chalk	4 9 7		
+brick_making	in	clay	4 9 7	brick earth, Oxford clay (Fletton from 1880s), Etruria marl	
+brick_making	in	coal_ashes_and_cinders	4 9 7	town dust mixed in London stocks	
+brick_making	in	sand	4 9 7		
+brick_making	aux	coal	4 9 7	clamps and kilns; Hoffmann kiln 1858	B183
+brick_making	out	bricks	4 9 7		
+brick_making	out	drain_tiles_and_pipes	4 9 7		B182
+brick_making	out	tiles	4 9 7	in the label	B182
+building_construction	in	bricks	4 9 7		
+building_construction	in	building_stone	4 9 7		
+building_construction	in	cement	4 9 7		
+building_construction	in	gravel	4 9 7		B190
+building_construction	in	iron_castings	4 9 7	columns, rainwater goods	B191
+building_construction	in	joinery	4 9 7		
+building_construction	in	laths	4 9 7		B192
+building_construction	in	lime	4 9 7		
+building_construction	in	paints_colours	4 9 7		
+building_construction	in	plaster_of_paris	4 9 7		B192
+building_construction	in	plasterers_hair	4 9 7		B192
+building_construction	in	sand	4 9 7	mortar	B190
+building_construction	in	sanitary_ware	9 7		B209
+building_construction	in	sheet_and_plate_glass	4 9 7		
+building_construction	in	sheet_lead_and_lead_pipe	4 9 7		
+building_construction	in	slates	4 9 7		
+building_construction	in	steel_plates_and_sections	9 7		
+building_construction	in	stoneware_and_drain_pipes	4 9 7		B209
+building_construction	in	tiles	4 9 7		B192
+building_construction	in	timber_sawn	4 9 7	Baltic and Canadian deals	
+building_construction	in	wrought_iron	4 9	girders	B191
+building_construction	out	buildings	4 9 7		
+cement_lime	in	chalk	4 9 7	Thames and Medway	
+cement_lime	in	clay	4 9 7	Medway mud, alluvial clay	
+cement_lime	in	gypsum	7	retarder	B197
+cement_lime	in	limestone	4 9 7	Lias for hydraulic lime	
+cement_lime	in	septaria	4	Roman cement	
+cement_lime	in	thames_mud	4 9 7	the specific clay	B198
+cement_lime	aux	coal	9 7	rotary kiln after 1900	B200
+cement_lime	aux	coke	4 9 7		B200
+cement_lime	out	cement	4 9 7	Portland cement from 1824, common after 1850	
+cement_lime	out	lime	4 9 7		
+china_making	in	bone_ash	4 9 7	bone china, Staffordshire	
+china_making	in	calcined_flint	4 9 7		
+china_making	in	ceramic_colours_and_gold	4 9 7		
+china_making	in	china_clay	4 9 7		
+china_making	in	cornish_stone	4 9 7		
+china_making	in	glazes	4 9 7	borax and lead glazes	
+china_making	aux	coal	4 9 7		B206
+china_making	out	china_earthenware	4 9 7		
+civil_engineering	in	bricks	4 9 7		
+civil_engineering	in	building_stone	4 9 7		
+civil_engineering	in	cement	4 9 7		
+civil_engineering	in	creosoted_sleepers	4 9 7		B194
+civil_engineering	in	explosives	9 7		
+civil_engineering	in	gunpowder	4 9		
+civil_engineering	in	iron_castings	4 9 7	chairs, bridges	B194
+civil_engineering	in	rails	9 7	permanent way	B194
+civil_engineering	in	steel_plates_and_sections	9 7		
+civil_engineering	in	timber_hewn	4 9 7	piling, sleepers	
+civil_engineering	in	wrought_iron	4 9	bridges	B195
+civil_engineering	in	wrought_iron_rails	4 9	permanent way before steel	B194
+civil_engineering	out	railways_docks_and_waterworks	4 9 7		
+clay_pipe_making	in	ball_clay	4 9 7	pipe clay	
+clay_pipe_making	out	clay_tobacco_pipes	4 9 7		
+crucible_making	in	fireclay	4 9 7		B208
+crucible_making	in	plumbago	4 9 7	Ceylon graphite for plumbago crucibles	
+crucible_making	out	crucibles	4 9 7		
+earthenware_tile_making	in	ball_clay	4 9 7	Dorset and Devon	
+earthenware_tile_making	in	calcined_flint	4 9 7		
+earthenware_tile_making	in	china_clay	4 9 7		
+earthenware_tile_making	in	clay	4 9 7		
+earthenware_tile_making	in	cornish_stone	4 9 7		
+earthenware_tile_making	in	glazes	4 9 7		
+earthenware_tile_making	aux	coal	4 9 7		B206
+earthenware_tile_making	out	china_earthenware	4 9 7		
+earthenware_tile_making	out	tiles	4 9 7	encaustic tiles (Minton) from 1840s	
+fibrous_plaster_making	in	canvas_and_scrim	9 7		
+fibrous_plaster_making	in	plaster_of_paris	9 7		
+fibrous_plaster_making	in	timber_sawn	9 7	laths	
+fibrous_plaster_making	out	fibrous_plaster_work	9 7		
+fireclay_goods	in	fireclay	4 9 7	coal-measure fireclay, Stourbridge	
+fireclay_goods	in	ganister	4 9 7		
+fireclay_goods	aux	coal	4 9 7		B206
+fireclay_goods	out	fire_bricks_and_tiles	4 9 7		
+fireclay_goods	out	retorts	4 9 7	gas retorts	
+fireclay_goods	out	silica_bricks	4 9 7		B185
+flint_glass_making	in	coal	4 9 7		
+flint_glass_making	in	cullet	4 9 7		
+flint_glass_making	in	litharge	4 9		B214
+flint_glass_making	in	minium	4 9 7	red lead	
+flint_glass_making	in	pearl_and_pot_ashes	4 9 7		
+flint_glass_making	in	saltpetre	4 9 7		
+flint_glass_making	in	sand	4 9 7	Lynn, Fontainebleau sand	
+flint_glass_making	aux	arsenic	4 9 7	fining	B213
+flint_glass_making	aux	fireclay	4 9 7	glass pots	B216
+flint_glass_making	aux	manganese_ore	4 9 7	glassmakers' soap	B213
+flint_glass_making	out	flint_glass	4 9 7		B215
+glass_bottle_making	in	coal	4 9 7	Siemens tank furnaces 1870s	
+glass_bottle_making	in	cullet	4 9 7		
+glass_bottle_making	in	limestone	4 9 7		
+glass_bottle_making	in	producer_gas	9 7		
+glass_bottle_making	in	salt_cake	4 9 7		
+glass_bottle_making	in	sand	4 9 7		
+glass_bottle_making	in	soapers_salts_and_waste	4		B217
+glass_bottle_making	in	soda_ash	9 7		
+glass_bottle_making	out	glass_bottles	4 9 7	Owens machine 1903	
+line_construction	in	copper_wire	9 7		
+line_construction	in	insulators	4 9 7		
+line_construction	in	telegraph_and_electric_cables	4 9 7	cables otherwise unconsumed	B196
+line_construction	in	telegraph_poles	4 9 7		
+line_construction	in	wire_rods	4 9 7		
+line_construction	out	telegraph_and_telephone_lines	4 9 7		
+mirror_silvering	in	nitrate_of_silver	9 7	chemical silvering from 1850s	
+mirror_silvering	in	quicksilver	4		
+mirror_silvering	in	sheet_and_plate_glass	4 9 7		
+mirror_silvering	in	tin_foil	4	mercury-tin amalgam	
+mirror_silvering	out	looking_glasses	4 9 7		
+plaster_making	in	alum	4 9 7	Keen's cement	B202
+plaster_making	in	gypsum	4 9 7	Nottinghamshire, Sussex, Cumberland; existing id includes plaster of Paris; split raw gypsum from calcined	B203
+plaster_making	aux	coal	4 9 7		B206
+plaster_making	out	plaster_of_paris	4 9 7		
+potters_materials_grinding	in	bones	4 9 7		
+potters_materials_grinding	in	cornish_stone	4 9 7		
+potters_materials_grinding	in	flints	4 9 7	from Gravesend, Dieppe	
+potters_materials_grinding	out	bone_ash	4 9 7		
+potters_materials_grinding	out	calcined_flint	4 9 7		
+road_materials_ballast_making	in	blast_furnace_slag	9 7		
+road_materials_ballast_making	in	coal_tar	7	tarmacadam from about 1902	
+road_materials_ballast_making	in	flints_and_gravel	4 9 7		B222
+road_materials_ballast_making	in	granite_and_whinstone	4 9 7		B221
+road_materials_ballast_making	in	limestone	4 9 7		B222
+road_materials_ballast_making	out	road_metal_and_ballast	4 9 7		
+roofing_felt_making	in	asphalt_or_bitumen	4 9 7		B225
+roofing_felt_making	in	coal_tar_pitch	4 9 7		B225
+roofing_felt_making	in	cow_hair	4 9 7	hair felt	B223
+roofing_felt_making	in	flax_tow	4 9 7	felt body	B224
+roofing_felt_making	in	jute	9 7		B224
+roofing_felt_making	in	rags	9 7		
+roofing_felt_making	in	tar	4 9 7		B226
+roofing_felt_making	out	roofing_felt	4 9 7		B225
+sheet_plate_glass_making	in	coal	4 9 7		
+sheet_plate_glass_making	in	cullet	4 9 7		
+sheet_plate_glass_making	in	limestone	4 9 7		
+sheet_plate_glass_making	in	salt_cake	4 9 7		
+sheet_plate_glass_making	in	sand	4 9 7		
+sheet_plate_glass_making	in	soda_ash	4 9 7		
+sheet_plate_glass_making	aux	rouge_and_emery	4 9 7		
+sheet_plate_glass_making	out	sheet_and_plate_glass	4 9 7	St Helens; excise repealed 1845	
+slag_wool_making	in	blast_furnace_slag	9 7		
+slag_wool_making	out	slag_wool	9 7		
+stone_dressing	in	building_stone	4 9 7		
+stone_dressing	in	granite_and_whinstone	4 9 7		
+stone_dressing	in	marble	4 9 7	Italian, Belgian marble	
+stone_dressing	out	dressed_stone_and_monuments	4 9 7		
+stoneware_sanitary_making	in	ball_clay	4 9 7		
+stoneware_sanitary_making	in	fireclay	9 7	sanitary fireclay	
+stoneware_sanitary_making	in	salt	4 9 7	salt glaze	
+stoneware_sanitary_making	out	sanitary_ware	9 7		
+stoneware_sanitary_making	out	stoneware_and_drain_pipes	4 9 7	drain pipes after 1840s sanitary acts	
+terracotta_faience	in	clay	9 7		
+terracotta_faience	in	fireclay	9 7		
+terracotta_faience	in	glazes	9 7		
+terracotta_faience	in	grog	4 9 7		B187
+terracotta_faience	out	terracotta_and_faience	9 7	Doulton, Burmantofts	
+whiting_making	in	chalk	4 9 7		
+whiting_making	out	whiting	4 9 7	putty, paint, distemper	

@@ -1,0 +1,139 @@
+process	role	material	slices	note	review_refs
+chalk_flint_sand_gravel	out	chalk	4 9 7		
+chalk_flint_sand_gravel	out	flints	4 9 7		
+chalk_flint_sand_gravel	out	gravel	4 9 7		
+chalk_flint_sand_gravel	out	sand	4 9 7		
+china_clay_working	in	coal	4 9 7	drying	
+china_clay_working	in	decomposed_granite	4 9 7		
+china_clay_working	out	china_clay	4 9 7		
+china_clay_working	out	cornish_stone	4 9 7		
+china_clay_working	by	clay_works_sand	4 9 7		
+clay_shale_digging	out	ball_clay	4 9 7		
+clay_shale_digging	out	clay	4 9 7		
+clay_shale_digging	out	fireclay	4 9 7		
+coal_mining	in	candles	4 9		
+coal_mining	in	cordage	4	hemp winding ropes	B233
+coal_mining	in	explosives	9 7	permitted explosives after 1896	
+coal_mining	in	gunpowder	4 9 7		
+coal_mining	aux	pit_props	4 9 7	Baltic and French pit wood; consumed underground, not part of the coal	R2-01 R2-01
+coal_mining	aux	safety_lamps_and_lamp_oil	4 9 7	the oil burns; the lamps are equipment	R2-01 R2-01
+coal_mining	out	coal	4 9 7		
+coal_mining	out	small_coal	4 9 7	taken by patent fuel and coke ovens	B235
+coal_mining	by	fireclay	4 9 7		
+coal_mining	by	ironstone	4 9	blackband and clayband	
+coke_byproduct_recovery	in	coal	9 7	Simon-Carvès ovens from 1882	
+coke_byproduct_recovery	out	ammoniacal_liquor	9 7		
+coke_byproduct_recovery	out	benzol	7		
+coke_byproduct_recovery	out	coal_tar	9 7		
+coke_byproduct_recovery	out	coke	9 7		
+coke_byproduct_recovery	out	sulphate_of_ammonia	9 7		
+coke_byproduct_recovery	by	coke_oven_gas	9 7		
+coke_making	in	coal	4 9 7	beehive ovens	
+coke_making	out	coke	4 9 7		
+colliery_minerals	out	fireclay	4 9 7		
+colliery_minerals	out	ganister	4 9 7		B232
+copper_ore_mining	in	gunpowder	4 9 7		
+copper_ore_mining	in	mine_machinery	4 9 7	Cornish engines	
+copper_ore_mining	out	copper_ore	4 9 7	declined after 1860s	
+copper_ore_mining	by	arsenical_pyrites	4 9 7	Devon Great Consols	B240
+copper_ore_mining	by	pyrites	4 9	Cornish and Wicklow sulphur ore	B240
+electricity_generation	aux	coal	9 7		R2-02
+electricity_generation	out	electricity	9 7	public supply from 1881	
+floorcloth_linoleum	in	cork_waste	9 7	ground cork from waste and virgin cork	A010
+floorcloth_linoleum	in	dry_colours_and_pigments	4 9 7		
+floorcloth_linoleum	in	jute_cloth	9 7	backing	A001
+floorcloth_linoleum	in	kauri_gum	9 7	linoleum cement: oxidised linseed oil, rosin, kauri	A003
+floorcloth_linoleum	in	linseed_oil	4 9 7	oxidised oil (Walton 1860)	
+floorcloth_linoleum	in	rosin	9 7		
+floorcloth_linoleum	in	sailcloth_and_canvas	4	wide flax or hemp floorcloth canvas	A002
+floorcloth_linoleum	in	whiting	4 9 7		
+floorcloth_linoleum	out	floorcloth_and_linoleum	4 9 7	Kirkcaldy, Staines	
+floorcloth_linoleum	out	leather_cloth	4 9 7	census trade is linoleum and oilcloth; leather cloth otherwise unmade	A007
+gas_making	in	coal	4 9 7	cannel and gas coal	
+gas_making	in	iron_castings	4 9 7	retorts, mains	B380
+gas_making	aux	bog_iron_ore_and_oxide	9 7		B379 B381
+gas_making	aux	lime	4 9 7	purifying	B381
+gas_making	aux	retorts	4 9 7		B381
+gas_making	aux	sulphuric_acid	9 7		B378
+gas_making	out	coal_gas	4 9 7		
+gas_making	by	ammoniacal_liquor	4 9 7		
+gas_making	by	coal_tar	4 9 7		
+gas_making	by	coke	4 9 7		
+gas_making	by	gas_lime	4 9 7		
+gas_making	by	spent_oxide	9 7		
+gas_making	by	sulphate_of_ammonia	9 7	Beckton	B378
+industrial_mineral_mining	out	barytes	4 9 7		
+industrial_mineral_mining	out	coprolites	4 9	Cambridgeshire, Suffolk	B244
+industrial_mineral_mining	out	fluor_spar	4 9 7		
+industrial_mineral_mining	out	fullers_earth	4 9 7		B244
+industrial_mineral_mining	out	gypsum	4 9 7		
+industrial_mineral_mining	out	manganese_ore	4 9 7		B243
+industrial_mineral_mining	out	mineral_pigment_iron_oxides_ochres_c	4 9 7		
+iron_ore_mining	in	explosives	9 7		
+iron_ore_mining	in	gunpowder	4 9 7		
+iron_ore_mining	in	pit_props	4 9 7		
+iron_ore_mining	out	iron_ore	4 9 7	Cleveland, Northants, Cumberland hematite	
+lead_zinc_ore_mining	in	gunpowder	4 9 7		
+lead_zinc_ore_mining	out	lead_ore	4 9 7		
+lead_zinc_ore_mining	out	zinc_ore	4 9 7		
+lime_burning	in	chalk	4 9 7		
+lime_burning	in	coal	4 9 7		
+lime_burning	in	limestone	4 9 7		
+lime_burning	out	lime	4 9 7	building, agriculture, gas purifying, alkali	
+limestone_quarrying	in	gunpowder	4 9 7		
+limestone_quarrying	out	limestone	4 9 7	flux and lime	
+oil_shale_mining	in	gunpowder	9 7		
+oil_shale_mining	out	oil_shale	9 7	West Lothian from 1851	
+patent_fuel_making	in	coal_tar_pitch	4 9 7	binder	
+patent_fuel_making	in	small_coal	4 9 7	South Wales	
+patent_fuel_making	out	patent_fuel	4 9 7	steamer fuel	
+rock_salt_mining	out	salt	4 9 7	Cheshire, Droitwich, Middlesbrough; rock salt: Northwich, Winsford, Carrickfergus; Droitwich and Middlesbrough brine only	B248
+salt_boiling	in	brine	4 9 7		
+salt_boiling	in	coal	4 9 7	open pans	
+salt_boiling	out	salt	4 9 7		
+sewage_manure_making	in	lime	9 7	precipitation	
+sewage_manure_making	in	sewage_sludge	9 7		
+sewage_manure_making	in	sulphate_of_alumina	9 7		
+sewage_manure_making	out	sewage_sludge	9 7		
+shale_oil_refining	in	crude_shale_oil	9 7		
+shale_oil_refining	aux	caustic_soda	9 7		B246
+shale_oil_refining	aux	sulphuric_acid	9 7		B246
+shale_oil_refining	out	burning_oil	9 7		
+shale_oil_refining	out	crude_paraffin_scale	9 7		
+shale_oil_refining	out	gas_oil	9 7	for carburetted water gas	B247
+shale_oil_refining	out	lubricating_oils	9 7		
+shale_oil_refining	out	naphtha	9 7		
+shale_retorting	in	coal	9 7		
+shale_retorting	in	oil_shale	9 7		
+shale_retorting	in	torbanite_and_cannel_coal	4 9	first feedstock	B245
+shale_retorting	out	ammoniacal_liquor	9 7		
+shale_retorting	out	crude_shale_oil	9 7		
+shale_retorting	out	sulphate_of_ammonia	9 7		
+shale_retorting	by	spent_shale	9 7		
+slate_quarrying	in	gunpowder	4 9 7		
+slate_quarrying	out	slates	4 9 7	Penrhyn, Dinorwic, Ffestiniog	
+stone_quarrying	in	explosives	9 7		
+stone_quarrying	in	gunpowder	4 9 7		
+stone_quarrying	out	building_stone	4 9 7		
+stone_quarrying	out	granite_and_whinstone	4 9 7	setts, road metal	
+stone_quarrying	out	grindstones	4 9 7	Newcastle and Derbyshire grit	B253
+tar_paving	in	blast_furnace_slag	9 7		B239
+tar_paving	in	coal_tar	9 7		
+tar_paving	in	granite_and_whinstone	9 7		
+tar_paving	in	limestone	9 7	tarred limestone	B239
+tar_paving	out	tar_paving_and_tarmacadam	9 7		
+tin_ore_mining	in	gunpowder	4 9 7		
+tin_ore_mining	in	mine_machinery	4 9 7		
+tin_ore_mining	in	safety_fuse	4 9 7	Bickford 1831	
+tin_ore_mining	out	tin_ore	4 9 7		
+tin_ore_mining	out	wolfram	9 7	in the label	B241
+tin_ore_mining	by	arsenical_pyrites_and_mispickel	4 9 7		
+tin_ore_mining	by	arsenical_soot	4 9 7	mine calciners	B242
+water_gas_making	in	coke	9 7		
+water_gas_making	in	oil_for_carburetting	9 7	American process from 1880s	
+water_gas_making	out	carburetted_water_gas	9 7		
+water_supply	in	coal	4 9 7	pumping	
+water_supply	in	iron_castings	4 9 7	mains	
+water_supply	in	sand	4 9 7	slow sand filters	
+water_supply	in	sulphate_of_alumina	9 7		
+water_supply	out	water	4 9 7		

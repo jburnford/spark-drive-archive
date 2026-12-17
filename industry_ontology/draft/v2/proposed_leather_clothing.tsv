@@ -1,0 +1,251 @@
+process	role	material	slices	note	review_refs
+artificial_flower_making	in	coloured_paper	4 9 7		
+artificial_flower_making	in	finished_piece_goods	4 9 7		
+artificial_flower_making	in	silk_goods	4 9 7		
+artificial_flower_making	out	artificial_flowers	4 9 7		
+boot_shoe	in	boot_and_shoe_grindery	4 9 7		A414
+boot_shoe	in	chrome_leather	9 7		
+boot_shoe	in	elastic_web	4 9 7	elastic-sided boots	A413
+boot_shoe	in	leather_dressed	4 9 7	uppers	
+boot_shoe	in	leather_undressed	4 9 7	soles	
+boot_shoe	in	linen_thread	4 9 7		
+boot_shoe	out	boots_shoes	4 9 7	Northampton, Leicester, Stafford	
+canvas_goods_making	in	sailcloth_and_canvas	4 9 7		
+canvas_goods_making	out	canvas_goods	4 9 7		
+canvas_waterproofing	in	aluminium_soaps	9 7		A356
+canvas_waterproofing	in	linseed_oil	4 9 7		
+canvas_waterproofing	in	paraffin_wax	9 7		A356
+canvas_waterproofing	in	sailcloth_and_canvas	4 9 7		
+canvas_waterproofing	in	tar	4 9 7		
+canvas_waterproofing	out	waterproofed_canvas_and_tarpaulin	4 9 7		
+cap_making	in	finished_piece_goods	4 9 7	linings	A429
+cap_making	in	woollen_cloth	4 9 7		
+cap_making	out	caps	4 9 7		
+chrome_tanning	in	bichromate_of_potash	9 7	Schultz two-bath 1884	
+chrome_tanning	in	calf_skins	9 7	box calf	A373
+chrome_tanning	in	chrome_alum	9 7		
+chrome_tanning	in	goat_skins	9 7		A372
+chrome_tanning	in	hides	9 7		
+chrome_tanning	in	hyposulphite_of_soda	9 7		
+chrome_tanning	aux	borax	7	neutralising	A374
+chrome_tanning	out	chrome_leather	9 7		
+clog_making	in	alder_birch_and_sycamore	4 9 7		
+clog_making	in	clog_irons	4 9 7		
+clog_making	in	leather_dressed	4 9 7		
+clog_making	out	clogs	4 9 7	Lancashire	
+corset_making	in	finished_piece_goods	4 9 7	coutil	
+corset_making	in	steel_busks_and_wire	4 9 7		A417
+corset_making	in	whale_fins	4 9 7	whalebone	A416
+corset_making	out	corsets	4 9 7		
+currying	in	degras	9 7		A379
+currying	in	lamp_black	4 9 7	blacking	
+currying	in	leather_undressed	4 9 7		
+currying	in	oil_fish_cod_liver	4 9 7		
+currying	in	tallow	4 9 7		
+currying	aux	copperas	4 9	iron blacking	A381
+currying	out	leather_dressed	4 9 7		
+dressmaking	in	buttons	4 9 7		A418
+dressmaking	in	finished_piece_goods	4 9 7		
+dressmaking	in	lace_and_net	4 9 7		
+dressmaking	in	linings_and_trimmings	4 9 7		A418
+dressmaking	in	sewing_thread	4 9 7		A418
+dressmaking	in	silk_goods	4 9 7		
+dressmaking	in	woollen_cloth	4 9 7	mantles and costumes	A418
+dressmaking	in	worsted_stuffs	4 9 7		
+dressmaking	out	womens_and_girls_clothing	4 9 7		
+fellmongery	in	sheepskins	4 9 7	home kill; Cape and Australian skins	
+fellmongery	aux	lime	4 9 7		
+fellmongery	out	pelts	4 9 7		
+fellmongery	out	pulled_wool	4 9 7	skin wool	
+fellmongery	by	glue_pieces	4 9 7		
+felt_hat_making	in	dye_woods_logwood	4 9 7	black dye	
+felt_hat_making	in	hatters_fur	4 9 7		
+felt_hat_making	in	shellac	4 9 7	stiffening	
+felt_hat_making	in	wool	4 9 7	wool felts	
+felt_hat_making	aux	copperas	4 9	logwood black	A431
+felt_hat_making	aux	methylated_spirit	4 9 7	shellac solvent	A435
+felt_hat_making	aux	sulphuric_acid	4 9 7	planking kettle	A430
+felt_hat_making	aux	verdigris	4 9		A431
+felt_hat_making	out	felt_hat_forms_hoods_and_bodies	9 7	sold to milliners	A433
+felt_hat_making	out	hats	4 9 7	Stockport, Denton	
+fur_dressing_dyeing	in	alum	4 9 7		
+fur_dressing_dyeing	in	para_phenylenediamine	7		
+fur_dressing_dyeing	in	raw_furs	4 9 7		
+fur_dressing_dyeing	in	seal_skins	9 7	London speciality	A423
+fur_dressing_dyeing	in	skins_furs_pelts_rabbit	4 9 7		
+fur_dressing_dyeing	aux	copperas	4 9		A424
+fur_dressing_dyeing	aux	dye_woods_logwood	4 9		A424
+fur_dressing_dyeing	aux	galls	4 9		A424
+fur_dressing_dyeing	aux	salt	4 9 7	dressing pickle	A424
+fur_dressing_dyeing	aux	verdigris	4 9		A424
+fur_dressing_dyeing	aux	wood_sawdust_and_chips	4 9 7	drumming	A424
+fur_dressing_dyeing	out	dressed_furs	4 9 7		
+fur_making_up	in	dressed_furs	4 9 7		
+fur_making_up	out	fur_garments	4 9 7		
+garment_cleaning_dyeing	in	benzine	9 7		
+garment_cleaning_dyeing	in	benzol	4 9 7	dry-cleaning solvent	A444
+garment_cleaning_dyeing	in	coal_tar_dyes	9 7		
+garment_cleaning_dyeing	in	soap	4 9 7		
+garment_cleaning_dyeing	in	turpentine_oil	4 9 7	dry-cleaning solvent	A444
+garment_cleaning_dyeing	out	cleaned_and_dyed_garments	4 9 7		
+hatters_fur_cutting	in	nitric_acid	4 9 7		
+hatters_fur_cutting	in	quicksilver	4 9 7	carroting (nitrate of mercury)	
+hatters_fur_cutting	in	skins_furs_pelts_beaver	4		
+hatters_fur_cutting	in	skins_furs_pelts_rabbit	4 9 7		
+hatters_fur_cutting	out	hatters_fur	4 9 7		
+laundry_work	in	coal	4 9 7		
+laundry_work	in	laundry_blue	4 9 7		
+laundry_work	in	soap	4 9 7		
+laundry_work	in	soda_crystals	4 9 7		A446
+laundry_work	in	starch	4 9 7		
+laundry_work	out	laundered_linen	4 9 7		
+leather_glove_making	in	leather_dressed	4 9 7	kid and lamb, Worcester, Yeovil	
+leather_glove_making	out	gloves	4 9 7		
+leather_goods_making	in	finished_brass_goods	4 9 7		
+leather_goods_making	in	leather_cloth	9 7		
+leather_goods_making	in	leather_dressed	4 9 7		
+leather_goods_making	out	bags_trunks_and_fancy_leather_goods	4 9 7		
+leather_japanning	in	lamp_black	4 9 7		
+leather_japanning	in	leather_dressed	4 9 7		
+leather_japanning	in	linseed_oil	4 9 7		
+leather_japanning	in	prussian_blue	4 9 7		
+leather_japanning	in	turpentine_oil	9 7		A384
+leather_japanning	in	varnish	9 7		A384
+leather_japanning	out	leather_japanned	4 9 7	patent leather	
+machinery_belting	in	balata	9 7		
+machinery_belting	in	caoutchouc	9 7		
+machinery_belting	in	cotton_piece_goods	9 7	cotton belting	
+machinery_belting	in	leather_dressed	4 9 7	ox butts	
+machinery_belting	out	machinery_belting	4 9 7		
+millinery	in	artificial_flowers	4 9 7		
+millinery	in	felt_hat_forms_hoods_and_bodies	4 9 7		A419
+millinery	in	ornamental_feathers	4 9 7		
+millinery	in	silk_goods	4 9 7		
+millinery	in	straw_hats	4 9 7	milliners trimmed ready shapes	A419
+millinery	in	straw_plait	4 9 7		
+millinery	out	millinery	4 9 7		
+ornamental_feather_dressing	in	raw_ornamental_feathers	4 9 7	Cape ostrich farms from 1860s	
+ornamental_feather_dressing	out	ornamental_feathers	4 9 7		
+parchment_making	in	calf_skins	4 9 7	vellum	
+parchment_making	in	chalk	4 9 7		
+parchment_making	in	lime	4 9 7		
+parchment_making	in	pelts	4 9 7	fellmongers' pelts and splits	A387
+parchment_making	in	sheepskins	4 9 7		
+parchment_making	out	parchment_and_vellum	4 9 7		
+parchment_making	by	glue_pieces	4 9 7	cuttings made the best size	A388
+rubber_goods	in	brimstone	4 9 7	vulcanising (Hancock 1843)	
+rubber_goods	in	caoutchouc	4 9 7	Para (Brazil); West African; plantation rubber from 1905	
+rubber_goods	in	chalk	4 9 7	filler	A360
+rubber_goods	in	cotton_duck_and_canvas	4 9 7	hose, belting, insertion	A362
+rubber_goods	in	gutta_percha	4 9 7		
+rubber_goods	in	lamp_black	4 9 7		A360
+rubber_goods	in	litharge	4 9 7	curing aid	A360
+rubber_goods	in	naphtha	4 9 7		
+rubber_goods	in	reclaimed_rubber	9 7		
+rubber_goods	in	sulphur_chloride	9 7	cold cure	
+rubber_goods	in	zinc_oxide	9 7	filler	
+rubber_goods	out	rubber_goods	4 9 7		
+rubber_goods	out	rubber_thread	4 9 7	cut thread for elastic web	A314
+rubber_proofing	in	caoutchouc	4 9 7	Macintosh 1823	
+rubber_proofing	in	cotton_piece_goods	4 9 7		
+rubber_proofing	in	naphtha	4 9 7	coal-tar naphtha solvent	
+rubber_proofing	in	silk_goods	4 9 7	proofed silks	A366
+rubber_proofing	in	woollen_cloth	4 9 7	proofed woollens	A366
+rubber_proofing	aux	carbon_bisulphide	4 9 7	cold cure	A365
+rubber_proofing	aux	sulphur_chloride	4 9 7	cold cure	A365
+rubber_proofing	out	rubber_proofed_cloth_and_garments	4 9 7		
+rubber_reclaiming	in	caustic_soda	9 7	alkali process 1899	
+rubber_reclaiming	in	rape_oil	9 7	rubber substitute	A367
+rubber_reclaiming	in	sulphur_chloride	9 7		A367
+rubber_reclaiming	in	waste_rubber	9 7		
+rubber_reclaiming	out	reclaimed_rubber	9 7		
+rubber_reclaiming	out	rubber_substitute	9 7		A367
+sack_making	in	flax_tow	4	early sacking	A358
+sack_making	in	hemp	4	early sacking	A358
+sack_making	in	jute_cloth	4 9 7		
+sack_making	out	sacks_and_bags	4 9 7		
+saddlery_hardware	in	brass	4 9 7		
+saddlery_hardware	in	wrought_iron	4 9 7		
+saddlery_hardware	out	saddlers_ironmongery	4 9 7	bits, buckles, stirrups	
+saddlery_harness	in	curled_hair	4 9 7		A408
+saddlery_harness	in	flock	4 9 7	collar stuffing	A408
+saddlery_harness	in	leather_dressed	4 9 7		
+saddlery_harness	in	linen_and_cotton_thread	4 9 7		
+saddlery_harness	in	saddlers_ironmongery	4 9 7		
+saddlery_harness	in	serge_and_collar_check	4 9 7	linings	A408
+saddlery_harness	in	webbing	4 9 7		A408
+saddlery_harness	in	wheat_straw	4 9 7	collar stuffing	A408
+saddlery_harness	out	saddlery_and_harness	4 9 7	Walsall	
+shirt_underclothing_making	in	finished_piece_goods	4 9 7		
+shirt_underclothing_making	in	linen_piece_goods	4 9 7		
+shirt_underclothing_making	in	woollen_cloth	4 9 7	flannel	A420
+shirt_underclothing_making	out	shirts_collars_and_underclothing	4 9 7	Londonderry shirts	
+silk_hat_making	in	calico_bodies	4 9 7		
+silk_hat_making	in	shellac	4 9 7		
+silk_hat_making	in	silk_plush	4 9 7		
+silk_hat_making	out	hats	4 9 7	silk top hats replaced beaver from 1830s	
+straw_hat_bonnet_making	in	straw_plait	4 9 7		
+straw_hat_bonnet_making	out	straw_hats_and_bonnets	4 9 7	Luton	
+straw_plait_making	in	wheat_straw	4 9	Luton, Hertfordshire	
+straw_plait_making	aux	brimstone	4 9	sulphur bleaching	A440
+straw_plait_making	out	straw_plait	4 9	Chinese, Japanese plait imported from 1870s	A439
+tailoring	in	buttons	4 9 7		
+tailoring	in	cut_velvets_and_corduroys	4 9 7	working clothing	A421
+tailoring	in	linings_and_trimmings	4 9 7		
+tailoring	in	sewing_thread	4 9 7		
+tailoring	in	woollen_cloth	4 9 7		
+tailoring	in	worsted_stuffs	4 9 7		
+tailoring	out	mens_and_boys_clothing	4 9 7	ready-made from Leeds, East London	
+tanning	in	calf_skins	4 9 7		
+tanning	in	divi_divi	4 9 7		A392
+tanning	in	gambier	4 9 7	Straits	A390
+tanning	in	hemlock_bark_extract	9 7		A391
+tanning	in	hides	4 9 7	home kill; dry and wet-salted imports from River Plate, India, Australia	
+tanning	in	mimosa_bark	9 7	Natal and Australian wattle	
+tanning	in	myrabolans	9 7	India	
+tanning	in	quebracho_wood	9 7	Argentine, from 1880s	
+tanning	in	shumach	4 9 7		
+tanning	in	tanning_bark	4 9 7	English oak bark; then imported bark	
+tanning	in	tanning_extracts	9 7		M-07
+tanning	in	valonia	4 9 7	Smyrna	
+tanning	aux	lime	4 9 7	liming	
+tanning	aux	orpiment	9 7		
+tanning	aux	pigeon_dung	4 9 7	bating	A399
+tanning	aux	sodium_sulphide	9 7	unhairing	A394
+tanning	aux	sulphuric_acid	4 9 7	plumping sole leather	A395
+tanning	aux	wheat_offals	4 9 7	bran drench	A396
+tanning	out	leather_undressed	4 9 7	sole and harness leather	
+tanning	by	cow_hair	4 9 7	plasterers' hair, felting	
+tanning	by	glue_pieces	4 9 7		
+tanning	by	spent_tan	4 9 7	fuel and white-lead stacks	
+tawing_light_leather	in	alum	4 9 7		
+tawing_light_leather	in	egg_yolks	4 9 7		
+tawing_light_leather	in	fish_oil	4 9 7	oil dressing	A402
+tawing_light_leather	in	flour	4 9 7		
+tawing_light_leather	in	goat_skins	4 9 7		A401
+tawing_light_leather	in	kid_skins	4 9 7		
+tawing_light_leather	in	pelts	4 9 7		A406
+tawing_light_leather	in	salt	4 9 7		
+tawing_light_leather	in	shumach	4 9 7	roan and skiver	
+tawing_light_leather	in	whale_oil	4 9 7	oil dressing	A402
+tawing_light_leather	aux	dog_dung	4 9 7	puering	A403
+tawing_light_leather	aux	pigeon_dung	4 9 7	puering	A403
+tawing_light_leather	aux	wheat_offals	4 9 7	drenching	A403
+tawing_light_leather	out	chamois_leather	4 9 7		A402
+tawing_light_leather	out	leather_dressed	4 9 7	glove and bookbinding leather	
+tawing_light_leather	by	degras	4 9 7		A402
+tyre_making	in	brimstone	9 7		
+tyre_making	in	caoutchouc	9 7		
+tyre_making	in	cotton_piece_goods	9 7	canvas fabric	
+tyre_making	in	wire_rods	9 7	wired-on tyres	A369
+tyre_making	in	zinc_oxide	9 7		
+tyre_making	out	rubber_tyres	9 7		A370
+umbrella_making	in	alpaca_and_cotton_umbrella_cloth	4 9 7		A450
+umbrella_making	in	silk_goods	4 9 7		
+umbrella_making	in	steel_umbrella_frames	9 7	Fox 1852	
+umbrella_making	in	walking_sticks_and_handles	4 9 7		
+umbrella_making	in	whale_fins	4	whalebone ribs	
+umbrella_making	out	umbrellas	4 9 7		
+walking_stick_making	in	canes_rattans_not_ground	4 9 7		
+walking_stick_making	in	home_grown_ash_and_hazel	4 9 7		
+walking_stick_making	out	walking_sticks_and_handles	4 9 7		

@@ -1,0 +1,110 @@
+op	a	b	c	ref
+relabel	D	Iron and steel wire	+Iron and steel wire	M-01
+relabel	H	Iron and steel wire	+Iron and steel wire	M-01
+relabel	H	Pen steel (sheet steel slips)	+Pen steel slips (sheet steel)	M-02
+relabel	D	Dressed bed feathers	+Purified bed feathers and down	M-03
+relabel	H	Silver bullion (refined silver)	+Fine silver	M-04
+relabel	D	Bauxite and alumina	+Bauxite	M-05
+relabel	H	Bauxite	+Bauxite	M-05
+relabel	D	Gold leaf and gold thread	+Gold leaf	M-06
+relabel	H	Gold leaf	+Gold leaf	M-06
+relabel	H	Gold thread	+Gold thread	M-06
+relabel	H	Tanning extracts (oak wood, chestnut, quebracho, mangrove, hemlock)	+Tanning extracts	M-07
+relabel	D	Repairs (cycles and motors)	+Cycle and motor repairs	M-08
+relabel	D	Repairs (watches and clocks)	+Watch and clock repairs	M-08
+relabel	D	Electricity or batteries	+Electric batteries and accumulators	M-09
+relabel	H	Gum mucilage and paste	office_gum	M-10
+merge	vulcanite,ebonite			M-11
+merge	wood_naphtha,wood_spirit			M-12
+merge	goldbeaters_skin,gold_beaters_skin_and_vellum			M-13
+merge	pianos,pianofortes			M-14
+merge	wallpaper,paper_hangings			M-15
+merge	electroplated_ware,electroplated_goods			M-16
+merge	sports_goods,sports_requisites			M-17
+merge	sheep_guts,sheep_intestines			M-18
+merge	wool_grease,yorkshire_grease			M-19
+merge	laundry_blue,washing_blue			M-20
+merge	gramophones_and_records,talking_machines_and_records			M-21
+merge	motor_cars_and_commercial_vehicles,motor_vehicles_and_chassis			M-22
+merge	telegraph_and_electric_cables,telegraph_telephone_and_power_cables			M-23
+merge	electric_batteries_and_accumulators,primary_and_secondary_batteries			M-24
+merge	gas_and_oil_engines,internal_combustion_engines			M-25
+merge	fountain_pens,reservoir_pens_and_stylographs			M-26
+merge	ginger_beer_and_herb_beers,ginger_beer_and_other_brewed_non_alcohol			M-27
+merge	wrought_hollowware,wrought_hollow_ware_tanks_and_cisterns			M-28
+merge	saddlers_ironmongery,saddlery_hardware			M-29
+merge	bridges_roofs_and_structural_ironwork,iron_and_steel_structural_work			M-30
+merge	coal_ashes_and_cinders,breeze_and_ashes			M-31
+merge	dressed_lace_and_net,bleached_dyed_and_dressed_lace_and_curta			M-33
+merge	canvas_goods,tents_tarpaulins_and_sails			M-34
+merge	rubber_proofed_cloth_and_garments,waterproof_piece_goods_and_garments			M-35
+merge	silk_handkerchiefs_ties_and_trimmings,silk_neckties_handkerchiefs_scarves_and			M-36
+merge	fur_garments,made_up_fur_goods			M-37
+merge	raw_furs,fur_skins_undressed			M-38
+merge	fine_gold,refined_gold			M-39
+merge	osmiridium,iridium			M-41
+merge	tinctures_and_galenical_preparations,drugs_and_galenical_preparations			M-44
+merge	photographs,photographic_prints_and_enlargements			M-46
+merge	metal_bedsteads,metallic_bedsteads_and_wire_mattresses			M-48
+merge	dynamos_motors_and_electrical_apparatus,electrical_machinery			M-49
+merge	musical_instruments,wind_stringed_and_percussion_instruments			M-50
+merge	granite_and_whinstone,granite_and_other_roadstone			M-51
+merge	road_metal_and_ballast,granite_chippings_and_aggregate			M-51
+merge	tap_cinder,forge_and_finery_cinders			M-52
+merge	zinc_dross_and_ashes,hard_zinc			M-53
+merge	argentiferous_lead,imported_lead_bullion			M-54
+merge	envelopes_and_manufactured_stationery,envelopes_and_account_books			M-61
+merge	tinplate_and_japanned_goods,tinware_and_canisters			M-62
+merge	pins_and_metal_smallwares,pins_and_hooks_and_eyes			M-63
+merge	wire_netting_cloth_and_goods,wire_netting_mattresses_nails_and_smallw			M-64
+merge	smiths_general_and_jobbing_work,horseshoes_and_smiths_work,smiths_ironwork			M-65
+merge	meat,meat_and_poultry,pork_and_beef			M-66
+merge	benzine,petroleum_spirit			M-67
+merge	mens_and_boys_clothing,tailored_clothing			M-68a
+merge	womens_and_girls_clothing,dresses_and_mantles			M-68b
+merge	mouldings,picture_frames			M-68c
+merge	typing_and_copying_accessories,typewriter_ribbons_and_carbon_paper			M-68d
+merge	dies_metal_stamps_and_relief_stamped_wor,dies_and_seals			M-68e
+merge	mattresses_bedding_and_blinds,upholstered_furniture_and_bedding			M-68f
+merge	finished_brass_goods,brass_goods_and_cabinet_brassfoundry			M-68g
+merge	rubber_tyres,pneumatic_tyres			M-68h
+merge	sewage_sludge,sewage_manure			M-68i
+merge	coated_and_art_paper,printed_and_coated_papers			M-68j
+merge	cement,portland_cement			M-71
+merge	coal_gas,coal_gas_2			M-73
+merge	albumen,albumen_2			M-74
+merge	zinc_ore,calamine			M-75
+merge	spiegeleisen,ferro_manganese			M-76
+merge	lubricating_oils,lubricants_and_greases			M-77
+merge	glucose,invert_sugar			M-78
+merge	copper_regulus,copper_precipitate			M-79
+merge	burnt_ore,purple_ore			M-80
+merge	dung_substitute,arseniate_and_silicate_of_soda			M-81
+merge	cordage,twine_and_binder_twine			M-83
+merge	orpiment,arsenic_sulphide			M-84
+merge	mineral_pigment_iron_oxides_ochres_c*,ochres_and_earth_colours			M-85
+merge	bone_tar,bone_oil			M-88
+merge	wheat_offals,bran			M-90
+merge	casks,dry_casks_and_tubs			M-94a
+merge	china_clay,china_clay_and_fillers			M-94c
+merge	seed_oils,refined_seed_oils			M-94e
+merge	liquorice,liquorice_and_sweetening			M-94f
+family	aluminium	metals_ores		M-123
+family	blast_furnace_gas	coal_carbonisation		M-124
+family	carburetted_water_gas,water_gas	coal_carbonisation		M-125
+family	bone_ash,buttons,canes,water,railways_docks_and_waterworks,vegetable_ivory,disinfectants_and_sheep_dips,sheep_dips_and_cattle_washes,core_binders,insulating_materials,fire_resisting_filling,fish_sounds	other		M-126
+family	osiers,furniture,alder_birch_and_sycamore,match_splints,veneers,mouldings,creosoted_sleepers,telegraph_poles,packing_cases_and_boxes	timber_wood		M-127
+family	road_metal_and_ballast,sheet_and_plate_glass,limestone_powder,glazes,ceramic_colours_and_gold,fireclay,french_chalk,tincal,terracotta_and_faience,sanitary_ware,enamel_frit,grindstones,meerschaum,putty	minerals_clays		M-127
+family	proofed_canvas_and_calendered_rubber_she,fishing_nets,rubber_proofed_cloth_and_garments,waterproofed_canvas_and_tarpaulin,canvas_goods,cleaned_and_dyed_garments,cellulose_in_solution	textiles		M-127
+family	plate_and_lithographic_prints,waterproofed_and_waxed_paper,gelatino_chloride_and_gelatino_bromide_p,coloured_paper,ruled_paper	paper_print		M-127
+family	goldbeaters_skin,machinery_belting	hides_skins		M-127
+family	musical_instruments	machinery_apparatus		M-127
+family	needles_and_fish_hooks,ironstone,osmiridium,tinplate_and_japanned_goods,bolts_nuts_screws_and_rivets,nails_tacks_and_spikes,chains_and_chain_cables,anchors_and_grapnels,chains_and_anchors,cutlery,files_and_rasps,edge_tools_files_and_saws,locks_and_keys,wrought_hollowware,tinplate_bar,tap_cinder,arsenical_pyrites_and_mispickel,tantalum,coach_springs,coil_springs,wheels_and_axles	metals_ores		M-128
+family	dry_colours_and_pigments,para_phenylenediamine,chrome_yellow	dyestuffs_pigments		M-128
+family	alkalis_for_treating_cocoa,zinc_chloride,tin_and_iron_weighting_salts	alkali_acid		M-129
+family	malt_culms,citron_lemon_and_orange_peel,arrowroot,oatmeal,beef_suet,haddock,pickles,sausages,ground_spices,tamarinds,locust_beans,rennet,table_jellies,custard_and_blancmange_powders,infant_and_invalid_foods,grape_juice,hop_substitutes,gin_and_compounded_spirits,saccharin	foods		M-129
+family	crude_shale_oil	coal_carbonisation		M-130
+family	wool_grease,wool_and_textile_oils,turkey_red_oil,aluminium_soaps,pig_fat,fish_livers_and_refuse,copra	fats_oils		M-132
+family	cycle_and_motor_repairs,watch_and_clock_repairs,ship_repairs,laundered_linen,buildings,telegraph_and_telephone_lines	service		M-121
+relabel	H	Organ pipe metal and wood	+Organ wood and metal (kind not stated)	R2-20
+relabel	H	Straw (for paper pulp)	+Straw (kind not stated)	R2-20

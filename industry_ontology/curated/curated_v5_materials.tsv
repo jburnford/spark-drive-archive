@@ -277,7 +277,7 @@ mat:kapok	Kapok	substance	raw_fibres	Named from its commodity heading; not revie
 mat:tortoise_or_turtle_shell_unmanufactured	Tortoise or Turtle Shell Unmanufactured	substance	ivory_horn_shell	Named from its commodity heading; not reviewed as a material.
 mat:valonia	Valonia	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
 mat:divi_divi	Divi Divi	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
-mat:myrabolans	Myrabolans	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
+mat:myrabolans	Myrobalans	substance	tanning_materials	"Named from its commodity heading; not reviewed as a material. Label spelled as the period sources print it (the customs heading has ""Myrabolans""; the id keeps that spelling)."
 mat:rye_meal	Rye meal	substance	starch_grain	Named from its commodity heading; not reviewed as a material.
 mat:mimosa_bark	Mimosa Bark	substance	tanning_materials	Named from its commodity heading; not reviewed as a material.
 mat:skins_furs_pelts_goat_undressed	Skins Furs Pelts Goat undressed	substance	hides_skins	Named from its commodity heading; not reviewed as a material.
@@ -402,3 +402,14 @@ mat:lamp_black	Lamp black and vegetable black	substance	dyestuffs_pigments	No cu
 mat:egg_yolks	Egg yolks	substance	foods	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
 mat:saffron	Saffron	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica leather pass, 2026-12-14.
 mat:hard_soap	Hard soap (soda soap: curd, mottled, yellow)	substance	fats_oils	"Split from mat:soap (soap split into hard and soft, 2026-12-14): made with soda lyes, grained with salt; the ledgers print ""Soap, Hard"" 1809-1870."
+mat:coir_fibre	Coir fibre (coconut fibre)	substance	raw_fibres	Promoted from the draft (2026-12-16): the raw fibre, kept apart from coir cordage and matting (the products).
+mat:corrosive_sublimate	Corrosive sublimate (mercuric chloride)	substance	alkali_acid	Promoted from the draft (2026-12-16): not calomel (mercurous chloride), a different salt of mercury.
+mat:flint_glass	Flint glass	substance	minerals_clays	Promoted from the draft (2026-12-16): lead crystal glass; as a glaze ingredient it is ground flint glass.
+mat:leather	Leather (form not stated)	substance	hides_skins	Minted 2026-12-16 for passages that name leather without saying whether it is dressed (round-two review: allow an unspecified form rather than guess one).
+mat:beet_sugar	Beet sugar (refining state not stated)	substance	starch_grain	"Promoted from the draft (2026-12-16) without its ""(raw)"": a passage that names beet sugar as against cane sugar gives the plant, not the refining state."
+mat:bone_ash	Bone ash (calcined bones in powder)	substance	slaughterhouse_residues	Promoted from the draft (2026-12-16): the calcined form that enters bone china, kept apart from raw bones.
+mat:tarred_hemp_yarn	Tarred hemp yarn	substance	raw_fibres	Promoted from the draft (2026-12-16): the immediate form; whether the maker tarred it is a separate claim.
+mat:spent_shale	Spent shale (retort residue)	substance	coal_carbonisation	Promoted from the draft (2026-12-16): the coke-like residue left in shale retorts.
+mat:sandalwood_oil	Sandalwood oil (santal oil)	substance	essential_oils	Minted 2026-12-16: the distilled oil the perfumer used, kept apart from the wood.
+mat:nutmeg_and_mace_oils	Essential oils of nutmeg and mace	substance	essential_oils	Minted 2026-12-16: the distilled oils the perfumer used, kept apart from the spices.
+mat:weld_extract	Weld extract (yellow colour)	substance	dyestuffs_pigments	Minted 2026-12-16: the vegetable extract a colour user bought, kept apart from the plant.

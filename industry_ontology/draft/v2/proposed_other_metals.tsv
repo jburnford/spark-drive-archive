@@ -1,0 +1,182 @@
+process	role	material	slices	note	review_refs
+antimony_smelting	in	antimony_ore	4 9 7	Borneo, Japanese, Chinese ore	
+antimony_smelting	in	scrap_iron	4 9 7	precipitation	
+antimony_smelting	aux	coke	4 9 7		B143
+antimony_smelting	aux	pearl_and_pot_ashes	4 9 7	starring	B143
+antimony_smelting	aux	salt	4 9 7	singling and doubling	B143
+antimony_smelting	out	antimony_regulus	4 9 7		
+arsenic_refining	in	arsenical_pyrites_and_mispickel	4 9 7	Cornish and Devon mines	
+arsenic_refining	in	arsenical_soot_from_tin_and_copper_calci	4 9 7		
+arsenic_refining	aux	coke	4 9 7		B144
+arsenic_refining	out	arsenic	4 9 7	white arsenic	
+arsenic_refining	out	orpiment	4 9		
+brass_founding	in	copper	4 9 7		
+brass_founding	in	nickel	4 9 7	nickel silver	B116
+brass_founding	in	old_copper_brass	4 9 7		
+brass_founding	in	spelter	4 9 7	calamine before 1840s	
+brass_founding	in	tin	4 9 7	gun-metal and bronze	
+brass_founding	in	zinc_ore	4		
+brass_founding	aux	coke	4 9 7	melting fuel	B113
+brass_founding	aux	crucibles	4 9 7		B115
+brass_founding	aux	sand	4 9 7		B115
+brass_founding	out	brass	4 9 7		
+brass_founding	out	brass_castings_and_cocks	4 9 7		
+brass_founding	out	gun_metal_and_bronze	4 9 7		
+brass_founding	out	nickel_silver	4 9 7		B116
+brass_founding	out	sheet_brass	4 9 7		B114
+brassware_making	in	brass	4 9 7		
+brassware_making	in	brass_wire	4 9 7		
+brassware_making	in	sheet_brass	4 9 7	finishing trade takes sheet and castings	B138
+brassware_making	aux	lacquer	4 9 7		
+brassware_making	aux	nitric_acid	4 9 7	bright dipping	B136
+brassware_making	out	finished_brass_goods	4 9 7		
+cased_tube_making	in	iron_and_steel_tubes	9 7		B139
+cased_tube_making	in	sheet_brass	9 7		B139
+cased_tube_making	out	cased_tubes	9 7	bedstead and shop-front tube	
+clock_making	in	brass	4 9 7		
+clock_making	in	clock_movements	9 7	cased foreign movements	B178
+clock_making	in	iron_castings	4 9 7	turret clocks	
+clock_making	in	timber_sawn	4 9 7	cases	
+clock_making	in	wire_rods	4 9 7	springs, pinions	B178
+clock_making	out	clocks	4 9 7		
+copper_rolling	in	copper	4 9 7		
+copper_rolling	in	spelter	4 9 7	yellow metal (Muntz)	
+copper_rolling	out	copper_and_brass_tubes	4 9 7	solid-drawn tube	B109
+copper_rolling	out	copper_sheathing_and_bolts	4 9 7		
+copper_rolling	out	copper_sheets_rods_and_tubes	4 9 7		
+copper_smelting	in	copper	4 9 7	imported unwrought copper (Chile bars) for refining	R2-10
+copper_smelting	in	copper_ore	4 9 7	Cornish and Devon ore at Swansea; then Chilean, Cuban, Australian, Spanish; by 1907 home ore negligible; imports mostly regulus, precipitate and crude copper	B123
+copper_smelting	in	copper_regulus	9 7	imported mattes and regulus	
+copper_smelting	in	crude_copper	4 9 7		B118
+copper_smelting	aux	coal	4 9 7	Welsh coal, reverberatory furnaces	B122
+copper_smelting	aux	fluxes	4 9 7		B122
+copper_smelting	aux	wood_charcoal	4 9	poling	B119
+copper_smelting	out	copper	4 9 7		
+copper_smelting	by	copper_slag	4 9 7		
+copper_smelting	by	precious_metals_from_ores	9 7		
+copper_smelting	by	sulphuric_acid	9 7	Hafod acid from copper smoke	B117
+copper_smelting	by	sulphurous_smoke	4 9	copper smoke; acid made from it later	
+copper_sulphate_making	in	copper	4 9 7	scrap copper	
+copper_sulphate_making	in	copper_regulus	9 7		
+copper_sulphate_making	in	old_copper_brass	4 9 7		B125
+copper_sulphate_making	in	sulphuric_acid	4 9 7		
+copper_sulphate_making	out	blue_vitriol	4 9 7	for vine and potato spraying, dyeing; 1840 uses: dyeing, printing, wheat steeping, Daniell cells; Bordeaux mixture from 1885	B124
+coppersmithing	in	copper_sheets_rods_and_tubes	4 9 7		
+coppersmithing	in	solder	4 9 7		
+coppersmithing	in	tin	4 9 7	tinning vessels	B133
+coppersmithing	aux	borax	4 9 7	brazing flux	B134
+coppersmithing	out	copper_vessels	4 9 7		
+electroplating	in	britannia_metal	4 9 7	plating base	B170
+electroplating	in	copper	4	Sheffield plate	B169
+electroplating	in	cyanide_of_potassium	4 9 7		B168
+electroplating	in	electric_batteries_and_accumulators	4 9 7		B168
+electroplating	in	fine_silver	4 9 7	Elkington patent 1840	B168 B169
+electroplating	in	nickel	9 7	nickel plating	
+electroplating	in	nickel_silver	4 9 7	EPNS base	B168
+electroplating	out	electroplated_ware	4 9 7		B168
+electroplating	out	sheffield_plate	4	fused plate, displaced by electroplate	
+gas_meter_making	in	brass	4 9 7	wheelwork	B141
+gas_meter_making	in	iron_castings	4 9 7		B141
+gas_meter_making	in	leather_dressed	4 9 7	diaphragms	
+gas_meter_making	in	pig_lead	4 9 7		
+gas_meter_making	in	solder	4 9 7		B141
+gas_meter_making	in	tinplate	4 9 7		
+gas_meter_making	out	gas_meters	4 9 7		
+gold_leaf_thread_making	in	fine_gold	4 9 7		
+gold_leaf_thread_making	in	fine_silver	4 9 7		
+gold_leaf_thread_making	in	goldbeaters_skin	4 9 7		
+gold_leaf_thread_making	in	thrown_silk	4 9 7		B173
+gold_leaf_thread_making	out	gold_leaf_and_gold_thread	4 9 7		M-06
+gold_refining	in	gold_bullion_and_dust	4 9 7	Australian 1851, Californian, South African 1886	
+gold_refining	in	refiners_sweepings_and_residues	4 9 7	lemel, sweep	B127
+gold_refining	aux	nitric_acid	4 9 7	parting	B129
+gold_refining	aux	sulphuric_acid	4 9 7		B129
+gold_refining	out	fine_gold	4 9 7		
+gold_refining	by	fine_silver	4 9 7		B128
+jewellery_making	in	gilding_metal_and_gold	4 9 7	imitation jewellery	
+jewellery_making	in	gold_and_silver_sheet_and_wire	4 9 7		
+jewellery_making	in	precious_stones_and_pearls	4 9 7		
+jewellery_making	aux	alum	4 9	colouring gold	B175
+jewellery_making	aux	saltpetre	4 9		B175
+jewellery_making	out	jewellery	4 9 7	Birmingham, Clerkenwell	
+lead_goods_making	in	arsenic	4 9 7	shot	B146
+lead_goods_making	in	pig_lead	4 9 7		
+lead_goods_making	out	lead_shot	4 9 7	shot towers; arsenic added	
+lead_goods_making	out	sheet_lead_and_lead_pipe	4 9 7		
+lead_smelting_refining	in	argentiferous_lead	9 7		
+lead_smelting_refining	in	coal	4 9 7		
+lead_smelting_refining	in	lead_ore	4 9 7	Derbyshire, Pennine, Welsh galena; Spanish later	
+lead_smelting_refining	in	old_and_scrap_lead	4 9 7	re-smelting	B147
+lead_smelting_refining	in	peat	4	ore hearths	
+lead_smelting_refining	aux	lime	4 9 7	flux	B148
+lead_smelting_refining	aux	spelter	9 7	Parkes desilvering 1850	
+lead_smelting_refining	out	pig_lead	4 9 7		
+lead_smelting_refining	by	litharge	4 9 7		
+lead_smelting_refining	by	silver_from_lead	4 9 7	Pattinson 1833	
+nickel_aluminium_bismuth_metal_refining	in	bauxite_and_alumina	9 7	Foyers hydro-electric aluminium 1896	
+nickel_aluminium_bismuth_metal_refining	in	bismuth_ore	4 9 7		B154
+nickel_aluminium_bismuth_metal_refining	in	carbon_monoxide	7	nickel carbonyl process	
+nickel_aluminium_bismuth_metal_refining	in	cobalt_ore	4 9 7		
+nickel_aluminium_bismuth_metal_refining	in	cryolite	9 7		
+nickel_aluminium_bismuth_metal_refining	in	double_chloride_of_aluminium_and_sodium	9	Deville-Castner at Oldbury	B153
+nickel_aluminium_bismuth_metal_refining	in	nickel_matte	7	Mond, Clydach 1902	B151
+nickel_aluminium_bismuth_metal_refining	in	nickel_ore	9 7	New Caledonian ore; Canadian matte for Mond process 1900	
+nickel_aluminium_bismuth_metal_refining	in	platinum_ore	4 9 7	Johnson Matthey; no platinum process	B159
+nickel_aluminium_bismuth_metal_refining	in	sodium	9		B153
+nickel_aluminium_bismuth_metal_refining	out	aluminium	9 7	sodium process (Oldbury 1888) then electrolytic	
+nickel_aluminium_bismuth_metal_refining	out	bismuth	4 9 7		B154
+nickel_aluminium_bismuth_metal_refining	out	nickel	4 9 7		B152
+nickel_aluminium_bismuth_metal_refining	out	nickel_silver	4 9 7		
+nickel_aluminium_bismuth_metal_refining	out	platinum	4 9 7		B159
+nickel_aluminium_bismuth_metal_refining	out	zaffre	4 9 7		B155
+precious_metal_rolling	in	copper	4 9 7	alloy	
+precious_metal_rolling	in	fine_gold	4 9 7		
+precious_metal_rolling	in	fine_silver	4 9 7		
+precious_metal_rolling	out	gold_and_silver_sheet_and_wire	4 9 7		
+silver_refining	in	argentiferous_lead	4 9 7	desilverising: Pattinson 1833, Parkes 1850s	R2-09
+silver_refining	in	silver_bullion	4 9 7	Mexican, Peruvian, American silver	
+silver_refining	in	silver_from_lead	4 9 7		
+silver_refining	in	sulphuric_acid	4 9 7		
+silver_refining	aux	bone_ash	4 9 7	cupellation	B130
+silver_refining	aux	spelter	9 7	Parkes process	B131
+silver_refining	out	fine_silver	4 9 7		
+silver_refining	by	pig_lead	4 9 7	desilverised lead	R2-09
+silversmithing	in	gold_and_silver_sheet_and_wire	4 9 7		
+silversmithing	out	silver_plate_and_goldsmiths_work	4 9 7		
+solder_white_metal_making	in	antimony_regulus	4 9 7		
+solder_white_metal_making	in	copper	4 9 7		
+solder_white_metal_making	in	pig_lead	4 9 7		
+solder_white_metal_making	in	tin	4 9 7		
+solder_white_metal_making	out	babbitt_and_anti_friction_metal	9 7		
+solder_white_metal_making	out	solder	4 9 7		
+solder_white_metal_making	out	type_metal	4 9 7		
+tin_smelting	in	anthracite_and_culm	4 9 7		
+tin_smelting	in	limestone	4 9 7		
+tin_smelting	in	tin_ore	4 9 7	Cornish; then Bolivian and Straits ore; Straits tin came as metal; imported ore was Bolivian	B160
+tin_smelting	out	tin	4 9 7		
+watch_clock_repairing	in	watch_and_clock_parts	4 9 7		
+watch_clock_repairing	out	watch_and_clock_repairs	4 9 7		
+watch_making	in	brass	4 9 7	movements	
+watch_making	in	crucible_cast_steel	4 9 7	springs	
+watch_making	in	glass	4 9 7		
+watch_making	in	gold_and_silver_sheet_and_wire	4 9 7	cases	
+watch_making	in	jewels_for_watches	4 9 7		
+watch_making	out	watches	4 9 7	Coventry, Prescot, Clerkenwell; Swiss and American competition	
+white_lead_making	in	carbonic_acid_gas	9 7	chamber process	
+white_lead_making	in	litharge	4 9 7	precipitation (French) process: litharge dissolved in lead acetate	R2-08
+white_lead_making	in	pig_lead	4 9 7		
+white_lead_making	in	spent_tan	4 9 7	stack heating (earlier horse dung)	
+white_lead_making	in	sugar_of_lead	4 9 7	precipitation process	R2-08
+white_lead_making	in	vinegar	4 9 7	Dutch stack process	
+white_lead_making	aux	acetic_acid	9 7	replaced malt vinegar	B162
+white_lead_making	out	litharge	4 9 7	needs its own evidence as an output; may be made in the same lead works	R2-08
+white_lead_making	out	minium	4 9 7	red lead; red lead and litharge made by calcining lead, often by the same firms	B163
+white_lead_making	out	sugar_of_lead	4 9 7	needs its own evidence as an output	R2-08
+white_lead_making	out	white_lead	4 9 7		
+zinc_smelting	in	coal	4 9 7		
+zinc_smelting	in	zinc_dross_and_ashes	4 9 7	from galvanisers	B165
+zinc_smelting	in	zinc_ore	4 9 7	blende and calamine; Welsh, Isle of Man, Spanish, Australian (Broken Hill)	
+zinc_smelting	aux	retorts	4 9 7		B167
+zinc_smelting	out	rolled_zinc_sheets	4 9 7	in the label	B164
+zinc_smelting	out	spelter	4 9 7	Swansea; Belgian and German spelter dominated imports	
+zinc_smelting	by	sulphuric_acid	9 7	from roasting blende	

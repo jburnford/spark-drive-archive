@@ -1,0 +1,85 @@
+process	role	material	slices	note
+sawmilling	in	timber_hewn	4 9 7	Baltic, Canadian, later American pitch pine and Australian hardwoods
+sawmilling	in	+Home-grown timber	4 9 7	
+sawmilling	in	+Mahogany and furniture woods	4 9 7	Honduras, Cuban, West African
+sawmilling	out	timber_sawn	4 9 7	imported deals increasingly ready-sawn
+sawmilling	by	+Wood sawdust and chips (smoking)	4 9 7	
+timber_preserving	in	timber_sawn	4 9 7	sleepers, poles
+timber_preserving	in	creosote	9 7	Bethell 1838
+timber_preserving	in	+Corrosive sublimate (Kyanising)	4	Kyan 1832
+timber_preserving	in	+Zinc chloride (Burnettising)	4 9	
+timber_preserving	out	+Telegraph poles (creosoted)	4 9 7	
+timber_preserving	out	+Creosoted sleepers	9 7	
+joinery	in	timber_sawn	4 9 7	deals, pitch pine
+joinery	in	glass	4 9 7	
+joinery	in	+Nails, tacks and spikes	4 9 7	
+joinery	out	joinery	4 9 7	doors, sashes; Swedish ready-made joinery imported
+cabinet_making	in	+Mahogany and furniture woods	4 9 7	walnut, rosewood, oak, satinwood
+cabinet_making	in	timber_sawn	4 9 7	
+cabinet_making	in	+Veneers	4 9 7	
+cabinet_making	in	glue	4 9 7	
+cabinet_making	in	shellac	4 9 7	French polish
+cabinet_making	in	+Brass goods and cabinet brassfoundry	4 9 7	
+cabinet_making	in	+Sheet and plate glass	4 9 7	
+cabinet_making	out	+Furniture	4 9 7	High Wycombe chairs, East London
+upholstery	in	+Furniture	4 9 7	frames
+upholstery	in	+Curled hair	4 9 7	
+upholstery	in	+Flock	4 9 7	
+upholstery	in	+Upholstery cloth and horsehair	4 9 7	
+upholstery	in	+Coil springs	9 7	
+upholstery	in	jute	9 7	webbing and hessian
+upholstery	out	+Upholstered furniture and bedding	4 9 7	
+soft_furnishing_making	in	+Feathers and down	4 9 7	
+soft_furnishing_making	in	+Dressed bed feathers	4 9 7	
+soft_furnishing_making	in	+Ticking	4 9 7	
+soft_furnishing_making	in	+Upholstery cloth and horsehair	4 9 7	
+soft_furnishing_making	out	+Mattresses, bedding and blinds	4 9 7	
+wood_turning	in	timber_sawn	4 9 7	beech, sycamore, birch
+wood_turning	in	+Boxwood	4 9 7	
+wood_turning	out	+Turned wood goods (bobbins, handles)	4 9 7	bobbins for textile mills
+packing_case_making	in	timber_sawn	4 9 7	
+packing_case_making	in	+Nails, tacks and spikes	4 9 7	
+packing_case_making	out	+Packing cases and boxes	4 9 7	
+cooperage	in	staves	4 9 7	Memel, Quebec, American oak staves
+cooperage	in	+Hoops, bars and rods	4 9 7	iron hoops
+cooperage	in	+Wooden hoops	4 9	
+cooperage	in	+Rushes and flags (caulking)	4 9 7	
+cooperage	out	casks	4 9 7	
+dry_white_coopering	in	timber_sawn	4 9 7	
+dry_white_coopering	in	+Wooden hoops	4 9 7	
+dry_white_coopering	out	+Dry casks and tubs	4 9 7	
+carriage_building	in	timber_sawn	4 9 7	ash, elm, mahogany
+carriage_building	in	+Wheels and axles	4 9 7	
+carriage_building	in	+Coach springs	4 9 7	
+carriage_building	in	leather_japanned	4 9 7	
+carriage_building	in	varnish	4 9 7	coach varnish
+carriage_building	in	+Upholstery cloth and horsehair	4 9 7	
+carriage_building	in	+Sheet and plate glass	4 9 7	
+carriage_building	out	+Carriages and carts	4 9 7	
+motor_body_building	in	timber_sawn	7	ash frames
+motor_body_building	in	+Aluminium sheet	7	
+motor_body_building	in	leather_dressed	7	upholstery
+motor_body_building	in	varnish	7	
+motor_body_building	out	+Motor bodies	7	
+perambulator_making	in	+Canes and wicker	9 7	
+perambulator_making	in	+Wheels and axles	9 7	
+perambulator_making	in	+Coach springs	9 7	
+perambulator_making	in	+Leather cloth (American cloth)	9 7	
+perambulator_making	out	+Perambulators	9 7	
+basket_making	in	+Osiers (willow rods)	4 9 7	home-grown and Belgian, Dutch osiers
+basket_making	in	canes_rattans_not_ground	4 9 7	
+basket_making	out	+Baskets and wicker work	4 9 7	
+cane_working	in	canes_rattans_not_ground	4 9 7	Malacca, Singapore rattans
+cane_working	out	+Canes and wicker	4 9 7	chair cane, whangees
+brush_making	in	bristles	4 9 7	Russian and Chinese hog bristles
+brush_making	in	piassava_fibre_and_other_fibres_for_brush_making	9 7	from 1850s
+brush_making	in	+Dressed brush fibres	9 7	
+brush_making	in	horse_hair	4 9 7	
+brush_making	in	whale_fins	4 9	whalebone brushes
+brush_making	in	timber_sawn	4 9 7	beech stocks
+brush_making	in	ivory	4 9 7	toilet brush backs
+brush_making	in	+Pitch (brushmakers')	4 9 7	
+brush_making	out	brushes	4 9 7	
+cork_cutting	in	cork	4 9 7	Spanish and Portuguese cork bark
+cork_cutting	out	cut_corks	4 9 7	
+cork_cutting	by	+Cork waste	9 7	to linoleum

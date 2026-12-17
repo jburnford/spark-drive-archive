@@ -1,0 +1,224 @@
+process	role	material	slices	note
+cotton_ginning	in	+Seed cotton	9 7	mostly ginned abroad; little done in Britain
+cotton_ginning	out	cotton_raw	9 7	
+cotton_ginning	by	cotton_seed	9 7	
+cotton_spinning	in	cotton_raw	4 9 7	American; Indian (Surat) and Egyptian in the 1860s famine; Egyptian for fine counts
+cotton_spinning	aux	coal	4 9 7	steam power
+cotton_spinning	aux	+Machinery (textile, machine tools, other)	4 9 7	
+cotton_spinning	out	cotton_yarn	4 9 7	
+cotton_spinning	by	cotton_waste	4 9 7	
+cotton_weaving	in	cotton_yarn	4 9 7	
+cotton_weaving	in	starch	4 9 7	sizing: flour, farina, sago
+cotton_weaving	in	flour	4 9 7	size
+cotton_weaving	in	tallow	4 9 7	size softener
+cotton_weaving	in	china_clay	9 7	heavy sizing for the Eastern trade
+cotton_weaving	in	+Magnesium chloride	9 7	
+cotton_weaving	out	cotton_piece_goods	4 9 7	grey cloth
+elastic_web_weaving	in	caoutchouc	4 9 7	rubber thread
+elastic_web_weaving	in	cotton_yarn	4 9 7	
+elastic_web_weaving	in	thrown_silk	4 9 7	
+elastic_web_weaving	out	+Elastic web	4 9 7	
+bleaching	in	cotton_piece_goods	4 9 7	
+bleaching	in	linen_piece_goods	4 9 7	
+bleaching	in	bleaching_powder	4 9 7	chemic
+bleaching	in	lime	4 9 7	lime boil
+bleaching	in	soda_ash	4 9 7	
+bleaching	in	sulphuric_acid	4 9 7	souring
+bleaching	in	caustic_soda	9 7	kier boiling
+bleaching	in	+Resin soap	9 7	
+bleaching	in	soap	4 9 7	
+bleaching	in	pearl_and_pot_ashes	4	
+bleaching	in	sour_milk_whey	4	scotch souring, earlier
+bleaching	out	finished_piece_goods	4 9 7	
+dyeing	in	cotton_piece_goods	4 9 7	
+dyeing	in	cotton_yarn	4 9 7	
+dyeing	in	woollen_cloth	4 9 7	
+dyeing	in	indigo	4 9 7	Bengal indigo; synthetic from 1897
+dyeing	in	madder	4 9	Turkey red; displaced by alizarine 1870s
+dyeing	in	alizarine	9 7	
+dyeing	in	coal_tar_dyes	9 7	
+dyeing	in	dye_woods_logwood	4 9 7	blacks
+dyeing	in	wood_and_timber_dye_woods_fustic	4 9 7	
+dyeing	in	cochineal	4 9 7	scarlets on wool
+dyeing	in	cutch	4 9 7	browns
+dyeing	in	bark_quercitron	4 9 7	
+dyeing	in	alum	4 9 7	mordant
+dyeing	in	red_liquor	4 9 7	
+dyeing	in	iron_liquor	4 9 7	
+dyeing	in	tin_salts	4 9 7	
+dyeing	in	bichromate_of_potash	4 9 7	
+dyeing	in	cream_of_tartar	4 9 7	argol, wool mordanting
+dyeing	in	copperas	4 9 7	
+dyeing	in	shumach	4 9 7	
+dyeing	in	+Turkey-red oil (sulphonated castor oil)	9 7	
+dyeing	in	+Olive oil and sheep dung (Turkey red)	4	
+dyeing	out	finished_piece_goods	4 9 7	
+calico_textile_printing	in	cotton_piece_goods	4 9 7	bleached cloth
+calico_textile_printing	in	madder	4 9	
+calico_textile_printing	in	madder_garancine	4 9	
+calico_textile_printing	in	alizarine	9 7	
+calico_textile_printing	in	coal_tar_dyes	9 7	
+calico_textile_printing	in	indigo	4 9 7	
+calico_textile_printing	in	red_liquor	4 9 7	
+calico_textile_printing	in	iron_liquor	4 9 7	
+calico_textile_printing	in	gum_senegal	4 9 7	thickeners
+calico_textile_printing	in	dextrine	4 9 7	British gum
+calico_textile_printing	in	starch	4 9 7	
+calico_textile_printing	in	+Albumen (blood and egg)	9 7	pigment fixing
+calico_textile_printing	in	cow_dung	4 9	dunging
+calico_textile_printing	in	+Arseniate and silicate of soda (dung substitute)	4 9 7	
+calico_textile_printing	in	+Engraved copper rollers	4 9 7	
+calico_textile_printing	in	wheat_offals	4 9	branning
+calico_textile_printing	out	finished_piece_goods	4 9 7	prints
+engraving_rollers_cutting_blocks_calico_printers	in	+Copper sheets, rods and tubes	4 9 7	copper shells
+engraving_rollers_cutting_blocks_calico_printers	in	+Sycamore and pear wood (blocks)	4 9 7	
+engraving_rollers_cutting_blocks_calico_printers	in	nitric_acid	9 7	etching
+engraving_rollers_cutting_blocks_calico_printers	out	+Engraved copper rollers	4 9 7	
+engraving_rollers_cutting_blocks_calico_printers	out	+Printing blocks	4 9 7	
+textile_finishing	in	finished_piece_goods	4 9 7	
+textile_finishing	in	starch	4 9 7	
+textile_finishing	in	china_clay	9 7	
+textile_finishing	in	+Size and textile finishing materials	4 9 7	
+textile_finishing	in	gum_tragacanth	4 9 7	
+textile_finishing	out	finished_piece_goods	4 9 7	calendered, mercerised from 1890s
+wool_scouring	in	wool	4 9 7	home clip; Australian, Cape and River Plate imports
+wool_scouring	in	soft_soap	4 9 7	
+wool_scouring	in	soda_ash	4 9 7	
+wool_scouring	in	stale_urine	4	lant
+wool_scouring	out	+Scoured wool	4 9 7	
+wool_scouring	by	+Wool grease (lanoline, Yorkshire grease)	9 7	
+wool_scouring	by	+Suint potash	9	
+wool_combing	in	+Scoured wool	4 9 7	
+wool_combing	in	olive_oil	4 9 7	
+wool_combing	in	mohair_alpaca	4 9 7	
+wool_combing	out	tops	4 9 7	machine combing (Lister, Holden) from 1840s
+wool_combing	by	noils	4 9 7	
+woollen_carding_spinning	in	+Scoured wool	4 9 7	
+woollen_carding_spinning	in	shoddy_mungo	4 9 7	Dewsbury, Batley
+woollen_carding_spinning	in	noils	4 9 7	
+woollen_carding_spinning	in	cotton_raw	9 7	unions
+woollen_carding_spinning	in	olive_oil	4 9 7	gallipoli oil, wool oil
+woollen_carding_spinning	in	oleine	9 7	
+woollen_carding_spinning	out	+Woollen yarn	4 9 7	
+woollen_weaving_milling	in	+Woollen yarn	4 9 7	
+woollen_weaving_milling	in	cotton_yarn	4 9 7	warps for unions
+woollen_weaving_milling	in	fullers_earth	4 9 7	
+woollen_weaving_milling	in	soap	4 9 7	milling
+woollen_weaving_milling	in	stale_urine	4	
+woollen_weaving_milling	in	teazles	4 9 7	raising
+woollen_weaving_milling	out	woollen_cloth	4 9 7	
+worsted_alpaca_mohair_spinning	in	tops	4 9 7	
+worsted_alpaca_mohair_spinning	in	olive_oil	4 9 7	
+worsted_alpaca_mohair_spinning	out	worsted_yarn	4 9 7	Bradford; alpaca from 1836 (Salt)
+worsted_weaving	in	worsted_yarn	4 9 7	
+worsted_weaving	in	cotton_yarn	4 9 7	cotton warps from 1830s
+worsted_weaving	in	thrown_silk	4 9 7	
+worsted_weaving	out	+Worsted stuffs	4 9 7	
+shoddy_flock	in	woollen_rags	4 9 7	home and imported rags
+shoddy_flock	out	shoddy_mungo	4 9 7	
+shoddy_flock	out	+Flock	4 9 7	
+shoddy_flock	aux	sulphuric_acid	9 7	carbonising cotton out of mixed rags
+rag_sorting	in	rags	4 9 7	
+rag_sorting	in	woollen_rags	4 9 7	
+rag_sorting	out	+Sorted rags (paper, shoddy)	4 9 7	
+flock_making	in	woollen_rags	4 9 7	
+flock_making	in	cotton_waste	4 9 7	
+flock_making	out	+Flock	4 9 7	
+felt_making	in	wool	4 9 7	
+felt_making	in	+Hatters' fur	4 9 7	
+felt_making	in	+Cow hair	4 9 7	
+felt_making	out	+Felt	4 9 7	
+hosiery_knitting	in	worsted_yarn	4 9 7	
+hosiery_knitting	in	+Woollen yarn	4 9 7	
+hosiery_knitting	in	cotton_yarn	4 9 7	
+hosiery_knitting	in	thrown_silk	4 9 7	
+hosiery_knitting	in	+Merino and Shetland yarn	4 9 7	
+hosiery_knitting	out	+Hosiery and knitted goods	4 9 7	Leicester, Nottingham
+flax_retting_scutching	in	+Flax straw	4 9 7	Ulster, also Yorkshire
+flax_retting_scutching	out	flax	4 9 7	
+flax_retting_scutching	by	+Shives (boon)	4 9 7	
+flax_spinning	in	flax	4 9 7	Irish, Russian (Riga, Archangel), Belgian (Courtrai)
+flax_spinning	in	flax_tow	4 9 7	
+flax_spinning	out	linen_yarn	4 9 7	wet spinning (Kay 1825)
+linen_weaving	in	linen_yarn	4 9 7	
+linen_weaving	in	cotton_yarn	4 9 7	unions
+linen_weaving	out	linen_piece_goods	4 9 7	
+linen_making_up	in	linen_piece_goods	4 9 7	
+linen_making_up	out	+Linen goods (handkerchiefs, collars, damask)	4 9 7	
+sailcloth_canvas_weaving	in	flax	4 9 7	
+sailcloth_canvas_weaving	in	hemp	4 9 7	
+sailcloth_canvas_weaving	in	cotton_yarn	9 7	cotton duck
+sailcloth_canvas_weaving	out	+Sailcloth and canvas	4 9 7	
+hemp_spinning	in	hemp	4 9 7	Russian, Manila, Italian
+hemp_spinning	in	abaca	9 7	
+hemp_spinning	out	+Hemp yarn	4 9 7	
+rope_twine	in	hemp	4 9 7	
+rope_twine	in	abaca	4 9 7	Manila hemp
+rope_twine	in	+Sisal	9 7	
+rope_twine	in	cordage_and_cables_coir	4 9 7	
+rope_twine	in	tar	4 9 7	Stockholm tar
+rope_twine	in	jute	9 7	
+rope_twine	out	cordage	4 9 7	
+rope_twine	out	+Twine and binder twine	4 9 7	
+jute_spinning_weaving	in	jute	4 9 7	Bengal; Dundee from 1830s
+jute_spinning_weaving	in	whale_oil	4 9 7	batching oil
+jute_spinning_weaving	in	+Mineral batching oil	9 7	
+jute_spinning_weaving	out	jute_yarn	4 9 7	
+jute_spinning_weaving	out	+Jute cloth (hessian, bagging)	4 9 7	
+coir_mat_making	in	cordage_and_cables_coir	4 9 7	Ceylon and Cochin coir yarn
+coir_mat_making	in	+Coir fibre	4 9 7	
+coir_mat_making	out	+Coir mats and matting	4 9 7	
+vegetable_fibre_dressing	in	piassava_fibre_and_other_fibres_for_brush_making	9 7	
+vegetable_fibre_dressing	in	+Mexican fibre (istle)	9 7	
+vegetable_fibre_dressing	out	+Dressed brush fibres	9 7	
+horsehair_dressing	in	horse_hair	4 9 7	South American, Russian
+horsehair_dressing	out	+Curled hair	4 9 7	stuffing
+horsehair_dressing	out	+Dressed horsehair	4 9 7	
+hair_seating_weaving	in	+Dressed horsehair	4 9 7	
+hair_seating_weaving	in	cotton_yarn	4 9 7	
+hair_seating_weaving	out	+Hair seating and cloth	4 9 7	
+feather_dressing	in	+Feathers and down	4 9 7	
+feather_dressing	out	+Dressed bed feathers	4 9 7	
+silk_reeling	in	silk_cocoons	4 9	small; most reeling abroad
+silk_reeling	out	raw_silk	4 9	
+silk_throwing	in	raw_silk	4 9 7	Italian, Chinese, Bengal
+silk_throwing	in	soap	4 9 7	
+silk_throwing	out	thrown_silk	4 9 7	Macclesfield, Leek, Derby
+silk_throwing	by	waste_silk	4 9 7	
+silk_waste_spinning	in	waste_silk	4 9 7	
+silk_waste_spinning	in	silk_noils	9 7	
+silk_waste_spinning	in	soap	4 9 7	degumming
+silk_waste_spinning	out	+Spun silk yarn	4 9 7	Lister, Manningham
+silk_weaving	in	thrown_silk	4 9 7	
+silk_weaving	in	+Spun silk yarn	9 7	
+silk_weaving	in	cotton_yarn	4 9 7	mixed fabrics
+silk_weaving	in	+Tin and iron weighting salts	9 7	
+silk_weaving	out	+Silk goods	4 9 7	Spitalfields, Coventry ribbons, Macclesfield
+silk_making_up	in	+Silk goods	4 9 7	
+silk_making_up	out	+Silk handkerchiefs, ties and trimmings	4 9 7	
+artificial_silk_making	in	wood_pulp	7	viscose (Courtaulds, Coventry 1905)
+artificial_silk_making	in	cotton_waste	7	cotton linters
+artificial_silk_making	in	caustic_soda	7	
+artificial_silk_making	in	+Carbon bisulphide	7	
+artificial_silk_making	in	sulphuric_acid	7	
+artificial_silk_making	out	+Artificial silk	7	
+velvet_fustian_cutting	in	cotton_piece_goods	4 9 7	fustian, cords
+velvet_fustian_cutting	out	+Cut velvets and corduroys	4 9 7	
+carpet_rug_weaving	in	worsted_yarn	4 9 7	
+carpet_rug_weaving	in	+Carpet wool (coarse, East Indian, Persian)	4 9 7	
+carpet_rug_weaving	in	jute_yarn	9 7	backing
+carpet_rug_weaving	in	linen_yarn	4 9 7	
+carpet_rug_weaving	out	+Carpets and rugs	4 9 7	Kidderminster, Halifax
+lace_net_making	in	cotton_yarn	4 9 7	doubled gassed cotton for bobbinet (Heathcoat 1809)
+lace_net_making	in	thrown_silk	4 9 7	
+lace_net_making	out	+Lace and net	4 9 7	Nottingham
+lace_dressing	in	+Lace and net	4 9 7	
+lace_dressing	in	starch	4 9 7	
+lace_dressing	in	gum_arabic	4 9 7	
+lace_dressing	out	+Dressed lace and net	4 9 7	
+hand_lace_making	in	linen_yarn	4 9 7	fine thread
+hand_lace_making	in	cotton_yarn	4 9 7	
+hand_lace_making	out	+Pillow lace	4 9 7	Honiton, Bucks
+net_making	in	hemp	4 9 7	
+net_making	in	cotton_yarn	9 7	
+net_making	out	+Fishing nets	4 9 7	Bridport, Musselburgh

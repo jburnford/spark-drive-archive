@@ -1,0 +1,69 @@
+op	process	role	material	slices	note	ref
+drop	coal_mining	in	mine_machinery			R2-01
+drop	coal_mining	in	wire_ropes			R2-01
+role	coal_mining	in	pit_props	aux		R2-01
+role	coal_mining	in	safety_lamps_and_lamp_oil	aux		R2-01
+note	coal_mining	aux	safety_lamps_and_lamp_oil		the oil burns; the lamps are equipment	R2-01
+note	coal_mining	aux	pit_props		consumed underground, not part of the coal	R2-01
+pnote	coal_mining				Equipment, not material inputs (round-two review): mine machinery, safety lamps, winding ropes.	R2-01
+role	electricity_generation	in	coal	aux		R2-02
+drop	electricity_generation	in	dynamos_motors_and_electrical_apparatus			R2-02
+drop	electricity_generation	in	electric_batteries_and_accumulators			R2-02
+drop	electricity_generation	in	steam_engines_and_locomotives			R2-02
+drop	electricity_generation	in	steam_turbines			R2-02
+drop	electricity_generation	in	telegraph_and_electric_cables			R2-02
+pnote	electricity_generation				Equipment and plant, not material inputs (round-two review): dynamos, batteries, engines, turbines, mains.	R2-02
+drop	gas_making	in	gas_meters			R2-03
+pnote	gas_making				Equipment, not a material input (round-two review): gas meters.	R2-03
+drop	calico_textile_printing	in	engraved_copper_rollers			R2-04
+pnote	calico_textile_printing				Equipment, not a material input (round-two review): engraved copper rollers.	R2-04
+role	steel_rolling_forging	in	coal	aux		R2-05
+add	rope_twine	out	cordage	4 9 7	ordinary rope and cordage, the main product throughout	R2-06
+add	rope_twine	in	flax	4 9 7	twines and lines	R2-06
+drop	rope_twine	in	cordage_and_cables_coir			R2-06
+add	rope_twine	in	coir_fibre	4 9 7	coir rope	R2-06
+add	steel_making	in	spiegeleisen	4 9 7	recarburiser in the Bessemer converter (Mushet 1856); ferro-manganese later	R2-07
+pnote	crucible_steel_making				Cementation (bar iron to blister steel) is a separate operation from crucible melting (H0184); a process for it is still missing.	R2-07
+add	white_lead_making	in	litharge	4 9 7	precipitation (French) process: litharge dissolved in lead acetate	R2-08
+add	white_lead_making	in	sugar_of_lead	4 9 7	precipitation process	R2-08
+note	white_lead_making	out	litharge		needs its own evidence as an output; may be made in the same lead works	R2-08
+note	white_lead_making	out	sugar_of_lead		needs its own evidence as an output	R2-08
+add	silver_refining	in	argentiferous_lead	4 9 7	desilverising: Pattinson 1833, Parkes 1850s	R2-09
+add	silver_refining	by	pig_lead	4 9 7	desilverised lead	R2-09
+add	copper_smelting	in	copper	4 9 7	imported unwrought copper (Chile bars) for refining	R2-10
+add	brewing	in	yeast	4 9 7	pitching yeast; the yeast recovered is the by-product	R2-11
+add	brewing	in	maize	9 7	grits, after the 1880 Free Mash Tun Act	R2-11
+add	brewing	in	rice	9 7	grits, after 1880	R2-11
+add	brewing	in	refined_sugar	9 7	brewing sugars	R2-11
+drop	isinglass_finings	aux	sulphuric_acid			R2-12
+add	isinglass_finings	in	isinglass	4 9 7	finings are made from isinglass	R2-12
+add	isinglass_finings	in	beer	4 9 7	sour beer dissolves the isinglass	R2-12
+add	isinglass_finings	in	vinegar	4 9 7	or vinegar	R2-12
+add	isinglass_finings	aux	tartaric_acid	9 7	to cut the finings	R2-12
+add	isinglass_finings	aux	+Sulphurous acid	9 7	to cut and preserve the finings	R2-12
+add	isinglass_finings	out	+Brewers' finings	4 9 7		R2-12
+pnote	isinglass_finings				Two operations (round-two review): isinglass from fish sounds; finings from isinglass in sour beer or vinegar, often at the brewery.	R2-12
+add	soft_soap_boiling	in	olive_oil	4 9	best soft soaps	R2-13
+add	soft_soap_boiling	in	tallow	4 9 7	a little tallow for the best kinds	R2-13
+addslice	soft_soap_boiling	in	whale_oil	7	occasional by 1904 (E736)	R2-13
+add	soap_making	by	glycerine	9 7	recovered from spent lyes from the 1880s	R2-13
+add	dyeing	in	cotton_raw	4 9 7	raw-stock dyeing	R2-14
+add	dyeing	in	cotton_waste	9 7		R2-14
+note	dyeing	in	indigo		natural (Bengal) indigo; keep synthetic (1897) apart	R2-14
+add	paper_making	in	hemp	4 9 7	hemp waste and old rope	R2-15
+add	paper_making	in	+Straw (kind not stated)	9 7	straw of a kind the source does not name	R2-15
+add	carriage_wagon_building	out	+Tramcars	9 7	horse trams from the 1870s, electric from the 1890s	R2-16
+add	steel_pen_making	in	+Pen steel slips (sheet steel)	4 9 7	rolled sheet steel cut into slips before the nibs	R2-17
+add	steel_rolling_forging	out	steel_rails	9 7	steel rails from the 1860s; iron rails before	R2-18
+addslice	tinplate_making	aux	palm_oil	4	R1811 (1861)	R2-19
+addslice	tinplate_making	aux	tallow	7	R0487 (1912)	R2-19
+addslice	fish_oil_making	out	oil_fish_cod_liver	4	R1279 (1860)	R2-19
+addslice	wool_scouring	in	stale_urine	9	conditional, R1887 (1882)	R2-19
+addslice	spirit_methylating	in	spirits	4	methylated spirit from 1855	R2-19
+addslice	spirit_methylating	in	wood_naphtha	4	methylated spirit from 1855	R2-19
+addslice	spirit_methylating	out	methylated_spirit	4	from 1855	R2-19
+addslice	manure_making	in	sulphate_of_ammonia	4	R0321, R0325 (1861)	R2-19
+addslice	gold_reservoir_pen_making	in	osmiridium	4	H0496 (1861)	R2-19
+addslice	sugar_refining	aux	blood	9	occasional, R0067 (printed 1882)	R2-19
+note	kelp_burning	in	seaweed		1907: a search for survival, not an expected series (kelp industry declined after the 1820s)	R2-19
+note	kelp_burning	out	kelp		1907: a search for survival only	R2-19

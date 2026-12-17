@@ -25,6 +25,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
+sys.path.insert(0, str(HERE))
+from eligibility import why_not, PRACTICE, ROLE_BASIS
 CUR = Path(os.environ.get("V5_CURATED", HERE / "curated"))   # override only to test the checks
 OUT = HERE / "build"
 GROUND = REPO / "human_trade/layer1_human/grounding"
@@ -37,7 +39,7 @@ TRADE_STATUS = {"in_cop", "merged", "outside_cop"}
 PROC_STATUS = {"historical", "overseas", "to_place"}
 DIRECTIONS = {"input", "output"}
 RELATIONS = {"transforms", "uses_as_auxiliary", "yields"}
-CD6320_MAX_WORDS = 15
+CD6320_MAX_WORDS = 60   # quotes, never whole pages: the user lifted the 15-word cap on 2026-12-16
 
 
 def rd(name):
@@ -93,6 +95,9 @@ def main():
     check(len(P) == len(procs), "duplicate process ids")
     check(len({l["link_id"] for l in links}) == len(links), "duplicate link ids")
     check(not ({l["link_id"] for l in links} & {r["reading_id"] for r in reading}), "id both a link and a reading row")
+    withdrawn = rd("curated_v5_withdrawn_links.tsv")
+    check(not ({l["link_id"] for l in links} & {w["link_id"] for w in withdrawn}), "a withdrawn link id is in use")
+    check(all(w["reason"].strip() for w in withdrawn), "withdrawn link without a reason")
     for t in trades:
         check(t["census_status"] in TRADE_STATUS, f"{t['trade_id']}: census_status {t['census_status']!r}")
         check(t["sector_id"] in S, f"{t['trade_id']}: sector {t['sector_id']!r}")
@@ -136,6 +141,12 @@ def main():
         if l["process_id"] and l["trade_id"]:
             check(l["trade_id"] in placed[l["process_id"]], f"{lid}: {l['process_id']} is not placed in {l['trade_id']}")
         check(l["direction"] in DIRECTIONS and l["relation"] in RELATIONS, f"{lid}: direction/relation")
+        check(l["yield_kind"] in ("", "main", "by_product") and (l["relation"] == "yields" or not l["yield_kind"]),
+              f"{lid}: yield_kind {l['yield_kind']!r}")
+        check(l.get("role_basis", "") in ROLE_BASIS, f"{lid}: role_basis {l.get('role_basis')!r}")
+        check(l.get("practice", "") in PRACTICE, f"{lid}: practice {l.get('practice')!r}")
+        if l["year_scope"].startswith("text carried over"):
+            check("Earlier printing:" in l["notes"], f"{lid}: carried-over text without a pointer to the earlier printing")
         check((l["direction"] == "output") == (l["relation"] == "yields"), f"{lid}: direction disagrees with relation")
         mids = [m for m in l["material_ids"].split("; ") if m]
         check(mids and all(m in M for m in mids), f"{lid}: materials {l['material_ids']!r}")
@@ -176,10 +187,16 @@ def main():
                                     "y": f"{min(y)}-{max(y)}" if y else ""})
 
     # ---------------------------------------------------------------- coverage
+    # only links that count for their slice (eligibility.py: no foreign practice, carried-over text, former or failed
+    # practice, or passage describing an earlier time); the rest are tallied in <slice>_not_counted
     by_proc = defaultdict(lambda: defaultdict(list))
+    not_counted = defaultdict(Counter)
     for l in links:
         key = l["process_id"] or ("trade-level " + l["trade_id"])
-        by_proc[key][l["slice"]].append(l)
+        if why_not(l):
+            not_counted[key][l["slice"]] += 1
+        else:
+            by_proc[key][l["slice"]].append(l)
     reading_by = Counter()
     for r in reading:
         for c in multi(r["process_candidates"]) or ["trade-level " + r["trade_id"]]:
@@ -205,6 +222,7 @@ def main():
             row[f"{s}_inputs"] = len(ins)
             row[f"{s}_outputs"] = len(outs)
             row[f"{s}_sources"] = len({l["source_citation"].split(",")[0] for l in ls})
+            row[f"{s}_not_counted"] = not_counted[pid][s]
             row[f"{s}_expected"] = expected
             if expected == "yes" and (not ins or not outs):
                 gaps.append(f"{s}:{'no inputs' if not ins else ''}{'; ' if not ins and not outs else ''}{'no outputs' if not outs else ''}")
@@ -235,7 +253,7 @@ def main():
              n_census_headings=n_heads[p["process_id"]]) for p in procs])
     cov_fields = ["trade_id", "process_id", "process_label", "census_status", "historical_development"]
     for s in SLICES:
-        cov_fields += [f"{s}_expected", f"{s}_inputs", f"{s}_outputs", f"{s}_sources"]
+        cov_fields += [f"{s}_expected", f"{s}_inputs", f"{s}_outputs", f"{s}_sources", f"{s}_not_counted"]
     cov_fields += ["reading_list_rows", "covered", "gaps"]
     wr("v5_coverage.tsv", cov_fields, cov)
     wr("v5_census_headings.tsv", list(heads[0].keys()), heads)
@@ -282,7 +300,23 @@ def main():
         for m in l["material_ids"].split("; "):
             g_links.append({"e": l["link_id"], "p": l["process_id"], "i": tid, "m": m,
                             "r": REL[(l["relation"], l["yield_kind"])], "s": "attested", "sl": l["slice"],
-                            "k": l["evidence_kind"], "c": l["source_citation"], "y": l["source_year"], "q": l["quote"]})
+                            "k": l["evidence_kind"], "c": l["source_citation"], "y": l["source_year"], "q": l["quote"],
+                            **({"ys": l["year_scope"]} if l["year_scope"].startswith("text carried over") else {}),
+                            **({"nc": why_not(l)} if why_not(l) else {}),
+                            **({"rb": "draft"} if l.get("role_basis") == "draft" else {}),
+                            **({"pr": l["practice"]} if l.get("practice") else {})})
+    # reading-list leads: drawn faint and dashed on the page, never counted as evidence
+    for r in reading:
+        cands = [c.strip() for c in r["process_candidates"].split(";") if c.strip()]
+        tid = r["trade_id"] or (P[cands[0]]["home_trade_id"] if cands else "")
+        if not tid:
+            continue
+        for m in r["material_ids"].split("; "):
+            if m not in M:
+                continue
+            g_links.append({"e": r["reading_id"], "p": cands[0] if len(cands) == 1 else "", "i": tid, "m": m,
+                            "r": REL[(r["relation"], "")], "s": "lead", "sl": "", "k": r["v4_status"],
+                            "c": r["where_to_look"], "y": "", "q": r["lead"]})
     used = {gl["m"] for gl in g_links}
     g_mats = [{"id": m["material_id"], "label": m["material_label"], "family": m["family"], "kind": m["kind"],
                "x": X.get(m["material_id"], [])} for m in mats if m["material_id"] in used]
@@ -315,10 +349,14 @@ def main():
         "links": len(links),
         "links_by_slice": Counter(l["slice"] for l in links),
         "links_trade_level": sum(1 for l in links if not l["process_id"]),
+        "links_not_counted": Counter(why_not(l).split(",")[0] for l in links if why_not(l)),
+        "links_role_not_stated": sum(1 for l in links if l.get("role_basis") == "draft"),
+        "outputs_unranked": sum(1 for l in links if l["relation"] == "yields" and not l["yield_kind"]),
         "reading_list": len(reading),
         "processes_covered": sum(1 for r in cov if r.get("covered") == "yes"),
         "processes_with_any_link": sum(1 for p in procs if n_links_p[p["process_id"]]),
-        "materials_used": len(used),
+        "materials_used": len({gl["m"] for gl in g_links if gl["s"] == "attested"}),
+        "materials_in_leads_only": len(used - {gl["m"] for gl in g_links if gl["s"] == "attested"}),
     }
     json.dump(counts, open(OUT / "v5_counts.json", "w"), indent=1, default=dict)
     print(json.dumps(counts, default=dict))
