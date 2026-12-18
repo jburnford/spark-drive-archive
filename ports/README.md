@@ -38,6 +38,7 @@ the two are kept as separate ports. `enslaved_org_ports.tsv` is the extract the 
 |---|---|
 | `port_gazetteer.tsv` | One row per port: identifier, name, point and its source, Wikidata entry, how it was linked, the names as recorded. |
 | `curated_port_links.tsv` | Hand-curated links, applied before the rules: a chosen entry, or `none` to refuse a link. A row keyed `urquhart1910:<id>` keeps that entry of Urquhart (1910) as its own port. |
+| `curated_port_merges.tsv` | Ports that are the same place as another port: another spelling (Valpariso, Lerwich), a part of the port (London, Tilbury Docks), an anchorage of it, or a logbook's voyage string ("Downs via St Helena"). Each keeps its id and row and gets `same_place_as`, the port it is folded into; the Linked Places export writes one feature for the two. |
 | `port_review_queue.tsv` | Ports with no link, and joins of two sources made by name alone because one has no point, largest first, with entries of the same name. |
 | `PORT_GAZETTEER_REPORT.md` | Counts. Regenerated each build. |
 
@@ -189,6 +190,22 @@ Ports left unlinked by hand (91 and 84) are:
 - section and table headings read as ports;
 - ports the 1910 extraction lacks: Zanzibar, Hong Kong, Gibraltar, Shimoda, the smaller Gold Coast and Swedish
   sawmill ports, and the Pacific guano islands.
+
+## Ports that are the same place
+
+Several rows can name one place: the CLIWOC logbooks spell a port many ways and write voyages as names
+("Carlise Bay Barbadoes", "Canton via Australia"), and several sources name the same harbour by its docks or roads.
+`curated_port_merges.tsv` folds such a row into the port it names (`same_place_as` in the gazetteer). Ids are
+permanent, so the folded row stays, and the tables that cite it (TTJ, archive, Urquhart, graph) are unchanged; the
+Linked Places export adds its names to the kept port and writes no feature for it. A group of rows that share one
+Wikidata entry but are different places (Shields and South Shields, Bilbao and Portugalete, Windsor and Sandwich ON)
+is not folded.
+
+The 2026-12-18 review of the unlinked ports (drafted with Claude from the Wikidata snapshot and the sources' own
+names and points; not yet checked against dated passages) added 344 links to `curated_port_links.tsv` (ten of them replacing earlier refusals that had found no entry) and 334
+folded rows. Its working table, with a class for every unlinked port (a known place, a spelling of a port already
+here, a voyage string, an anchorage, an OCR misreading, an obscure or ambiguous name), is kept outside the
+repository.
 
 ## Names that are not ports
 
