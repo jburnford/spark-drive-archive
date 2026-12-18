@@ -1,0 +1,108 @@
+key	rdf_term	label	datatype	wikidata_property	wikidata_basis	description
+instance_of	rdf:type	instance of	wikibase-item			class of this entity (rdf:type; for concepts, the tier read from its IRI)
+subclass_of	rdfs:subClassOf	subclass of	wikibase-item	P279	layer2_llm/ta/wikidata_item_drafts.md	class that this class is a kind of
+gga_iri		Global Ghost Acres IRI	url			permanent identifier of this entity under https://jimclifford.ca/spark-drive-archive/
+gga_key		Global Ghost Acres key	external-id			short key used in the project's tables, e.g. htc:0056 or oe:ind_soap_manufacture
+series_ordinal		series ordinal	string			position of this value in a sequence; used where a text longer than the Wikibase limit is stored in parts
+notation	skos:notation	notation	string			skos:notation: the concept's code in its scheme
+in_scheme	skos:inScheme	in scheme	wikibase-item			skos:inScheme: concept scheme the concept belongs to
+broader	skos:broader	broader concept	wikibase-item			skos:broader: the next concept up in the hierarchy (sector, group, substance group)
+top_concept_of	skos:topConceptOf	top concept of	wikibase-item			skos:topConceptOf: scheme of which this is a top concept
+has_top_concept	skos:hasTopConcept	has top concept	wikibase-item			skos:hasTopConcept: top concept of this scheme
+related	skos:related	related concept	wikibase-item			skos:related: associated concept in the same vocabulary
+definition	skos:definition	definition	monolingualtext			skos:definition: period definition, verbatim from the cited dictionary
+scope_note	skos:scopeNote	scope note	monolingualtext			skos:scopeNote: what the concept covers
+editorial_note	skos:editorialNote	editorial note	monolingualtext			skos:editorialNote: rationale of a curated correction
+note	skos:note	note	monolingualtext			skos:note
+exact_match	skos:exactMatch	exact match	url	P2888	layer2_llm/ta/wikidata_item_drafts.md	skos:exactMatch: entity in another vocabulary (Wikidata, AAT, STW, AGROVOC) with the same meaning
+close_match	skos:closeMatch	close match	url			skos:closeMatch: entity in another vocabulary with nearly the same meaning
+broad_match	skos:broadMatch	broad match	url			skos:broadMatch: broader entity in another vocabulary
+broad_match_item	skos:broadMatch	broad match (concept in this Wikibase)	wikibase-item			skos:broadMatch to a concept of another scheme held here (the 1866 customs broader concepts)
+related_match	skos:relatedMatch	related match	url			skos:relatedMatch: associated entity in another vocabulary
+title	dcterms:title	title	monolingualtext			dcterms:title
+dataset_description	dcterms:description	dataset description	monolingualtext			dcterms:description of a scheme
+creator	dcterms:creator	creator	monolingualtext			dcterms:creator
+licence	dcterms:license	licence	url			dcterms:license
+date_created	dcterms:created	date created	time			dcterms:created
+version	owl:versionInfo	version	string			owl:versionInfo
+citation	dcterms:bibliographicCitation	bibliographic citation	string			dcterms:bibliographicCitation: the citation as the project prints it, with page or entry
+source_url	dcterms:source	source URL	url	P854	layer2_llm/ta/wikidata_item_drafts.md	dcterms:source: address of the cited page or document (Internet Archive, Project Gutenberg)
+primary_source	prov:hadPrimarySource	primary source series	wikibase-item			prov:hadPrimarySource: transcribed series in which the heading is entered
+see_also	rdfs:seeAlso	see also	wikibase-item			rdfs:seeAlso
+substance_head	oe:substanceHead	substance head	string			oe:substanceHead
+processing_state	oe:processingState	processing state	string			oe:processingState: processing state facet
+ghost_acres_domain	oe:ghostAcresDomain	Ghost Acres domain	string			oe:ghostAcresDomain: Ghost Acres analytical domain
+land_basis	oe:landBasis	land basis	string			oe:landBasis: ecological land/marine/mineral basis
+harvest_mode	oe:harvestMode	harvest mode	string			oe:harvestMode (wild_hunted_fished joins wild land animals to fisheries and whaling)
+attestation_basis	oe:attestationBasis	attestation basis	string			oe:attestationBasis: customs_enumerated, document_attested, ledger_attested or journal_attested
+theodoridis_bucket	oe:theodoridisBucket	Theodoridis bucket	string			oe:theodoridisBucket: Theodoridis (2018) 5-bucket rollup
+sitc_code	oe:sitcCode	SITC division	string			oe:sitcCode: SITC Rev. 4 division code
+is_aggregate	oe:isAggregate	is aggregate heading	string			oe:isAggregate: true where the heading is a printed total or aggregate (boolean, stored as true/false)
+observation_count	oe:observationCount	Layer-1 observation count	quantity			oe:observationCount: hand-transcribed rows under this heading
+first_attested	oe:firstAttested	first attested year	time			oe:firstAttested: first ledger year of the heading in Layer 1
+last_attested	oe:lastAttested	last attested year	time			oe:lastAttested: last ledger year of the heading in Layer 1
+grounding_status	oe:groundingStatus	grounding status	string			oe:groundingStatus
+mapping_authority	oe:mappingAuthority	mapping authority	string			oe:mappingAuthority: snapshot the Wikidata mapping was made against
+fertility_source	oe:fertilitySource	fertility source	string			oe:fertilitySource: where a fertiliser's plant food came from in the period
+inferred_primary_source	oe:inferredPrimarySource	inferred primary source series	wikibase-item			oe:inferredPrimarySource: series attributed by inference; the series cell is blank in the transcription
+dictionary_source	oe:dictionarySource	dictionary source page	url			oe:dictionarySource: 19th-century commercial dictionary page that describes the concept
+combines_concept	oe:combinesConcept	combines concept	wikibase-item			oe:combinesConcept: constituent concept of a merged customs line
+same_commodity_as	oe:sameCommodityAs	same commodity as	wikibase-item			oe:sameCommodityAs: the same commodity printed under another heading by another source
+narrower_kind_of	oe:narrowerKindOf	narrower kind of	wikibase-item			oe:narrowerKindOf: a grade, sort or origin class of the other concept, whose figures are part of its total
+has_narrower_kind	oe:hasNarrowerKind	has narrower kind	wikibase-item			oe:hasNarrowerKind: a grade, sort or origin class whose figures are part of this concept's total
+source_taxon	oe:sourceTaxon	source taxon	wikibase-item	P1582	notes/2026-12-18/ontology_choice/ontology_choice.md (historical_methods_paper)	oe:sourceTaxon: biological source taxon (Wikidata/CoL). Wikidata: natural product of taxon
+col_id	oe:colId	Catalogue of Life ID	external-id			oe:colId: Catalogue of Life taxon ID
+made_of_material	oe:madeOfMaterial	made of material (Wikidata)	url			oe:madeOfMaterial: base material of a manufactured article or ore, as a Wikidata entity
+material_concept	oe:materialConcept	base-material concept	wikibase-item			oe:materialConcept: canonical base-material concept in the commodity scheme
+subsumed_in	oe:subsumedInCustomsHeading	subsumed in customs heading	wikibase-item			oe:subsumedInCustomsHeading: catch-all customs heading under which this minor commodity was typically entered
+used_in_industry	oe:usedInIndustry	used in industry	wikibase-item			oe:usedInIndustry: commodity used as an input in a manufacturing industry (inverse of Wikidata's raw material processed)
+uses_input	oe:usesCommodityInput	uses commodity input	wikibase-item	P10672	notes/2026-12-18/ontology_choice/ontology_choice.md (historical_methods_paper)	oe:usesCommodityInput: industry employs the commodity as an input. Wikidata: raw material processed
+asserts_commodity	oe:assertsCommodity	asserts commodity	wikibase-item			oe:assertsCommodity: commodity of the assertion
+asserts_industry	oe:assertsIndustry	asserts industry	wikibase-item			oe:assertsIndustry: industry of the assertion
+has_evidence	oe:hasEvidence	has evidence	wikibase-item			oe:hasEvidence: passage offered as evidence for the assertion
+production_role	oe:productionRole	production role	string			oe:productionRole: role of the commodity in the industry
+review_status	oe:reviewStatus	review status	string			oe:reviewStatus: reviewed, mined_multiple_quotes or mined_single_quote (keyword-mined, not yet read by a reviewer)
+quote_text	oe:quoteText	quotation	monolingualtext	P1683	notes/2026-12-18/ontology_choice/ontology_choice.md (historical_methods_paper)	oe:quoteText: verbatim text of the passage. Wikidata: quotation
+retrieval_mode	oe:retrievalMode	retrieval mode	string			oe:retrievalMode: how the passage was retrieved (direct sentence or essay context)
+reading_of	oe:readingOf	reading of	wikibase-item			oe:readingOf: customs heading that a scoped reading interprets
+scope_series	oe:scopeSeries	scope: series	string			oe:scopeSeries: series (regular expression) to which a scoped reading applies
+scope_unit	oe:scopeUnit	scope: unit	string			oe:scopeUnit: printed unit (regular expression) to which a scoped reading applies
+scope_year_from	oe:scopeYearFrom	scope: first year	time			oe:scopeYearFrom: first year of a scoped reading
+scope_year_to	oe:scopeYearTo	scope: last year	time			oe:scopeYearTo: last year of a scoped reading
+reading_status	oe:readingStatus	reading status	string			oe:readingStatus: supported, probable or unresolved
+matched_observation_count	oe:matchedObservationCount	matched observation count	quantity			oe:matchedObservationCount: Layer-1 rows falling inside the scope of a reading
+stated_in		stated in	wikibase-item	P248	notes/2026-12-18/ontology_choice/ontology_choice.md (historical_methods_paper)	document in which the passage or statement is printed. Wikidata: stated in
+on_page		on page	wikibase-item			page (as an entity of this Wikibase) on which the passage is printed
+page_of		page of	wikibase-item			document that this page belongs to
+pages		page(s)	string	P304	notes/2026-12-18/ontology_choice/ontology_choice.md (historical_methods_paper)	page number as cited: for Internet Archive scans, the scan page (n-number) of the reader. Wikidata: page(s)
+entry		dictionary entry (s.v.)	string			headword under which the passage stands, for works cited by entry and not by page
+year_printed		year printed	time			year of printing, read from the project's citation of the work
+assertion_record		assertion record	wikibase-item			the evidence record (oe:EndUseAssertion) that this statement summarises
+coordinate		coordinate location	globe-coordinate			point of the works or site (WGS 84), from the digitised footprint
+on_site		on site	wikibase-item			plot (ldn_site_*) on which this works stands in its map edition
+map_edition		map edition	wikibase-item			Ordnance Survey edition on which the works is labelled
+map_label		label on the map	string			Map_Name: the label as printed on the map
+coder_type		coder's industry class	string			Type: the original coder's industry class (31 values)
+products_field		coder's products field	string			Products: a product or material the coder added
+short_name		short name	string			Short_name of the original layer
+web_reference		web reference	url			Web_refere of the original layer (Survey of London, Grace's Guide, Wikipedia)
+coder_first_date		coder's first date	string			First_Date: the coder's continuity mark, not a date of foundation
+coder_last_date		coder's last date	string			Last_Date: the coder's continuity mark, not a date of closure
+coder_quality		coder's quality mark	string			QualityCon of the original layer
+area_m2		footprint area (square metres)	quantity			area of the digitised footprint
+continuity		continuity between editions	string			same_works, same_use_renamed, changed_use, early_only or late_only
+coder_reading		coder's continuity reading	string			the original coder's continuity mark, for comparison
+industry		industry of the works	wikibase-item			industry of the end-use scheme that the map label (or the coder's class) gives the works
+made		made	wikibase-item	P1056	notes/2026-12-18/ontology_choice/ontology_choice.md (historical_methods_paper)	commodity the label says the works made. Wikidata: product or material produced
+worked		worked	wikibase-item	P10672	notes/2026-12-18/ontology_choice/ontology_choice.md (historical_methods_paper)	commodity the label says the works worked. Wikidata: raw material processed
+made_or_worked		made or worked	wikibase-item			commodity named in the label where the word allows both readings (Lead Works)
+link_basis		basis of the link	string			map_label, products_field or map_type
+link_relation		relation to the coder's class	string			relation of the link to the Type crosswalk (exact, narrower, broader, one_of, related, label_and_type_agree)
+matched_words		matched words	string			words of the label that matched the curated term
+curated_term		curated term	string			term_id in curated_label_terms.tsv or curated_site_types.tsv
+firm		firm	wikibase-item			firm that the works is attributed to (curated_os_works_firms.tsv)
+check_status		check status	string			yes or probable, as recorded in the curated table
+how_identified		how identified	string			how the firm was identified: label, directory, map text, text, research, graces
+graces_guide		Grace's Guide page	url			the firm's page in Grace's Guide
+wikidata_property		corresponding Wikidata property	url			Wikidata property that covers the same relation, where one was found and checked (see wikidata_basis in schema_properties.tsv)
+wikidata_item		Wikidata item	url			Wikidata entity recorded for this firm or works in a curated table
