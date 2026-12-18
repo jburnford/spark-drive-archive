@@ -26,11 +26,14 @@ by hand), with its basis; the coverage of all uses, rare ones included, is print
 scripts/build_port_gazetteer.py reads it from ports/: rule links and hand decisions only, not same-ships links.
 
 usage: python3 scripts/lloyds_places_all.py LLOYDS_DATA_DIR ports
+   or, in jburnford/lloyds_register: GHOST_ACRES_REPO=/path/to/spark-drive-archive python3 places_all.py data OUT_DIR
 """
 import csv, re, gzip, glob, os, sys, collections, unicodedata
 csv.field_size_limit(10**7)
 DATA, OUT = sys.argv[1], sys.argv[2]
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# the port gazetteer and the hand decisions live in the Global Ghost Acres repository (spark-drive-archive, ports/);
+# this script is also kept in jburnford/lloyds_register as places_all.py, run there with GHOST_ACRES_REPO set
+HERE = os.environ.get("GHOST_ACRES_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAZ = os.path.join(HERE, "ports", "port_gazetteer.tsv")
 MIN = 3
 ROLES = ("port_belonging_to", "destined_voyage", "built_where")
