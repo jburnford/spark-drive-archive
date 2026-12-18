@@ -39,6 +39,7 @@ TRADE_STATUS = {"in_cop", "merged", "outside_cop"}
 PROC_STATUS = {"historical", "overseas", "to_place"}
 DIRECTIONS = {"input", "output"}
 RELATIONS = {"transforms", "uses_as_auxiliary", "yields"}
+XW_RELATIONS = {"same_goods", "narrower", "aggregate", "joint_heading", "related"}  # see migration/mapping_direction.py
 CD6320_MAX_WORDS = 60   # quotes, never whole pages: the user lifted the 15-word cap on 2026-12-16
 
 
@@ -175,6 +176,7 @@ def main():
         check(not r["trade_id"] or r["trade_id"] in T, f"reading {r['reading_id']}: trade {r['trade_id']!r}")
     for x in xwalk:
         check(x["material_id"] in M, f"crosswalk material {x['material_id']!r}")
+        check(x["relation"] in XW_RELATIONS, f"crosswalk relation {x['relation']!r} ({x['material_id']} {x['concept_id']})")
     if err:
         print(f"{len(err)} check(s) failed:", file=sys.stderr)
         for e in err[:60]:

@@ -94,7 +94,7 @@ sec:chemical_allied	chemicals_nes	in	argol	4 9 7	4 9 7		unconfirmed
 sec:chemical_allied	chemicals_nes	in	bone_ash	4 9	4 9		unconfirmed			phosphorus making (Albright, Oldbury, from 1844)
 sec:chemical_allied	chemicals_nes	in	chromite	4 9 7	4 9 7		unconfirmed			bichromate of potash
 sec:chemical_allied	chemicals_nes	in	horns_hoofs	4 9	4 9		unconfirmed			prussiate of potash from nitrogenous refuse
-sec:chemical_allied	chemicals_nes	in	kelp	4 9 7	4 7		partly	curated	E728	iodine and potash salts from kelp
+sec:chemical_allied	chemicals_nes	in	kelp	4 9 7	4 9 7		unconfirmed			iodine and potash salts from kelp
 sec:chemical_allied	chemicals_nes	in	lime_juice	4 9 7	4 9 7		unconfirmed			and citrate of lime
 sec:chemical_allied	chemicals_nes	in	mineral_phosphate	9 7	9 7		unconfirmed			phosphorus
 sec:chemical_allied	chemicals_nes	in	muriate_of_potash	9 7	9 7		unconfirmed			from Stassfurt after 1861
@@ -113,7 +113,7 @@ sec:chemical_allied	chemicals_nes	out	cream_of_tartar	4 9 7	4 9 7		unconfirmed
 sec:chemical_allied	chemicals_nes	out	cyanide_of_potassium	9 7	9 7		unconfirmed			Cassel company, gold extraction
 sec:chemical_allied	chemicals_nes	out	epsom_salts_and_glaubers_salt	4 9 7	4 9 7		unconfirmed			
 sec:chemical_allied	chemicals_nes	out	hyposulphite_of_soda	9 7	9 7		unconfirmed			
-sec:chemical_allied	chemicals_nes	out	iodine	4 9 7	4 7		partly	curated	E729	
+sec:chemical_allied	chemicals_nes	out	iodine	4 9 7	4 9 7		unconfirmed			
 sec:chemical_allied	chemicals_nes	out	phosphorus	4 9 7	4 9 7		unconfirmed			
 sec:chemical_allied	chemicals_nes	out	prussiate_of_potash	4 9 7	4 9 7		unconfirmed			
 sec:chemical_allied	chemicals_nes	out	saltpetre	9 7	7		partly	curated	E712	conversion saltpetre
@@ -765,7 +765,7 @@ sec:food_drink_tobacco	brewing	in	grain_unmalted	9 7			confirmed	curated	R0014; 
 sec:food_drink_tobacco	brewing	in	hops	4 9 7			confirmed	curated	E627; R0001; R0008	
 sec:food_drink_tobacco	brewing	in	maize	9 7			confirmed	curated	R0013; R1079	grits, after the 1880 Free Mash Tun Act
 sec:food_drink_tobacco	brewing	in	malt	4 9 7			confirmed	curated	E626; R0001; R1076	
-sec:food_drink_tobacco	brewing	in	raw_sugar	4 9 7	4 9		partly	curated	E627	allowed in brewing from 1847, common after the 1880 Free Mash Tun Act
+sec:food_drink_tobacco	brewing	in	raw_sugar	4 9 7	4 9 7		unconfirmed			allowed in brewing from 1847, common after the 1880 Free Mash Tun Act
 sec:food_drink_tobacco	brewing	in	refined_sugar	9 7	7		partly	curated	R1081	brewing sugars
 sec:food_drink_tobacco	brewing	in	rice	9 7			confirmed	curated	R0013; R1080	grits, after 1880
 sec:food_drink_tobacco	brewing	in	water	4 9 7	7		partly	held	Q0170; Q0171; Q1749	
@@ -1198,7 +1198,7 @@ sec:iron_steel_engineering	iron_smelting	in	iron_ore	4 9 7			confirmed	curated	E
 sec:iron_steel_engineering	iron_smelting	in	manganese_ore	9 7	9 7		unconfirmed			for spiegeleisen
 sec:iron_steel_engineering	iron_smelting	in	tap_cinder	4 9 7			confirmed	held	H0157; H0158; H0168; H0169; Q1315	cinder pig
 sec:iron_steel_engineering	iron_smelting	aux	coal	4 9 7			confirmed	curated	R0441; R0445; R1364	
-sec:iron_steel_engineering	iron_smelting	aux	coke	4 9 7			confirmed	curated	E714; R0446; R1363	raw coal in Scotland with hot blast after 1828
+sec:iron_steel_engineering	iron_smelting	aux	coke	4 9 7	4		partly	curated	E714; R0446	raw coal in Scotland with hot blast after 1828
 sec:iron_steel_engineering	iron_smelting	aux	limestone	4 9 7	7		partly	curated	E204; R0440	flux
 sec:iron_steel_engineering	iron_smelting	out	pig_iron	4 9 7			confirmed	curated	E1233; E1234; E205; R0442	
 sec:iron_steel_engineering	iron_smelting	out	spiegeleisen	9 7	9		partly	curated	R2350	from manganiferous ore
@@ -1641,7 +1641,7 @@ sec:leather_canvas_rubber	tanning	aux	pigeon_dung	4 9 7	7		partly	curated	E1195;
 sec:leather_canvas_rubber	tanning	aux	sodium_sulphide	9 7			confirmed	held	H0402; Q1485	unhairing
 sec:leather_canvas_rubber	tanning	aux	sulphuric_acid	4 9 7	9 7		partly	curated	E1196; E1226	plumping sole leather
 sec:leather_canvas_rubber	tanning	aux	wheat_offals	4 9 7	4 7		partly	curated	R0713	bran drench
-sec:leather_canvas_rubber	tanning	out	leather_undressed	4 9 7			confirmed	curated	E1253; E690; R1771	sole and harness leather
+sec:leather_canvas_rubber	tanning	out	leather_undressed	4 9 7			confirmed	curated	E1253; E1257; E690; R1771	sole and harness leather
 sec:leather_canvas_rubber	tanning	by	cow_hair	4 9 7	4 9 7		unconfirmed			plasterers' hair, felting
 sec:leather_canvas_rubber	tanning	by	glue_pieces	4 9 7	9 7		partly	curated	E1183; E1224	
 sec:leather_canvas_rubber	tanning	by	spent_tan	4 9 7	4 7		partly	curated	R0721	fuel and white-lead stacks
@@ -1990,7 +1990,7 @@ sec:other_metals	white_lead_making	out	sugar_of_lead	4 9 7	4 9 7		unconfirmed			
 sec:other_metals	white_lead_making	out	white_lead	4 9 7			confirmed	curated	E614; R0575; R0579	
 sec:other_metals	zinc_smelting	in	coal	4 9 7	7	4 9	partly_other_role		R1920; R2310	
 sec:other_metals	zinc_smelting	in	zinc_dross_and_ashes	4 9 7	4 9 7		unconfirmed			from galvanisers
-sec:other_metals	zinc_smelting	in	zinc_ore	4 9 7			confirmed	curated	E229; R1919; R2230	blende and calamine; Welsh, Isle of Man, Spanish, Australian (Broken Hill)
+sec:other_metals	zinc_smelting	in	zinc_ore	4 9 7	9		partly	curated	R1919; R2230	blende and calamine; Welsh, Isle of Man, Spanish, Australian (Broken Hill)
 sec:other_metals	zinc_smelting	aux	retorts	4 9 7	7	4	partly	held	Q1547; Q1548	
 sec:other_metals	zinc_smelting	out	rolled_zinc_sheets	4 9 7	4 9 7		unconfirmed			in the label
 sec:other_metals	zinc_smelting	out	spelter	4 9 7			confirmed	curated	E230; Q1549; R1921; R1923	Swansea; Belgian and German spelter dominated imports

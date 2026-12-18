@@ -111,7 +111,9 @@ test("rails of a kind not stated stay generic in the earliest slice",
 # 12. seven-process pilot (migration/pilot_fixes.py, curated_v5_link_reviews.tsv, curated_v5_definitions.tsv)
 PILOT = ["proc:brewing", "proc:lime_burning", "proc:iron_smelting", "proc:grain_milling",
          "proc:worsted_alpaca_mohair_spinning", "proc:soap_making", "proc:soft_soap_boiling", "proc:tanning"]
-REV = {r["link_id"]: r for r in rd("curated/curated_v5_link_reviews.tsv")}
+import reviews as review_log  # noqa: E402
+REV = review_log.current()            # latest event per link by round order; raises on an E
+HIST = review_log.history()
 DEF = {r["concept_id"] for r in rd("curated/curated_v5_definitions.tsv")}
 unrev = [l["link_id"] for l in L.values() if l["process_id"] in PILOT and l["link_id"] not in REV]
 test("every pilot link has a review grade", not unrev, ", ".join(unrev))
@@ -176,19 +178,118 @@ test("E006 (Simmonds 1863 text) and E012 (McCulloch 1834 text) do not count for 
 test("palm oil in hard soap, 1870-99, rests on Thorpe 1893 (E1256)", not why_not(L["E1256"]) and L["E1256"]["slice"] == "s1890")
 test("R0006 quotes Pereira's dated statement (1834) and counts", "1834" in L["R0006"]["quote"] and not why_not(L["R0006"]))
 test("E829 'crude soda' is soda ash, not black ash", L["E829"]["material_ids"] == "mat:soda_ash")
-test("every U-graded pilot link has been rechecked", all(r["review_round"] == "u_recheck_20261217"
-                                                        for r in REV.values() if r["grade"] == "U"))
+test("every U grade from the first pilot pass has been rechecked", all(r["review_round"] != "pilot_20261217"
+                                                                      for r in REV.values() if r["grade"] == "U"))
 
 # 13. accepted IRI patterns (2026-12-17): permanent once published
 from export_rdf import iri  # noqa: E402
 B_ = "https://jimclifford.ca/spark-drive-archive/"
 test("IRI patterns are the accepted ones", [str(x) for x in (
     iri("process", "proc:tanning"), iri("trade", "trade:leather"), iri("material", "mat:hides"),
-    iri("slice", "s1840"), iri("assertion", "E1236"), iri("assertion", "E825", 1), iri("evidence", "E1236"),
+    iri("slice", "s1840"), iri("assertion", "E1236"), iri("assertion", "E825__m2"), iri("evidence", "E1236__q1"),
     iri("commodity", "htc:0022"), iri("commodity", "htc:led_tanners_waste"))] == [B_ + x for x in (
     "ontology/proc_tanning/#concept", "ontology/trade_leather/#concept", "ontology/mat_hides/#concept",
     "ontology/slice_s1840/#concept", "ontology/v5_assertion/E1236/#resource", "ontology/v5_assertion/E825__m2/#resource",
     "ontology/v5_assertion/E1236__q1/#resource", "id/00/0022/#concept", "id/led/led_tanners_waste/#concept")])
+
+
+# --- 12g. structured dating, both bounds (round-three review, blocker 1) -------------------------------------------
+from eligibility import dating  # noqa: E402
+_syn = lambda sl, sy, ys: {"slice": sl, "source_year": sy, "year_scope": ys, "evidence_kind": "", "practice": ""}
+test("a passage printed after its slice ends does not count (both bounds tested)",
+     why_not(_syn("s1890", "1905", "current")).startswith("describes 1905, after"))
+test("s1907 closes in 1912: a 1913 printing does not count for it, a 1912 one does",
+     why_not(_syn("s1907", "1913", "")) != "" and why_not(_syn("s1907", "1912", "")) == "")
+test("a range across a slice boundary is held back until reviewed (E728, 1841 to 1878)",
+     why_not(L["E728"]) == "period crosses the slice boundary")
+test("separate dates in one passage: the one inside the slice counts (E137, 1861 and 1886)", not why_not(L["E137"]))
+test("practice continuing to a printing inside the slice counts (R1653, since 1816; 1912)", not why_not(L["R1653"]))
+test("R1363 (Neilson's first trials, told in 1861) has no date of its own and does not count",
+     why_not(L["R1363"]) == "described period not dated" and dating(L["R1363"])["described_basis"] == "undated_retrospective")
+test("a bare earlier year counts no longer (E729, 1845, for 1870-99; E229, by 1861, reprinted 1878)",
+     why_not(L["E729"]).startswith("describes 1845") and why_not(L["E229"]).startswith("describes 1861"))
+test("carries name the earliest printing found (E731 1771; E821, E822, E1109 1797)",
+     [dating(L[k])["first_from"] for k in ("E731", "E821", "E822", "E1109")] == [1771, 1797, 1797, 1797])
+_ov = {r["link_id"]: r for r in rd("curated/curated_v5_dating_overrides.tsv")}
+test("E778 keeps its by-eye 1810 against the search's 1817, and the override is logged",
+     dating(L["E778"])["first_from"] == 1810 and _ov["E778"]["decision"] == "keep curated")
+test("every carried link names its first printing with a year", all(
+     dating(l)["first_from"] for l in L.values() if l["year_scope"].startswith("text carried over")))
+
+# --- 13. IRI stability (round-three review, blocker 7) ---------------------------------------------------------------
+import copy, subprocess  # noqa: E402,E401
+from iri_register import Register, qhash  # noqa: E402
+REG_ROWS = rd("curated/curated_v5_iri_register.tsv")
+test("IRI register is up to date with the links",
+     subprocess.run([sys.executable, "iri_register.py", "--check"], cwd=Path(__file__).parent,
+                    capture_output=True).returncode == 0)
+L = {l["link_id"]: l for l in rd("curated/curated_v5_links.tsv")}
+
+
+def keys_after(change):
+    reg = Register(copy.deepcopy(REG_ROWS)); links = copy.deepcopy(list(L.values()))
+    change({l["link_id"]: l for l in links})
+    reg.apply(links, {}, "test", "test")
+    return reg
+before = {(r["link_id"], r["material_id"]): r["key"] for r in REG_ROWS if r["kind"] == "assertion" and r["status"] == "current"}
+rev = keys_after(lambda d: d["E825"].update(material_ids="; ".join(reversed(d["E825"]["material_ids"].split("; ")))))
+test("reversing E825's materials leaves every assertion IRI with its material",
+     {(r["link_id"], r["material_id"]): r["key"] for r in rev.rows if r["kind"] == "assertion" and r["status"] == "current"} == before
+     and before[("E825", "mat:tallow")] == "E825" and before[("E825", "mat:rosin")] == "E825__m4")
+sub = keys_after(lambda d: d["E1236"].update(quote="A substituted quote."))
+q = {r["key"]: r for r in sub.keys("evidence", "E1236")}
+test("a substituted quote gets a new key and the old one points to it",
+     q["E1236__q1"]["status"] == "superseded" and q["E1236__q1"]["replaced_by"] == "E1236__q2"
+     and q["E1236__q2"]["status"] == "current" and q["E1236__q2"]["quote_sha1"] == qhash("A substituted quote."))
+rep = keys_after(lambda d: d["E1237"].update(material_ids="mat:soft_soap"))
+a = {r["key"]: r for r in rep.keys("assertion", "E1237")}
+test("a replaced material keeps its old key as superseded and the new pair gets a new key",
+     a["E1237"]["status"] == "superseded" and a["E1237"]["replaced_by"] == "E1237__m2" and a["E1237__m2"]["material_id"] == "mat:soft_soap")
+test("the pilot's own substitutions are recorded (R0006 and R2357 quotes, E829 material)",
+     all(any(r["key"] == k and r["status"] == "superseded" for r in REG_ROWS) for k in ("R0006__q1", "R2357__q1", "E829")))
+
+# --- 14. roles (round-three review: transforms is not primacy) -------------------------------------------------------
+from rdflib import Graph as _G, Literal as _Lit, URIRef as _U  # noqa: E402
+_pg = _G().parse(Path(__file__).parent / "build" / "v5_pilot.ttl")
+_T = lambda n: _U(f"{B_}ontology/{n}/#resource")
+test("no assertion is ranked primary_feedstock without a quote that ranks it",
+     not list(_pg.subjects(_T("productionRole"), _Lit("primary_feedstock"))))
+test("transformed inputs keep their reading as inputRelation, not as a role",
+     len(list(_pg.subjects(_T("inputRelation"), _Lit("transforms")))) > 100)
+test("draft roles give neither a role nor an input relation",
+     all(not list(_pg.objects(s, _T("productionRole"))) and not list(_pg.objects(s, _T("inputRelation")))
+         for l in L.values() if l["role_basis"] == "draft"
+         for s in _pg.subjects(_U("http://purl.org/dc/terms/identifier"), _Lit(l["link_id"]))))
+
+# --- 13b. review history apart from the current grade (round-three review, blocker 4) --------------------------------
+ALL_EV = [e for ev in HIST.values() for e in ev]
+test("no link's current grade is an E (a correction is regraded as it now stands)",
+     all(r["grade"] in review_log.GRADES for r in REV.values()))
+test("R2312 and E829 are regraded after their corrections (C and B)",
+     REV["R2312"]["grade"] == "C" and REV["E829"]["grade"] == "B" and REV["E829"]["review_round"] == "regrade_20261217")
+test("every review event says how it was made and what it judged",
+     all(e["method"] in review_log.METHODS and e["target_version"] for e in ALL_EV))
+_keys = {r["key"] for r in REG_ROWS}
+test("every judged key is in the IRI register",
+     all(k.strip() in _keys for e in ALL_EV for k in e["target_version"].split(";")))
+test("the pilot's review of R0006 judged the quote since superseded (R0006__q1)",
+     HIST["R0006"][0]["target_version"].endswith("R0006__q1") and REV["R0006"]["target_version"].endswith("R0006__q2"))
+test("R0006 (an illegal adulterant) no longer carries B", REV["R0006"]["grade"] != "B")
+test("R1368 quotes the failure clause, as R1365 does",
+     "has not succeeded" in L["R1368"]["quote"] and L["R1368"]["practice"] == "failed")
+
+# --- 13c. claim status: the default export holds positive claims; exclusions go to the audit file (blocker 5) -------
+_au = _G().parse(Path(__file__).parent / "build" / "v5_pilot_audit.ttl")
+_st = lambda g_: {str(o) for o in g_.objects(None, _T("claimStatus"))}
+test("default export: no not-counted or unresolved assertion", not (_st(_pg) & {"not_counted", "unresolved"}))
+test("audit file: only not-counted or unresolved assertions, each with its quote",
+     _st(_au) <= {"not_counted", "unresolved"} and all(list(_au.objects(x, _T("preferredEvidence")))
+                                                      for x in _au.subjects(_T("claimStatus"), None)))
+test("failed and possible practice (R1365, R1368, E1230) are in the audit file, not the default",
+     all(list(_au.subjects(_U("http://purl.org/dc/terms/identifier"), _Lit(k)))
+         and not list(_pg.subjects(_U("http://purl.org/dc/terms/identifier"), _Lit(k))) for k in ("R1365", "R1368", "E1230")))
+test("no review status without a logged check (no default value)",
+     "machine_read_quote_checked" not in {str(o) for o in _pg.objects(None, _T("reviewStatus"))})
 
 print(f"\n{len(fails)} failed" if fails else "\nall release tests passed")
 sys.exit(1 if fails else 0)

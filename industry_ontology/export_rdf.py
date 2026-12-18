@@ -10,10 +10,13 @@ quoteText, retrievalMode; commodity concepts under id/) and the sketch's v5 term
 
 IRI patterns (accepted by the user 2026-12-17; nothing is published yet): all in iri(). Processes, trades, sectors,
 materials, material families and slices are concepts under ontology/<kind>_<id>/#concept; assertions are keyed by link
-id alone, ontology/v5_assertion/<link id>/#resource (later materials of a multi-material link add __m2, __m3), and the
-quote is <link id>__q1. Once published these are permanent: a process or material id is never renamed without a row in
-curated_v5_retired_ids.tsv, and a link id is never reused (curated_v5_withdrawn_links.tsv).
-Rules kept from the sketch: no role unless the quote states it (role_basis "draft" -> no productionRole); no origin
+id, ontology/v5_assertion/<key>/#resource, where the key comes from curated_v5_iri_register.tsv (iri_register.py): the
+first material of a link has the bare link id, later ones __m2, __m3 in the order they were added (not their position),
+and each quote text its own __qN. Superseded and withdrawn keys are written to <stem>_retired.ttl as deprecated
+resources pointing to their replacement. Once published these are permanent: a process or material id is never renamed
+without a row in curated_v5_retired_ids.tsv, and a link id is never reused (curated_v5_withdrawn_links.tsv).
+Rules kept from the sketch: no role unless the quote states it (role_basis "draft" -> no productionRole or
+inputRelation, for inputs and outputs alike; a transformed input is not ranked primary_feedstock); no origin
 unless stated (place_scope stays a note, not supplyOrigin); one preferred quote per assertion.
 """
 import argparse
@@ -28,7 +31,9 @@ from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from eligibility import SLICE_FROM, why_not  # noqa: E402
+from eligibility import SLICE_FROM, dating, why_not  # noqa: E402
+from iri_register import qhash  # noqa: E402
+import reviews as review_log  # noqa: E402
 
 CUR = HERE / "curated"
 SKETCH = HERE / "migration" / "inputs" / "v5_ontology_sketch.ttl"
@@ -44,7 +49,7 @@ rd = lambda p: list(csv.DictReader(open(p, encoding="utf-8"), delimiter="\t"))
 slug = lambda cid: cid.split(":", 1)[1]
 
 
-def iri(kind, key, n=0):
+def iri(kind, key):
     """Every IRI pattern in one place (accepted 2026-12-17; permanent once published)."""
     if kind == "term":           # model terms: published pattern ontology/<Name>/#resource
         return URIRef(f"{BASE}ontology/{key}/#resource")
@@ -60,10 +65,8 @@ def iri(kind, key, n=0):
         return URIRef(f"{BASE}ontology/matfam_{key}/#concept")
     if kind == "slice":
         return URIRef(f"{BASE}ontology/slice_{key}/#concept")
-    if kind == "assertion":      # keyed by link id only, so a corrected process or role keeps the IRI
-        return URIRef(f"{BASE}ontology/v5_assertion/{key}{'' if n == 0 else f'__m{n + 1}'}/#resource")
-    if kind == "evidence":
-        return URIRef(f"{BASE}ontology/v5_assertion/{key}__q1/#resource")
+    if kind in ("assertion", "evidence"):   # key from curated_v5_iri_register.tsv, never from a position
+        return URIRef(f"{BASE}ontology/v5_assertion/{key}/#resource")
     if kind == "commodity":      # published commodity concepts (docs/identifier-crosswalk.tsv)
         c = slug(key)
         if re.fullmatch(r"\d{4}", c):
@@ -74,15 +77,48 @@ def iri(kind, key, n=0):
 
 
 T = lambda name: iri("term", name)
-ROLE = {("input", "transforms"): "primary_feedstock", ("input", "uses_as_auxiliary"): "auxiliary",
-        ("output", "main"): "product", ("output", "by_product"): "by_product"}
+# Roles. An input the reader found transformed into the product is not thereby the primary feedstock (round-three
+# review, 2026-12-17): it gets no productionRole, only inputRelation "transforms". primary_feedstock needs a quote that
+# ranks the material first; none in the curated links does yet.
+ROLE = {("input", "uses_as_auxiliary"): "auxiliary", ("output", "main"): "product", ("output", "by_product"): "by_product"}
+INPUT_RELATION = {"transforms": "transforms", "uses_as_auxiliary": "auxiliary"}
 MODE = {"census_return": "table_heading", "directory": "directory_entry"}
-MAP = {"same_goods": SKOS.closeMatch, "narrower": SKOS.broadMatch, "aggregate": SKOS.broadMatch,
-       "joint_heading": SKOS.relatedMatch}
+# crosswalk relations read from the material to the heading (migration/mapping_direction.py)
+MAP = {"same_goods": SKOS.closeMatch, "narrower": SKOS.narrowMatch, "aggregate": SKOS.broadMatch,
+       "joint_heading": SKOS.relatedMatch, "related": SKOS.relatedMatch}
 FUNC = {"processing": "fn_processing", "assembly": "fn_assembly", "extraction": "fn_extraction",
         "utility_service": "fn_utility_service", "cultivation_husbandry": "fn_cultivation_husbandry"}
 DEV = {"established": "dev_established", "newly_introduced": "dev_new", "undetermined": "dev_undetermined",
        "mechanized": "dev_mechanized", "expanded": "dev_expanded"}
+
+
+# Claim status (round-three review): what an assertion licenses. The default export holds the first four; the audit file
+# (<stem>_audit.ttl) holds links that do not count for their slice and unresolved ones, with their reasons and quotes.
+AUDIT = {"not_counted", "unresolved"}
+
+
+def claim_status(reason, rv):
+    if reason:
+        return "not_counted"
+    g = rv["grade"] if rv else ""
+    return {"B": "situated_british_practice", "C": "census_context", "T": "technical_relationship",
+            "U": "unresolved", "": "unreviewed"}[g]
+
+
+# Review status vocabulary, version 2026-12-17 (no value without a logged check):
+#   reviewed_pilot        a logged review event sets the grade (curated_v5_link_reviews.tsv)
+#   quote_matched_ocr     no review; the quote was matched string for string in the OCR (logged in quote_checked)
+#   quote_read_by_model   no review; a model read the quote off the OCR page (logged)
+#   quote_check_unlogged  no review, and no logged check of the quote
+REVIEW_STATUS_VERSION = "2026-12-17"
+
+
+def quote_status(checked):
+    if checked.startswith("ocr_exact_") or checked == "v4_ocr":
+        return "quote_matched_ocr", "mechanical"
+    if checked.startswith("ocr_read_") or checked.startswith("eb_text_"):
+        return "quote_read_by_model", "model_reviewed"
+    return "quote_check_unlogged", "none"
 
 
 def clean_quote(q):
@@ -91,11 +127,14 @@ def clean_quote(q):
     return re.sub(r"\s+", " ", q).strip()
 
 
-def declare_terms(g):
-    """Every model term the export uses is either published already or declared here from the sketch."""
+def declare_terms(g, also=None):
+    """Every model term the export (and its audit file, `also`) uses is either published already or declared in g from
+    the sketch."""
     published = {s for s in Graph().parse(data=gzip.decompress(PUBLISHED.read_bytes()), format="turtle").subjects()}
     sketch = Graph().parse(SKETCH, format="turtle", publicID=BASE)
     used = set(g.predicates()) | set(g.objects(None, RDF.type))
+    if also is not None:
+        used |= set(also.predicates()) | set(also.objects(None, RDF.type))
     defined = set(g.subjects())
     for term in sorted(t for t in used if str(t).startswith(BASE + "ontology/")):
         if term in published or term in defined:
@@ -116,9 +155,13 @@ def main():
     procs = {p["process_id"]: p for p in rd(CUR / "curated_v5_processes.tsv")}
     mats = {m["material_id"]: m for m in rd(CUR / "curated_v5_materials.tsv")}
     defs = {d["concept_id"]: d for d in rd(CUR / "curated_v5_definitions.tsv")}
-    reviews = {r["link_id"]: r for r in rd(CUR / "curated_v5_link_reviews.tsv")}
+    reviews = review_log.current()          # latest event per link, by round order; never an E
+    history = review_log.history()
     xwalk = rd(CUR / "curated_v5_material_commodity_crosswalk.tsv")
     links = rd(CUR / "curated_v5_links.tsv")
+    register = rd(CUR / "curated_v5_iri_register.tsv")
+    akey = {(r["link_id"], r["material_id"]): r["key"] for r in register if r["kind"] == "assertion" and r["status"] == "current"}
+    qkey = {r["link_id"]: r for r in register if r["kind"] == "evidence" and r["status"] == "current"}
     if a.all:
         keep = links
     else:
@@ -146,6 +189,18 @@ def main():
                         ("practiceStatus", "practice the passage describes: former, failed, proposed, possible"),
                         ("placeNote", "place as the passage gives it (not grounded)"),
                         ("periodNote", "period the passage describes, when it differs from the printing"),
+                        ("inputRelation", "how the passage has the input used: transformed into the product, or "
+                                          "auxiliary to the work (not a rank: primary_feedstock needs a quote that ranks it)"),
+                        ("firstPrintedYear", "year of the earliest printing found of the same wording or claim"),
+                        ("firstPrintedIn", "the earliest printing found of the same wording or claim"),
+                        ("describedPeriod", "when the practice is said to occur, as the passage gives it "
+                                            "(intervals; 'to 1861' has no lower bound)"),
+                        ("datingBasis", "stated in the passage, inferred from the first printing, upper bound only, "
+                                        "or undated retrospective"),
+                        ("claimStatus", "what the assertion licenses: situated_british_practice, census_context, "
+                                        "technical_relationship, unreviewed; in the audit file not_counted or unresolved"),
+                        ("reviewMethod", "how the review status was reached: mechanical, model_reviewed, "
+                                         "human_adjudicated, none"),
                         ("reviewGrade", "pilot review grade: B, C, T, U or E (Astra codebook, 2026-12-16)"),
                         ("printingYear", "year of the printing the quote is taken from")]:
         add((T(term), RDF.type, OWL.AnnotationProperty if term == "exclusionNote" else OWL.DatatypeProperty))
@@ -219,65 +274,110 @@ def main():
             add((c, SKOS.editorialNote, Literal(m["note"], lang="en")))
         defs_for(c, mid)
     for x in xwalk:
-        if x["material_id"] in used_m and x["relation"] in MAP:
+        if x["relation"] not in MAP:
+            sys.exit(f"crosswalk relation {x['relation']!r} ({x['material_id']} {x['concept_id']}) has no SKOS mapping")
+        if x["material_id"] in used_m:
             add((iri("material", x["material_id"]), MAP[x["relation"]], iri("commodity", x["concept_id"])))
 
     # --- evidence: one assertion per link and material, one quote per link -------------------------------
-    n_ass = 0
+    n_ass = 0; n_audit = 0
+    au = Graph()   # the audit file: links that do not count, and unresolved (U) ones
     for l in keep:
         lid = l["link_id"]; out = l["direction"] == "output"
-        ev = iri("evidence", lid)
-        add((ev, RDF.type, T("EvidenceQuote")))
-        add((ev, T("quoteText"), Literal(clean_quote(l["quote"]), lang="en")))
-        add((ev, DCTERMS.bibliographicCitation, Literal(l["source_citation"])))
-        add((ev, T("retrievalMode"), Literal(MODE.get(l["evidence_kind"], "direct_sentence"))))
-        add((ev, T("evidenceSlice"), iri("slice", l["slice"])))
-        if re.fullmatch(r"\d{4}", l["source_year"]):
-            add((ev, T("printingYear"), Literal(l["source_year"], datatype=XSD.gYear)))
-        else:
-            add((ev, T("printingYear"), Literal(l["source_year"])))
         reason = why_not(l); rv = reviews.get(lid)
+        status = claim_status(reason, rv)
+        put = (au if status in AUDIT else g).add
+        if lid not in qkey or qkey[lid]["quote_sha1"] != qhash(l["quote"]):
+            sys.exit(f"{lid}: quote not in curated_v5_iri_register.tsv; run iri_register.py first")
+        ev = iri("evidence", qkey[lid]["key"])
+        put((ev, RDF.type, T("EvidenceQuote")))
+        put((ev, T("quoteText"), Literal(clean_quote(l["quote"]), lang="en")))
+        put((ev, DCTERMS.bibliographicCitation, Literal(l["source_citation"])))
+        put((ev, T("retrievalMode"), Literal(MODE.get(l["evidence_kind"], "direct_sentence"))))
+        put((ev, T("evidenceSlice"), iri("slice", l["slice"])))
+        if re.fullmatch(r"\d{4}", l["source_year"]):
+            put((ev, T("printingYear"), Literal(l["source_year"], datatype=XSD.gYear)))
+        else:
+            put((ev, T("printingYear"), Literal(l["source_year"])))
+        dt = dating(l)
+        if dt["first_work"] or (dt["first_from"] and dt["first_from"] != dt["printed_from"]):
+            if dt["first_from"]:
+                put((ev, T("firstPrintedYear"), Literal(str(dt["first_from"]), datatype=XSD.gYear)))
+            put((ev, T("firstPrintedIn"), Literal(dt["first_work"] or f"an earlier printing ({dt['first_from']})")))
         where = procs[l["process_id"]]["process_label"] if l["process_id"] else trades[l["trade_id"]]["trade_label"]
-        add((ev, RDFS.label, Literal(f"Evidence for {where}, {SLICES[l['slice']][0]} ({lid}): {l['source_citation']}",
+        put((ev, RDFS.label, Literal(f"Evidence for {where}, {SLICES[l['slice']][0]} ({lid}): {l['source_citation']}",
                                      lang="en")))
-        for n, mid in enumerate(m.strip() for m in l["material_ids"].split(";") if m.strip()):
-            s = iri("assertion", lid, n); n_ass += 1
-            add((s, RDF.type, T("ProcessOutputAssertion" if out else "EndUseAssertion")))
-            add((s, RDFS.label, Literal(f"{mats[mid]['material_label']} {'from' if out else 'in'} {where}, "
+        for mid in (m.strip() for m in l["material_ids"].split(";") if m.strip()):
+            if (lid, mid) not in akey:
+                sys.exit(f"{lid} {mid}: not in curated_v5_iri_register.tsv; run iri_register.py first")
+            s = iri("assertion", akey[(lid, mid)]); n_ass += 1
+            put((s, RDF.type, T("ProcessOutputAssertion" if out else "EndUseAssertion")))
+            put((s, RDFS.label, Literal(f"{mats[mid]['material_label']} {'from' if out else 'in'} {where}, "
                                         f"{SLICES[l['slice']][0]} ({lid})", lang="en")))
-            add((s, DCTERMS.identifier, Literal(lid)))
+            put((s, DCTERMS.identifier, Literal(lid)))
             if l["process_id"]:
-                add((s, T("assertsProcess"), iri("process", l["process_id"])))
+                put((s, T("assertsProcess"), iri("process", l["process_id"])))
             if l["trade_id"]:
-                add((s, T("assertsIndustry"), iri("trade", l["trade_id"])))
-            add((s, T("assertsCommodity"), iri("material", mid)))
-            add((s, T("assertionSlice"), iri("slice", l["slice"])))
+                put((s, T("assertsIndustry"), iri("trade", l["trade_id"])))
+            put((s, T("assertsCommodity"), iri("material", mid)))
+            put((s, T("assertionSlice"), iri("slice", l["slice"])))
             role = ROLE.get(("output", l["yield_kind"]) if out else ("input", l["relation"]))
             if role and l["role_basis"] != "draft":
-                add((s, T("productionRole"), Literal(role)))
-            add((s, T("preferredEvidence"), ev)); add((s, T("hasEvidence"), ev))
-            add((s, T("countsForSlice"), Literal(not reason)))
+                put((s, T("productionRole"), Literal(role)))
+            if not out and l["role_basis"] != "draft" and l["relation"] in INPUT_RELATION:
+                put((s, T("inputRelation"), Literal(INPUT_RELATION[l["relation"]])))
+            put((s, T("preferredEvidence"), ev)); put((s, T("hasEvidence"), ev))
+            put((s, T("countsForSlice"), Literal(not reason)))
             if reason:
-                add((s, T("notCountedReason"), Literal(reason)))
+                put((s, T("notCountedReason"), Literal(reason)))
             if l["practice"]:
-                add((s, T("practiceStatus"), Literal(l["practice"])))
+                put((s, T("practiceStatus"), Literal(l["practice"])))
             if l["place_scope"]:
-                add((s, T("placeNote"), Literal(l["place_scope"])))
+                put((s, T("placeNote"), Literal(l["place_scope"])))
             if l["year_scope"]:
-                add((s, T("periodNote"), Literal(l["year_scope"])))
+                put((s, T("periodNote"), Literal(l["year_scope"])))
+            put((s, T("claimStatus"), Literal(status)))
+            put((s, T("describedPeriod"), Literal("; ".join(
+                (f"{f}" if f == t else f"{f}-{t}" if f is not None else f"to {t}") + (" (continuing)" if c else "")
+                for f, t, c in dt["described"]) or "not dated")))
+            put((s, T("datingBasis"), Literal(dt["described_basis"])))
             if rv:
-                add((s, T("reviewStatus"), Literal("reviewed_pilot")))
-                add((s, T("reviewGrade"), Literal(rv["grade"])))
-                if rv["finding"]:
-                    add((s, SKOS.editorialNote, Literal(f"Pilot review {rv['reviewed_on']}: {rv['finding']}", lang="en")))
+                put((s, T("reviewStatus"), Literal("reviewed_pilot")))
+                put((s, T("reviewMethod"), Literal(rv["method"])))
+                put((s, T("reviewGrade"), Literal(rv["grade"])))
+                for e in history[lid]:
+                    put((s, SKOS.editorialNote, Literal(
+                        f"Review {e['review_round']} ({e['method']}, {e['reviewer']}, {e['reviewed_on']}) of "
+                        f"{e['target_version']}: {e['grade']}; {e['finding']}" + (f"; action: {e['action']}" if e['action'] else ""),
+                        lang="en")))
             else:
-                add((s, T("reviewStatus"), Literal("machine_read_quote_checked")))
+                st, how = quote_status(l["quote_checked"])
+                put((s, T("reviewStatus"), Literal(st)))
+                put((s, T("reviewMethod"), Literal(how)))
+        n_audit += status in AUDIT
 
-    declare_terms(g)
+    declare_terms(g, au)
     OUT.mkdir(exist_ok=True)
     stem = OUT / ("v5_all" if a.all else "v5_pilot")
     g.serialize(stem.with_suffix(".ttl"), format="turtle", base=BASE)
     g.serialize(stem.with_suffix(".jsonld"), format="json-ld", auto_compact=True)
+    # tombstones: keys of links in this export that no longer name current content
+    t = Graph(); t.bind("owl", OWL); t.bind("dcterms", DCTERMS)
+    scope = {l["link_id"] for l in keep} | ({r["link_id"] for r in register} if a.all else set())
+    n_tomb = 0
+    for r in register:
+        if r["status"] == "current" or r["link_id"] not in scope:
+            continue
+        x = iri(r["kind"], r["key"]); n_tomb += 1
+        t.add((x, OWL.deprecated, Literal(True)))
+        t.add((x, DCTERMS.identifier, Literal(r["key"])))
+        t.add((x, RDFS.comment, Literal(f"{r['status'].capitalize()} {r['changed_on']}: {r['note']}", lang="en")))
+        if r["replaced_by"]:
+            t.add((x, DCTERMS.isReplacedBy, iri(r["kind"], r["replaced_by"])))
+    t.serialize(OUT / f"{stem.name}_retired.ttl", format="turtle", base=BASE)
+    au.serialize(OUT / f"{stem.name}_audit.ttl", format="turtle", base=BASE)
+    print(f"{stem.name}_audit.ttl: {len(au)} triples; links not counted or unresolved: {n_audit}")
+    print(f"{stem.name}_retired.ttl: {n_tomb} retired keys")
     print(f"{stem.with_suffix('.ttl')}: {len(g)} triples; {len(keep)} links -> {n_ass} assertions; "
           f"{len(used_p)} processes, {len(used_t)} trades, {len(used_m)} materials")
 

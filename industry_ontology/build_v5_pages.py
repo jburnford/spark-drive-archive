@@ -97,6 +97,11 @@ def main():
     src = HERE / "build" / ("v5_all.ttl" if a.all else "v5_pilot.ttl")
     site = HERE / "build" / ("v5_site_all" if a.all else "v5_site")
     graph = Graph().parse(src, format="turtle")
+    # the audit file (not counted, unresolved) and the retired keys get pages too, so every IRI ever given resolves
+    extra = [src.with_name(src.stem + x) for x in ("_audit.ttl", "_retired.ttl")]
+    for x in extra:
+        if x.exists():
+            graph.parse(x, format="turtle")
     published = Graph().parse(data=gzip.decompress((DOCS / "data" / "global-ghost-acres.ttl.gz").read_bytes()),
                               format="turtle")
     labels = {}
@@ -142,7 +147,7 @@ def main():
         print("\n".join(problems[:30]))
         raise SystemExit(f"{len(problems)} page problems")
     print("every page matches the export; every link reaches a staged or released record")
-    json.dump({"source": src.name, "pages": len(pages), "kinds": kinds}, open(site / "pages.json", "w"), indent=1)
+    json.dump({"source": [src.name] + [x.name for x in extra if x.exists()], "pages": len(pages), "kinds": kinds}, open(site / "pages.json", "w"), indent=1)
 
 
 if __name__ == "__main__":
