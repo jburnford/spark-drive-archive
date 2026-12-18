@@ -1,0 +1,1451 @@
+op	process	role	material	resolved	outcome	ref
+relabel	D		Iron and steel wire	wire_rods	applied	M-01
+relabel	H		Iron and steel wire	wire_rods	applied	M-01
+mint			Pen steel slips (sheet steel)	pen_steel_slips	minted	M-02
+relabel	H		Pen steel (sheet steel slips)	pen_steel_slips	applied	M-02
+relabel	D		Dressed bed feathers	purified_bed_feathers_and_down	applied	M-03
+relabel	H		Silver bullion (refined silver)	fine_silver	applied	M-04
+relabel	D		Bauxite and alumina	bauxite_and_alumina	applied	M-05
+relabel	H		Bauxite	bauxite_and_alumina	applied	M-05
+relabel	D		Gold leaf and gold thread	gold_leaf_and_gold_thread	applied	M-06
+relabel	H		Gold leaf	gold_leaf_and_gold_thread	applied	M-06
+relabel	H		Gold thread	gold_leaf_and_gold_thread	applied	M-06
+mint			Tanning extracts	tanning_extracts	minted	M-07
+relabel	H		Tanning extracts (oak wood, chestnut, quebracho, mangrove, hemlock)	tanning_extracts	applied	M-07
+mint			Cycle and motor repairs	cycle_and_motor_repairs	minted	M-08
+relabel	D		Repairs (cycles and motors)	cycle_and_motor_repairs	applied	M-08
+mint			Watch and clock repairs	watch_and_clock_repairs	minted	M-08
+relabel	D		Repairs (watches and clocks)	watch_and_clock_repairs	applied	M-08
+relabel	D		Electricity or batteries	electric_batteries_and_accumulators	applied	M-09
+relabel	H		Gum mucilage and paste	office_gum	applied	M-10
+merge			vulcanite,ebonite	vulcanite	applied	M-11
+merge			wood_naphtha,wood_spirit	wood_naphtha	applied	M-12
+merge			goldbeaters_skin,gold_beaters_skin_and_vellum	goldbeaters_skin	applied	M-13
+merge			pianos,pianofortes	pianos	applied	M-14
+merge			wallpaper,paper_hangings	wallpaper	applied	M-15
+merge			electroplated_ware,electroplated_goods	electroplated_ware	applied	M-16
+merge			sports_goods,sports_requisites	sports_goods	applied	M-17
+merge			sheep_guts,sheep_intestines	sheep_guts	applied	M-18
+merge			wool_grease,yorkshire_grease	wool_grease	applied	M-19
+merge			laundry_blue,washing_blue	laundry_blue	applied	M-20
+merge			gramophones_and_records,talking_machines_and_records	gramophones_and_records	applied	M-21
+merge			motor_cars_and_commercial_vehicles,motor_vehicles_and_chassis	motor_cars_and_commercial_vehicles	applied	M-22
+merge			telegraph_and_electric_cables,telegraph_telephone_and_power_cables	telegraph_and_electric_cables	applied	M-23
+merge			electric_batteries_and_accumulators,primary_and_secondary_batteries	electric_batteries_and_accumulators	applied	M-24
+merge			gas_and_oil_engines,internal_combustion_engines	gas_and_oil_engines	applied	M-25
+merge			fountain_pens,reservoir_pens_and_stylographs	fountain_pens	applied	M-26
+merge			ginger_beer_and_herb_beers,ginger_beer_and_other_brewed_non_alcohol	ginger_beer_and_herb_beers	applied	M-27
+merge			wrought_hollowware,wrought_hollow_ware_tanks_and_cisterns	wrought_hollowware	applied	M-28
+merge			saddlers_ironmongery,saddlery_hardware	saddlers_ironmongery	applied	M-29
+merge			bridges_roofs_and_structural_ironwork,iron_and_steel_structural_work	bridges_roofs_and_structural_ironwork	applied	M-30
+merge			coal_ashes_and_cinders,breeze_and_ashes	coal_ashes_and_cinders	applied	M-31
+merge			dressed_lace_and_net,bleached_dyed_and_dressed_lace_and_curta	dressed_lace_and_net	applied	M-33
+merge			canvas_goods,tents_tarpaulins_and_sails	canvas_goods	applied	M-34
+merge			rubber_proofed_cloth_and_garments,waterproof_piece_goods_and_garments	rubber_proofed_cloth_and_garments	applied	M-35
+merge			silk_handkerchiefs_ties_and_trimmings,silk_neckties_handkerchiefs_scarves_and	silk_handkerchiefs_ties_and_trimmings	applied	M-36
+merge			fur_garments,made_up_fur_goods	fur_garments	applied	M-37
+merge			raw_furs,fur_skins_undressed	raw_furs	applied	M-38
+merge			fine_gold,refined_gold	fine_gold	applied	M-39
+merge			osmiridium,iridium	osmiridium	applied	M-41
+merge			tinctures_and_galenical_preparations,drugs_and_galenical_preparations	tinctures_and_galenical_preparations	applied	M-44
+merge			photographs,photographic_prints_and_enlargements	photographs	applied	M-46
+merge			metal_bedsteads,metallic_bedsteads_and_wire_mattresses	metal_bedsteads	applied	M-48
+merge			dynamos_motors_and_electrical_apparatus,electrical_machinery	dynamos_motors_and_electrical_apparatus	applied	M-49
+merge			musical_instruments,wind_stringed_and_percussion_instruments	musical_instruments	applied	M-50
+merge			granite_and_whinstone,granite_and_other_roadstone	granite_and_whinstone	applied	M-51
+merge			road_metal_and_ballast,granite_chippings_and_aggregate	road_metal_and_ballast	applied	M-51
+merge			tap_cinder,forge_and_finery_cinders	tap_cinder	applied	M-52
+merge			zinc_dross_and_ashes,hard_zinc	zinc_dross_and_ashes	applied	M-53
+merge			argentiferous_lead,imported_lead_bullion	argentiferous_lead	applied	M-54
+merge			envelopes_and_manufactured_stationery,envelopes_and_account_books	envelopes_and_manufactured_stationery	applied	M-61
+merge			tinplate_and_japanned_goods,tinware_and_canisters	tinplate_and_japanned_goods	applied	M-62
+merge			pins_and_metal_smallwares,pins_and_hooks_and_eyes	pins_and_metal_smallwares	applied	M-63
+merge			wire_netting_cloth_and_goods,wire_netting_mattresses_nails_and_smallw	wire_netting_cloth_and_goods	applied	M-64
+merge			smiths_general_and_jobbing_work,horseshoes_and_smiths_work,smiths_ironwork	smiths_general_and_jobbing_work	applied	M-65
+merge			meat,meat_and_poultry,pork_and_beef	meat	applied	M-66
+merge			benzine,petroleum_spirit	benzine	applied	M-67
+merge			mens_and_boys_clothing,tailored_clothing	mens_and_boys_clothing	applied	M-68a
+merge			womens_and_girls_clothing,dresses_and_mantles	womens_and_girls_clothing	applied	M-68b
+merge			mouldings,picture_frames	mouldings	applied	M-68c
+merge			typing_and_copying_accessories,typewriter_ribbons_and_carbon_paper	typing_and_copying_accessories	applied	M-68d
+merge			dies_metal_stamps_and_relief_stamped_wor,dies_and_seals	dies_metal_stamps_and_relief_stamped_wor	applied	M-68e
+merge			mattresses_bedding_and_blinds,upholstered_furniture_and_bedding	mattresses_bedding_and_blinds	applied	M-68f
+merge			finished_brass_goods,brass_goods_and_cabinet_brassfoundry	finished_brass_goods	applied	M-68g
+merge			rubber_tyres,pneumatic_tyres	rubber_tyres	applied	M-68h
+merge			sewage_sludge,sewage_manure	sewage_sludge	applied	M-68i
+merge			coated_and_art_paper,printed_and_coated_papers	coated_and_art_paper	applied	M-68j
+merge			cement,portland_cement	cement	applied	M-71
+merge			coal_gas,coal_gas_2	coal_gas	applied	M-73
+merge			albumen,albumen_2	albumen	applied	M-74
+merge			zinc_ore,calamine	zinc_ore	applied	M-75
+merge			spiegeleisen,ferro_manganese	spiegeleisen	applied	M-76
+merge			lubricating_oils,lubricants_and_greases	lubricating_oils	applied	M-77
+merge			glucose,invert_sugar	glucose	applied	M-78
+merge			copper_regulus,copper_precipitate	copper_regulus	applied	M-79
+merge			burnt_ore,purple_ore	burnt_ore	applied	M-80
+merge			dung_substitute,arseniate_and_silicate_of_soda	dung_substitute	applied	M-81
+merge			cordage,twine_and_binder_twine	cordage	applied	M-83
+merge			orpiment,arsenic_sulphide	orpiment	applied	M-84
+merge			mineral_pigment_iron_oxides_ochres_c*,ochres_and_earth_colours	mineral_pigment_iron_oxides_ochres_c	applied	M-85
+merge			bone_tar,bone_oil	bone_tar	applied	M-88
+merge			wheat_offals,bran	wheat_offals	applied	M-90
+merge			casks,dry_casks_and_tubs	casks	applied	M-94a
+merge			china_clay,china_clay_and_fillers	china_clay	applied	M-94c
+merge			seed_oils,refined_seed_oils	seed_oils	applied	M-94e
+merge			liquorice,liquorice_and_sweetening	liquorice	applied	M-94f
+family			aluminium	metals_ores	applied	M-123
+family			blast_furnace_gas	coal_carbonisation	applied	M-124
+family			carburetted_water_gas	coal_carbonisation	applied	M-125
+family			water_gas	coal_carbonisation	applied	M-125
+family			bone_ash	other	applied	M-126
+family			buttons	other	applied	M-126
+family			canes	other	applied	M-126
+family			water	other	applied	M-126
+family			railways_docks_and_waterworks	other	applied	M-126
+family			vegetable_ivory	other	applied	M-126
+family			disinfectants_and_sheep_dips	other	applied	M-126
+family			sheep_dips_and_cattle_washes	other	applied	M-126
+family			core_binders	other	applied	M-126
+family			insulating_materials	other	applied	M-126
+family			fire_resisting_filling	other	applied	M-126
+family			fish_sounds	other	applied	M-126
+family			osiers	timber_wood	applied	M-127
+family			furniture	timber_wood	applied	M-127
+family			alder_birch_and_sycamore	timber_wood	applied	M-127
+family			match_splints	timber_wood	applied	M-127
+family			veneers	timber_wood	applied	M-127
+family			mouldings	timber_wood	applied	M-127
+family			creosoted_sleepers	timber_wood	applied	M-127
+family			telegraph_poles	timber_wood	applied	M-127
+family			packing_cases_and_boxes	timber_wood	applied	M-127
+family			road_metal_and_ballast	minerals_clays	applied	M-127
+family			sheet_and_plate_glass	minerals_clays	applied	M-127
+family			limestone_powder	minerals_clays	applied	M-127
+family			glazes	minerals_clays	applied	M-127
+family			ceramic_colours_and_gold	minerals_clays	applied	M-127
+family			fireclay	minerals_clays	applied	M-127
+family			french_chalk	minerals_clays	applied	M-127
+family			tincal	minerals_clays	applied	M-127
+family			terracotta_and_faience	minerals_clays	applied	M-127
+family			sanitary_ware	minerals_clays	applied	M-127
+family			enamel_frit	minerals_clays	applied	M-127
+family			grindstones	minerals_clays	applied	M-127
+family			meerschaum	minerals_clays	applied	M-127
+family			putty	minerals_clays	applied	M-127
+family			proofed_canvas_and_calendered_rubber_she	textiles	applied	M-127
+family			fishing_nets	textiles	applied	M-127
+family			rubber_proofed_cloth_and_garments	textiles	applied	M-127
+family			waterproofed_canvas_and_tarpaulin	textiles	applied	M-127
+family			canvas_goods	textiles	applied	M-127
+family			cleaned_and_dyed_garments	textiles	applied	M-127
+family			cellulose_in_solution	textiles	applied	M-127
+family			plate_and_lithographic_prints	paper_print	applied	M-127
+family			waterproofed_and_waxed_paper	paper_print	applied	M-127
+family			gelatino_chloride_and_gelatino_bromide_p	paper_print	applied	M-127
+family			coloured_paper	paper_print	applied	M-127
+family			ruled_paper	paper_print	applied	M-127
+family			goldbeaters_skin	hides_skins	applied	M-127
+family			machinery_belting	hides_skins	applied	M-127
+family			musical_instruments	machinery_apparatus	applied	M-127
+family			needles_and_fish_hooks	metals_ores	applied	M-128
+family			ironstone	metals_ores	applied	M-128
+family			osmiridium	metals_ores	applied	M-128
+family			tinplate_and_japanned_goods	metals_ores	applied	M-128
+family			bolts_nuts_screws_and_rivets	metals_ores	applied	M-128
+family			nails_tacks_and_spikes	metals_ores	applied	M-128
+family			chains_and_chain_cables	metals_ores	applied	M-128
+family			anchors_and_grapnels	metals_ores	applied	M-128
+family			chains_and_anchors	metals_ores	applied	M-128
+family			cutlery	metals_ores	applied	M-128
+family			files_and_rasps	metals_ores	applied	M-128
+family			edge_tools_files_and_saws	metals_ores	applied	M-128
+family			locks_and_keys	metals_ores	applied	M-128
+family			wrought_hollowware	metals_ores	applied	M-128
+family			tinplate_bar	metals_ores	applied	M-128
+family			tap_cinder	metals_ores	applied	M-128
+family			arsenical_pyrites_and_mispickel	metals_ores	applied	M-128
+family			tantalum	metals_ores	applied	M-128
+family			coach_springs	metals_ores	applied	M-128
+family			coil_springs	metals_ores	applied	M-128
+family			wheels_and_axles	metals_ores	applied	M-128
+family			dry_colours_and_pigments	dyestuffs_pigments	applied	M-128
+family			para_phenylenediamine	dyestuffs_pigments	applied	M-128
+family			chrome_yellow	dyestuffs_pigments	applied	M-128
+family			alkalis_for_treating_cocoa	alkali_acid	applied	M-129
+family			zinc_chloride	alkali_acid	applied	M-129
+family			tin_and_iron_weighting_salts	alkali_acid	applied	M-129
+family			malt_culms	foods	applied	M-129
+family			citron_lemon_and_orange_peel	foods	applied	M-129
+family			arrowroot	foods	applied	M-129
+family			oatmeal	foods	applied	M-129
+family			beef_suet	foods	applied	M-129
+family			haddock	foods	applied	M-129
+family			pickles	foods	applied	M-129
+family			sausages	foods	applied	M-129
+family			ground_spices	foods	applied	M-129
+family			tamarinds	foods	applied	M-129
+family			locust_beans	foods	applied	M-129
+family			rennet	foods	applied	M-129
+family			table_jellies	foods	applied	M-129
+family			custard_and_blancmange_powders	foods	applied	M-129
+family			infant_and_invalid_foods	foods	applied	M-129
+family			grape_juice	foods	applied	M-129
+family			hop_substitutes	foods	applied	M-129
+family			gin_and_compounded_spirits	foods	applied	M-129
+family			saccharin	foods	applied	M-129
+family			crude_shale_oil	coal_carbonisation	applied	M-130
+family			wool_grease	fats_oils	applied	M-132
+family			wool_and_textile_oils	fats_oils	applied	M-132
+family			turkey_red_oil	fats_oils	applied	M-132
+family			aluminium_soaps	fats_oils	applied	M-132
+family			pig_fat	fats_oils	applied	M-132
+family			fish_livers_and_refuse	fats_oils	applied	M-132
+family			copra	fats_oils	applied	M-132
+family			cycle_and_motor_repairs	service	applied	M-121
+family			watch_and_clock_repairs	service	applied	M-121
+family			ship_repairs	service	applied	M-121
+family			laundered_linen	service	applied	M-121
+family			buildings	service	applied	M-121
+family			telegraph_and_telephone_lines	service	applied	M-121
+mint			Organ wood and metal (kind not stated)	organ_wood_and_metal	minted	R2-20
+relabel	H		Organ pipe metal and wood	organ_wood_and_metal	applied	R2-20
+mint			Straw (kind not stated)	straw	minted	R2-20
+relabel	H		Straw (for paper pulp)	straw	applied	R2-20
+slices	floorcloth_linoleum	in	+Jute cloth (hessian, bagging)	jute_cloth	applied	A001
+add	floorcloth_linoleum	in	+Sailcloth and canvas	sailcloth_and_canvas	added	A002
+drop	floorcloth_linoleum	in	gum_copal	gum_copal	dropped	A003
+add	floorcloth_linoleum	in	+Kauri gum	kauri_gum	added	A003
+add	floorcloth_linoleum	out	+Leather cloth (American cloth)	leather_cloth	added	A007
+note	floorcloth_linoleum	in	+Cork waste	cork_waste	applied	A010
+slices	aerated_water_making	in	+Carbonic acid gas	carbonic_acid_gas	applied	A192
+add	aerated_water_making	in	+Saccharin	saccharin	added	A194
+add	aerated_water_making	in	+Glass bottles	glass_bottles	added	A196
+mint			Flavouring essences	flavouring_essences	minted	A196
+add	aerated_water_making	in	+Flavouring essences	flavouring_essences	added	A196
+mint			Grape juice (imported must)	grape_juice	reused_by_slug	A197
+add	british_wine_making	in	+Grape juice (imported must)	grape_juice	added	A197
+add	british_wine_making	in	+Ginger	ginger	added	A198
+add	fruit_juice_cordial_making	in	+Fruit (home-grown)	fruit	added	A200
+drop	vinegar_making	in	wood_for_distilling	wood_for_distilling	dropped	A201
+mint			Acetic acid	acetic_acid	reused_by_slug	A201
+add	vinegar_making	in	+Acetic acid	acetic_acid	added	A201
+drop	vinegar_making	in	+Wine and sour wine	wine_and_sour_wine	dropped	A202
+add	vinegar_making	in	raw_sugar	raw_sugar	added	A203
+add	vinegar_making	in	glucose	glucose	added	A203
+drop	bacon_curing	in	+Imported bacon and hams (green)	bacon_and_hams	dropped	A205
+mint			Green bacon sides (imported)	green_bacon_sides	minted	A205
+add	bacon_curing	in	+Green bacon sides (imported)	green_bacon_sides	added	A205
+mint			Pig fat	pig_fat	reused_by_slug	A206
+add	bacon_curing	by	+Pig fat	pig_fat	added	A206
+mint			Wine	wine	minted	A208
+add	bottling	in	+Wine	wine	added	A208
+add	biscuit_cake_making	in	+Margarine	margarine	added	A209
+slices	brewing	in	raw_sugar	raw_sugar	applied	A212
+mint			Gypsum	gypsum	reused_by_slug	A213
+add	brewing	aux	+Gypsum	gypsum	added	A213
+mint			Calcium bisulphite	calcium_bisulphite	reused_by_slug	A214
+add	brewing	aux	+Calcium bisulphite	calcium_bisulphite	added	A214
+drop	cheese_making	by	sour_milk_whey	sour_milk_whey	dropped	A219
+mint			Whey	whey	minted	A219
+add	cheese_making	by	+Whey	whey	added	A219
+add	margarine_making	in	+Lard	lard	added	A221
+slices	cocoa_chocolate_making	in	starch	starch	applied	A224
+mint			Citron, lemon and orange peel	citron_lemon_and_orange_peel	reused_by_slug	A227
+add	jam_fruit_preserving	in	+Citron, lemon and orange peel	citron_lemon_and_orange_peel	added	A227
+mint			Candied peel and crystallized fruit	candied_peel_and_crystallized_fruit	minted	A227
+add	jam_fruit_preserving	out	+Candied peel and crystallized fruit	candied_peel_and_crystallized_fruit	added	A227
+mint			Fruit pulp (imported)	fruit_pulp	minted	A228
+add	jam_fruit_preserving	in	+Fruit pulp (imported)	fruit_pulp	added	A228
+mint			Liquorice juice	liquorice_juice	minted	A230
+add	sugar_confectionery_making	in	+Liquorice juice	liquorice_juice	added	A230
+add	sugar_confectionery_making	in	size_gelatine	size_gelatine	added	A230
+mint			Condensed milk	condensed_milk	minted	A230
+add	sugar_confectionery_making	in	+Condensed milk	condensed_milk	added	A230
+add	sugar_confectionery_making	in	+Butter	butter	added	A230
+add	sugar_confectionery_making	in	+Almonds	almonds	added	A230
+add	sugar_confectionery_making	in	+Cocoa butter	cocoa_butter	added	A231
+add	sugar_confectionery_making	aux	starch	starch	added	A231
+mint			Pilchards	pilchards	minted	A234
+add	herring_pickle_curing	in	+Pilchards	pilchards	added	A234
+mint			Cured pilchards	cured_pilchards	minted	A234
+add	herring_pickle_curing	out	+Cured pilchards	cured_pilchards	added	A234
+add	farinaceous_preparations	in	+Oats	oats	added	A237
+add	farinaceous_preparations	in	+Barley	barley	added	A237
+add	farinaceous_preparations	in	flour	flour	added	A237
+drop	farinaceous_preparations	in	maize	maize	dropped	A238
+slices	starch_making	in	maize	maize	applied	A239
+mint			Corn flour	corn_flour	minted	A240
+add	starch_making	out	+Corn flour	corn_flour	added	A240
+slices	baking_powder_health_saline_making	in	+Bicarbonate of soda	bicarbonate_of_soda	applied	A242
+slices	baking_powder_health_saline_making	in	tartaric_acid	tartaric_acid	applied	A242
+slices	baking_powder_health_saline_making	in	starch	starch	applied	A242
+slices	baking_powder_health_saline_making	out	+Baking powder and health salines	baking_powder_and_health_salines	applied	A242
+slices	meat_fish_preserving	in	tinplate	tinplate	applied	A245
+drop	pickle_making	in	spices_cassia_lignea	spices_cassia_lignea	dropped	A247
+add	pickle_making	in	+Pepper	pepper	added	A247
+add	pickle_making	in	+Mustard seed	mustard_seed	added	A247
+mint			Chillies	chillies	minted	A247
+add	pickle_making	in	+Chillies	chillies	added	A247
+add	pickle_making	in	+Ginger	ginger	added	A247
+mint			Pimento	pimento	minted	A247
+add	pickle_making	in	+Pimento	pimento	added	A247
+add	pickle_making	in	+Turmeric	turmeric	added	A247
+mint			Horses	horses	minted	A251
+add	slaughtering	in	+Horses	horses	added	A251
+mint			Horse hides	horse_hides	minted	A251
+add	slaughtering	out	+Horse hides	horse_hides	added	A251
+add	slaughtering	by	+Horse hair	horse_hair	added	A251
+mint			Horse flesh and grease	horse_flesh_and_grease	minted	A251
+add	slaughtering	by	+Horse flesh and grease	horse_flesh_and_grease	added	A251
+add	slaughtering	by	calf_skins	calf_skins	added	A252
+mint			Rectified spirit	rectified_spirit	minted	A253
+add	rectifying_compounding	out	+Rectified spirit	rectified_spirit	added	A253
+add	pot_still_distilling	in	grain_unmalted	grain_unmalted	added	A259
+drop	pot_still_distilling	aux	peat	peat	dropped	A260
+add	malting	aux	peat	peat	added	A260
+add	glucose_making	in	rice	rice	added	A261
+mint			Caramel	caramel	minted	A262
+add	invert_sugar_making	out	+Caramel	caramel	added	A262
+note	tobacco_cutting_snuff	aux	+Liquorice and sweetening	liquorice	applied	A266
+add	bleaching	in	cotton_yarn	cotton_yarn	added	A270
+add	bleaching	in	linen_yarn	linen_yarn	added	A270
+slices	bleaching	in	+Resin soap	resin_soap	applied	A271
+drop	bleaching	in	sour_milk_whey	sour_milk_whey	dropped	A272
+add	bleaching	aux	+Muriatic acid	muriatic_acid	added	A273
+add	bleaching	aux	brimstone	brimstone	added	A274
+add	bleaching	aux	coal_gas	coal_gas	added	A275
+drop	bleaching	out	finished_piece_goods	finished_piece_goods	dropped	A301
+mint			Bleached piece goods	bleached_piece_goods	minted	A301
+add	bleaching	out	+Bleached piece goods	bleached_piece_goods	added	A301
+drop	calico_textile_printing	in	cotton_piece_goods	cotton_piece_goods	dropped	A279
+add	calico_textile_printing	in	+Bleached piece goods	bleached_piece_goods	added	A279
+add	calico_textile_printing	in	+Worsted stuffs	worsted_stuffs	added	A279
+drop	calico_textile_printing	out	finished_piece_goods	finished_piece_goods	dropped	A301
+mint			Printed piece goods	printed_piece_goods	minted	A301
+add	calico_textile_printing	out	+Printed piece goods	printed_piece_goods	added	A301
+add	calico_textile_printing	in	+Aniline	aniline	added	A280
+add	calico_textile_printing	in	+Chlorate of potash	chlorate_of_potash	added	A280
+add	calico_textile_printing	in	bichromate_of_potash	bichromate_of_potash	added	A281
+mint			Prussiate of potash	prussiate_of_potash	reused_by_slug	A281
+add	calico_textile_printing	in	+Prussiate of potash	prussiate_of_potash	added	A281
+add	calico_textile_printing	in	tin_salts	tin_salts	added	A281
+add	calico_textile_printing	in	+Sugar of lead	sugar_of_lead	added	A281
+add	calico_textile_printing	in	tartaric_acid	tartaric_acid	added	A282
+add	calico_textile_printing	in	citric_acid	citric_acid	added	A282
+add	calico_textile_printing	in	+Oxalic acid	oxalic_acid	added	A282
+mint			Lime juice	lime_juice	reused_by_slug	A282
+add	calico_textile_printing	in	+Lime juice	lime_juice	added	A282
+add	calico_textile_printing	in	bleaching_powder	bleaching_powder	added	A282
+add	calico_textile_printing	in	dye_woods_logwood	dye_woods_logwood	added	A283
+add	calico_textile_printing	in	cutch	cutch	added	A283
+add	calico_textile_printing	in	bark_quercitron	bark_quercitron	added	A283
+mint			Persian berries	persian_berries	minted	A283
+add	calico_textile_printing	in	+Persian berries	persian_berries	added	A283
+add	calico_textile_printing	in	cochineal	cochineal	added	A283
+add	calico_textile_printing	in	shumach	shumach	added	A283
+add	calico_textile_printing	in	+Galls	galls	added	A283
+add	calico_textile_printing	aux	soap	soap	added	A284
+add	calico_textile_printing	aux	lime	lime	added	A284
+add	calico_textile_printing	aux	copperas	copperas	added	A284
+add	calico_textile_printing	aux	caustic_soda	caustic_soda	added	A284
+add	calico_textile_printing	in	alum	alum	added	A285
+add	calico_textile_printing	in	+Acetic acid	acetic_acid	added	A285
+add	calico_textile_printing	in	+Blue vitriol	blue_vitriol	added	A285
+add	calico_textile_printing	in	+Verdigris	verdigris	added	A285
+add	calico_textile_printing	in	+Sal ammoniac	sal_ammoniac	added	A285
+add	calico_textile_printing	in	olive_oil	olive_oil	added	A285
+mint			Spent madder	spent_madder	reused_by_slug	A287
+add	calico_textile_printing	by	+Spent madder	spent_madder	added	A287
+slices	calico_textile_printing	in	+Albumen (blood and egg)	albumen	applied	A288
+drop	calico_textile_printing	in	+Arseniate and silicate of soda (dung substitute)	dung_substitute	dropped	A289
+add	calico_textile_printing	in	+Dung substitutes (silicate, arseniate or phosphate of soda)	dung_substitute	added	A289
+mint			Tannic acid	tannic_acid	minted	A290
+add	calico_textile_printing	in	+Tannic acid	tannic_acid	added	A290
+mint			Tartar emetic	tartar_emetic	minted	A290
+add	calico_textile_printing	in	+Tartar emetic	tartar_emetic	added	A290
+mint			Acetate of chrome	acetate_of_chrome	minted	A290
+add	calico_textile_printing	in	+Acetate of chrome	acetate_of_chrome	added	A290
+add	dyeing	in	+Worsted stuffs	worsted_stuffs	added	A291
+add	dyeing	in	worsted_yarn	worsted_yarn	added	A291
+add	dyeing	in	+Woollen yarn	woollen_yarn	added	A291
+add	dyeing	in	wool	wool	added	A291
+add	dyeing	in	thrown_silk	thrown_silk	added	A291
+add	dyeing	in	linen_yarn	linen_yarn	added	A291
+add	dyeing	in	hosiery_and_knitted_goods	hosiery_and_knitted_goods	added	A291
+add	dyeing	aux	sulphuric_acid	sulphuric_acid	added	A292
+mint			Glauber's salt	glaubers_salt	minted	A292
+add	dyeing	aux	+Glauber's salt	glaubers_salt	added	A292
+add	dyeing	aux	salt	salt	added	A292
+add	dyeing	aux	soda_ash	soda_ash	added	A292
+add	dyeing	in	+Aniline	aniline	added	A293
+mint			Sulphide of soda	sulphide_of_soda	minted	A293
+add	dyeing	in	+Sulphide of soda	sulphide_of_soda	added	A293
+add	dyeing	in	+Galls	galls	added	A294
+mint			Archil	archil	reused_by_slug	A294
+add	dyeing	in	+Archil	archil	added	A294
+add	dyeing	in	+Cudbear	cudbear	added	A294
+mint			Camwood	camwood	reused_by_slug	A294
+add	dyeing	in	+Camwood	camwood	added	A294
+mint			Brazil wood	brazil_wood	minted	A294
+add	dyeing	in	+Brazil wood	brazil_wood	added	A294
+add	dyeing	in	+Turmeric	turmeric	added	A294
+add	dyeing	in	+Lac dye	lac_dye	added	A294
+add	dyeing	in	+Woad	woad	added	A294
+add	dyeing	aux	lime	lime	added	A295
+add	dyeing	aux	+Blue vitriol	blue_vitriol	added	A295
+add	dyeing	aux	soap	soap	added	A295
+add	dyeing	aux	+Argol	argol	added	A295
+add	dyeing	aux	+Nitrate of lead	nitrate_of_lead	added	A295
+add	dyeing	aux	+Sugar of lead	sugar_of_lead	added	A295
+drop	dyeing	in	+Olive oil and sheep dung (Turkey red)	olive_oil_and_sheep_dung	dropped	A297
+add	dyeing	in	olive_oil	olive_oil	added	A297
+add	dyeing	in	+Sheep dung	sheep_dung	added	A297
+add	dyeing	in	+Blood	blood	added	A297
+add	dyeing	in	+Tin and iron weighting salts	tin_and_iron_weighting_salts	added	A336
+drop	dyeing	out	finished_piece_goods	finished_piece_goods	dropped	A301
+mint			Dyed piece goods and yarn	dyed_piece_goods_and_yarn	minted	A301
+add	dyeing	out	+Dyed piece goods and yarn	dyed_piece_goods_and_yarn	added	A301
+drop	textile_finishing	in	finished_piece_goods	finished_piece_goods	dropped	A301
+add	textile_finishing	in	+Bleached piece goods	bleached_piece_goods	added	A301
+add	textile_finishing	in	+Printed piece goods	printed_piece_goods	added	A301
+add	textile_finishing	in	+Dyed piece goods and yarn	dyed_piece_goods_and_yarn	added	A301
+add	textile_finishing	in	woollen_cloth	woollen_cloth	added	A299
+add	textile_finishing	in	+Worsted stuffs	worsted_stuffs	added	A299
+drop	feather_dressing	in	+Feathers and down	feathers_and_down	dropped	A302
+mint			Raw feathers	raw_feathers	minted	A302
+add	feather_dressing	in	+Raw feathers	raw_feathers	added	A302
+drop	feather_dressing	out	+Dressed bed feathers	purified_bed_feathers_and_down	dropped	A302
+add	feather_dressing	out	+Purified bed feathers and down	purified_bed_feathers_and_down	added	A302
+add	hair_seating_weaving	in	linen_yarn	linen_yarn	added	A303
+pnote	cotton_ginning				applied	A306
+pnote	silk_reeling				applied	A307
+drop	cotton_spinning	aux	+Machinery (textile, machine tools, other)	machinery	dropped	A308
+mint			Sewing thread (cotton)	sewing_thread	reused_by_slug	A309
+add	cotton_spinning	out	+Sewing thread (cotton)	sewing_thread	added	A309
+add	cotton_spinning	in	cotton_waste	cotton_waste	added	A310
+drop	elastic_web_weaving	in	caoutchouc	caoutchouc	dropped	A314
+mint			Rubber thread	rubber_thread	minted	A314
+add	elastic_web_weaving	in	+Rubber thread	rubber_thread	added	A314
+add	rubber_goods	out	+Rubber thread	rubber_thread	added	A314
+mint			Flax tow	flax_tow	reused_by_slug	A317
+add	flax_retting_scutching	by	+Flax tow	flax_tow	added	A317
+add	flax_spinning	out	+Linen thread	linen_thread	added	A319
+drop	net_making	in	hemp	hemp	dropped	A321
+add	net_making	in	cordage	cordage	added	A321
+add	rope_twine	in	cotton_yarn	cotton_yarn	added	A326
+drop	rope_twine	out	+Twine and binder twine	cordage	dropped	A329
+mint			Binder twine	binder_twine	minted	A329
+add	rope_twine	out	+Binder twine	binder_twine	added	A329
+drop	artificial_silk_making	in	cotton_waste	cotton_waste	dropped	A330
+add	artificial_silk_making	aux	+Sulphate of ammonia	sulphate_of_ammonia	added	A331
+mint			Silk noils	silk_noils	reused_by_slug	A335
+add	silk_waste_spinning	by	+Silk noils	silk_noils	added	A335
+drop	silk_weaving	in	+Tin and iron weighting salts	tin_and_iron_weighting_salts	dropped	A336
+drop	carpet_rug_weaving	in	+Carpet wool (coarse, East Indian, Persian)	carpet_wool	dropped	A339
+add	carpet_rug_weaving	in	+Woollen yarn	woollen_yarn	added	A339
+add	carpet_rug_weaving	in	cotton_yarn	cotton_yarn	added	A340
+mint			Shoddy waste for manure	shoddy_waste_for_manure	reused_by_slug	A342
+add	shoddy_flock	by	+Shoddy waste for manure	shoddy_waste_for_manure	added	A342
+add	wool_combing	aux	+Wood charcoal	wood_charcoal	added	A344
+drop	wool_scouring	by	+Suint potash	suint_potash	dropped	A345
+add	wool_scouring	aux	sulphuric_acid	sulphuric_acid	added	A347
+pnote	canvas_goods_making				applied	A354
+add	canvas_waterproofing	in	+Paraffin wax	paraffin_wax	added	A356
+add	canvas_waterproofing	in	+Aluminium soaps	aluminium_soaps	added	A356
+add	sack_making	in	hemp	hemp	added	A358
+add	sack_making	in	+Flax tow	flax_tow	added	A358
+add	rubber_goods	in	chalk	chalk	added	A360
+add	rubber_goods	in	+Litharge	litharge	added	A360
+add	rubber_goods	in	lamp_black	lamp_black	added	A360
+mint			Cotton duck and canvas	cotton_duck_and_canvas	minted	A362
+add	rubber_goods	in	+Cotton duck and canvas	cotton_duck_and_canvas	added	A362
+add	rubber_proofing	aux	+Carbon bisulphide	carbon_bisulphide	added	A365
+add	rubber_proofing	aux	+Sulphur chloride	sulphur_chloride	added	A365
+add	rubber_proofing	in	woollen_cloth	woollen_cloth	added	A366
+add	rubber_proofing	in	+Silk goods	silk_goods	added	A366
+add	rubber_reclaiming	in	+Rape oil	rape_oil	added	A367
+add	rubber_reclaiming	in	+Sulphur chloride	sulphur_chloride	added	A367
+mint			Rubber substitute	rubber_substitute	minted	A367
+add	rubber_reclaiming	out	+Rubber substitute	rubber_substitute	added	A367
+add	tyre_making	in	+Iron and steel wire	wire_rods	added	A369
+drop	tyre_making	out	+Pneumatic tyres	rubber_tyres	dropped	A370
+add	tyre_making	out	+Rubber tyres	rubber_tyres	added	A370
+drop	chrome_tanning	in	kid_skins	kid_skins	dropped	A372
+mint			Goat skins	goat_skins	minted	A372
+add	chrome_tanning	in	+Goat skins	goat_skins	added	A372
+add	chrome_tanning	in	calf_skins	calf_skins	added	A373
+add	chrome_tanning	aux	+Borax	borax	added	A374
+drop	currying	by	+Degras (sod oil)	degras	dropped	A378
+add	currying	in	+Degras (sod oil)	degras	added	A379
+drop	currying	in	+Dubbin (cod oil and tallow)	dubbin	dropped	A380
+add	currying	aux	copperas	copperas	added	A381
+add	leather_japanning	in	+Oil of turpentine	turpentine_oil	added	A384
+add	leather_japanning	in	+Varnish	varnish	added	A384
+mint			Pelts	pelts	reused_by_slug	A387
+add	parchment_making	in	+Pelts	pelts	added	A387
+add	parchment_making	by	glue_pieces	glue_pieces	added	A388
+slices	tanning	in	+Gambier	gambier	applied	A390
+add	tanning	in	+Hemlock bark extract	hemlock_bark_extract	added	A391
+add	tanning	in	+Divi divi	divi_divi	added	A392
+mint			Sodium sulphide	sodium_sulphide	reused_by_slug	A394
+add	tanning	aux	+Sodium sulphide	sodium_sulphide	added	A394
+add	tanning	aux	sulphuric_acid	sulphuric_acid	added	A395
+add	tanning	aux	wheat_offals	wheat_offals	added	A396
+slices	tanning	aux	pigeon_dung	pigeon_dung	applied	A399
+add	tawing_light_leather	in	+Goat skins	goat_skins	added	A401
+add	tawing_light_leather	in	+Fish oil	fish_oil	added	A402
+mint			Whale oil	whale_oil	reused_by_slug	A402
+add	tawing_light_leather	in	+Whale oil	whale_oil	added	A402
+mint			Chamois leather	chamois_leather	minted	A402
+add	tawing_light_leather	out	+Chamois leather	chamois_leather	added	A402
+add	tawing_light_leather	by	+Degras (sod oil)	degras	added	A402
+add	tawing_light_leather	aux	pigeon_dung	pigeon_dung	added	A403
+mint			Dog dung	dog_dung	minted	A403
+add	tawing_light_leather	aux	+Dog dung	dog_dung	added	A403
+add	tawing_light_leather	aux	wheat_offals	wheat_offals	added	A403
+drop	tawing_light_leather	in	sheepskins	sheepskins	dropped	A406
+add	tawing_light_leather	in	+Pelts	pelts	added	A406
+add	saddlery_harness	in	+Flock	flock	added	A408
+add	saddlery_harness	in	+Curled hair	curled_hair	added	A408
+add	saddlery_harness	in	+Wheat straw	wheat_straw	added	A408
+mint			Serge and collar check	serge_and_collar_check	minted	A408
+add	saddlery_harness	in	+Serge and collar check	serge_and_collar_check	added	A408
+mint			Webbing	webbing	minted	A408
+add	saddlery_harness	in	+Webbing	webbing	added	A408
+drop	boot_shoe	in	+Machinery (textile, machine tools, other)	machinery	dropped	A412
+add	boot_shoe	in	+Elastic web	elastic_web	added	A413
+slices	boot_shoe	in	+Boot and shoe grindery (rivets, tacks, elastic)	boot_and_shoe_grindery	applied	A414
+slices	corset_making	in	whale_fins	whale_fins	applied	A416
+slices	corset_making	in	+Steel busks and wire	steel_busks_and_wire	applied	A417
+add	dressmaking	in	woollen_cloth	woollen_cloth	added	A418
+add	dressmaking	in	+Linings and trimmings	linings_and_trimmings	added	A418
+add	dressmaking	in	+Sewing thread (cotton)	sewing_thread	added	A418
+mint			Buttons	buttons	reused_by_slug	A418
+add	dressmaking	in	+Buttons	buttons	added	A418
+mint			Straw hats (untrimmed)	straw_hats	minted	A419
+add	millinery	in	+Straw hats (untrimmed)	straw_hats	added	A419
+add	millinery	in	+Felt hat forms, hoods and bodies	felt_hat_forms_hoods_and_bodies	added	A419
+add	shirt_underclothing_making	in	woollen_cloth	woollen_cloth	added	A420
+add	tailoring	in	+Cut velvets and corduroys	cut_velvets_and_corduroys	added	A421
+mint			Seal skins	seal_skins	minted	A423
+add	fur_dressing_dyeing	in	+Seal skins	seal_skins	added	A423
+add	fur_dressing_dyeing	aux	dye_woods_logwood	dye_woods_logwood	added	A424
+add	fur_dressing_dyeing	aux	+Galls	galls	added	A424
+add	fur_dressing_dyeing	aux	copperas	copperas	added	A424
+add	fur_dressing_dyeing	aux	+Verdigris	verdigris	added	A424
+add	fur_dressing_dyeing	aux	salt	salt	added	A424
+add	fur_dressing_dyeing	aux	wood_sawdust_and_chips	wood_sawdust_and_chips	added	A424
+drop	cap_making	in	cotton_piece_goods	cotton_piece_goods	dropped	A429
+add	cap_making	in	finished_piece_goods	finished_piece_goods	added	A429
+add	felt_hat_making	aux	sulphuric_acid	sulphuric_acid	added	A430
+add	felt_hat_making	aux	copperas	copperas	added	A431
+add	felt_hat_making	aux	+Verdigris	verdigris	added	A431
+add	felt_hat_making	out	+Felt hat forms, hoods and bodies	felt_hat_forms_hoods_and_bodies	added	A433
+add	felt_hat_making	aux	+Methylated spirit	methylated_spirit	added	A435
+slices	straw_plait_making	out	+Straw plait	straw_plait	applied	A439
+add	straw_plait_making	aux	brimstone	brimstone	added	A440
+add	garment_cleaning_dyeing	in	+Oil of turpentine	turpentine_oil	added	A444
+add	garment_cleaning_dyeing	in	+Benzol	benzol	added	A444
+drop	laundry_work	in	soda_ash	soda_ash	dropped	A446
+add	laundry_work	in	+Soda crystals	soda_crystals	added	A446
+slices	umbrella_making	in	+Alpaca and cotton umbrella cloth	alpaca_and_cotton_umbrella_cloth	applied	A450
+add	iron_steel_wire_drawing	in	spelter	spelter	added	B001
+mint			Galvanised wire	galvanised_wire	minted	B001
+add	iron_steel_wire_drawing	out	+Galvanised wire	galvanised_wire	added	B001
+add	iron_steel_wire_drawing	out	piano_wire	piano_wire	added	B002
+unslice	steel_rolling_forging	in	+Wrought iron (bars, plates, sections)	wrought_iron	applied	B003
+add	steel_rolling_forging	in	steel_ingots	steel_ingots	widened	B005
+add	iron_puddling	out	+Wrought iron rails	wrought_iron_rails	added	B022
+add	iron_puddling	out	+Hoops, bars and rods	hoops_bars_and_rods	added	B022
+mint			Black sheets	black_sheets	reused_by_slug	B022
+add	iron_puddling	out	+Black sheets	black_sheets	added	B022
+add	iron_puddling	out	+Tinplate bar	tinplate_bar	added	B022
+add	iron_puddling	out	+Wire rods	wire_rods	added	B022
+add	steel_rolling_forging	out	+Black sheets	black_sheets	added	B004
+add	steel_rolling_forging	out	+Tinplate bar	tinplate_bar	added	B004
+add	steel_rolling_forging	out	+Wire rods	wire_rods	added	B004
+add	steel_rolling_forging	out	+Armour plate	armour_plate	added	B004
+role	iron_puddling	in	coal	coal	applied	B020
+role	iron_puddling	in	+Puddling-furnace fettling (iron oxide, hematite)	puddling_furnace_fettling	applied	B020
+addslice	steel_making	in	pig_iron	pig_iron	applied	B006
+addslice	steel_making	in	spiegeleisen	spiegeleisen	applied	B006
+addslice	steel_making	in	scrap_iron	scrap_iron	applied	B006
+addslice	steel_making	out	steel_ingots	steel_ingots	applied	B006
+add	steel_making	aux	coal	coal	added	B007
+drop	steel_making	in	+Producer gas	producer_gas	dropped	B007
+add	steel_making	aux	lime	lime	added	B008
+add	steel_making	aux	+Ganister	ganister	added	B009
+role	steel_making	in	+Dolomite and basic lining	dolomite_and_basic_lining	applied	B010
+role	steel_making	in	+Silica (ganister) bricks	silica_bricks	applied	B010
+drop	steel_making	in	+Ferro-manganese	spiegeleisen	dropped	B011
+role	iron_smelting	in	coke	coke	applied	B013
+role	iron_smelting	in	coal	coal	applied	B013
+role	iron_smelting	in	limestone	limestone	applied	B013
+addslice	iron_smelting	aux	coal	coal	applied	B014
+add	iron_smelting	in	+Tap cinder	tap_cinder	added	B015
+add	iron_smelting	in	manganese_ore	manganese_ore	added	B016
+add	iron_smelting	in	burnt_ore	burnt_ore	added	B017
+drop	iron_smelting	aux	+Blast (hot air)	blast	dropped	B018
+slices	crucible_steel_making	in	+Blister steel (cementation bar)	blister_steel	applied	B023
+add	crucible_steel_making	aux	+Wood charcoal	wood_charcoal	added	B024
+add	crucible_steel_making	out	+Blister steel (cementation bar)	blister_steel	added	B025
+mint			Broken glass	broken_glass	minted	B026
+add	crucible_steel_making	aux	+Broken glass	broken_glass	added	B026
+role	crucible_steel_making	in	coke	coke	applied	B029
+role	crucible_steel_making	in	+Crucibles	crucibles	applied	B029
+role	crucible_steel_making	in	manganese_ore	manganese_ore	applied	B029
+add	iron_founding	in	steel_ingots	steel_ingots	added	B030
+mint			Steel castings	steel_castings	minted	B030
+add	iron_founding	out	+Steel castings	steel_castings	added	B030
+role	iron_founding	in	coke	coke	applied	B031
+role	iron_founding	in	sand	sand	applied	B031
+role	iron_founding	in	core	core_binders	applied	B031
+add	iron_founding	aux	limestone	limestone	added	B032
+add	black_plate_rolling	in	+Wrought iron (bars, plates, sections)	wrought_iron	added	B034
+add	black_plate_rolling	out	+Black sheets	black_sheets	added	B035
+add	tinplate_making	aux	tallow	tallow	added	B036
+unslice	tinplate_making	in	palm	palm_oil	applied	B037
+mint			Zinc chloride flux	zinc_chloride_flux	minted	B038
+add	tinplate_making	aux	+Zinc chloride flux	zinc_chloride_flux	added	B038
+role	tinplate_making	in	sulphuric_acid	sulphuric_acid	applied	B041
+role	tinplate_making	in	palm	palm_oil	applied	B041
+role	tinplate_making	in	wheat_offals	wheat_offals	applied	B041
+role	galvanising	in	sal_ammoniac	sal_ammoniac	applied	B043
+role	galvanising	in	muriatic	muriatic_acid	applied	B043
+drop	blacksmithing	in	+Steel plates and sections	steel_plates_and_sections	dropped	B048
+add	blacksmithing	in	+Hoops, bars and rods	hoops_bars_and_rods	added	B048
+role	chain_anchor_making	in	coal	coal	applied	B049
+slices	cutlery_making	in	+Blister steel (cementation bar)	blister_steel	applied	B051
+add	cutlery_making	in	bones	bones	added	B052
+add	cutlery_making	in	steel_ingots	steel_ingots	added	B053
+add	cutlery_making	in	+Celluloid	celluloid	added	B054
+add	motor_vehicle_building	in	+Steel plates and sections	steel_plates_and_sections	added	B057
+add	motor_vehicle_building	in	+Iron and steel tubes	iron_and_steel_tubes	added	B057
+slices	boiler_making	in	copper	copper	applied	B058
+add	boiler_making	in	+Copper and brass tubes	copper_and_brass_tubes	added	B059
+add	boiler_making	in	+Iron and steel tubes	iron_and_steel_tubes	widened	B059
+add	cable_making	in	asphalt_or_bitumen	asphalt_or_bitumen	added	B060
+add	cable_making	in	jute	jute	widened	B062
+add	cable_making	in	hemp	hemp	added	B062
+drop	electrical_machinery_instrument_making	in	gutta	gutta_percha	dropped	B064
+add	electrical_machinery_instrument_making	in	brass	brass	added	B065
+add	electrical_machinery_instrument_making	in	+Copper wire	copper_wire	widened	B065
+add	engine_building	in	copper	copper	added	B067
+add	engine_building	in	+Copper and brass tubes	copper_and_brass_tubes	added	B067
+add	engine_building	in	+Steel plates and sections	steel_plates_and_sections	added	B067
+add	engine_building	out	+Steam turbines	steam_turbines	added	B068
+add	machinery_making	in	+Steel plates and sections	steel_plates_and_sections	added	B070
+add	machinery_making	in	+Steel castings	steel_castings	added	B070
+add	machinery_making	in	+Hoops, bars and rods	hoops_bars_and_rods	added	B070
+unslice	ordnance_making	in	+Crucible cast steel	crucible_cast_steel	applied	B071
+add	ordnance_making	in	+Steel forgings	steel_forgings	widened	B071
+add	ordnance_making	in	nickel	nickel	added	B072
+add	ordnance_making	in	copper	copper	added	B072
+addslice	primary_secondary_battery_making	in	spelter	spelter	applied	B073
+addslice	primary_secondary_battery_making	in	sulphuric_acid	sulphuric_acid	applied	B073
+addslice	primary_secondary_battery_making	out	+Electric batteries and accumulators	electric_batteries_and_accumulators	applied	B073
+add	primary_secondary_battery_making	in	blue_vitriol	blue_vitriol	added	B074
+add	primary_secondary_battery_making	in	copper	copper	added	B074
+mint			Gas-retort carbon	gas_retort_carbon	minted	B074
+add	primary_secondary_battery_making	in	+Gas-retort carbon	gas_retort_carbon	added	B074
+add	primary_secondary_battery_making	in	litharge	litharge	added	B075
+mint			Ebonite	vulcanite	reused_by_slug	B075
+add	primary_secondary_battery_making	in	+Ebonite	vulcanite	added	B075
+add	metal_bedstead_making	in	+Iron and steel wire	wire_rods	added	B077
+mint			Cased tubes	cased_tubes	reused_by_slug	B078
+add	metal_bedstead_making	in	+Cased tubes	cased_tubes	added	B078
+add	metal_bedstead_making	in	+Hoops, bars and rods	hoops_bars_and_rods	added	B078
+addslice	pewter_making	in	pig_lead	pig_lead	applied	B079
+mint			Japan (black varnish)	japan	minted	B080
+add	soldering_tinware	in	+Japan (black varnish)	japan	added	B080
+add	soldering_tinware	in	+Black sheets	black_sheets	added	B081
+add	soldering_tinware	aux	rosin	rosin	added	B082
+add	soldering_tinware	aux	muriatic_acid	muriatic_acid	added	B082
+role	soldering_tinware	in	sal_ammoniac	sal_ammoniac	applied	B084
+drop	sanitary_water_appliances	in	pig_lead	pig_lead	dropped	B086
+add	sanitary_water_appliances	in	sheet_lead_and_lead_pipe	sheet_lead_and_lead_pipe	added	B086
+drop	sanitary_water_appliances	in	china	china_earthenware	dropped	B086
+mint			Sanitary ware	sanitary_ware	reused_by_slug	B086
+add	sanitary_water_appliances	in	+Sanitary ware	sanitary_ware	added	B086
+unslice	safe_making	in	+Steel plates and sections	steel_plates_and_sections	applied	B088
+add	safe_making	in	+Wrought iron (bars, plates, sections)	wrought_iron	added	B088
+add	safe_making	in	+Locks and keys	locks_and_keys	added	B089
+addslice	nonmetal_button_making	in	linen	linen_and_cotton_thread	applied	B092
+add	carriage_wagon_building	in	+Wrought iron (bars, plates, sections)	wrought_iron	added	B093
+add	carriage_wagon_building	in	iron_castings	iron_castings	added	B093
+note	wheel_axle_making	in	iron_castings	iron_castings	applied	B095
+add	wheel_axle_making	in	wood_and_timber_hewn_teak	wood_and_timber_hewn_teak	added	B096
+add	iron_steel_shipbuilding	in	+Oakum	oakum	added	B097
+add	iron_steel_shipbuilding	in	pitch	pitch	added	B097
+add	marine_engineering	in	+Wrought iron (bars, plates, sections)	wrought_iron	added	B100
+add	marine_engineering	in	+Copper and brass tubes	copper_and_brass_tubes	added	B101
+addslice	marine_engineering	in	+Iron and steel tubes	iron_and_steel_tubes	applied	B102
+add	ship_repairing	in	+Wrought iron (bars, plates, sections)	wrought_iron	added	B103
+mint			Yellow metal sheathing	yellow_metal_sheathing	minted	B103
+add	ship_repairing	in	+Yellow metal sheathing	yellow_metal_sheathing	added	B103
+add	wooden_shipbuilding	in	timber_sawn	timber_sawn	added	B104
+add	small_arms_making	in	+Crucible cast steel	crucible_cast_steel	widened	B105
+slices	edge_tool_file_saw_making	in	+Blister steel (cementation bar)	blister_steel	applied	B106
+add	edge_tool_file_saw_making	in	+Wrought iron (bars, plates, sections)	wrought_iron	added	B107
+drop	tube_making	in	copper	copper	dropped	B109
+drop	tube_making	in	brass	brass	dropped	B109
+drop	tube_making	out	+Copper and brass tubes	copper_and_brass_tubes	dropped	B109
+add	copper_rolling	out	+Copper and brass tubes	copper_and_brass_tubes	added	B109
+add	brass_founding	aux	coke	coke	added	B113
+add	brass_founding	out	+Sheet brass	sheet_brass	added	B114
+role	brass_founding	in	+Crucibles	crucibles	applied	B115
+role	brass_founding	in	sand	sand	applied	B115
+add	brass_founding	in	nickel	nickel	added	B116
+add	brass_founding	out	+Nickel silver (German silver)	nickel_silver	added	B116
+add	copper_smelting	by	sulphuric_acid	sulphuric_acid	added	B117
+mint			Crude copper (Chile bars, blister)	crude_copper	minted	B118
+add	copper_smelting	in	+Crude copper (Chile bars, blister)	crude_copper	added	B118
+add	copper_smelting	aux	+Wood charcoal	wood_charcoal	added	B119
+role	copper_smelting	in	coal	coal	applied	B122
+role	copper_smelting	in	flux	fluxes	applied	B122
+note	copper_smelting	in	copper_ore	copper_ore	applied	B123
+note	copper_sulphate_making	out	blue_vitriol	blue_vitriol	applied	B124
+add	copper_sulphate_making	in	old_copper_brass	old_copper_brass	added	B125
+mint			Refiners' sweepings and residues	refiners_sweepings_and_residues	minted	B127
+add	gold_refining	in	+Refiners' sweepings and residues	refiners_sweepings_and_residues	added	B127
+add	gold_refining	by	+Fine silver	fine_silver	added	B128
+role	gold_refining	in	nitric	nitric_acid	applied	B129
+role	gold_refining	in	sulphuric	sulphuric_acid	applied	B129
+add	silver_refining	aux	+Bone ash	bone_ash	added	B130
+add	silver_refining	aux	spelter	spelter	added	B131
+add	coppersmithing	in	tin	tin	added	B133
+add	coppersmithing	aux	+Borax	borax	added	B134
+add	brassware_making	aux	nitric_acid	nitric_acid	added	B136
+add	brassware_making	in	+Sheet brass	sheet_brass	added	B138
+drop	cased_tube_making	in	+Copper and brass tubes	copper_and_brass_tubes	dropped	B139
+add	cased_tube_making	in	+Sheet brass	sheet_brass	added	B139
+add	cased_tube_making	in	+Iron and steel tubes	iron_and_steel_tubes	widened	B139
+add	gas_meter_making	in	brass	brass	added	B141
+add	gas_meter_making	in	+Solder	solder	added	B141
+add	gas_meter_making	in	iron_castings	iron_castings	added	B141
+drop	antimony_smelting	in	salt_cake	salt_cake	dropped	B142
+add	antimony_smelting	aux	salt	salt	added	B143
+add	antimony_smelting	aux	pearl_and_pot_ashes	pearl_and_pot_ashes	added	B143
+add	antimony_smelting	aux	coke	coke	added	B143
+add	arsenic_refining	aux	coke	coke	added	B144
+add	lead_goods_making	in	+Arsenic	arsenic	added	B146
+add	lead_smelting_refining	in	+Old and scrap lead	old_and_scrap_lead	added	B147
+add	lead_smelting_refining	aux	lime	lime	added	B148
+mint			Nickel matte	nickel_matte	reused_by_slug	B151
+add	nickel_aluminium_bismuth_metal_refining	in	+Nickel matte	nickel_matte	added	B151
+addslice	nickel_aluminium_bismuth_metal_refining	out	nickel	nickel	applied	B152
+mint			Double chloride of aluminium and sodium	double_chloride_of_aluminium_and_sodium	reused_by_slug	B153
+add	nickel_aluminium_bismuth_metal_refining	in	+Double chloride of aluminium and sodium	double_chloride_of_aluminium_and_sodium	added	B153
+mint			Sodium	sodium	minted	B153
+add	nickel_aluminium_bismuth_metal_refining	in	+Sodium	sodium	added	B153
+drop	nickel_aluminium_bismuth_metal_refining	in	bismuth	bismuth	dropped	B154
+add	nickel_aluminium_bismuth_metal_refining	in	+Bismuth ore	bismuth_ore	added	B154
+add	nickel_aluminium_bismuth_metal_refining	out	bismuth	bismuth	added	B154
+addslice	nickel_aluminium_bismuth_metal_refining	out	zaffre	zaffre	applied	B155
+mint			Platinum ore	platinum_ore	minted	B159
+add	nickel_aluminium_bismuth_metal_refining	in	+Platinum ore	platinum_ore	added	B159
+mint			Platinum	platinum	minted	B159
+add	nickel_aluminium_bismuth_metal_refining	out	+Platinum	platinum	added	B159
+note	tin_smelting	in	tin_ore	tin_ore	applied	B160
+add	white_lead_making	aux	+Acetic acid	acetic_acid	added	B162
+note	white_lead_making	out	minium	minium	applied	B163
+mint			Rolled zinc sheets	rolled_zinc_sheets	minted	B164
+add	zinc_smelting	out	+Rolled zinc sheets	rolled_zinc_sheets	added	B164
+add	zinc_smelting	in	+Zinc dross and ashes	zinc_dross_and_ashes	added	B165
+add	galvanising	by	+Zinc dross and ashes	zinc_dross_and_ashes	widened	B165
+role	zinc_smelting	in	retort	retorts	applied	B167
+addslice	electroplating	in	+Fine silver	fine_silver	applied	B168
+addslice	electroplating	in	+Nickel silver (German silver)	nickel_silver	applied	B168
+addslice	electroplating	in	+Cyanide of potassium	cyanide_of_potassium	applied	B168
+addslice	electroplating	in	+Electricity or batteries	electric_batteries_and_accumulators	applied	B168
+addslice	electroplating	out	+Electroplated ware	electroplated_ware	applied	B168
+add	electroplating	in	copper	copper	added	B169
+add	electroplating	in	+Fine silver	fine_silver	widened	B169
+mint			Britannia metal	britannia_metal	minted	B170
+add	electroplating	in	+Britannia metal	britannia_metal	added	B170
+drop	gold_leaf_thread_making	in	raw_silk	raw_silk	dropped	B173
+add	gold_leaf_thread_making	in	thrown_silk	thrown_silk	added	B173
+add	jewellery_making	aux	alum	alum	added	B175
+add	jewellery_making	aux	saltpetre	saltpetre	added	B175
+add	clock_making	in	+Iron and steel wire	wire_rods	added	B178
+mint			Clock movements (imported)	clock_movements	minted	B178
+add	clock_making	in	+Clock movements (imported)	clock_movements	added	B178
+add	asbestos_goods	in	cotton_yarn	cotton_yarn	added	B180
+add	asbestos_goods	in	hemp	hemp	added	B180
+add	asbestos_goods	in	tallow	tallow	added	B180
+add	asbestos_goods	in	plumbago	plumbago	added	B180
+add	boiler_covering	in	+Cow hair	cow_hair	added	B181
+add	boiler_covering	in	clay	clay	added	B181
+add	brick_making	out	tiles	tiles	added	B182
+mint			Drain tiles and pipes	drain_tiles_and_pipes	minted	B182
+add	brick_making	out	+Drain tiles and pipes	drain_tiles_and_pipes	added	B182
+role	brick_making	in	coal	coal	applied	B183
+addslice	fireclay_goods	out	+Silica (ganister) bricks	silica_bricks	applied	B185
+mint			Grog	grog	reused_by_slug	B187
+add	terracotta_faience	in	+Grog	grog	added	B187
+add	building_construction	in	sand	sand	added	B190
+add	building_construction	in	+Gravel	gravel	added	B190
+add	building_construction	in	iron_castings	iron_castings	added	B191
+add	building_construction	in	+Wrought iron (bars, plates, sections)	wrought_iron	added	B191
+add	building_construction	in	+Plaster of Paris	plaster_of_paris	added	B192
+mint			Laths	laths	minted	B192
+add	building_construction	in	+Laths	laths	added	B192
+mint			Plasterers' hair	plasterers_hair	minted	B192
+add	building_construction	in	+Plasterers' hair	plasterers_hair	added	B192
+add	building_construction	in	tiles	tiles	added	B192
+add	civil_engineering	in	+Rails	rails	added	B194
+add	civil_engineering	in	+Creosoted sleepers	creosoted_sleepers	added	B194
+add	civil_engineering	in	iron_castings	iron_castings	added	B194
+add	civil_engineering	in	+Wrought iron (bars, plates, sections)	wrought_iron	added	B195
+add	line_construction	in	+Telegraph and electric cables	telegraph_and_electric_cables	added	B196
+unslice	cement_lime	in	gypsum	gypsum	applied	B197
+add	cement_lime	in	thames_mud	thames_mud	added	B198
+role	cement_lime	in	coke	coke	applied	B200
+role	cement_lime	in	coal	coal	applied	B200
+add	plaster_making	in	alum	alum	added	B202
+note	plaster_making	in	gypsum	gypsum	applied	B203
+role	china_making	in	coal	coal	applied	B206
+role	earthenware_tile_making	in	coal	coal	applied	B206
+role	fireclay_goods	in	coal	coal	applied	B206
+role	plaster_making	in	coal	coal	applied	B206
+drop	crucible_making	in	+Stourbridge clay	stourbridge_clay	dropped	B208
+add	crucible_making	in	fireclay	fireclay	widened	B208
+add	building_construction	in	+Sanitary ware	sanitary_ware	added	B209
+add	building_construction	in	+Stoneware and drain pipes	stoneware_and_drain_pipes	added	B209
+addslice	asphalt_paving_block_making	in	asphalt_or_bitumen	asphalt_or_bitumen	applied	B211
+addslice	asphalt_paving_block_making	out	+Asphalt paving	asphalt_paving	applied	B211
+add	asphalt_paving_block_making	in	coal_tar	coal_tar	added	B212
+add	asphalt_paving_block_making	in	coal_tar_pitch	coal_tar_pitch	added	B212
+add	asphalt_paving_block_making	in	sand	sand	added	B212
+add	flint_glass_making	aux	manganese_ore	manganese_ore	added	B213
+add	flint_glass_making	aux	+Arsenic	arsenic	added	B213
+add	flint_glass_making	in	litharge	litharge	added	B214
+drop	flint_glass_making	out	glass	glass	dropped	B215
+mint			Flint glass (table and fancy ware)	flint_glass	reused_by_slug	B215
+add	flint_glass_making	out	+Flint glass (table and fancy ware)	flint_glass	added	B215
+drop	flint_glass_making	in	+Crucibles	crucibles	dropped	B216
+add	flint_glass_making	aux	fireclay	fireclay	added	B216
+add	glass_bottle_making	in	+Soapers' salts and waste	soapers_salts_and_waste	added	B217
+addslice	road_materials_ballast_making	in	granite	granite_and_whinstone	applied	B221
+add	road_materials_ballast_making	in	limestone	limestone	added	B222
+mint			Flints and gravel	flints_and_gravel	minted	B222
+add	road_materials_ballast_making	in	+Flints and gravel	flints_and_gravel	added	B222
+add	roofing_felt_making	in	+Cow hair	cow_hair	added	B223
+drop	roofing_felt_making	in	+Felt	felt	dropped	B224
+add	roofing_felt_making	in	+Flax tow	flax_tow	added	B224
+add	roofing_felt_making	in	jute	jute	added	B224
+addslice	roofing_felt_making	in	coal_tar_pitch	coal_tar_pitch	applied	B225
+addslice	roofing_felt_making	in	asphalt_or_bitumen	asphalt_or_bitumen	applied	B225
+addslice	roofing_felt_making	out	+Roofing felt	roofing_felt	applied	B225
+add	roofing_felt_making	in	tar	tar	added	B226
+drop	colliery_minerals	in	+Fireclay	fireclay	dropped	B232
+drop	colliery_minerals	in	+Ganister	ganister	dropped	B232
+add	colliery_minerals	out	+Ganister	ganister	added	B232
+addslice	coal_mining	in	+Wire ropes	wire_ropes	applied	B233
+add	coal_mining	in	cordage	cordage	added	B233
+add	coal_mining	out	+Small coal (slack)	small_coal	added	B235
+add	tar_paving	in	limestone	limestone	added	B239
+add	tar_paving	in	blast_furnace_slag	blast_furnace_slag	added	B239
+add	copper_ore_mining	by	pyrites	pyrites	added	B240
+mint			Arsenical pyrites	arsenical_pyrites	minted	B240
+add	copper_ore_mining	by	+Arsenical pyrites	arsenical_pyrites	added	B240
+mint			Wolfram	wolfram	minted	B241
+add	tin_ore_mining	out	+Wolfram	wolfram	added	B241
+mint			Arsenical soot (crude arsenic)	arsenical_soot	minted	B242
+add	tin_ore_mining	by	+Arsenical soot (crude arsenic)	arsenical_soot	added	B242
+addslice	industrial_mineral_mining	out	manganese_ore	manganese_ore	applied	B243
+mint			Coprolites	coprolites	minted	B244
+add	industrial_mineral_mining	out	+Coprolites	coprolites	added	B244
+add	industrial_mineral_mining	out	fullers_earth	fullers_earth	added	B244
+mint			Torbanite and cannel coal	torbanite_and_cannel_coal	minted	B245
+add	shale_retorting	in	+Torbanite and cannel coal	torbanite_and_cannel_coal	added	B245
+role	shale_oil_refining	in	sulphuric_acid	sulphuric_acid	applied	B246
+role	shale_oil_refining	in	caustic_soda	caustic_soda	applied	B246
+mint			Gas oil	gas_oil	minted	B247
+add	shale_oil_refining	out	+Gas oil	gas_oil	added	B247
+note	rock_salt_mining	out	salt	salt	applied	B248
+add	stone_quarrying	out	+Grindstones	grindstones	added	B253
+addslice	timber_preserving	in	creosote	creosote	applied	B255
+addslice	timber_preserving	out	+Creosoted sleepers	creosoted_sleepers	applied	B255
+mint			Hewn sleeper blocks	hewn_sleeper_blocks	minted	B256
+add	timber_preserving	in	+Hewn sleeper blocks	hewn_sleeper_blocks	added	B256
+mint			Telegraph poles (round fir)	telegraph_poles	reused_by_slug	B256
+add	timber_preserving	in	+Telegraph poles (round fir)	telegraph_poles	added	B256
+add	carriage_building	in	+Hoops, bars and rods	hoops_bars_and_rods	added	B258
+add	carriage_building	in	paints_colours	paints_colours	added	B258
+add	sawmilling	in	timber_sawn	timber_sawn	added	B260
+addslice	cooperage	in	+Wooden hoops	wooden_hoops	applied	B263
+mint			Screws and nails	screws_and_nails	minted	B265
+add	cabinet_making	in	+Screws and nails	screws_and_nails	added	B265
+add	cabinet_making	in	+Methylated spirit	methylated_spirit	added	B265
+note	cabinet_making	in	mahogany	mahogany_and_furniture_woods	applied	B266
+mint			Blind holland	blind_holland	minted	B268
+add	soft_furnishing_making	in	+Blind holland	blind_holland	added	B268
+add	soft_furnishing_making	in	+Laths	laths	added	B268
+addslice	upholstery	in	+Coil springs	coil_springs	applied	B269
+add	upholstery	in	leather_dressed	leather_dressed	added	B270
+add	upholstery	in	+Webbing	webbing	added	B270
+add	brush_making	in	bones	bones	added	B271
+add	motor_body_building	in	paints_colours	paints_colours	added	B273
+add	motor_body_building	in	mahogany_and_furniture_woods	mahogany_and_furniture_woods	added	B273
+add	motor_body_building	in	glass	glass	added	B273
+mint			Handles	handles	reused_by_slug	B275
+add	wood_turning	out	+Handles	handles	added	B275
+mint			Box boards and shooks (imported)	box_boards_and_shooks	minted	B277
+add	packing_case_making	in	+Box boards and shooks (imported)	box_boards_and_shooks	added	B277
+add	paper_making	aux	lime	lime	added	B279
+add	paper_making	in	+Junk and oakum	junk_and_oakum	added	B280
+add	paper_making	in	+Jute waste and cuttings	jute_waste	added	B280
+mint			Waste paper	waste_paper	minted	B281
+add	paper_making	in	+Waste paper	waste_paper	added	B281
+add	paper_making	in	cotton_waste	cotton_waste	added	B281
+addslice	paper_making	in	esparto	esparto	applied	B282
+addslice	paper_making	in	rosin	rosin	applied	B284
+addslice	paper_making	in	china_clay	china_clay	applied	B284
+add	paper_making	in	+Ultramarine	ultramarine	added	B285
+add	paper_making	in	gypsum	gypsum	added	B286
+add	paper_making	out	+Millboard and strawboard	millboard_and_strawboard	added	B288
+drop	paper_making	by	+Soda recovered from esparto liquor	soda_recovered_from_esparto_liquor	dropped	B289
+role	paper_making	in	bleaching_powder	bleaching_powder	applied	B290
+role	paper_making	in	caustic_soda	caustic_soda	applied	B290
+role	paper_making	in	soda_ash	soda_ash	applied	B290
+role	paper_making	in	coal	coal	applied	B290
+add	paper_coating	in	+Paraffin wax	paraffin_wax	added	B291
+unslice	paper_coating	in	+Albumen	albumen	applied	B293
+add	paper_staining	in	+Whiting	whiting	added	B295
+add	writing_ink_making	in	nitrate_of_silver	nitrate_of_silver	added	B297
+add	writing_ink_making	in	dye_woods_logwood	dye_woods_logwood	added	B298
+add	writing_ink_making	in	indigo	indigo	added	B298
+note	writing_ink_making	in	galls	galls	applied	B299
+mint			Rosin oil	rosin_oil	minted	B300
+add	printing_ink	in	+Rosin oil	rosin_oil	added	B300
+mint			Mineral oil	mineral_oil	minted	B300
+add	printing_ink	in	+Mineral oil	mineral_oil	added	B300
+add	printing_ink	in	prussian_blue	prussian_blue	added	B301
+drop	sealing_wax_making	in	+Oil of turpentine	turpentine_oil	dropped	B303
+mint			Venice turpentine	venice_turpentine	minted	B303
+add	sealing_wax_making	in	+Venice turpentine	venice_turpentine	added	B303
+add	sealing_wax_making	in	rosin	rosin	added	B304
+add	sealing_wax_making	in	minium	minium	added	B304
+add	sealing_wax_making	in	+Whiting	whiting	added	B304
+add	typing_accessories_making	in	size_gelatine	size_gelatine	added	B305
+add	typing_accessories_making	in	+Glycerine	glycerine	added	B305
+add	typing_accessories_making	in	+Carnauba wax	carnauba_wax	added	B306
+add	typing_accessories_making	in	+Paraffin wax	paraffin_wax	added	B306
+add	typing_accessories_making	in	lamp_black	lamp_black	added	B306
+add	stationery_making	in	dextrine	dextrine	added	B308
+add	stationery_making	in	leather_dressed	leather_dressed	added	B309
+add	stationery_making	in	+Millboard and strawboard	millboard_and_strawboard	added	B309
+add	artists_materials_making	in	+Glycerine	glycerine	added	B310
+add	artists_materials_making	in	+Honey	honey	added	B310
+addslice	gold_reservoir_pen_making	in	gold	fine_gold	applied	B313
+note	pencil_making	in	plumbago	plumbago	applied	B314
+add	steel_pen_making	aux	sulphuric_acid	sulphuric_acid	added	B317
+add	bookbinding	aux	+Albumen (blood and egg)	albumen	added	B319
+mint			Thread, tapes and cords	thread_tapes_and_cords	minted	B320
+add	bookbinding	in	+Thread, tapes and cords	thread_tapes_and_cords	added	B320
+addslice	letterpress_printing	in	+Stereotype and electrotype plates	stereotype_and_electrotype_plates	applied	B321
+add	letterpress_printing	in	+Type metal	type_metal	added	B322
+mint			Engraved wood blocks	engraved_wood_blocks	minted	B323
+add	letterpress_printing	in	+Engraved wood blocks	engraved_wood_blocks	added	B323
+add	letterpress_printing	in	+Process blocks	process_blocks	added	B323
+add	lithographic_printing	aux	gum_arabic	gum_arabic	added	B324
+add	lithographic_printing	aux	nitric_acid	nitric_acid	added	B324
+mint			Engraved plates	engraved_plates	minted	B325
+add	lithographic_printing	in	+Engraved plates	engraved_plates	added	B325
+mint			Perchloride of iron	perchloride_of_iron	minted	B327
+add	process_block_making	aux	+Perchloride of iron	perchloride_of_iron	added	B327
+mint			Collodion	collodion	minted	B328
+add	process_block_making	in	+Collodion	collodion	added	B328
+add	process_block_making	in	nitrate_of_silver	nitrate_of_silver	added	B328
+addslice	photographic_work	in	+Hyposulphite of soda	hyposulphite_of_soda	applied	B329
+addslice	photographic_work	out	+Photographs	photographs	applied	B329
+add	photographic_work	in	nitrate_of_silver	nitrate_of_silver	added	B330
+add	photographic_work	in	+Albumen (blood and egg)	albumen	added	B330
+add	photographic_work	in	+Collodion	collodion	added	B331
+mint			Gold chloride	gold_chloride	minted	B331
+add	photographic_work	in	+Gold chloride	gold_chloride	added	B331
+addslice	stereotyping_electrotyping	in	copper	copper	applied	B333
+add	stereotyping_electrotyping	aux	blue_vitriol	blue_vitriol	added	B334
+add	stereotyping_electrotyping	aux	plumbago	plumbago	added	B334
+addslice	stereotyping_electrotyping	in	+Papier	papier_m_ch_flong	applied	B335
+add	type_founding	in	pig_lead	pig_lead	added	B338
+add	type_founding	in	tin	tin	added	B338
+add	type_founding	in	+Antimony regulus	antimony_regulus	added	B339
+add	ivory_turnery	in	bones	bones	added	B341
+add	ivory_turnery	in	horns_hoofs	horns_hoofs	added	B341
+add	ivory_turnery	in	+Celluloid	celluloid	added	B342
+add	ivory_turnery	in	tortoise_or_turtle_shell_unmanufactured	tortoise_or_turtle_shell_unmanufactured	added	B343
+mint			Papier-mache articles	papier_mache_articles	minted	B345
+add	fancy_article_making	out	+Papier-mache articles	papier_mache_articles	added	B345
+add	fancy_article_making	in	+Paper and board	paper	added	B345
+add	fancy_article_making	in	+Japan (black varnish)	japan	added	B345
+mint			Silk and plush linings	silk_and_plush_linings	minted	B346
+add	fancy_article_making	in	+Silk and plush linings	silk_and_plush_linings	added	B346
+drop	toy_making	in	+Papier	papier_m_ch_flong	dropped	B347
+mint			Papier-mache and composition	papier_mache_and_composition	minted	B347
+add	toy_making	in	+Papier-mache and composition	papier_mache_and_composition	added	B347
+add	toy_making	in	pig_lead	pig_lead	added	B348
+addslice	artificial_teeth_making	in	+Porcelain	porcelain	applied	B350
+add	artificial_teeth_making	in	+Platinum	platinum	added	B351
+add	artificial_teeth_making	in	+Plaster of Paris	plaster_of_paris	added	B351
+drop	artificial_teeth_making	in	ivory	ivory	dropped	B352
+mint			Hippopotamus teeth	hippopotamus_teeth	minted	B352
+add	artificial_teeth_making	in	+Hippopotamus teeth	hippopotamus_teeth	added	B352
+add	band_instrument_making	in	+Gut strings	gut_strings	added	B354
+mint			Spruce	spruce	minted	B355
+add	band_instrument_making	in	+Spruce	spruce	added	B355
+add	band_instrument_making	in	parchment_and_vellum	parchment_and_vellum	added	B355
+add	organ_building	in	pig_lead	pig_lead	added	B356
+add	organ_building	in	tin	tin	added	B356
+add	organ_building	in	spelter	spelter	added	B356
+add	piano_making	in	+Veneers	veneers	added	B358
+mint			Piano actions (imported)	piano_actions	minted	B358
+add	piano_making	in	+Piano actions (imported)	piano_actions	added	B358
+unslice	talking_machine_making	in	+Wax cylinders	wax_cylinders	applied	B361
+unslice	talking_machine_making	in	brass	brass	applied	B361
+unslice	talking_machine_making	out	+Gramophones and records	gramophones_and_records	applied	B361
+add	picture_frame_making	in	timber_sawn	timber_sawn	added	B365
+add	picture_frame_making	out	+Mouldings	mouldings	widened	B365
+add	gut_string_making	aux	pearl_and_pot_ashes	pearl_and_pot_ashes	added	B367
+add	optical_instrument_making	in	mahogany_and_furniture_woods	mahogany_and_furniture_woods	added	B368
+add	optical_instrument_making	in	leather_dressed	leather_dressed	added	B368
+addslice	surgical_bandage_dressing_making	in	cotton_piece_goods	cotton_piece_goods	applied	B371
+addslice	surgical_bandage_dressing_making	out	+Surgical dressings	surgical_dressings	applied	B371
+add	surgical_bandage_dressing_making	in	linen_piece_goods	linen_piece_goods	added	B374
+add	surgical_bandage_dressing_making	in	+Plaster of Paris	plaster_of_paris	added	B372
+mint			Boracic acid	boracic_acid	minted	B374
+add	surgical_bandage_dressing_making	in	+Boracic acid	boracic_acid	added	B374
+add	surgical_dental_instrument_making	in	ivory	ivory	added	B376
+add	surgical_dental_instrument_making	in	mahogany_and_furniture_woods	mahogany_and_furniture_woods	added	B376
+add	gas_making	by	+Sulphate of ammonia	sulphate_of_ammonia	added	B378
+add	gas_making	aux	sulphuric_acid	sulphuric_acid	added	B378
+unslice	gas_making	in	+Bog iron ore	bog_iron_ore_and_oxide	applied	B379
+add	gas_making	in	iron_castings	iron_castings	added	B380
+add	gas_making	in	+Gas meters	gas_meters	added	B380
+role	gas_making	in	lime	lime	applied	B381
+role	gas_making	in	+Bog iron ore	bog_iron_ore_and_oxide	applied	B381
+role	gas_making	in	retort	retorts	applied	B381
+add	electricity_generation	in	+Telegraph and electric cables	telegraph_and_electric_cables	added	B385
+add	electricity_generation	in	+Electric batteries and accumulators	electric_batteries_and_accumulators	added	B385
+add	civil_engineering	in	+Wrought iron rails	wrought_iron_rails	added	B194
+add	gold_leaf_thread_making	out	+Gold thread	gold_leaf_and_gold_thread	widened	M-06
+drop	tanning	in	+Dyewood and tanning extracts	dyewood_and_tanning_extracts	dropped	M-07
+add	tanning	in	+Tanning extracts	tanning_extracts	added	M-07
+add	alkali_ammonia_soda	out	bicarbonate_of_soda	bicarbonate_of_soda	added	A011
+add	alkali_ammonia_soda	out	soda_crystals	soda_crystals	added	A012
+add	alkali_ammonia_soda	out	caustic_soda	caustic_soda	added	A012
+add	alkali_ammonia_soda	aux	sulphate_of_ammonia	sulphate_of_ammonia	added	A013
+drop	alkali_making	in	pyrites	pyrites	dropped	A015
+note	alkali_making	in	sulphuric_acid	sulphuric_acid	applied	A016
+add	alkali_making	by	brimstone	brimstone	added	A017
+add	alkali_making	in	chalk	chalk	added	A019
+slices	alum_making	in	alum_slate	alum_slate	applied	A021
+drop	alum_making	aux	+Potash or ammonia salts (alum precipitation)	potash_or_ammonia_salts	dropped	A022
+add	alum_making	in	muriate_of_potash	muriate_of_potash	added	A022 A023
+add	alum_making	in	sulphate_of_potash	sulphate_of_potash	added	A022 A023
+add	alum_making	in	sulphate_of_ammonia	sulphate_of_ammonia	added	A022
+add	alum_making	aux	coal	coal	added	A024
+add	alum_making	by	copperas	copperas	added	A025
+slices	ammonia_salts	out	sulphate_of_ammonia	sulphate_of_ammonia	applied	A028
+add	ammonia_salts	aux	lime	lime	added	A029
+slices	bleaching_powder_making	aux	sulphuric_acid	sulphuric_acid	applied	A033
+add	bleaching_powder_making	in	salt	salt	added	A034
+slices	bleaching_powder_making	in	manganese_ore	manganese_ore	applied	A035
+mint			Boracic acid (Tuscan)	boracic_acid	reused_by_slug	A038
+add	borax_refining	in	+Boracic acid (Tuscan)	boracic_acid	added	A038
+slices	borax_refining	in	soda_ash	soda_ash	applied	A039
+add	chemicals_nes	in	kelp	kelp	added	A041 A075
+add	chemicals_nes	out	iodine	iodine	added	A041 A075
+add	chemicals_nes	in	nitrate_of_soda	nitrate_of_soda	added	A042
+add	chemicals_nes	out	saltpetre	saltpetre	added	A042
+slices	chemicals_nes	in	+Bone ash	bone_ash	applied	A044
+add	chemicals_nes	in	mineral_phosphate	mineral_phosphate	added	A045
+add	chemicals_nes	in	spent_oxide	spent_oxide	added	A046
+add	chemicals_nes	out	cyanide_of_potassium	cyanide_of_potassium	added	A047
+add	chemicals_nes	in	argol	argol	added	A048
+add	chemicals_nes	in	lime_juice	lime_juice	added	A048
+add	chemicals_nes	out	tartaric_acid	tartaric_acid	added	A048
+add	chemicals_nes	out	citric_acid	citric_acid	added	A048
+add	chemicals_nes	out	cream_of_tartar	cream_of_tartar	added	A048
+mint			Bichromate of soda	bichromate_of_soda	minted	A049
+add	chemicals_nes	out	+Bichromate of soda	bichromate_of_soda	added	A049
+add	chemicals_nes	out	carbon_bisulphide	carbon_bisulphide	added	A049
+add	chemicals_nes	out	hyposulphite_of_soda	hyposulphite_of_soda	added	A049
+add	chemicals_nes	out	chrome_alum	chrome_alum	added	A049
+add	chemicals_nes	out	sulphur_chloride	sulphur_chloride	added	A049
+slices	compressed_gases	in	air	air	applied	A050
+role	compressed_gases	in	barium_oxide	barium_oxide	applied	A050
+add	copper_wet_extraction	out	copper	copper	added	A051
+add	drugs	in	bees_wax	bees_wax	added	A055
+add	drugs	in	lard	lard	added	A055
+add	drugs	in	gum_arabic	gum_arabic	added	A055
+add	drugs	in	oil_castor	oil_castor	added	A055
+add	dyestuff_making	in	benzol	benzol	added	A059
+add	dyestuff_making	aux	scrap_iron	scrap_iron	added	A060
+add	dyestuff_making	aux	muriatic_acid	muriatic_acid	added	A060
+add	dyestuff_making	aux	bichromate_of_potash	bichromate_of_potash	added	A061
+slices	dyestuff_making	in	arsenic_acid	arsenic_acid	applied	A058
+slices	dyestuff_making	in	aniline	aniline	applied	A057
+slices	dyestuff_making	in	nitric_acid	nitric_acid	applied	A057
+slices	dyestuff_making	out	coal_tar_dyes	coal_tar_dyes	applied	A057
+add	dyewood_extract_making	in	madder	madder	added	A063
+add	dyewood_extract_making	in	spent_madder	spent_madder	added	A063
+add	dyewood_extract_making	aux	sulphuric_acid	sulphuric_acid	added	A063
+add	dyewood_extract_making	out	madder_garancine	madder_garancine	added	A063
+add	dyewood_extract_making	in	orchal	orchal	added	A064
+add	dyewood_extract_making	aux	stale_urine	stale_urine	added	A064
+add	dyewood_extract_making	out	archil	archil	added	A064
+add	dyewood_extract_making	out	cudbear	cudbear	added	A064
+add	dyewood_extract_making	in	wood_and_timber_dye_woods_brazil_wood	wood_and_timber_dye_woods_brazil_wood	added	A065
+add	dyewood_extract_making	in	sapan_wood	sapan_wood	added	A065
+add	dyewood_extract_making	in	camwood	camwood	added	A065
+add	fine_chemicals	in	bleaching_powder	bleaching_powder	added	A068
+add	fine_chemicals	out	+Chloroform	chloroform	added	A068
+add	fine_chemicals	aux	sulphuric_acid	sulphuric_acid	added	A069
+mint			Ether	ether	minted	A069
+add	fine_chemicals	out	+Ether	ether	added	A069
+add	fine_chemicals	in	quicksilver	quicksilver	added	A070
+add	fine_chemicals	in	salt	salt	added	A070
+add	fine_chemicals	out	calomel	calomel	added	A070
+add	fine_chemicals	aux	lime	lime	added	A071
+drop	fine_chemicals	in	coal_tar	coal_tar	dropped	A072
+add	fine_chemicals	in	carbolic_acid	carbolic_acid	added	A072
+drop	kelp_burning	by	iodine	iodine	dropped	A075
+slices	kelp_burning	out	kelp	kelp	applied	A076
+slices	kelp_burning	in	seaweed	seaweed	applied	A076
+add	mordant_liquor_making	in	sulphate_of_alumina	sulphate_of_alumina	added	A078
+add	mordant_liquor_making	in	copperas	copperas	added	A079
+add	mordant_liquor_making	in	nitric_acid	nitric_acid	added	A080
+add	nitric_acid_making	by	sulphate_of_potash	sulphate_of_potash	added	A083
+add	perfumery	in	flower_pomades	flower_pomades	added	A085
+add	perfumery	in	olive_oil	olive_oil	added	A087
+mint			Bromide and iodide of potassium	bromide_and_iodide_of_potassium	minted	A090
+add	photographic_materials	in	+Bromide and iodide of potassium	bromide_and_iodide_of_potassium	added	A090
+role	sulphuric_acid_making	in	nitrate_of_soda	nitrate_of_soda	applied	A093
+drop	sulphuric_acid_making	aux	pig_lead	pig_lead	dropped	A094
+add	tar_distilling	aux	sulphuric_acid	sulphuric_acid	added	A097
+add	tar_distilling	aux	caustic_soda	caustic_soda	added	A097
+add	starch_making	out	dextrine	dextrine	added	A100
+add	wood_distilling	aux	lime	lime	added	A102
+mint			Acetate of lime	acetate_of_lime	minted	A102
+add	wood_distilling	out	+Acetate of lime	acetate_of_lime	added	A102
+mint			Acetone	acetone	minted	A102
+add	wood_distilling	out	+Acetone	acetone	added	A102
+add	ammunition_making	in	copper	copper	added	A103
+add	ammunition_making	in	paper	paper	added	A104
+add	ammunition_making	in	+Lead shot	lead_shot	added	A104
+add	firework_making	in	gunpowder	gunpowder	added	A105
+add	gunpowder	in	alder_buckthorn_alder_and_willow_wood	alder_buckthorn_alder_and_willow_wood	added	A106
+add	high_explosives	aux	+Acetone	acetone	added	A108
+mint			Nitrate of ammonia	nitrate_of_ammonia	minted	A109
+add	high_explosives	in	+Nitrate of ammonia	nitrate_of_ammonia	added	A109
+add	high_explosives	in	nitrobenzol	nitrobenzol	added	A110
+mint			Wood meal	wood_meal	minted	A111
+add	high_explosives	in	+Wood meal	wood_meal	added	A111
+add	high_explosives	in	saltpetre	saltpetre	added	A111
+add	high_explosives	in	carbolic_acid	carbolic_acid	added	A112
+role	bone_boiling	by	animal_charcoal	animal_charcoal	applied	A113
+add	bone_boiling	by	bone_tar	bone_tar	added	A114
+add	bone_boiling	by	ammoniacal_liquor	ammoniacal_liquor	added	A114
+add	bone_boiling	out	+Bone ash	bone_ash	added	A115
+slices	disinfectants_sheep_dip	out	+Disinfectants and sheep dips	disinfectants_and_sheep_dips	applied	A117
+add	disinfectants_sheep_dip	in	tobacco_leaf	tobacco_leaf	added	A118
+add	disinfectants_sheep_dip	in	rosin	rosin	added	A119
+add	disinfectants_sheep_dip	in	caustic_soda	caustic_soda	added	A119
+drop	glue_size_making	in	horns_hoofs	horns_hoofs	dropped	A121
+mint			Horn piths	horn_piths	minted	A121
+add	glue_size_making	in	+Horn piths	horn_piths	added	A121
+add	glue_size_making	aux	muriatic_acid	muriatic_acid	added	A122
+add	glue_size_making	by	bone_fat	bone_fat	added	A123
+add	manure_making	in	bones	bones	added	A125
+add	manure_making	in	woollen_rags	woollen_rags	added	A126
+add	manure_making	in	dried_blood	dried_blood	widened	A126
+add	manure_making	out	fish_manure	fish_manure	added	A128
+slices	manure_making	in	superphosphate	superphosphate	applied	A130
+slices	manure_making	in	nitrate_of_soda	nitrate_of_soda	applied	A130
+add	superphosphate_making	in	phosphatic_guano	phosphatic_guano	added	A131
+add	superphosphate_making	in	peruvian_guano	peruvian_guano	added	A131
+note	superphosphate_making	in	mineral_phosphate	mineral_phosphate	applied	A133
+add	match_making	in	timber_sawn	timber_sawn	added	A134
+add	match_making	in	stearine	stearine	added	A135
+add	match_making	in	+Cotton wick yarn	cotton_wick_yarn	added	A135
+add	fish_oil_making	in	whole_fish_for_oil	whole_fish_for_oil	added	A137
+slices	fish_oil_making	in	+Whale blubber	whale_blubber	applied	A138
+slices	fish_oil_making	out	whale_oil	whale_oil	applied	A138
+slices	lubricant_making	out	+Lubricants and greases	lubricating_oils	applied	A140
+add	lubricant_making	in	palm_oil	palm_oil	added	A141
+add	lubricant_making	in	soda_ash	soda_ash	added	A141
+add	lubricant_making	in	rosin_spirit_and_rosin_oil	rosin_spirit_and_rosin_oil	added	A142
+add	lubricant_making	in	lime	lime	added	A142
+mint			Sperm oil	sperm_oil	minted	A143
+add	lubricant_making	in	+Sperm oil	sperm_oil	added	A143
+add	lubricant_making	in	oil_lard	oil_lard	added	A143
+add	lubricant_making	in	olive_oil	olive_oil	added	A143
+add	oil_refining_nonseed	aux	bichromate_of_potash	bichromate_of_potash	added	A145
+add	oil_refining_nonseed	aux	muriatic_acid	muriatic_acid	added	A145
+add	oil_refining_nonseed	in	palm_kernel_oil	palm_kernel_oil	added	A146
+add	oil_refining_nonseed	in	tallow	tallow	added	A146
+add	textile_oil_making	in	oil_castor	oil_castor	added	A148
+add	textile_oil_making	aux	sulphuric_acid	sulphuric_acid	added	A148
+add	textile_oil_making	out	+Turkey-red oil (sulphonated castor oil)	turkey_red_oil	added	A148
+add	textile_oil_making	in	wool_grease	wool_grease	added	A149
+add	turpentine_making	in	rosin	rosin	added	A152
+add	turpentine_making	out	rosin_spirit_and_rosin_oil	rosin_spirit_and_rosin_oil	added	A152
+add	turpentine_making	in	+Petroleum spirit (white spirit)	benzine	added	A153
+role	dry_colour_making	in	+Ultramarine	ultramarine	applied	A154
+slices	dry_colour_making	out	+Ultramarine	ultramarine	applied	A154
+add	dry_colour_making	in	china_clay	china_clay	added	A155
+add	dry_colour_making	in	soda_ash	soda_ash	added	A155
+add	dry_colour_making	in	brimstone	brimstone	added	A155
+add	dry_colour_making	in	copperas	copperas	added	A156
+add	dry_colour_making	in	alum	alum	added	A156
+add	dry_colour_making	in	sugar_of_lead	sugar_of_lead	added	A156
+add	dry_colour_making	out	prussian_blue	prussian_blue	added	A157
+mint			Chrome yellow	chrome_yellow	reused_by_slug	A157
+add	dry_colour_making	out	+Chrome yellow	chrome_yellow	added	A157
+add	dry_colour_making	in	arsenic	arsenic	added	A159
+add	dry_colour_making	in	blue_vitriol	blue_vitriol	added	A159
+drop	lampblack_making	in	+Resin and tar residues (for burning)	resin_and_tar_residues	dropped	A160
+add	lampblack_making	in	coal_tar	coal_tar	added	A160
+add	lampblack_making	in	tar	tar	added	A160
+add	lampblack_making	in	rosin	rosin	added	A160
+add	linseed_oil_boiling	aux	minium	minium	added	A162
+add	linseed_oil_boiling	aux	sugar_of_lead	sugar_of_lead	added	A162
+add	paint_colour	in	+Whiting	whiting	added	A163
+add	paint_colour	in	+Dry colours and pigments	dry_colours_and_pigments	added	A164
+add	paint_colour	in	+Boiled oil	boiled_oil	added	A164
+add	paint_colour	in	minium	minium	added	A165
+add	paint_colour	in	rosin	rosin	added	A166
+add	paint_colour	in	quicksilver	quicksilver	added	A166
+add	varnish_making	in	rosin	rosin	added	A168
+add	varnish_making	in	asphalt_or_bitumen	asphalt_or_bitumen	added	A168
+slices	varnish_making	in	spirits	spirits	applied	A170
+add	varnish_making	in	methylated_spirit	methylated_spirit	added	A170
+add	seed_crushing	out	coconut_oil	coconut_oil	added	A173
+add	seed_crushing	out	arachis_oil	arachis_oil	added	A173
+add	candle_making	aux	lime	lime	added	A177
+add	candle_making	aux	sulphuric_acid	sulphuric_acid	added	A177
+add	candle_making	by	oleine	oleine	added	A178
+add	candle_making	by	glycerine	glycerine	added	A178
+add	candle_making	in	coconut_oil	coconut_oil	added	A179
+add	soap_making	in	bone_fat	bone_fat	added	A182
+add	soap_making	in	oleine	oleine	added	A183
+mint			Silicate of soda	silicate_of_soda	minted	A186
+add	soap_making	in	+Silicate of soda	silicate_of_soda	added	A186
+add	soap_making	in	+Soap stock (foots)	soap_stock	added	A187
+add	soft_soap_boiling	aux	lime	lime	added	A189
+drop	coal_mining	in	mine_machinery	mine_machinery	dropped	R2-01
+drop	coal_mining	in	wire_ropes	wire_ropes	dropped	R2-01
+role	coal_mining	in	pit_props	pit_props	applied	R2-01
+role	coal_mining	in	safety_lamps_and_lamp_oil	safety_lamps_and_lamp_oil	applied	R2-01
+note	coal_mining	aux	safety_lamps_and_lamp_oil	safety_lamps_and_lamp_oil	applied	R2-01
+note	coal_mining	aux	pit_props	pit_props	applied	R2-01
+pnote	coal_mining				applied	R2-01
+role	electricity_generation	in	coal	coal	applied	R2-02
+drop	electricity_generation	in	dynamos_motors_and_electrical_apparatus	dynamos_motors_and_electrical_apparatus	dropped	R2-02
+drop	electricity_generation	in	electric_batteries_and_accumulators	electric_batteries_and_accumulators	dropped	R2-02
+drop	electricity_generation	in	steam_engines_and_locomotives	steam_engines_and_locomotives	dropped	R2-02
+drop	electricity_generation	in	steam_turbines	steam_turbines	dropped	R2-02
+drop	electricity_generation	in	telegraph_and_electric_cables	telegraph_and_electric_cables	dropped	R2-02
+pnote	electricity_generation				applied	R2-02
+drop	gas_making	in	gas_meters	gas_meters	dropped	R2-03
+pnote	gas_making				applied	R2-03
+drop	calico_textile_printing	in	engraved_copper_rollers	engraved_copper_rollers	dropped	R2-04
+pnote	calico_textile_printing				applied	R2-04
+role	steel_rolling_forging	in	coal	coal	applied	R2-05
+add	rope_twine	out	cordage	cordage	added	R2-06
+add	rope_twine	in	flax	flax	added	R2-06
+drop	rope_twine	in	cordage_and_cables_coir	cordage_and_cables_coir	dropped	R2-06
+add	rope_twine	in	coir_fibre	coir_fibre	added	R2-06
+add	steel_making	in	spiegeleisen	spiegeleisen	added	R2-07
+pnote	crucible_steel_making				applied	R2-07
+add	white_lead_making	in	litharge	litharge	added	R2-08
+add	white_lead_making	in	sugar_of_lead	sugar_of_lead	added	R2-08
+note	white_lead_making	out	litharge	litharge	applied	R2-08
+note	white_lead_making	out	sugar_of_lead	sugar_of_lead	applied	R2-08
+add	silver_refining	in	argentiferous_lead	argentiferous_lead	added	R2-09
+add	silver_refining	by	pig_lead	pig_lead	added	R2-09
+add	copper_smelting	in	copper	copper	added	R2-10
+add	brewing	in	yeast	yeast	added	R2-11
+add	brewing	in	maize	maize	added	R2-11
+add	brewing	in	rice	rice	added	R2-11
+add	brewing	in	refined_sugar	refined_sugar	added	R2-11
+drop	isinglass_finings	aux	sulphuric_acid	sulphuric_acid	dropped	R2-12
+add	isinglass_finings	in	isinglass	isinglass	added	R2-12
+add	isinglass_finings	in	beer	beer	added	R2-12
+add	isinglass_finings	in	vinegar	vinegar	added	R2-12
+add	isinglass_finings	aux	tartaric_acid	tartaric_acid	added	R2-12
+mint			Sulphurous acid	sulphurous_acid	minted	R2-12
+add	isinglass_finings	aux	+Sulphurous acid	sulphurous_acid	added	R2-12
+add	isinglass_finings	out	+Brewers' finings	brewers_finings	widened	R2-12
+pnote	isinglass_finings				applied	R2-12
+add	soft_soap_boiling	in	olive_oil	olive_oil	added	R2-13
+add	soft_soap_boiling	in	tallow	tallow	added	R2-13
+addslice	soft_soap_boiling	in	whale_oil	whale_oil	applied	R2-13
+add	soap_making	by	glycerine	glycerine	added	R2-13
+add	dyeing	in	cotton_raw	cotton_raw	added	R2-14
+add	dyeing	in	cotton_waste	cotton_waste	added	R2-14
+note	dyeing	in	indigo	indigo	applied	R2-14
+add	paper_making	in	hemp	hemp	added	R2-15
+add	paper_making	in	+Straw (kind not stated)	straw	added	R2-15
+mint			Tramcars	tramcars	minted	R2-16
+add	carriage_wagon_building	out	+Tramcars	tramcars	added	R2-16
+add	steel_pen_making	in	+Pen steel slips (sheet steel)	pen_steel_slips	added	R2-17
+add	steel_rolling_forging	out	steel_rails	steel_rails	added	R2-18
+addslice	tinplate_making	aux	palm_oil	palm_oil	applied	R2-19
+addslice	tinplate_making	aux	tallow	tallow	applied	R2-19
+addslice	fish_oil_making	out	oil_fish_cod_liver	oil_fish_cod_liver	applied	R2-19
+addslice	wool_scouring	in	stale_urine	stale_urine	applied	R2-19
+addslice	spirit_methylating	in	spirits	spirits	applied	R2-19
+addslice	spirit_methylating	in	wood_naphtha	wood_naphtha	applied	R2-19
+addslice	spirit_methylating	out	methylated_spirit	methylated_spirit	applied	R2-19
+addslice	manure_making	in	sulphate_of_ammonia	sulphate_of_ammonia	applied	R2-19
+addslice	gold_reservoir_pen_making	in	osmiridium	osmiridium	applied	R2-19
+addslice	sugar_refining	aux	blood	blood	applied	R2-19
+note	kelp_burning	in	seaweed	seaweed	applied	R2-19
+note	kelp_burning	out	kelp	kelp	applied	R2-19
+mint			Acid tar	acid_tar	minted	alias
+mint			Antimony slag (alkaline scoriae)	antimony_slag	minted	alias
+mint			Alumina	alumina	minted	alias
+mint			Carbonate of ammonia	carbonate_of_ammonia	minted	alias
+mint			Fusel oil (amyl alcohol)	fusel_oil	minted	alias
+mint			West Indian sandalwood	west_indian_sandalwood	minted	alias
+mint			Angelica root	angelica_root	minted	alias
+mint			Gum animi	gum_animi	minted	alias
+mint			Star anise	star_anise	minted	alias
+mint			Anthraquinone	anthraquinone	minted	alias
+mint			Antimony glass	antimony_glass	minted	alias
+mint			Golden sulphide of antimony	golden_sulphide_of_antimony	minted	alias
+mint			Ass skins	ass_skins	minted	alias
+mint			Badger hair	badger_hair	minted	alias
+mint			Copaiba balsam	copaiba_balsam	minted	alias
+mint			Balsam of Peru	balsam_of_peru	minted	alias
+mint			Barium chlorate	barium_chlorate	minted	alias
+mint			Barium chloride	barium_chloride	minted	alias
+mint			Barium nitrate	barium_nitrate	minted	alias
+mint			Strontium nitrate	strontium_nitrate	minted	alias
+mint			Osier bark	osier_bark	minted	alias
+mint			Basalt	basalt	minted	alias
+mint			Bay leaves	bay_leaves	minted	alias
+mint			Bear hair	bear_hair	minted	alias
+mint			Benzyl esters	benzyl_esters	minted	alias
+mint			Beta-naphthol	beta_naphthol	minted	alias
+mint			Bicarbonate of potash	bicarbonate_of_potash	minted	alias
+mint			Birch chips	birch_chips	minted	alias
+mint			Bisulphate of soda	bisulphate_of_soda	minted	alias
+mint			Bisulphate of potash	bisulphate_of_potash	minted	alias
+mint			Bitter almond oil	bitter_almond_oil	minted	alias
+mint			Black flux	black_flux	minted	alias
+mint			Blown oils	blown_oils	minted	alias
+mint			Flax boon (shives)	flax_boon	minted	alias
+mint			Brandy	brandy	minted	alias
+mint			Bronze	bronze	minted	alias
+mint			Cadmium	cadmium	minted	alias
+mint			Calcium sulphide	calcium_sulphide	minted	alias
+mint			Camel hair	camel_hair	minted	alias
+mint			Chamomile flowers	chamomile_flowers	minted	alias
+mint			Canada balsam	canada_balsam	minted	alias
+mint			Caraway seed	caraway_seed	minted	alias
+mint			Fennel seed	fennel_seed	minted	alias
+mint			Dill seed	dill_seed	minted	alias
+mint			Carbolised tow	carbolised_tow	minted	alias
+mint			Carbon tetrachloride	carbon_tetrachloride	minted	alias
+mint			Carbonate of magnesia	carbonate_of_magnesia	minted	alias
+mint			Casein	casein	minted	alias
+mint			Castor seed	castor_seed	minted	alias
+mint			Hydraulic lime	hydraulic_lime	minted	alias
+mint			Cerulean blue	cerulean_blue	minted	alias
+mint			Refined metal (finery iron)	refined_metal	minted	alias
+mint			Chatterton's compound	chattertons_compound	minted	alias
+mint			Wood for gunpowder charcoal	wood_for_gunpowder_charcoal	minted	alias
+mint			Silver salts (chloride, bromide)	silver_salts	minted	alias
+mint			Chlorine	chlorine	reused_by_slug	alias
+mint			Chlorophyll	chlorophyll	minted	alias
+mint			Mercury salts	mercury_salts	minted	alias
+mint			Chrome green	chrome_green	minted	alias
+mint			Citrus fruit	citrus_fruit	minted	alias
+mint			Civet	civet	minted	alias
+mint			Coarse animal hair	coarse_animal_hair	minted	alias
+mint			Cobalt salts	cobalt_salts	minted	alias
+mint			Coconuts	coconuts	minted	alias
+mint			Coconut fibre (coir)	coconut_fibre	minted	alias
+mint			Gun-cotton (nitrocellulose)	gun_cotton	minted	alias
+mint			Copper plates (engraving)	copper_plates	minted	alias
+mint			Pine oil	pine_oil	minted	alias
+mint			Cubebs	cubebs	minted	alias
+mint			Currants	currants	minted	alias
+mint			Dates	dates	minted	alias
+mint			Figs	figs	minted	alias
+mint			Gooseberries	gooseberries	minted	alias
+mint			Olives	olives	minted	alias
+mint			Dammar resin	dammar_resin	minted	alias
+mint			Dragon's blood	dragons_blood	minted	alias
+mint			Driers (siccatives)	driers	minted	alias
+mint			Elder flowers	elder_flowers	minted	alias
+mint			Rose flowers	rose_flowers	minted	alias
+mint			Beeswax	beeswax	minted	alias
+mint			Acetic ethers	acetic_ethers	minted	alias
+mint			Felspar	felspar	minted	alias
+mint			Ferric oxalate	ferric_oxalate	minted	alias
+mint			Fish glue	fish_glue	minted	alias
+mint			Fish skin (shagreen)	fish_skin	minted	alias
+mint			Rye	rye	minted	alias
+mint			Potato starch (farina)	potato_starch	minted	alias
+mint			Mustard (ground)	mustard	minted	alias
+mint			Hydrosulphite (formaldehyde sulphoxylate)	hydrosulphite	minted	alias
+mint			Herbs (sage, thyme)	herbs	minted	alias
+mint			Orris root	orris_root	minted	alias
+mint			Sesame (gingelly) seed	sesame_seed	minted	alias
+mint			Gluten	gluten	minted	alias
+mint			Mica	mica	minted	alias
+mint			Recovered grease	recovered_grease	minted	alias
+mint			Pumice	pumice	minted	alias
+mint			Hammer scale (iron oxide)	hammer_scale	minted	alias
+mint			Paraffin oil	paraffin_oil	minted	alias
+mint			Hemp seed	hemp_seed	minted	alias
+mint			Horse manure	horse_manure	minted	alias
+mint			Silk waste	silk_waste	minted	alias
+mint			Hydrogen peroxide	hydrogen_peroxide	minted	alias
+mint			Ivory black	ivory_black	minted	alias
+mint			Japan wax	japan_wax	minted	alias
+mint			Gold size	gold_size	minted	alias
+mint			Kainit	kainit	minted	alias
+mint			Lard oil	lard_oil	minted	alias
+mint			Neat's foot oil	neats_foot_oil	minted	alias
+mint			Porpoise oil	porpoise_oil	minted	alias
+mint			Seal oil	seal_oil	minted	alias
+mint			Lead slag	lead_slag	minted	alias
+mint			Sulphate of lead	sulphate_of_lead	minted	alias
+mint			Archil lichens (orchella weed)	archil_lichens	minted	alias
+mint			Lithographic chalk and inks	lithographic_chalk_and_inks	minted	alias
+mint			Moulding loam	moulding_loam	minted	alias
+mint			Marl	marl	minted	alias
+mint			Pipe clay	pipe_clay	minted	alias
+mint			Low wines	low_wines	minted	alias
+mint			Distillery residues (pot ale, spent lees)	distillery_residues	minted	alias
+mint			Mace	mace	minted	alias
+mint			Magnesium	magnesium	minted	alias
+mint			Permanganates	permanganates	minted	alias
+mint			Quick-match	quick_match	minted	alias
+mint			Tin slimes and slags	tin_slimes_and_slags	minted	alias
+mint			Nitroglycerine	nitroglycerine	minted	alias
+mint			Pewter	pewter	minted	alias
+mint			Phosphoric acid	phosphoric_acid	minted	alias
+mint			Picric acid	picric_acid	minted	alias
+mint			Poppy oil	poppy_oil	minted	alias
+mint			Quartz and silica	quartz_and_silica	minted	alias
+mint			Putty powder (oxide of tin)	putty_powder	minted	alias
+mint			Manila copal	manila_copal	minted	alias
+mint			Rice husks	rice_husks	minted	alias
+mint			Rotten stone	rotten_stone	minted	alias
+mint			Rochelle salt	rochelle_salt	minted	alias
+mint			Silver-gilt wire	silver_gilt_wire	minted	alias
+mint			Sulphite of soda	sulphite_of_soda	minted	alias
+mint			Soya beans	soya_beans	minted	alias
+mint			Sunflower seed	sunflower_seed	minted	alias
+mint			Town refuse	town_refuse	minted	alias
+mint			Tung oil	tung_oil	minted	alias
+mint			Vegetable horse-hair (crin végétal)	vegetable_horse_hair	minted	alias
+mint			Wine lees	wine_lees	minted	alias
+mint			Uranium oxide	uranium_oxide	minted	alias

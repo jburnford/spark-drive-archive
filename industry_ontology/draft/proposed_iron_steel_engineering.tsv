@@ -1,0 +1,319 @@
+process	role	material	slices	note
+iron_smelting	in	iron_ore	4 9 7	home clayband and blackband; Cleveland from 1850; Spanish hematite (Bilbao) from 1870s
+iron_smelting	in	coke	4 9 7	raw coal in Scotland with hot blast after 1828
+iron_smelting	in	coal	4 9	
+iron_smelting	in	limestone	4 9 7	flux
+iron_smelting	aux	+Blast (hot air)	4 9 7	Neilson hot blast 1828
+iron_smelting	out	pig_iron	4 9 7	
+iron_smelting	out	spiegeleisen	9 7	from manganiferous ore
+iron_smelting	by	blast_furnace_slag	4 9 7	
+iron_smelting	by	+Blast-furnace gas	9 7	used for heating stoves and boilers
+iron_smelting	by	ammoniacal_liquor	9 7	Scottish furnaces burning raw coal, recovered from 1880s
+iron_puddling	in	pig_iron	4 9 7	
+iron_puddling	in	coal	4 9 7	
+iron_puddling	in	+Puddling-furnace fettling (iron oxide, hematite)	4 9 7	
+iron_puddling	in	scrap_iron	4 9 7	
+iron_puddling	out	+Wrought iron (bars, plates, sections)	4 9 7	declined after 1880 as steel replaced it
+iron_puddling	by	+Tap cinder	4 9 7	
+crucible_steel_making	in	+Blister steel (cementation bar)	4 9	Swedish bar iron converted by cementation, Sheffield
+crucible_steel_making	in	+Swedish bar iron	4 9 7	Dannemora iron
+crucible_steel_making	in	coke	4 9 7	melting fuel
+crucible_steel_making	in	+Crucibles	4 9 7	clay then plumbago crucibles
+crucible_steel_making	in	manganese_ore	4 9 7	ferro-manganese additions
+crucible_steel_making	in	+Ferro-alloys (tungsten, chromium)	9 7	alloy and high-speed steel from Mushet 1868, Taylor-White 1900
+crucible_steel_making	out	+Crucible cast steel	4 9 7	
+steel_making	in	pig_iron	9 7	Bessemer 1856, Siemens open hearth 1860s
+steel_making	in	scrap_iron	9 7	open hearth
+steel_making	in	spiegeleisen	9 7	recarburising
+steel_making	in	+Ferro-manganese	9 7	
+steel_making	in	iron_ore	9 7	open-hearth ore process
+steel_making	in	+Dolomite and basic lining	9 7	Thomas-Gilchrist basic process 1879
+steel_making	in	+Producer gas	9 7	Siemens regenerative furnace
+steel_making	in	+Silica (ganister) bricks	9 7	
+steel_making	out	steel_ingots	9 7	
+steel_making	by	basic_slag	9 7	
+steel_rolling_forging	in	steel_ingots	9 7	
+steel_rolling_forging	in	+Wrought iron (bars, plates, sections)	4 9	
+steel_rolling_forging	in	coal	4 9 7	reheating furnaces
+steel_rolling_forging	out	+Steel plates and sections	9 7	ship and boiler plate, angles, rails
+steel_rolling_forging	out	+Rails	4 9 7	iron rails until 1870s
+steel_rolling_forging	out	+Steel forgings	9 7	
+steel_rolling_forging	out	+Hoops, bars and rods	4 9 7	
+black_plate_rolling	in	+Tinplate bar	4 9 7	charcoal iron, later Siemens steel
+black_plate_rolling	out	+Black plate	4 9 7	
+tinplate_making	in	+Black plate	4 9 7	
+tinplate_making	in	tin	4 9 7	Cornish then Straits tin
+tinplate_making	in	pig_lead	9 7	terne plate
+tinplate_making	in	sulphuric_acid	4 9 7	pickling
+tinplate_making	in	palm_oil	4 9 7	tinpot flux
+tinplate_making	in	+Bran (cleaning)	4 9 7	
+tinplate_making	out	tinplate	4 9 7	
+galvanising	in	+Black sheets (iron or steel)	4 9 7	from 1840s
+galvanising	in	spelter	4 9 7	
+galvanising	in	sal_ammoniac	4 9 7	flux
+galvanising	in	muriatic_acid	4 9 7	pickling
+galvanising	out	galvanized_sheets	4 9 7	corrugated, much for export
+galvanising	by	+Zinc dross and ashes	4 9 7	
+iron_founding	in	pig_iron	4 9 7	
+iron_founding	in	scrap_iron	4 9 7	
+iron_founding	in	coke	4 9 7	cupola
+iron_founding	in	sand	4 9 7	moulding sand
+iron_founding	in	+Core binders (flour, oil, loam)	4 9 7	
+iron_founding	aux	plumbago	4 9 7	facings
+iron_founding	aux	wood_charcoal	4 9	facings
+iron_founding	out	+Iron castings	4 9 7	
+stove_grate_founding	in	pig_iron	4 9 7	
+stove_grate_founding	in	coke	4 9 7	
+stove_grate_founding	in	sand	4 9 7	
+stove_grate_founding	in	+Fire bricks and tiles	4 9 7	
+stove_grate_founding	out	+Stoves, grates and ranges	4 9 7	
+wrought_hollowware_making	in	+Black sheets (iron or steel)	4 9 7	
+wrought_hollowware_making	in	+Enamel frit	9 7	enamelled hollowware
+wrought_hollowware_making	in	spelter	9 7	galvanized ware
+wrought_hollowware_making	out	+Wrought hollowware (buckets, pans)	4 9 7	
+metal_bedstead_making	in	+Iron and steel tubes	4 9 7	
+metal_bedstead_making	in	brass	4 9 7	
+metal_bedstead_making	in	+Iron castings	4 9 7	
+metal_bedstead_making	in	+Japan varnish	4 9 7	
+metal_bedstead_making	out	+Metal bedsteads	4 9 7	Birmingham
+soldering_tinware	in	tinplate	4 9 7	
+soldering_tinware	in	+Solder	4 9 7	
+soldering_tinware	in	sal_ammoniac	4 9 7	
+soldering_tinware	out	+Tinware and canisters	4 9 7	
+pewter_making	in	tin	4 9 7	
+pewter_making	in	pig_lead	4	
+pewter_making	in	+Antimony regulus	4 9 7	Britannia metal
+pewter_making	in	copper	4 9 7	
+pewter_making	out	+Pewter and Britannia metal ware	4 9 7	
+brass_lamp_fittings	in	brass	4 9 7	
+brass_lamp_fittings	in	glass	4 9 7	chimneys and globes
+brass_lamp_fittings	out	+Lamps and gas fittings	4 9 7	
+heating_ventilating_apparatus	in	+Iron castings	9 7	
+heating_ventilating_apparatus	in	+Iron and steel tubes	9 7	
+heating_ventilating_apparatus	in	+Black sheets (iron or steel)	9 7	
+heating_ventilating_apparatus	out	+Heating and ventilating apparatus	9 7	
+sanitary_water_appliances	in	+Iron castings	9 7	
+sanitary_water_appliances	in	brass	9 7	taps and valves
+sanitary_water_appliances	in	pig_lead	9 7	pipes and traps
+sanitary_water_appliances	in	china_earthenware	9 7	closets and basins
+sanitary_water_appliances	out	+Sanitary appliances	9 7	
+bolt_screw_rivet_making	in	+Hoops, bars and rods	4 9 7	
+bolt_screw_rivet_making	in	+Iron and steel wire	4 9 7	wood screws
+bolt_screw_rivet_making	in	brass	4 9 7	
+bolt_screw_rivet_making	out	+Bolts, nuts, screws and rivets	4 9 7	
+chain_anchor_making	in	+Wrought iron (bars, plates, sections)	4 9 7	Cradley Heath chain
+chain_anchor_making	in	coal	4 9 7	hearths
+chain_anchor_making	out	+Chains and anchors	4 9 7	
+nail_making	in	+Hoops, bars and rods	4 9	nail rod, hand nailers
+nail_making	in	+Iron and steel wire	9 7	wire nails from 1870s
+nail_making	in	+Black sheets (iron or steel)	4 9 7	cut nails
+nail_making	out	+Nails, tacks and spikes	4 9 7	
+blacksmithing	in	+Wrought iron (bars, plates, sections)	4 9 7	
+blacksmithing	in	+Steel plates and sections	9 7	
+blacksmithing	in	coal	4 9 7	smiths' coal
+blacksmithing	out	+Horseshoes and smiths' work	4 9 7	
+cutlery_making	in	+Crucible cast steel	4 9 7	
+cutlery_making	in	+Blister steel (cementation bar)	4 9	shear steel
+cutlery_making	in	ivory	4 9 7	handles
+cutlery_making	in	horns_hoofs	4 9 7	buck horn, stag
+cutlery_making	in	+Mother of pearl shell	4 9 7	
+cutlery_making	in	+Nickel silver (German silver)	9 7	
+cutlery_making	aux	+Grindstones	4 9 7	
+cutlery_making	out	+Cutlery	4 9 7	
+edge_tool_file_saw_making	in	+Crucible cast steel	4 9 7	
+edge_tool_file_saw_making	in	+Steel plates and sections	9 7	saw plate
+edge_tool_file_saw_making	in	+Blister steel (cementation bar)	4 9	
+edge_tool_file_saw_making	in	+Handles (beech, ash)	4 9 7	
+edge_tool_file_saw_making	out	+Edge tools, files and saws	4 9 7	
+agricultural_implement_making	in	+Iron castings	4 9 7	
+agricultural_implement_making	in	+Wrought iron (bars, plates, sections)	4 9	
+agricultural_implement_making	in	+Steel plates and sections	9 7	
+agricultural_implement_making	in	timber_sawn	4 9 7	ash and elm
+agricultural_implement_making	out	+Agricultural implements and machines	4 9 7	ploughs, reapers, threshers
+lock_making	in	brass	4 9 7	
+lock_making	in	+Wrought iron (bars, plates, sections)	4 9 7	Willenhall
+lock_making	in	+Iron castings	9 7	
+lock_making	out	+Locks and keys	4 9 7	
+safe_making	in	+Steel plates and sections	4 9 7	
+safe_making	in	+Fire-resisting filling (alum, ash)	4 9 7	
+safe_making	out	+Safes and strong rooms	4 9 7	
+metal_button_making	in	brass	4 9 7	
+metal_button_making	in	+Black sheets (iron or steel)	9 7	
+metal_button_making	in	+Gilding metal and gold	4 9	
+metal_button_making	out	+Metal buttons	4 9 7	
+needle_fishhook_making	in	+Iron and steel wire	4 9 7	Redditch
+needle_fishhook_making	out	+Needles and fish hooks	4 9 7	
+pin_smallware_making	in	+Brass wire	4 9 7	
+pin_smallware_making	in	tin	4 9 7	pin whitening
+pin_smallware_making	in	+Iron and steel wire	9 7	hair pins
+pin_smallware_making	out	+Pins and hooks and eyes	4 9 7	
+nonmetal_button_making	in	+Mother of pearl shell	4 9 7	
+nonmetal_button_making	in	+Vegetable ivory (corozo nuts)	9 7	from about 1860s
+nonmetal_button_making	in	horns_hoofs	4 9 7	
+nonmetal_button_making	in	bones	4 9 7	
+nonmetal_button_making	in	+Linen and cotton thread (covered buttons)	4 9	
+nonmetal_button_making	out	+Buttons (non-metal)	4 9 7	
+iron_steel_wire_drawing	in	+Wire rods	4 9 7	Swedish and home rods; German rods later
+iron_steel_wire_drawing	aux	sulphuric_acid	4 9 7	pickling
+iron_steel_wire_drawing	aux	lime	4 9 7	coating
+iron_steel_wire_drawing	aux	+Soap and grease lubricant	4 9 7	
+iron_steel_wire_drawing	out	+Iron and steel wire	4 9 7	
+copper_brass_wire_drawing	in	copper	4 9 7	
+copper_brass_wire_drawing	in	brass	4 9 7	
+copper_brass_wire_drawing	out	+Copper wire	4 9 7	telegraph then electrical conductor
+copper_brass_wire_drawing	out	+Brass wire	4 9 7	
+wire_rope_making	in	+Iron and steel wire	4 9 7	from 1830s for mines
+wire_rope_making	in	hemp	4 9 7	cores
+wire_rope_making	in	tar	4 9 7	
+wire_rope_making	out	+Wire ropes	4 9 7	
+wire_goods_making	in	+Iron and steel wire	4 9 7	
+wire_goods_making	in	+Copper wire	4 9 7	
+wire_goods_making	in	+Brass wire	4 9 7	
+wire_goods_making	out	+Wire netting, cloth and goods	4 9 7	
+tube_making	in	+Hoops, bars and rods	4 9 7	welded tube from strip (skelp)
+tube_making	in	steel_ingots	9 7	seamless tube (Mannesmann) after 1890
+tube_making	in	copper	4 9 7	
+tube_making	in	brass	4 9 7	
+tube_making	out	+Iron and steel tubes	4 9 7	gas, water, boiler tubes
+tube_making	out	+Copper and brass tubes	4 9 7	
+boiler_making	in	+Steel plates and sections	9 7	
+boiler_making	in	+Wrought iron (bars, plates, sections)	4 9	
+boiler_making	in	+Bolts, nuts, screws and rivets	4 9 7	
+boiler_making	in	+Iron and steel tubes	4 9 7	
+boiler_making	in	copper	4 9	locomotive fireboxes
+boiler_making	out	+Steam boilers	4 9 7	
+engine_building	in	+Iron castings	4 9 7	
+engine_building	in	+Steel forgings	9 7	
+engine_building	in	+Wrought iron (bars, plates, sections)	4 9	
+engine_building	in	brass	4 9 7	bearings and fittings
+engine_building	in	+Gun-metal and bronze	4 9 7	
+engine_building	in	+Steam boilers	4 9 7	
+engine_building	in	+Babbitt and anti-friction metal	9 7	
+engine_building	out	+Steam engines and locomotives	4 9 7	
+engine_building	out	+Gas and oil engines	9 7	from 1870s
+machinery_making	in	+Iron castings	4 9 7	
+machinery_making	in	+Steel forgings	9 7	
+machinery_making	in	+Wrought iron (bars, plates, sections)	4 9	
+machinery_making	in	brass	4 9 7	
+machinery_making	in	timber_sawn	4 9	framing of early textile machines
+machinery_making	in	leather_dressed	4 9 7	card clothing and belting
+machinery_making	in	+Iron and steel wire	4 9 7	card clothing
+machinery_making	out	+Machinery (textile, machine tools, other)	4 9 7	
+ordnance_making	in	+Crucible cast steel	9 7	Armstrong and Krupp-type built-up guns
+ordnance_making	in	+Wrought iron (bars, plates, sections)	4 9	Armstrong coils
+ordnance_making	in	pig_iron	4	cast iron guns
+ordnance_making	in	+Gun-metal and bronze	4	
+ordnance_making	in	+Steel forgings	9 7	
+ordnance_making	out	+Ordnance and shells	4 9 7	
+small_arms_making	in	+Crucible cast steel	9 7	barrels
+small_arms_making	in	+Wrought iron (bars, plates, sections)	4 9	twist and Damascus barrels
+small_arms_making	in	+Walnut gunstocks	4 9 7	
+small_arms_making	in	brass	4 9 7	furniture
+small_arms_making	out	+Small arms	4 9 7	Birmingham, Enfield
+cycle_making	in	+Iron and steel tubes	9 7	weldless steel tube from 1890s
+cycle_making	in	+Steel forgings	9 7	
+cycle_making	in	+Pneumatic tyres	9 7	from 1888
+cycle_making	in	+Steel balls and chain	9 7	
+cycle_making	in	+Japan varnish	9 7	
+cycle_making	in	+Nickel (plating)	9 7	
+cycle_making	out	+Cycles	9 7	
+cycle_motor_repairing	in	+Spare parts and tyres	9 7	
+cycle_motor_repairing	out	+Repairs (cycles and motors)	9 7	
+motor_vehicle_building	in	+Steel forgings	7	
+motor_vehicle_building	in	+Iron castings	7	
+motor_vehicle_building	in	+Pneumatic tyres	7	
+motor_vehicle_building	in	+Motor bodies	7	
+motor_vehicle_building	in	+Aluminium castings	7	crankcases
+motor_vehicle_building	in	brass	7	radiators and fittings
+motor_vehicle_building	out	+Motor cars and commercial vehicles	7	
+carriage_wagon_building	in	timber_sawn	4 9 7	oak, ash, teak and mahogany for coaches
+carriage_wagon_building	in	+Steel plates and sections	9 7	underframes
+carriage_wagon_building	in	+Wheels and axles	4 9 7	
+carriage_wagon_building	in	paints_colours	4 9 7	
+carriage_wagon_building	in	varnish	4 9 7	
+carriage_wagon_building	in	+Upholstery cloth and horsehair	4 9 7	
+carriage_wagon_building	in	glass	4 9 7	
+carriage_wagon_building	out	+Railway carriages and wagons	4 9 7	
+wheel_axle_making	in	+Steel forgings	9 7	tyres and axles
+wheel_axle_making	in	+Wrought iron (bars, plates, sections)	4 9	
+wheel_axle_making	in	+Iron castings	4 9	chilled cast-iron wheels
+wheel_axle_making	out	+Wheels and axles	4 9 7	
+structural_steelwork	in	+Steel plates and sections	9 7	girders, joists (Belgian and German joists imported)
+structural_steelwork	in	+Wrought iron (bars, plates, sections)	4 9	
+structural_steelwork	in	+Iron castings	4 9	cast-iron columns
+structural_steelwork	in	+Bolts, nuts, screws and rivets	4 9 7	
+structural_steelwork	out	+Bridges, roofs and structural ironwork	4 9 7	
+iron_steel_shipbuilding	in	+Wrought iron (bars, plates, sections)	4 9	iron hulls from 1840s, plates and angles
+iron_steel_shipbuilding	in	+Steel plates and sections	9 7	mild steel from about 1880 (Siemens steel)
+iron_steel_shipbuilding	in	+Bolts, nuts, screws and rivets	4 9 7	
+iron_steel_shipbuilding	in	+Steel forgings	9 7	stern frames, shafting
+iron_steel_shipbuilding	in	+Iron castings	4 9 7	
+iron_steel_shipbuilding	in	wood_and_timber_hewn_teak	4 9 7	decks, backing for armour, fittings
+iron_steel_shipbuilding	in	timber_sawn	4 9 7	yellow pine decks, joiners' work, mahogany fittings
+iron_steel_shipbuilding	in	+Gun-metal and bronze	4 9 7	propellers, sea cocks
+iron_steel_shipbuilding	in	brass	4 9 7	fittings
+iron_steel_shipbuilding	in	copper	4 9 7	pipes
+iron_steel_shipbuilding	in	paints_colours	4 9 7	red lead, anti-fouling composition
+iron_steel_shipbuilding	in	cordage	4 9 7	rigging
+iron_steel_shipbuilding	in	+Wire ropes	9 7	standing rigging
+iron_steel_shipbuilding	in	+Sailcloth and canvas	4 9	
+iron_steel_shipbuilding	in	+Marine engines and boilers	4 9 7	
+iron_steel_shipbuilding	in	+Armour plate	9 7	warships
+iron_steel_shipbuilding	in	+Portland cement (ship bottoms)	9 7	
+iron_steel_shipbuilding	out	ships	4 9 7	
+wooden_shipbuilding	in	timber_oak	4 9 7	English oak, then Baltic and Italian oak
+wooden_shipbuilding	in	wood_and_timber_hewn_teak	4 9 7	Indian and Burmese teak
+wooden_shipbuilding	in	masts	4 9 7	North American and Baltic spars
+wooden_shipbuilding	in	timber_hewn	4 9 7	pitch pine, larch, elm, greenheart
+wooden_shipbuilding	in	+Copper sheathing and bolts	4 9 7	Muntz metal from 1832
+wooden_shipbuilding	in	+Wrought iron (bars, plates, sections)	4 9 7	knees, bolts; composite ships 1860s
+wooden_shipbuilding	in	oakum	4 9 7	caulking
+wooden_shipbuilding	in	tar	4 9 7	Stockholm tar
+wooden_shipbuilding	in	wood_pitch	4 9 7	
+wooden_shipbuilding	in	cordage	4 9 7	
+wooden_shipbuilding	in	+Sailcloth and canvas	4 9 7	
+wooden_shipbuilding	in	paints_colours	4 9 7	
+wooden_shipbuilding	out	ships	4 9 7	
+marine_engineering	in	+Iron castings	4 9 7	cylinders
+marine_engineering	in	+Steel forgings	9 7	crank and propeller shafts
+marine_engineering	in	+Steel plates and sections	9 7	boilers
+marine_engineering	in	+Gun-metal and bronze	4 9 7	propellers (manganese bronze), bearings
+marine_engineering	in	+Iron and steel tubes	9 7	boiler tubes
+marine_engineering	in	copper	4 9 7	steam pipes
+marine_engineering	in	+Babbitt and anti-friction metal	9 7	
+marine_engineering	out	+Marine engines and boilers	4 9 7	compound from 1860s, triple expansion from 1881, turbines 1897
+ship_repairing	in	+Steel plates and sections	9 7	
+ship_repairing	in	timber_sawn	4 9 7	
+ship_repairing	in	paints_colours	4 9 7	
+ship_repairing	in	oakum	4 9 7	
+ship_repairing	out	+Ship repairs	4 9 7	
+electrical_machinery_instrument_making	in	+Copper wire	9 7	
+electrical_machinery_instrument_making	in	+Iron castings	9 7	
+electrical_machinery_instrument_making	in	+Electrical sheet steel (stampings)	9 7	
+electrical_machinery_instrument_making	in	+Insulating materials (shellac, mica, cotton covering)	9 7	
+electrical_machinery_instrument_making	in	shellac	9 7	
+electrical_machinery_instrument_making	in	+Gutta percha	4 9 7	telegraph instruments and cable
+electrical_machinery_instrument_making	out	+Dynamos, motors and electrical apparatus	9 7	
+electrical_machinery_instrument_making	out	+Telegraph and telephone instruments	4 9 7	
+cable_making	in	+Copper wire	4 9 7	
+cable_making	in	+Gutta percha	4 9 7	submarine cables from 1850
+cable_making	in	caoutchouc	9 7	vulcanised rubber insulation
+cable_making	in	+Iron and steel wire	4 9 7	armouring
+cable_making	in	jute	9 7	serving
+cable_making	in	tar	4 9 7	compound
+cable_making	in	pig_lead	9 7	lead-sheathed cables
+cable_making	in	paper	7	paper-insulated cables
+cable_making	out	+Telegraph and electric cables	4 9 7	
+glow_arc_lamp_making	in	glass	9 7	bulbs
+glow_arc_lamp_making	in	+Carbon filaments (cellulose, bamboo)	9 7	
+glow_arc_lamp_making	in	+Platinum wire	9 7	leading-in wires
+glow_arc_lamp_making	in	+Tungsten and metal filaments	7	from about 1906
+glow_arc_lamp_making	in	+Arc carbons	9 7	
+glow_arc_lamp_making	out	+Electric lamps	9 7	
+primary_secondary_battery_making	in	pig_lead	9 7	accumulator plates
+primary_secondary_battery_making	in	minium	9 7	red lead paste
+primary_secondary_battery_making	in	sulphuric_acid	9 7	
+primary_secondary_battery_making	in	spelter	9 7	Leclanché cells
+primary_secondary_battery_making	in	sal_ammoniac	9 7	
+primary_secondary_battery_making	in	manganese_ore	9 7	
+primary_secondary_battery_making	out	+Electric batteries and accumulators	9 7	

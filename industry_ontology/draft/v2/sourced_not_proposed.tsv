@@ -1,0 +1,1392 @@
+sector	process	direction	material	slices	link_ids
+	floorcloth_linoleum	input	cork	7	E037
+	floorcloth_linoleum	input	jute	7	E037
+sec:chemical_allied	alkali_ammonia_soda	input	lime	9	R0127
+sec:chemical_allied	alkali_ammonia_soda	input	liquid_ammonia	9	Q0016
+sec:chemical_allied	alkali_ammonia_soda	output	soda_compounds	9	R0130
+sec:chemical_allied	alkali_making	input	brimstone	9	R1924
+sec:chemical_allied	alkali_making	input	nitrate_of_soda	9	E601
+sec:chemical_allied	alkali_making	input	pyrites	9	E600
+sec:chemical_allied	alkali_making	input	salt_cake	9	R1700
+sec:chemical_allied	alkali_making	output	bisulphate_of_soda	4	Q0017
+sec:chemical_allied	alkali_making	output	calcium_sulphide	9	Q1552
+sec:chemical_allied	alkali_making	output	soda_compounds	7	E606
+sec:chemical_allied	alkali_making	output	sulphide_of_soda	4	Q0018
+sec:chemical_allied	alum_making	input	alum_stone	4 9	R0107 R0943
+sec:chemical_allied	alum_making	input	potash_or_ammonia_salts	4 9	Q0020 Q0021
+sec:chemical_allied	alum_making	output	mineral_pigment_iron_oxides_ochres_c	4	E846
+sec:chemical_allied	ammonia_salts	output	ammoniacal_liquor	9	R0122
+sec:chemical_allied	ammunition_making	input	antimony_regulus	9	Q1102
+sec:chemical_allied	basic_slag_grinding	output	basic_slag	9 7	R0251 R0253
+sec:chemical_allied	bleaching_powder_making	input	bees_wax	4	E817
+sec:chemical_allied	bleaching_powder_making	input	rosin	4	E817
+sec:chemical_allied	bleaching_powder_making	output	salt_cake	4	E816
+sec:chemical_allied	bleaching_powder_making	output	soda_ash	4	E816
+sec:chemical_allied	bone_boiling	input	sulphuric_acid	9	R2283
+sec:chemical_allied	bone_boiling	input	water	9	Q1740
+sec:chemical_allied	bone_boiling	output	boiled_bones_for_manure	9	H0078
+sec:chemical_allied	borax_refining	input	caustic_soda	4	R1954
+sec:chemical_allied	candle_making	input	butter	4	Q1165
+sec:chemical_allied	candle_making	input	japan_wax	4	Q1166
+sec:chemical_allied	candle_making	output	stearine	9	Q1168
+sec:chemical_allied	candle_making	output	sulphurous_acid	4	Q1167
+sec:chemical_allied	charcoal_burning	input	clay	4	R1136
+sec:chemical_allied	charcoal_burning	input	wood	9 7	Q0240 Q0242
+sec:chemical_allied	charcoal_burning	output	acetic_acid	7	R1139
+sec:chemical_allied	charcoal_burning	output	wood_naphtha	7	Q0241
+sec:chemical_allied	chemicals_nes	output	caustic_potash	7	E740
+sec:chemical_allied	copper_wet_extraction	output	blue_vitriol	7	R0153
+sec:chemical_allied	copper_wet_extraction	output	silver	9	Q0309
+sec:chemical_allied	disinfectants_sheep_dip	input	lime	7	R1981
+sec:chemical_allied	disinfectants_sheep_dip	input	manganese_ore	9	Q1204
+sec:chemical_allied	disinfectants_sheep_dip	input	rosin_oil	9	Q1202
+sec:chemical_allied	disinfectants_sheep_dip	input	salt	7	R1983
+sec:chemical_allied	disinfectants_sheep_dip	input	vinegar	4	R1206
+sec:chemical_allied	disinfectants_sheep_dip	output	disinfecting_powders_and_fluids	9	H0083
+sec:chemical_allied	disinfectants_sheep_dip	output	permanganates	9	Q1205
+sec:chemical_allied	disinfectants_sheep_dip	output	sheep_dips_and_cattle_washes	9 7	H0082 H0084
+sec:chemical_allied	drugs	input	atropa_belladonna	7	R0192
+sec:chemical_allied	drugs	input	cardamom	9	R0183
+sec:chemical_allied	drugs	input	cocoa	7	R0198
+sec:chemical_allied	drugs	input	cream_of_tartar	9	R0187
+sec:chemical_allied	drugs	input	gamboge	9	R0185
+sec:chemical_allied	drugs	input	gum_benzoin	4	R0180
+sec:chemical_allied	drugs	input	iodine	7	R0197
+sec:chemical_allied	drugs	input	juniper_berries	9	R0186
+sec:chemical_allied	drugs	input	musk	9	R0190
+sec:chemical_allied	drugs	input	nux_vomica	7	R0196
+sec:chemical_allied	drugs	input	quinine_sulphate	9	R0188
+sec:chemical_allied	drugs	input	rosin	4	Q0350
+sec:chemical_allied	drugs	input	spermaceti	9	R0189
+sec:chemical_allied	drugs	output	ointments	9	H0069
+sec:chemical_allied	drugs	output	tinctures_and_galenical_preparations	4 9 7	H0067 H0068 H0070 H0072
+sec:chemical_allied	dry_colour_making	input	alum_roach	4	R0291
+sec:chemical_allied	dry_colour_making	input	alumina	7	Q0365
+sec:chemical_allied	dry_colour_making	input	boracic_acid	4	Q1210
+sec:chemical_allied	dry_colour_making	input	borax	4	R1215
+sec:chemical_allied	dry_colour_making	input	chalk	7	R0294
+sec:chemical_allied	dry_colour_making	input	cobalt_salts	4 7	Q0357 Q1217 Q1221
+sec:chemical_allied	dry_colour_making	input	flint_glass	4	Q0352
+sec:chemical_allied	dry_colour_making	input	gypsum	7	R0294
+sec:chemical_allied	dry_colour_making	input	lime	7	R1225
+sec:chemical_allied	dry_colour_making	input	mercury_salts	4	Q0355
+sec:chemical_allied	dry_colour_making	input	minium	4	R1213
+sec:chemical_allied	dry_colour_making	input	nitrate_of_lead	4	R0292
+sec:chemical_allied	dry_colour_making	input	prussian_blue	7	R1994
+sec:chemical_allied	dry_colour_making	input	puddling_furnace_fettling	4	Q0358
+sec:chemical_allied	dry_colour_making	input	putty_powder	7	Q1220
+sec:chemical_allied	dry_colour_making	input	salt_cake	9 7	R0295 R1989
+sec:chemical_allied	dry_colour_making	input	saltpetre	4	R1216
+sec:chemical_allied	dry_colour_making	input	sand	4	R1214
+sec:chemical_allied	dry_colour_making	input	silver_salts	4	Q0360
+sec:chemical_allied	dry_colour_making	input	sulphate_of_ammonia	7	Q1218
+sec:chemical_allied	dry_colour_making	input	sulphate_of_zinc	4	R1217
+sec:chemical_allied	dry_colour_making	input	sulphuric_acid	4 9	R1220 R1985
+sec:chemical_allied	dry_colour_making	input	uranium_oxide	4	Q0359
+sec:chemical_allied	dry_colour_making	input	wood_charcoal	9	Q1212
+sec:chemical_allied	dry_colour_making	input	zaffre	4	Q0353 Q1207
+sec:chemical_allied	dry_colour_making	input	zinc_oxide	4	Q0354 Q1208
+sec:chemical_allied	dry_colour_making	output	cerulean_blue	7	Q1219
+sec:chemical_allied	dry_colour_making	output	chrome_green	7	Q0368
+sec:chemical_allied	dry_colour_making	output	cobalt_salts	7	Q1216
+sec:chemical_allied	dry_colour_making	output	colour_lakes	9	E619
+sec:chemical_allied	dry_colour_making	output	ivory_black	7	Q0367
+sec:chemical_allied	dry_colour_making	output	mineral_pigment_iron_oxides_ochres_c	9	R1990
+sec:chemical_allied	dry_colour_making	output	vermillion	7	R1227
+sec:chemical_allied	dyestuff_making	input	bleaching_powder	4	R2029
+sec:chemical_allied	dyestuff_making	input	blue_vitriol	9	Q0371
+sec:chemical_allied	dyestuff_making	input	chlorate_of_potash	9	R1235
+sec:chemical_allied	dyestuff_making	input	coal_tar	4	R2025
+sec:chemical_allied	dyestuff_making	input	nitrobenzol	4	R2027
+sec:chemical_allied	dyestuff_making	input	salt	9	R1236
+sec:chemical_allied	dyewood_extract_making	input	archil_lichens	9	Q1231
+sec:chemical_allied	dyewood_extract_making	input	carbonate_of_ammonia	9	Q1232
+sec:chemical_allied	dyewood_extract_making	input	chlorate_of_potash	9	R2037
+sec:chemical_allied	dyewood_extract_making	input	lime	9	R2034
+sec:chemical_allied	dyewood_extract_making	input	size_gelatine	9	R2036
+sec:chemical_allied	dyewood_extract_making	output	litmus	9	R2035
+sec:chemical_allied	essential_oil_distilling	input	caraway_seed	4	Q0409
+sec:chemical_allied	essential_oil_distilling	input	chamomile_flowers	4	Q0410
+sec:chemical_allied	essential_oil_distilling	input	cubebs	9	Q0414
+sec:chemical_allied	essential_oil_distilling	input	dill_seed	9	Q0415
+sec:chemical_allied	essential_oil_distilling	input	elder_flowers	9	Q0416
+sec:chemical_allied	essential_oil_distilling	input	herbs	4 7	Q0411 Q0419
+sec:chemical_allied	essential_oil_distilling	input	juniper_berries	4	R1249
+sec:chemical_allied	essential_oil_distilling	input	rose_flowers	7	Q0418
+sec:chemical_allied	essential_oil_distilling	input	water	9	Q0413
+sec:chemical_allied	essential_oil_distilling	input	west_indian_sandalwood	7	Q0421
+sec:chemical_allied	essential_oil_distilling	output	otto_of_roses	4	R1250
+sec:chemical_allied	fine_chemicals	input	benzine	9	Q1259
+sec:chemical_allied	fine_chemicals	input	bicarbonate_of_soda	9	Q1261
+sec:chemical_allied	fine_chemicals	input	caustic_potash	4	R2044
+sec:chemical_allied	fine_chemicals	input	chlorine	4	Q1255
+sec:chemical_allied	fine_chemicals	input	fusel_oil	9	Q1256
+sec:chemical_allied	fine_chemicals	input	hyposulphite_of_soda	9	Q1260
+sec:chemical_allied	fine_chemicals	input	liquid_ammonia	9	Q1257 Q1258
+sec:chemical_allied	fine_chemicals	input	muriatic_acid	9	R1256
+sec:chemical_allied	fine_chemicals	input	tartaric_acid	9	R2045
+sec:chemical_allied	fine_chemicals	output	cinchona_alkaloids_other	9	R0206
+sec:chemical_allied	firework_making	input	aluminium	7	Q0451
+sec:chemical_allied	firework_making	input	antimony_ore	4	Q0443
+sec:chemical_allied	firework_making	input	barium_chlorate	7	Q0453 Q1265
+sec:chemical_allied	firework_making	input	hydrogen_peroxide	7	Q0452
+sec:chemical_allied	firework_making	input	lamp_black	4	R1265
+sec:chemical_allied	firework_making	input	magnesium	7	Q0450 Q1263
+sec:chemical_allied	firework_making	input	quick_match	9	Q0446 Q1611
+sec:chemical_allied	firework_making	input	shellac	9	R1272
+sec:chemical_allied	firework_making	input	starch	9	R2046
+sec:chemical_allied	firework_making	input	strontium_nitrate	7	Q1264
+sec:chemical_allied	fish_oil_making	input	cod_livers	7	H0090
+sec:chemical_allied	fish_oil_making	input	porpoise_oil	9	Q0459
+sec:chemical_allied	fish_oil_making	output	fish_livers_and_refuse	9	Q1267
+sec:chemical_allied	fish_oil_making	output	porpoise_oil	9	Q0458
+sec:chemical_allied	glue_size_making	input	hides	9 7	R0265 R0272
+sec:chemical_allied	glue_size_making	input	horns_hoofs	4 9	R0261 R0265
+sec:chemical_allied	glue_size_making	input	naphtha	7	R0273 Q1284
+sec:chemical_allied	glue_size_making	input	soda_ash	7	Q1285
+sec:chemical_allied	glue_size_making	input	sodium_sulphide	7	Q1286
+sec:chemical_allied	glue_size_making	output	cow_hair	7	Q1287
+sec:chemical_allied	glue_size_making	output	steamed_bones_for_manure	9	H0079
+sec:chemical_allied	glycerine_recovery	output	stearine	9	Q0498
+sec:chemical_allied	gunpowder	input	lime_tree_wood	4	Q1293
+sec:chemical_allied	gunpowder	input	poplar_wood	4	Q1292
+sec:chemical_allied	gunpowder	input	wood_for_gunpowder_charcoal	4	Q1294 Q1295
+sec:chemical_allied	high_explosives	input	acetic_ethers	9	Q1627
+sec:chemical_allied	high_explosives	input	barium_nitrate	9 7	Q0521 Q0527 Q1305
+sec:chemical_allied	high_explosives	input	chlorate_of_potash	9	R2064
+sec:chemical_allied	high_explosives	input	gun_cotton	9 7	Q0519 Q0520 Q1298 Q1299 Q0525 Q1303 Q1304
+sec:chemical_allied	high_explosives	input	lamp_black	7	R1357
+sec:chemical_allied	high_explosives	input	linseed_oil	7	R1355
+sec:chemical_allied	high_explosives	input	nitrate_of_soda	7	R2066
+sec:chemical_allied	high_explosives	input	nitroglycerine	9 7	Q0524 Q1302 Q1297
+sec:chemical_allied	high_explosives	input	paraffin_wax	7	Q0528 Q1306
+sec:chemical_allied	high_explosives	input	prussiate_of_potash	7	Q0529
+sec:chemical_allied	high_explosives	input	rye	7	Q1308
+sec:chemical_allied	high_explosives	input	shellac	7	R1356
+sec:chemical_allied	high_explosives	output	nitroglycerine	9	Q0518
+sec:chemical_allied	high_explosives	output	picric_acid	7	Q1309
+sec:chemical_allied	isinglass_finings	input	hides	9	Q0548
+sec:chemical_allied	kelp_burning	output	pearl_and_pot_ashes	9	Q0556
+sec:chemical_allied	lampblack_making	input	bone_tar	9	H0091
+sec:chemical_allied	lampblack_making	input	coal_tar_pitch	9	R2068
+sec:chemical_allied	lampblack_making	input	oil_kind_not_stated	9 7	R0303 R0306
+sec:chemical_allied	lampblack_making	input	resin_and_tar_residues	9	Q1632
+sec:chemical_allied	lampblack_making	input	timber_sawn	9	Q1320 Q1772
+sec:chemical_allied	linseed_oil_boiling	input	rosin	4	Q1331
+sec:chemical_allied	lubricant_making	input	asbestos	7	Q1347
+sec:chemical_allied	lubricant_making	input	blown_oils	7	Q0600 Q1349
+sec:chemical_allied	lubricant_making	input	caoutchouc	9	R1415
+sec:chemical_allied	lubricant_making	input	fish_oil	7	R0344
+sec:chemical_allied	lubricant_making	input	french_chalk	7	Q1345
+sec:chemical_allied	lubricant_making	input	horse_flesh_and_grease	7	Q1348
+sec:chemical_allied	lubricant_making	input	lard	9	R1414
+sec:chemical_allied	lubricant_making	input	linseed_oil	9	R1416
+sec:chemical_allied	lubricant_making	input	mica	7	Q1346
+sec:chemical_allied	lubricant_making	input	mineral_oil	7	Q0599 Q1344
+sec:chemical_allied	lubricant_making	input	naphthalene	9	Q0597
+sec:chemical_allied	lubricant_making	input	rosin	9	Q0598
+sec:chemical_allied	lubricant_making	input	spermaceti	7	E038
+sec:chemical_allied	lubricant_making	input	whale_oil	4	R1412
+sec:chemical_allied	lubricant_making	output	burning_oil	7	S0130
+sec:chemical_allied	manure_making	input	blood	4	R0324
+sec:chemical_allied	manure_making	input	fish_livers_and_refuse	7	Q1355
+sec:chemical_allied	manure_making	input	glue_pieces	4	Q1778
+sec:chemical_allied	manure_making	input	gypsum	4	R0325
+sec:chemical_allied	manure_making	input	horns_hoofs	4 9	R0324 Q1777 R0326
+sec:chemical_allied	manure_making	input	mineral_phosphate	9 7	R0327 R0329
+sec:chemical_allied	manure_making	input	salt	4	R0325
+sec:chemical_allied	manure_making	input	shoddy_mungo	9	R0326 R0327
+sec:chemical_allied	match_making	input	antimony_ore	9	Q0612 Q1646
+sec:chemical_allied	match_making	input	bichromate_of_potash	9 7	R1445 Q0615
+sec:chemical_allied	match_making	input	broken_glass	7	Q0617
+sec:chemical_allied	match_making	input	chalk	7	R1453
+sec:chemical_allied	match_making	input	coal_tar_dyes	7	R1459
+sec:chemical_allied	match_making	input	gypsum	7	R1454
+sec:chemical_allied	match_making	input	manganese_ore	9 7	Q0610 Q0616
+sec:chemical_allied	match_making	input	mineral_pigment_iron_oxides_ochres_c	4	R1440
+sec:chemical_allied	match_making	input	minium	9 7	R1446 R1451
+sec:chemical_allied	match_making	input	paper	9	R2088
+sec:chemical_allied	match_making	input	prussian_blue	7	R1456
+sec:chemical_allied	match_making	input	saltpetre	4 9 7	R1442 R1447 R1452
+sec:chemical_allied	match_making	input	sand	4 7	R1439 R1455
+sec:chemical_allied	match_making	input	smalts	4 7	R1441 R1458
+sec:chemical_allied	match_making	input	vermillion	7	R1457
+sec:chemical_allied	match_making	input	wood_charcoal	9	Q0611 Q1647
+sec:chemical_allied	mordant_liquor_making	input	acetate_of_lime	9	Q0645
+sec:chemical_allied	mordant_liquor_making	input	bichromate_of_potash	9	R2094
+sec:chemical_allied	mordant_liquor_making	input	sulphuric_acid	9	R2292
+sec:chemical_allied	mordant_liquor_making	output	sulphate_of_lead	9	Q0646
+sec:chemical_allied	oil_refining	input	muriatic_acid	9	R1484
+sec:chemical_allied	oil_refining	input	seed_oils	4 9	R0350 R2098
+sec:chemical_allied	oil_refining	output	linseed_oil	9	R0356
+sec:chemical_allied	oil_refining	output	stearine	7	E156
+sec:chemical_allied	oil_refining	output	stearine_pitch	7	E156
+sec:chemical_allied	oil_refining_nonseed	input	bone_fat	9	R1487
+sec:chemical_allied	oil_refining_nonseed	input	manganese_ore	7	R0365
+sec:chemical_allied	oil_refining_nonseed	input	oil_castor	7	R2369
+sec:chemical_allied	oil_refining_nonseed	output	stearine	4 7	R0361 R0367
+sec:chemical_allied	paint_colour	input	arsenic	7	Q1374
+sec:chemical_allied	paint_colour	input	asphalt_or_bitumen	7	R1504
+sec:chemical_allied	paint_colour	input	borax	9	R2257
+sec:chemical_allied	paint_colour	input	clay	7	R1507
+sec:chemical_allied	paint_colour	input	driers	9	Q0686
+sec:chemical_allied	paint_colour	input	honey	7	R1510
+sec:chemical_allied	paint_colour	input	isinglass	9	R2293
+sec:chemical_allied	paint_colour	input	lamp_black	9	R2256
+sec:chemical_allied	paint_colour	input	lime	7	R1502
+sec:chemical_allied	paint_colour	input	litharge	7	R1511
+sec:chemical_allied	paint_colour	input	pitch	7	Q0691 Q1373
+sec:chemical_allied	paint_colour	input	prussian_blue	9	R2255
+sec:chemical_allied	paint_colour	input	satin_white_and_blanc_fixe	9	Q1664
+sec:chemical_allied	paint_colour	input	shellac	7	R1503
+sec:chemical_allied	paint_colour	input	size_gelatine	9 7	R1509 R2105
+sec:chemical_allied	paint_colour	input	tar	7	R1506
+sec:chemical_allied	paint_colour	input	vermillion	9	R2254
+sec:chemical_allied	paraffin_wax_refining	input	animal_charcoal	7	Q0703
+sec:chemical_allied	paraffin_wax_refining	input	benzine	7	Q0704
+sec:chemical_allied	paraffin_wax_refining	input	naphtha	9	Q0702
+sec:chemical_allied	paraffin_wax_refining	input	soda_ash	7	Q0705
+sec:chemical_allied	perfumery	input	alkanet	4	R0162
+sec:chemical_allied	perfumery	input	almonds	9	R0169
+sec:chemical_allied	perfumery	input	artificial_musk	7	H0064 Q0740
+sec:chemical_allied	perfumery	input	benzyl_esters	7	Q0741
+sec:chemical_allied	perfumery	input	bergamot	9 7	R0167 R0177
+sec:chemical_allied	perfumery	input	civet	4	Q0736
+sec:chemical_allied	perfumery	input	flowers	9	H0061
+sec:chemical_allied	perfumery	input	gum_benzoin	9	R0165
+sec:chemical_allied	perfumery	input	lard	4	R0154 Q1676
+sec:chemical_allied	perfumery	input	myrrh	9	R0165
+sec:chemical_allied	perfumery	input	nitrobenzol	9	R0166
+sec:chemical_allied	perfumery	input	nutmeg_and_mace_oils	7	R0172
+sec:chemical_allied	perfumery	input	orris_root	4	Q0737
+sec:chemical_allied	perfumery	input	otto_of_roses	4	R1548
+sec:chemical_allied	perfumery	input	rectified_spirit	7	Q0743
+sec:chemical_allied	perfumery	input	rose_flowers	4	Q0734
+sec:chemical_allied	perfumery	input	safflower	4	R0163
+sec:chemical_allied	perfumery	input	sandal_wood	4	R1549
+sec:chemical_allied	perfumery	input	sandalwood_oil	9	R0171
+sec:chemical_allied	perfumery	input	spices_cassia_lignea	4	Q0735
+sec:chemical_allied	perfumery	input	spices_cinnamon	9	R0168
+sec:chemical_allied	perfumery	input	spices_cloves	7	R0177
+sec:chemical_allied	perfumery	input	spices_nutmegs	9	R0170
+sec:chemical_allied	perfumery	input	vanilla	7	R0176
+sec:chemical_allied	perfumery	output	essential_oils	4	Q0732
+sec:chemical_allied	perfumery	output	perfumed_spirits	7	H0066
+sec:chemical_allied	photographic_materials	input	bichromate_of_potash	7	R2112
+sec:chemical_allied	photographic_materials	input	celluloid	7	Q1386
+sec:chemical_allied	photographic_materials	input	collodion	9	Q0756
+sec:chemical_allied	photographic_materials	input	gelatino_chloride_and_gelatino_bromide_p	7	Q1389
+sec:chemical_allied	photographic_materials	input	hyposulphite_of_soda	4 9 7	Q1382 Q1388 Q1786
+sec:chemical_allied	photographic_materials	input	liquid_ammonia	9	Q0757
+sec:chemical_allied	photographic_materials	input	sal_ammoniac	9 7	Q0761 Q1788
+sec:chemical_allied	photographic_materials	input	silver_salts	7	Q1387
+sec:chemical_allied	seed_crushing	input	castor_seed	9	Q0899
+sec:chemical_allied	seed_crushing	input	coconuts	9	Q0900
+sec:chemical_allied	seed_crushing	input	hemp_seed	9	Q0896
+sec:chemical_allied	seed_crushing	input	niger_seed	9 7	E154 R1674
+sec:chemical_allied	seed_crushing	input	olives	9	Q0901
+sec:chemical_allied	seed_crushing	input	sesame_seed	9	Q0898
+sec:chemical_allied	seed_crushing	input	sunflower_seed	9	Q0897
+sec:chemical_allied	soap_making	input	copperas	7	R2162
+sec:chemical_allied	soap_making	input	lamp_black	7	R2163
+sec:chemical_allied	soap_making	input	lard	7	R1709
+sec:chemical_allied	soap_making	input	nitrobenzol	9	R1701
+sec:chemical_allied	soap_making	input	olive_oil	7	R1708
+sec:chemical_allied	soap_making	input	ultramarine	7	Q1461
+sec:chemical_allied	soap_making	output	muriate_of_potash	4	E847
+sec:chemical_allied	soap_making	output	soap	7	E632
+sec:chemical_allied	soft_soap_boiling	input	coconut_oil	9	E1249
+sec:chemical_allied	soft_soap_boiling	input	fish_oil	4	E831
+sec:chemical_allied	soft_soap_boiling	input	oleine	9	R1717
+sec:chemical_allied	soft_soap_boiling	input	palm_oil	9	R1718
+sec:chemical_allied	soft_soap_boiling	input	poppy_oil	9	Q0937
+sec:chemical_allied	soft_soap_boiling	input	rape_oil	4	R1711
+sec:chemical_allied	soft_soap_boiling	input	rosin	9	E738 Q0940
+sec:chemical_allied	soft_soap_boiling	input	seal_oil	4	Q1706
+sec:chemical_allied	soft_soap_boiling	input	seed_oils	9	Q0938
+sec:chemical_allied	soft_soap_boiling	input	silicate_of_soda	9	Q0941
+sec:chemical_allied	soft_soap_boiling	input	soda_ash	9	Q0942
+sec:chemical_allied	sulphuric_acid_making	input	saltpetre	4	R0139
+sec:chemical_allied	sulphuric_acid_making	output	salt_cake	9	R1765
+sec:chemical_allied	sulphuric_acid_making	output	sulphate_of_potash	4	E848
+sec:chemical_allied	tallow_melting	output	greaves_and_rendered_tissue	9	H0101
+sec:chemical_allied	tallow_melting	output	stearine	7	R2387
+sec:chemical_allied	tar_distilling	input	creosote	7	Q1488
+sec:chemical_allied	tar_distilling	input	lime	9	R2183
+sec:chemical_allied	tar_distilling	output	ammoniacal_liquor	9	R1780
+sec:chemical_allied	textile_finishing_materials	input	smalts	4	R1800
+sec:chemical_allied	textile_finishing_materials	output	epsom_salts_and_glaubers_salt	7	S0241
+sec:chemical_allied	textile_oil_making	input	caustic_soda	7	R0348
+sec:chemical_allied	textile_oil_making	input	oil_kind_not_stated	7	R0349
+sec:chemical_allied	textile_oil_making	output	oleine	9	R0345
+sec:chemical_allied	turpentine_making	input	water	9	Q1036
+sec:chemical_allied	turpentine_making	output	rosin_pitch	9	H0104
+sec:chemical_allied	varnish_making	input	aloes	4	R1838
+sec:chemical_allied	varnish_making	input	amber	9 7	R1846 R2207
+sec:chemical_allied	varnish_making	input	annatto_flag	4	Q1047 Q1515
+sec:chemical_allied	varnish_making	input	benzine	7	Q1523
+sec:chemical_allied	varnish_making	input	canada_balsam	4 9	Q1044 Q1049
+sec:chemical_allied	varnish_making	input	caoutchouc	9 7	R1851 R2210
+sec:chemical_allied	varnish_making	input	carbon_bisulphide	7	Q1524
+sec:chemical_allied	varnish_making	input	coal_tar_dyes	7	Q1525
+sec:chemical_allied	varnish_making	input	copperas	9	R1852
+sec:chemical_allied	varnish_making	input	dammar_resin	7	Q1521
+sec:chemical_allied	varnish_making	input	dammer	7	R1862
+sec:chemical_allied	varnish_making	input	dragons_blood	4	Q1046 Q1514
+sec:chemical_allied	varnish_making	input	driers	7	Q1052
+sec:chemical_allied	varnish_making	input	elemi	4 9 7	R1850 R1863 R2202
+sec:chemical_allied	varnish_making	input	gamboge	4 9	R1837 R1856
+sec:chemical_allied	varnish_making	input	gum_animi	4 9	Q1045 Q1048
+sec:chemical_allied	varnish_making	input	gum_benzoin	4 7	E545 R1865
+sec:chemical_allied	varnish_making	input	gum_mastic	4 9	R1833 R1848
+sec:chemical_allied	varnish_making	input	litharge	9	R1854
+sec:chemical_allied	varnish_making	input	manila_copal	7	Q1050
+sec:chemical_allied	varnish_making	input	minium	9	R2205
+sec:chemical_allied	varnish_making	input	naphtha	9 7	R2204 R2208
+sec:chemical_allied	varnish_making	input	naphthalene	7	Q1051
+sec:chemical_allied	varnish_making	input	saffron	4	R2203
+sec:chemical_allied	varnish_making	input	sandarac	4 9 7	R1834 Q1510 R1849 R1861
+sec:chemical_allied	varnish_making	input	sugar_of_lead	9	R1853
+sec:chemical_allied	varnish_making	input	tung_oil	7	Q1520
+sec:chemical_allied	varnish_making	input	turmeric	4 9	R1836 R1855
+sec:chemical_allied	varnish_making	input	venice_turpentine	4 7	Q1511 Q1522
+sec:chemical_allied	wood_distilling	input	soda_ash	7	R2215
+sec:chemical_allied	wood_distilling	input	sulphuric_acid	7	R2216
+sec:chemical_allied	wood_distilling	output	acetic_ethers	9	Q1533
+sec:chemical_allied	wood_distilling	output	creosote	4	R1878
+sec:chemical_allied	wood_distilling	output	crude_turpentine	7	Q1073
+sec:chemical_allied	wood_distilling	output	naphtha	9	Q1072 Q1534
+sec:chemical_allied	wood_distilling	output	pine_oil	7	Q1074 Q1077
+sec:clay_stone_building	abrasive_paper	input	wood_pulp	4	Q1551
+sec:clay_stone_building	artificial_stone_concrete_goods_making	input	calcined_flint	4	Q1555
+sec:clay_stone_building	artificial_stone_concrete_goods_making	input	clay	4	R2232
+sec:clay_stone_building	artificial_stone_concrete_goods_making	input	gravel	9	Q0037 Q1110
+sec:clay_stone_building	artificial_stone_concrete_goods_making	input	hydraulic_lime	9	Q0038
+sec:clay_stone_building	artificial_stone_concrete_goods_making	input	lime	9	R1938
+sec:clay_stone_building	artificial_stone_concrete_goods_making	input	silicate_of_soda	4	Q1556
+sec:clay_stone_building	asphalt_paving_block_making	input	chalk	9	R0967
+sec:clay_stone_building	asphalt_paving_block_making	input	gravel	9	Q0057 Q1112 Q1560
+sec:clay_stone_building	asphalt_paving_block_making	input	lime	9	R0968
+sec:clay_stone_building	brick_making	input	marl	4	Q0174
+sec:clay_stone_building	brick_making	input	moulding_loam	4	Q0175
+sec:clay_stone_building	brick_making	input	salt	9	R0629
+sec:clay_stone_building	brick_making	input	wood	4	Q1147
+sec:clay_stone_building	cement_lime	input	blast_furnace_slag	7	R0602
+sec:clay_stone_building	cement_lime	input	marl	4	Q0235 Q1574
+sec:clay_stone_building	china_making	input	ball_clay	9	Q0264
+sec:clay_stone_building	china_making	input	bones	4 9 7	R0653 R0656 R0657 R0658
+sec:clay_stone_building	china_making	input	borax	4	R0655
+sec:clay_stone_building	china_making	input	enamel_frit	4	Q1579
+sec:clay_stone_building	china_making	input	felspar	9 7	Q0263 Q0267
+sec:clay_stone_building	china_making	input	marl	4	Q1184 Q1578 Q1755
+sec:clay_stone_building	civil_engineering	input	granite	9	Q1580
+sec:clay_stone_building	clay_pipe_making	input	clay	4 9 7	R0665 R0666 R0667
+sec:clay_stone_building	clay_pipe_making	input	pipe_clay	4 7	Q0282 Q1582 Q0287
+sec:clay_stone_building	crucible_making	input	borax	9	R1198
+sec:clay_stone_building	crucible_making	input	clay	4 9 7	R0668 R0669 R0670
+sec:clay_stone_building	crucible_making	input	coal	4	R1195
+sec:clay_stone_building	crucible_making	input	coke	9	R1197
+sec:clay_stone_building	crucible_making	input	grog	4 9	Q0315 Q0320 Q1590
+sec:clay_stone_building	crucible_making	input	ground_flint	9	Q0319 Q1589
+sec:clay_stone_building	crucible_making	input	quartz_and_silica	9	Q0321 Q1591
+sec:clay_stone_building	crucible_making	input	sand	9	R1196
+sec:clay_stone_building	crucible_making	input	stourbridge_clay	9	Q0317 Q1587
+sec:clay_stone_building	crucible_making	input	sulphuric_acid	7	R0671
+sec:clay_stone_building	earthenware_tile_making	input	boracic_acid	7	Q0387
+sec:clay_stone_building	earthenware_tile_making	input	borax	4	R2237
+sec:clay_stone_building	earthenware_tile_making	input	flint_glass	4	R1239
+sec:clay_stone_building	earthenware_tile_making	input	ground_flint	4 9 7	H0387 H0389 H0390
+sec:clay_stone_building	earthenware_tile_making	input	gypsum	4 9	R0646 R0650
+sec:clay_stone_building	earthenware_tile_making	input	marl	9	Q0381
+sec:clay_stone_building	earthenware_tile_making	input	white_lead	4	R0644
+sec:clay_stone_building	earthenware_tile_making	input	zaffre	9	Q0380 Q1601
+sec:clay_stone_building	fireclay_goods	input	clay	4 9 7	R0631 R0632 R0633
+sec:clay_stone_building	fireclay_goods	input	grog	7	Q0438
+sec:clay_stone_building	fireclay_goods	input	sand	7	R1259
+sec:clay_stone_building	fireclay_goods	output	crucibles	7	Q0439
+sec:clay_stone_building	flint_glass_making	input	bone_ash	4	Q1764
+sec:clay_stone_building	flint_glass_making	input	borax	9	R0680
+sec:clay_stone_building	flint_glass_making	input	broken_glass	4	Q1271
+sec:clay_stone_building	flint_glass_making	input	chalk	7	R1297
+sec:clay_stone_building	flint_glass_making	input	cryolite	7	Q0470
+sec:clay_stone_building	flint_glass_making	input	flints	9	Q1765
+sec:clay_stone_building	flint_glass_making	input	fluor_spar	9	Q1614
+sec:clay_stone_building	flint_glass_making	input	mineral_phosphate	4	R2288
+sec:clay_stone_building	flint_glass_making	input	quartz_and_silica	7	Q1276
+sec:clay_stone_building	flint_glass_making	input	salt_cake	7	R1295
+sec:clay_stone_building	flint_glass_making	input	soda_ash	7	R1296
+sec:clay_stone_building	flint_glass_making	input	wood_charcoal	9	R2240
+sec:clay_stone_building	flint_glass_making	input	zinc_oxide	9	Q1615
+sec:clay_stone_building	flint_glass_making	output	glass	4 7	R1294 R2238
+sec:clay_stone_building	glass_bottle_making	input	basalt	9	Q0489
+sec:clay_stone_building	glass_bottle_making	input	chalk	7	R1323
+sec:clay_stone_building	glass_bottle_making	input	enamel_frit	4	Q0484
+sec:clay_stone_building	glass_bottle_making	input	lime	4	R0703
+sec:clay_stone_building	glass_bottle_making	input	pearl_and_pot_ashes	7	R1322
+sec:clay_stone_building	line_construction	input	gutta_percha	4	Q1642
+sec:clay_stone_building	line_construction	input	tarred_hemp_yarn	4	Q1643
+sec:clay_stone_building	mirror_silvering	input	silver	7	Q0644
+sec:clay_stone_building	plaster_making	input	coke	7	R0607
+sec:clay_stone_building	potters_materials_grinding	output	ground_flint	4	H0394
+sec:clay_stone_building	roofing_felt_making	input	creosote	9	Q1697
+sec:clay_stone_building	roofing_felt_making	input	felt	9	Q0846 Q1695
+sec:clay_stone_building	roofing_felt_making	input	paper	9	R1619
+sec:clay_stone_building	sheet_plate_glass_making	input	chalk	9 7	R0692 R0698
+sec:clay_stone_building	sheet_plate_glass_making	input	manganese_ore	7	R1687
+sec:clay_stone_building	sheet_plate_glass_making	input	putty_powder	4	Q0926
+sec:clay_stone_building	stone_dressing	input	granite	9 7	H0371 H0372
+sec:clay_stone_building	stone_dressing	input	sand	4 9	R0624 R0625
+sec:clay_stone_building	stoneware_sanitary_making	input	calcined_flint	9	Q0985
+sec:clay_stone_building	stoneware_sanitary_making	input	chalk	4 9	R1754 R1756
+sec:clay_stone_building	stoneware_sanitary_making	input	china_clay	9	R1757
+sec:clay_stone_building	stoneware_sanitary_making	input	clay	4 9 7	R0662 R0663 R2268 Q0976
+sec:clay_stone_building	stoneware_sanitary_making	input	cornish_stone	9	Q0982
+sec:clay_stone_building	stoneware_sanitary_making	input	felspar	4	Q0977 Q1713
+sec:clay_stone_building	stoneware_sanitary_making	input	flints	9	Q0983
+sec:clay_stone_building	stoneware_sanitary_making	input	sand	4	R1753
+sec:clay_stone_building	stoneware_sanitary_making	input	zaffre	9	Q0984
+sec:clay_stone_building	terracotta_faience	input	marl	9	Q1003
+sec:clay_stone_building	terracotta_faience	input	sand	4	R0634
+sec:clothing	artificial_flower_making	input	raw_feathers	4	Q0034
+sec:clothing	artificial_flower_making	input	wire_rods	4	Q0033
+sec:clothing	cap_making	output	hats	7	R0781
+sec:clothing	felt_hat_making	input	beer_grounds	4	H0417
+sec:clothing	felt_hat_making	input	bichromate_of_potash	9	R0775
+sec:clothing	felt_hat_making	input	borax	9 7	R0774 R2042
+sec:clothing	felt_hat_making	input	glue	4	R0769
+sec:clothing	felt_hat_making	input	mohair_alpaca	4	E1162
+sec:clothing	felt_hat_making	input	skins_furs_pelts_beaver	4	R0765
+sec:clothing	felt_hat_making	input	skins_furs_pelts_rabbit	4 9	R0766 R0772
+sec:clothing	felt_hat_making	input	water	7	Q1253
+sec:clothing	fur_dressing_dyeing	input	butter	4	H0430
+sec:clothing	fur_dressing_dyeing	input	gypsum	4	R0786
+sec:clothing	fur_dressing_dyeing	input	olive_oil	9	R0787
+sec:clothing	fur_dressing_dyeing	input	plaster_of_paris	4	Q0478
+sec:clothing	fur_dressing_dyeing	input	sand	4	R1307
+sec:clothing	fur_dressing_dyeing	input	whiting	4	Q0479
+sec:clothing	hatters_fur_cutting	input	nitrate_of_mercury	4 9	H0427 H0428
+sec:clothing	hatters_fur_cutting	output	glue_pieces	9	R0784
+sec:clothing	laundry_work	input	hard_soap	9	R0819
+sec:clothing	laundry_work	input	tungstate_of_soda	4	H0462
+sec:clothing	laundry_work	input	ultramarine	9	H0463
+sec:clothing	leather_glove_making	input	alum	4	R1393
+sec:clothing	leather_glove_making	input	kid_skins	4	R0803
+sec:clothing	millinery	input	artificial_flowers_and_ornamental_feathe	7	H0469
+sec:clothing	millinery	input	shellac	9	R1467
+sec:clothing	millinery	input	whale_fins	9	Q0639
+sec:clothing	millinery	output	hats	7	R0823
+sec:clothing	ornamental_feather_dressing	input	brimstone	9	R0822
+sec:clothing	ornamental_feather_dressing	output	ostrich_feathers	7	H0465
+sec:clothing	silk_hat_making	input	whale_fins	4	R0776
+sec:clothing	straw_hat_bonnet_making	input	straw	4	Q0988
+sec:clothing	straw_hat_bonnet_making	output	hats	4	R0780
+sec:clothing	straw_plait_making	input	straw	4	Q1800
+sec:clothing	umbrella_making	input	canes_rattans_not_ground	9	R0800
+sec:clothing	umbrella_making	input	partridge_wood	4	H0447
+sec:clothing	walking_stick_making	input	canes_and_sticks_unmounted	7	H0450
+sec:clothing	walking_stick_making	input	lime	4	R1870
+sec:clothing	walking_stick_making	input	partridge_wood	4 9	H0448 H0449
+sec:clothing	walking_stick_making	input	pumice	4	Q1057
+sec:clothing	walking_stick_making	input	whale_fins	4 9	Q1056 Q1058
+sec:food_drink_tobacco	aerated_water_making	input	acid_and_carbonate_for_carbonic_acid_gas	9	H0027
+sec:food_drink_tobacco	aerated_water_making	input	beet_sugar	7	R0925
+sec:food_drink_tobacco	aerated_water_making	input	bicarbonate_of_potash	9	Q0008
+sec:food_drink_tobacco	aerated_water_making	input	carbonate_of_magnesia	9	Q0007
+sec:food_drink_tobacco	aerated_water_making	input	marble	7	H0029
+sec:food_drink_tobacco	aerated_water_making	input	rochelle_salt	9	Q0009
+sec:food_drink_tobacco	aerated_water_making	input	soda_ash	7	Q0014
+sec:food_drink_tobacco	bacon_curing	input	molasses	4	Q0061
+sec:food_drink_tobacco	bacon_curing	input	raw_sugar	4	Q0060
+sec:food_drink_tobacco	baking_powder_health_saline_making	input	alum	9	R0974
+sec:food_drink_tobacco	baking_powder_health_saline_making	input	carbonate_of_ammonia	9 7	Q0066 Q0072
+sec:food_drink_tobacco	baking_powder_health_saline_making	input	flour	7	Q0074
+sec:food_drink_tobacco	baking_powder_health_saline_making	input	maize	7	Q0073
+sec:food_drink_tobacco	baking_powder_health_saline_making	input	potato_starch	9 7	Q0067 Q0075
+sec:food_drink_tobacco	baking_powder_health_saline_making	input	rice	9 7	Q0068 Q0076
+sec:food_drink_tobacco	baking_powder_health_saline_making	input	soda_ash	7	Q0077
+sec:food_drink_tobacco	biscuit_cake_making	input	fresh_milk	4	Q0092
+sec:food_drink_tobacco	biscuit_cake_making	input	molasses	4	R0981
+sec:food_drink_tobacco	biscuit_cake_making	input	water	4	Q0091
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	albumen	4	Q0099
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	asphalt_or_bitumen	9 7	R1004 R1019
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	borax	9	R1002
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	caoutchouc	7	R1016
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	coal_tar_dyes	9	Q0103 Q0107
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	copperas	4 9	Q0097 Q0108
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	gum_arabic	9 7	R0996 R1018
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	ivory_black	9 7	Q0101 Q0114
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	lamp_black	9 7	R1007 R1013
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	linseed_oil	9	R0999
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	liquid_ammonia	9	Q0104
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	litharge	9	R1001
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	muriatic_acid	9	Q0110
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	naphtha	9	R1005
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	olive_oil	4	Q0098
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	paraffin_wax	7	R1020
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	rape_oil	7	R1017
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	refined_sugar	4 9	Q0095 Q0109 Q0112
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	shellac	9	R1003 Q0106
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	soft_soap	9	R1008
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	spermaceti	4 9 7	R0985 R0997 R1015
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	spirits	9	Q0105
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	tallow	9	R1000 Q0111
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	vinegar	4 9 7	R0986 R0998 R1014
+sec:food_drink_tobacco	blacking_blacklead_polish_making	input	whale_oil	9	R1006
+sec:food_drink_tobacco	bottling	input	casks	9	R1046
+sec:food_drink_tobacco	bottling	input	refined_sugar	9	R1045
+sec:food_drink_tobacco	bottling	output	aerated_waters	7	S0020
+sec:food_drink_tobacco	bread_baking	input	alum	9	R1060
+sec:food_drink_tobacco	bread_baking	input	bicarbonate_of_soda	9	Q0159
+sec:food_drink_tobacco	bread_baking	input	lime	9	R1061
+sec:food_drink_tobacco	bread_baking	input	potatoes	4	Q0156
+sec:food_drink_tobacco	brewed_soft_drink_making	input	brandy	4	Q0165
+sec:food_drink_tobacco	brewed_soft_drink_making	input	citric_acid	7	R1073
+sec:food_drink_tobacco	brewed_soft_drink_making	input	citrus_fruit	4	Q0164
+sec:food_drink_tobacco	brewed_soft_drink_making	input	cream_of_tartar	9	R1070
+sec:food_drink_tobacco	brewed_soft_drink_making	input	eggs	4	Q0166
+sec:food_drink_tobacco	brewed_soft_drink_making	input	gum_arabic	9	R1069
+sec:food_drink_tobacco	brewed_soft_drink_making	input	isinglass	4	R1065
+sec:food_drink_tobacco	brewed_soft_drink_making	input	raisins_and_currants	4	Q0163
+sec:food_drink_tobacco	brewed_soft_drink_making	input	tartaric_acid	4	R2234
+sec:food_drink_tobacco	brewing	input	bleaching_powder	9	Q1751
+sec:food_drink_tobacco	brewing	input	caustic_potash	9	Q1752
+sec:food_drink_tobacco	brewing	input	cocculus_indicus	4	R0006
+sec:food_drink_tobacco	brewing	input	hop_substitutes	7	H0002 S0024
+sec:food_drink_tobacco	brewing	input	kainit	9	Q1750
+sec:food_drink_tobacco	brewing	input	lignum_quassia	9	R0011
+sec:food_drink_tobacco	brewing	input	liquorice	4	R0005
+sec:food_drink_tobacco	brewing	input	sugar	7	E627
+sec:food_drink_tobacco	british_wine_making	input	apples	7	Q0180
+sec:food_drink_tobacco	british_wine_making	input	argol	7	Q0181
+sec:food_drink_tobacco	british_wine_making	input	glucose	7	R1087
+sec:food_drink_tobacco	british_wine_making	input	glycerine	7	R1088
+sec:food_drink_tobacco	butter_blending	input	fresh_milk	7	Q0193
+sec:food_drink_tobacco	cheese_making	input	saffron	9	R1146
+sec:food_drink_tobacco	cheese_making	input	sour_milk_whey	9	R1147
+sec:food_drink_tobacco	cider_making	input	cider_apples_and_perry_pears	7	H0012
+sec:food_drink_tobacco	cider_making	input	isinglass	7	R0052
+sec:food_drink_tobacco	cigar_making	input	gum_arabic	9	Q0272
+sec:food_drink_tobacco	cigar_making	input	tobacco_manufactured	7	R1155
+sec:food_drink_tobacco	cigar_making	input	water	7	Q0275
+sec:food_drink_tobacco	cocoa_chocolate_making	input	coke	7	R0084
+sec:food_drink_tobacco	cocoa_chocolate_making	input	dextrine	7	R0082
+sec:food_drink_tobacco	cocoa_chocolate_making	input	flour	7	R0082
+sec:food_drink_tobacco	cocoa_chocolate_making	input	rice	7	R0082
+sec:food_drink_tobacco	cocoa_chocolate_making	input	spices_cassia_lignea	9	R0078
+sec:food_drink_tobacco	cocoa_chocolate_making	input	spices_cloves	7	R0080
+sec:food_drink_tobacco	fruit_canning	input	fresh_fruit_and_vegetables_for_canning	9	H0051
+sec:food_drink_tobacco	fruit_juice_cordial_making	input	bitter_almond_oil	7	Q1280
+sec:food_drink_tobacco	fruit_juice_cordial_making	input	glycerine	7	Q1281
+sec:food_drink_tobacco	fruit_juice_cordial_making	input	pimento	7	Q0475
+sec:food_drink_tobacco	fruit_juice_cordial_making	input	red_sanders	7	R1306
+sec:food_drink_tobacco	fruit_juice_cordial_making	input	spices_cloves	7	R1305
+sec:food_drink_tobacco	fruit_juice_cordial_making	input	spirits	9 7	R1301 R1304
+sec:food_drink_tobacco	fruit_juice_cordial_making	input	tartaric_acid	9	R1302
+sec:food_drink_tobacco	glucose_making	input	lime	9	R0071
+sec:food_drink_tobacco	glucose_making	input	sago_and_tapioca	9	Q1619
+sec:food_drink_tobacco	glucose_making	input	sulphurous_acid	9	Q0496
+sec:food_drink_tobacco	ice_making	input	brine	7	Q0535
+sec:food_drink_tobacco	invert_sugar_making	input	animal_charcoal	7	R1359
+sec:food_drink_tobacco	invert_sugar_making	input	chalk	7	Q0537
+sec:food_drink_tobacco	invert_sugar_making	input	molasses	9 7	R0072 R0073
+sec:food_drink_tobacco	jam_fruit_preserving	input	citrus_fruit	9	Q1317
+sec:food_drink_tobacco	jam_fruit_preserving	input	gooseberries	7	Q0552
+sec:food_drink_tobacco	jam_fruit_preserving	output	crystallized_fruit_and_candied_peel	4 9	H0044 H0048
+sec:food_drink_tobacco	jam_fruit_preserving	output	jam_factory_waste_water	7	H0050
+sec:food_drink_tobacco	lard_rendering	input	rough_fat	9	R1385
+sec:food_drink_tobacco	lard_rendering	output	tallow	9	R1384
+sec:food_drink_tobacco	malting	input	wood	9	Q0601 Q1645
+sec:food_drink_tobacco	margarine_making	input	butter	9	Q0605
+sec:food_drink_tobacco	margarine_making	input	olive_oil	7	R1432
+sec:food_drink_tobacco	margarine_making	input	palm_kernel_oil	7	R1431
+sec:food_drink_tobacco	margarine_making	input	palm_oil	9	E028
+sec:food_drink_tobacco	margarine_making	input	rough_fat	7	R1433
+sec:food_drink_tobacco	margarine_making	input	seed_oils	7	Q0606 Q0607
+sec:food_drink_tobacco	margarine_making	input	stearine	7	E031 Q0608
+sec:food_drink_tobacco	margarine_making	output	stearine	7	E029
+sec:food_drink_tobacco	meat_fish_preserving	input	boracic_acid	9	Q0624 Q1358
+sec:food_drink_tobacco	meat_fish_preserving	input	borax	9	R2089 Q0623
+sec:food_drink_tobacco	meat_fish_preserving	input	refined_sugar	4	Q0620
+sec:food_drink_tobacco	meat_fish_preserving	input	saltpetre	4 9	R1461 R2090
+sec:food_drink_tobacco	meat_fish_preserving	input	water	7	Q1361
+sec:food_drink_tobacco	patent_still_distilling	input	currants	7	Q0728
+sec:food_drink_tobacco	patent_still_distilling	input	dates	9 7	Q0724 Q0727
+sec:food_drink_tobacco	patent_still_distilling	input	locust_beans	9	Q0725
+sec:food_drink_tobacco	patent_still_distilling	input	oats	9	Q0722
+sec:food_drink_tobacco	patent_still_distilling	input	potatoes	7	Q0726
+sec:food_drink_tobacco	patent_still_distilling	input	refined_sugar	9	Q0723
+sec:food_drink_tobacco	patent_still_distilling	input	rice	7	R1544
+sec:food_drink_tobacco	patent_still_distilling	input	rye	9	Q0721
+sec:food_drink_tobacco	patent_still_distilling	input	starch	7	R1545
+sec:food_drink_tobacco	patent_still_distilling	input	yeast	9	R0028
+sec:food_drink_tobacco	pickle_making	input	acetic_acid	9	Q0774
+sec:food_drink_tobacco	pickle_making	input	blue_vitriol	4	Q0770
+sec:food_drink_tobacco	pickle_making	input	fruit	4	Q0771 Q1685
+sec:food_drink_tobacco	pickle_making	input	refined_sugar	9	Q0775
+sec:food_drink_tobacco	pickle_making	input	saltpetre	9	R1568
+sec:food_drink_tobacco	pickle_making	input	spirits	9	Q0776
+sec:food_drink_tobacco	pot_still_distilling	input	peat	4 9	R1580 R1582
+sec:food_drink_tobacco	pot_still_distilling	output	distillery_residues	7	Q0793 Q0794
+sec:food_drink_tobacco	pot_still_distilling	output	fusel_oil	9	Q0792
+sec:food_drink_tobacco	pot_still_distilling	output	low_wines	7	Q0795
+sec:food_drink_tobacco	rectifying_compounding	input	almond_oil	4	R2137
+sec:food_drink_tobacco	rectifying_compounding	input	almonds	7	R1613
+sec:food_drink_tobacco	rectifying_compounding	input	angelica_root	7	Q0839
+sec:food_drink_tobacco	rectifying_compounding	input	animal_charcoal	4	R2135
+sec:food_drink_tobacco	rectifying_compounding	input	aniseed	7	R1612
+sec:food_drink_tobacco	rectifying_compounding	input	bay_leaves	7	Q0836
+sec:food_drink_tobacco	rectifying_compounding	input	brandy	7	Q0832
+sec:food_drink_tobacco	rectifying_compounding	input	caramel	4	Q0824
+sec:food_drink_tobacco	rectifying_compounding	input	caraway_seed	7	Q0838
+sec:food_drink_tobacco	rectifying_compounding	input	cardamom	7	R1614
+sec:food_drink_tobacco	rectifying_compounding	input	chillies	9	Q0830
+sec:food_drink_tobacco	rectifying_compounding	input	citron_lemon_and_orange_peel	7	Q0840
+sec:food_drink_tobacco	rectifying_compounding	input	citrus_fruit	9	Q0829
+sec:food_drink_tobacco	rectifying_compounding	input	creosote	9	R1606 Q1411
+sec:food_drink_tobacco	rectifying_compounding	input	essential_oils	4 7	Q0825 Q0826 Q0834
+sec:food_drink_tobacco	rectifying_compounding	input	fennel_seed	7	Q0837
+sec:food_drink_tobacco	rectifying_compounding	input	fruit	7	Q0833
+sec:food_drink_tobacco	rectifying_compounding	input	liquorice	9	R0037
+sec:food_drink_tobacco	rectifying_compounding	input	mace	4 7	Q0822 Q0835
+sec:food_drink_tobacco	rectifying_compounding	input	olive_oil	4	R2136
+sec:food_drink_tobacco	rectifying_compounding	input	salt	9	R1605
+sec:food_drink_tobacco	rectifying_compounding	input	spices_cinnamon	4 7	R1603 R1609
+sec:food_drink_tobacco	rectifying_compounding	input	spices_cloves	4 7	R1602 R1610
+sec:food_drink_tobacco	rectifying_compounding	input	spices_nutmegs	7	R1611
+sec:food_drink_tobacco	rectifying_compounding	input	star_anise	4	Q0823
+sec:food_drink_tobacco	rectifying_compounding	input	turpentine_oil	9	R0038
+sec:food_drink_tobacco	rectifying_compounding	input	wood_charcoal	4	R2134
+sec:food_drink_tobacco	rectifying_compounding	output	liqueurs_and_cordials	7	H0003
+sec:food_drink_tobacco	rectifying_compounding	output	spirits	4 7	R0035 R0041
+sec:food_drink_tobacco	rice_milling	output	rice_husks	4	Q1694
+sec:food_drink_tobacco	sauce_condiment_making	input	essential_oils	7	Q0886
+sec:food_drink_tobacco	sauce_condiment_making	input	salt	7	R1650
+sec:food_drink_tobacco	sauce_condiment_making	input	soya_beans	7	Q0884
+sec:food_drink_tobacco	sauce_condiment_making	input	wheat	7	Q0885
+sec:food_drink_tobacco	sausage_making	input	wheat_offals	4	R1652
+sec:food_drink_tobacco	spice_grinding	input	flour	4	R1735
+sec:food_drink_tobacco	spice_grinding	input	mustard_seed	4	Q0960
+sec:food_drink_tobacco	spice_grinding	input	turmeric	4	R1736
+sec:food_drink_tobacco	spice_grinding	output	mustard	4	Q0961
+sec:food_drink_tobacco	starch_making	input	alkali	4	R2171
+sec:food_drink_tobacco	starch_making	input	sulphate_of_zinc	4	R1741
+sec:food_drink_tobacco	starch_making	input	sulphuric_acid	4	R1740
+sec:food_drink_tobacco	starch_making	input	turpentine_oil	4	R1739
+sec:food_drink_tobacco	starch_making	output	flummery	4	E1047
+sec:food_drink_tobacco	starch_making	output	gluten	4	Q0965 Q1470
+sec:food_drink_tobacco	sugar_confectionery_making	input	artificial_fruit_essences	9	H0040
+sec:food_drink_tobacco	sugar_confectionery_making	input	balsam_of_tolu	4	H0038
+sec:food_drink_tobacco	sugar_refining	output	sugar_scum	9	H0032
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	aniseed	4	R1819
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	carbonate_of_ammonia	7	Q1507
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	chamomile_flowers	9	Q1031
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	dye_woods_logwood	9 7	R2193 Q1032 R2199
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	essential_oils	7	Q1505
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	figs	4	Q1028
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	glycerine	7	R2197
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	gum_arabic	7	Q1509
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	honey	7	R2196
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	lime	7	R2195
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	molasses	4	R1818
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	refined_sugar	7	Q1508
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	salt	4 7	R1817 R2198
+sec:food_drink_tobacco	tobacco_cutting_snuff	input	starch	9	R1822
+sec:food_drink_tobacco	vinegar_making	input	beer	4	R2303
+sec:food_drink_tobacco	vinegar_making	input	birch_chips	9	Q1733
+sec:food_drink_tobacco	vinegar_making	input	refined_sugar	4	Q1732
+sec:food_drink_tobacco	vinegar_making	input	starch	7	Q1526
+sec:food_drink_tobacco	vinegar_making	input	sulphuric_acid	4	R2278
+sec:food_drink_tobacco	vinegar_making	input	wine_and_sour_wine	4	Q1731
+sec:food_drink_tobacco	vinegar_making	input	yeast	4 9	R0050 R2277
+sec:iron_steel_engineering	black_plate_rolling	input	charcoal_refined_wrought_iron	4	H0195 H0229
+sec:iron_steel_engineering	black_plate_rolling	input	sand	9	R1944
+sec:iron_steel_engineering	black_plate_rolling	input	steel_ingots_bars	9 7	R0490 R0491
+sec:iron_steel_engineering	black_plate_rolling	input	sulphuric_acid	9	R1943
+sec:iron_steel_engineering	bolt_screw_rivet_making	input	creosote	7	R1038
+sec:iron_steel_engineering	cable_making	input	chattertons_compound	9	Q0212
+sec:iron_steel_engineering	cable_making	input	copper	7	R0509 S0029
+sec:iron_steel_engineering	cable_making	input	tarred_hemp_yarn	4	Q0206 Q1573
+sec:iron_steel_engineering	chain_anchor_making	input	scrap_iron	4	R1134
+sec:iron_steel_engineering	chain_anchor_making	output	anchors_and_grapnels	7	H0281
+sec:iron_steel_engineering	chain_anchor_making	output	chains_and_chain_cables	7	H0280
+sec:iron_steel_engineering	copper_brass_wire_drawing	output	brass_and_copper_wire	4 9 7	H0216 H0250 H0217 H0251 H0218 H0252
+sec:iron_steel_engineering	crucible_steel_making	input	bar_iron_for_conversion_into_steel	4 9 7	H0179 H0181 H0182 H0184
+sec:iron_steel_engineering	crucible_steel_making	input	clay	9	R0465
+sec:iron_steel_engineering	crucible_steel_making	input	enamel_frit	9	Q0334 Q1595
+sec:iron_steel_engineering	crucible_steel_making	input	glass	4 7	R0462 R0469
+sec:iron_steel_engineering	crucible_steel_making	input	tungsten	7	H0185
+sec:iron_steel_engineering	crucible_steel_making	input	wrought_iron	4	Q0330
+sec:iron_steel_engineering	crucible_steel_making	output	steel_ingots	4 7	R0463 R0467
+sec:iron_steel_engineering	cutlery_making	input	wrought_iron	4	Q0346
+sec:iron_steel_engineering	edge_tool_file_saw_making	input	coal	4	R1243
+sec:iron_steel_engineering	edge_tool_file_saw_making	input	oil_kind_not_stated	9	R1244
+sec:iron_steel_engineering	edge_tool_file_saw_making	input	steel_ingots	4 9	Q1236 Q1604
+sec:iron_steel_engineering	edge_tool_file_saw_making	input	steel_ingots_bars	4	R2038
+sec:iron_steel_engineering	edge_tool_file_saw_making	input	swedish_bar_iron	4	Q1761
+sec:iron_steel_engineering	edge_tool_file_saw_making	output	files_and_rasps	7	H0261
+sec:iron_steel_engineering	edge_tool_file_saw_making	output	saws_and_machine_knives	7	H0262
+sec:iron_steel_engineering	electrical_machinery_instrument_making	input	wrought_iron	9	Q0395
+sec:iron_steel_engineering	engine_building	input	pig_iron	4	Q1251
+sec:iron_steel_engineering	galvanising	input	coke	9	R1310
+sec:iron_steel_engineering	galvanising	input	sand	9	R1311
+sec:iron_steel_engineering	galvanising	input	sulphuric_acid	9	R0495
+sec:iron_steel_engineering	galvanising	input	tin	9	R1309
+sec:iron_steel_engineering	galvanising	output	flux_skimmings	7	H0202 H0236
+sec:iron_steel_engineering	glow_arc_lamp_making	output	arc_lamps_and_search_lights	7	H0278
+sec:iron_steel_engineering	iron_founding	input	cow_hair	4	H0164 H0175
+sec:iron_steel_engineering	iron_founding	input	puddling_furnace_fettling	9	Q1628
+sec:iron_steel_engineering	iron_puddling	input	fluor_spar	4	Q1770
+sec:iron_steel_engineering	iron_puddling	input	iron_ore	4 9	R0449 R0451
+sec:iron_steel_engineering	iron_puddling	input	refined_metal	4	Q1768
+sec:iron_steel_engineering	iron_puddling	output	malleable_iron_in_puddled_bars	4 7	H0159 H0170 H0163 H0174
+sec:iron_steel_engineering	iron_smelting	input	blast	4	Q0540
+sec:iron_steel_engineering	iron_smelting	output	tar	9	R1367
+sec:iron_steel_engineering	iron_steel_shipbuilding	input	spelter	7	R1370
+sec:iron_steel_engineering	machinery_making	output	agricultural_machinery	7	H0270
+sec:iron_steel_engineering	machinery_making	output	machine_tools	7	H0269
+sec:iron_steel_engineering	machinery_making	output	textile_machinery	7	H0268
+sec:iron_steel_engineering	metal_bedstead_making	input	wrought_iron	4	Q0627
+sec:iron_steel_engineering	metal_button_making	input	copper	9	R1466
+sec:iron_steel_engineering	metal_button_making	input	pewter	4 9	Q0629 Q0636
+sec:iron_steel_engineering	metal_button_making	input	pig_lead	9	Q0633
+sec:iron_steel_engineering	metal_button_making	input	sand	4	R1464
+sec:iron_steel_engineering	metal_button_making	input	silver	9	Q0632
+sec:iron_steel_engineering	metal_button_making	input	steel_ingots	9	Q0635
+sec:iron_steel_engineering	metal_button_making	input	wire_rods	4	Q0630
+sec:iron_steel_engineering	metal_button_making	input	wrought_iron	9	Q0634
+sec:iron_steel_engineering	nail_making	input	wrought_iron	4 7	H0285 Q0649
+sec:iron_steel_engineering	needle_fishhook_making	input	coal	4	R1470
+sec:iron_steel_engineering	needle_fishhook_making	input	emery	4	Q1652
+sec:iron_steel_engineering	needle_fishhook_making	input	olive_oil	4	R2251
+sec:iron_steel_engineering	needle_fishhook_making	input	putty	4	Q1653
+sec:iron_steel_engineering	needle_fishhook_making	input	putty_powder	4	Q1654
+sec:iron_steel_engineering	needle_fishhook_making	input	soap	4	R2253
+sec:iron_steel_engineering	needle_fishhook_making	input	wheat_offals	4	R2252
+sec:iron_steel_engineering	needle_fishhook_making	input	wood_sawdust_and_chips	4	Q1655
+sec:iron_steel_engineering	nonmetal_button_making	input	gold_leaf_and_gold_thread	4	Q0664
+sec:iron_steel_engineering	nonmetal_button_making	input	gum_arabic	9	Q0669
+sec:iron_steel_engineering	nonmetal_button_making	input	ivory	9	R1481
+sec:iron_steel_engineering	nonmetal_button_making	input	tortoise_or_turtle_shell_unmanufactured	9	Q0670
+sec:iron_steel_engineering	pewter_making	input	bismuth	4	Q0746 Q1678
+sec:iron_steel_engineering	pewter_making	input	pewter	4	Q0747
+sec:iron_steel_engineering	pewter_making	input	spelter	4	R1554
+sec:iron_steel_engineering	pin_smallware_making	input	beer	4	R2262
+sec:iron_steel_engineering	pin_smallware_making	input	cream_of_tartar	4	R1570
+sec:iron_steel_engineering	pin_smallware_making	input	paper	4	R1572
+sec:iron_steel_engineering	pin_smallware_making	input	wine_lees	4	Q0781 Q1688 Q1790
+sec:iron_steel_engineering	primary_secondary_battery_making	input	quicksilver	4	R2298
+sec:iron_steel_engineering	primary_secondary_battery_making	input	silver	4	Q1791
+sec:iron_steel_engineering	safe_making	input	gypsum	9	Q0878
+sec:iron_steel_engineering	sanitary_water_appliances	input	calcined_flint	9	Q1434
+sec:iron_steel_engineering	small_arms_making	input	emery	4	Q1705
+sec:iron_steel_engineering	small_arms_making	input	oil_kind_not_stated	4	R2266
+sec:iron_steel_engineering	small_arms_making	input	pig_lead	4	Q1704
+sec:iron_steel_engineering	soldering_tinware	input	fine_gold	4	Q1467
+sec:iron_steel_engineering	soldering_tinware	input	glue	4	R2168
+sec:iron_steel_engineering	soldering_tinware	input	gold_size	4	Q1466
+sec:iron_steel_engineering	soldering_tinware	input	gum_arabic	4	Q1468
+sec:iron_steel_engineering	soldering_tinware	input	isinglass	4	R2166
+sec:iron_steel_engineering	soldering_tinware	input	lamp_black	4	R2165
+sec:iron_steel_engineering	soldering_tinware	input	nitric_acid	4	R0503
+sec:iron_steel_engineering	soldering_tinware	input	pig_lead	4	R0500
+sec:iron_steel_engineering	soldering_tinware	input	tin	4	R0500
+sec:iron_steel_engineering	soldering_tinware	input	tinplate_and_sheet_iron	9	H0203 H0237
+sec:iron_steel_engineering	soldering_tinware	input	varnish	4 9	R1734 R2167
+sec:iron_steel_engineering	steel_making	input	fluxes	4	Q1474
+sec:iron_steel_engineering	steel_making	input	tar	9	R2173
+sec:iron_steel_engineering	steel_rolling_forging	input	steel_ingots_bars	9 7	R0478 R2174
+sec:iron_steel_engineering	steel_rolling_forging	input	sulphuric_acid	9	R2175
+sec:iron_steel_engineering	stove_grate_founding	input	limestone	9	R2271
+sec:iron_steel_engineering	stove_grate_founding	input	moulding_loam	9	Q1714
+sec:iron_steel_engineering	structural_steelwork	input	rolled_iron_and_steel_bars_angles_and_gi	7	H0273
+sec:iron_steel_engineering	tinplate_making	input	muriatic_acid	4 7	R0479 R2190
+sec:iron_steel_engineering	tinplate_making	input	sal_ammoniac	4	R1812
+sec:iron_steel_engineering	tinplate_making	input	sheepskins	9	Q1728
+sec:iron_steel_engineering	tinplate_making	input	steel_ingots_bars	9	E222
+sec:iron_steel_engineering	tinplate_making	input	wood_sawdust_and_chips	4	Q1020 Q1726
+sec:iron_steel_engineering	tinplate_making	input	zinc_chloride	7	H0193 H0227
+sec:iron_steel_engineering	tinplate_making	output	copperas	4	Q1021
+sec:iron_steel_engineering	tinplate_making	output	scrap_iron	7	E226
+sec:iron_steel_engineering	tube_making	input	brass	9	R1823
+sec:iron_steel_engineering	tube_making	input	oil_kind_not_stated	4	R2276
+sec:iron_steel_engineering	tube_making	input	skelp	4 9	H0205 H0239 H0207 H0241
+sec:iron_steel_engineering	tube_making	output	copper_and_brass_tubes	4	Q1729
+sec:iron_steel_engineering	tube_making	output	cycles	7	H0300
+sec:iron_steel_engineering	tube_making	output	scrap_iron	7	R2392
+sec:iron_steel_engineering	wire_rope_making	input	copper_wire	9	Q1069
+sec:leather_canvas_rubber	canvas_waterproofing	input	pumice	9	Q0223
+sec:leather_canvas_rubber	canvas_waterproofing	input	size_gelatine	9	R1119
+sec:leather_canvas_rubber	canvas_waterproofing	input	tallow	9	Q1169
+sec:leather_canvas_rubber	canvas_waterproofing	input	turpentine_oil	9	R1973
+sec:leather_canvas_rubber	chrome_tanning	input	chromic_acid_and_sodium_thiosulphate	7	H0407
+sec:leather_canvas_rubber	chrome_tanning	output	leather_undressed	7	R0729
+sec:leather_canvas_rubber	currying	input	caustic_soda	7	Q0340
+sec:leather_canvas_rubber	currying	input	oil_kind_not_stated	4	R1202
+sec:leather_canvas_rubber	currying	input	oleine	9	E041
+sec:leather_canvas_rubber	currying	input	stale_urine	4	E1205
+sec:leather_canvas_rubber	currying	input	sulphuric_acid	9	R2236
+sec:leather_canvas_rubber	leather_japanning	input	pumice	9	Q1774
+sec:leather_canvas_rubber	machinery_belting	input	hides	7	R0755
+sec:leather_canvas_rubber	parchment_making	input	ass_skins	4	Q0709
+sec:leather_canvas_rubber	parchment_making	input	french_chalk	7	H0414
+sec:leather_canvas_rubber	parchment_making	input	goat_skins	4	Q0708
+sec:leather_canvas_rubber	parchment_making	input	kid_skins	4	Q0707
+sec:leather_canvas_rubber	parchment_making	input	pumice	4	Q1669 Q1670 Q1785
+sec:leather_canvas_rubber	parchment_making	input	raw_furs	4	Q0710
+sec:leather_canvas_rubber	rubber_goods	input	antimony_ore	4	R1639
+sec:leather_canvas_rubber	rubber_goods	input	asphalt_or_bitumen	4	R1641
+sec:leather_canvas_rubber	rubber_goods	input	carbon_bisulphide	9	Q0868
+sec:leather_canvas_rubber	rubber_goods	input	cotton_piece_goods	9	Q1418
+sec:leather_canvas_rubber	rubber_goods	input	french_chalk	4 9	Q0862 Q0867
+sec:leather_canvas_rubber	rubber_goods	input	golden_sulphide_of_antimony	9	Q0870
+sec:leather_canvas_rubber	rubber_goods	input	mineral_pigment_iron_oxides_ochres_c	9	R1643
+sec:leather_canvas_rubber	rubber_goods	input	muriatic_acid	4	R1640
+sec:leather_canvas_rubber	rubber_goods	input	plumbago	4	R1642
+sec:leather_canvas_rubber	rubber_goods	input	rape_oil	7	R0797
+sec:leather_canvas_rubber	rubber_goods	input	seed_oils	7	R0797
+sec:leather_canvas_rubber	rubber_goods	input	shellac	9	R2140
+sec:leather_canvas_rubber	rubber_proofing	input	carbon_bisulphide_and_chloride_of_sulphu	9 7	H0436 H0438
+sec:leather_canvas_rubber	rubber_proofing	input	liquid_ammonia	9	Q0875 Q1421
+sec:leather_canvas_rubber	rubber_proofing	input	proofing_cloth	7	H0437
+sec:leather_canvas_rubber	rubber_reclaiming	input	asphalt_or_bitumen	7	R2147
+sec:leather_canvas_rubber	rubber_reclaiming	input	balata	7	Q1433
+sec:leather_canvas_rubber	rubber_reclaiming	input	brimstone	7	R2143
+sec:leather_canvas_rubber	rubber_reclaiming	input	caoutchouc	9	R2141
+sec:leather_canvas_rubber	rubber_reclaiming	input	carbon_bisulphide	9	Q1428
+sec:leather_canvas_rubber	rubber_reclaiming	input	carbon_tetrachloride	7	Q1431
+sec:leather_canvas_rubber	rubber_reclaiming	input	chalk	7	R2145
+sec:leather_canvas_rubber	rubber_reclaiming	input	litharge	7	R2146
+sec:leather_canvas_rubber	rubber_reclaiming	input	oil_castor	7	R2144
+sec:leather_canvas_rubber	rubber_reclaiming	input	reclaiming_agents	7	H0441
+sec:leather_canvas_rubber	rubber_reclaiming	input	vulcanite	9	Q1427
+sec:leather_canvas_rubber	rubber_reclaiming	input	zinc_oxide	7	Q1432
+sec:leather_canvas_rubber	sack_making	input	jute	9	R2265
+sec:leather_canvas_rubber	saddlery_harness	input	hames_and_saddletrees	7	H0455
+sec:leather_canvas_rubber	tanning	input	acetic_acid	9	Q1802
+sec:leather_canvas_rubber	tanning	input	cork_tree_bark	4	E1190
+sec:leather_canvas_rubber	tanning	input	cutch	4 9	E1187 E1199 E1229 R0719
+sec:leather_canvas_rubber	tanning	input	larch_bark	4	E1191
+sec:leather_canvas_rubber	tanning	input	oxalic_acid	7	R2181
+sec:leather_canvas_rubber	tanning	input	spent_tan	4 9	R1770 R2273
+sec:leather_canvas_rubber	tanning	input	willow_bark	4	E1192
+sec:leather_canvas_rubber	tawing_light_leather	input	archil	4	E1220
+sec:leather_canvas_rubber	tawing_light_leather	input	cochineal	4	E1218
+sec:leather_canvas_rubber	tawing_light_leather	input	dye_woods_logwood	7	R1796
+sec:leather_canvas_rubber	tawing_light_leather	input	indigo	4	E1219
+sec:leather_canvas_rubber	tawing_light_leather	input	lime	4	R2274
+sec:leather_canvas_rubber	tawing_light_leather	input	olive_oil	9 7	R1787 R1793
+sec:leather_canvas_rubber	tawing_light_leather	input	orpiment	9	Q0999 Q1717 Q1805
+sec:leather_canvas_rubber	tawing_light_leather	input	rye_meal	4	R0741
+sec:leather_canvas_rubber	tawing_light_leather	input	saffron	4	E1221
+sec:leather_canvas_rubber	tawing_light_leather	input	sheepskins	4 9	E1214 R0736
+sec:leather_canvas_rubber	tawing_light_leather	input	skins_furs_pelts_goat_undressed	4 9 7	E1182 R0735 R0742
+sec:leather_canvas_rubber	tawing_light_leather	input	stale_urine	7	R1795
+sec:leather_canvas_rubber	tawing_light_leather	input	tin_salts	4	E1217
+sec:leather_canvas_rubber	tawing_light_leather	output	wool	4	R2275
+sec:leather_canvas_rubber	tyre_making	input	proofed_canvas_and_calendered_rubber_she	7	H0445
+sec:mines_quarries	coal_mining	input	timber_sawn	4	R2235
+sec:mines_quarries	coal_mining	input	wire_ropes	4	Q1187
+sec:mines_quarries	coke_byproduct_recovery	input	caustic_soda	7	R1170
+sec:mines_quarries	coke_byproduct_recovery	input	sulphuric_acid	7	R1169
+sec:mines_quarries	coke_making	input	pitch	9	Q0295
+sec:mines_quarries	coke_making	output	coal_tar	9	E149
+sec:mines_quarries	coke_making	output	lamp_black	9	R0305
+sec:mines_quarries	coke_making	output	sulphate_of_ammonia	9	E149
+sec:mines_quarries	colliery_minerals	output	limestone	7	R2325
+sec:mines_quarries	colliery_minerals	output	pyrites	7	R2326
+sec:mines_quarries	limestone_quarrying	output	building_stone	7	S0126
+sec:mines_quarries	patent_fuel_making	input	alum	4	R1535
+sec:mines_quarries	patent_fuel_making	input	coal	7	R2371
+sec:mines_quarries	patent_fuel_making	input	coal_ashes_and_cinders	4	Q0716
+sec:mines_quarries	patent_fuel_making	input	salt	4	R1534
+sec:mines_quarries	patent_fuel_making	input	tar	4	R1533
+sec:mines_quarries	salt_boiling	input	salt	7	R2376
+sec:mines_quarries	shale_oil_refining	input	alkali	9	R1679
+sec:mines_quarries	shale_oil_refining	input	animal_charcoal	7	Q0914
+sec:mines_quarries	shale_oil_refining	output	acid_tar	9 7	Q1451 Q1452
+sec:mines_quarries	shale_oil_refining	output	paraffin_wax	9 7	R1682 Q0913 Q0910
+sec:mines_quarries	shale_retorting	output	liquid_ammonia	7	Q0922
+sec:mines_quarries	slate_quarrying	input	explosives	7	R2384
+sec:mines_quarries	slate_quarrying	input	timber_sawn	7	S0204
+sec:mines_quarries	slate_quarrying	output	cornish_stone	7	S0206
+sec:mines_quarries	stone_quarrying	output	granite	4	Q0975
+sec:miscellaneous	artificial_teeth_making	input	celluloid	9	H0508 Q0045
+sec:miscellaneous	artificial_teeth_making	input	china_clay	4	R0885
+sec:miscellaneous	artificial_teeth_making	input	ivory	4	R0884
+sec:miscellaneous	artificial_teeth_making	input	oxide_of_titanium	9	H0509
+sec:miscellaneous	band_instrument_making	input	plane_tree_wood	4 9	H0523 H0524
+sec:miscellaneous	billiard_table_making	input	billiard_cloth	4	H0534
+sec:miscellaneous	fancy_article_making	output	fancy_cases	7	H0552
+sec:miscellaneous	fancy_article_making	output	papier_mache_and_fancy_articles	4	H0551
+sec:miscellaneous	gut_string_making	input	alkali	4 9	R1342 R1344
+sec:miscellaneous	gut_string_making	input	alum	4	R1341
+sec:miscellaneous	gut_string_making	input	brimstone	4	R1343
+sec:miscellaneous	optical_instrument_making	input	cement	4	Q1658
+sec:miscellaneous	optical_instrument_making	input	emery	4	Q1657
+sec:miscellaneous	optical_instrument_making	input	glass	4 9	R0892 R2100
+sec:miscellaneous	optical_instrument_making	input	leather	9	R2099
+sec:miscellaneous	optical_instrument_making	input	pig_iron	4	Q0678
+sec:miscellaneous	optical_instrument_making	input	pumice	4	Q1659
+sec:miscellaneous	optical_instrument_making	input	rouge_and_emery	4	Q1660
+sec:miscellaneous	optical_instrument_making	input	sheet_and_plate_glass	4	Q0677
+sec:miscellaneous	optical_instrument_making	input	wood	9	Q1364 Q1779
+sec:miscellaneous	organ_building	input	organ_wood_and_metal	4	H0520
+sec:miscellaneous	organ_building	input	wood	4	Q0684
+sec:miscellaneous	piano_making	input	lime_tree_wood	4	H0517
+sec:miscellaneous	piano_making	input	wood	4	Q0766
+sec:miscellaneous	picture_frame_making	input	casein	7	Q0778
+sec:miscellaneous	picture_frame_making	input	gypsum	4	R0917
+sec:miscellaneous	pipe_making	input	clay	9	R1577
+sec:miscellaneous	scientific_instrument_making	input	quartz_and_silica	7	Q0888
+sec:miscellaneous	surgical_bandage_dressing_making	input	caoutchouc	4	R0896
+sec:miscellaneous	surgical_bandage_dressing_making	input	dextrine	9	R0895
+sec:miscellaneous	surgical_bandage_dressing_making	input	flax_tow	9	Q0990
+sec:miscellaneous	surgical_bandage_dressing_making	input	gypsum	9	R0894
+sec:miscellaneous	surgical_bandage_dressing_making	output	carbolised_tow	9	Q0991
+sec:miscellaneous	surgical_dental_instrument_making	input	fine_gold	4	Q1481
+sec:miscellaneous	surgical_dental_instrument_making	input	linseed_oil	4	R2179
+sec:miscellaneous	surgical_dental_instrument_making	input	silver	4	Q1482
+sec:miscellaneous	surgical_dental_instrument_making	input	tantalum	7	H0531
+sec:miscellaneous	surgical_dental_instrument_making	input	vulcanite	9	H0530
+sec:miscellaneous	talking_machine_making	input	carnauba_wax	7	H0526
+sec:miscellaneous	toy_making	input	hazel_wood	4 9	H0555 H0557
+sec:miscellaneous	toy_making	input	poplar_wood	4	H0556
+sec:miscellaneous	toy_making	output	dolls	7	H0558
+sec:other_metals	antimony_smelting	input	antimony_glass	7	Q1108
+sec:other_metals	antimony_smelting	input	argol	4	Q0024
+sec:other_metals	antimony_smelting	input	black_flux	4	Q1104
+sec:other_metals	antimony_smelting	input	coal	4 9	R1928 R1933
+sec:other_metals	antimony_smelting	input	glaubers_salt	7	Q1106
+sec:other_metals	antimony_smelting	input	hammer_scale	4	Q0022 Q1103
+sec:other_metals	antimony_smelting	input	salt_cake	4 9 7	R0949 R0952 R1932
+sec:other_metals	antimony_smelting	input	saltpetre	4	R1929
+sec:other_metals	antimony_smelting	input	soda_ash	4 9 7	R0950 Q0026 Q1737 Q0029
+sec:other_metals	antimony_smelting	input	wood_charcoal	4 9 7	R0951 Q0027 Q1107
+sec:other_metals	antimony_smelting	output	antimony_slag	4	Q0025
+sec:other_metals	arsenic_refining	input	arsenic	7	R0521
+sec:other_metals	arsenic_refining	input	coal	9 7	R0519 R0520
+sec:other_metals	brass_founding	input	bisulphate_of_potash	9	Q1127
+sec:other_metals	brass_founding	input	clay	4	R1957
+sec:other_metals	brass_founding	input	enamel_frit	9	Q1126
+sec:other_metals	brass_founding	input	fireclay	9	Q1129
+sec:other_metals	brass_founding	input	fluor_spar	9	Q0146 Q1125
+sec:other_metals	brass_founding	input	pig_lead	4 9 7	Q0143 Q0147 Q1135
+sec:other_metals	brass_founding	input	plumbago	9	R1958
+sec:other_metals	brass_founding	input	spiegeleisen	7	Q1134
+sec:other_metals	brass_founding	input	wood_charcoal	4	Q0142 Q1123
+sec:other_metals	brass_founding	output	bronze	9	Q1743
+sec:other_metals	brass_founding	output	zinc_oxide	9	Q1567
+sec:other_metals	brassware_making	input	close_joint_iron_and_steel_tubes	7	H0337
+sec:other_metals	brassware_making	input	copper	9	R2285
+sec:other_metals	brassware_making	input	pig_lead	9	Q1745
+sec:other_metals	brassware_making	input	sheet_iron	9	H0335
+sec:other_metals	brassware_making	input	spelter	9	R2286
+sec:other_metals	brassware_making	output	cased_tubes	9	H0336
+sec:other_metals	brassware_making	output	zinc_oxide	9	Q1746
+sec:other_metals	cased_tube_making	input	brass	9	R1125
+sec:other_metals	cased_tube_making	input	hoops_bars_and_rods	9	Q0234
+sec:other_metals	cased_tube_making	input	sheet_iron	9	Q1171
+sec:other_metals	cased_tube_making	input	solder	9	Q1173
+sec:other_metals	cased_tube_making	input	wrought_iron	9	Q1172
+sec:other_metals	copper_rolling	input	sheet_iron	9	Q1191
+sec:other_metals	copper_smelting	input	brimstone	9	Q0304
+sec:other_metals	copper_smelting	input	burnt_ore	7	R2329
+sec:other_metals	copper_smelting	input	coke	7	R0534
+sec:other_metals	copper_smelting	input	hammer_scale	4	Q0301
+sec:other_metals	copper_smelting	input	quartz_and_silica	7	Q0306
+sec:other_metals	copper_smelting	output	arsenic	4 9	R0529 R0530
+sec:other_metals	copper_smelting	output	copper_regulus	4	R1178
+sec:other_metals	copper_smelting	output	silver_and_gold	7	Q1192
+sec:other_metals	copper_sulphate_making	input	brimstone	4 9	R0535 R0539
+sec:other_metals	copper_sulphate_making	input	copper_ore	4	R0536
+sec:other_metals	coppersmithing	input	blood	9	R0550 R0551
+sec:other_metals	coppersmithing	input	copper	7	R0552
+sec:other_metals	coppersmithing	input	lime	9	R0551
+sec:other_metals	coppersmithing	input	linseed_oil	4	R0549
+sec:other_metals	coppersmithing	input	minium	4	R0549
+sec:other_metals	electroplating	input	bisulphate_of_soda	9	Q0404
+sec:other_metals	electroplating	input	blue_vitriol	9	Q0400
+sec:other_metals	electroplating	input	brass	9	R1246
+sec:other_metals	electroplating	input	caustic_soda	9	Q0402
+sec:other_metals	electroplating	input	liquid_ammonia	9	Q0401
+sec:other_metals	electroplating	input	mercury_salts	9	Q1250
+sec:other_metals	electroplating	input	nitric_acid	9	R2040
+sec:other_metals	electroplating	input	pearl_and_pot_ashes	9	Q1249
+sec:other_metals	electroplating	input	silver	4 9	H0362 Q1248 Q1243
+sec:other_metals	electroplating	input	steel_ingots	4	Q1245
+sec:other_metals	electroplating	input	sulphate_of_zinc	9	R1245
+sec:other_metals	electroplating	input	sulphuric_acid	9	R2039
+sec:other_metals	electroplating	input	unplated_goods	7	H0365
+sec:other_metals	electroplating	input	wrought_iron	4	Q1244
+sec:other_metals	electroplating	output	copper	7	R2041
+sec:other_metals	gold_leaf_thread_making	input	gypsum	4	R2242
+sec:other_metals	gold_leaf_thread_making	input	paper	4	R2243
+sec:other_metals	gold_leaf_thread_making	input	silver_gilt_wire	4	Q0500 Q1622
+sec:other_metals	gold_leaf_thread_making	input	silver_rod_and_gold_leaf	4 9	H0354 H0355
+sec:other_metals	gold_leaf_thread_making	input	vinegar	4	R2244
+sec:other_metals	gold_refining	input	copper	4 7	R0587 R2061
+sec:other_metals	gold_refining	input	corrosive_sublimate	4	R2289
+sec:other_metals	gold_refining	input	muriatic_acid	4	R2245
+sec:other_metals	gold_refining	input	pig_lead	4	Q1624 Q1766
+sec:other_metals	gold_refining	input	refiners_sweepings_and_residues_containi	4	H0344
+sec:other_metals	gold_refining	input	saltpetre	4 7	R1337 R2290
+sec:other_metals	gold_refining	output	blue_vitriol	4 7	R0588 R0591 Q1290
+sec:other_metals	gold_refining	output	silver	7	Q0508
+sec:other_metals	jewellery_making	input	gum_mastic	4	R0595
+sec:other_metals	jewellery_making	input	salt	4 9	R0594 R0596
+sec:other_metals	lead_goods_making	input	antimony_regulus	9	Q0568 Q1326
+sec:other_metals	lead_goods_making	input	tin	9	R1388
+sec:other_metals	lead_goods_making	input	wood_charcoal	4	R2249
+sec:other_metals	lead_smelting_refining	input	coke	4 9	R1390 R1391
+sec:other_metals	lead_smelting_refining	input	fluor_spar	4	Q0573
+sec:other_metals	lead_smelting_refining	input	iron_ore	9	R1392
+sec:other_metals	lead_smelting_refining	output	blast_furnace_slag	9	R2070
+sec:other_metals	lead_smelting_refining	output	lead_slag	4	Q0572
+sec:other_metals	nickel_aluminium_bismuth_metal_refining	input	alumina_and_cryolite	7	H0325
+sec:other_metals	nickel_aluminium_bismuth_metal_refining	input	brimstone	4	R1475
+sec:other_metals	nickel_aluminium_bismuth_metal_refining	input	muriatic_acid	9	R0523
+sec:other_metals	nickel_aluminium_bismuth_metal_refining	input	pearl_and_pot_ashes	4	Q0661
+sec:other_metals	nickel_aluminium_bismuth_metal_refining	input	water_gas	7	H0320
+sec:other_metals	nickel_aluminium_bismuth_metal_refining	input	wood_charcoal	4 9	R0524 Q0660
+sec:other_metals	silver_refining	input	coal	9	R1694
+sec:other_metals	silver_refining	input	pearl_and_pot_ashes	9	R2300
+sec:other_metals	silver_refining	input	pig_lead	4	Q1455 Q1703
+sec:other_metals	silver_refining	input	wood_ashes	4	Q1454
+sec:other_metals	silver_refining	output	litharge	4 9	R0582 R2157
+sec:other_metals	silver_refining	output	silver	4	Q1456
+sec:other_metals	silversmithing	input	borax	4	R0597
+sec:other_metals	silversmithing	input	refined_gold_and_silver	7	H0359
+sec:other_metals	solder_white_metal_making	input	bismuth	4 9 7	R1723 R1732 Q0948
+sec:other_metals	solder_white_metal_making	input	brass	4	R1725
+sec:other_metals	solder_white_metal_making	input	silver	4 9	Q0944 Q0950
+sec:other_metals	solder_white_metal_making	input	spelter	4 9 7	R1724 Q0949 Q0956
+sec:other_metals	solder_white_metal_making	input	wood_charcoal	9	Q0951
+sec:other_metals	solder_white_metal_making	output	britannia_metal	9	Q1708
+sec:other_metals	solder_white_metal_making	output	pewter	9	Q1707
+sec:other_metals	tin_smelting	input	coal	4	R1805
+sec:other_metals	tin_smelting	input	fluor_spar	4 9	Q1011 Q1724
+sec:other_metals	tin_smelting	input	lime	4	R1804
+sec:other_metals	tin_smelting	output	tin_slimes_and_slags	4	Q1012 Q1721
+sec:other_metals	watch_making	input	osmiridium	7	Q1059
+sec:other_metals	white_lead_making	input	coke	4	R1874
+sec:other_metals	white_lead_making	input	horse_manure	9	Q1734
+sec:other_metals	zinc_smelting	input	spelter	7	R2400
+sec:other_metals	zinc_smelting	input	zinc_oxide	4	Q1094
+sec:other_metals	zinc_smelting	output	cadmium	9	Q1814
+sec:other_metals	zinc_smelting	output	lead_ore	4	R1922
+sec:paper_printing	artists_materials_making	input	badger_hair	9	Q0050
+sec:paper_printing	artists_materials_making	input	bear_hair	9	Q0051
+sec:paper_printing	artists_materials_making	input	bees_wax	7	R0966
+sec:paper_printing	artists_materials_making	input	camel_hair	9	Q0049
+sec:paper_printing	artists_materials_making	input	dextrine	9	R0908
+sec:paper_printing	artists_materials_making	input	gum_senegal	9	R0908
+sec:paper_printing	artists_materials_making	input	gum_tragacanth	9	R0908
+sec:paper_printing	artists_materials_making	input	horse_hair	9	R0956
+sec:paper_printing	artists_materials_making	input	isinglass	9	R0908
+sec:paper_printing	artists_materials_making	input	litharge	7	R1940
+sec:paper_printing	artists_materials_making	input	poppy_oil	7	Q0053 Q1111
+sec:paper_printing	artists_materials_making	input	raw_feathers	9	Q0048
+sec:paper_printing	artists_materials_making	input	size_gelatine	9	R0908
+sec:paper_printing	artists_materials_making	input	turpentine_oil	9	R0955
+sec:paper_printing	artists_materials_making	input	varnish	7	Q0052 Q0054
+sec:paper_printing	artists_materials_making	input	vermillion	9	R2282
+sec:paper_printing	bookbinding	input	coloured_paper	4	Q0131
+sec:paper_printing	bookbinding	input	isinglass	4	R2233
+sec:paper_printing	bookbinding	output	ruled_paper	7	H0480
+sec:paper_printing	cardboard_box_making	input	sand	9	R1122
+sec:paper_printing	die_sinking	input	die_steel	4 9	H0568 H0569
+sec:paper_printing	gold_reservoir_pen_making	input	silver	4	Q1626
+sec:paper_printing	gold_reservoir_pen_making	output	gold_pens	7	H0498
+sec:paper_printing	letterpress_printing	input	alkali	4	R1394
+sec:paper_printing	letterpress_printing	input	gold_leaf_and_gold_thread	4	Q1638
+sec:paper_printing	lithographic_printing	input	alum	9	R1404
+sec:paper_printing	lithographic_printing	input	beer	9	R1409
+sec:paper_printing	lithographic_printing	input	fish_glue	7	Q1341
+sec:paper_printing	lithographic_printing	input	gypsum	4	R1400
+sec:paper_printing	lithographic_printing	input	lamp_black	9	R1406
+sec:paper_printing	lithographic_printing	input	lithographic_chalk_and_inks	9 7	Q0594 Q1338 Q1339
+sec:paper_printing	lithographic_printing	input	naphtha	7	R2080
+sec:paper_printing	lithographic_printing	input	rosin	7	Q1340
+sec:paper_printing	lithographic_printing	input	rotten_stone	9	Q0595
+sec:paper_printing	lithographic_printing	input	sand	9	R1407
+sec:paper_printing	lithographic_printing	input	starch	9	R1405
+sec:paper_printing	lithographic_printing	input	turpentine_oil	4 7	R1399 R2079
+sec:paper_printing	lithographic_printing	input	vinegar	9	R1408
+sec:paper_printing	lithographic_printing	output	plate_and_lithographic_prints	7	H0501
+sec:paper_printing	paper_coating	output	waterproofed_and_waxed_paper	7	H0548
+sec:paper_printing	paper_making	input	alkali	9	R0835
+sec:paper_printing	paper_making	input	coal_tar_dyes	9	Q1781
+sec:paper_printing	paper_making	input	cochineal	9	Q1782
+sec:paper_printing	paper_making	input	flax	9	R0828
+sec:paper_printing	paper_making	input	flax_tow	4	R0825
+sec:paper_printing	paper_making	input	glue	9	R0834
+sec:paper_printing	paper_making	input	indigo	4	R1514
+sec:paper_printing	paper_making	input	jute	9	R0828
+sec:paper_printing	paper_making	input	oil_kind_not_stated	4	R1515
+sec:paper_printing	paper_making	input	prussian_blue	9	R2294
+sec:paper_printing	paper_making	input	smalts	9	R0836
+sec:paper_printing	paper_making	input	soap	7	R2111
+sec:paper_printing	paper_making	input	sulphite_of_soda	9	Q1783
+sec:paper_printing	paper_staining	input	chrome_yellow	4	Q0695
+sec:paper_printing	paper_staining	input	glue	4	R2258
+sec:paper_printing	paper_staining	input	gold_leaf_and_gold_thread	4	Q0697 Q1667
+sec:paper_printing	paper_staining	input	mineral_pigment_iron_oxides_ochres_c	4	R1520 Q0696
+sec:paper_printing	paper_staining	input	persian_berries	4	Q0694
+sec:paper_printing	paper_staining	input	starch	4	R2259
+sec:paper_printing	paper_staining	input	weld_extract	4	R1519
+sec:paper_printing	paper_staining	input	white_lead	4	R1518
+sec:paper_printing	pencil_making	input	fish_skin	4	Q1674
+sec:paper_printing	photographic_work	input	alum	9	R2117
+sec:paper_printing	photographic_work	input	bichromate_of_potash	9	R1565
+sec:paper_printing	photographic_work	input	dextrine	9	R2115
+sec:paper_printing	photographic_work	input	ferric_oxalate	9	Q1394
+sec:paper_printing	photographic_work	input	gelatino_chloride_and_gelatino_bromide_p	9	H0573 Q1395
+sec:paper_printing	photographic_work	input	glycerine	9	R2114
+sec:paper_printing	photographic_work	input	gum_arabic	9	R2113
+sec:paper_printing	photographic_work	input	size_gelatine	4 9	R2116 Q1683
+sec:paper_printing	plate_block_engraving	input	beeswax	4	Q0788
+sec:paper_printing	plate_block_engraving	input	copper_plates	9	Q0790
+sec:paper_printing	plate_block_engraving	input	nitric_acid	4 9	R1578 R1579
+sec:paper_printing	plate_block_engraving	input	scrap_iron	9	Q0791
+sec:paper_printing	printers_roller_making	input	glucose	7	R0876
+sec:paper_printing	printers_roller_making	input	honey	4 9	R0874 R0875
+sec:paper_printing	printing_ink	input	beeswax	7	Q1402
+sec:paper_printing	printing_ink	input	canada_balsam	9	Q0804
+sec:paper_printing	printing_ink	input	copaiba_balsam	4 9	Q0801 Q0803
+sec:paper_printing	printing_ink	input	gamboge	7	R2132
+sec:paper_printing	printing_ink	input	indigo	9 7	R1592 R2126
+sec:paper_printing	printing_ink	input	oil_castor	7	R2130
+sec:paper_printing	printing_ink	input	oleine	7	R2129
+sec:paper_printing	printing_ink	input	paraffin_oil	7	Q0808
+sec:paper_printing	printing_ink	input	soft_soap	7	R2128
+sec:paper_printing	printing_ink	input	turpentine_oil	4 7	R0855 R2127
+sec:paper_printing	printing_ink	input	varnish	4	R1586
+sec:paper_printing	printing_ink	input	vermillion	9	R2299
+sec:paper_printing	printing_ink	input	zinc_oxide	7	Q1403
+sec:paper_printing	process_block_making	input	alum	9	R2133
+sec:paper_printing	process_block_making	input	asphalt_or_bitumen	9	R1595
+sec:paper_printing	process_block_making	input	caustic_soda	4	R2264
+sec:paper_printing	process_block_making	input	gum_copal	4	Q1793
+sec:paper_printing	process_block_making	input	phosphoric_acid	9	Q0813
+sec:paper_printing	process_block_making	input	printing_ink	7	Q1410
+sec:paper_printing	process_block_making	input	sand	9	R1596
+sec:paper_printing	process_block_making	input	size_gelatine	4 9 7	R1597 R2263 Q1407
+sec:paper_printing	process_block_making	input	spelter	9	R0919
+sec:paper_printing	process_block_making	input	steel_plates	4	Q1692
+sec:paper_printing	sealing_wax_making	input	balsam_of_peru	4	Q1439 Q1701
+sec:paper_printing	sealing_wax_making	input	caoutchouc	7	R2154
+sec:paper_printing	sealing_wax_making	input	carnauba_wax	7	Q1444
+sec:paper_printing	sealing_wax_making	input	ivory_black	4	Q1437 Q1796
+sec:paper_printing	sealing_wax_making	input	lamp_black	4	R1660
+sec:paper_printing	sealing_wax_making	input	lime	7	R2153
+sec:paper_printing	sealing_wax_making	input	magnesia	9	Q0893
+sec:paper_printing	sealing_wax_making	input	mica	4	Q1797
+sec:paper_printing	sealing_wax_making	input	mineral_oil	7	Q1445
+sec:paper_printing	sealing_wax_making	input	paraffin_wax	7	R2152
+sec:paper_printing	sealing_wax_making	input	turpentine_oil	4 9	R1656 R1661
+sec:paper_printing	sealing_wax_making	input	wood_charcoal	4	Q1438
+sec:paper_printing	steel_pen_making	input	oil_kind_not_stated	4	R2267
+sec:paper_printing	stereotyping_electrotyping	input	bismuth	4	R0889
+sec:paper_printing	stereotyping_electrotyping	input	glue	4 9	R0883 R2302
+sec:paper_printing	stereotyping_electrotyping	input	gypsum	4 9	R0878 R0881
+sec:paper_printing	stereotyping_electrotyping	input	molasses	9	R0883
+sec:paper_printing	stereotyping_electrotyping	input	pig_lead	4	R0889
+sec:paper_printing	stereotyping_electrotyping	input	tin	4	R0889
+sec:paper_printing	stereotyping_electrotyping	output	copper	4	R2301
+sec:paper_printing	type_founding	input	bismuth	9 7	R0910 R0911
+sec:paper_printing	typing_accessories_making	input	glue	7	R0877
+sec:paper_printing	typing_accessories_making	input	molasses	7	R0877
+sec:paper_printing	writing_ink_making	input	acetic_acid	4	Q1812
+sec:paper_printing	writing_ink_making	input	alum	9	R2279
+sec:paper_printing	writing_ink_making	input	aluminium	7	Q1093
+sec:paper_printing	writing_ink_making	input	archil	7	R2226
+sec:paper_printing	writing_ink_making	input	bichromate_of_potash	7	R1913
+sec:paper_printing	writing_ink_making	input	blue_vitriol	9	Q1545
+sec:paper_printing	writing_ink_making	input	carbolic_acid	9	R1903
+sec:paper_printing	writing_ink_making	input	chlorophyll	7	Q1546
+sec:paper_printing	writing_ink_making	input	cutch	7	R1912
+sec:paper_printing	writing_ink_making	input	dextrine	9	R1902
+sec:paper_printing	writing_ink_making	input	essential_oils	4	Q1813
+sec:paper_printing	writing_ink_making	input	gamboge	9 7	R1914 R2309
+sec:paper_printing	writing_ink_making	input	gluten	4	Q1811
+sec:paper_printing	writing_ink_making	input	gum_senegal	9	R2280
+sec:paper_printing	writing_ink_making	input	honey	9	R2281
+sec:paper_printing	writing_ink_making	input	lamp_black	4 9	R1906 R2307
+sec:paper_printing	writing_ink_making	input	liquid_ammonia	9	Q1544
+sec:paper_printing	writing_ink_making	input	sal_ammoniac	9	R2224
+sec:paper_printing	writing_ink_making	input	scrap_iron	9	Q1090
+sec:paper_printing	writing_ink_making	input	silicate_of_soda	9	Q1736
+sec:paper_printing	writing_ink_making	input	spices_cloves	9	R1901
+sec:paper_printing	writing_ink_making	input	sulphuric_acid	9	R1900
+sec:paper_printing	writing_ink_making	input	tartaric_acid	4 7	R2221 R2227
+sec:paper_printing	writing_ink_making	input	tin_salts	9	R1905
+sec:paper_printing	writing_ink_making	input	wood_and_timber_dye_woods_brazil_wood	9	R1904
+sec:paper_printing	writing_ink_making	input	wood_and_timber_dye_woods_fustic	7	R2228
+sec:public_utility	electricity_generation	input	electricity	7	S0073
+sec:public_utility	sewage_manure_making	input	sulphuric_acid	9	R1675
+sec:public_utility	sewage_manure_making	input	town_refuse	7	Q1449
+sec:public_utility	sewage_manure_making	output	recovered_grease	7	Q0905
+sec:textiles	artificial_silk_making	input	cellulose_in_solution	7	H0140
+sec:textiles	bleaching	input	alkali	4	R1022
+sec:textiles	bleaching	input	annatto_flag	4	E805
+sec:textiles	bleaching	input	barilla	4	E850
+sec:textiles	bleaching	input	china_clay	4	E798
+sec:textiles	bleaching	input	coal_tar	4	E801
+sec:textiles	bleaching	input	copperas	4	E796
+sec:textiles	bleaching	input	cotton_raw	7	E145
+sec:textiles	bleaching	input	flour	4	E797
+sec:textiles	bleaching	input	gypsum	4	E799
+sec:textiles	bleaching	input	indigo	4	E795
+sec:textiles	bleaching	input	manganese_ore	4	E790
+sec:textiles	bleaching	input	nitrate_of_silver	4	E802
+sec:textiles	bleaching	input	rosin	9	Q1565
+sec:textiles	bleaching	input	salt	4	E791
+sec:textiles	bleaching	input	smalts	4	E800
+sec:textiles	bleaching	input	soft_soap	4 9	E793 R1948
+sec:textiles	bleaching	input	sour_milk_whey	4	E789
+sec:textiles	bleaching	input	starch	4	E800
+sec:textiles	bleaching	output	finished_piece_goods	9	R1030
+sec:textiles	calico_textile_printing	input	annatto_flag	4	E1008
+sec:textiles	calico_textile_printing	input	anthraquinone	7	Q1159
+sec:textiles	calico_textile_printing	input	arsenic	4	E1023
+sec:textiles	calico_textile_printing	input	barium_chlorate	7	Q1160
+sec:textiles	calico_textile_printing	input	barium_chloride	7	Q1162
+sec:textiles	calico_textile_printing	input	berries_yellow	4	E1007
+sec:textiles	calico_textile_printing	input	beta_naphthol	7	Q1156
+sec:textiles	calico_textile_printing	input	bichromate_of_soda	7	Q1157
+sec:textiles	calico_textile_printing	input	clay	4	E982
+sec:textiles	calico_textile_printing	input	cotton_piece_goods	7	E685
+sec:textiles	calico_textile_printing	input	cream_of_tartar	4	E960
+sec:textiles	calico_textile_printing	input	flour	4	E974
+sec:textiles	calico_textile_printing	input	flummery	4	E981
+sec:textiles	calico_textile_printing	input	glucose	7	R1109
+sec:textiles	calico_textile_printing	input	gum_arabic	4	E977
+sec:textiles	calico_textile_printing	input	gum_tragacanth	4 7	E980 R1968
+sec:textiles	calico_textile_printing	input	hydrosulphite	7	Q0216 Q1158
+sec:textiles	calico_textile_printing	input	muriatic_acid	4	E966
+sec:textiles	calico_textile_printing	input	nitrate_of_soda	7	R1967 Q0217
+sec:textiles	calico_textile_printing	input	orpiment	4	E1014
+sec:textiles	calico_textile_printing	input	prussian_blue	4	E1018
+sec:textiles	calico_textile_printing	input	sapan_wood	4	E957
+sec:textiles	calico_textile_printing	input	soda_ash	4 7	E1000 R1111
+sec:textiles	calico_textile_printing	input	soft_soap	7	E748
+sec:textiles	calico_textile_printing	input	sulphate_of_zinc	4	E983
+sec:textiles	calico_textile_printing	input	sulphuric_acid	4 7	E971 R1112
+sec:textiles	calico_textile_printing	input	tin	4	E967
+sec:textiles	calico_textile_printing	input	tungstate_of_soda	7	Q1161
+sec:textiles	calico_textile_printing	input	wood_and_timber_dye_woods_fustic	4	E1006
+sec:textiles	calico_textile_printing	output	finished_piece_goods	7	E686
+sec:textiles	carpet_rug_weaving	input	cotton_piece_goods	4	Q0227
+sec:textiles	carpet_rug_weaving	input	hemp	4	R0369
+sec:textiles	carpet_rug_weaving	input	silk_goods	4	Q0226
+sec:textiles	cotton_weaving	input	recovered_grease	9	Q0311
+sec:textiles	dyeing	input	albumen	9	R2021
+sec:textiles	dyeing	input	alkali	4	R1231
+sec:textiles	dyeing	input	annatto_flag	4	E944
+sec:textiles	dyeing	input	boiled_off_liquor	7	E753
+sec:textiles	dyeing	input	caustic_potash	4	E917
+sec:textiles	dyeing	input	chalk	4 9	E923 R2016
+sec:textiles	dyeing	input	linen_piece_goods	4	Q1224
+sec:textiles	dyeing	input	muriatic_acid	4	E899
+sec:textiles	dyeing	input	nitric_acid	4	E897
+sec:textiles	dyeing	input	oil_kind_not_stated	4	R1232
+sec:textiles	dyeing	input	orpiment	4	E929
+sec:textiles	dyeing	input	oxalic_acid	9	R2017
+sec:textiles	dyeing	input	pearl_and_pot_ashes	4	E913
+sec:textiles	dyeing	input	prussian_blue	4	R1996
+sec:textiles	dyeing	input	safflower	4	E874 E959
+sec:textiles	dyeing	input	sal_ammoniac	4	E900
+sec:textiles	dyeing	input	silicate_of_soda	9	Q1230
+sec:textiles	dyeing	input	silk_goods	4	Q1226
+sec:textiles	dyeing	input	sulphate_of_alumina	9	R2014
+sec:textiles	dyeing	input	tin	4	E895
+sec:textiles	dyeing	input	wheat_offals	4	E928
+sec:textiles	dyeing	input	wood_and_timber_dye_woods_brazil_wood	4	E876
+sec:textiles	elastic_web_weaving	input	cement	9	Q1240
+sec:textiles	elastic_web_weaving	input	elastic_web	9	Q1239
+sec:textiles	engraving_rollers_cutting_blocks_calico_printers	input	timber_sawn	4	R1248
+sec:textiles	feather_dressing	input	feathers_and_down	4 9	H0123 H0125
+sec:textiles	felt_making	input	jute_waste	7	R0389
+sec:textiles	flax_retting_scutching	input	flax	4	E1111 E1170
+sec:textiles	flax_retting_scutching	output	flax_boon	9	Q1270
+sec:textiles	flax_retting_scutching	output	linseed	4	E1110
+sec:textiles	flax_spinning	output	flax_tow	4	E1114
+sec:textiles	flock_making	input	flock	7	H0132
+sec:textiles	hair_seating_weaving	input	copperas	4	R0381
+sec:textiles	hair_seating_weaving	input	cotton_piece_goods	7	S0096
+sec:textiles	hair_seating_weaving	input	dye_woods_logwood	4	R0381
+sec:textiles	hair_seating_weaving	input	horse_hair	4 9 7	R0377 R0379 R0386
+sec:textiles	horsehair_dressing	input	dye_woods_logwood	9	R0383
+sec:textiles	horsehair_dressing	output	horse_hair	9 7	R0376 R0384
+sec:textiles	hosiery_knitting	input	wool	7	R0419
+sec:textiles	hosiery_knitting	output	gloves	7	S0103
+sec:textiles	jute_spinning_weaving	input	starch	9	Q0554
+sec:textiles	lace_dressing	input	coal_gas	9	H0156
+sec:textiles	lace_dressing	input	hydrogen_peroxide	7	Q0559
+sec:textiles	lace_dressing	input	lime	9	R1381
+sec:textiles	lace_dressing	input	permanganates	7	Q0558
+sec:textiles	lace_dressing	input	soda_ash	9	R1380
+sec:textiles	lace_dressing	input	soft_soap	9	R1382
+sec:textiles	rag_sorting	output	rags	7	R0392
+sec:textiles	rag_sorting	output	woollen_rags	7	R0392
+sec:textiles	rope_twine	input	camel_hair	9	Q0854
+sec:textiles	rope_twine	input	cordage	9	R2138
+sec:textiles	rope_twine	input	cotton_raw	9	R1631
+sec:textiles	rope_twine	input	flax_tow	9	R2139 Q0858
+sec:textiles	rope_twine	input	horse_hair	4 9	R1623 R1632
+sec:textiles	rope_twine	input	junk_and_oakum	9	Q0856
+sec:textiles	rope_twine	input	jute_waste	9	R1634
+sec:textiles	rope_twine	input	new_zealand_flax	4	E1172
+sec:textiles	rope_twine	input	sacks_and_bags	9	Q0857
+sec:textiles	rope_twine	input	tallow	4	R0430
+sec:textiles	rope_twine	input	wool	9	R1633
+sec:textiles	rope_twine	output	telegraph_and_electric_cables	9	Q0859
+sec:textiles	sailcloth_canvas_weaving	output	canvas_goods	9	Q1698
+sec:textiles	sailcloth_canvas_weaving	output	linen_piece_goods	9	Q1699
+sec:textiles	silk_making_up	input	silk_broadstuffs	7	H0138 S0191
+sec:textiles	silk_reeling	output	silk_waste	9	Q0930
+sec:textiles	silk_throwing	input	hard_soap	7	E750
+sec:textiles	silk_throwing	input	soft_soap	7	R0411
+sec:textiles	silk_throwing	input	waste_silk	4	E1123 E1124 E1125
+sec:textiles	silk_throwing	output	boiled_off_liquor	7	E752
+sec:textiles	silk_throwing	output	silk_noils	4	E1126
+sec:textiles	silk_weaving	output	silk_broadstuffs_and_ribbons	7	H0139
+sec:textiles	textile_finishing	input	teazles	4	E1080 E1081 E1105
+sec:textiles	vegetable_fibre_dressing	input	cordage_and_cables_coir	4 9	R0372 R0374
+sec:textiles	vegetable_fibre_dressing	output	piassava_fibre_and_other_fibres_for_brush_making	7	R0375
+sec:textiles	velvet_fustian_cutting	input	fuel_and_stiffening_materials	7	H0135
+sec:textiles	velvet_fustian_cutting	input	glue	4	R0401
+sec:textiles	velvet_fustian_cutting	output	finished_piece_goods	4	R0400
+sec:textiles	wool_combing	input	oil_kind_not_stated	4	E1082 E1106
+sec:textiles	wool_combing	input	wool	4 7	E641 E1158
+sec:textiles	wool_scouring	input	liquid_ammonia	9	Q1081
+sec:textiles	wool_scouring	input	silicate_of_soda	9	Q1080
+sec:textiles	wool_scouring	input	soap	4 7	E742 E1072 E1073 E1097
+sec:textiles	woollen_carding_spinning	input	lard_oil	7	Q1083
+sec:textiles	woollen_carding_spinning	input	neats_foot_oil	7	Q1084
+sec:textiles	woollen_carding_spinning	input	wool	4 9 7	E644 E1060 E1062 E1063 E1064 E1065 E1066 E1067 E1068 E1069 E1087 E1088 E1147 E1148 E1150 E1151 E1152 E1153 E1154 E1156 E1157 E1159 R2397
+sec:textiles	woollen_carding_spinning	input	wool_and_textile_oils	7	Q1085
+sec:textiles	woollen_weaving_milling	input	mohair_alpaca	4	E1070
+sec:textiles	woollen_weaving_milling	input	size_gelatine	4	E1076 E1101
+sec:textiles	woollen_weaving_milling	input	soft_soap	4	E745 E833
+sec:textiles	woollen_weaving_milling	input	thrown_silk	9	Q1087
+sec:textiles	woollen_weaving_milling	input	woollen_cloth	7	E744
+sec:textiles	worsted_weaving	input	mohair_alpaca	4	E1094
+sec:timber	basket_making	input	straw	4	Q0080
+sec:timber	basket_making	input	whale_fins	4	Q0081
+sec:timber	basket_making	output	osier_bark	4 9	Q0083 Q0086
+sec:timber	brush_making	input	cement	4	Q0183
+sec:timber	brush_making	input	coarse_animal_hair	4	Q0184
+sec:timber	brush_making	input	coconut_fibre	9	Q0190
+sec:timber	brush_making	input	glue	4 9	R1091 R1097
+sec:timber	brush_making	input	handles	4	Q0185
+sec:timber	brush_making	input	tinplate	4	R1092
+sec:timber	brush_making	input	wire_rods	9	Q0187
+sec:timber	cabinet_making	input	bees_wax	9	R1102
+sec:timber	cabinet_making	input	mineral_pigment_iron_oxides_ochres_c	9	R1103
+sec:timber	carriage_building	input	leather	4	Q0231
+sec:timber	carriage_building	input	wrought_iron	4	Q0230
+sec:timber	upholstery	input	cotton_waste	4	R1299
+sec:timber	upholstery	input	horse_hair	9	R2200
+sec:timber	upholstery	input	vegetable_horse_hair	9	Q1042
+sec:timber	wood_turning	input	wood	4	Q1078

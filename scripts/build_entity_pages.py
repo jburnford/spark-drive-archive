@@ -67,7 +67,12 @@ def title(graph, uri):
     return graph.namespace_manager.normalizeUri(uri).strip("<>")
 
 
-def render(graph, subject, labels, local_id):
+INCOMING = [(SKOS.broader, "Narrower concepts"),
+            (URIRef(NAMESPACES["oe"] + "assertsCommodity/#resource"), "End-use evidence"),
+            (URIRef(NAMESPACES["oe"] + "readingOf/#resource"), "Historical readings")]
+
+
+def render(graph, subject, labels, local_id, incoming_props=INCOMING):
     uri = str(subject)
     root = "../" * record_path(uri).count("/")
     fragment = uri.split("#")[-1]
@@ -95,9 +100,7 @@ def render(graph, subject, labels, local_id):
     details = []
     for prop, values in fields.items():
         details.append(field(link(prop, labels.get(prop) or title(graph, prop), root), values))
-    for prop, heading in [(SKOS.broader, "Narrower concepts"),
-                          (URIRef(NAMESPACES["oe"] + "assertsCommodity/#resource"), "End-use evidence"),
-                          (URIRef(NAMESPACES["oe"] + "readingOf/#resource"), "Historical readings")]:
+    for prop, heading in incoming_props:
         incoming = sorted(graph.subjects(prop, subject), key=lambda s: (labels[s], s))
         if incoming:
             details.append(field(heading, incoming))

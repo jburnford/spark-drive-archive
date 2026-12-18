@@ -1,0 +1,428 @@
+op	process	role	material	slices	note	ref
+add	iron_steel_wire_drawing	in	spelter	4 9 7	galvanised telegraph and fencing wire from the 1850s	B001
+add	iron_steel_wire_drawing	out	+Galvanised wire	4 9 7		B001
+add	iron_steel_wire_drawing	out	piano_wire	4 9 7	consumed by piano making	B002
+unslice	steel_rolling_forging	in	+Wrought iron (bars, plates, sections)	4	iron was rolled at puddling forges	B003
+add	steel_rolling_forging	in	steel_ingots	4	steel rails, tyres, plates from c. 1860	B005
+add	iron_puddling	out	+Wrought iron rails	4 9	wrought-iron rails	B022
+add	iron_puddling	out	+Hoops, bars and rods	4 9		B022
+add	iron_puddling	out	+Black sheets	4 9		B022
+add	iron_puddling	out	+Tinplate bar	4 9	charcoal and puddled iron bar	B022
+add	iron_puddling	out	+Wire rods	4 9		B022
+add	steel_rolling_forging	out	+Black sheets	9 7		B004
+add	steel_rolling_forging	out	+Tinplate bar	9 7	steel bar general by the 1880s	B004
+add	steel_rolling_forging	out	+Wire rods	9 7		B004
+add	steel_rolling_forging	out	+Armour plate	9 7	Brown, Cammell, Vickers	B004
+role	iron_puddling	in	coal	aux		B020
+role	iron_puddling	in	+Puddling-furnace fettling (iron oxide, hematite)	aux		B020
+addslice	steel_making	in	pig_iron	4	Bessemer commercial by 1860, Siemens from 1867	B006
+addslice	steel_making	in	spiegeleisen	4		B006
+addslice	steel_making	in	scrap_iron	4		B006
+addslice	steel_making	out	steel_ingots	4		B006
+add	steel_making	aux	coal	9 7	producer gas made in the works	B007
+drop	steel_making	in	+Producer gas	9 7	made in the works from coal	B007
+add	steel_making	aux	lime	9 7	basic process	B008
+add	steel_making	aux	+Ganister	4 9 7	acid converter linings	B009
+role	steel_making	in	+Dolomite and basic lining	aux		B010
+role	steel_making	in	+Silica (ganister) bricks	aux		B010
+drop	steel_making	in	+Ferro-manganese	9 7	spiegeleisen id covers ferro-manganese	B011
+role	iron_smelting	in	coke	aux	fuel	B013
+role	iron_smelting	in	coal	aux	fuel	B013
+role	iron_smelting	in	limestone	aux	flux	B013
+addslice	iron_smelting	aux	coal	7	Scottish furnaces smelted raw splint coal	B014
+add	iron_smelting	in	+Tap cinder	4 9 7	cinder pig	B015
+add	iron_smelting	in	manganese_ore	9 7	for spiegeleisen	B016
+add	iron_smelting	in	burnt_ore	9 7	purple ore	B017
+drop	iron_smelting	aux	+Blast (hot air)	4 9 7	not a material	B018
+slices	crucible_steel_making	in	+Blister steel (cementation bar)	4 9 7	cementation continued past 1907	B023
+add	crucible_steel_making	aux	+Wood charcoal	4 9 7	carburiser	B024
+add	crucible_steel_making	out	+Blister steel (cementation bar)	4 9 7	converting furnaces in the same works; no cementation process	B025
+add	crucible_steel_making	aux	+Broken glass	4 9 7	cover flux, minor	B026
+role	crucible_steel_making	in	coke	aux		B029
+role	crucible_steel_making	in	+Crucibles	aux		B029
+role	crucible_steel_making	in	manganese_ore	aux		B029
+add	iron_founding	in	steel_ingots	9 7	steel castings	B030
+add	iron_founding	out	+Steel castings	9 7	Hadfield, Jessop	B030
+role	iron_founding	in	coke	aux		B031
+role	iron_founding	in	sand	aux		B031
+role	iron_founding	in	core	aux		B031
+add	iron_founding	aux	limestone	4 9 7	cupola flux	B032
+add	black_plate_rolling	in	+Wrought iron (bars, plates, sections)	4	charcoal-refined iron	B034
+add	black_plate_rolling	out	+Black sheets	4 9 7	taken by galvanising	B035
+add	tinplate_making	aux	tallow	4 9	grease pot	B036
+unslice	tinplate_making	in	palm	4	palm oil from mid-century	B037
+add	tinplate_making	aux	+Zinc chloride flux	9 7		B038
+role	tinplate_making	in	sulphuric_acid	aux		B041
+role	tinplate_making	in	palm	aux		B041
+role	tinplate_making	in	wheat_offals	aux		B041
+role	galvanising	in	sal_ammoniac	aux		B043
+role	galvanising	in	muriatic	aux		B043
+drop	blacksmithing	in	+Steel plates and sections	9 7	smiths used bar	B048
+add	blacksmithing	in	+Hoops, bars and rods	4 9 7		B048
+role	chain_anchor_making	in	coal	aux	hearth fuel	B049
+slices	cutlery_making	in	+Blister steel (cementation bar)	4 9 7	shear steel to 1913	B051
+add	cutlery_making	in	bones	4 9 7	bone scales	B052
+add	cutlery_making	in	steel_ingots	9 7	cheap cutlery	B053
+add	cutlery_making	in	+Celluloid	9 7	imitation ivory	B054
+add	motor_vehicle_building	in	+Steel plates and sections	7	pressed frames	B057
+add	motor_vehicle_building	in	+Iron and steel tubes	7		B057
+slices	boiler_making	in	copper	4 9 7	copper fireboxes	B058
+add	boiler_making	in	+Copper and brass tubes	4 9 7	locomotive tubes	B059
+add	boiler_making	in	+Iron and steel tubes	4 9 7	lap-welded tubes	B059
+add	cable_making	in	asphalt_or_bitumen	9 7	bitumen cables	B060
+add	cable_making	in	jute	4	Atlantic cables served with tarred hemp and jute	B062
+add	cable_making	in	hemp	4		B062
+drop	electrical_machinery_instrument_making	in	gutta	4 9 7	belongs to cables	B064
+add	electrical_machinery_instrument_making	in	brass	4 9 7	telegraph instruments	B065
+add	electrical_machinery_instrument_making	in	+Copper wire	4 9 7		B065
+add	engine_building	in	copper	4 9 7	locomotive fireboxes	B067
+add	engine_building	in	+Copper and brass tubes	4 9 7		B067
+add	engine_building	in	+Steel plates and sections	9 7		B067
+add	engine_building	out	+Steam turbines	9 7	Parsons from 1884	B068
+add	machinery_making	in	+Steel plates and sections	9 7		B070
+add	machinery_making	in	+Steel castings	9 7		B070
+add	machinery_making	in	+Hoops, bars and rods	4 9 7		B070
+unslice	ordnance_making	in	+Crucible cast steel	7	open-hearth forgings by the 1890s	B071
+add	ordnance_making	in	+Steel forgings	9 7		B071
+add	ordnance_making	in	nickel	9 7	nickel steel	B072
+add	ordnance_making	in	copper	9 7	driving bands	B072
+addslice	primary_secondary_battery_making	in	spelter	4	telegraph cells	B073
+addslice	primary_secondary_battery_making	in	sulphuric_acid	4		B073
+addslice	primary_secondary_battery_making	out	+Electric batteries and accumulators	4		B073
+add	primary_secondary_battery_making	in	blue_vitriol	4 9	Daniell cell	B074
+add	primary_secondary_battery_making	in	copper	4 9		B074
+add	primary_secondary_battery_making	in	+Gas-retort carbon	4 9 7		B074
+add	primary_secondary_battery_making	in	litharge	9 7	pasted plates	B075
+add	primary_secondary_battery_making	in	+Ebonite	9 7	cell boxes	B075
+add	metal_bedstead_making	in	+Iron and steel wire	9 7	woven-wire mattresses	B077
+add	metal_bedstead_making	in	+Cased tubes	4 9 7		B078
+add	metal_bedstead_making	in	+Hoops, bars and rods	4 9 7	angle and bar iron	B078
+addslice	pewter_making	in	pig_lead	9 7	leaded pewter throughout	B079
+add	soldering_tinware	in	+Japan (black varnish)	4 9 7	japanned goods	B080
+add	soldering_tinware	in	+Black sheets	4 9 7	trays, coal vases	B081
+add	soldering_tinware	aux	rosin	4 9 7	flux	B082
+add	soldering_tinware	aux	muriatic_acid	4 9 7	killed spirits	B082
+role	soldering_tinware	in	sal_ammoniac	aux		B084
+drop	sanitary_water_appliances	in	pig_lead	9 7	takes sheet lead and pipe	B086
+add	sanitary_water_appliances	in	sheet_lead_and_lead_pipe	9 7		B086
+drop	sanitary_water_appliances	in	china	9 7	takes sanitary ware	B086
+add	sanitary_water_appliances	in	+Sanitary ware	9 7		B086
+unslice	safe_making	in	+Steel plates and sections	4	wrought-iron plate in 1840	B088
+add	safe_making	in	+Wrought iron (bars, plates, sections)	4		B088
+add	safe_making	in	+Locks and keys	4 9 7		B089
+addslice	nonmetal_button_making	in	linen	7	linen-covered buttons still made	B092
+add	carriage_wagon_building	in	+Wrought iron (bars, plates, sections)	4 9		B093
+add	carriage_wagon_building	in	iron_castings	4 9 7		B093
+note	wheel_axle_making	in	iron_castings	4 9	chilled wheels are American; British wheels wrought-iron spoked	B095
+add	wheel_axle_making	in	wood_and_timber_hewn_teak	4 9 7	Mansell wheels	B096
+add	iron_steel_shipbuilding	in	+Oakum	4 9 7	deck caulking	B097
+add	iron_steel_shipbuilding	in	pitch	4 9 7		B097
+add	marine_engineering	in	+Wrought iron (bars, plates, sections)	4 9	boiler plate, forged shafts	B100
+add	marine_engineering	in	+Copper and brass tubes	4 9 7	condenser tubes	B101
+addslice	marine_engineering	in	+Iron and steel tubes	4	lap-welded boiler tubes	B102
+add	ship_repairing	in	+Wrought iron (bars, plates, sections)	4 9		B103
+add	ship_repairing	in	+Yellow metal sheathing	4 9	re-metalling wooden hulls	B103
+add	wooden_shipbuilding	in	timber_sawn	4 9 7	planking	B104
+add	small_arms_making	in	+Crucible cast steel	4 9 7	locks, springs, bayonets	B105
+slices	edge_tool_file_saw_making	in	+Blister steel (cementation bar)	4 9 7	shear steel	B106
+add	edge_tool_file_saw_making	in	+Wrought iron (bars, plates, sections)	4 9	steel-faced tools	B107
+drop	tube_making	in	copper	4 9 7	trade is wrought iron and steel tube	B109
+drop	tube_making	in	brass	4 9 7		B109
+drop	tube_making	out	+Copper and brass tubes	4 9 7		B109
+add	copper_rolling	out	+Copper and brass tubes	4 9 7	solid-drawn tube	B109
+add	brass_founding	aux	coke	4 9 7	melting fuel	B113
+add	brass_founding	out	+Sheet brass	4 9 7		B114
+role	brass_founding	in	+Crucibles	aux		B115
+role	brass_founding	in	sand	aux		B115
+add	brass_founding	in	nickel	4 9 7	nickel silver	B116
+add	brass_founding	out	+Nickel silver (German silver)	4 9 7		B116
+add	copper_smelting	by	sulphuric_acid	9 7	Hafod acid from copper smoke	B117
+add	copper_smelting	in	+Crude copper (Chile bars, blister)	4 9 7		B118
+add	copper_smelting	aux	+Wood charcoal	4 9	poling	B119
+role	copper_smelting	in	coal	aux		B122
+role	copper_smelting	in	flux	aux		B122
+note	copper_smelting	in	copper_ore	7	by 1907 home ore negligible; imports mostly regulus, precipitate and crude copper	B123
+note	copper_sulphate_making	out	blue_vitriol	4	1840 uses: dyeing, printing, wheat steeping, Daniell cells; Bordeaux mixture from 1885	B124
+add	copper_sulphate_making	in	old_copper_brass	4 9 7		B125
+add	gold_refining	in	+Refiners' sweepings and residues	4 9 7	lemel, sweep	B127
+add	gold_refining	by	+Fine silver	4 9 7		B128
+role	gold_refining	in	nitric	aux		B129
+role	gold_refining	in	sulphuric	aux		B129
+add	silver_refining	aux	+Bone ash	4 9 7	cupellation	B130
+add	silver_refining	aux	spelter	9 7	Parkes process	B131
+add	coppersmithing	in	tin	4 9 7	tinning vessels	B133
+add	coppersmithing	aux	+Borax	4 9 7	brazing flux	B134
+add	brassware_making	aux	nitric_acid	4 9 7	bright dipping	B136
+add	brassware_making	in	+Sheet brass	4 9 7	finishing trade takes sheet and castings	B138
+drop	cased_tube_making	in	+Copper and brass tubes	9 7	sheet brass drawn over iron tube	B139
+add	cased_tube_making	in	+Sheet brass	9 7		B139
+add	cased_tube_making	in	+Iron and steel tubes	9 7		B139
+add	gas_meter_making	in	brass	4 9 7	wheelwork	B141
+add	gas_meter_making	in	+Solder	4 9 7		B141
+add	gas_meter_making	in	iron_castings	4 9 7		B141
+drop	antimony_smelting	in	salt_cake	4 9 7	crucible process used salt and potash	B142
+add	antimony_smelting	aux	salt	4 9 7	singling and doubling	B143
+add	antimony_smelting	aux	pearl_and_pot_ashes	4 9 7	starring	B143
+add	antimony_smelting	aux	coke	4 9 7		B143
+add	arsenic_refining	aux	coke	4 9 7		B144
+add	lead_goods_making	in	+Arsenic	4 9 7	shot	B146
+add	lead_smelting_refining	in	+Old and scrap lead	4 9 7	re-smelting	B147
+add	lead_smelting_refining	aux	lime	4 9 7	flux	B148
+add	nickel_aluminium_bismuth_metal_refining	in	+Nickel matte	7	Mond, Clydach 1902	B151
+addslice	nickel_aluminium_bismuth_metal_refining	out	nickel	4	Birmingham from the 1830s	B152
+add	nickel_aluminium_bismuth_metal_refining	in	+Double chloride of aluminium and sodium	9	Deville-Castner at Oldbury	B153
+add	nickel_aluminium_bismuth_metal_refining	in	+Sodium	9		B153
+drop	nickel_aluminium_bismuth_metal_refining	in	bismuth	4 9 7	metal is the output	B154
+add	nickel_aluminium_bismuth_metal_refining	in	+Bismuth ore	4 9 7		B154
+add	nickel_aluminium_bismuth_metal_refining	out	bismuth	4 9 7		B154
+addslice	nickel_aluminium_bismuth_metal_refining	out	zaffre	7	Wiggin, New Caledonian ore	B155
+add	nickel_aluminium_bismuth_metal_refining	in	+Platinum ore	4 9 7	Johnson Matthey; no platinum process	B159
+add	nickel_aluminium_bismuth_metal_refining	out	+Platinum	4 9 7		B159
+note	tin_smelting	in	tin_ore	9 7	Straits tin came as metal; imported ore was Bolivian	B160
+add	white_lead_making	aux	+Acetic acid	9 7	replaced malt vinegar	B162
+note	white_lead_making	out	minium	4 9 7	red lead and litharge made by calcining lead, often by the same firms	B163
+add	zinc_smelting	out	+Rolled zinc sheets	4 9 7	in the label	B164
+add	zinc_smelting	in	+Zinc dross and ashes	4 9 7	from galvanisers	B165
+add	galvanising	by	+Zinc dross and ashes	4 9 7		B165
+role	zinc_smelting	in	retort	aux		B167
+addslice	electroplating	in	+Fine silver	4	Elkington 1840	B168
+addslice	electroplating	in	+Nickel silver (German silver)	4		B168
+addslice	electroplating	in	+Cyanide of potassium	4		B168
+addslice	electroplating	in	+Electricity or batteries	4		B168
+addslice	electroplating	out	+Electroplated ware	4		B168
+add	electroplating	in	copper	4	Sheffield plate	B169
+add	electroplating	in	+Fine silver	4		B169
+add	electroplating	in	+Britannia metal	4 9 7	plating base	B170
+drop	gold_leaf_thread_making	in	raw_silk	4 9 7	wound on thrown silk	B173
+add	gold_leaf_thread_making	in	thrown_silk	4 9 7		B173
+add	jewellery_making	aux	alum	4 9	colouring gold	B175
+add	jewellery_making	aux	saltpetre	4 9		B175
+add	clock_making	in	+Iron and steel wire	4 9 7	springs, pinions	B178
+add	clock_making	in	+Clock movements (imported)	9 7	cased foreign movements	B178
+add	asbestos_goods	in	cotton_yarn	9 7	engine packing	B180
+add	asbestos_goods	in	hemp	9 7		B180
+add	asbestos_goods	in	tallow	9 7		B180
+add	asbestos_goods	in	plumbago	9 7		B180
+add	boiler_covering	in	+Cow hair	4 9 7	hair felt lagging	B181
+add	boiler_covering	in	clay	4 9 7		B181
+add	brick_making	out	tiles	4 9 7	in the label	B182
+add	brick_making	out	+Drain tiles and pipes	4 9 7		B182
+role	brick_making	in	coal	aux		B183
+addslice	fireclay_goods	out	+Silica (ganister) bricks	4	Dinas from the 1820s	B185
+add	terracotta_faience	in	+Grog	4 9 7		B187
+add	building_construction	in	sand	4 9 7	mortar	B190
+add	building_construction	in	+Gravel	4 9 7		B190
+add	building_construction	in	iron_castings	4 9 7	columns, rainwater goods	B191
+add	building_construction	in	+Wrought iron (bars, plates, sections)	4 9	girders	B191
+add	building_construction	in	+Plaster of Paris	4 9 7		B192
+add	building_construction	in	+Laths	4 9 7		B192
+add	building_construction	in	+Plasterers' hair	4 9 7		B192
+add	building_construction	in	tiles	4 9 7		B192
+add	civil_engineering	in	+Rails	9 7	permanent way	B194
+add	civil_engineering	in	+Creosoted sleepers	4 9 7		B194
+add	civil_engineering	in	iron_castings	4 9 7	chairs, bridges	B194
+add	civil_engineering	in	+Wrought iron (bars, plates, sections)	4 9	bridges	B195
+add	line_construction	in	+Telegraph and electric cables	4 9 7	cables otherwise unconsumed	B196
+unslice	cement_lime	in	gypsum	9	retarder from c. 1900	B197
+add	cement_lime	in	thames_mud	4 9 7	the specific clay	B198
+role	cement_lime	in	coke	aux		B200
+role	cement_lime	in	coal	aux		B200
+add	plaster_making	in	alum	4 9 7	Keen's cement	B202
+note	plaster_making	in	gypsum	4 9 7	existing id includes plaster of Paris; split raw gypsum from calcined	B203
+role	china_making	in	coal	aux		B206
+role	earthenware_tile_making	in	coal	aux		B206
+role	fireclay_goods	in	coal	aux		B206
+role	plaster_making	in	coal	aux		B206
+drop	crucible_making	in	+Stourbridge clay	4 9 7	a fireclay	B208
+add	crucible_making	in	fireclay	4 9 7		B208
+add	building_construction	in	+Sanitary ware	9 7		B209
+add	building_construction	in	+Stoneware and drain pipes	4 9 7		B209
+addslice	asphalt_paving_block_making	in	asphalt_or_bitumen	4	Claridge's asphalte from 1838	B211
+addslice	asphalt_paving_block_making	out	+Asphalt paving	4		B211
+add	asphalt_paving_block_making	in	coal_tar	4 9 7	British asphalt	B212
+add	asphalt_paving_block_making	in	coal_tar_pitch	4 9 7		B212
+add	asphalt_paving_block_making	in	sand	4 9 7		B212
+add	flint_glass_making	aux	manganese_ore	4 9 7	glassmakers' soap	B213
+add	flint_glass_making	aux	+Arsenic	4 9 7	fining	B213
+add	flint_glass_making	in	litharge	4 9		B214
+drop	flint_glass_making	out	glass	4 9 7	flint glass is table and fancy ware	B215
+add	flint_glass_making	out	+Flint glass (table and fancy ware)	4 9 7		B215
+drop	flint_glass_making	in	+Crucibles	4 9 7	glass pots made by the glass house	B216
+add	flint_glass_making	aux	fireclay	4 9 7	glass pots	B216
+add	glass_bottle_making	in	+Soapers' salts and waste	4		B217
+addslice	road_materials_ballast_making	in	granite	4	macadam	B221
+add	road_materials_ballast_making	in	limestone	4 9 7		B222
+add	road_materials_ballast_making	in	+Flints and gravel	4 9 7		B222
+add	roofing_felt_making	in	+Cow hair	4 9 7	hair felt	B223
+drop	roofing_felt_making	in	+Felt	9 7	circular	B224
+add	roofing_felt_making	in	+Flax tow	4 9 7	felt body	B224
+add	roofing_felt_making	in	jute	9 7		B224
+addslice	roofing_felt_making	in	coal_tar_pitch	4	McNeill, Croggon 1830s-40s	B225
+addslice	roofing_felt_making	in	asphalt_or_bitumen	4		B225
+addslice	roofing_felt_making	out	+Roofing felt	4		B225
+add	roofing_felt_making	in	tar	4 9 7		B226
+drop	colliery_minerals	in	+Fireclay	4 9 7	extractive process has no such input	B232
+drop	colliery_minerals	in	+Ganister	4 9 7		B232
+add	colliery_minerals	out	+Ganister	4 9 7		B232
+addslice	coal_mining	in	+Wire ropes	4	wire winding ropes from the 1840s	B233
+add	coal_mining	in	cordage	4	hemp winding ropes	B233
+add	coal_mining	out	+Small coal (slack)	4 9 7	taken by patent fuel and coke ovens	B235
+add	tar_paving	in	limestone	9 7	tarred limestone	B239
+add	tar_paving	in	blast_furnace_slag	9 7		B239
+add	copper_ore_mining	by	pyrites	4 9	Cornish and Wicklow sulphur ore	B240
+add	copper_ore_mining	by	+Arsenical pyrites	4 9 7	Devon Great Consols	B240
+add	tin_ore_mining	out	+Wolfram	9 7	in the label	B241
+add	tin_ore_mining	by	+Arsenical soot (crude arsenic)	4 9 7	mine calciners	B242
+addslice	industrial_mineral_mining	out	manganese_ore	7	Merioneth peak in the 1900s	B243
+add	industrial_mineral_mining	out	+Coprolites	4 9	Cambridgeshire, Suffolk	B244
+add	industrial_mineral_mining	out	fullers_earth	4 9 7		B244
+add	shale_retorting	in	+Torbanite and cannel coal	4 9	first feedstock	B245
+role	shale_oil_refining	in	sulphuric_acid	aux		B246
+role	shale_oil_refining	in	caustic_soda	aux		B246
+add	shale_oil_refining	out	+Gas oil	9 7	for carburetted water gas	B247
+note	rock_salt_mining	out	salt	4 9 7	rock salt: Northwich, Winsford, Carrickfergus; Droitwich and Middlesbrough brine only	B248
+add	stone_quarrying	out	+Grindstones	4 9 7	Newcastle and Derbyshire grit	B253
+addslice	timber_preserving	in	creosote	4	Bethell 1838	B255
+addslice	timber_preserving	out	+Creosoted sleepers	4		B255
+add	timber_preserving	in	+Hewn sleeper blocks	4 9 7	Baltic half-round	B256
+add	timber_preserving	in	+Telegraph poles (round fir)	4 9 7		B256
+add	carriage_building	in	+Hoops, bars and rods	4 9 7	smith's work	B258
+add	carriage_building	in	paints_colours	4 9 7		B258
+add	sawmilling	in	timber_sawn	9 7	re-sawing deals	B260
+addslice	cooperage	in	+Wooden hoops	7	herring barrels	B263
+add	cabinet_making	in	+Screws and nails	4 9 7		B265
+add	cabinet_making	in	+Methylated spirit	4 9 7	french polish	B265
+note	cabinet_making	in	mahogany	9 7	American hardwoods from the 1870s	B266
+add	soft_furnishing_making	in	+Blind holland	4 9 7	blinds	B268
+add	soft_furnishing_making	in	+Laths	4 9 7	Venetian blinds	B268
+addslice	upholstery	in	+Coil springs	4	sprung seats from the 1830s-40s	B269
+add	upholstery	in	leather_dressed	4 9 7		B270
+add	upholstery	in	+Webbing	4	flax and hemp	B270
+add	brush_making	in	bones	4 9 7	handles and backs	B271
+add	motor_body_building	in	paints_colours	7		B273
+add	motor_body_building	in	mahogany_and_furniture_woods	7		B273
+add	motor_body_building	in	glass	7		B273
+add	wood_turning	out	+Handles	4 9 7	edge tool trade takes handles	B275
+add	packing_case_making	in	+Box boards and shooks (imported)	9 7	Scandinavian box boards	B277
+add	paper_making	aux	lime	4 9 7	rag boiling, causticising	B279
+add	paper_making	in	+Junk and oakum	4 9 7	brown and wrapping papers	B280
+add	paper_making	in	+Jute waste and cuttings	9 7		B280
+add	paper_making	in	+Waste paper	9 7		B281
+add	paper_making	in	cotton_waste	4 9 7		B281
+addslice	paper_making	in	esparto	4	commercial from 1861	B282
+addslice	paper_making	in	rosin	4	engine sizing before 1870	B284
+addslice	paper_making	in	china_clay	4		B284
+add	paper_making	in	+Ultramarine	4 9 7	blueing	B285
+add	paper_making	in	gypsum	9 7	pearl hardening	B286
+add	paper_making	out	+Millboard and strawboard	4 9 7	board making in the label	B288
+drop	paper_making	by	+Soda recovered from esparto liquor	9 7	reused in the mill	B289
+role	paper_making	in	bleaching_powder	aux		B290
+role	paper_making	in	caustic_soda	aux		B290
+role	paper_making	in	soda_ash	aux		B290
+role	paper_making	in	coal	aux		B290
+add	paper_coating	in	+Paraffin wax	9 7	waxed papers	B291
+unslice	paper_coating	in	+Albumen	7	gelatine papers by 1907	B293
+add	paper_staining	in	+Whiting	4 9 7	distemper grounds	B295
+add	writing_ink_making	in	nitrate_of_silver	4 9 7	marking ink	B297
+add	writing_ink_making	in	dye_woods_logwood	4 9 7		B298
+add	writing_ink_making	in	indigo	4 9 7	blue-black	B298
+note	writing_ink_making	in	galls	9 7	Chinese and Japanese galls replaced Aleppo from the 1860s-70s	B299
+add	printing_ink	in	+Rosin oil	9 7	news ink	B300
+add	printing_ink	in	+Mineral oil	9 7		B300
+add	printing_ink	in	prussian_blue	4 9 7	toner	B301
+drop	sealing_wax_making	in	+Oil of turpentine	4 9 7	Venice turpentine is larch resin	B303
+add	sealing_wax_making	in	+Venice turpentine	4 9 7		B303
+add	sealing_wax_making	in	rosin	4 9 7	parcel wax	B304
+add	sealing_wax_making	in	minium	4 9 7		B304
+add	sealing_wax_making	in	+Whiting	4 9 7		B304
+add	typing_accessories_making	in	size_gelatine	9 7	hectograph	B305
+add	typing_accessories_making	in	+Glycerine	9 7		B305
+add	typing_accessories_making	in	+Carnauba wax	9 7	carbon paper	B306
+add	typing_accessories_making	in	+Paraffin wax	9 7		B306
+add	typing_accessories_making	in	lamp_black	9 7		B306
+add	stationery_making	in	dextrine	9 7	envelope gum	B308
+add	stationery_making	in	leather_dressed	4 9 7	account books	B309
+add	stationery_making	in	+Millboard and strawboard	4 9 7		B309
+add	artists_materials_making	in	+Glycerine	9 7	moist water-colours	B310
+add	artists_materials_making	in	+Honey	4 9 7		B310
+addslice	gold_reservoir_pen_making	in	gold	4	gold pens from the 1840s-50s	B313
+note	pencil_making	in	plumbago	4	Borrowdale nearly exhausted by 1840; compressed graphite 1843	B314
+add	steel_pen_making	aux	sulphuric_acid	4 9 7	pickling	B317
+add	bookbinding	aux	+Albumen (blood and egg)	4 9 7	glaire	B319
+add	bookbinding	in	+Thread, tapes and cords	4 9 7		B320
+addslice	letterpress_printing	in	+Stereotype and electrotype plates	4	plaster stereotyping by 1840	B321
+add	letterpress_printing	in	+Type metal	7	Linotype, Monotype	B322
+add	letterpress_printing	in	+Engraved wood blocks	4 9 7	illustrated letterpress	B323
+add	letterpress_printing	in	+Process blocks	9 7		B323
+add	lithographic_printing	aux	gum_arabic	4 9 7	gum etch	B324
+add	lithographic_printing	aux	nitric_acid	4 9 7		B324
+add	lithographic_printing	in	+Engraved plates	4 9 7	plate printing	B325
+add	process_block_making	aux	+Perchloride of iron	9 7	etching copper	B327
+add	process_block_making	in	+Collodion	9 7	wet plates	B328
+add	process_block_making	in	nitrate_of_silver	9 7		B328
+addslice	photographic_work	in	+Hyposulphite of soda	4	professional photography from 1841	B329
+addslice	photographic_work	out	+Photographs	4		B329
+add	photographic_work	in	nitrate_of_silver	4 9	studios sensitised their own	B330
+add	photographic_work	in	+Albumen (blood and egg)	4 9		B330
+add	photographic_work	in	+Collodion	4 9		B331
+add	photographic_work	in	+Gold chloride	4 9	toning	B331
+addslice	stereotyping_electrotyping	in	copper	4	electrotyping in the 1840s-50s	B333
+add	stereotyping_electrotyping	aux	blue_vitriol	4 9 7	depositing bath	B334
+add	stereotyping_electrotyping	aux	plumbago	4 9 7	conducting coat	B334
+addslice	stereotyping_electrotyping	in	+Papier	4	The Times from the late 1850s	B335
+add	type_founding	in	pig_lead	4 9 7	founders mixed their own metal	B338
+add	type_founding	in	tin	4 9 7		B338
+add	type_founding	in	+Antimony regulus	4 9 7	the defining ingredient	B339
+add	ivory_turnery	in	bones	4 9 7		B341
+add	ivory_turnery	in	horns_hoofs	4 9 7		B341
+add	ivory_turnery	in	+Celluloid	9 7		B342
+add	ivory_turnery	in	tortoise_or_turtle_shell_unmanufactured	9 7		B343
+add	fancy_article_making	out	+Papier-mache articles	4 9	Birmingham, Wolverhampton	B345
+add	fancy_article_making	in	+Paper and board	4 9		B345
+add	fancy_article_making	in	+Japan (black varnish)	4 9		B345
+add	fancy_article_making	in	+Silk and plush linings	4 9 7	fancy cases	B346
+drop	toy_making	in	+Papier	4 9 7	flong is the stereotyper's mould paper	B347
+add	toy_making	in	+Papier-mache and composition	4 9 7		B347
+add	toy_making	in	pig_lead	9 7	hollow-cast soldiers, 1893 on	B348
+addslice	artificial_teeth_making	in	+Porcelain	4	Ash, late 1830s	B350
+add	artificial_teeth_making	in	+Platinum	4 9 7	tooth pins	B351
+add	artificial_teeth_making	in	+Plaster of Paris	4 9 7		B351
+drop	artificial_teeth_making	in	ivory	4	hippopotamus ivory is a different good	B352
+add	artificial_teeth_making	in	+Hippopotamus teeth	4		B352
+add	band_instrument_making	in	+Gut strings	4 9 7		B354
+add	band_instrument_making	in	+Spruce	4 9 7	violins	B355
+add	band_instrument_making	in	parchment_and_vellum	4 9 7	drums	B355
+add	organ_building	in	pig_lead	4 9 7	pipe metal	B356
+add	organ_building	in	tin	4 9 7		B356
+add	organ_building	in	spelter	4 9 7	zinc bass pipes	B356
+add	piano_making	in	+Veneers	4 9 7		B358
+add	piano_making	in	+Piano actions (imported)	9 7	German supply houses	B358
+unslice	talking_machine_making	in	+Wax cylinders	9	British manufacture before 1900 marginal	B361
+unslice	talking_machine_making	in	brass	9		B361
+unslice	talking_machine_making	out	+Gramophones and records	9		B361
+add	picture_frame_making	in	timber_sawn	4 9 7		B365
+add	picture_frame_making	out	+Mouldings	4 9 7	in the label	B365
+add	gut_string_making	aux	pearl_and_pot_ashes	4 9 7	cleaning lye	B367
+add	optical_instrument_making	in	mahogany_and_furniture_woods	4 9 7	cameras	B368
+add	optical_instrument_making	in	leather_dressed	4 9 7	bellows	B368
+addslice	surgical_bandage_dressing_making	in	cotton_piece_goods	4	lint and plasters before antiseptics	B371
+addslice	surgical_bandage_dressing_making	out	+Surgical dressings	4		B371
+add	surgical_bandage_dressing_making	in	linen_piece_goods	4 9 7	lint	B374
+add	surgical_bandage_dressing_making	in	+Plaster of Paris	9 7	plaster bandages	B372
+add	surgical_bandage_dressing_making	in	+Boracic acid	9 7	boric lint	B374
+add	surgical_dental_instrument_making	in	ivory	4 9	handles to the 1890s	B376
+add	surgical_dental_instrument_making	in	mahogany_and_furniture_woods	4 9		B376
+add	gas_making	by	+Sulphate of ammonia	9 7	Beckton	B378
+add	gas_making	aux	sulphuric_acid	9 7		B378
+unslice	gas_making	in	+Bog iron ore	4	oxide purification from 1849	B379
+add	gas_making	in	iron_castings	4 9 7	retorts, mains	B380
+add	gas_making	in	+Gas meters	4 9 7		B380
+role	gas_making	in	lime	aux		B381
+role	gas_making	in	+Bog iron ore	aux		B381
+role	gas_making	in	retort	aux		B381
+add	electricity_generation	in	+Telegraph and electric cables	9 7	mains	B385
+add	electricity_generation	in	+Electric batteries and accumulators	9 7	station batteries	B385
+add	civil_engineering	in	+Wrought iron rails	4 9	permanent way before steel	B194
+add	gold_leaf_thread_making	out	+Gold thread	4 9 7	split from gold leaf	M-06
+drop	tanning	in	+Dyewood and tanning extracts	9 7	tanners took tanning extracts only	M-07
+add	tanning	in	+Tanning extracts	9 7		M-07

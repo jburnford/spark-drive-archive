@@ -1,0 +1,280 @@
+op	process	role	material	slices	note	ref
+slices	floorcloth_linoleum	in	+Jute cloth (hessian, bagging)	9 7	jute backing came with linoleum; 1840 canvas was flax or hemp	A001
+add	floorcloth_linoleum	in	+Sailcloth and canvas	4	wide flax or hemp floorcloth canvas	A002
+drop	floorcloth_linoleum	in	gum_copal	9 7	linoleum cement used kauri gum	A003
+add	floorcloth_linoleum	in	+Kauri gum	9 7	linoleum cement: oxidised linseed oil, rosin, kauri	A003
+add	floorcloth_linoleum	out	+Leather cloth (American cloth)	4 9 7	census trade is linoleum and oilcloth; leather cloth otherwise unmade	A007
+note	floorcloth_linoleum	in	+Cork waste	9 7	ground cork from waste and virgin cork	A010
+slices	aerated_water_making	in	+Carbonic acid gas	9 7	bought liquid gas from the late 1880s; before that made from whiting and vitriol	A192
+add	aerated_water_making	in	+Saccharin	7	cheap mineral waters	A194
+add	aerated_water_making	in	+Glass bottles	4 9 7	Codd bottles from 1872	A196
+add	aerated_water_making	in	+Flavouring essences	4 9 7		A196
+add	british_wine_making	in	+Grape juice (imported must)	7	British wines largely from imported must by 1900	A197
+add	british_wine_making	in	+Ginger	4 9 7	ginger wine	A198
+add	fruit_juice_cordial_making	in	+Fruit (home-grown)	4 9 7	raspberry, blackcurrant syrups	A200
+drop	vinegar_making	in	wood_for_distilling	4 9 7	wood vinegar comes through acetic acid	A201
+add	vinegar_making	in	+Acetic acid	9 7	wood vinegar	A201
+drop	vinegar_making	in	+Wine and sour wine	4 9	British vinegar was malt, grain or sugar; wine vinegar imported	A202
+add	vinegar_making	in	raw_sugar	9 7	sugar vinegar	A203
+add	vinegar_making	in	glucose	9 7	glucose vinegar	A203
+drop	bacon_curing	in	+Imported bacon and hams (green)	9 7	same id as output	A205
+add	bacon_curing	in	+Green bacon sides (imported)	9 7	imported uncured sides for curing	A205
+add	bacon_curing	by	+Pig fat	4 9 7	feeds lard rendering	A206
+add	bottling	in	+Wine	4 9 7	label names wines	A208
+add	biscuit_cake_making	in	+Margarine	9 7	bakers were its largest trade users	A209
+slices	brewing	in	raw_sugar	4 9 7	legal from 1847	A212
+add	brewing	aux	+Gypsum	9 7	Burtonising liquor	A213
+add	brewing	aux	+Calcium bisulphite	9 7	preservative, minor	A214
+drop	cheese_making	by	sour_milk_whey	4 9 7	whey is not bleachers' sours	A219
+add	cheese_making	by	+Whey	4 9 7	fed to pigs	A219
+add	margarine_making	in	+Lard	9 7	neutral lard with oleo	A221
+slices	cocoa_chocolate_making	in	starch	4 9 7	prepared cocoas still carried farina in 1907	A224
+add	jam_fruit_preserving	in	+Citron, lemon and orange peel	4 9 7		A227
+add	jam_fruit_preserving	out	+Candied peel and crystallized fruit	4 9 7		A227
+add	jam_fruit_preserving	in	+Fruit pulp (imported)	9 7	apricot, raspberry pulp	A228
+add	sugar_confectionery_making	in	+Liquorice juice	4 9 7	Pontefract cakes	A230
+add	sugar_confectionery_making	in	size_gelatine	9 7	jujubes	A230
+add	sugar_confectionery_making	in	+Condensed milk	9 7	toffee and caramels	A230
+add	sugar_confectionery_making	in	+Butter	9 7	toffee	A230
+add	sugar_confectionery_making	in	+Almonds	4 9 7	comfits	A230
+add	sugar_confectionery_making	in	+Cocoa butter	7	chocolate covering	A231
+add	sugar_confectionery_making	aux	starch	7	moulding starch	A231
+add	herring_pickle_curing	in	+Pilchards	4 9 7	named in the label	A234
+add	herring_pickle_curing	out	+Cured pilchards	4 9 7		A234
+add	farinaceous_preparations	in	+Oats	4 9 7	patent groats	A237
+add	farinaceous_preparations	in	+Barley	4 9 7	patent barley	A237
+add	farinaceous_preparations	in	flour	4 9 7	macaroni	A237
+drop	farinaceous_preparations	in	maize	9 7	corn flour is made by starch makers	A238
+slices	starch_making	in	maize	4 9 7	Brown and Polson corn flour 1854	A239
+add	starch_making	out	+Corn flour	4 9 7	in the label	A240
+slices	baking_powder_health_saline_making	in	+Bicarbonate of soda	4 9 7	baking powder from the 1840s	A242
+slices	baking_powder_health_saline_making	in	tartaric_acid	4 9 7		A242
+slices	baking_powder_health_saline_making	in	starch	4 9 7		A242
+slices	baking_powder_health_saline_making	out	+Baking powder and health salines	4 9 7		A242
+slices	meat_fish_preserving	in	tinplate	4 9 7	canning at work in the 1840s-60s	A245
+drop	pickle_making	in	spices_cassia_lignea	4 9 7	not a pickling spice	A247
+add	pickle_making	in	+Pepper	4 9 7		A247
+add	pickle_making	in	+Mustard seed	4 9 7		A247
+add	pickle_making	in	+Chillies	4 9 7		A247
+add	pickle_making	in	+Ginger	4 9 7		A247
+add	pickle_making	in	+Pimento	4 9 7		A247
+add	pickle_making	in	+Turmeric	4 9 7		A247
+add	slaughtering	in	+Horses	4 9 7	knackering is in the label	A251
+add	slaughtering	out	+Horse hides	4 9 7		A251
+add	slaughtering	by	+Horse hair	4 9 7		A251
+add	slaughtering	by	+Horse flesh and grease	4 9 7		A251
+add	slaughtering	by	calf_skins	4 9 7	tanning takes calf skins	A252
+add	rectifying_compounding	out	+Rectified spirit	4 9 7	feeds drugs, perfumery, varnish, methylating	A253
+add	pot_still_distilling	in	grain_unmalted	4 9 7	Irish pot-still mixed mash	A259
+drop	pot_still_distilling	aux	peat	4 9 7	peat is for malt kilning	A260
+add	malting	aux	peat	4 9 7	malt kilning	A260
+add	glucose_making	in	rice	9	with sago and tapioca flour	A261
+add	invert_sugar_making	out	+Caramel	9 7	in the label	A262
+note	tobacco_cutting_snuff	aux	+Liquorice and sweetening	4 9 7	Cavendish made in bond, 1863 onward	A266
+add	bleaching	in	cotton_yarn	4 9 7	yarn and thread bleaching	A270
+add	bleaching	in	linen_yarn	4 9 7		A270
+slices	bleaching	in	+Resin soap	4 9 7	rosin and soda boil from the 1830s-40s	A271
+drop	bleaching	in	sour_milk_whey	4	buttermilk souring replaced by vitriol before 1800	A272
+add	bleaching	aux	+Muriatic acid	9 7	the usual sour beside sulphuric acid	A273
+add	bleaching	aux	brimstone	4 9 7	stoving woollens and silk	A274
+add	bleaching	aux	coal_gas	4 9 7	singeing	A275
+drop	bleaching	out	finished_piece_goods	4 9 7	chain order: bleached goods go on to printing, dyeing, finishing	A301
+add	bleaching	out	+Bleached piece goods	4 9 7		A301
+drop	calico_textile_printing	in	cotton_piece_goods	4 9 7	printers print bleached cloth	A279
+add	calico_textile_printing	in	+Bleached piece goods	4 9 7		A279
+add	calico_textile_printing	in	+Worsted stuffs	4 9 7	delaines	A279
+drop	calico_textile_printing	out	finished_piece_goods	4 9 7	chain order	A301
+add	calico_textile_printing	out	+Printed piece goods	4 9 7		A301
+add	calico_textile_printing	in	+Aniline	9 7	aniline black from 1863	A280
+add	calico_textile_printing	in	+Chlorate of potash	9 7	aniline black	A280
+add	calico_textile_printing	in	bichromate_of_potash	4 9 7	chrome colours	A281
+add	calico_textile_printing	in	+Prussiate of potash	4 9 7	steam blues	A281
+add	calico_textile_printing	in	tin_salts	4 9 7	spirit colours	A281
+add	calico_textile_printing	in	+Sugar of lead	4 9 7		A281
+add	calico_textile_printing	in	tartaric_acid	4 9	resists and discharges	A282
+add	calico_textile_printing	in	citric_acid	4 9		A282
+add	calico_textile_printing	in	+Oxalic acid	4 9		A282
+add	calico_textile_printing	in	+Lime juice	4 9		A282
+add	calico_textile_printing	in	bleaching_powder	4 9	discharges	A282
+add	calico_textile_printing	in	dye_woods_logwood	4 9	steam and dyed styles	A283
+add	calico_textile_printing	in	cutch	4 9		A283
+add	calico_textile_printing	in	bark_quercitron	4 9		A283
+add	calico_textile_printing	in	+Persian berries	4 9		A283
+add	calico_textile_printing	in	cochineal	4 9		A283
+add	calico_textile_printing	in	shumach	4 9		A283
+add	calico_textile_printing	in	+Galls	4 9		A283
+add	calico_textile_printing	aux	soap	4 9 7	clearing	A284
+add	calico_textile_printing	aux	lime	4 9 7	copperas-lime indigo vat	A284
+add	calico_textile_printing	aux	copperas	4 9 7		A284
+add	calico_textile_printing	aux	caustic_soda	4 9 7		A284
+add	calico_textile_printing	in	alum	4	second rank	A285
+add	calico_textile_printing	in	+Acetic acid	4		A285
+add	calico_textile_printing	in	+Blue vitriol	4		A285
+add	calico_textile_printing	in	+Verdigris	4		A285
+add	calico_textile_printing	in	+Sal ammoniac	4		A285
+add	calico_textile_printing	in	olive_oil	4		A285
+add	calico_textile_printing	by	+Spent madder	4	sold for garancine	A287
+slices	calico_textile_printing	in	+Albumen (blood and egg)	4 9 7	albumen printing from the 1840s-50s	A288
+drop	calico_textile_printing	in	+Arseniate and silicate of soda (dung substitute)	4 9 7	duplicate of the attested dung substitutes	A289
+add	calico_textile_printing	in	+Dung substitutes (silicate, arseniate or phosphate of soda)	4 9 7		A289
+add	calico_textile_printing	in	+Tannic acid	9 7	fixing basic dyes	A290
+add	calico_textile_printing	in	+Tartar emetic	9 7		A290
+add	calico_textile_printing	in	+Acetate of chrome	9 7	chrome mordant styles	A290
+add	dyeing	in	+Worsted stuffs	4 9 7		A291
+add	dyeing	in	worsted_yarn	4 9 7		A291
+add	dyeing	in	+Woollen yarn	4 9 7		A291
+add	dyeing	in	wool	4 9 7	dyed in the wool	A291
+add	dyeing	in	thrown_silk	4 9 7		A291
+add	dyeing	in	linen_yarn	4 9 7		A291
+add	dyeing	in	hosiery_and_knitted_goods	4 9 7		A291
+add	dyeing	aux	sulphuric_acid	4 9 7	acid dyeing of wool	A292
+add	dyeing	aux	+Glauber's salt	4 9 7		A292
+add	dyeing	aux	salt	4 9 7		A292
+add	dyeing	aux	soda_ash	9 7		A292
+add	dyeing	in	+Aniline	9 7	aniline black on yarn and hosiery	A293
+add	dyeing	in	+Sulphide of soda	7	sulphur blacks	A293
+add	dyeing	in	+Galls	4 9		A294
+add	dyeing	in	+Archil	4 9		A294
+add	dyeing	in	+Cudbear	4 9		A294
+add	dyeing	in	+Camwood	4 9		A294
+add	dyeing	in	+Brazil wood	4 9		A294
+add	dyeing	in	+Turmeric	4 9		A294
+add	dyeing	in	+Lac dye	4 9		A294
+add	dyeing	in	+Woad	4 9 7	vat ferment	A294
+add	dyeing	aux	lime	4 9	vats	A295
+add	dyeing	aux	+Blue vitriol	4 9	logwood blacks	A295
+add	dyeing	aux	soap	4 9	silk dyeing	A295
+add	dyeing	aux	+Argol	4 9		A295
+add	dyeing	aux	+Nitrate of lead	4 9	chrome yellows	A295
+add	dyeing	aux	+Sugar of lead	4 9	chrome yellows	A295
+drop	dyeing	in	+Olive oil and sheep dung (Turkey red)	4	composite	A297
+add	dyeing	in	olive_oil	4 9	old-process Turkey red ran into the 1870s	A297
+add	dyeing	in	+Sheep dung	4 9	old-process Turkey red	A297
+add	dyeing	in	+Blood	4	old-process Turkey red	A297
+add	dyeing	in	+Tin and iron weighting salts	4 9 7	silk weighting was done by dyers	A336
+drop	dyeing	out	finished_piece_goods	4 9 7	chain order	A301
+add	dyeing	out	+Dyed piece goods and yarn	4 9 7		A301
+drop	textile_finishing	in	finished_piece_goods	4 9 7	same id in and out	A301
+add	textile_finishing	in	+Bleached piece goods	4 9 7		A301
+add	textile_finishing	in	+Printed piece goods	4 9 7		A301
+add	textile_finishing	in	+Dyed piece goods and yarn	4 9 7		A301
+add	textile_finishing	in	woollen_cloth	4 9 7	commission finishing	A299
+add	textile_finishing	in	+Worsted stuffs	4 9 7		A299
+drop	feather_dressing	in	+Feathers and down	4 9 7	same id in and out after merge	A302
+add	feather_dressing	in	+Raw feathers	4 9 7		A302
+drop	feather_dressing	out	+Dressed bed feathers	4 9 7		A302
+add	feather_dressing	out	+Purified bed feathers and down	4 9 7		A302
+add	hair_seating_weaving	in	linen_yarn	4 9	linen warps	A303
+pnote	cotton_ginning				effectively no ginning in Britain; overseas process	A306
+pnote	silk_reeling				silk was reeled abroad; overseas process	A307
+drop	cotton_spinning	aux	+Machinery (textile, machine tools, other)	4 9 7	capital goods	A308
+add	cotton_spinning	out	+Sewing thread (cotton)	4 9 7	doubling is in the label	A309
+add	cotton_spinning	in	cotton_waste	4 9 7	waste spinning	A310
+drop	elastic_web_weaving	in	caoutchouc	4 9 7	weavers bought cut rubber thread	A314
+add	elastic_web_weaving	in	+Rubber thread	4 9 7		A314
+add	rubber_goods	out	+Rubber thread	4 9 7	cut thread for elastic web	A314
+add	flax_retting_scutching	by	+Flax tow	4 9 7	spun by tow spinners	A317
+add	flax_spinning	out	+Linen thread	4 9 7	in the label	A319
+drop	net_making	in	hemp	4 9 7	nets are made from twine	A321
+add	net_making	in	cordage	4 9 7	twine	A321
+add	rope_twine	in	cotton_yarn	9 7	cotton driving ropes	A326
+drop	rope_twine	out	+Twine and binder twine	4 9 7	twine is in cordage	A329
+add	rope_twine	out	+Binder twine	9 7	from the 1880s	A329
+drop	artificial_silk_making	in	cotton_waste	7	viscose used wood pulp only	A330
+add	artificial_silk_making	aux	+Sulphate of ammonia	7	early viscose spinning bath	A331
+add	silk_waste_spinning	by	+Silk noils	4 9 7	by-product of dressing	A335
+drop	silk_weaving	in	+Tin and iron weighting salts	9 7	weighting was done by dyers	A336
+drop	carpet_rug_weaving	in	+Carpet wool (coarse, East Indian, Persian)	4 9 7	the loom takes yarn	A339
+add	carpet_rug_weaving	in	+Woollen yarn	4 9 7	carpet yarn	A339
+add	carpet_rug_weaving	in	cotton_yarn	4 9 7	chain warps	A340
+add	shoddy_flock	by	+Shoddy waste for manure	4 9 7		A342
+add	wool_combing	aux	+Wood charcoal	4	comb pots, gone by the late 1850s	A344
+drop	wool_scouring	by	+Suint potash	9	French and Belgian practice	A345
+add	wool_scouring	aux	sulphuric_acid	9 7	cracking suds for grease	A347
+pnote	canvas_goods_making				label (railway works) far narrower than the trade; sail and tent making need a process	A354
+add	canvas_waterproofing	in	+Paraffin wax	9 7		A356
+add	canvas_waterproofing	in	+Aluminium soaps	9 7		A356
+add	sack_making	in	hemp	4	early sacking	A358
+add	sack_making	in	+Flax tow	4	early sacking	A358
+add	rubber_goods	in	chalk	4 9 7	filler	A360
+add	rubber_goods	in	+Litharge	4 9 7	curing aid	A360
+add	rubber_goods	in	lamp_black	4 9 7		A360
+add	rubber_goods	in	+Cotton duck and canvas	4 9 7	hose, belting, insertion	A362
+add	rubber_proofing	aux	+Carbon bisulphide	4 9 7	cold cure	A365
+add	rubber_proofing	aux	+Sulphur chloride	4 9 7	cold cure	A365
+add	rubber_proofing	in	woollen_cloth	4 9 7	proofed woollens	A366
+add	rubber_proofing	in	+Silk goods	4 9 7	proofed silks	A366
+add	rubber_reclaiming	in	+Rape oil	9 7	rubber substitute	A367
+add	rubber_reclaiming	in	+Sulphur chloride	9 7		A367
+add	rubber_reclaiming	out	+Rubber substitute	9 7		A367
+add	tyre_making	in	+Iron and steel wire	9 7	wired-on tyres	A369
+drop	tyre_making	out	+Pneumatic tyres	9 7	label covers solid tyres	A370
+add	tyre_making	out	+Rubber tyres	9 7		A370
+drop	chrome_tanning	in	kid_skins	9 7	goat skins are the raw material	A372
+add	chrome_tanning	in	+Goat skins	9 7		A372
+add	chrome_tanning	in	calf_skins	9 7	box calf	A373
+add	chrome_tanning	aux	+Borax	7	neutralising	A374
+drop	currying	by	+Degras (sod oil)	4 9 7	curriers bought degras	A378
+add	currying	in	+Degras (sod oil)	9 7		A379
+drop	currying	in	+Dubbin (cod oil and tallow)	4 9 7	duplicate of cod oil and tallow	A380
+add	currying	aux	copperas	4 9	iron blacking	A381
+add	leather_japanning	in	+Oil of turpentine	9 7		A384
+add	leather_japanning	in	+Varnish	9 7		A384
+add	parchment_making	in	+Pelts	4 9 7	fellmongers' pelts and splits	A387
+add	parchment_making	by	glue_pieces	4 9 7	cuttings made the best size	A388
+slices	tanning	in	+Gambier	4 9 7		A390
+add	tanning	in	+Hemlock bark extract	9 7		A391
+add	tanning	in	+Divi divi	4 9 7		A392
+add	tanning	aux	+Sodium sulphide	9 7	unhairing	A394
+add	tanning	aux	sulphuric_acid	4 9 7	plumping sole leather	A395
+add	tanning	aux	wheat_offals	4 9 7	bran drench	A396
+slices	tanning	aux	pigeon_dung	4 9 7	dung bating lasted to 1914	A399
+add	tawing_light_leather	in	+Goat skins	4 9 7		A401
+add	tawing_light_leather	in	+Fish oil	4 9 7	oil dressing	A402
+add	tawing_light_leather	in	+Whale oil	4 9 7	oil dressing	A402
+add	tawing_light_leather	out	+Chamois leather	4 9 7		A402
+add	tawing_light_leather	by	+Degras (sod oil)	4 9 7		A402
+add	tawing_light_leather	aux	pigeon_dung	4 9 7	puering	A403
+add	tawing_light_leather	aux	+Dog dung	4 9 7	puering	A403
+add	tawing_light_leather	aux	wheat_offals	4 9 7	drenching	A403
+drop	tawing_light_leather	in	sheepskins	4 9 7	dressers took pelts from fellmongers	A406
+add	tawing_light_leather	in	+Pelts	4 9 7		A406
+add	saddlery_harness	in	+Flock	4 9 7	collar stuffing	A408
+add	saddlery_harness	in	+Curled hair	4 9 7		A408
+add	saddlery_harness	in	+Wheat straw	4 9 7	collar stuffing	A408
+add	saddlery_harness	in	+Serge and collar check	4 9 7	linings	A408
+add	saddlery_harness	in	+Webbing	4 9 7		A408
+drop	boot_shoe	in	+Machinery (textile, machine tools, other)	9 7	capital goods	A412
+add	boot_shoe	in	+Elastic web	4 9 7	elastic-sided boots	A413
+slices	boot_shoe	in	+Boot and shoe grindery (rivets, tacks, elastic)	4 9 7		A414
+slices	corset_making	in	whale_fins	4 9 7	still used in the better trade	A416
+slices	corset_making	in	+Steel busks and wire	4 9 7	from the late 1840s	A417
+add	dressmaking	in	woollen_cloth	4 9 7	mantles and costumes	A418
+add	dressmaking	in	+Linings and trimmings	4 9 7		A418
+add	dressmaking	in	+Sewing thread (cotton)	4 9 7		A418
+add	dressmaking	in	+Buttons	4 9 7		A418
+add	millinery	in	+Straw hats (untrimmed)	4 9 7	milliners trimmed ready shapes	A419
+add	millinery	in	+Felt hat forms, hoods and bodies	4 9 7		A419
+add	shirt_underclothing_making	in	woollen_cloth	4 9 7	flannel	A420
+add	tailoring	in	+Cut velvets and corduroys	4 9 7	working clothing	A421
+add	fur_dressing_dyeing	in	+Seal skins	9 7	London speciality	A423
+add	fur_dressing_dyeing	aux	dye_woods_logwood	4 9		A424
+add	fur_dressing_dyeing	aux	+Galls	4 9		A424
+add	fur_dressing_dyeing	aux	copperas	4 9		A424
+add	fur_dressing_dyeing	aux	+Verdigris	4 9		A424
+add	fur_dressing_dyeing	aux	salt	4 9 7	dressing pickle	A424
+add	fur_dressing_dyeing	aux	wood_sawdust_and_chips	4 9 7	drumming	A424
+drop	cap_making	in	cotton_piece_goods	4 9 7	finished cloth, not grey	A429
+add	cap_making	in	finished_piece_goods	4 9 7	linings	A429
+add	felt_hat_making	aux	sulphuric_acid	4 9 7	planking kettle	A430
+add	felt_hat_making	aux	copperas	4 9	logwood black	A431
+add	felt_hat_making	aux	+Verdigris	4 9		A431
+add	felt_hat_making	out	+Felt hat forms, hoods and bodies	9 7	sold to milliners	A433
+add	felt_hat_making	aux	+Methylated spirit	4 9 7	shellac solvent	A435
+slices	straw_plait_making	out	+Straw plait	4 9	English plaiting all but ended by 1900	A439
+add	straw_plait_making	aux	brimstone	4 9	sulphur bleaching	A440
+add	garment_cleaning_dyeing	in	+Oil of turpentine	4 9 7	dry-cleaning solvent	A444
+add	garment_cleaning_dyeing	in	+Benzol	4 9 7	dry-cleaning solvent	A444
+drop	laundry_work	in	soda_ash	4 9 7	laundries used washing soda	A446
+add	laundry_work	in	+Soda crystals	4 9 7		A446
+slices	umbrella_making	in	+Alpaca and cotton umbrella cloth	4 9 7	gingham in 1840, alpaca from 1848	A450

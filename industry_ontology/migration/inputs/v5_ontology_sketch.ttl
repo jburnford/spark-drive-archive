@@ -1,0 +1,388 @@
+# Global Ghost Acres — v5 industry ontology: SKETCH (2026-12-15, third revision)
+#
+# Model accepted by the user 2026-12-15 and revised after two outside reviews. See PLAN_v5.md, "Model decisions".
+# Not for publication. Worked cases:
+#   A. slaughtering -> hides -> tanning      (outputs feed inputs; three origins kept apart; same-slice chain)
+#   B. lampblack                             (what a map label can and cannot attest)
+#   C. charcoal: heaps and retorts           (two routes attested in the SAME slice: coexistence, not succession)
+#
+# Reuse first. Everything marked PUBLISHED exists in docs/data/global-ghost-acres.ttl.gz with the same IRI.
+# Places use the QIDs the project's tables already use (ports/port_gazetteer.tsv, cust4_origins.tsv).
+# Cd. 6320 quotes are <= 15 words (ProQuest text; OCR page numbers to confirm). Ure (1840) is public domain
+# (Project Gutenberg #44562). HISCO codes are exact title matches in the History of Work data.
+#
+# Rules:
+#   - The DATED ASSERTION is the unit of knowledge: one commodity, one process and/or trade, one slice, its own
+#     origins and its own evidence. Published assertions stay as broader records; dated ones narrow them.
+#   - No edge without a quote; unread leads go to v5_reading_list.tsv.
+#   - No role, origin or place unless the quote states it.
+#   - Keep every supporting (and contradicting) quote; mark one preferred quote per slice for display.
+
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix hisco: <https://iisg.amsterdam/resource/hisco/code/hisco/> .
+
+#################################################################################################
+# 1. Vocabulary
+#################################################################################################
+
+# PUBLISHED, reused: EndUseAssertion, EvidenceQuote, assertsCommodity, assertsIndustry (no range), productionRole,
+# reviewStatus, hasEvidence, quoteText, retrievalMode; commodity concepts; the 18 ind_* industries.
+# The published shortcuts usesCommodityInput / usedInIndustry stay frozen on the 18 industries: scripts/verify.py's
+# check that every EndUseAssertion has a shortcut triple is scoped to that legacy network. v5 has no shortcuts.
+
+<ontology/EndUseAssertion/#resource> rdfs:subClassOf crm:E13_Attribute_Assignment .   # light alignment
+
+<ontology/ProcessOutputAssertion/#resource> a owl:Class ;
+    rdfs:subClassOf crm:E13_Attribute_Assignment ;
+    rdfs:label "evidence record for one process-to-commodity output assertion"@en .
+
+<ontology/assertsProcess/#resource> a owl:ObjectProperty ;
+    rdfs:label "process of the assertion"@en .
+
+# A dated, specific assertion narrows a broader published one (which keeps all its quotes).
+<ontology/narrowsAssertion/#resource> a owl:ObjectProperty ;
+    rdfs:label "dated assertion that narrows a broader assertion"@en .
+
+<ontology/assertionSlice/#resource> a owl:ObjectProperty ;
+    rdfs:label "time slice the assertion speaks for"@en .
+
+# Three origins, kept apart (all optional; absence means not stated, never 'home'):
+<ontology/supplyOrigin/#resource> a owl:DatatypeProperty ;
+    rdfs:label "immediate supply: home or imported"@en ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Whether the immediate input or output crossed into Britain: home, imported. Set only when the quote says so. A customs-derived commodity concept does NOT make an assertion 'imported'."@en .
+<ontology/productionPlace/#resource> a owl:ObjectProperty ;
+    rdfs:label "place where the transformation was carried on"@en .
+<ontology/materialOrigin/#resource> a owl:ObjectProperty ;
+    rdfs:label "place where the underlying material was grown, raised or mined, when established"@en .
+# Shipping point, when a source names the port and not the growing area (hinterlands are assumptions).
+<ontology/shippedFrom/#resource> a owl:ObjectProperty ;
+    rdfs:label "port or place the material was shipped from"@en .
+
+<ontology/carriedOnIn/#resource> a owl:ObjectProperty ;
+    rdfs:label "trade in which the process sits in the 1907 frame (undated)"@en .
+
+# Evidence: keep all; prefer one per slice for display; keep contradictions.
+<ontology/preferredEvidence/#resource> a owl:ObjectProperty ;
+    rdfs:subPropertyOf <ontology/hasEvidence/#resource> ;
+    rdfs:label "preferred quote for display in its slice"@en .
+<ontology/contradictingEvidence/#resource> a owl:ObjectProperty ;
+    rdfs:label "quote that contradicts the assertion"@en .
+<ontology/evidenceSlice/#resource> a owl:ObjectProperty ;
+    rdfs:label "time slice the quote speaks for"@en .
+
+# Production kind is split into two axes (the user's traditional vs new-industrial distinction is the second):
+<ontology/productionFunction/#resource> a owl:ObjectProperty ;
+    rdfs:label "what kind of work the process is"@en .
+<ontology/historicalDevelopment/#resource> a owl:ObjectProperty ;
+    rdfs:label "how the process developed in the period (may repeat; each value proposed or evidenced)"@en .
+<ontology/classificationBasis/#resource> a owl:DatatypeProperty ;
+    rdfs:label "basis of a function or development value: proposed, or a citation"@en .
+
+<ontology/censusStatus/#resource> a owl:DatatypeProperty ;
+    rdfs:label "status relative to the 1907 Census of Production"@en ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Trades: in_cop, merged, outside_cop. Processes: historical, overseas, to_place, only when different from the trade's (otherwise inherited)."@en .
+
+# Values added to published lists: retrievalMode table_heading, map_label; productionRole product, by_product,
+# waste_sold (each only when a quote says so).
+
+#################################################################################################
+# 2. Schemes
+#################################################################################################
+
+<ontology/trade_scheme/#resource> a skos:ConceptScheme ;
+    rdfs:label "Global Ghost Acres trades: the 1907 Census of Production trades, with industries it misses"@en .
+<ontology/process_scheme/#resource> a skos:ConceptScheme ; rdfs:label "Global Ghost Acres production processes"@en .
+<ontology/slice_scheme/#resource> a skos:ConceptScheme ; rdfs:label "Evidence time slices"@en .
+<ontology/function_scheme/#resource> a skos:ConceptScheme ; rdfs:label "Production functions"@en .
+<ontology/development_scheme/#resource> a skos:ConceptScheme ; rdfs:label "Historical development of a process"@en .
+
+<ontology/fn_extraction/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/function_scheme/#resource> ; skos:prefLabel "extraction"@en .
+<ontology/fn_cultivation_husbandry/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/function_scheme/#resource> ; skos:prefLabel "cultivation and husbandry"@en .
+<ontology/fn_processing/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/function_scheme/#resource> ; skos:prefLabel "processing and transformation"@en .
+<ontology/fn_assembly/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/function_scheme/#resource> ; skos:prefLabel "assembly"@en .
+<ontology/fn_utility_service/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/function_scheme/#resource> ; skos:prefLabel "utilities and services"@en .
+
+<ontology/dev_established/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/development_scheme/#resource> ; skos:prefLabel "established before the period"@en .
+<ontology/dev_mechanized/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/development_scheme/#resource> ; skos:prefLabel "established, substantially mechanized"@en .
+<ontology/dev_expanded/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/development_scheme/#resource> ; skos:prefLabel "established, substantially expanded"@en .
+<ontology/dev_new/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/development_scheme/#resource> ; skos:prefLabel "newly introduced"@en .
+<ontology/dev_undetermined/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/development_scheme/#resource> ; skos:prefLabel "undetermined"@en .
+
+<ontology/slice_1840_1860/#concept> a skos:Concept ; skos:inScheme <ontology/slice_scheme/#resource> ; skos:prefLabel "c. 1840–1860 (baseline)"@en ; dcterms:temporal "1840/1860" .
+<ontology/slice_1890/#concept> a skos:Concept ; skos:inScheme <ontology/slice_scheme/#resource> ; skos:prefLabel "c. 1890"@en ; dcterms:temporal "1885/1895" .
+<ontology/slice_1907/#concept> a skos:Concept ; skos:inScheme <ontology/slice_scheme/#resource> ; skos:prefLabel "1907 (Census of Production)"@en ; dcterms:temporal "1907" .
+
+<ontology/cop_section_VII/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/trade_scheme/#resource> ;
+    skos:topConceptOf <ontology/trade_scheme/#resource> ; skos:prefLabel "Food, Drink and Tobacco Trades (section VII)"@en .
+<ontology/cop_section_VIII/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/trade_scheme/#resource> ;
+    skos:topConceptOf <ontology/trade_scheme/#resource> ; skos:prefLabel "Chemical and Allied Trades (section VIII)"@en .
+<ontology/cop_section_X/#concept> a skos:Concept, crm:E55_Type ; skos:inScheme <ontology/trade_scheme/#resource> ;
+    skos:topConceptOf <ontology/trade_scheme/#resource> ; skos:prefLabel "Leather, Canvas and India-rubber Trades (section X)"@en .
+
+<id/census/1901_ew/#resource> a skos:ConceptScheme ; rdfs:label "Census of England and Wales 1901: occupational classification"@en .
+<id/census/1841_gb/#resource> a skos:ConceptScheme ; rdfs:label "Census of Great Britain 1841: occupation headings (alphabetical)"@en .
+# Headings name workers, processes name work: linked by skos:relatedMatch, never broader/narrower.
+
+#################################################################################################
+# 3. Case A — slaughtering -> hides -> tanning
+#################################################################################################
+
+<ontology/trade_slaughtering/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/trade_scheme/#resource> ; skos:broader <ontology/cop_section_VII/#concept> ;
+    skos:prefLabel "Slaughtering (slaughterhouses and abattoirs)"@en ;
+    <ontology/censusStatus/#resource> "outside_cop" .
+
+<ontology/proc_slaughtering/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/process_scheme/#resource> ;
+    skos:prefLabel "Slaughtering, knackering and carcass dressing"@en ;
+    <ontology/carriedOnIn/#resource> <ontology/trade_slaughtering/#concept> ;
+    <ontology/productionFunction/#resource> <ontology/fn_processing/#concept> ;
+    <ontology/historicalDevelopment/#resource> <ontology/dev_established/#concept> ;
+    <ontology/classificationBasis/#resource> "proposed" ;
+    skos:relatedMatch <id/census/1901_ew/h_20_1_slaughterers/#concept> .
+
+<id/census/1901_ew/h_20_1_slaughterers/#concept> a skos:Concept ;
+    skos:inScheme <id/census/1901_ew/#resource> ; skos:prefLabel "Slaughterers"@en ; skos:notation "20.1" ;
+    dcterms:bibliographicCitation "Census of England and Wales 1901, b32183161_0002, IA p. 40" ;
+    skos:closeMatch hisco:77320 .        # HISCO 'Slaughterer': link only (CC BY-SA)
+
+<ontology/trade_leather/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/trade_scheme/#resource> ; skos:broader <ontology/cop_section_X/#concept> ;
+    skos:prefLabel "Leather Trade (Tanning and Dressing)"@en ;
+    <ontology/censusStatus/#resource> "in_cop" .
+<ontology/ind_leather_tanning/#concept> skos:closeMatch <ontology/trade_leather/#concept> .   # PUBLISHED industry, kept
+
+<ontology/proc_tanning/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/process_scheme/#resource> ;
+    skos:prefLabel "Vegetable tanning (oak, valonia, hemlock, sumach)"@en ;
+    <ontology/carriedOnIn/#resource> <ontology/trade_leather/#concept> ;
+    <ontology/productionFunction/#resource> <ontology/fn_processing/#concept> ;
+    <ontology/historicalDevelopment/#resource> <ontology/dev_established/#concept> ;
+    <ontology/classificationBasis/#resource> "proposed" ;
+    skos:relatedMatch <id/census/1901_ew/h_16_1_tanners/#concept> .
+
+<id/census/1901_ew/h_16_1_tanners/#concept> a skos:Concept ;
+    skos:inScheme <id/census/1901_ew/#resource> ; skos:prefLabel "Tanners"@en ; skos:notation "16.1" ;
+    dcterms:bibliographicCitation "Census of England and Wales 1901, b32183161_0002, IA p. 39" ;
+    skos:closeMatch hisco:76145 .
+
+# --- Baseline slice (Ure 1840): one passage gives the whole chain. ---
+<ontology/ev/ure1840_leather_hides/#resource> a <ontology/EvidenceQuote/#resource> ;
+    <ontology/quoteText/#resource> "Sometimes the hides are brought into the market merely dried, as from Buenos-Ayres; or dried and salted, as from Bahia and Pernambuco; but the greater part are fresh from recently slaughtered animals."@en ;
+    dcterms:bibliographicCitation "Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. LEATHER" ;
+    dcterms:source <https://www.gutenberg.org/ebooks/44562> ;
+    <ontology/retrievalMode/#resource> "direct_sentence" ;
+    <ontology/evidenceSlice/#resource> <ontology/slice_1840_1860/#concept> .
+
+# Slaughtering produced most tanners' hides in 1840 ("the greater part are fresh from recently slaughtered animals").
+<ontology/out_slaughtering/out_slaughtering__hides__1840/#resource> a <ontology/ProcessOutputAssertion/#resource> ;
+    rdfs:label "Fresh hides from slaughtering, c. 1840"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_slaughtering/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/sub/sub_raw_hides__wd_q3291230/#concept> ;   # PUBLISHED: Hide — Raw Hides (group)
+    <ontology/assertionSlice/#resource> <ontology/slice_1840_1860/#concept> ;
+    <ontology/preferredEvidence/#resource> <ontology/ev/ure1840_leather_hides/#resource> .
+    # No supplyOrigin: "fresh" implies a short journey, but the quote does not say where the animals were slaughtered.
+
+# Tanners took imported dried hides, by named shipping ports, in the same slice.
+<ontology/use_tanning/use_tanning__hides_imported__1840/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Imported dried and salted hides used in tanning, c. 1840"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_tanning/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/trade_leather/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/sub/sub_raw_hides__wd_q3291230/#concept> ;
+    <ontology/assertionSlice/#resource> <ontology/slice_1840_1860/#concept> ;
+    <ontology/supplyOrigin/#resource> "imported" ;
+    <ontology/shippedFrom/#resource> wd:Q1486, wd:Q36947, wd:Q48344 ;   # Buenos Aires, Bahia (Salvador), Pernambuco (Recife): port gazetteer QIDs
+    <ontology/preferredEvidence/#resource> <ontology/ev/ure1840_leather_hides/#resource> ;
+    <ontology/narrowsAssertion/#resource> <ontology/use_leather_tanning/use_leather_tanning__0020/#resource> .   # PUBLISHED
+
+# Fresh hides used in tanning, same slice: the same-slice chain slaughtering -> tanning exists in 1840.
+<ontology/use_tanning/use_tanning__hides_fresh__1840/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Fresh hides used in tanning, c. 1840"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_tanning/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/trade_leather/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/sub/sub_raw_hides__wd_q3291230/#concept> ;
+    <ontology/assertionSlice/#resource> <ontology/slice_1840_1860/#concept> ;
+    <ontology/preferredEvidence/#resource> <ontology/ev/ure1840_leather_hides/#resource> .
+
+# The PUBLISHED 0020 assertion keeps both its quotes (Simmonds 1892; Ure 1840 on calf skin and bark or catechu).
+# Its Ure quote supports a narrower dated assertion; the Simmonds quote does not, so 0020 itself gets no process.
+<ontology/use_tanning/use_tanning__calf_skin__1840/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Calf skin tanned with bark or catechu, c. 1840"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_tanning/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/00/0020/#concept> ;      # PUBLISHED: Hides Raw Dry (as in 0020)
+    <ontology/assertionSlice/#resource> <ontology/slice_1840_1860/#concept> ;
+    <ontology/preferredEvidence/#resource> <ontology/use_leather_tanning/use_leather_tanning__0020__q2/#resource> ;   # PUBLISHED quote
+    <ontology/narrowsAssertion/#resource> <ontology/use_leather_tanning/use_leather_tanning__0020/#resource> .
+
+# --- 1907 slice (Cd. 6320): home farms and imported live cattle, both slaughtered in Britain. ---
+<ontology/ev/cd6320_p24_hides/#resource> a <ontology/EvidenceQuote/#resource> ;
+    <ontology/quoteText/#resource> "hides and skins of animals sold off farms for slaughter"@en ;
+    dcterms:bibliographicCitation "Cd. 6320 (1912), p. 24 (OCR page; confirm against scan)" ;
+    <ontology/retrievalMode/#resource> "direct_sentence" ;
+    <ontology/evidenceSlice/#resource> <ontology/slice_1907/#concept> .
+<ontology/ev/cd6320_p26_imported_cattle/#resource> a <ontology/EvidenceQuote/#resource> ;
+    <ontology/quoteText/#resource> "the estimated value of the hides on cattle imported for slaughter"@en ;
+    dcterms:bibliographicCitation "Cd. 6320 (1912), p. 26, footnote (OCR page; confirm against scan)" ;
+    <ontology/retrievalMode/#resource> "direct_sentence" ;
+    <ontology/evidenceSlice/#resource> <ontology/slice_1907/#concept> .
+
+<ontology/out_slaughtering/out_slaughtering__hides_farm__1907/#resource> a <ontology/ProcessOutputAssertion/#resource> ;
+    rdfs:label "Hides from animals sold off British farms for slaughter, 1907"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_slaughtering/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/sub/sub_raw_hides__wd_q3291230/#concept> ;
+    <ontology/assertionSlice/#resource> <ontology/slice_1907/#concept> ;
+    <ontology/supplyOrigin/#resource> "home" ;                   # "sold off farms" in the agricultural output of the UK
+    <ontology/preferredEvidence/#resource> <ontology/ev/cd6320_p24_hides/#resource> .
+
+<ontology/use_slaughtering/use_slaughtering__cattle_imported__1907/#resource> a <ontology/EndUseAssertion/#resource> ;
+    rdfs:label "Imported live cattle slaughtered in Britain, 1907"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_slaughtering/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/sub/sub_live_food__wd_q830/#concept> ;   # PUBLISHED: Cattle (group)
+    <ontology/assertionSlice/#resource> <ontology/slice_1907/#concept> ;
+    <ontology/supplyOrigin/#resource> "imported" ;
+    <ontology/productionPlace/#resource> wd:Q23666 ;              # Great Britain (as used in the project tables)
+    <ontology/productionRole/#resource> "primary_feedstock" ;
+    <ontology/preferredEvidence/#resource> <ontology/ev/cd6320_p26_imported_cattle/#resource> .
+
+<ontology/out_slaughtering/out_slaughtering__hides_imported_cattle__1907/#resource> a <ontology/ProcessOutputAssertion/#resource> ;
+    rdfs:label "Hides from imported cattle slaughtered in Britain, 1907"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_slaughtering/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/sub/sub_raw_hides__wd_q3291230/#concept> ;
+    <ontology/assertionSlice/#resource> <ontology/slice_1907/#concept> ;
+    <ontology/supplyOrigin/#resource> "imported" ;               # the animal crossed the border; the hide was made here
+    <ontology/productionPlace/#resource> wd:Q23666 ;
+    <ontology/preferredEvidence/#resource> <ontology/ev/cd6320_p26_imported_cattle/#resource> .
+    # materialOrigin left empty: the footnote does not say where the cattle came from (CUST 4 can, by year).
+
+# The 1907 tanning side still needs a 1907 quote (reading list). Until then, the 1907 chain is a hypothesis.
+
+#################################################################################################
+# 4. Case B — lampblack: what a map label can attest
+#################################################################################################
+#   "Phoenix Black Works"            -> a works existed (a site record), no commodity
+#   "Lampblack Manufactory"          -> lampblack made there (label names the commodity)
+#   directory: lampblack manufacturer -> firm carried on the process
+#   description of materials/methods -> process-commodity link with inputs
+# The published Lampblack concept (id/19/1997) is classed harvestMode "cultivated", landBasis "terrestrial_crop".
+# Lampblack is soot from burning oils, resin or tar: that classification needs review before v5 builds on it.
+
+<ontology/trade_paint_colour_and_varnish/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/trade_scheme/#resource> ; skos:broader <ontology/cop_section_VIII/#concept> ;
+    skos:prefLabel "Paint, Colour, and Varnish Trades"@en ; <ontology/censusStatus/#resource> "in_cop" .
+
+<ontology/proc_lampblack_making/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/process_scheme/#resource> ;
+    skos:prefLabel "Lampblack and vegetable black making"@en ;
+    <ontology/carriedOnIn/#resource> <ontology/trade_paint_colour_and_varnish/#concept> ;
+    <ontology/censusStatus/#resource> "to_place" ;
+    <ontology/productionFunction/#resource> <ontology/fn_processing/#concept> ;
+    <ontology/historicalDevelopment/#resource> <ontology/dev_undetermined/#concept> ;
+    <ontology/classificationBasis/#resource> "proposed" ;
+    skos:relatedMatch <id/census/1841_gb/h_lamp_black_maker/#concept> .
+
+<id/census/1841_gb/h_lamp_black_maker/#concept> a skos:Concept ;
+    skos:inScheme <id/census/1841_gb/#resource> ; skos:prefLabel "Lamp-black-maker"@en ;
+    dcterms:bibliographicCitation "Census of Great Britain 1841, india.history.resource.75432, p. 53" .
+
+<ontology/out_lampblack_making/out_lampblack_making__lampblack__1865/#resource> a <ontology/ProcessOutputAssertion/#resource> ;
+    rdfs:label "Lampblack made at a London works, c. 1865–75"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_lampblack_making/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/19/1997/#concept> ;      # PUBLISHED: Lampblack
+    <ontology/preferredEvidence/#resource> <ontology/ev/os1865_0323_label/#resource> .
+    # No slice: c.1865-75 falls between slices; the quote keeps its date.
+
+<ontology/ev/os1865_0323_label/#resource> a <ontology/EvidenceQuote/#resource> ;
+    <ontology/quoteText/#resource> "Lampblack Manufactory"@en ;
+    dcterms:bibliographicCitation "Ordnance Survey of London, first series (c.1865–75), map label; London industry sites row os1865_0323" ;
+    dcterms:date "1865/1875" ;
+    <ontology/retrievalMode/#resource> "map_label" .
+
+#################################################################################################
+# 5. Case C — charcoal: heaps and retorts in the same slice
+#################################################################################################
+# Ure (1840) describes both. So the routes coexisted in the baseline; any claim about their changing relative
+# importance needs its own dated quotes. Nothing stores "replaces".
+
+<ontology/trade_charcoal_burning/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/trade_scheme/#resource> ; skos:broader <ontology/cop_section_VIII/#concept> ;
+    skos:prefLabel "Charcoal burning"@en ; <ontology/censusStatus/#resource> "outside_cop" .
+
+<ontology/proc_charcoal_burning/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/process_scheme/#resource> ;
+    skos:prefLabel "Charcoal burning (heaps and kilns)"@en ;
+    <ontology/carriedOnIn/#resource> <ontology/trade_charcoal_burning/#concept> ;
+    <ontology/productionFunction/#resource> <ontology/fn_processing/#concept> ;
+    <ontology/historicalDevelopment/#resource> <ontology/dev_established/#concept> ;
+    <ontology/classificationBasis/#resource> "proposed" ;
+    skos:relatedMatch <id/census/1841_gb/h_charcoal_burner/#concept> .
+
+<id/census/1841_gb/h_charcoal_burner/#concept> a skos:Concept ;
+    skos:inScheme <id/census/1841_gb/#resource> ; skos:prefLabel "Charcoal-burner"@en ;
+    dcterms:bibliographicCitation "Census of Great Britain 1841, india.history.resource.75432, p. 76" ;
+    skos:closeMatch hisco:74930 .
+
+<ontology/trade_chemicals/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/trade_scheme/#resource> ; skos:broader <ontology/cop_section_VIII/#concept> ;
+    skos:prefLabel "Chemicals, Coal Tar Products, Drugs, and Perfumery Trades"@en ; <ontology/censusStatus/#resource> "in_cop" .
+
+<ontology/proc_wood_distilling/#concept> a skos:Concept, crm:E55_Type ;
+    skos:inScheme <ontology/process_scheme/#resource> ;
+    skos:prefLabel "Wood distilling (pyroligneous acid, wood naphtha, charcoal)"@en ;
+    <ontology/carriedOnIn/#resource> <ontology/trade_chemicals/#concept> ;
+    <ontology/productionFunction/#resource> <ontology/fn_processing/#concept> ;
+    <ontology/historicalDevelopment/#resource> <ontology/dev_established/#concept> ;   # Ure 1840: Glasgow works
+    <ontology/classificationBasis/#resource> "proposed; development from Ure 1840 s.v. ACETIC ACID" .
+
+<ontology/out_charcoal_burning/out_charcoal_burning__charcoal__1840/#resource> a <ontology/ProcessOutputAssertion/#resource> ;
+    rdfs:label "Charcoal from earth-covered piles, c. 1840"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_charcoal_burning/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/12/1248/#concept> ;      # PUBLISHED: Charcoal
+    <ontology/assertionSlice/#resource> <ontology/slice_1840_1860/#concept> ;
+    <ontology/preferredEvidence/#resource> <ontology/ev/ure1840_carbon_piles/#resource> .
+    # No productionPlace: Ure's passage is general, not about Britain.
+
+<ontology/ev/ure1840_carbon_piles/#resource> a <ontology/EvidenceQuote/#resource> ;
+    <ontology/quoteText/#resource> "that which is made in the ancient way by the slow calcination of pyramidal piles covered with earth"@en ;
+    dcterms:bibliographicCitation "Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. CARBON" ;
+    dcterms:source <https://www.gutenberg.org/ebooks/44562> ;
+    <ontology/retrievalMode/#resource> "direct_sentence" ;
+    <ontology/evidenceSlice/#resource> <ontology/slice_1840_1860/#concept> .
+
+<ontology/out_wood_distilling/out_wood_distilling__charcoal__1840/#resource> a <ontology/ProcessOutputAssertion/#resource> ;
+    rdfs:label "Charcoal from iron cylinders at a Glasgow wood-vinegar works, c. 1840"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_wood_distilling/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/12/1248/#concept> ;
+    <ontology/assertionSlice/#resource> <ontology/slice_1840_1860/#concept> ;
+    <ontology/productionPlace/#resource> wd:Q4093 ;               # Glasgow (as used in the project tables)
+    <ontology/preferredEvidence/#resource> <ontology/ev/ure1840_glasgow_retort/#resource> .
+    # No productionRole: Ure calls it "the residuary charcoal" but does not rank it against the acid.
+
+<ontology/ev/ure1840_glasgow_retort/#resource> a <ontology/EvidenceQuote/#resource> ;
+    <ontology/quoteText/#resource> "The following arrangement is adopted in an excellent establishment in Glasgow … Next morning, the door is opened, the charcoal removed, and a new charge of wood is introduced."@en ;
+    dcterms:bibliographicCitation "Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. ACETIC ACID (pyrolignous acid)" ;
+    dcterms:source <https://www.gutenberg.org/ebooks/44562> ;
+    <ontology/retrievalMode/#resource> "essay_context" ;
+    <ontology/evidenceSlice/#resource> <ontology/slice_1840_1860/#concept> .
+
+<ontology/out_wood_distilling/out_wood_distilling__charcoal__1907/#resource> a <ontology/ProcessOutputAssertion/#resource> ;
+    rdfs:label "Charcoal from British wood distilling, 1907"@en ;
+    <ontology/assertsProcess/#resource> <ontology/proc_wood_distilling/#concept> ;
+    <ontology/assertsIndustry/#resource> <ontology/trade_chemicals/#concept> ;
+    <ontology/assertsCommodity/#resource> <id/12/1248/#concept> ;
+    <ontology/assertionSlice/#resource> <ontology/slice_1907/#concept> ;
+    <ontology/preferredEvidence/#resource> <ontology/ev/cd6320_wood_distillation/#resource> .
+
+<ontology/ev/cd6320_wood_distillation/#resource> a <ontology/EvidenceQuote/#resource> ;
+    <ontology/quoteText/#resource> "Wood Distillation Products (except Acetic Acid and Mordants): Charcoal"@en ;
+    dcterms:bibliographicCitation "Cd. 6320 (1912), Chemicals trade, statement of products (page to confirm)" ;
+    <ontology/retrievalMode/#resource> "table_heading" ;
+    <ontology/evidenceSlice/#resource> <ontology/slice_1907/#concept> .

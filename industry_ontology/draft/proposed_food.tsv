@@ -1,0 +1,295 @@
+process	role	material	slices	note
+aerated_water_making	in	+Carbonic acid gas	4 9 7
+aerated_water_making	in	+Water	4 9 7
+aerated_water_making	in	refined_sugar	4 9 7	for lemonade and flavoured waters
+aerated_water_making	in	citric_acid	9 7
+aerated_water_making	in	tartaric_acid	4 9 7
+aerated_water_making	aux	+Bicarbonate of soda	4 9 7	or whiting and sulphuric acid to make the gas
+aerated_water_making	aux	sulphuric_acid	4 9 7	with whiting or chalk, to generate carbonic acid
+aerated_water_making	aux	chalk	4 9 7
+aerated_water_making	out	+Aerated waters	4 9 7
+brewed_soft_drink_making	in	+Ginger	4 9 7	ginger beer
+brewed_soft_drink_making	in	refined_sugar	4 9 7
+brewed_soft_drink_making	in	yeast	4 9 7
+brewed_soft_drink_making	out	+Ginger beer and herb beers	4 9 7
+british_wine_making	in	+Raisins and currants	4 9 7
+british_wine_making	in	+Fruit (home-grown)	4 9 7	gooseberry, elder, orange
+british_wine_making	in	refined_sugar	4 9 7
+british_wine_making	in	spirits	4 9 7	fortifying
+british_wine_making	out	+British wines	4 9 7
+cider_making	in	+Apples	4 9 7
+cider_making	in	+Pears	4 9 7	perry
+cider_making	out	+Cider and perry	4 9 7
+fruit_juice_cordial_making	in	lime_juice	4 9 7
+fruit_juice_cordial_making	in	refined_sugar	4 9 7
+fruit_juice_cordial_making	out	+Cordials and fruit syrups	4 9 7
+vinegar_making	in	malt	4 9 7	malt vinegar by fermentation and acetification
+vinegar_making	in	grain_unmalted	9 7
+vinegar_making	in	+Wine and sour wine	4 9	wine vinegar
+vinegar_making	in	wood_for_distilling	4 9 7	wood vinegar (pyroligneous) is a separate route via wood distilling
+vinegar_making	out	vinegar	4 9 7
+bacon_curing	in	+Pigs and pig carcasses	4 9 7
+bacon_curing	in	+Imported bacon and hams (green)	9 7	Danish and American sides cured or smoked in Britain
+bacon_curing	aux	salt	4 9 7
+bacon_curing	aux	saltpetre	4 9 7
+bacon_curing	aux	refined_sugar	9 7	sweet cures
+bacon_curing	aux	+Wood sawdust and chips (smoking)	4 9 7
+bacon_curing	out	+Bacon and hams	4 9 7
+lard_rendering	in	+Pig fat (leaf and back fat)	4 9 7
+lard_rendering	out	lard	4 9 7
+lard_rendering	by	greaves_for_dogs	4 9 7
+sausage_casing_preparation	in	+Intestines of pigs, sheep and cattle	4 9 7
+sausage_casing_preparation	aux	salt	4 9 7
+sausage_casing_preparation	out	+Sausage casings	4 9 7
+sausage_making	in	+Pork and beef (meat)	4 9 7
+sausage_making	in	+Sausage casings	4 9 7
+sausage_making	in	+Bread and rusk	4 9 7
+sausage_making	aux	salt	4 9 7
+sausage_making	in	spices_nutmegs	4 9 7	with pepper and mace
+sausage_making	out	+Sausages	4 9 7
+baking_powder_health_saline_making	in	+Bicarbonate of soda	9 7
+baking_powder_health_saline_making	in	cream_of_tartar	4 9 7
+baking_powder_health_saline_making	in	tartaric_acid	9 7
+baking_powder_health_saline_making	in	+Acid phosphate of lime	9 7
+baking_powder_health_saline_making	in	starch	9 7	rice or corn flour as filler
+baking_powder_health_saline_making	out	+Baking powder and health salines	9 7
+custard_blancmange_powder_making	in	starch	9 7	corn flour
+custard_blancmange_powder_making	in	annatto_flag	9 7	colouring
+custard_blancmange_powder_making	out	+Custard and blancmange powders	9 7
+jelly_square_making	in	size_gelatine	9 7
+jelly_square_making	in	refined_sugar	9 7
+jelly_square_making	in	citric_acid	9 7
+jelly_square_making	out	+Table jellies	9 7
+meat_fish_preserving	in	+Meat and poultry	4 9 7	tinned meats; Australian and American meat largely canned abroad
+meat_fish_preserving	in	+Fish (fresh)	9 7
+meat_fish_preserving	in	tinplate	9 7	cans
+meat_fish_preserving	aux	salt	4 9 7
+meat_fish_preserving	out	+Preserved and potted meats and fish	4 9 7
+pickle_making	in	vinegar	4 9 7
+pickle_making	in	+Vegetables (onions, gherkins, cauliflower)	4 9 7
+pickle_making	in	spices_cassia_lignea	4 9 7
+pickle_making	aux	salt	4 9 7
+pickle_making	out	+Pickles	4 9 7
+sauce_condiment_making	in	vinegar	4 9 7
+sauce_condiment_making	in	+Mustard seed	4 9 7
+sauce_condiment_making	in	molasses	4 9 7
+sauce_condiment_making	in	+Tamarinds	4 9 7
+sauce_condiment_making	out	+Sauces, mustard and condiments	4 9 7
+spice_grinding	in	+Pepper	4 9 7
+spice_grinding	in	spices_cinnamon	4 9 7
+spice_grinding	in	spices_cloves	4 9 7
+spice_grinding	in	+Ginger	4 9 7
+spice_grinding	in	+Chicory root	4 9 7
+spice_grinding	out	+Ground spices	4 9 7
+spice_grinding	out	+Ground chicory	4 9 7
+biscuit_cake_making	in	flour	4 9 7
+biscuit_cake_making	in	refined_sugar	4 9 7
+biscuit_cake_making	in	+Butter	4 9 7
+biscuit_cake_making	in	lard	4 9 7
+biscuit_cake_making	in	+Eggs	4 9 7
+biscuit_cake_making	in	+Raisins and currants	4 9 7
+biscuit_cake_making	aux	coal	4 9 7	oven fuel
+biscuit_cake_making	out	+Biscuits and cakes	4 9 7
+bread_baking	in	flour	4 9 7
+bread_baking	in	yeast	4 9 7	barm from breweries earlier; distillers' compressed yeast later
+bread_baking	in	salt	4 9 7
+bread_baking	in	+Water	4 9 7
+bread_baking	aux	coal	4 9 7	oven fuel; coke later
+bread_baking	aux	+Wood faggots (oven fuel)	4
+bread_baking	out	+Bread	4 9 7
+blacking_blacklead_polish_making	in	plumbago	4 9 7	blacklead
+blacking_blacklead_polish_making	in	animal_charcoal	4 9 7	ivory or bone black for blacking
+blacking_blacklead_polish_making	in	molasses	4 9 7
+blacking_blacklead_polish_making	in	sulphuric_acid	4 9 7
+blacking_blacklead_polish_making	in	bees_wax	4 9 7
+blacking_blacklead_polish_making	in	turpentine_oil	9 7	boot polish creams
+blacking_blacklead_polish_making	out	+Blacking and blacklead	4 9 7
+farinaceous_preparations	in	maize	9 7	corn flour
+farinaceous_preparations	in	rice	4 9 7
+farinaceous_preparations	in	+Sago and tapioca	4 9 7
+farinaceous_preparations	in	+Arrowroot	4 9 7
+farinaceous_preparations	out	+Corn flour and farinaceous foods	4 9 7
+starch_making	in	wheat	4 9	wheat starch, displaced by rice and maize
+starch_making	in	rice	4 9 7	rice starch from 1840
+starch_making	in	maize	9 7
+starch_making	in	+Potatoes	4 9
+starch_making	aux	caustic_soda	4 9 7	rice-starch process
+starch_making	out	starch	4 9 7
+starch_making	by	cattle_foods	9 7	residues
+washing_blue_making	in	+Ultramarine	4 9 7	artificial ultramarine from the 1830s
+washing_blue_making	in	indigo	4
+washing_blue_making	in	starch	4 9 7
+washing_blue_making	out	+Washing blue	4 9 7
+bottling	in	beer	4 9 7
+bottling	in	spirits	4 9 7
+bottling	in	+Glass bottles	4 9 7
+bottling	in	cut_corks	4 9 7
+bottling	out	+Bottled beer, wines and spirits	4 9 7
+brewing	in	malt	4 9 7
+brewing	in	hops	4 9 7
+brewing	in	raw_sugar	9 7	allowed in brewing from 1847, common after the 1880 Free Mash Tun Act
+brewing	in	glucose	9 7
+brewing	in	grain_unmalted	9 7	maize and rice grits after 1880
+brewing	in	+Water	4 9 7
+brewing	aux	isinglass	4 9 7	finings
+brewing	aux	coal	4 9 7
+brewing	out	beer	4 9 7
+brewing	by	brewers_grains	4 9 7
+brewing	by	yeast	4 9 7
+malting	in	barley	4 9 7
+malting	aux	coal	4 9 7	kiln fuel; anthracite and coke preferred
+malting	aux	coke	4 9 7
+malting	out	malt	4 9 7
+malting	by	+Malt culms (combings)	4 9 7
+butter_blending	in	+Butter (foreign and colonial)	9 7
+butter_blending	aux	salt	9 7
+butter_blending	out	+Butter, blended	9 7
+butter_making	in	fresh_milk	4 9 7	cream; factory creameries with separators after 1880
+butter_making	aux	salt	4 9 7
+butter_making	aux	annatto_flag	4 9 7	colouring
+butter_making	out	+Butter	4 9 7
+butter_making	by	+Buttermilk and skim milk	4 9 7
+cheese_making	in	fresh_milk	4 9 7
+cheese_making	aux	+Rennet	4 9 7
+cheese_making	aux	salt	4 9 7
+cheese_making	aux	annatto_flag	4 9 7
+cheese_making	out	+Cheese	4 9 7
+cheese_making	by	sour_milk_whey	4 9 7	fed to pigs
+margarine_making	in	oleo_margarine_or_oleo_oil	9 7	from beef fat; mostly imported from the US
+margarine_making	in	coconut_oil	9 7	later vegetable oils
+margarine_making	in	cottonseed_oil	9 7
+margarine_making	in	arachis_oil	7
+margarine_making	in	fresh_milk	9 7	churned with milk
+margarine_making	aux	salt	9 7
+margarine_making	out	margarine	9 7
+cattle_food_compounding	in	oil_cake	9 7
+cattle_food_compounding	in	wheat_offals	9 7
+cattle_food_compounding	in	maize	9 7
+cattle_food_compounding	in	molasses	9 7	molassine meal
+cattle_food_compounding	in	+Locust beans	9 7
+cattle_food_compounding	out	cattle_foods	9 7
+dog_food_making	in	greaves_for_dogs	9 7	Spratt's meat fibrine
+dog_food_making	in	flour	9 7
+dog_food_making	out	+Dog biscuits	9 7
+cigar_making	in	tobacco_leaf	4 9 7
+cigar_making	out	+Cigars	4 9 7
+cigarette_making	in	tobacco_leaf	9 7	Virginia; Turkish
+cigarette_making	in	+Cigarette paper	9 7
+cigarette_making	in	+Cardboard boxes and packets	9 7
+cigarette_making	out	+Cigarettes	9 7	machine-made from the 1880s (Bonsack)
+tobacco_cutting_snuff	in	tobacco_leaf	4 9 7
+tobacco_cutting_snuff	aux	+Liquorice and sweetening	4 9 7	for cake and twist
+tobacco_cutting_snuff	aux	olive_oil	4 9
+tobacco_cutting_snuff	out	tobacco_manufactured	4 9 7
+tobacco_cutting_snuff	out	+Snuff	4 9 7
+cocoa_chocolate_making	in	cocoa	4 9 7	cocoa beans
+cocoa_chocolate_making	in	refined_sugar	4 9 7
+cocoa_chocolate_making	in	vanilla	4 9 7
+cocoa_chocolate_making	in	spices_cinnamon	4 9
+cocoa_chocolate_making	in	starch	4 9	arrowroot and sago in earlier cocoas
+cocoa_chocolate_making	in	fresh_milk	7	milk chocolate from about 1900
+cocoa_chocolate_making	aux	+Alkalis (alkaline carbonates) for treating cocoa	9 7	Dutch process
+cocoa_chocolate_making	out	cocoa_chocolate	4 9 7
+cocoa_chocolate_making	by	+Cocoa butter	9 7	pressed out for cocoa essence from 1866 (Cadbury)
+cocoa_chocolate_making	by	+Cocoa husks or shells	4 9 7
+cracker_making	in	paper	9 7
+cracker_making	in	+Fulminate snaps	9 7
+cracker_making	out	+Christmas crackers	9 7
+fruit_canning	in	+Fruit (home-grown)	9 7
+fruit_canning	in	refined_sugar	9 7
+fruit_canning	in	tinplate	9 7
+fruit_canning	out	+Canned and bottled fruit	9 7
+jam_fruit_preserving	in	+Fruit (home-grown)	4 9 7
+jam_fruit_preserving	in	+Oranges (Seville)	4 9 7	marmalade
+jam_fruit_preserving	in	refined_sugar	4 9 7
+jam_fruit_preserving	in	glucose	9 7
+jam_fruit_preserving	in	+Glass and earthenware jars	4 9 7
+jam_fruit_preserving	out	+Jam and marmalade	4 9 7
+sugar_confectionery_making	in	refined_sugar	4 9 7
+sugar_confectionery_making	in	glucose	9 7
+sugar_confectionery_making	in	gum_arabic	4 9 7	gums and pastilles
+sugar_confectionery_making	in	+Essential oils and essences (flavourings)	4 9 7	peppermint etc.; artificial fruit essences later
+sugar_confectionery_making	in	cocoa_chocolate	9 7
+sugar_confectionery_making	in	coal_tar_dyes	9 7	colourings
+sugar_confectionery_making	out	+Sugar confectionery (sweetmeats)	4 9 7
+fish_smoking	in	+Herrings	4 9 7	kippers and bloaters
+fish_smoking	in	+Haddock	4 9 7	finnan haddock
+fish_smoking	aux	salt	4 9 7
+fish_smoking	aux	+Wood sawdust and chips (smoking)	4 9 7	oak chips
+fish_smoking	out	+Smoked fish	4 9 7
+herring_pickle_curing	in	+Herrings	4 9 7
+herring_pickle_curing	aux	salt	4 9 7
+herring_pickle_curing	in	casks	4 9 7
+herring_pickle_curing	out	+Cured herrings	4 9 7
+glucose_making	in	maize	9 7
+glucose_making	in	starch	9 7
+glucose_making	aux	sulphuric_acid	9 7	conversion
+glucose_making	aux	chalk	9 7	neutralising
+glucose_making	aux	animal_charcoal	9 7	decolorising
+glucose_making	out	glucose	9 7
+invert_sugar_making	in	raw_sugar	9 7
+invert_sugar_making	aux	sulphuric_acid	9 7
+invert_sugar_making	out	+Invert sugar	9 7	for brewers
+sugar_refining	in	raw_sugar	4 9 7	cane sugar; beet sugar after 1870
+sugar_refining	in	+Beet sugar (raw)	9 7
+sugar_refining	aux	animal_charcoal	4 9 7	bone black for decolorising
+sugar_refining	aux	blood	4	clarifying, displaced by charcoal
+sugar_refining	aux	lime	4 9 7
+sugar_refining	aux	coal	4 9 7
+sugar_refining	out	refined_sugar	4 9 7
+sugar_refining	by	molasses	4 9 7	treacle and syrup
+grain_milling	in	wheat	4 9 7	home wheat, then American, Indian and Russian; roller mills after 1880
+grain_milling	aux	coal	9 7	steam power
+grain_milling	out	flour	4 9 7
+grain_milling	by	wheat_offals	4 9 7	bran and sharps
+maize_milling	in	maize	4 9 7
+maize_milling	out	+Maize meal and flour	4 9 7
+oatmeal_milling	in	+Oats	4 9 7
+oatmeal_milling	out	+Oatmeal	4 9 7
+meal_milling_other	in	barley	4 9 7
+meal_milling_other	in	+Pease and beans	4 9 7
+meal_milling_other	out	+Barley meal and pease meal	4 9 7
+provender_making	in	+Oats	4 9 7
+provender_making	in	maize	4 9 7
+provender_making	in	+Pease and beans	4 9 7
+provender_making	out	cattle_foods	4 9 7	provender
+rice_milling	in	+Paddy and cargo rice	4 9 7
+rice_milling	out	rice	4 9 7	cleaned rice
+rice_milling	by	+Rice meal	4 9 7
+ice_making	in	+Water	9 7
+ice_making	aux	+Ammonia (anhydrous) refrigerant	9 7
+ice_making	aux	coal	9 7
+ice_making	out	+Ice	9 7	replaced imported Norwegian ice
+patent_still_distilling	in	maize	9 7
+patent_still_distilling	in	grain_unmalted	4 9 7
+patent_still_distilling	in	malt	4 9 7
+patent_still_distilling	in	molasses	4 9 7
+patent_still_distilling	aux	coal	4 9 7
+patent_still_distilling	out	spirits	4 9 7	grain spirit (Coffey still patented 1830)
+patent_still_distilling	by	+Distillers' grains and dried grains	9 7
+patent_still_distilling	by	yeast	9 7	compressed yeast for bakers
+pot_still_distilling	in	malt	4 9 7
+pot_still_distilling	aux	peat	4 9 7	malt kilning and still fuel in the Highlands
+pot_still_distilling	aux	coal	4 9 7
+pot_still_distilling	out	spirits	4 9 7	malt whisky
+pot_still_distilling	by	+Distillers' grains and dried grains	4 9 7	draff
+rectifying_compounding	in	spirits	4 9 7
+rectifying_compounding	in	juniper_berries	4 9 7	gin
+rectifying_compounding	in	coriander	4 9 7
+rectifying_compounding	in	refined_sugar	4 9 7	liqueurs
+rectifying_compounding	out	+Gin and compounded spirits	4 9 7
+spirit_methylating	in	spirits	9 7	methylated spirit from 1855
+spirit_methylating	in	+Wood naphtha (methyl alcohol)	9 7
+spirit_methylating	in	+Mineral naphtha	9 7	from 1891
+spirit_methylating	out	+Methylated spirit	9 7
+slaughtering	in	+Cattle	4 9 7	home-bred; imported live cattle from the 1860s to Deptford and Birkenhead lairs
+slaughtering	in	+Sheep	4 9 7
+slaughtering	in	+Pigs and pig carcasses	4 9 7
+slaughtering	out	+Meat (fresh carcasses)	4 9 7
+slaughtering	by	hides	4 9 7
+slaughtering	by	sheepskins	4 9 7
+slaughtering	by	rough_fat	4 9 7
+slaughtering	by	blood	4 9 7
+slaughtering	by	bones	4 9 7
+slaughtering	by	horns_hoofs	4 9 7
+slaughtering	by	+Intestines of pigs, sheep and cattle	4 9 7

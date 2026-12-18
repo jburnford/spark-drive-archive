@@ -1,0 +1,124 @@
+# Global Ghost Acres — v5 SHACL shapes (SKETCH, 2026-12-15)
+# Checks the rules in PLAN_v5.md "Model decisions" against v5_ontology_sketch.ttl, and later against build_v5.py output.
+# Scope: v5 records only. The published legacy network (18 industries, shortcut triples) keeps its checks in
+# scripts/verify.py; these shapes target assertions that name a process, and the new classes.
+# Run by validate_rdf.py (pyshacl installed 2026-12-17). Round-three review (Astra, 2026-12-17): the shapes target every
+# v5 assertion by class and by any assertion property, so dropping one property cannot take a record out of scope;
+# validate_rdf.py --mutations checks that each of the review's mutations fails.
+
+@base <https://jimclifford.ca/spark-drive-archive/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gga: <https://jimclifford.ca/spark-drive-archive/shapes/> .
+
+gga:prefixes sh:declare
+    [ sh:prefix "o" ; sh:namespace "https://jimclifford.ca/spark-drive-archive/ontology/"^^xsd:anyURI ] .
+
+# --- Assertions (every v5 input and output, process-level or trade-level) -----------------------------------
+gga:DatedAssertionShape a sh:NodeShape ;
+    sh:targetClass <ontology/EndUseAssertion/#resource>, <ontology/ProcessOutputAssertion/#resource> ;
+    sh:targetSubjectsOf <ontology/assertsProcess/#resource>, <ontology/assertsIndustry/#resource>,
+        <ontology/assertsCommodity/#resource>, <ontology/assertionSlice/#resource>, <ontology/countsForSlice/#resource>,
+        <ontology/preferredEvidence/#resource> ;
+    sh:property [ sh:path <ontology/assertsProcess/#resource> ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/assertsIndustry/#resource> ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:or ( [ sh:path <ontology/assertsProcess/#resource> ; sh:minCount 1 ]
+            [ sh:path <ontology/assertsIndustry/#resource> ; sh:minCount 1 ] ) ;
+    sh:property [ sh:path <ontology/assertsCommodity/#resource> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    # No edge without a quote: one preferred quote, any number of supporting or contradicting ones.
+    sh:property [ sh:path <ontology/preferredEvidence/#resource> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/hasEvidence/#resource> ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/assertionSlice/#resource> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/countsForSlice/#resource> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path <ontology/notCountedReason/#resource> ; sh:maxCount 1 ] ;
+    sh:property [ sh:path <ontology/reviewStatus/#resource> ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "reviewed_pilot" "quote_matched_ocr" "quote_read_by_model" "quote_check_unlogged" ) ] ;
+    sh:property [ sh:path <ontology/reviewMethod/#resource> ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "mechanical" "model_reviewed" "human_adjudicated" "none" ) ] ;
+    sh:property [ sh:path <ontology/claimStatus/#resource> ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "situated_british_practice" "census_context" "technical_relationship" "unreviewed"
+                          "not_counted" "unresolved" ) ] ;
+    sh:property [ sh:path <ontology/supplyOrigin/#resource> ; sh:maxCount 1 ; sh:in ( "home" "imported" ) ] ;
+    sh:property [ sh:path <ontology/productionRole/#resource> ; sh:maxCount 1 ;
+                  sh:in ( "primary_feedstock" "auxiliary" "fuel" "product" "by_product" "waste_sold" ) ] ;
+    sh:property [ sh:path <ontology/productionPlace/#resource> ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/materialOrigin/#resource> ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/shippedFrom/#resource> ; sh:nodeKind sh:IRI ] ;
+    # The preferred quote is one of the assertion's quotes.
+    sh:sparql [ sh:prefixes gga:prefixes ;
+        sh:message "preferred quote is not among the assertion's quotes (hasEvidence)" ;
+        sh:select """SELECT $this WHERE {
+            $this <https://jimclifford.ca/spark-drive-archive/ontology/preferredEvidence/#resource> ?q .
+            FILTER NOT EXISTS { $this <https://jimclifford.ca/spark-drive-archive/ontology/hasEvidence/#resource> ?q } }""" ] ;
+    # A link that does not count says why; a link that counts gives no reason.
+    sh:sparql [ sh:prefixes gga:prefixes ;
+        sh:message "countsForSlice false without a notCountedReason, or true with one" ;
+        sh:select """SELECT $this WHERE {
+            $this <https://jimclifford.ca/spark-drive-archive/ontology/countsForSlice/#resource> ?c .
+            FILTER ( (?c = false && NOT EXISTS { $this <https://jimclifford.ca/spark-drive-archive/ontology/notCountedReason/#resource> ?r })
+                  || (?c = true && EXISTS { $this <https://jimclifford.ca/spark-drive-archive/ontology/notCountedReason/#resource> ?r }) ) }""" ] ;
+    # The preferred quote speaks for the assertion's slice.
+    sh:sparql [ sh:prefixes gga:prefixes ;
+        sh:message "preferred quote is from a different slice than the assertion" ;
+        sh:select """SELECT $this WHERE {
+            $this <https://jimclifford.ca/spark-drive-archive/ontology/assertionSlice/#resource> ?s ;
+                  <https://jimclifford.ca/spark-drive-archive/ontology/preferredEvidence/#resource> ?q .
+            ?q <https://jimclifford.ca/spark-drive-archive/ontology/evidenceSlice/#resource> ?qs .
+            FILTER (?qs != ?s) }""" ] ;
+    # A map label attests at most that the commodity was made there: no role, no origin, no place of material.
+    sh:sparql [ sh:prefixes gga:prefixes ;
+        sh:message "assertion resting on a map label carries a role or an origin" ;
+        sh:select """SELECT $this WHERE {
+            $this <https://jimclifford.ca/spark-drive-archive/ontology/preferredEvidence/#resource> ?q .
+            ?q <https://jimclifford.ca/spark-drive-archive/ontology/retrievalMode/#resource> "map_label" .
+            { $this <https://jimclifford.ca/spark-drive-archive/ontology/productionRole/#resource> ?x }
+            UNION { $this <https://jimclifford.ca/spark-drive-archive/ontology/supplyOrigin/#resource> ?x }
+            UNION { $this <https://jimclifford.ca/spark-drive-archive/ontology/materialOrigin/#resource> ?x } }""" ] .
+
+# An output names a process, or a trade where the source returns the trade's output as a whole (the 1907 census
+# returns, 24 links); DatedAssertionShape already requires one or the other.
+gga:OutputAssertionShape a sh:NodeShape ;
+    sh:targetClass <ontology/ProcessOutputAssertion/#resource> ;
+    sh:property [ sh:path <ontology/productionRole/#resource> ; sh:in ( "product" "by_product" "waste_sold" ) ] .
+
+# --- Evidence ---------------------------------------------------------------------------------------------
+gga:EvidenceQuoteShape a sh:NodeShape ;
+    sh:targetClass <ontology/EvidenceQuote/#resource> ;
+    sh:targetObjectsOf <ontology/preferredEvidence/#resource>, <ontology/hasEvidence/#resource>,
+        <ontology/contradictingEvidence/#resource> ;
+    sh:targetSubjectsOf <ontology/quoteText/#resource>, <ontology/evidenceSlice/#resource> ;
+    sh:property [ sh:path <ontology/quoteText/#resource> ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dcterms:bibliographicCitation ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/retrievalMode/#resource> ; sh:minCount 1 ;
+                  sh:in ( "direct_sentence" "essay_context" "table_heading" "map_label" "directory_entry" ) ] ;
+    sh:property [ sh:path <ontology/evidenceSlice/#resource> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path <ontology/printingYear/#resource> ; sh:minCount 1 ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+# Published quotes reused as preferred evidence (0020 q2) are checked by the published build, not here:
+# their properties are not in the sketch file, so run these shapes over the sketch merged with the bulk Turtle.
+
+# --- Trades and processes ---------------------------------------------------------------------------------
+gga:ProcessShape a sh:NodeShape ;
+    sh:targetSubjectsOf <ontology/carriedOnIn/#resource> ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/carriedOnIn/#resource> ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path <ontology/productionFunction/#resource> ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/historicalDevelopment/#resource> ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/classificationBasis/#resource> ; sh:minCount 1 ] ;
+    sh:property [ sh:path <ontology/censusStatus/#resource> ; sh:in ( "historical" "overseas" "to_place" ) ] ;   # may repeat (overseas and historical)
+    # Census headings name workers: related, never broader or narrower.
+    sh:property [ sh:path skos:broader ; sh:maxCount 0 ] ;
+    sh:property [ sh:path skos:narrowMatch ; sh:maxCount 0 ] ;
+    sh:property [ sh:path skos:broadMatch ; sh:class skos:Concept ] .
+
+gga:TradeShape a sh:NodeShape ;
+    sh:targetObjectsOf <ontology/carriedOnIn/#resource> ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:broader ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path <ontology/censusStatus/#resource> ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "in_cop" "merged" "outside_cop" ) ] .

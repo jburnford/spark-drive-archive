@@ -1,0 +1,140 @@
+trade_id	section	report_page	establishment	trade_label	scope	merge_into	processes_in	v4_industry_id	source
+trade:coal_and_ironstone_mines_under_the_coal_mines_re	II	42	private	Coal and Ironstone Mines under the Coal Mines Regulation Acts	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 42
+trade:coke_works_at_collieries	II	45	private	Coke Works at Collieries	in		2	cop:coke_works	Cd. 6320 (1912), contents pp. vii-viii; report p. 45
+trade:manufactured_fuel	II	47	private	Manufactured Fuel Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 47
+trade:oil_shale_mines	II	49	private	Oil Shale Mines	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 49
+trade:shale_oil_works	II	50	private	Shale Oil Works	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 50
+trade:iron_mines_under_the_metalliferous_mines_regulat	II	51	private	Iron Mines under the Metalliferous Mines Regulation Act and Iron Quarries	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 51
+trade:mines_other_than_coal_and_iron	II	53	private	Mines other than Coal and Iron	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 53
+trade:salt_mines_brine_pits_and_salt_works	II	56	private	Salt Mines, Brine Pits, and Salt Works	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 56
+trade:slate_quarries	II	58	private	Slate Quarries	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 58
+trade:limestone_quarries_and_lime_kilns	II	60	private	Limestone Quarries and Lime Kilns	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 60
+trade:quarries_other_than_iron_slate_and_limestone	II	62	private	Quarries other than Iron, Slate, and Limestone	in		4		Cd. 6320 (1912), contents pp. vii-viii; report p. 62
+trade:iron_and_steel	III	100	private	Iron and Steel Trades (Smelting, Rolling, and Founding)	in		6	cop:iron_steel	Cd. 6320 (1912), contents pp. vii-viii; report p. 100
+trade:tinplate	III	108	private	Tinplate Trade	in		2	cop:tinplate	Cd. 6320 (1912), contents pp. vii-viii; report p. 108
+trade:wrought_iron_and_steel_tube	III	111	private	Wrought Iron and Steel Tube Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 111
+trade:wire	III	113	private	Wire Trades	in		4		Cd. 6320 (1912), contents pp. vii-viii; report p. 113
+trade:anchor_chain_nail_bolt_screw_and_rivet	III	117	private	Anchor, Chain, Nail, Bolt, Screw, and Rivet Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 117
+trade:galvanised_sheet_hardware_hollow_ware_tinned_and	III	121	private	Galvanised Sheet, Hardware, Hollow-ware, Tinned and Japanned Goods, and Bedstead Trades	in		6	cop:galvanized_hardware	Cd. 6320 (1912), contents pp. vii-viii; report p. 121
+trade:engineering	III	125	private	Engineering Trades (including Electrical Engineering)	in		6		Cd. 6320 (1912), contents pp. vii-viii; report p. 125
+trade:shipbuilding_and_marine_engineering	III	133	private	Shipbuilding and Marine Engineering Trades	in		4	cop:shipbuilding	Cd. 6320 (1912), contents pp. vii-viii; report p. 133
+trade:shipbuilding_government_yards_and_lighthouse_aut	III	138	government	Shipbuilding: Government Yards and Lighthouse Authorities	merge	trade:shipbuilding_and_marine_engineering	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 138
+trade:cycle_and_motor	III	139	private	Cycle and Motor Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 139
+trade:cutlery	III	143	private	Cutlery Trades	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 143
+trade:tool_and_implement	III	146	private	Tool and Implement Trades	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 146
+trade:blacksmithing	III	150	private	Blacksmithing Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 150
+trade:needle_pin_fish_hook_and_button	III	152	private	Needle, Pin, Fish-hook, and Button Trades	in		4		Cd. 6320 (1912), contents pp. vii-viii; report p. 152
+trade:lock_and_safe	III	155	private	Lock and Safe Trades	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 155
+trade:small_arms	III	157	private	Small Arms Trades	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 157
+trade:heating_lighting_ventilating_and_sanitary_engine	III	159	private	Heating, Lighting, Ventilating, and Sanitary Engineering Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 159
+trade:railway_carriage_and_wagon	III	162	private	Railway Carriage and Wagon Trades	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 162
+trade:railways	III	165	private	Railways (Construction, Repair, and Maintenance of Permanent Way, Rolling Stock, Plant, etc.)	merge	trade:building_and_contracting; trade:canvas_goods_and_sack; trade:engineering; trade:railway_carriage_and_wagon	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 165
+trade:royal_ordnance_factories	III	168	government	Royal Ordnance Factories	merge	trade:engineering; trade:explosives_ammunition_and_fireworks; trade:small_arms	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 168
+trade:naval_ordnance_department	III	170	government	Naval Ordnance Department	merge	trade:engineering	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 170
+trade:copper_and_brass	IV	242	private	Copper and Brass Trades (Smelting, Rolling, and Casting)	in		5	cop:copper_brass	Cd. 6320 (1912), contents pp. vii-viii; report p. 242
+trade:finished_brass	IV	247	private	Finished Brass Trades	in		4		Cd. 6320 (1912), contents pp. vii-viii; report p. 247
+trade:gold_and_silver_refining	IV	249	private	Gold and Silver Refining Trade	in		3	cop:gold_silver_refining	Cd. 6320 (1912), contents pp. vii-viii; report p. 249
+trade:lead_tin_zinc_and_other_metal	IV	251	private	Lead, Tin, Zinc, and other Metal Trades (except Iron, Copper, Brass, Gold, and Silver)	in		8	cop:lead_tin_zinc	Cd. 6320 (1912), contents pp. vii-viii; report p. 251
+trade:plate_and_jewellery	IV	256	private	Plate and Jewellery Trades	in		4		Cd. 6320 (1912), contents pp. vii-viii; report p. 256
+trade:watch_and_clock	IV	261	private	Watch and Clock Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 261
+trade:cotton	V	288	private	Cotton Trade	in		2	cop:cotton	Cd. 6320 (1912), contents pp. vii-viii; report p. 288
+trade:woollen_and_worsted	V	294	private	Woollen and Worsted Trades	in		6	cop:woollen_worsted	Cd. 6320 (1912), contents pp. vii-viii; report p. 294
+trade:jute_hemp_and_linen	V	303	private	Jute, Hemp, and Linen Trades	in		5	cop:jute_hemp_linen	Cd. 6320 (1912), contents pp. vii-viii; report p. 303
+trade:silk	V	310	private	Silk Trades	in		5	cop:silk	Cd. 6320 (1912), contents pp. vii-viii; report p. 310
+trade:lace	V	315	private	Lace Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 315
+trade:hosiery	V	318	private	Hosiery Trades	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 318
+trade:elastic_webbing	V	322	private	Elastic Webbing Trades	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 322
+trade:cocoanut_fibre_horsehair_feather_and_sundry_vege	V	324	private	Cocoanut Fibre, Horsehair, Feather, and Sundry Vegetable Fibre Trades	in		5		Cd. 6320 (1912), contents pp. vii-viii; report p. 324
+trade:rope_twine_and_net	V	327	private	Rope, Twine, and Net Trades	in		2	cop:rope_twine_net	Cd. 6320 (1912), contents pp. vii-viii; report p. 327
+trade:flock_and_rag	V	329	private	Flock and Rag Trades	in		2	cop:flock_rag	Cd. 6320 (1912), contents pp. vii-viii; report p. 329
+trade:bleaching_dyeing_printing_and_finishing	V	331	private	Bleaching, Dyeing, Printing, and Finishing Trades	in		4	cop:finishing	Cd. 6320 (1912), contents pp. vii-viii; report p. 331
+trade:flax_scutching	V	334	private	Flax Scutching Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 334
+trade:velvet_and_fustian_cutting	V	335	private	Velvet and Fustian Cutting Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 335
+trade:clothing_handkerchief_and_millinery	VI	390	private	Clothing, Handkerchief, and Millinery Trades	in		5		Cd. 6320 (1912), contents pp. vii-viii; report p. 390
+trade:royal_army_clothing_factory	VI	395	government	Royal Army Clothing Factory	merge	trade:clothing_handkerchief_and_millinery	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 395
+trade:boot_and_shoe	VI	396	private	Boot and Shoe Trades	in		2	cop:boot_shoe	Cd. 6320 (1912), contents pp. vii-viii; report p. 396
+trade:hat_bonnet_and_cap	VI	399	private	Hat, Bonnet, and Cap Trades	in		4	cop:hat	Cd. 6320 (1912), contents pp. vii-viii; report p. 399
+trade:glove	VI	403	private	Glove Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 403
+trade:umbrella_and_walking_stick	VI	405	private	Umbrella and Walking-stick Trades	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 405
+trade:fancy_fur	VI	407	private	Fancy Fur Trade	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 407
+trade:hatters_fur	VI	409	private	Hatters' Fur Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 409
+trade:artificial_flower_and_ornamental_feather	VI	410	private	Artificial Flower and Ornamental Feather Trades	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 410
+trade:laundry_and_cleaning_and_dyeing	VI	411	private	Laundry and Cleaning and Dyeing Trades	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 411
+trade:army_laundries	VI	414	government	Army Laundries	merge	trade:laundry_and_cleaning_and_dyeing	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 414
+trade:grain_milling	VII	447	private	Grain-Milling Trade	in		6	cop:grain_milling	Cd. 6320 (1912), contents pp. vii-viii; report p. 447
+trade:bread_and_biscuit	VII	451	private	Bread and Biscuit Trades	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 451
+trade:army_bakeries_in_the_united_kingdom	VII	453	government	Army Bakeries in the United Kingdom	merge	trade:bread_and_biscuit	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 453
+trade:cocoa_confectionery_and_fruit_preserving	VII	454	private	Cocoa, Confectionery, and Fruit-Preserving Trades	in		5	cop:cocoa_confectionery	Cd. 6320 (1912), contents pp. vii-viii; report p. 454
+trade:bacon_curing	VII	457	private	Bacon-Curing Trade	in		4		Cd. 6320 (1912), contents pp. vii-viii; report p. 457
+trade:preserved_meat_poultry_and_fish_pickle_sauce_and	VII	460	private	Preserved Meat, Poultry, and Fish, Pickle, Sauce, and Baking-Powder Trades	in		5		Cd. 6320 (1912), contents pp. vii-viii; report p. 460
+trade:butter_cheese_and_margarine	VII	462	private	Butter, Cheese, and Margarine Trades	in		3	cop:butter_cheese_margarine	Cd. 6320 (1912), contents pp. vii-viii; report p. 462
+trade:fish_curing	VII	464	private	Fish-Curing Trade	in		2	cop:fish_curing	Cd. 6320 (1912), contents pp. vii-viii; report p. 464
+trade:manufacture_of_farinaceous_preparations_and_and	VII	467	private	Manufacture of Farinaceous Preparations and Trade and Household Articles for Cleansing and Polishing (except Soap)	in		3	cop:farinaceous_household	Cd. 6320 (1912), contents pp. vii-viii; report p. 467
+trade:cattle_dog_and_poultry_food	VII	469	private	Cattle, Dog, and Poultry Food Trades	in		2	cop:cattle_food	Cd. 6320 (1912), contents pp. vii-viii; report p. 469
+trade:ice	VII	470	private	Ice Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 470
+trade:sugar_and_glucose	VII	472	private	Sugar and Glucose Trades	in		3	cop:sugar_glucose	Cd. 6320 (1912), contents pp. vii-viii; report p. 472
+trade:brewing_and_malting	VII	475	private	Brewing and Malting Trades	in		2	cop:brewing_malting	Cd. 6320 (1912), contents pp. vii-viii; report p. 475
+trade:spirit_distilling	VII	478	private	Spirit Distilling Trade	in		2	cop:spirit_distilling	Cd. 6320 (1912), contents pp. vii-viii; report p. 478
+trade:spirit_compounding_rectifying_and_methylating	VII	481	private	Spirit Compounding, Rectifying, and Methylating Trades	in		2	cop:spirit_compounding	Cd. 6320 (1912), contents pp. vii-viii; report p. 481
+trade:bottling	VII	483	private	Bottling Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 483
+trade:aerated_waters_cider_british_made_wines_non_alco	VII	485	private	Aerated Waters, Cider, British-made Wines, Non-alcoholic Beverages (Brewed), and Vinegar Trades	in		6	cop:aerated_vinegar	Cd. 6320 (1912), contents pp. vii-viii; report p. 485
+trade:tobacco	VII	488	private	Tobacco Trade	in		3	cop:tobacco	Cd. 6320 (1912), contents pp. vii-viii; report p. 488
+trade:naval_victualling_yards	VII	490	government	Naval Victualling Yards (Home Establishments)	merge	trade:cocoa_confectionery_and_fruit_preserving; trade:coopering; trade:furniture_house_furnishings_and_upholstery	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 490
+trade:chemicals_coal_tar_products_drugs_and_perfumery	VIII	546	private	Chemicals, Coal Tar Products, Drugs, and Perfumery Trades	in		24	cop:chemicals	Cd. 6320 (1912), contents pp. vii-viii; report p. 546
+trade:seed_crushing	VIII	551	private	Seed-Crushing Trade	in		3	cop:seed_crushing	Cd. 6320 (1912), contents pp. vii-viii; report p. 551
+trade:oil_and_tallow	VIII	554	private	Oil and Tallow Trades (excluding Seed-crushing)	in		6	cop:oil_and_tallow	Cd. 6320 (1912), contents pp. vii-viii; report p. 554
+trade:fertilizer_glue_sheep_dip_and_disinfectant	VIII	557	private	Fertilizer, Glue, Sheep-dip, and Disinfectant Trades	in		6	cop:fertilizer_glue	Cd. 6320 (1912), contents pp. vii-viii; report p. 557
+trade:soap_and_candle	VIII	560	private	Soap and Candle Trades	in		5	cop:soap_and_candle	Cd. 6320 (1912), contents pp. vii-viii; report p. 560
+trade:paint_colour_and_varnish	VIII	563	private	Paint, Colour, and Varnish Trades	in		6	cop:paint_colour_varnish	Cd. 6320 (1912), contents pp. vii-viii; report p. 563
+trade:explosives_ammunition_and_fireworks	VIII	567	private	Explosives, Ammunition, and Fireworks Trades	in		4	cop:explosives	Cd. 6320 (1912), contents pp. vii-viii; report p. 567
+trade:match_and_firelighter	VIII	569	private	Match and Firelighter Trades	in		2	cop:match	Cd. 6320 (1912), contents pp. vii-viii; report p. 569
+trade:paper	IX	599	private	Paper Trade	in		3	cop:paper	Cd. 6320 (1912), contents pp. vii-viii; report p. 599
+trade:printing_and_bookbinding	IX	603	private	Printing and Bookbinding Trades	in		4		Cd. 6320 (1912), contents pp. vii-viii; report p. 603
+trade:printing_and_bookbinding_government_departments	IX	606	government	Printing and Bookbinding: Government Departments	merge	trade:printing_and_bookbinding	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 606
+trade:printing_and_publishing_of_newspapers_and_other	IX	608	private	Printing and Publishing of Newspapers and other Periodicals	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 608
+trade:typefounding_stereotyping_engraving_and_die_sink	IX	610	private	Typefounding, Stereotyping, Engraving, and Die-sinking Trades	in		6	cop:typefounding	Cd. 6320 (1912), contents pp. vii-viii; report p. 610
+trade:manufactured_stationery	IX	612	private	Manufactured Stationery Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 612
+trade:cardboard_box	IX	615	private	Cardboard Box Trades	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 615
+trade:pen_pencil_and_artists_materials	IX	618	private	Pen, Pencil, and Artists' Materials Trades	in		4		Cd. 6320 (1912), contents pp. vii-viii; report p. 618
+trade:ink_gum_and_sealing_wax	IX	620	private	Ink, Gum, and Sealing Wax Trades	in		6	cop:ink_gum	Cd. 6320 (1912), contents pp. vii-viii; report p. 620
+trade:trade_photography	IX	622	private	Trade Photography	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 622
+trade:fellmongery	X	656	private	Fellmongery Trade	in		1	cop:fellmongery	Cd. 6320 (1912), contents pp. vii-viii; report p. 656
+trade:leather	X	657	private	Leather Trade (Tanning and Dressing)	in		7	cop:leather	Cd. 6320 (1912), contents pp. vii-viii; report p. 657
+trade:saddlery_and_harness	X	661	private	Saddlery and Harness Trade	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 661
+trade:travelling_bag_and_fancy_leather_goods	X	664	private	Travelling Bag and Fancy Leather Goods Trades	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 664
+trade:canvas_goods_and_sack	X	666	private	Canvas Goods and Sack Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 666
+trade:indiarubber	X	668	private	Indiarubber Trades	in		4	cop:indiarubber	Cd. 6320 (1912), contents pp. vii-viii; report p. 668
+trade:timber	XI	696	private	Timber Trades	in		5	cop:timber	Cd. 6320 (1912), contents pp. vii-viii; report p. 696
+trade:furniture_house_furnishings_and_upholstery	XI	701	private	Furniture, House Furnishings, and Upholstery Trades	in		3	cop:furniture	Cd. 6320 (1912), contents pp. vii-viii; report p. 701
+trade:furniture_h_m_office_of_works	XI	705	government	Furniture: H.M. Office of Works	merge	trade:furniture_house_furnishings_and_upholstery	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 705
+trade:wooden_crate_case_box_and_trunk	XI	706	private	Wooden Crate, Case, Box, and Trunk Trades	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 706
+trade:carriage_cart_and_wagon	XI	708	private	Carriage, Cart, and Wagon Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 708
+trade:brush	XI	711	private	Brush Trade	in		1	cop:brush	Cd. 6320 (1912), contents pp. vii-viii; report p. 711
+trade:coopering	XI	714	private	Coopering Trade	in		2	cop:coopering	Cd. 6320 (1912), contents pp. vii-viii; report p. 714
+trade:basket_and_wickerwork	XI	716	private	Basket and Wickerwork Trade	in		2	cop:basket	Cd. 6320 (1912), contents pp. vii-viii; report p. 716
+trade:brick_and_fireclay	XII	746	private	Brick and Fireclay Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 746
+trade:china_and_earthenware	XII	749	private	China and Earthenware Trades	in		5	cop:china_earthenware	Cd. 6320 (1912), contents pp. vii-viii; report p. 749
+trade:cement	XII	753	private	Cement Trade	in		3	cop:cement	Cd. 6320 (1912), contents pp. vii-viii; report p. 753
+trade:asbestos_and_boiler_coverings	XII	756	private	Asbestos and Boiler Coverings Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 756
+trade:glass_stone_roofing_felts_and_miscellaneous	XII	757	private	Glass, Stone, Roofing Felts, and Miscellaneous Trades	in		6	cop:glass_stone_misc	Cd. 6320 (1912), contents pp. vii-viii; report p. 757
+trade:building_and_contracting	XII	761	private	Building and Contracting Trades	in		3		Cd. 6320 (1912), contents pp. vii-viii; report p. 761
+trade:h_m_naval_establishments_at_home	XII	766	government	H.M. Naval Establishments at Home (Buildings)	merge	trade:building_and_contracting	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 766
+trade:h_m_office_of_works_and_public_buildings	XII	766	government	H.M. Office of Works and Public Buildings	merge	trade:building_and_contracting	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 766
+trade:board_of_public_works	XII	767	government	Board of Public Works (Ireland)	merge	trade:building_and_contracting	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 767
+trade:scientific_instruments_apparatus_and_appliances	XIII	800	private	Scientific Instruments, Apparatus, and Appliances Trades	in		5		Cd. 6320 (1912), contents pp. vii-viii; report p. 800
+trade:ivory_bone_horn_picture_frame_and_fancy_articles	XIII	802	private	Ivory, Bone, Horn, Picture Frame, and Fancy Articles Trades	in		4	cop:ivory_fancy	Cd. 6320 (1912), contents pp. vii-viii; report p. 802
+trade:musical_instruments	XIII	806	private	Musical Instruments Trades	in		5		Cd. 6320 (1912), contents pp. vii-viii; report p. 806
+trade:billiard_table_and_sports_requisites	XIII	808	private	Billiard Table and Sports Requisites Trades	in		2		Cd. 6320 (1912), contents pp. vii-viii; report p. 808
+trade:toys_and_games	XIII	811	private	Toys and Games Trades	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 811
+trade:wig_making	XIII	812	private	Wig Making Trade	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 812
+trade:gas_undertakings	XIV	834	utility	Gas Undertakings	in		4	cop:gas	Cd. 6320 (1912), contents pp. vii-viii; report p. 834
+trade:waterworks_undertakings	XIV	841	utility	Waterworks Undertakings	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 841
+trade:electricity_undertakings	XIV	845	utility	Electricity Undertakings	in		1		Cd. 6320 (1912), contents pp. vii-viii; report p. 845
+trade:local_authorities	XIV	850	government	Local Authorities	merge	trade:building_and_contracting; trade:railway_carriage_and_wagon	1		Cd. 6320 (1912), contents pp. vii-viii; report p. 850
+trade:canal_dock_harbour_and_similar_companies	XIV	864	utility	Canal, Dock, Harbour, and Similar Companies	merge	trade:building_and_contracting	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 864
+trade:tramway_and_light_railway_companies	XIV	866	utility	Tramway and Light Railway Companies	merge	trade:building_and_contracting; trade:railway_carriage_and_wagon	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 866
+trade:h_m_post_office	XIV	868	government	H.M. Post Office (Telegraph and Telephone Undertakings)	merge	trade:building_and_contracting; trade:engineering	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 868
+trade:the_national_telephone_company	XIV	869	utility	The National Telephone Company	merge	trade:building_and_contracting	0		Cd. 6320 (1912), contents pp. vii-viii; report p. 869
+trade:slaughtering	VII		outside_cop	Slaughtering (slaughterhouses and abattoirs)	in		1		Added 2026-12-15 at the user's direction. Census: 1901_EW 20.1 Slaughterers (35 pp.); 1901_EW 22.1 Knackers. Cd. 6320 has no slaughtering trade; pig slaughter is inside Bacon-Curing (p. 458), and other trades buy “Slaughter House Refuse and By-products”.
+trade:felt	V		outside_cop	Felt making	in		1		Added 2026-12-15 at the user's direction. Census: 1861_EW 11.1 Felt manufacture (31 pp.); 1901_EW 18.5 Carpet, Rug, Felt, Manufacture. Cd. 6320 has no felt trade: felt hats sit in Hat, Bonnet and Cap; roofing and hair felts in Glass, Stone, Roofing Felts; wool waste is sold “for Paper-making, Felt-making”.
+trade:charcoal_burning	VIII		outside_cop	Charcoal burning	in		1		Added 2026-12-15 at the user’s direction. Census: 1841 GB Charcoal-burner (17 pp.), Charcoal-burner and Dealer (19 pp.); 1851–1871 Charcoal Burner; 1881 E&W Coke, Charcoal, Peat—Cutter, Burner, Dealer (29 pp.). Cd. 6320 prints charcoal (£26,000) only as a wood distillation product of the Chemicals trade.
