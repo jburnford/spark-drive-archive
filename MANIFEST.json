@@ -38,9 +38,10 @@
     "curated_lloyds_1830s_new_ports.tsv": 30,
     "curated_lloyds_1830s_places.tsv": 490,
     "curated_lloyds_1830s_withdrawn.tsv": 6,
-    "curated_lloyds_places.tsv": 379,
+    "curated_lloyds_places.tsv": 381,
     "curated_not_ports.tsv": 255,
-    "curated_port_links.tsv": 345,
+    "curated_port_links.tsv": 680,
+    "curated_port_merges.tsv": 532,
     "curated_urquhart_1869_chapters.tsv": 37,
     "curated_urquhart_1869_links.tsv": 79,
     "curated_urquhart_1875_chapters.tsv": 65,
@@ -643,12 +644,12 @@
       "bytes": 9092
     },
     "ports/PORT_GAZETTEER_REPORT.md": {
-      "sha256": "9356df61078530ca1dae14ecca683a82e2cfd7423a307eefffa0558af407f717",
-      "bytes": 2689
+      "sha256": "a85b81c63dd54e44ff57c24977abe396818b11c5a0ed10abfbb6a001faeee489",
+      "bytes": 2977
     },
     "ports/README.md": {
-      "sha256": "15cfc0240e40eee6dc377685ff6c98e1f46ec8217effbfc2010cf49fd252c5e9",
-      "bytes": 31437
+      "sha256": "a524eed61f2f959c0fe41c12c72e0f4a7829fe6ac5da8c14f68667f521ef1f1e",
+      "bytes": 33057
     },
     "ports/britannica_port_articles.tsv": {
       "sha256": "742296df852e0ec4a2b5db1b2e53d650c33abc6d5c69c9d240c3351880a1a538",
@@ -667,16 +668,20 @@
       "bytes": 990
     },
     "ports/curated_lloyds_places.tsv": {
-      "sha256": "69d59794568dd96dde1bfe93aab40adbf45b59fece7f61b5b9a90233d9ced649",
-      "bytes": 51361
+      "sha256": "cf771a80f2fd1c21d891dd79d29121fa94c70d71c5eb3e43a349c9d54e73d8ea",
+      "bytes": 51932
     },
     "ports/curated_not_ports.tsv": {
       "sha256": "b55dd098d2ddb195af249b152d1605a69e5e1c761f9e01225854c478984b3533",
       "bytes": 32406
     },
     "ports/curated_port_links.tsv": {
-      "sha256": "73ab6dc2ec15fb8a037a99a383f5a73f4a8dca7cf799939d660b0f7298c284ae",
-      "bytes": 33340
+      "sha256": "406195c5e815780378a7cc976c90136cdf5041141d36683305ea52147a317eb6",
+      "bytes": 74677
+    },
+    "ports/curated_port_merges.tsv": {
+      "sha256": "4d7d16e4e1dbc4b87e463a4df0fb1ffba940fd3a216cbdcbc8a54522b3eeb2c1",
+      "bytes": 117099
     },
     "ports/curated_urquhart_1869_chapters.tsv": {
       "sha256": "0d31de34f761bfd7e88ce07fc90d56f9c14229bf1ec8f24a73f10dff5fba71ae",
@@ -719,24 +724,24 @@
       "bytes": 362243
     },
     "ports/lloyds_register_places.tsv": {
-      "sha256": "e79d2682ecf37984996ce75dd0b1c5324b06d5be38793c7620d9035bcf3ea08a",
-      "bytes": 3232639
+      "sha256": "ebd1f0319a2482521e7586b0320dd40ac4b5af22c959af73ae996499f54e51f0",
+      "bytes": 3236263
     },
     "ports/port_gazetteer.tsv": {
-      "sha256": "6a12158baff37ca0f5ae42370800fbf4d56e02cd139ef5249d42a6b280dca559",
-      "bytes": 1000945
+      "sha256": "38191198d5b027329f6b3946de874fcab0fff4fbdd57badc9c106877415a6180",
+      "bytes": 1041379
     },
     "ports/port_gazetteer_linked_places.json": {
-      "sha256": "dde5881f13141b866d2204b3fc9595259f5c222895b7615c02a48731f0b12c71",
-      "bytes": 5093836
+      "sha256": "3eb73d1a956a040278b461695f84d5d00514eb4322a4a9549a5ab09f270e16cf",
+      "bytes": 4866622
     },
     "ports/port_name_variants.tsv": {
-      "sha256": "c42b8f71a40f94b8cd08b03f8c1113992ba685343dc2ef1ecb26b169bddb0ace",
-      "bytes": 1740852
+      "sha256": "c44859f3038ee411254dd4ef190f79ca98d28d227f4b4ee628701008fdd7485f",
+      "bytes": 1741099
     },
     "ports/port_review_queue.tsv": {
-      "sha256": "022c86560a0dd24492ff250abeb11b3d6e7fdebbfd7a07f7411b8fea9c32e4be",
-      "bytes": 183884
+      "sha256": "f24b405f663b09b42ae6eb6e92150c7aab4b740d807262114b34f321832219ef",
+      "bytes": 130467
     },
     "ports/port_water_setting.tsv": {
       "sha256": "236d78e07893ceef9eacbb1ac6278a71018b0bbc8911976c1ad9b3bfbb466ca6",
@@ -747,8 +752,8 @@
       "bytes": 73223
     },
     "ports/urquhart_1869_links.tsv": {
-      "sha256": "e505931ab0f43bcde4c181f4d3678b070566d8b7ca4dd131ae7858d0571f8a4c",
-      "bytes": 352715
+      "sha256": "e986dde09f904f99b0dd4e5420790dee9580f8db840ad255a764c1596db45fc2",
+      "bytes": 352865
     },
     "ports/urquhart_1869_ports.tsv": {
       "sha256": "6f042a782e05492d24faaa4dc130311ead04e9f4392b77ca0eef96d1e96a0ade",
@@ -759,8 +764,8 @@
       "bytes": 123808
     },
     "ports/urquhart_1875_links.tsv": {
-      "sha256": "5fd82451c370b929da27abb0d5dd2ec0681e16c53175528dacbf7e057fc5ac2d",
-      "bytes": 971834
+      "sha256": "a70720e9e0eb6af2b01309bcef34995946d037c6a23650deb600893c2688967f",
+      "bytes": 972480
     },
     "ports/urquhart_1875_ports.tsv": {
       "sha256": "6ef857c4af58829beed9da149a8127f8b5fd2e98381c89861a89e002d8ca5d55",
@@ -771,8 +776,8 @@
       "bytes": 159582
     },
     "ports/urquhart_1892_links.tsv": {
-      "sha256": "201dd22cea7a94df8eee57b944a1fd480eb533804c589f145e716f7ddbebd135",
-      "bytes": 1033795
+      "sha256": "e73dcae9dc6cdb25b23b06b11b897de04ecd5bae4eb1d5a1893cc99dacb64c79",
+      "bytes": 1034636
     },
     "ports/urquhart_1892_ports.tsv": {
       "sha256": "f6602736ad7d8d6ccbd305549b3ee40731726bf1694c9ffd0511c7ebeb0c8dbe",

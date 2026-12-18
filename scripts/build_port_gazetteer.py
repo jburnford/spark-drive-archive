@@ -60,7 +60,10 @@ A name is never linked by name alone: a logbook name with no point of its own st
 review queue, as does every join of two sources made by name alone.
 curated_port_links.tsv overrides the rule for a name: a chosen entry, or `none` to refuse any link. A row may
 instead name one entry of Urquhart (1910) by its identifier (urquhart1910:basse_terre_saint_kitts): that entry
-is then its own port, joined to no other, with the link given.
+is then its own port, joined to no other, with the link given. A curated QID with fewer than 4 sitelinks (an
+anchorage, a small landing place) is read for that row only, never as a candidate for the name rules.
+curated_port_merges.tsv names ports that are the same place as another (another spelling, a part of the port, a
+voyage string): each keeps its id and row and gets `same_place_as`, the id of the port it is folded into.
 """
 import csv
 import json
@@ -488,12 +491,43 @@ def load_curated():
     return out
 
 
-def snapshot_candidates(keys):
-    """name key -> entries of the snapshot with coordinates whose English label or an alias has that key."""
+def apply_merges(rows):
+    """curated_port_merges.tsv: a port that is the same place as another keeps its id and row, and names the
+    port it is folded into (same_place_as). The kept port must itself be kept, and its link must be the one the
+    merge row was made for."""
+    path = OUT / "curated_port_merges.tsv"
+    if not path.exists():
+        return
+    by_id = {r["port_id"]: r for r in rows}
+    with open(path, encoding="utf-8", newline="") as fh:
+        merges = [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")]
+    retired = {m["port_id"] for m in merges}
+    if len(retired) != len(merges):
+        raise SystemExit("curated_port_merges.tsv: a port is listed twice")
+    for m in merges:
+        r, k = by_id.get(m["port_id"]), by_id.get(m["same_place_as"])
+        if not r or not k or not m["rationale"]:
+            raise SystemExit(f"curated_port_merges.tsv: stale or unexplained row {m['port_id']} -> {m['same_place_as']}")
+        if r["port_name"] != m["port_name"] or k["port_name"] != m["kept_port_name"]:
+            raise SystemExit(f"curated_port_merges.tsv: names differ for {m['port_id']} -> {m['same_place_as']}")
+        if m["same_place_as"] in retired or m["same_place_as"] == m["port_id"]:
+            raise SystemExit(f"curated_port_merges.tsv: {m['port_id']} is folded into {m['same_place_as']}, which is itself folded")
+        if k["wikidata_qid"] != m["wikidata_qid"]:      # the folded row's own link may differ (a weaker guess)
+            raise SystemExit(f"curated_port_merges.tsv: {m['port_id']} -> {m['same_place_as']} was made for "
+                             f"{m['wikidata_qid'] or 'no link'}, the kept port is linked to {k['wikidata_qid'] or 'nothing'}")
+        r["same_place_as"] = m["same_place_as"]
+
+
+def snapshot_candidates(keys, curated_qids=frozenset()):
+    """name key -> entries of the snapshot with coordinates whose English label or an alias has that key.
+
+    Entries with fewer than 4 sitelinks are read only when a curated row names them, and are then used only for
+    that row (by_qid), never as a candidate for the name rules."""
     con = duckdb.connect()
     rows = con.execute(
         f"SELECT qid, label_en, description_en, aliases, sitelinks, lat, lon FROM '{WD_SLIM_GLOB}' "
-        "WHERE lat IS NOT NULL AND lon IS NOT NULL AND label_en IS NOT NULL AND sitelinks >= 4").fetchall()
+        "WHERE lat IS NOT NULL AND lon IS NOT NULL AND label_en IS NOT NULL AND (sitelinks >= 4 OR qid IN (SELECT unnest(?)))",
+        [sorted(curated_qids)]).fetchall()
     by_key, by_qid, grid = defaultdict(list), {}, defaultdict(list)
     for qid, label, desc, aliases, sitelinks, lat, lon in rows:
         names = {norm(label)}
@@ -506,6 +540,8 @@ def snapshot_candidates(keys):
         hit = names & keys
         entry = {"qid": qid, "label": label, "desc": desc or "", "sitelinks": int(sitelinks or 0), "lat": lat, "lon": lon}
         by_qid[qid] = entry
+        if entry["sitelinks"] < 4:
+            continue      # read only for a curated row
         if entry["sitelinks"] >= 10 and SETTLEMENT.search(entry["desc"]):
             grid[(round(lat * 4), round(lon * 4))].append(entry)  # quarter-degree cells
         for k in hit:
@@ -517,7 +553,8 @@ def main():
     OUT.mkdir(exist_ok=True)
     ports = load_sources()
     curated = load_curated()
-    cands, by_qid, grid = snapshot_candidates({KEPT_APART.sub("", k) for k in ports})
+    cands, by_qid, grid = snapshot_candidates({KEPT_APART.sub("", k) for k in ports},
+                                              {r["qid"] for r in curated.values() if r["qid"] != "none"})
     rows, queue, variants = [], [], []
     not_ports = {}
     if (OUT / "curated_not_ports.tsv").exists():
@@ -623,6 +660,7 @@ def main():
             "thin_evidence": f"only in Enslaved.org, {en['events']} shipping event{'' if en['events'] == 1 else 's'}"
                              if en and not (t or c or ca or u or ll or l3 or l4) and en["events"] <= THIN_EVENTS else "",
             "names_as_recorded": " | ".join(sorted({n for n, _ in p["attested"]})),   # a new Lloyd's port may be named by its linked entry, which no source prints
+            "same_place_as": "",      # set from curated_port_merges.tsv below
         }
         if row["port_id"] in not_ports:
             np_ = not_ports[row["port_id"]]
@@ -648,6 +686,7 @@ def main():
     if stale:
         raise SystemExit("curated_port_links.tsv: rows that match no port (stale?): " + "; ".join(stale))
 
+    apply_merges(rows)
     with open(OUT / "port_gazetteer.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
         w.writeheader()
@@ -690,6 +729,10 @@ def main():
         f"{sum(1 for r in urq if r['sources'] != 'urquhart_1910'):,} of them also named in another source.", "",
         f"{len(linked):,} ({100 * len(linked) / n:.0f}%) are linked to a Wikidata entry; "
         f"{sum(1 for r in rows if r['lat']):,} have a point.", "",
+        f"{sum(1 for r in rows if r['same_place_as']):,} ports are the same place as another port (`same_place_as`, from "
+        "`curated_port_merges.tsv`): another spelling, a part of the port or a voyage string. They keep their ids and "
+        "rows; the Linked Places export folds them into the port they name. Counting distinct places, there are "
+        f"{sum(1 for r in rows if not r['same_place_as']):,}.", "",
         "| Source | Ports | Linked to Wikidata | With a point |", "|---|---|---|---|",
     ]
     for label, grp in (("Timber Trades Journal", ttj), ("CLIWOC logbooks", cli), ("Enslaved.org", ensl),
