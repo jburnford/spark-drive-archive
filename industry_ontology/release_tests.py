@@ -291,5 +291,17 @@ test("failed and possible practice (R1365, R1368, E1230) are in the audit file, 
 test("no review status without a logged check (no default value)",
      "machine_read_quote_checked" not in {str(o) for o in _pg.objects(None, _T("reviewStatus"))})
 
+# --- 15. student holdout (benchmark/make_holdout.py): frozen, and untouched by model or reviewer --------------------
+import json as _json  # noqa: E402
+_hm = _json.load(open(Path(__file__).parent / "benchmark" / "holdout_v1.json", encoding="utf-8"))
+_held = set(_hm["held_out_links"])
+test("holdout_v1 is frozen (its file matches the manifest)",
+     subprocess.run([sys.executable, "benchmark/make_holdout.py", "--check"], cwd=Path(__file__).parent,
+                    capture_output=True).returncode == 0)
+test("holdout_v1: 200 sampled, 100 hard, 30 of each double-scored",
+     _hm["probability_sample"] == 200 and _hm["hard_cases"] == 100 and _hm["double_scored"] == 60)
+test("no held-out link has a review event (students score them first)",
+     not (_held & {e["link_id"] for e in ALL_EV}), ", ".join(sorted(_held & {e["link_id"] for e in ALL_EV})))
+
 print(f"\n{len(fails)} failed" if fails else "\nall release tests passed")
 sys.exit(1 if fails else 0)
