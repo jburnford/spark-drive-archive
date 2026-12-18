@@ -1,8 +1,8 @@
 """Where the London OS-works pipeline reads and writes.
 
-Code and curated tables live in the repository; directory scans, parses, street layers and
-other bulky or rights-restricted inputs live outside it under OE_SOURCES (default
-/home/jic823/oe_sources; see industry_sites/london/README.md for what is there and why).
+Code and curated tables live in the repository. The pipeline works under OE_SOURCES (default
+/home/jic823/oe_sources), beside the directory scans and OCR that stay out of the repository;
+export_extractions.py copies its results into industry_sites/london/extractions/.
 """
 import os
 import sys

@@ -25,6 +25,9 @@ python3 ../compare_directory_industry.py --streets $OE/london_streets \
 python3 resolve_unplaced.py                   # OS works with no placed entry: directory text by locality
 python3 os_maptext_match.py                   # firm names written on the OS sheet
 python3 neighbour_ground.py                   # directory neighbours of the works
+python3 po_firm_table.py                      # firms' works addresses from the commercial and trades sections
+python3 office_works.py                       # City and W.C. offices -> works of the same firm
 python3 export_industry_map.py "$VER"         # first pass: works and firm links
 python3 bho_match.py                          # BHO and Crory histories against linked works
 python3 export_industry_map.py "$VER"         # second pass: adds the histories
+python3 export_extractions.py                 # CC0 extractions (and ODbL geometry) into the repository

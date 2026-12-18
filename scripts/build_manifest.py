@@ -39,9 +39,19 @@ def digest(path: Path) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+# Pages under docs/ that are applications, not entity records (no entity.ttl beside them).
+STANDALONE_PAGES = {"london_industry"}
+
+
+def record_html_pages():
+    """Every docs/*/.../index.html that is an entity record."""
+    return [p for p in DOCS.glob("*/**/index.html")
+            if p.relative_to(DOCS).parts[0] not in STANDALONE_PAGES]
+
+
 def entity_files_digest():
     result = hashlib.sha256()
-    pages = sorted((*DOCS.glob("*/**/index.html"), *DOCS.rglob("entity.ttl")))
+    pages = sorted((*record_html_pages(), *DOCS.rglob("entity.ttl")))
     for path in pages:
         result.update(f"{path.relative_to(DOCS).as_posix()}\t{digest(path)}\n".encode())
     return result.hexdigest()
@@ -80,7 +90,7 @@ def main():
         "entity_pages": {
             "base": SITE,
             "sha256": entity_files_digest(),
-            "count": sum(1 for p in (ROOT / "docs").glob("*/**/index.html")),
+            "count": len(record_html_pages()),
             "crosswalk": "docs/identifier-crosswalk.tsv",
         },
         "sources": sources(),
