@@ -122,7 +122,7 @@ input[type=search] { width: 100%; padding: 7px 9px; border: 1px solid var(--line
     <label class="row"><input type="checkbox" data-tier="2"><span class="sw" style="background:var(--s2);opacity:.5;transform:scale(.75)"></span>directory: workshop trade<span class="count" id="t2"></span></label>
     <label class="row"><input type="checkbox" data-tier="3"><span class="sw" style="background:var(--s2);opacity:.5;transform:scale(.75)"></span>directory: other "manufacturer"<span class="count" id="t3"></span></label>
     <label class="row"><input type="checkbox" id="city">directory entries in the City and W.C. (mostly offices)</label>
-    <label class="row"><input type="checkbox" id="offices" checked><span class="sw" style="background:var(--ink);border-radius:2px;transform:scale(.8)"></span>City and W.C. offices linked to their works<span class="count" id="cOff"></span></label>
+    <label class="row"><input type="checkbox" id="offices"><span class="sw" style="background:var(--ink);border-radius:2px;transform:scale(.8)"></span>City and W.C. offices linked to their works<span class="count" id="cOff"></span></label>
     <label class="row"><input type="checkbox" id="midst" checked>directory entries placed only mid-street</label>
     <label class="row"><input type="checkbox" id="uncl" checked>directory entries the list gives no industry</label>
 
@@ -139,8 +139,8 @@ input[type=search] { width: 100%; padding: 7px 9px; border: 1px solid var(--line
       <div id="hint"></div>
       <ul id="results"></ul>
       <h2>Base map</h2>
-      <label class="row"><input type="radio" name="base" value="light" checked>light grey (Esri)</label>
-      <label class="row"><input type="radio" name="base" value="os1893">OS five-foot, 1893–95 (NLS)</label>
+      <label class="row"><input type="radio" name="base" value="light">light grey (Esri)</label>
+      <label class="row"><input type="radio" name="base" value="os1893" checked>OS five-foot, 1893–95 (NLS)</label>
       <label class="row"><input type="radio" name="base" value="os1860s">OS five-foot, 1860s–70s (NLS)</label>
       <label class="row"><input type="radio" name="base" value="osm">OpenStreetMap</label>
       <label class="row"><input type="radio" name="base" value="none">none</label>
@@ -216,7 +216,7 @@ const bases = {
     {maxZoom: 20, maxNativeZoom: 19, minNativeZoom: 10, attribution: 'Historic maps reproduced with the permission of the <a href="https://maps.nls.uk/">National Library of Scotland</a>'}),
   none: L.layerGroup()
 };
-let base = bases.light.addTo(map);
+let base = bases.os1893.addTo(map);
 document.querySelectorAll('input[name=base]').forEach(r => r.addEventListener('change', e => {
   map.removeLayer(base); base = bases[e.target.value].addTo(map);
 }));
@@ -481,7 +481,7 @@ document.getElementById('city').addEventListener('change', e => { cityOn = e.tar
 document.getElementById('midst').addEventListener('change', e => { midOn = e.target.checked; redrawAll(); });
 document.getElementById('uncl').addEventListener('change', e => { unclOn = e.target.checked; redrawAll(); });
 function redrawAll() { drawWorks(); drawSites(); card(); tierCounts(); }
-drawOffices(); offLayer.addTo(map);
+drawOffices();
 document.getElementById('cOff').textContent = fmt(OFFS.length);
 document.getElementById('offices').addEventListener('change', e => e.target.checked ? offLayer.addTo(map) : map.removeLayer(offLayer));
 
