@@ -1,10 +1,10 @@
 # Port gazetteer report
 
-3,937 entries. 255 of them are not ports but a continent, country, region, large island or sea that a source gives as where a voyage began or ended (`place_kind`; `curated_not_ports.tsv`). The figures below are of the ports.
+4,017 entries. 255 of them are not ports but a continent, country, region, large island or sea that a source gives as where a voyage began or ended (`place_kind`; `curated_not_ports.tsv`). The figures below are of the ports.
 
-3,682 ports: 516 from the Timber Trades Journal lists (1874–1900), 937 from the CLIWOC logbooks (1750–1850, names with at least 20 mentions), 66 in both; 1,921 described in Urquhart's *Dues and Charges on Shipping in Foreign and Colonial Ports* (1910), 733 of them also named in another source.
+3,762 ports: 516 from the Timber Trades Journal lists (1874–1900), 937 from the CLIWOC logbooks (1750–1850, names with at least 20 mentions), 66 in both; 1,921 described in Urquhart's *Dues and Charges on Shipping in Foreign and Colonial Ports* (1910), 915 of them also named in another source.
 
-2,665 (72%) are linked to a Wikidata entry; 2,946 have a point.
+2,745 (73%) are linked to a Wikidata entry; 3,026 have a point.
 
 | Source | Ports | Linked to Wikidata | With a point |
 |---|---|---|---|
@@ -14,7 +14,8 @@
 | Canadian trade tables | 92 | 89 | 89 |
 | Urquhart 1910 | 1,921 | 1,675 | 1,819 |
 | Lloyd's Register 1889-90 | 1,012 | 986 | 995 |
-| Lloyd's Register 1830s (provisional) | 552 | 511 | 526 |
+| Lloyd's Register 1830s (provisional) | 550 | 509 | 524 |
+| Lloyd's Register 1830-1900 (provisional) | 1,479 | 1,383 | 1,416 |
 
 933 of the 937 logbook ports carry dates of use: the first and last year a logbook names the port as the start or end of a voyage, and the number of years it is named. The logbooks' positions are not published as port coordinates.
 
@@ -45,6 +46,7 @@
 | similar_name_and_within_15_km | 107 |
 | layer1_trade_place | 88 |
 | vector_search_and_within_20_km | 87 |
+| lloyds_curated_place | 80 |
 | curated_no_link | 68 |
 | name_and_within_300_km | 51 |
 | lloyds_name_and_printed_region | 51 |
@@ -56,10 +58,10 @@
 | bracketed_name_and_within_15_km | 2 |
 | name_and_within_40_km_hemisphere_corrected | 2 |
 
-8,497 recorded spellings, each with its source and years, are in `port_name_variants.tsv`; 1,260 ports are written more than one way.
+15,835 recorded spellings, each with its source and years, are in `port_name_variants.tsv`; 1,587 ports are written more than one way.
 
 
-100 ports are marked `thin_evidence`: named by Enslaved.org alone, with no more than 2 shipping events there (Kendal, two events in 1800).
+94 ports are marked `thin_evidence`: named by Enslaved.org alone, with no more than 2 shipping events there (Kendal, two events in 1800).
 
 
 Unlinked entries (1,186), and the 73 joins of two sources made by name alone because one of them has no point to check the other by, are in `port_review_queue.tsv`, largest first.

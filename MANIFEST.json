@@ -37,6 +37,8 @@
     "curated_ttj_term_crosswalk.tsv": 87,
     "curated_lloyds_1830s_new_ports.tsv": 30,
     "curated_lloyds_1830s_places.tsv": 490,
+    "curated_lloyds_1830s_withdrawn.tsv": 6,
+    "curated_lloyds_places.tsv": 379,
     "curated_not_ports.tsv": 255,
     "curated_port_links.tsv": 345,
     "curated_urquhart_1869_chapters.tsv": 37,
@@ -641,12 +643,12 @@
       "bytes": 9092
     },
     "ports/PORT_GAZETTEER_REPORT.md": {
-      "sha256": "923adf530d7d5575de69946b2c8159f5c670624f4ce7a47b7eaeed3796ac143a",
-      "bytes": 2590
+      "sha256": "9356df61078530ca1dae14ecca683a82e2cfd7423a307eefffa0558af407f717",
+      "bytes": 2689
     },
     "ports/README.md": {
-      "sha256": "68341533abcb0aa1574e7b5e79ef87c88b5a8ca6cda1485838e7cb6e3c1b15ef",
-      "bytes": 28452
+      "sha256": "15cfc0240e40eee6dc377685ff6c98e1f46ec8217effbfc2010cf49fd252c5e9",
+      "bytes": 31437
     },
     "ports/britannica_port_articles.tsv": {
       "sha256": "742296df852e0ec4a2b5db1b2e53d650c33abc6d5c69c9d240c3351880a1a538",
@@ -659,6 +661,14 @@
     "ports/curated_lloyds_1830s_places.tsv": {
       "sha256": "5b457f941ce59b1c7c9804f09fbf2e7388c751a035ccca4bf36c43cd98f81192",
       "bytes": 62634
+    },
+    "ports/curated_lloyds_1830s_withdrawn.tsv": {
+      "sha256": "858902a0624e067e70dea7b658e11ba0a15bd71d239d553008663317b5958e4a",
+      "bytes": 990
+    },
+    "ports/curated_lloyds_places.tsv": {
+      "sha256": "69d59794568dd96dde1bfe93aab40adbf45b59fece7f61b5b9a90233d9ced649",
+      "bytes": 51361
     },
     "ports/curated_not_ports.tsv": {
       "sha256": "b55dd098d2ddb195af249b152d1605a69e5e1c761f9e01225854c478984b3533",
@@ -708,21 +718,25 @@
       "sha256": "5ac6d351fbddbbaafd2fc853e640d38f7baf35ce8fad66388c474d75d9467748",
       "bytes": 362243
     },
+    "ports/lloyds_register_places.tsv": {
+      "sha256": "e79d2682ecf37984996ce75dd0b1c5324b06d5be38793c7620d9035bcf3ea08a",
+      "bytes": 3232639
+    },
     "ports/port_gazetteer.tsv": {
-      "sha256": "3d23ff4e7b37084f677c2beeaa3dc2fefcd59a9ce559859966894c355b3c07fe",
-      "bytes": 849518
+      "sha256": "6a12158baff37ca0f5ae42370800fbf4d56e02cd139ef5249d42a6b280dca559",
+      "bytes": 1000945
     },
     "ports/port_gazetteer_linked_places.json": {
-      "sha256": "20ba1361048dba7f3369f131e091b9e8207d9b273c968862b6f2ea89af99684b",
-      "bytes": 4654403
+      "sha256": "dde5881f13141b866d2204b3fc9595259f5c222895b7615c02a48731f0b12c71",
+      "bytes": 5093836
     },
     "ports/port_name_variants.tsv": {
-      "sha256": "78cff0de2a45f0269a1b2fbd805f083d5dc289c74bb5596514f74a97f9eee699",
-      "bytes": 898298
+      "sha256": "c42b8f71a40f94b8cd08b03f8c1113992ba685343dc2ef1ecb26b169bddb0ace",
+      "bytes": 1740852
     },
     "ports/port_review_queue.tsv": {
-      "sha256": "51749304a75ea8b0783a8afcd826db04a3e13a2db61612d89b12974db179f56c",
-      "bytes": 179926
+      "sha256": "022c86560a0dd24492ff250abeb11b3d6e7fdebbfd7a07f7411b8fea9c32e4be",
+      "bytes": 183884
     },
     "ports/port_water_setting.tsv": {
       "sha256": "236d78e07893ceef9eacbb1ac6278a71018b0bbc8911976c1ad9b3bfbb466ca6",

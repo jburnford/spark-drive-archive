@@ -35,6 +35,7 @@ SOURCES = {
     "canadian_trade_tables": ("Canadian trade and navigation tables, 1763-1883 (Global Ghost Acres transcription)", SITE),
     "lloyds_register_1889_90": ("Lloyd's Register of British and Foreign Shipping, 1889-90 (port of registry)", ""),
     "lloyds_register_1830s": ("Lloyd's Register of Shipping, 1830, 1833, 1834 and 1838 (port belonging to, destined voyage, where built); provisional machine reading", ""),
+    "lloyds_register_1830_1900": ("Lloyd's Register of Shipping, 81 volumes 1830-1900 (port belonging to, destined voyage, where built); provisional machine reading", "https://github.com/jburnford/lloyds_register"),
     "urquhart_1910": ("G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910", ""),
 }
 
