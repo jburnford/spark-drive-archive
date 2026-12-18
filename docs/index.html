@@ -52,6 +52,8 @@ header a { color: #f3d998; }
   color: var(--muted); font-size: 0.92rem; border-bottom: 3px solid transparent; margin-bottom: -2px;
 }
 .tab.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(29,78,107,0.06); }
+a.tab { text-decoration: none; }
+a.tab:hover { color: var(--accent); }
 .panel { display: none; }
 .panel.active { display: block; }
 .charts-grid {
@@ -212,6 +214,7 @@ details.tree-sub > summary { cursor: pointer; font-weight: 600; font-size: 0.83r
     <button class="tab" id="btn-ports" onclick="switchTab('ports', this)">Ports (3,682)</button>
     <button class="tab" id="btn-archive" onclick="switchTab('archive', this)">Archives (80,998 page mentions)</button>
     <button class="tab" id="btn-ledgers" onclick="switchTab('ledgers', this)">Customs Ledgers 1809–1899 (474,121 lines)</button>
+    <a class="tab" href="london_industry/" title="Works on the OS five-foot plan and firms in the 1895–96 trade directories, with links to the raw OCR">London Industry 1890s (map) ↗</a>
   </div>
 
   <!-- TAB 1: COMMODITIES -->
