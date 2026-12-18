@@ -1,5 +1,9 @@
 # Lloyd's Register: ships followed across volumes, 1830-1900
 
+> **Moved.** This work now lives in its own repository, [jburnford/lloyds_register](https://github.com/jburnford/lloyds_register),
+> with its history, the code, the review notes and the derived tables (81 volumes, 1830-1900). New work happens there;
+> this folder is kept as it was on 2026-12-16 so that nothing pointing here breaks.
+
 Code for reading ship entries out of Lloyd's Register of Shipping and linking the entries for one ship across the yearly volumes. Each ship gets a registry id (`LRS…`) that is kept from one run to the next. This is the second Lloyd's product, after the ports, which feed `ports/lloyds_1830s_ports.tsv` and `ports/lloyds_1889_90_ports.tsv`.
 
 **Status: provisional.**

@@ -44,7 +44,7 @@ and a **year** (of the trade, or of the printing).
 | Archive pages | counts of pages naming a commodity and place in archival collections | `layer2_llm/archive/` | concept, place, year |
 | *Tropical Agriculturist* | fertilisers named by year; Ceylon fertiliser imports | `layer2_llm/ta/` | concept, year |
 | *Timber Trades Journal* | timber shipments between ports, 1874–1900 (counts, not quantities) | `layer2_llm/ttj/` | port, concept, year |
-| Lloyd's Register | ship entities across 70 volumes | `lloyds_ships/` (scripts; outputs on spark, see its README) | ship, port |
+| Lloyd's Register | ship entities across 81 volumes, 1830-1900 | own repo [jburnford/lloyds_register](https://github.com/jburnford/lloyds_register) (code + derived tables); `lloyds_ships/` here is a frozen copy | ship, port |
 
 Text claims are finding aids, not findings: check each one you use against its quote and page.
 
