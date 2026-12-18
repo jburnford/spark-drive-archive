@@ -7,6 +7,7 @@ strict when placed by house number or junction, loose when placed only to the st
 alone, or a shared sector (saw mills and steam printers are both "wood, paper and print"), is
 not a match: the two must make the same kind of thing.
 """
+OCR1_COMMIT = '358f2d845e366726104ec551a6943f943f8ad8e6'   # ocr_1 v1.1.1: cite raw OCR at a fixed commit
 from paths import HERE, LDN, ST, DIRS, TEST, WD  # noqa: E402,F401  (also puts scripts/ on sys.path)
 import csv, json, math, os, re, sys
 from collections import Counter, defaultdict
@@ -202,14 +203,16 @@ for r in Wll.itertuples():
 DIR_FILES = {'po1895': f'{DIRS}/parsed/po_london_1895_street.tsv',
         'kelly1896': f'{DIRS}/parsed_kelly_draft/kellys_suburban_north_1896_p1.tsv'}
 want = set(S.row_id)
-neigh, heading = {}, {}
+neigh, heading, ocr_ref = {}, {}, {}
+OCR_PIECES = []          # [volume_id, piece, first_pdf_page]: the ocr_1 file each entry was read from
 for src, f in DIR_FILES.items():
     Dd = pd.read_csv(f, sep='\t', keep_default_na=False, low_memory=False,
-                     usecols=lambda c: c in ('row_id', 'kind', 'street_key', 'entry_text', 'street_full', 'street', 'place', 'pdf_page'))
+                     usecols=lambda c: c in ('row_id', 'kind', 'street_key', 'entry_text', 'street_full', 'street', 'place', 'pdf_page', 'piece'))
     pos = {r: i for i, r in enumerate(Dd.row_id)}
     txt, key, kind = Dd.entry_text.values, Dd.street_key.values, Dd.kind.values
     head = (Dd.street_full if 'street_full' in Dd else Dd.street).values
     page = Dd.pdf_page.values
+    piece = Dd.piece.values
     for rid in want & set(pos):
         i = pos[rid]
         out = []
@@ -220,6 +223,12 @@ for src, f in DIR_FILES.items():
             out.append([1 if j == i else 0, t])
         neigh[rid] = out
         heading[rid] = f"{str(head[i])[:90]} (p. {page[i]})"
+        m = re.fullmatch(r'(.+)_p(\d{5})', str(piece[i]))
+        if m:
+            ref = [m.group(1), str(piece[i]), int(m.group(2))]
+            if ref not in OCR_PIECES:
+                OCR_PIECES.append(ref)
+            ocr_ref[rid] = [OCR_PIECES.index(ref), int(page[i])]
 # ---- directory sites out
 TIERS = ['works', 'process', 'workshop', 'light']
 slon, slat = tr.transform(S.x.values, S.y.values)
@@ -236,7 +245,7 @@ for a, b, r in zip(slon, slat, S.itertuples()):
                   PREC[r.precision], 0 if r.src == 'po1895' else 1, st,
                   1 if r.area in ('E.C.', 'W.C.') else 0, r.street_key, r.area, r.house_no,
                   rid, wn, d, 1 if str(r.in_os_area) == 'True' else 0,
-                  heading.get(r.row_id, ''), neigh.get(r.row_id, [])])
+                  heading.get(r.row_id, ''), neigh.get(r.row_id, []), ocr_ref.get(r.row_id)])
 
 # ---- test works
 sample = {r['test_id']: r for r in csv.DictReader(open(f'{TEST}/sample50.tsv'), delimiter='\t')}
@@ -339,8 +348,24 @@ for w in works:
     w.append(BHO.get(rid))
 print('firm links', nlink, 'of', len(works), '; works with a Wikidata building/site', sum(1 for w in works if w[17]))
 
+# ---- City and W.C. offices linked to the works of the same firm (office_works.py)
+offices = []
+OWF = f'{ST}/os_first/office_works_links.tsv'
+if os.path.exists(OWF):
+    OW = pd.read_csv(OWF, sep='\t', dtype=str, keep_default_na=False)
+    kof = {w[5]: k for k, w in enumerate(works)}
+    for orow, g in OW.groupby('office_row_id', sort=False):
+        r0 = g.iloc[0]
+        olon, olat = tr.transform(float(r0.office_x), float(r0.office_y))
+        ws = [[kof[r.record_id], r.basis, r.firm_row_id] for r in g.drop_duplicates('record_id').itertuples()
+              if r.record_id in kof]
+        if ws:
+            offices.append([r5(olon), r5(olat), r0.office_name, r0.office_trade, r0.office_address, ws])
+print('City/W.C. offices linked to works', len(offices), '; links', sum(len(o[5]) for o in offices))
+
 data = dict(sectors=sectors, inds=inds_out, works=works, sites=sites, streets=streets,
-            entries=entries, tests=tests)
+            entries=entries, tests=tests, offices=offices,
+            ocr=dict(repo='https://github.com/jburnford/ocr_1', commit=OCR1_COMMIT, pieces=OCR_PIECES))
 out = f'{ST}/map/map_data.json'
 os.makedirs(f'{ST}/map', exist_ok=True)
 json.dump(data, open(out, 'w'), separators=(',', ':'), ensure_ascii=False)
@@ -350,9 +375,23 @@ print('OS 1893 status', Counter(w[8] for w in w93), 'via', Counter(w[7] for w in
 fs = [s for s in sites if s[4] <= 1 and s[16]]
 print('directory factory sites in OS area', len(fs), 'status', Counter(s[8] for s in fs))
 
-# ---- page: the template with the data inlined (python3 export_industry_map.py [vNN])
-ver = sys.argv[1] if len(sys.argv) > 1 else 'latest'
-page = open(HERE / 'industry_template.html').read().replace('__DATA__', json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/'), 1)
+# ---- page: the template with the data inlined (python3 export_industry_map.py [vNN] [--web])
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+ver = args[0] if args else 'latest'
+def page_for(d):
+    return open(HERE / 'industry_template.html').read().replace(
+        '__DATA__', json.dumps(d, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/'), 1)
 html = f'{ST}/map/london_industry_1890s_map_{ver}.html'
-open(html, 'w').write(page)
+open(html, 'w').write(page_for(data))
 print('wrote', html, os.path.getsize(html) // 1024, 'KB')
+if '--web' in sys.argv:
+    # the public copy at jimclifford.ca/spark-drive-archive/london_industry/: the Victoria County
+    # History is in copyright, so its histories keep the citation and link but not the quotation
+    for w in data['works']:
+        for b in (w[19] or []):
+            if b[0].startswith('vch'):
+                b[10] = ''
+    web = HERE.parents[1] / 'docs' / 'london_industry' / 'index.html'
+    web.parent.mkdir(parents=True, exist_ok=True)
+    web.write_text(page_for(data))
+    print('wrote', web, web.stat().st_size // 1024, 'KB')

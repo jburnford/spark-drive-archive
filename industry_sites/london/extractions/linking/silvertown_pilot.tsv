@@ -1,0 +1,39 @@
+record_id	os_label	firm	rule	verdict	sources	note
+os1893_1022	Thames Iron Works	Thames Iron Works & Ship Building Co. Ltd	company	yes	po_street,kelly_p1,kelly_p2	PO 61 Orchard place "(Orchard yard)"; Kelly p2 "works, Victoria Dock road"
+os1893_0236	Thames Iron Works (shipbuilding)	Thames Iron Works & Ship Building Co. Ltd	company	yes	po_street,kelly_p1,kelly_p2	same firm; the works spans Bow Creek
+os1893_1021	Orchard House Yard	Thames Iron Works & Ship Building Co. Ltd	street	probable	po_street	PO lists the firm at 61 Orchard place "(Orchard yard)"
+os1893_1023	Shipbuilding Yard	Thames Iron Works or Watkins & Co. (steam launch builders, 60 Orchard place)	street	ambiguous	po_street	two shipbuilders on Orchard place
+os1893_0986	Shipbuilding Yard	Thames Iron Works or Watkins & Co.	street	ambiguous	po_street	as above
+os1893_0987	Asphalte Paving Company	Limmer Asphalte Paving Co. Ltd	firm+street	yes	po_comm,po_street	"63 Orchard place, Blackwall E"
+os1893_0452	Oil Mills		none	none		no oil mill in the directory near Bow Creek
+os1893_0229	Iron Foundry		none	none		
+os1893_0646	James Gibbs and Co. Chemical Manure Works	Gibbs James & Co. Ltd, manure manufacturers	firm	yes	kelly_p1,kelly_p2,essex,po_comm	first on the river side of North Woolwich road
+os1893_0235	Manure Works	(Gibbs or Odams)	street order	ambiguous	kelly_p1	sits between Gibbs and Odams on the street; no separate entry
+os1893_0647	Odam's Wharf (Chemical Manure Works)	Odams' Manure & Chemical Co. Ltd	premises	yes	kelly_p1,kelly_p2	Odams' wharf
+os1893_0648	Clyde Wharf (Sugar refinery)	Martineau David & Sons Ltd, sugar refiners	premises	yes	kelly_p1,kelly_p2,po_comm,po_trades	Clyde wharf
+os1893_0944	Hall's Wharf Chemical Works	Farmer Thomas & Co. Ltd, chemical manure & sulphuric acid	premises	yes	kelly_p1,kelly_p2,essex,po_comm,po_trades	Hall's wharf
+os1893_0945	H B Walmsley & Sons Plaistow Malt Factory	Walmsley H. B. & Sons, malt roasters	firm+street order	yes	kelly_p1,kelly_p2	
+os1893_0616	Peruvian Guano Works	Anglo-Continental Guano Works (Caesar R. Brown, manager)	street order	probable	kelly_p1,kelly_p2	next in Kelly's river-side order, between Walmsley and Lyle; names differ
+os1893_0946	Abram Lyle & Sons Sugar	Lyle Abram & Sons Ltd, sugar refiners	firm	yes	kelly_p1,kelly_p2,po_comm,po_trades	Plaistow wharf
+os1893_0617	Royal Primrose Soap Works John Knight Ltd.	Knight John & Sons, soap works & oil mills	firm	yes	kelly_p1,kelly_p2,essex,po_comm	Knight's road
+os1893_0947	Manhattan Wharf Oil Works	Simpson William & Co., petroleum merchants	premises	yes	kelly_p1,kelly_p2,po_trades	Manhattan wharf, Knight's road
+os1893_0618	Bloomsbury Varnish Works	Turner Charles & Son, varnish manufacturers	street order	probable	kelly_p1,kelly_p2	the only varnish maker on North Woolwich road, listed after Knight's road; directory does not say "Bloomsbury"
+os1893_0649	Crescent Wharf Brunner Mond & Co	Brunner, Mond & Co. Ltd, chemical manufacturers	premises+firm	yes	kelly_p1,kelly_p2,po_trades	Crescent wharf
+os1893_0234	Iron Works		none	none		
+os1893_0619	Color Works	British Alizarine Co. Ltd?	sole	ambiguous	kelly_p1	alizarine is a dye; only colour-trade firm in Silvertown's list; unconfirmed
+os1893_0715	Prince Regent's Wharf (Chemical Works etc.)	Burt, Boulton & Haywood, tar & creosote works	premises	yes	kelly_p1,kelly_p2,po_comm,po_trades	Prince Regent's wharf
+os1893_0620	Chemical Works	Chapman, Messel & Co.; Spencer Chapman & Co.; Griffiths & Co.; Lichtenstein & Co.	sole	ambiguous	kelly_p1	four chemical firms in Silvertown's list, none with an address
+os1893_0703	Engine Works	Albert Dock Engine Works or Victoria Docks Engine Works Co.	sole	ambiguous	kelly_p1	both filed under Roscoe street, Canning Town
+os1893_1122	Dry Dock		none	ambiguous		dock companies, not in the directory as works
+os1893_0650	Tay Wharf (Jam Factory)	Keiller James & Son, confectioners and marmalade makers	premises	yes	kelly_p1,kelly_p2	Tay wharf
+os1893_0695	Composition Works	Suter, Hartmann & Rahtjens Composition Co. Ltd	sole	probable	kelly_p1,kelly_p2	the only composition maker in Silvertown's list
+os1893_0696	Foundry (Iron and Brass)	Wood James, Campbell foundry	sole	probable	po_trades	the only foundry with a Silvertown address
+os1893_0714	India Rubber, Gutta Percha and Telegraph Works	India Rubber, Gutta Percha & Telegraph Works Co. Ltd	company	yes	kelly_p1,kelly_p2,essex	
+os1893_0697	Henry Tate & Sons Thames Sugar Refinery	Tate Henry & Sons, Thames sugar refinery	firm	yes	kelly_p1,kelly_p2,po_comm,po_trades	Silvertown's list gives no street
+os1893_0698	Gas Works	Gas Light & Coke Co., Silvertown station	works list	yes	po_comm,kelly_p1	"works: … Silvertown E"
+os1893_1024	Loders & Nucoline Cairn Mills	New Oils Co. Ltd (PO); Petty & Sons, margarine (Kelly)	premises	yes	po_comm,po_trades,kelly_p1,kelly_p2	Cairn mills / Cairn works; neither directory names Loders & Nucoline
+os1893_1025	Griffiths Saw Mill and Stone Yard	Griffiths William, stone merchant, North Woolwich	firm	probable	kelly_p2	
+os1893_0699	District Chemical Works	District Chemical Co., chemical manufacturers	company	yes	kelly_p1	
+os1893_0700	Electric Cable Works	Henley's (W. T.) Telegraph Works Co. or Fowler-Waring Cables Co.	sole	ambiguous	kelly_p1,kelly_p2	three cable-works labels, two firms in North Woolwich's list
+os1893_0701	Telegraph and Electric Cable Works	Henley's or Fowler-Waring	sole	ambiguous	kelly_p1,kelly_p2	
+os1893_0702	Telegraph and Electric Cable Works	Henley's or Fowler-Waring	sole	ambiguous	kelly_p1,kelly_p2	

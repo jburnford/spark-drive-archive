@@ -6,7 +6,7 @@ from urllib.parse import urldefrag, urljoin
 
 from rdflib import DCTERMS, Graph, Namespace, RDF, RDFS, URIRef
 
-from build_manifest import DOCS, entity_files_digest
+from build_manifest import DOCS, entity_files_digest, record_html_pages
 
 
 class RecordHTML(HTMLParser):
@@ -59,7 +59,7 @@ def verify_pages(manifest, extended, network, check):
           and all(r["canonical_uri"] in subjects for r in rows))
 
     routes = {urldefrag(uri)[0][len(site):] for uri in subjects}
-    html_routes = {p.parent.relative_to(DOCS).as_posix() + "/" for p in DOCS.glob("*/**/index.html")}
+    html_routes = {p.parent.relative_to(DOCS).as_posix() + "/" for p in record_html_pages()}
     ttl_routes = {p.parent.relative_to(DOCS).as_posix() + "/" for p in DOCS.rglob("entity.ttl")}
     check(f"{len(subjects):,} paired HTML and Turtle records match the manifest",
           len(subjects) == len(routes) == info["count"] and html_routes == ttl_routes == routes
