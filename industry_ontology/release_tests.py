@@ -165,7 +165,8 @@ EB15_16 = rd("reading/eb_earlier_printings_EB15.tsv") + rd("reading/eb_earlier_p
 FALSE_TRIGRAM, REVISED_EB = {"E900", "E902", "E935"}, {"E810", "E957", "E1140", "E1144", "E1145", "E1131", "E1142"}
 test("1842/1850s passages first printed in 1824 or 1842 count; those first printed before 1820 do not",
      all(bool(why_not(L[r["link_id"]])) == (r["earliest_code"] in {"EB.1", "EB.4", "EB.5", "EB.7", "EB.9", "EB.10"})
-         for r in EB15_16 if r["earliest_code"] and r["link_id"] not in FALSE_TRIGRAM | REVISED_EB
+         for r in EB15_16 if r["earliest_code"] and r["link_id"] in L  # withdrawn links leave the check
+         and r["link_id"] not in FALSE_TRIGRAM | REVISED_EB
          and L[r["link_id"]]["evidence_kind"] != "foreign_practice" and not L[r["link_id"]]["practice"]))
 test("revised passages are noted but not carried (E810 citric/tartaric acid, E957 sapanwood)",
      all(not L[i]["year_scope"].startswith("text carried over") and "revised" in L[i]["notes"] for i in REVISED_EB))

@@ -37,7 +37,7 @@ proc:bookbinding	Bookbinding, ruling and gold blocking	trade:printing_and_bookbi
 proc:boot_shoe	Boot and shoe making and repairing	trade:boot_and_shoe		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:boot_shoe		
 proc:borax_refining	Borax refining	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:bottling	Bottling beer, spirits, wines and other liquors	trade:bottling		assembly	proposed; to check	undetermined	proposed; to check			
-proc:brass_founding	Brass and copper-alloy casting and rolling	trade:copper_and_brass		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:brass_founding		
+proc:brass_founding	Brass and other copper-alloy making, casting and rolling	trade:copper_and_brass		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:brass_founding		
 proc:brass_lamp_fittings	Lamp and lighting-fitting making	trade:heating_lighting_ventilating_and_sanitary_engine		assembly	proposed; to check	undetermined	proposed; to check			
 proc:brassware_making	Brass founding and finishing (engineers', plumbers' and builders' brassware)	trade:finished_brass		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:bread_baking	Bread baking	trade:bread_and_biscuit		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
@@ -75,7 +75,7 @@ proc:chrome_tanning	Chrome tanning	trade:leather		processing	proposed; to check	
 proc:cider_making	Cider and perry making	trade:aerated_waters_cider_british_made_wines_non_alco		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:cigar_making	Cigar making	trade:tobacco		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:tobacco_manufacture		
 proc:cigarette_making	Cigarette making	trade:tobacco		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:tobacco_manufacture		
-proc:civil_engineering	Permanent way, bridge and station works	trade:building_and_contracting		assembly	proposed; to check	undetermined	proposed; to check			
+proc:civil_engineering	Civil engineering works (railways, roads, bridges, docks, sewers)	trade:building_and_contracting		assembly	proposed; to check	undetermined	proposed; to check			
 proc:clay_pipe_making	Clay tobacco pipe making	trade:china_and_earthenware		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:clay_shale_digging	Brick clay, fireclay and shale digging	trade:quarries_other_than_iron_slate_and_limestone		extraction	Cd. 6320 p. 62	undetermined	proposed; to check			
 proc:clock_making	Clock making	trade:watch_and_clock		assembly	proposed; to check	undetermined	proposed; to check			
@@ -83,7 +83,7 @@ proc:clog_making	Clog making	trade:boot_and_shoe		processing	proposed; to check	
 proc:coal_mining	Coal mining	trade:coal_and_ironstone_mines_under_the_coal_mines_re		extraction	Cd. 6320 p. 42: coal raised at mines	undetermined	proposed; to check			
 proc:cocoa_chocolate_making	Cocoa and chocolate making	trade:cocoa_confectionery_and_fruit_preserving		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:cocoa_confectionery		
 proc:coir_mat_making	Coir mat and matting making	trade:cocoanut_fibre_horsehair_feather_and_sundry_vege		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
-proc:coke_byproduct_recovery	By-product recovery at coke ovens (ammonia, tar, benzol)	trade:coke_works_at_collieries		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
+proc:coke_byproduct_recovery	By-product recovery at coke ovens (tar, ammoniacal liquor, benzol)	trade:coke_works_at_collieries		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:coke_making	Coke making (beehive and by-product ovens)	trade:coke_works_at_collieries		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:coke_making		
 proc:colliery_minerals	Fireclay, shale and stone raised at coal mines	trade:coal_and_ironstone_mines_under_the_coal_mines_re		extraction	Cd. 6320 p. 42	undetermined	proposed; to check			
 proc:compressed_gases	Compressed gas making	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
@@ -257,7 +257,7 @@ proc:patent_still_distilling	Patent-still distilling (grain and molasses spirit)
 proc:pencil_making	Pencil and crayon making	trade:pen_pencil_and_artists_materials		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:perambulator_making	Perambulator and invalid carriage making	trade:carriage_cart_and_wagon		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:perfumery	Perfumery and toilet preparations	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:perfumery		
-proc:pewter_making	Pewter and ornamental metal work	trade:galvanised_sheet_hardware_hollow_ware_tinned_and		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
+proc:pewter_making	Pewter making	trade:galvanised_sheet_hardware_hollow_ware_tinned_and		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:photographic_materials	Photographic plate, paper and film making	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:photographic_work	Photographic developing, printing and enlarging	trade:trade_photography		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:piano_making	Piano making	trade:musical_instruments		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
@@ -353,7 +353,7 @@ proc:tallow_melting	Tallow melting and fat rendering	trade:oil_and_tallow		proce
 proc:tanning	Vegetable tanning (oak, valonia, hemlock, sumach)	trade:leather		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:tanning		
 proc:tar_distilling	Coal tar distilling	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:tar_distilling		
 proc:tar_paving	Tar paving (tar macadam) making	trade:limestone_quarries_and_lime_kilns		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
-proc:tawing_light_leather	Tawing and light-leather dressing (alum, sheep and goat skins)	trade:leather		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:tawing_light_leather		
+proc:tawing_light_leather	Light leather dressing (alum-tawed, sumach-tanned and oil-dressed skins)	trade:leather		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:tawing_light_leather		
 proc:terracotta_faience	Architectural terra-cotta and faience making	trade:brick_and_fireclay		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:textile_finishing	Finishing (stiffening, calendering, raising and waterproofing cloth)	trade:bleaching_dyeing_printing_and_finishing		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:woollen_cloth_dressing		
 proc:textile_finishing_materials	Textile finishing materials (sizes, softeners)	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	undetermined	proposed; to check			
@@ -385,7 +385,7 @@ proc:wheel_axle_making	Railway wheel and axle making	trade:railway_carriage_and_
 proc:white_lead_making	White lead making	trade:lead_tin_zinc_and_other_metal		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:white_lead_making		
 proc:whiting_making	Whiting making	trade:cement		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:wig_making	Wig and hair goods making	trade:wig_making		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
-proc:wire_goods_making	Wire netting, mattress and smallware making	trade:wire		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
+proc:wire_goods_making	Wire netting and smallware making	trade:wire		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:wire_rope_making	Wire rope making	trade:wire		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:wood_distilling	Wood distilling (acetic acid, wood naphtha)	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	established	Ure 1840 s.v. ACETIC ACID: iron cylinders at an excellent establishment in Glasgow	proc:wood_distilling		
 proc:wood_turning	Wood turnery and carving	trade:timber		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			

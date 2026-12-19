@@ -138,7 +138,7 @@ mat:molasses	Molasses	substance	starch_grain
 mat:spirits	Spirits	substance	spirits_solvents	
 mat:refined_sugar	Refined sugar	substance	starch_grain	
 mat:vinegar	Vinegar	substance	foods	
-mat:cocoa_chocolate	Cocoa, chocolate and confectionery	substance	foods	
+mat:cocoa_chocolate	Cocoa and chocolate	substance	foods	
 mat:margarine	Margarine	substance	fats_oils	
 mat:cattle_foods	Cattle foods (compound cakes and meals)	substance	oilseeds	Product of the 1907 Census trade (Cd. 6320, p. 469).
 mat:tobacco_manufactured	Manufactured tobacco, cigars and cigarettes	substance	foods	
@@ -261,7 +261,7 @@ mat:wood_and_timber_hewn_teak	Wood and Timber Hewn Teak	substance	timber_wood	Na
 mat:timber_oak	Timber Oak	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
 mat:abaca	Abaca	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
 mat:masts	Masts	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
-mat:cordage_and_cables_coir	Cordage and Cables Coir	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
+mat:cordage_and_cables_coir	Coir cordage and cables	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
 mat:litharge	Litharge	substance	lead_products	Named from its commodity heading; not reviewed as a material.
 mat:cobalt_ore	Cobalt Ore	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
 mat:zaffre	Zaffre	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
@@ -347,7 +347,7 @@ mat:fullers_earth	Fuller's earth	substance	minerals_clays	No customs heading lin
 mat:sulphate_of_potash	Sulphate of potash	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:seaweed	Sea-weed (wrack, fucus) for kelp	substance	fish_marine	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:wood_ashes	Wood ashes (for pot and pearl ash)	substance	timber_wood	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
-mat:gypsum	Gypsum and plaster of Paris (calcined sulphate of lime)	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:gypsum	Gypsum (raw)	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:nitrate_of_silver	Nitrate of silver (marking ink)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:litmus	Litmus	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:tartaric_acid	Tartaric acid	substance	fruit_wine_acids	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
@@ -426,3 +426,7 @@ mat:spun_silk_yarn	Spun silk yarn	substance	animal_fibres_hair	Splits (2026-12-1
 mat:curled_hair	Curled hair	substance	animal_fibres_hair	Splits (2026-12-18): split from mat:horse_hair.
 mat:junk	Junk (old rope)	substance	fibres_rags	Splits (2026-12-18): split from mat:junk_and_oakum.
 mat:rosin_oil	Rosin oil	substance	resins_gums	Splits (2026-12-18): minted with proc:rosin_distilling.
+mat:plaster_of_paris	Plaster of Paris (burnt gypsum)	substance	minerals_clays	Overlaps (2026-12-18): split from mat:gypsum by form.
+mat:coir_yarn	Coir yarn	substance	raw_fibres	Overlaps (2026-12-18): split from mat:cordage_and_cables_coir and mat:coir_fibre by form.
+mat:bicarbonate_of_soda	Bicarbonate of soda	substance	alkali_acid	Overlaps (2026-12-18): split from mat:soda_compounds.
+mat:antimony	Antimony (regulus)	substance	metals_ores	Overlaps (2026-12-18): the metal, for Britannia and type metal.
