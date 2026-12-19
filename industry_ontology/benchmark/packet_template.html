@@ -35,6 +35,7 @@ h3{font-size:13px;color:var(--muted);font-weight:600;margin:18px 0 6px}
 .quote{font:17px/1.6 Georgia,"Times New Roman",serif;border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:0}
 .page{position:relative;font:16px/1.7 Georgia,"Times New Roman",serif;white-space:pre-wrap;max-height:62vh;overflow:auto;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;max-width:72ch}
 .page mark{background:var(--mark);color:inherit;padding:1px 0}
+.page .sent{background:color-mix(in srgb,var(--mark) 38%,transparent)}
 .none{color:var(--muted);font-style:italic}
 aside{overflow:auto;border-left:1px solid var(--rule);background:var(--panel);padding:16px}
 fieldset{border:0;padding:0;margin:0 0 14px}
@@ -146,15 +147,21 @@ function render() {
   it.materials.forEach(m => row(dl, 'Material', [el('b', {textContent:m.label}), defLine(m)]));
   if (it.printed_as && !it.materials.some(m => m.label.toLowerCase() === it.printed_as.toLowerCase())) row(dl, 'Named as', it.printed_as);
   row(dl, 'Period claimed', it.period);
-  row(dl, 'Source', it.source);
+  row(dl, 'Work', it.work || it.source);
+  if (it.work) row(dl, 'Cited as', it.source);
+  row(dl, 'Article', it.article);
+  row(dl, 'Section', it.section ? it.section + ' (nearest heading before the quote)' : '');
+  row(dl, 'Page', (it.page ? 'printed p. ' + it.page : '') + (it.scan ? (it.page ? ', ' : '') + 'scan image ' + it.scan : ''));
   row(dl, 'Printed', it.printed + (it.first_printed ? ' · first printed ' + it.first_printed + ' (this printing repeats that text)' : ''));
   c.append(dl); r.append(c);
   r.append(el('h3', {textContent:'Quote'}), el('blockquote', {className:'quote', textContent:it.quote}));
-  r.append(el('h3', {textContent:'The page around it' + (it.where ? ' (' + it.where + ')' : '') + ': the quote is highlighted'}));
-  if (it.before || it.marked || it.after) {
+  r.append(el('h3', {textContent:'The page around it' + (it.where ? ' (' + it.where + ')' : '') + ': the quote is highlighted, the rest of its sentence shaded; scroll for more'}));
+  if (it.before || it.marked || it.after || it.pre || it.post) {
     const pg = el('div', {className:'page'});
     pg.append(document.createTextNode(it.before));
+    if (it.pre) pg.append(el('span', {className:'sent', textContent:it.pre}));
     if (it.marked) pg.append(el('mark', {textContent:it.marked}));
+    if (it.post) pg.append(el('span', {className:'sent', textContent:it.post}));
     pg.append(document.createTextNode(it.after));
     r.append(pg);
     const mk = pg.querySelector('mark'); if (mk) pg.scrollTop = Math.max(0, mk.offsetTop - pg.clientHeight / 3);

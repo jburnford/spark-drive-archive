@@ -303,5 +303,24 @@ test("holdout_v1: 200 sampled, 100 hard, 30 of each double-scored",
 test("no held-out link has a review event (students score them first)",
      not (_held & {e["link_id"] for e in ALL_EV}), ", ".join(sorted(_held & {e["link_id"] for e in ALL_EV})))
 
+# --- 16. definitions for every concept (migration/definitions_v1.py) ------------------------------------------------
+import re as _re  # noqa: E402
+_defs = {r["concept_id"]: r for r in rd("curated/curated_v5_definitions.tsv")}
+_pl = {r["process_id"]: r["process_label"] for r in rd("curated/curated_v5_processes.tsv")}
+_ml = {r["material_id"]: r["material_label"] for r in rd("curated/curated_v5_materials.tsv")}
+_nl = lambda s: _re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+_miss = [c for c in list(_pl) + list(_ml) if c not in _defs or not all(_defs[c][k].strip() for k in ("definition", "scope_note", "exclusion_note"))]
+test("every process and material has a definition, scope note and exclusion note", not _miss, ", ".join(_miss[:20]))
+_own = {}
+for _c, _r in _defs.items():
+    for _x in filter(None, (s.strip() for s in _r["alt_labels"].split(";"))):
+        _own.setdefault(_nl(_x), set()).add(_c)
+_pref = {_nl(l): c for c, l in {**_pl, **_ml}.items()}
+_two = sorted(k for k, v in _own.items() if len(v) > 1 or (k in _pref and _pref[k] not in v))
+test("no alternative label names two concepts or another concept's preferred label", not _two, "; ".join(_two[:20]))
+_cand = {(r["concept_id"], _nl(r["label"])) for r in rd("curated/curated_v5_label_candidates.tsv")}
+test("unattested label candidates are not published as alternative labels",
+     not {(c, k) for k, v in _own.items() for c in v} & _cand)
+
 print(f"\n{len(fails)} failed" if fails else "\nall release tests passed")
 sys.exit(1 if fails else 0)

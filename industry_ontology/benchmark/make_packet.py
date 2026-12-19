@@ -70,19 +70,93 @@ RULES = [
 ]
 
 
-def marked_context(l):
-    """(before, quote, after, where) from the page, or empty strings and the reason."""
-    ctx, where = items.context(l)
-    ctx = ctx.replace("<<PARAGRAPH OF THE QUOTE>>\n", "").replace("\n<<END OF PARAGRAPH>>", "")
-    if not ctx:
-        return "", "", "", where
-    lt, idx = items.mapped(ctx)
+WIDE = 5000          # characters of page text either side of the quote (neighbouring pages included)
+HEAD = re.compile(r"^\s*(\d{1,4})?\s*([A-Z][A-Z0-9 ,.'&()\-]{2,60}?)\.?\s*(\d{1,4})?\s*$")
+SECTION = [re.compile(r"^#{1,6}\s*(.{2,90}?)\s*$"),                       # markdown heading
+           re.compile(r"^\*\*([^*]{2,80}?)\*\*[.:\u2014-]?\s*$"),             # bold line
+           re.compile(r"^\*{1,2}([^*]{2,60}?)\.?\*{1,2}\.?\s*[\u2014-]")]       # run-in head: *Depilation.*\u2014
+VOLUMES = {r["volume_id"]: r for r in rd("curated_v5_source_volumes.tsv")}
+
+
+def running_head(text):
+    """(article, printed page) from a page's first line, e.g. '188ACIDS.' or 'BREAD.181'."""
+    first = text.strip().split("\n", 1)[0] if text.strip() else ""
+    m = HEAD.match(first)
+    if not m or not (m.group(1) or m.group(3)):
+        return "", ""
+    return m.group(2).strip(" ."), m.group(1) or m.group(3)
+
+
+def section_before(texts):
+    """The last section heading in the texts (latest last), skipping running heads."""
+    for t in reversed(texts):
+        lines = t.split("\n")
+        for ln in reversed(lines):
+            if ln is lines[0] and HEAD.match(ln.strip() or "x"):
+                continue
+            for rx in SECTION:
+                m = rx.match(ln.strip())
+                if m:
+                    h = re.sub(r"[*#]", "", m.group(1)).strip(" .:")
+                    if h and not h.lower().startswith(("table", "fig", "literature", "references", "bibliography")):
+                        return h
+    return ""
+
+
+def split_sentence(before, after):
+    """Cut the rest of the quote's sentence off before and after it, so the page can shade it."""
+    cut = max(before.rfind(". "), before.rfind(".\n"), before.rfind("\n\n"), before.rfind("? "))
+    pre_at = cut + 2 if cut >= 0 and len(before) - cut < 600 else len(before)
+    m = re.search(r"[.?!](?=\s|$)", after)
+    post_at = m.end() if m and m.start() < 600 else 0
+    return before[:pre_at], before[pre_at:], after[:post_at], after[post_at:]
+
+
+def wide_context(l):
+    """Page text around the quote, its neighbouring pages, and where it sits (work, article, section, page)."""
+    info = {"work": "", "article": "", "section": "", "page": "", "scan": "", "where": ""}
     lq = items.loose(l["quote"])
-    k = lt.find(lq)
-    if k < 0:
-        return ctx, "", "", where
-    a, b = idx[k], idx[k + len(lq) - 1] + 1
-    return ctx[:a], ctx[a:b], ctx[b:], where
+    c = l["source_citation"]
+    m = re.search(r"\[EB\.\d+\s+(\d{6,})\]", c)
+    if m:
+        for a in items.eb_articles(m.group(1)):
+            lt, idx = items.mapped(a["body_text"])
+            k = lt.find(lq) if len(lq) >= 20 else -1
+            if k < 0:
+                k = lt.find(lq[:60]) if len(lq) >= 60 else -1
+            if k >= 0:
+                t = a["body_text"]; qa, qb = idx[k], idx[min(k + len(lq), len(idx)) - 1] + 1
+                lo, hi = max(0, qa - WIDE), qb + WIDE
+                info.update(article=a["headword"], page=str(a.get("printed_page_start") or ""),
+                            scan=str(a.get("image_page_start") or ""), where="Britannica article " + a["headword"])
+                return ("\u2026" if lo else "") + t[lo:qa], t[qa:qb], t[qb:hi] + ("\u2026" if hi < len(t) else ""), info
+        info["where"] = "Britannica article not found"
+        return "", "", "", info
+    m = re.search(r"\[([^\]\s;]+)", c)
+    vol = m.group(1) if m else items.volume_index().get(lq[:80])
+    if vol in VOLUMES:
+        info["work"] = VOLUMES[vol]["citation"]
+    pages = items.volume_pages(vol) if vol else None
+    if not pages:
+        info["where"] = "no OCR for this source"
+        return "", "", "", info
+    for i, (scan, text) in enumerate(pages):
+        lt, idx = items.mapped(text)
+        k = lt.find(lq) if len(lq) >= 20 else -1
+        if k < 0:
+            continue
+        qa, qb = idx[k], idx[k + len(lq) - 1] + 1
+        prev = pages[i - 1] if i else None; nxt = pages[i + 1] if i + 1 < len(pages) else None
+        bar = lambda sc: f"\n\n\u2500\u2500\u2500\u2500  scan page {sc}  \u2500\u2500\u2500\u2500\n\n"
+        before = (prev[1].strip() + bar(scan) if prev else "") + text[:qa]
+        after = text[qb:] + (bar(nxt[0]) + nxt[1].strip() if nxt else "")
+        art, pg = running_head(text)
+        info.update(article=art, page=pg, scan=str(scan), where=f"scan page {scan}, with the pages either side",
+                    section=section_before([p[1] for p in pages[max(0, i - 1):i]] + [text[:qa]]))
+        return ("\u2026" if len(before) > WIDE else "") + before[-WIDE:], text[qa:qb], \
+            after[:WIDE] + ("\u2026" if len(after) > WIDE else ""), info
+    info["where"] = "quote not found in the OCR"
+    return "", "", "", info
 
 
 def build_items(ids):
@@ -117,7 +191,9 @@ def build_items(ids):
         d["first_printed"] = (f"{dt['first_from']} ({dt['first_work']})" if dt["first_work"] and dt["first_from"]
                               and dt["printed_from"] and dt["first_from"] < dt["printed_from"] else "")
         d["quote"] = l["quote"]
-        d["before"], d["marked"], d["after"], d["where"] = marked_context(l)
+        before, d["marked"], after, info = wide_context(l)
+        d["before"], d["pre"], d["post"], d["after"] = split_sentence(before, after) if d["marked"] else (before, "", "", after)
+        d.update(info)
         out.append((lid, d))
     return out
 
