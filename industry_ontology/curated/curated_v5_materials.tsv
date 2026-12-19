@@ -1,6 +1,6 @@
 material_id	material_label	kind	family	note
 mat:tallow	Tallow	substance	fats_oils	
-mat:stearine	Stearine	substance	fats_oils	
+mat:stearine	Stearine (pressed fat)	substance	fats_oils	
 mat:palm_oil	Palm oil	substance	fats_oils	
 mat:coconut_oil	Coconut oil	substance	fats_oils	
 mat:cottonseed_oil	Cottonseed oil	substance	fats_oils	Crude and refined are one material here; oil refining (E156) is the process between them.
@@ -18,7 +18,7 @@ mat:coke	Coke	substance	coal_carbonisation
 mat:coal_tar	Coal tar	substance	coal_carbonisation	
 mat:coal_tar_pitch	Coal-tar pitch	substance	coal_carbonisation	
 mat:wood_pitch	Wood pitch	substance	timber_wood	
-mat:naphtha	Naphtha (coal-tar; also wood naphtha)	substance	coal_carbonisation	The heading does not say coal or wood naphtha.
+mat:naphtha	Naphtha (kind not stated)	substance	coal_carbonisation	The heading does not say coal or wood naphtha.
 mat:coal_tar_dyes	Coal-tar dyes	substance	dyestuffs_pigments	
 mat:alizarine	Alizarine (artificial)	substance	dyestuffs_pigments	
 mat:soda_ash	Soda ash	substance	alkali_acid	
@@ -34,7 +34,7 @@ mat:lime	Lime	substance	minerals_clays
 mat:limestone	Limestone	substance	minerals_clays	Home material; the heading only includes it.
 mat:chalk	Chalk	substance	minerals_clays	
 mat:china_clay	China clay	substance	minerals_clays	
-mat:clay	Clay	substance	minerals_clays	
+mat:clay	Clay (brick clay or kind not stated)	substance	minerals_clays	
 mat:copper_ore	Copper ore	substance	metals_ores	
 mat:copper_regulus	Copper regulus (matte) and precipitate	substance	metals_ores	
 mat:copper	Copper (unwrought)	substance	metals_ores	
@@ -45,7 +45,7 @@ mat:pig_iron	Pig iron	substance	metals_ores	Haematite and phosphoric pig are not
 mat:spiegeleisen	Spiegeleisen and ferro-manganese	substance	metals_ores	
 mat:iron_ore	Iron ore	substance	metals_ores	Cleveland ironstone, Cumberland and Spanish haematite and Irish ore are one material; the place is on the edge.
 mat:scrap_iron	Scrap iron and steel	substance	metals_ores	
-mat:steel_ingots_bars	Steel ingots, blooms, billets and bars	substance	metals_ores	
+mat:steel_ingots_bars	Steel blooms, billets and bars	substance	metals_ores	
 mat:tin	Tin (block tin)	substance	metals_ores	
 mat:lead_ore	Lead ore	substance	metals_ores	
 mat:pig_lead	Pig lead	substance	metals_ores	
@@ -67,7 +67,7 @@ mat:whale_oil	Whale oil (train oil)	substance	fats_oils
 mat:spermaceti	Spermaceti and sperm oil	substance	fats_oils	
 mat:starch	Starch	substance	starch_grain	
 mat:dextrine	Dextrine (British gum)	substance	starch_grain	
-mat:glucose	Glucose and invert sugar	substance	starch_grain	
+mat:glucose	Glucose	substance	starch_grain	
 mat:raw_sugar	Raw sugar	substance	starch_grain	
 mat:turpentine_oil	Oil of turpentine	substance	resins_gums	
 mat:shellac	Shellac	substance	resins_gums	
@@ -150,7 +150,7 @@ mat:noils	Noils	substance	animal_fibres_hair	Product line of the 1907 Census (Cd
 mat:worsted_yarn	Worsted yarn	substance	animal_fibres_hair	
 mat:woollen_cloth	Woollen cloth (including shoddy cloths)	substance	animal_fibres_hair	
 mat:shoddy_mungo	Shoddy and mungo (pulled wool from rags)	substance	animal_fibres_hair	
-mat:thrown_silk	Thrown silk and spun silk yarn	substance	animal_fibres_hair	Product of the 1907 Census trade (Cd. 6320, p. 310).
+mat:thrown_silk	Thrown silk	substance	animal_fibres_hair	Product of the 1907 Census trade (Cd. 6320, p. 310).
 mat:linen_yarn	Linen yarn	substance	raw_fibres	
 mat:linen_piece_goods	Linen piece goods	substance	raw_fibres	
 mat:jute_yarn	Jute yarn	substance	raw_fibres	
@@ -414,3 +414,15 @@ mat:sandalwood_oil	Sandalwood oil (santal oil)	substance	essential_oils	Minted 2
 mat:nutmeg_and_mace_oils	Essential oils of nutmeg and mace	substance	essential_oils	Minted 2026-12-16: the distilled oils the perfumer used, kept apart from the spices.
 mat:weld_extract	Weld extract (yellow colour)	substance	dyestuffs_pigments	Minted 2026-12-16: the vegetable extract a colour user bought, kept apart from the plant.
 mat:sugar	Sugar (form not stated)	substance	starch_grain	Minted 2026-12-17 for passages that name sugar without saying raw or refined (round-three review: keep the broader form the source prints).
+mat:stearic_acid	Candle stearine (stearic and palmitic acids)	substance	fats_oils	Splits (2026-12-18): split from mat:stearine.
+mat:invert_sugar	Invert sugar	substance	starch_grain	Splits (2026-12-18): split from mat:glucose.
+mat:coal_tar_naphtha	Coal-tar naphtha	substance	coal_carbonisation	Splits (2026-12-18): split from mat:naphtha.
+mat:shale_naphtha	Shale naphtha	substance	mineral_oils	Splits (2026-12-18): split from mat:naphtha.
+mat:wood_naphtha	Wood naphtha (wood spirit)	substance	spirits_solvents	Splits (2026-12-18): split from mat:naphtha.
+mat:fireclay	Fireclay	substance	minerals_clays	Splits (2026-12-18): split from mat:clay.
+mat:ball_clay	Ball clay (pipe clay)	substance	minerals_clays	Splits (2026-12-18): split from mat:clay.
+mat:methylated_spirit	Methylated spirit	substance	spirits_solvents	Splits (2026-12-18): split from mat:spirits.
+mat:spun_silk_yarn	Spun silk yarn	substance	animal_fibres_hair	Splits (2026-12-18): split from mat:thrown_silk.
+mat:curled_hair	Curled hair	substance	animal_fibres_hair	Splits (2026-12-18): split from mat:horse_hair.
+mat:junk	Junk (old rope)	substance	fibres_rags	Splits (2026-12-18): split from mat:junk_and_oakum.
+mat:rosin_oil	Rosin oil	substance	resins_gums	Splits (2026-12-18): minted with proc:rosin_distilling.
