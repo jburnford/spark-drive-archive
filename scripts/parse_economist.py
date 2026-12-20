@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Parse The Economist (ocr_13, Chandra 2 OCR) into the weekly produce-market paragraphs.
+
+The Economist's "Foreign and Colonial Produce Markets" (Mincing Lane, Friday evening) reports each
+week's London sales commodity by commodity: each paragraph opens with the commodity in bold
+(**SUGAR.**—, **COFFEE.**—) and names the growths sold (Ceylon, Java, Mysore, Para...). This script
+reads every issue in an ocr_13 tree and writes one row per paragraph, with its issue date, scan page,
+printed page and the commodity its lead links to (curated_economist_produce_leads.tsv).
+
+It also writes an index of the issue kinds (weekly, monthly trade supplement, other supplement,
+volume index) and, with --leads-report, the bold leads that follow a produce heading but are not in
+the curated table.
+
+Usage:
+  python3 scripts/parse_economist.py --ocr-root /path/to/ocr_13 [--out build/economist] [--leads-report]
+
+Output (build/economist/, not committed: it is derived from ocr_13 and rebuilt as ocr_13 grows):
+  economist_issues.tsv              one row per issue: kind, date, pages, produce paragraphs found
+  economist_produce_paragraphs.tsv.gz  one row per paragraph
+"""
+import argparse
+import collections
+import csv
+import gzip
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+LEADS_TSV = os.path.join(REPO, 'layer2_llm', 'economist', 'curated_economist_produce_leads.tsv')
+
+PAGE = re.compile(r'^(\d+)-{20,}\s*$')
+# The produce report's own heading, and the postscript that sometimes repeats a few markets on Friday.
+PRODUCE = re.compile(r'(FOREIGN AND COLONIAL|COLONIAL AND FOREIGN) PRODUCE MARKET', re.I)
+POSTSCRIPT = re.compile(r'^(#{1,4}\s*)?\**POSTSCRIPT', re.I)
+CONT_FROM = re.compile(r'^\(?Continued from page (\d+)', re.I)
+CONT_ON = re.compile(r'\(?Continued on page (\d+)', re.I)
+LEAD = re.compile(r'^\*\*([^*]{2,60}?)\*\*\s*[.,:;]*\s*[—–-]*\s*(.*)$')
+# Some issues print the lead unbolded: "SUGAR.—After opening the week..."
+LEAD_PLAIN = re.compile(r'^([A-Z][A-Z &\'’-]{1,40}?)\.?\s*[—–]+\s*(.*)$')
+# A heading that is not a produce lead: markdown heading, or a line in capitals.
+HEADING = re.compile(r'^(#{1,4}\s+\S.*|[A-Z][A-Z ,.&\'’—–-]{8,}\.?)\s*$')
+RUNNING_HEAD = re.compile(r'(THE ECONOMIST|^\[?\s*[A-Z][a-z]+\.? \d{1,2}, \d{4}\.?\]?$|^\d{1,4}$)')
+PRINTED_PAGE = [
+    re.compile(r'^(\d{1,4})\s*\[?\s*THE ECONOMIST'),
+    re.compile(r'THE ECONOMIST\.?\s*(\d{1,4})\s*$'),
+    re.compile(r'^#*\s*(\d{1,4})\s*$'),
+]
+
+
+def norm_lead(s):
+    s = s.upper().replace('’', "'")
+    s = re.sub(r'[^A-Z &\'-]', '', s)
+    return re.sub(r'\s+', ' ', s).strip(' -')
+
+
+def load_leads(path):
+    rows = {}
+    with open(path, encoding='utf-8') as fh:
+        lines = [l for l in fh if not l.startswith('#')]
+    for r in csv.DictReader(lines, delimiter='\t'):
+        rows[r['lead']] = r
+    return rows
+
+
+def issue_kind(volume_id, first_text):
+    if volume_id.endswith('_index'):
+        return 'volume_index'
+    if volume_id.endswith('_supplement'):
+        if re.search(r'MONTHLY TRADE SUPPLEMENT', first_text, re.I):
+            return 'monthly_trade_supplement'
+        if re.search(r'COMMERCIAL HISTORY', first_text, re.I):
+            return 'commercial_history'
+        return 'other_supplement'
+    return 'weekly'
+
+
+def split_pages(lines):
+    """Yield (scan_page, [lines]) in order; page 0 is the text before the first marker."""
+    page, buf = 0, []
+    for ln in lines:
+        m = PAGE.match(ln.strip())
+        if m:
+            yield page, buf
+            page, buf = int(m.group(1)), []
+        else:
+            buf.append(ln.rstrip('\n'))
+    yield page, buf
+
+
+def printed_page(page_lines):
+    head = [l.strip() for l in page_lines if l.strip()][:6]
+    for l in head:
+        for rx in PRINTED_PAGE:
+            m = rx.search(l)
+            if m:
+                return m.group(1)
+    return ''
+
+
+# Headings that end the report: the stock lists, the meat and cattle markets, the Friday close.
+HARD_STOP = re.compile(r'^(#{1,4}\s*)?\**\s*(CORPORATION STOCKS|CORPORATION BONDS|LONDON (MEAT|POTATO|CATTLE) MARKET|'
+                       r'LONDON,? FRIDAY|RAILWAYS|BRITISH FUNDS|LONDON STOCK MARKETS|COMMERCIAL TIMES|PRICES CURRENT|'
+                       r'THE (CORN|COTTON|WOOL) TRADE|BANKS? AND DISCOUNT|INSURANCE COMPANIES|PROVISIONS)\b', re.I)
+# Chandra's prose description of a table it could not lay out: never part of a paragraph.
+TABLE_PROSE = re.compile(r'^Table (with|showing|listing)\b')
+INLINE_LEAD = re.compile(r'(?<=[.;:)\d] )(?:\*\*)?([A-Z][A-Z\'’ -]{2,30}?)\.?(?:\*\*)?\s*[—–]+\s*'
+                         r'|(?<=[.;] )(?:\*\*)?([A-Z]{3,}(?:[- ][A-Z]{3,})?)(?:\*\*)?\s+(?=[a-z])')
+PAUSE_PAGES = 1   # an advertisement may interrupt the report; give up after this many scan pages without a lead
+
+
+def match_lead(raw, leads):
+    """The curated lead for a printed lead, trying shorter word-prefixes ("BRITISH REFINED STEADY")."""
+    words = norm_lead(raw).split()
+    for k in range(len(words), 0, -1):
+        info = leads.get(' '.join(words[:k]))
+        if info:
+            return ' '.join(words[:k]), info
+    return norm_lead(raw), None
+
+
+def split_inline(p, leads):
+    """OCR sometimes runs two paragraphs together ("100 cases bought in. TEA.—Indian ..."): split them."""
+    out, text, last = [], p['text'], 0
+    pieces = []
+    for m in INLINE_LEAD.finditer(text):
+        printed = m.group(1) or m.group(2)
+        lead, info = match_lead(printed, leads)
+        if not info or info['kind'] in ('skip', 'caption') or lead != norm_lead(printed):
+            continue
+        pieces.append((m.start(), m.end(), lead, info))
+    if not pieces:
+        return [p]
+    head = dict(p, text=text[:pieces[0][0]].strip())
+    out.append(head)
+    for j, (a, b, lead, info) in enumerate(pieces):
+        stop = pieces[j + 1][0] if j + 1 < len(pieces) else len(text)
+        out.append(dict(p, lead=lead, kind=info['kind'], parent=info['parent'], concept_id=info['concept_id'],
+                        pref_label=info['pref_label'], text=text[b:stop].strip(), split_inline=1, n_tables=0))
+    return out
+
+
+def parse_issue(path, leads, unlisted):
+    """Return the paragraphs of the produce report(s) in one issue."""
+    with gzip.open(path, 'rt', encoding='utf-8') as fh:
+        lines = fh.readlines()
+    paras = []
+    section = None          # 'produce' | 'postscript' | None
+    paused = None           # scan page where an interruption (advertisement, other heading) began
+    cur = None              # current paragraph
+    pending_cont = None     # (section, lead fields) waiting for "(Continued from page N)"
+    seen_lead = False
+    LEAD_FIELDS = ('section', 'lead', 'kind', 'parent', 'concept_id', 'pref_label')
+
+    def close():
+        nonlocal cur
+        if cur:
+            cur['text'] = re.sub(r'\s+', ' ', ' '.join(cur['text'])).strip()
+            paras.extend(split_inline(cur, leads))
+        cur = None
+
+    def pause(scan_page):
+        nonlocal paused
+        close()
+        if paused is None:
+            paused = scan_page
+
+    for scan_page, plines in split_pages(lines):
+        ppage = printed_page(plines)
+        if section and paused is not None and scan_page > paused + PAUSE_PAGES:
+            section, paused = None, None
+        first_content = True
+        for i, raw in enumerate(plines):
+            s = raw.strip()
+            if not s:
+                continue
+            if PRODUCE.search(s[:60]):
+                close(); section, paused, seen_lead = 'produce', None, False; continue
+            if POSTSCRIPT.match(s):
+                close(); section, paused, seen_lead = 'postscript', None, False; continue
+            m = CONT_FROM.match(s)
+            if m and pending_cont:
+                section, fields = pending_cont
+                pending_cont, paused = None, None
+                cur = dict(fields, scan_page=scan_page, printed_page=ppage, text=[], continued=1,
+                           n_tables=0, split_inline=0, run_on=0)
+                rest = s[m.end():].lstrip(' .)')
+                if rest:
+                    cur['text'].append(rest)
+                continue
+            if section is None:
+                continue
+            if i < 8 and RUNNING_HEAD.search(s) and len(s) < 60:
+                continue                     # running head at the top of a page
+            if HARD_STOP.match(s):
+                close(); section, paused = None, None; continue
+            m = LEAD.match(s) or LEAD_PLAIN.match(s)
+            if m:
+                lead, info = match_lead(m.group(1), leads)
+                if info and info['kind'] == 'skip':
+                    continue
+                if info and info['kind'] == 'caption':
+                    continue                 # a table caption inside a paragraph
+                if info:
+                    close(); seen_lead = True; paused = None
+                    cur = dict(section=section, lead=lead, kind=info['kind'], parent=info['parent'],
+                               concept_id=info['concept_id'], pref_label=info['pref_label'],
+                               scan_page=scan_page, printed_page=ppage, text=[m.group(2)],
+                               continued=0, n_tables=0, split_inline=0, run_on=0)
+                    first_content = False
+                    continue
+                if s.startswith('**'):       # an unlisted bold lead: an advertisement or notice
+                    unlisted[lead] += 1
+                    pause(scan_page); first_content = False; continue
+            if TABLE_PROSE.match(s) or (HEADING.match(s) and not s.startswith('<')):
+                if cur is None and not seen_lead:
+                    continue                 # "TRANSACTIONS OF THE WEEK", "MINCING LANE, FRIDAY EVENING"
+                pause(scan_page); first_content = False; continue
+            if paused is not None or cur is None:
+                first_content = False
+                continue
+            if s.startswith('<'):
+                if s.startswith('<table'):
+                    cur['n_tables'] += 1
+                first_content = False
+                continue
+            if first_content and scan_page != cur['scan_page']:
+                # first text on a new page: a run-on only if the paragraph stopped mid-sentence
+                prev = (cur['text'][-1] if cur['text'] else '').rstrip()
+                if prev.endswith(('.', ':', '!', '?', ')')) and s[:1].isupper():
+                    pause(scan_page); first_content = False; continue
+                cur['run_on'] = 1
+                cur['text'].append(s)
+                pause(scan_page); first_content = False
+                continue                     # the next lines may belong to another report: wait for a lead
+            first_content = False
+            if CONT_ON.search(s):
+                cur['text'].append(s)
+                pending_cont = (section, {k: cur[k] for k in LEAD_FIELDS})
+                close(); section = None
+                continue
+            cur['text'].append(s)
+    close()
+    # Microfilm sometimes repeats a page (the same printed page filmed twice): keep the first reading.
+    kept, seen = [], set()
+    for p in paras:
+        key = (p['section'], p['lead'], re.sub(r'[^a-z]', '', p['text'].lower())[:150])
+        if key in seen and len(key[2]) > 20:
+            continue
+        seen.add(key)
+        kept.append(p)
+    return kept
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--ocr-root', required=True, help='an ocr_13 tree (manifest/ and text/)')
+    ap.add_argument('--out', default=os.path.join(REPO, 'build', 'economist'))
+    ap.add_argument('--leads-report', action='store_true')
+    a = ap.parse_args()
+
+    leads = load_leads(LEADS_TSV)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.ocr_root, 'manifest', 'volumes.tsv'), encoding='utf-8') as fh:
+        vols = list(csv.DictReader(fh, delimiter='\t'))
+
+    unlisted = collections.Counter()
+    issues_out, para_rows = [], []
+    for v in vols:
+        path = os.path.join(a.ocr_root, v['text_path'])
+        with gzip.open(path, 'rt', encoding='utf-8') as fh:
+            first = fh.read(400)
+        kind = issue_kind(v['volume_id'], first)
+        paras = parse_issue(path, leads, unlisted) if kind == 'weekly' else []
+        issues_out.append(dict(volume_id=v['volume_id'], kind=kind, date=v['date'], year=v['year'],
+                               volume=v['volume'], pages=v['pages'], produce_paragraphs=len(paras),
+                               produce_commodities=len({p['lead'] for p in paras if p['section'] == 'produce'})))
+        for n, p in enumerate(paras, 1):
+            para_rows.append(dict(volume_id=v['volume_id'], date=v['date'], year=v['year'], para_no=n,
+                                  section=p['section'], scan_page=p['scan_page'], printed_page=p['printed_page'],
+                                  lead=p['lead'], kind=p['kind'], parent=p['parent'], concept_id=p['concept_id'],
+                                  pref_label=p['pref_label'], continued=p['continued'], run_on=p['run_on'],
+                                  split_inline=p.get('split_inline', 0), n_tables=p['n_tables'],
+                                  chars=len(p['text']), check_long=int(len(p['text']) > 2500), text=p['text']))
+
+    with open(os.path.join(a.out, 'economist_issues.tsv'), 'w', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(issues_out[0]), delimiter='\t', lineterminator='\n')
+        w.writeheader(); w.writerows(issues_out)
+    with gzip.open(os.path.join(a.out, 'economist_produce_paragraphs.tsv.gz'), 'wt', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(para_rows[0]), delimiter='\t', lineterminator='\n')
+        w.writeheader(); w.writerows(para_rows)
+
+    kinds = collections.Counter(i['kind'] for i in issues_out)
+    weekly = [i for i in issues_out if i['kind'] == 'weekly']
+    found = sum(1 for i in weekly if i['produce_paragraphs'])
+    print(f'issues: {dict(kinds)}')
+    print(f'weekly issues with a produce report: {found}/{len(weekly)}; paragraphs: {len(para_rows)}')
+    missing = [i['volume_id'] for i in weekly if not i['produce_paragraphs']]
+    if missing:
+        print('weekly issues without one:', ' '.join(missing))
+    if a.leads_report:
+        print('unlisted bold leads that ended a produce report (count):')
+        for k, n in unlisted.most_common(40):
+            print(f'  {n:4d}  {k}')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

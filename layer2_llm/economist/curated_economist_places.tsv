@@ -1,0 +1,336 @@
+# Names printed in The Economist's produce-market paragraphs, as places of the years printed (1870, 1908-1915).
+# role: growth (where the goods were grown, mined or made) | shipment (port of shipment that names the goods; stands for its hinterland) | market (where they were sold, priced, delivered or processed) | not_place | hold (needs a decision).
+# relation: exact | wider (the item contains what is meant) | named_for (a trade grade named after the place) | same_area (no period item found; the item covers the same ground).
+# port_id: the port gazetteer id (ports/port_gazetteer.tsv) for shipment and market names, matched by QID and resolved through same_place_as to the kept port; blank when the gazetteer has no such port.
+# reused_from: where the project already uses the QID (cust4_origins, layer1, archive, port_gazetteer, text_pilot), else wikidata_snapshot_20261109 (checked by label, description and type on spark).
+name_as_printed	role	qid	wd_label	port_id	relation	reused_from	rationale
+Ceylon	growth	Q918153	British Ceylon		exact	cust4_origins	tea, cocoa, copra, cinnamon of Ceylon; CUST 4 link
+Indian	growth	Q129286	British Raj		exact	archive	"""Indian"" tea, the auctions of Indian growths; archive and Layer 1 use the British Raj item for India"
+India	growth	Q129286	British Raj		exact	archive	as Indian
+British India	growth	Q129286	British Raj		exact	layer1	Layer 1 link
+East India	growth	Q129286	British Raj		exact	archive	"""East India"" coffee (Mysore, Coorg) and skins are Indian growths; not the archipelago"
+East Indian	growth	Q129286	British Raj		exact	archive	as East India
+East Indies	growth	Q213137	East Indies		exact	cust4_origins	"""from the East Indies"" in linseed and rapeseed reports; CUST 4 link, kept wide as printed"
+Bengal	growth	Q817165	Bengal Presidency		exact	cust4_origins	Bengal indigo; CUST 4 link
+Eastern Bengal	growth	Q4126447	Eastern Bengal and Assam		exact	wikidata_snapshot_20261109	province of British India 1905-1912, the years of these reports
+Assam	growth	Q17513379	Assam Province		exact	archive	Assam tea; archive link
+Assams	growth	Q17513379	Assam Province		exact	archive	plural trade name for Assam tea
+Darjeeling	growth	Q1134759	Darjeeling district		exact	wikidata_snapshot_20261109	Darjeeling tea is grown across the district; archive used the town (Q169997)
+Darjeelings	growth	Q1134759	Darjeeling district		exact	wikidata_snapshot_20261109	plural trade name for Darjeeling tea
+Dooars	growth	Q2975243	Dooars		exact	wikidata_snapshot_20261109	tea-growing plain of north Bengal
+Madras	growth	Q1772596	Madras Presidency		exact	cust4_origins	Madras tanned skins, Madras goods; CUST 4 link
+Mysore	growth	Q266923	Kingdom of Mysore		exact	archive	Mysore coffee; princely state; archive link
+East India Mysore	growth	Q266923	Kingdom of Mysore		exact	archive	"printed ""East India Mysore"" coffee"
+Coorg	growth	Q24905912	Coorg Province		exact	archive	Coorg coffee; province of British India; archive link
+East India Coorg	growth	Q24905912	Coorg Province		exact	archive	"printed ""East India Coorg"" coffee"
+Neilgherry	growth	Q15188	Nilgiris district		same_area	wikidata_snapshot_20261109	Neilgherry (Nilgiri) coffee; the district dates from 1868 and the item covers it; no separate period item found
+Neigherry	growth	Q15188	Nilgiris district		same_area	wikidata_snapshot_20261109	print or OCR variant of Neilgherry
+East India Neilgherry	growth	Q15188	Nilgiris district		same_area	wikidata_snapshot_20261109	"printed ""East India Neilgherry"" coffee"
+Salem	growth	Q15192	Salem district		exact	archive	Salem coffee (Shevaroy Hills, Salem district); archive link
+Shevaroy	growth	Q3523808	Servarayan Hills		exact	wikidata_snapshot_20261109	Shevaroy coffee, grown on the Shevaroy (Servarayan) Hills
+Nelliampathy	growth	Q3595517	Nelliampathi		exact	wikidata_snapshot_20261109	Nelliampathy coffee, from the Nelliampathy hills (Cochin state)
+Travancore	growth	Q150058	Kingdom of Thiruvithamkoor		exact	archive	Travancore coffee and tea; princely state; archive link
+Malabar	growth	Q1534252	Malabar		exact	archive	Malabar copra, pepper; the coast region; archive link
+Kurpah	growth	Q15342	YSR  Kadapa district		same_area	wikidata_snapshot_20261109	Kurpah (Cuddapah) indigo; the district item continues Cuddapah district of Madras Presidency
+Ferozepore	growth	Q172385	Firozpur district		named_for	archive	Ferozepore rapeseed and linseed, a trade grade from the Punjab district; archive link
+Cawnpore	growth	Q66568	Kanpur		named_for	archive	Cawnpore rapeseed, a trade grade from the United Provinces; no district item found, archive uses the city
+Brown Cawnpore	growth	Q66568	Kanpur		named_for	archive	brown Cawnpore rapeseed
+Dacca	growth	Q1850485	Dhaka District		same_area	wikidata_snapshot_20261109	Dacca jute, from Dacca district; the item continues the British district; archive used the city (Q1354)
+Daccas	growth	Q1850485	Dhaka District		same_area	wikidata_snapshot_20261109	plural trade name for Dacca jute
+Burma	growth	Q2376315	British rule in Myanmar		exact	archive	British Burma; Layer 1, archive and CUST 4 use this item
+Calcutta	shipment	Q2088496	Kolkata district	oep:port_calcutta	exact	port_gazetteer	Calcutta linseed, jute: shipped from Calcutta; port and archive link
+Brown Calcutta	shipment	Q2088496	Kolkata district	oep:port_calcutta	exact	port_gazetteer	brown Calcutta rapeseed
+Bombay	shipment	Q1156	Mumbai	oep:port_bombay	exact	port_gazetteer	Bombay linseed, cotton cakes: shipped from Bombay; port link (CUST 4 links the presidency, Q891827)
+Karachi	shipment	Q8660	Karachi	oep:port_karachi	exact	port_gazetteer	Karachi isinglass, seeds
+Kurrachee	shipment	Q8660	Karachi	oep:port_karachi	exact	port_gazetteer	period spelling of Karachi
+Kurachee	shipment	Q8660	Karachi	oep:port_karachi	exact	port_gazetteer	period spelling of Karachi
+Cochin	shipment	Q1800	Kochi	oep:port_cochin	exact	port_gazetteer	Cochin ginger, coconut oil, coir: shipped from Cochin
+Cocchin	shipment	Q1800	Kochi	oep:port_cochin	exact	port_gazetteer	OCR or print variant of Cochin
+Tellicherry	shipment	Q367354	Thalassery	oep:port_tillicherry	exact	port_gazetteer	Tellicherry pepper
+Telli	shipment	Q367354	Thalassery	oep:port_tillicherry	exact	port_gazetteer	abbreviation of Tellicherry in pepper reports
+Alleppy	shipment	Q585026	Alappuzha	oep:port_alleppi_or_alleppey	exact	wikidata_snapshot_20261109	Alleppey pepper
+Aleppy	shipment	Q585026	Alappuzha	oep:port_alleppi_or_alleppey	exact	wikidata_snapshot_20261109	variant of Alleppy
+Calicut	shipment	Q28729	Kozhikode	oep:port_calicut	exact	port_gazetteer	Calicut ginger, drugs
+Mangalore	shipment	Q127041	Mangaluru	oep:port_mangalore	exact	port_gazetteer	Mangalore goods
+Anjengo	shipment	Q4752775	Anchuthengu	oep:port_anjengo	exact	port_gazetteer	Anjengo coir
+Colombo	shipment	Q35381	Colombo	oep:port_colombo	exact	port_gazetteer	Colombo goods
+Chittagong	shipment	Q376749	Chittagong	oep:port_chittagong	exact	port_gazetteer	Chittagong jute
+Naraingunge	shipment	Q1990163	Narayanganj		exact	wikidata_snapshot_20261109	Naraingunge jute, the jute port on the river near Dacca
+Bimli	shipment	Q2483868	Bheemunipatnam	oep:port_bimlipatam	exact	wikidata_snapshot_20261109	Bimli jute (Bimlipatam), shipped from Bimlipatam
+Rangoon	shipment	Q37995	Yangon	oep:port_rangoon	exact	port_gazetteer	Rangoon rice
+Bassein	shipment	Q870103	Pathein	oep:port_bassein	exact	port_gazetteer	Bassein rice
+Moulmein	shipment	Q685941	Mawlamyine	oep:port_moulmein	exact	archive	Moulmein rice
+Mergui	shipment	Q1018163	Myeik		exact	archive	Mergui goods
+Guzerat	hold						Guzerat rapeseed and linseed; archive links the modern state of Gujarat (Q1061, formed 1960); no period item for the region found: needs a decision
+Wynaad	hold						Wynaad coffee; Wayanad district (Q1364427) dates from 1980; snapshot item Q26777773 has no description: needs a decision
+Java	growth	Q3757	Java		exact	cust4_origins	Java tea, sugar, cocoa; CUST 4 link
+White Java	growth	Q3757	Java		exact	cust4_origins	white Java sugar
+Javas	growth	Q3757	Java		exact	cust4_origins	plural trade name for Java sugar
+Sumatra	growth	Q3492	Sumatra		exact	cust4_origins	Sumatra goods; CUST 4 link
+Lampong	growth	Q2110	Lampung		same_area	wikidata_snapshot_20261109	Lampong black pepper; the item is the modern province on the area of the Dutch Lampong Districts; no period item found
+Lampung	growth	Q2110	Lampung		same_area	wikidata_snapshot_20261109	variant of Lampong
+Banca	growth	Q188428	Bangka Island		exact	wikidata_snapshot_20261109	Banca tin, mined on the island
+Muntok	shipment	Q1948643	Mentok	oep:port_muntok	exact	port_gazetteer	Muntok white pepper, shipped from Muntok on Bangka
+Padang	shipment	Q7253	Padang	oep:port_padang	exact	port_gazetteer	Padang copra, cassia
+Sambas	growth	Q14164	Sambas		same_area	wikidata_snapshot_20261109	Sambas gums, from the Sambas district of west Borneo
+Pontianac	shipment	Q14168	Pontianak	oep:port_pontianak	exact	wikidata_snapshot_20261109	Pontianak gums
+Sarawak	growth	Q1658411	Raj of Sarawak		exact	archive	Sarawak sago flour; archive link
+Borneo	growth	Q36117	Borneo		exact	cust4_origins	CUST 4 link
+Macassar	shipment	Q14634	Makassar	oep:port_makassar	exact	port_gazetteer	Macassar copra, gums
+Maccassar	shipment	Q14634	Makassar	oep:port_makassar	exact	port_gazetteer	variant of Macassar
+Amboyna	growth	Q219608	Ambon Island		exact	wikidata_snapshot_20261109	Amboyna cloves, grown on Ambon
+Ceram	growth	Q185532	Seram		exact	wikidata_snapshot_20261109	Ceram rubber
+Aroe	growth	Q47455969	Aru Islands		exact	wikidata_snapshot_20261109	Aroe (Aru) Islands rubber
+Singapore	shipment	Q334	Singapore	oep:port_singapore	exact	cust4_origins	Singapore pepper, tapioca, gambier: shipped from Singapore; CUST 4 and port link
+Black Singapore	shipment	Q334	Singapore	oep:port_singapore	exact	cust4_origins	black Singapore pepper
+White Singapore	shipment	Q334	Singapore	oep:port_singapore	exact	cust4_origins	white Singapore pepper
+Penang	shipment	Q188096	Penang	oep:port_penang	exact	port_gazetteer	Penang pepper, tapioca, cloves; port link
+Straits	growth	Q376178	Straits Settlements		exact	archive	Straits tin, copra, rubber; archive link
+Straits Settlements	growth	Q376178	Straits Settlements		exact	cust4_origins	CUST 4 link
+Federated Malay States	growth	Q1400154	Federated Malay States		exact	layer1	plantation rubber; Layer 1 link
+Siam	growth	Q1081620	Siam		exact	cust4_origins	Siam rice; CUST 4 link
+Garden Siam	growth	Q1081620	Siam		exact	cust4_origins	"""garden Siam"" rice grade"
+Saigon	shipment	Q1854	Ho Chi Minh City	oep:port_saigon	exact	port_gazetteer	Saigon rice
+Cochinchina	growth	Q19955896	French Cochinchina		exact	wikidata_snapshot_20261109	Cochin-China rice and oils; French colony
+Manila	shipment	Q1461	Manila	oep:port_manila	exact	port_gazetteer	Manila hemp (abaca), shipped from Manila
+Cebu	shipment	Q1467	Cebu City	oep:port_cebu	exact	port_gazetteer	Cebu hemp and copra
+Daet	shipment	Q356655	Daet		exact	wikidata_snapshot_20261109	Daet hemp, Camarines
+New Guinea	growth	Q40285	New Guinea		exact	archive	New Guinea copra; archive and port link
+South Sea Islands	growth	Q538	Insular Oceania		exact	cust4_origins	South Sea Islands copra; CUST 4 link
+South Sea	growth	Q538	Insular Oceania		exact	cust4_origins	South Sea copra
+Samoa	growth	Q701025	German Samoa		exact	wikidata_snapshot_20261109	Samoa cocoa and copra, 1908-1914 from the German colony
+Fiji	growth	Q5148320	Colony of Fiji		exact	archive	archive link
+Tahiti	growth	Q42000	Tahiti		exact	archive	Tahiti vanilla
+China	growth	Q29520	China		exact	cust4_origins	China tea, cassia; CUST 4 link
+Canton	shipment	Q16572	Guangzhou	oep:port_canton	exact	port_gazetteer	Canton goods
+Shensi	growth	Q47974	Shaanxi		exact	text_pilot	Shensi rhubarb
+Ichang	growth	Q71266	Yichang		named_for	wikidata_snapshot_20261109	Ichang tea, a grade from the Ichang district of Hubei
+Keemun	growth	Q1335126	Qimen County		named_for	wikidata_snapshot_20261109	Keemun tea, named for Qimen county
+Keemuns	growth	Q1335126	Qimen County		named_for	wikidata_snapshot_20261109	plural trade name for Keemun tea
+Kheemun	growth	Q1335126	Qimen County		named_for	wikidata_snapshot_20261109	variant of Keemun
+Ningchow	hold						Ningchow tea (Ningzhou, Jiangxi); snapshot Ningzhou items are other prefectures: needs a decision
+Ningchows	hold						as Ningchow
+Harbin	shipment	Q42956	Harbin		exact	wikidata_snapshot_20261109	Harbin soya beans, shipped from Manchuria via Harbin
+Japan	growth	Q17	Japan		exact	cust4_origins	Japan chillies, ginger, camphor; CUST 4 link
+Zanzibar	growth	Q3574782	Zanzibar Protectorate		exact	archive	Zanzibar cloves, grown on Zanzibar and Pemba; archive link
+Mombassa	shipment	Q225641	Mombasa	oep:port_mombasa_and_kilindini	exact	archive	Mombassa chillies, capsicums
+Mombasa	shipment	Q225641	Mombasa	oep:port_mombasa_and_kilindini	exact	archive	as Mombassa
+Nairobi	growth	Q3870	Nairobi		named_for	wikidata_snapshot_20261109	Nairobi coffee, from the highlands of the East Africa Protectorate
+Nyassaland	growth	Q1649306	Nyasaland		exact	wikidata_snapshot_20261109	Nyassaland chillies, capsicums, coffee; protectorate from 1907
+Uganda	growth	Q1097943	Uganda Protectorate		exact	archive	Uganda coffee; archive link
+East African	growth	Q27407	East Africa		exact	cust4_origins	East African coffee, chillies; CUST 4 uses this item for the east coast
+East Coast African	growth	Q27407	East Africa		exact	cust4_origins	as East African
+West Coast African	growth	Q4412	West Africa		exact	cust4_origins	West Coast African cocoa, ginger; CUST 4 uses this item
+West Coast Africa	growth	Q4412	West Africa		exact	cust4_origins	as West Coast African
+African	growth	Q15	Africa		wider	wikidata_snapshot_20261109	"""African"" ginger, chillies; continent as printed"
+Lagos	shipment	Q8673	Lagos	oep:port_lagos_urquhart_1910_lagos_3	exact	wikidata_snapshot_20261109	Lagos palm oil, shipped from Lagos (Southern Nigeria); the port gazetteer's Q732548 is the town in Portugal
+Palm Lagos	shipment	Q8673	Lagos	oep:port_lagos_urquhart_1910_lagos_3	exact	wikidata_snapshot_20261109	"""palm, Lagos"" oil"
+Accra	shipment	Q3761	Accra	oep:port_accra	exact	port_gazetteer	Accra cocoa, Gold Coast
+Cameroons	growth	Q668294	Kamerun		exact	wikidata_snapshot_20261109	Cameroons cocoa, German colony 1884-1916
+Cameroon	growth	Q668294	Kamerun		exact	wikidata_snapshot_20261109	as Cameroons
+Fernando Po	growth	Q205022	Bioko		exact	cust4_origins	Fernando Po cocoa; CUST 4 link
+St Thome	growth	Q7232692	Portuguese São Tomé and Príncipe		exact	wikidata_snapshot_20261109	St Thomé cocoa, Portuguese colony
+Cape	growth	Q370736	Cape Colony		exact	cust4_origins	Cape aloes, Cape hides; CUST 4 link
+Cape Aloes	growth	Q370736	Cape Colony		exact	cust4_origins	Cape aloes
+Sundried Cape	growth	Q370736	Cape Colony		exact	cust4_origins	sun-dried Cape hides
+Mossel Bay	shipment	Q995615	Mossel Bay	oep:port_mossel_bay	exact	port_gazetteer	Mossel Bay aloes
+Algoa Bay	shipment	Q2879573	Algoa Bay	oep:port_algoa_baai	exact	wikidata_snapshot_20261109	Algoa Bay aloes (Port Elizabeth)
+Natal	growth	Q1301901	Colony of Natal		exact	cust4_origins	Natal arrowroot; colony until 1910; CUST 4 link
+Madagascar	growth	Q1019	Madagascar		exact	cust4_origins	CUST 4 link
+Mozambique	growth	Q889394	Portuguese Mozambique		exact	cust4_origins	Mozambique sugar; CUST 4 uses this item for the Portuguese east coast
+Seychelles	growth	Q21821453	Crown Colony of Seychelles		exact	archive	Seychelles vanilla, cinnamon; archive link
+Bourbon	growth	Q17070	Réunion		exact	cust4_origins	Bourbon vanilla; CUST 4 link
+Mauritius	growth	Q12053604	British Mauritius		exact	cust4_origins	Mauritius sugar; CUST 4 link
+White Mauritius	growth	Q12053604	British Mauritius		exact	cust4_origins	white Mauritius sugar
+Egyptian	growth	Q79	Egypt		exact	cust4_origins	Egyptian cottonseed, cotton cakes; CUST 4 link
+London Egyptian	growth	Q79	Egypt		exact	cust4_origins	"""London, Egyptian"" cottonseed (Egyptian seed in London)"
+Fayoumi	growth	Q30656	Faiyum Governorate		same_area	wikidata_snapshot_20261109	Fayoumi cottonseed, from the Faiyum
+Abyssinian	growth	Q207521	Ethiopian Empire		exact	wikidata_snapshot_20261109	Abyssinian goods (drugs, coffee)
+Mocha	shipment	Q339258	Mocha	oep:port_mocha	named_for	port_gazetteer	Mocha coffee, the Yemen trade name
+Persian	growth	Q794	Iran		exact	cust4_origins	Persian dried fruit; CUST 4 links Persia to this item
+Turkey	growth	Q12560	Ottoman Empire		exact	cust4_origins	Turkey figs; CUST 4 link
+Smyrna	shipment	Q35997	İzmir	oep:port_smyrna	exact	port_gazetteer	Smyrna figs, raisins
+Levant	growth	Q81483	Levant		exact	archive	Levant oils
+Greek	growth	Q41	Greece		exact	cust4_origins	Greek currants
+Greece	growth	Q41	Greece		exact	cust4_origins	CUST 4 link
+Patras	shipment	Q133123	Patras	oep:port_patras	exact	port_gazetteer	Patras currants
+Vostizza	shipment	Q212686	Aigio	oep:port_vostizza	exact	port_gazetteer	Vostizza currants
+Vostizzas	shipment	Q212686	Aigio	oep:port_vostizza	exact	port_gazetteer	plural trade name
+Pyrgos	growth	Q216307	Pyrgos		named_for	wikidata_snapshot_20261109	Pyrgos currants, Elis
+Amalias	growth	Q162933	Amaliada		named_for	wikidata_snapshot_20261109	Amalias currants
+Zante	growth	Q144880	Zakynthos		exact	port_gazetteer	Zante currants, island
+Gulf	growth	Q209682	Gulf of Corinth		named_for	wikidata_snapshot_20261109	"""Gulf"" currants, from the shores of the Gulf of Corinth; check context before use"
+Valencia	shipment	Q8818	Valencia	oep:port_valencia	exact	port_gazetteer	Valencia raisins
+Valencias	shipment	Q8818	Valencia	oep:port_valencia	exact	port_gazetteer	plural trade name
+Italian	growth	Q38	Italy		exact	cust4_origins	Italian hemp
+Spanish	growth	Q29	Spain		exact	cust4_origins	Spanish turpentine
+French	growth	Q142	France		exact	cust4_origins	French turpentine, refined sugar
+France	growth	Q142	France		exact	cust4_origins	CUST 4 link
+Russian	growth	Q34266	Russian Empire		exact	cust4_origins	Russian petroleum, sugar, oil cake
+Russia	growth	Q34266	Russian Empire		exact	cust4_origins	CUST 4 link
+Roumanian	growth	Q203493	Kingdom of Romania		exact	cust4_origins	Roumanian petroleum
+German	growth	Q183	Germany		exact	cust4_origins	German granulated and beet sugar; CUST 4 link
+Germany	growth	Q183	Germany		exact	cust4_origins	CUST 4 link
+Austrian	growth	Q28513	Austria–Hungary		exact	layer1	Austrian sugar, 1908-1915
+Austria	growth	Q28513	Austria–Hungary		exact	layer1	in these years Austria-Hungary
+Austria Hungary	growth	Q28513	Austria–Hungary		exact	layer1	Layer 1 link
+Austro Hungarian	growth	Q28513	Austria–Hungary		exact	layer1	adjective
+Hungarian	growth	Q28513	Austria–Hungary		wider	layer1	Hungarian sugar, within Austria-Hungary
+Dutch	growth	Q55	Netherlands		exact	cust4_origins	Dutch cinchona bark, sugar
+Holland	growth	Q55	Netherlands		exact	cust4_origins	CUST 4 link
+Belgium	growth	Q31	Belgium		exact	cust4_origins	CUST 4 link
+Danish	growth	Q35	Denmark		exact	cust4_origins	Danish beet sugar
+English	growth	Q21	England		exact	wikidata_snapshot_20261109	English tin, copper, lead, glucose: made or mined in England
+British	growth	Q145	United Kingdom		exact	layer1	"""British refined"" sugar"
+United Kingdom	growth	Q145	United Kingdom		exact	layer1	Layer 1 link
+Great Britain	growth	Q145	United Kingdom		wider	layer1	as printed; Layer 1 grounds Great Britain separately (Q23666)
+Wales	growth	Q25	Wales		exact	archive	Welsh tinplates (f.o.b. Wales)
+Cleveland	growth	Q24651706	Cleveland		exact	wikidata_snapshot_20261109	Cleveland pig iron, from the Cleveland iron district of north-east England; the port gazetteer's Q37320 is Cleveland, Ohio
+Mount Bischoff	growth	Q1482290	Mount Bischoff		exact	wikidata_snapshot_20261109	Mount Bischoff tin, the Tasmanian mine
+Mt Bischoff	growth	Q1482290	Mount Bischoff		exact	wikidata_snapshot_20261109	variant
+Bischoff	growth	Q1482290	Mount Bischoff		exact	wikidata_snapshot_20261109	short form in tin reports
+Lake Superior	growth	Q1066	Lake Superior		named_for	wikidata_snapshot_20261109	Lake Superior copper, mined on the Michigan shore of the lake
+European	growth	Q46	Europe		wider	archive	European goods as printed
+American	growth	Q30	United States		exact	cust4_origins	American petroleum, turpentine, glucose, copper
+United States	growth	Q30	United States		exact	cust4_origins	CUST 4 link
+Californian	growth	Q99	California		exact	wikidata_snapshot_20261109	Californian dried fruit
+Canadian	growth	Q16	Canada		exact	cust4_origins	Canadian linseed
+Canada	growth	Q16	Canada		exact	cust4_origins	CUST 4 link
+Mexican	growth	Q96	Mexico		exact	cust4_origins	Mexican coffee
+Guatemala	growth	Q774	Guatemala		exact	cust4_origins	Guatemala coffee
+Vera Paz	growth	Q504637	Alta Verapaz Department		exact	wikidata_snapshot_20261109	Vera Paz coffee, Alta Verapaz
+Salvador	growth	Q792	El Salvador		exact	cust4_origins	Salvador coffee; check cocoa paragraphs, where Bahia's port is also Salvador
+San Salvador	growth	Q792	El Salvador		wider	cust4_origins	San Salvador sugar and coffee: the country, not only its capital (Q3110)
+Nicaragua	growth	Q811	Nicaragua		exact	cust4_origins	Nicaragua coffee
+Nicaraguan	growth	Q811	Nicaragua		exact	cust4_origins	adjective
+Costa Rica	growth	Q800	Costa Rica		exact	cust4_origins	Costa Rica coffee, cocoa
+Central American	growth	Q27611	Central America		exact	wikidata_snapshot_20261109	Central American coffee
+Panama	growth	Q804	Panama		exact	layer1	Panama cocoa
+Colombian	growth	Q739	Colombia		exact	cust4_origins	Colombian coffee; CUST 4 links New Granada to this item
+Columbian	growth	Q739	Colombia		exact	cust4_origins	variant of Colombian
+New Granada	growth	Q739	Colombia		exact	cust4_origins	New Granada coffee; CUST 4 link
+New Grenada	growth	Q739	Colombia		exact	cust4_origins	variant of New Granada
+Tumaco	shipment	Q1005555	Tumaco	oep:port_tumaco	exact	port_gazetteer	Tumaco cocoa
+Venezuela	growth	Q717	Venezuela		exact	cust4_origins	Venezuela cocoa
+Venezuelan	growth	Q717	Venezuela		exact	cust4_origins	adjective
+Caracas	growth	Q1533	Caracas		named_for	port_gazetteer	Caracas cocoa, the trade name for cocoa of the Caracas region
+Puerto Cabello	shipment	Q995695	Puerto Cabello	oep:port_puerto_cabello	exact	port_gazetteer	Puerto Cabello cocoa, coffee
+Carupano	shipment	Q153511	Carúpano	oep:port_carupano	exact	port_gazetteer	Carupano cocoa
+Maracaibo	shipment	Q171632	Maracaibo	oep:port_maracaibo	exact	port_gazetteer	Maracaibo cocoa, coffee
+La Guayra	shipment	Q205843	La Guaira state	oep:port_la_guayra	exact	port_gazetteer	La Guayra coffee; port gazetteer link
+Ecuador	growth	Q736	Ecuador		exact	cust4_origins	Ecuador coffee, cocoa
+Guayaquil	shipment	Q43509	Guayaquil	oep:port_guayaquil	exact	port_gazetteer	Guayaquil cocoa
+Caraquez	shipment	Q2749246	Bahía de Caráquez	oep:port_bahia_de_caraquez	exact	wikidata_snapshot_20261109	Caraquez cocoa, shipped from Bahía de Caráquez
+Guayaquil Caraquez	shipment	Q2749246	Bahía de Caráquez	oep:port_bahia_de_caraquez	exact	wikidata_snapshot_20261109	"""Guayaquil, Caraquez"" cocoa"
+Machala	shipment	Q215080	Machala		exact	wikidata_snapshot_20261109	Machala cocoa
+Peruvian	growth	Q419	Peru		exact	cust4_origins	Peruvian coffee
+Lima	shipment	Q2868	Lima	oep:port_lima	exact	cust4_origins	Lima sarsaparilla
+Argentine	growth	Q414	Argentina		exact	cust4_origins	Argentine sugar, linseed
+La Plata	growth	Q414	Argentina		named_for	cust4_origins	La Plata linseed, maize: the River Plate trade, mainly Argentina; the port gazetteer's Q44059 is the city of La Plata
+Hull La Plata	growth	Q414	Argentina		named_for	cust4_origins	"""Hull, La Plata"" linseed (Plate seed priced at Hull)"
+Brazilian	growth	Q155	Brazil		exact	cust4_origins	Brazilian coffee
+Brazil	growth	Q155	Brazil		exact	cust4_origins	CUST 4 link
+Santos	shipment	Q81882	Santos	oep:port_santos	exact	port_gazetteer	Santos coffee, shipped from Santos
+San Paulo	growth	Q175	São Paulo		exact	wikidata_snapshot_20261109	San Paulo coffee, the state
+Dumont	growth	Q270048	Dumont		named_for	wikidata_snapshot_20261109	Dumont coffee, from the Dumont estates (São Paulo); check before use
+Rio	shipment	Q8678	Rio de Janeiro	oep:port_rio_de_janeiro	exact	port_gazetteer	Rio coffee, tapioca
+Bahia	growth	Q40430	Bahia		exact	wikidata_snapshot_20261109	Bahia cocoa, grown in Bahia state; the port gazetteer links the port (Salvador, Q36947)
+Pernambuco	shipment	Q48344	Recife	oep:port_pernambuco	exact	port_gazetteer	Pernambuco goods, shipped from Recife
+Maranham	shipment	Q28441	São Luís	oep:port_maranhao	exact	port_gazetteer	Maranham isinglass
+Para	shipment	Q12829733	Belém	oep:port_para	exact	port_gazetteer	Para rubber and isinglass, shipped from Pará (Belém), from the whole Amazon
+Mattogrosso	growth	Q42824	Mato Grosso		exact	wikidata_snapshot_20261109	Mattogrosso ipecacuanha
+Rio Grande	growth	Q40030	Rio Grande do Sul		exact	wikidata_snapshot_20261109	Rio Grande isinglass; the port gazetteer's Q10361613 is a river in Guinea-Bissau
+Jamaica	growth	Q2526023	Colony of Jamaica		exact	cust4_origins	Jamaica cocoa, coffee, ginger, rum
+Trinidad	growth	Q116282722	Colony of Trinidad and Tobago		exact	cust4_origins	Trinidad cocoa, sugar
+Crystallised Trinidad	growth	Q116282722	Colony of Trinidad and Tobago		exact	cust4_origins	crystallised Trinidad sugar
+Grenada	growth	Q769	Grenada		exact	cust4_origins	Grenada cocoa, nutmegs
+St Lucia	growth	Q760	Saint Lucia		exact	cust4_origins	St Lucia cocoa, sugar
+Lucia	growth	Q760	Saint Lucia		exact	cust4_origins	"short form after ""St"""
+St Lucia Muscovado	growth	Q760	Saint Lucia		exact	cust4_origins	St Lucia muscovado sugar
+St Vincent	growth	Q379656	Saint Vincent		exact	cust4_origins	St Vincent arrowroot, cocoa
+Vincent	growth	Q379656	Saint Vincent		exact	cust4_origins	"short form after ""St"""
+Dominica	growth	Q784	Dominica		exact	cust4_origins	Dominica cocoa, limes
+Montserrat	growth	Q13353	Montserrat		exact	cust4_origins	CUST 4 link
+Antigua	growth	Q316390	Antigua		exact	cust4_origins	CUST 4 link
+St Kitts	growth	Q204989	Saint Kitts		exact	cust4_origins	CUST 4 link
+St Kitt's	growth	Q204989	Saint Kitts		exact	cust4_origins	variant
+Barbadoes	growth	Q244	Barbados		exact	cust4_origins	Barbados sugar
+Muscovado Barbadoes	growth	Q244	Barbados		exact	cust4_origins	Barbados muscovado
+Demerara	growth	Q1185346	Demerara		exact	cust4_origins	Demerara sugar, rum
+Crystallised Demerara	growth	Q1185346	Demerara		exact	cust4_origins	crystallised Demerara sugar
+Surinam	growth	Q7646305	Surinam		exact	cust4_origins	Surinam sugar, cocoa
+Honduras	growth	Q1643555	British Honduras		exact	cust4_origins	CUST 4 link
+British Honduras	growth	Q1643555	British Honduras		exact	cust4_origins	CUST 4 link
+Bermuda	growth	Q23635	Bermuda		exact	cust4_origins	Bermuda arrowroot
+Cuba	growth	Q241	Cuba		exact	cust4_origins	Cuban sugar
+Cuban	growth	Q241	Cuba		exact	cust4_origins	adjective
+Haiti	growth	Q790	Haiti		exact	cust4_origins	Haiti cocoa, coffee
+Jeremie	shipment	Q986301	Jérémie	oep:port_jeremie	exact	port_gazetteer	Jérémie cocoa, Haiti
+San Domingo	growth	Q786	Dominican Republic		exact	wikidata_snapshot_20261109	San Domingo sugar and cocoa, the republic; archive linked the capital (Q34820)
+Samana	shipment	Q579950	Samaná	oep:port_samana	exact	wikidata_snapshot_20261109	Samana cocoa, the port town
+Sanchez	shipment	Q516965	Sánchez	oep:port_sanchez	exact	port_gazetteer	Sanchez cocoa
+West India	growth	Q920396	British West Indies		exact	cust4_origins	West India nutmegs, cocoa: the British islands; CUST 4 link
+West Indian	growth	Q920396	British West Indies		exact	cust4_origins	adjective
+British West India	growth	Q920396	British West Indies		exact	cust4_origins	CUST 4 link
+Australian	growth	Q408	Australia		exact	layer1	Australian tallow
+Australia	growth	Q408	Australia		exact	layer1	Layer 1 link
+Australasia	growth	Q45256	Australasia		exact	layer1	Layer 1 link
+Australasian	growth	Q45256	Australasia		exact	layer1	adjective
+Queensland	growth	Q28401203	Colony of Queensland		exact	cust4_origins	CUST 4 link (a state from 1901)
+West Australian	growth	Q3206	Western Australia		exact	cust4_origins	West Australian sandalwood, rubber
+Port Darwin	shipment	Q22330172	Port Darwin	oep:port_port_darwin	exact	archive	archive link
+New Zealand	growth	Q664	New Zealand		exact	cust4_origins	New Zealand hemp (Phormium)
+London	market	Q84	London	oep:port_london	exact	port_gazetteer	sales, landings and deliveries in London
+Liverpool	market	Q24826	Liverpool	oep:port_liverpool	exact	port_gazetteer	market
+Hull	market	Q128147	Kingston upon Hull	oep:port_hull	exact	port_gazetteer	seed crushing and oil market (Hull oil, Hull cakes)
+Dundee	market	Q123709	Dundee	oep:port_dundee	exact	port_gazetteer	jute spinning market
+Clyde	market	Q19721	River Clyde		exact	archive	sugar landed on the Clyde (Greenock refiners)
+Colchester	not_place						Messrs Colchester and Woolner, tallow brokers
+Hamburg	market	Q1055	Hamburg	oep:port_hamburg	exact	cust4_origins	f.o.b. Hamburg: beet sugar and other prices
+Bremen	market	Q24879	Bremen	oep:port_bremen	exact	cust4_origins	market
+Magdeburg	market	Q1733	Magdeburg		exact	wikidata_snapshot_20261109	beet sugar market
+Danzig	market	Q1792	Gdańsk	oep:port_danzig	exact	port_gazetteer	f.o.b. Danzig, Russian sugar
+Groningen	market	Q749	Groningen	oep:port_groningen	exact	port_gazetteer	f.o.b. Groningen, Dutch sugar
+Amsterdam	market	Q727	Amsterdam	oep:port_amsterdam	exact	port_gazetteer	cocoa butter auctions, cinchona
+Rotterdam	market	Q34370	Rotterdam	oep:port_rotterdam	exact	port_gazetteer	market
+Antwerp	market	Q12892	Antwerp	oep:port_antwerp	exact	port_gazetteer	market
+Paris	market	Q90	Paris		exact	archive	f.o.b. Paris, French refined sugar (Say, Lebaudy)
+Marseilles	market	Q23482	Marseille	oep:port_marseilles	exact	port_gazetteer	copra to Marseilles
+Marseille	market	Q23482	Marseille	oep:port_marseilles	exact	port_gazetteer	variant
+Dunkirk	market	Q45797	Dunkirk	oep:port_dunkerque	exact	port_gazetteer	jute to Dunkirk
+Trieste	market	Q546	Trieste	oep:port_trieste	exact	port_gazetteer	market
+Fiume	market	Q1647	Rijeka	oep:port_fiume	exact	port_gazetteer	market
+Venice	market	Q641	Venice	oep:port_malamocco_and_venice	exact	port_gazetteer	market
+Odessa	market	Q1874	Odesa	oep:port_odessa	exact	port_gazetteer	market
+New York	market	Q60	New York City	oep:port_new_york	exact	port_gazetteer	market
+Continent	market	Q466039	continental Europe		exact	archive	"""to the Continent"": destination; archive link"
+Continental	market	Q466039	continental Europe		exact	archive	continental refined, continental demand
+Europe	market	Q46	Europe		exact	archive	as printed
+Baltic	market	Q545	Baltic Sea		exact	archive	Baltic ports
+Palm	not_place						palm oil, palm kernels; the port gazetteer matches Palma
+Town	not_place						"""town tallow"", London-made tallow"
+Jamba	not_place						jamba (Eruca) oil and seed
+Ravison	not_place						ravison, Black Sea rapeseed
+Toria	not_place						toria, an Indian rapeseed
+Maragogipe	not_place						a coffee variety, grown in many countries; not the Bahia town
+Maragopipe	not_place						variant of Maragogipe
+Liberian	not_place						Liberian coffee, a species
+Robusta	not_place						robusta coffee, a species
+Ariba	not_place						Arriba, an Ecuador cocoa type
+Epoca Ariba	not_place						as Ariba
+Jordan	not_place						Jordan almonds, a variety
+Woolner	not_place						Colchester and Woolner, brokers
+Wenlock	not_place						Wenlock road, London Zinc Mills
+Licht	not_place						F. O. Licht, sugar statistician
+Guma	not_place						Mr Guma, Cuban crop estimates
+Lanadron	not_place						Lanadron, a rubber estate company
+Highlands	not_place						Highlands and Lowlands, a rubber estate company
+Malay States Information	not_place						Malay States Information Agency
+Mango	not_place						a jute mark
+Agua Santa	hold						unwashed Agua Santa coffee: estate or district, not identified
+Alta	hold						"""700 bags Alta"" coffee: not identified"
+Naidoobatum	hold						East India coffee mark, probably a Nilgiri estate: not identified
+Panyong	hold						China tea district name: not identified
+Monings	hold						China tea district name: not identified
+Kintucks	hold						China tea district name: not identified
+Panariti	hold						currant district or mark: not identified
