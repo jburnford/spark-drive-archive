@@ -1,0 +1,94 @@
+# The Economist: weekly produce markets (first parse)
+
+Source: [ocr_13](https://github.com/jburnford/ocr_13) (Chandra 2 OCR of *The Economist*, CC0). Release 1.0.0
+holds the issue of 1 January 1870 and the run January 1908 – April 1915; about 7,000 more issues are queued for
+OCR, so everything here is rebuilt from ocr_13 rather than kept.
+
+## What is parsed
+
+Each weekly issue's **Foreign and Colonial Produce Markets** report (Mincing Lane, Friday) and the **Postscript**
+that updates some of its markets. Every paragraph opens with its commodity (`**SUGAR.**—`, `COFFEE.—`,
+`JUTE steady…`) and names the growths and shipping ports sold that week (Ceylon and Java tea, Mysore and Coorg
+coffee, Para and plantation rubber, Zanzibar cloves, Calcutta and La Plata linseed…). One row per paragraph:
+issue date, scan page, printed page, the lead as printed, and the commodity concept the lead links to.
+
+| | |
+|---|---|
+| Issues in ocr_13 1.0.0 | 501: 382 weekly, 82 monthly trade supplements, 8 commercial histories, 15 other supplements, 14 volume indexes |
+| Weekly issues with the report found | 378 of 382 (the other 4 are part-scans, 22–30 pages) |
+| Paragraphs | 14,910 (12,182 one commodity, 1,251 sugar sub-markets, 1,467 group paragraphs such as METALS, OILS, DRUGS) |
+| Concepts reached through the lead | 52 |
+
+## Files
+
+- `curated_economist_produce_leads.tsv`: the printed leads, linked to concepts from `commodity_gazetteer.tsv`,
+  with a rationale each. Group leads (METALS, OILS, DRUGS, GUMS, FRUIT, SPICE, SKINS) carry no concept: their goods
+  must be read from the text.
+- `scripts/parse_economist.py --ocr-root <ocr_13>` writes `build/economist/economist_issues.tsv` and
+  `economist_produce_paragraphs.tsv.gz` (not committed). `--leads-report` lists bold leads that interrupted a report
+  and are not in the curated table (mostly advertisements; commodity ones belong in the table).
+- `scripts/economist_name_candidates.py` writes `build/economist/economist_name_candidates.tsv`: every capitalised
+  name in the paragraphs, with its commodities, years and any match in `cust4_origins.tsv` or the port gazetteer.
+  A finding aid for a curated place table; it decides nothing.
+
+## How the parse works, and its limits
+
+- The report starts at its heading and ends at the next section heading of the stock lists or the meat and cattle
+  markets. An advertisement or other heading in the column pauses it; a known lead within the next scan page
+  resumes it.
+- Paragraphs the OCR ran together are split at a known lead inside the text (`split_inline`).
+- A paragraph that stops mid-sentence at the foot of a page takes the first line of the next page (`run_on`) and
+  nothing more, because the next page is often another report. Some continuations are lost that way: low recall,
+  by choice.
+- `(Continued on page N)` jumps are followed to `(Continued from page N)` (`continued`).
+- The microfilm sometimes repeats a page; repeated paragraphs are dropped.
+- Paragraphs over 2,500 characters are flagged `check_long` (10): read them before use.
+- Tables inside a paragraph (imports, deliveries and stocks; Santos futures) are counted, not parsed.
+- **Figures are not checked.** Prices, package counts, tonnages and stocks in the paragraphs are raw Chandra OCR:
+  digits can be misread and table rows can slip. This layer uses the paragraphs for which goods and which origins
+  were sold in a given week, not for quantities. Any figure taken from The Economist (including the Monthly Trade
+  Supplement tables, if parsed later) stays unverified until it passes arithmetic checks against printed totals and
+  is compared with the scan or the published Trade and Navigation returns.
+- **Tables are for a later pass.** Prices Current, the trade supplement tables and other key tables are to be
+  read from the scans by Gemini Neon, on a sample of issues, not taken from Chandra's figures (user, 2026-12-20).
+  This layer keeps to what the prose gives: which commodities The Economist reported on each week, which growths
+  and ports were sold, and the detail written about them.
+## Places (curated_economist_places.tsv)
+
+The names printed in the paragraphs, as places of the years printed, each with a role:
+
+- **growth**: where the goods were grown, mined or made (Ceylon tea, Mysore coffee, Banca tin, Cleveland pig iron;
+  adjectives too: Brazilian coffee, Russian petroleum);
+- **shipment**: a port of shipment that names the goods and stands for its hinterland (Santos coffee, Para rubber,
+  Manila hemp, Singapore pepper, Calcutta linseed);
+- **market**: where they were sold, priced, delivered or processed (London, Hull, Hamburg f.o.b., Dundee);
+- **not_place** (Palm oil, town tallow, Maragogipe coffee, brokers and estate companies) and **hold** (11 names
+  that need a decision: Guzerat, Wynaad, some China tea districts and estate marks).
+
+QIDs are reused from CUST 4 origins, Layer 1, the archive layer, the port gazetteer and the text pilot wherever the
+project already links the name, so the layers join; the rest were taken from the Wikidata snapshot of 2026-11-09 and
+every QID and label in the table was checked against it. `relation` says when the item is wider than the place
+meant, when a trade grade is only named for a place (Ferozepore rapeseed), or when no period item was found and a
+modern item covers the same ground (Lampong, Dacca district).
+
+`scripts/link_economist_places.py` writes `build/economist/economist_paragraph_places.tsv.gz`: one row per curated
+name printed in a paragraph, with its commodity, role, QID and the words around it. On ocr_13 1.0.0: 44,990
+mentions; 71% of paragraphs name at least one growth or port of shipment; 984 distinct commodity-place pairs over
+194 places. A row says the name was printed in that week's report on that commodity. Mostly that is a growth sold
+that week, but it can be news ("reticence on the part of India"): read the context before using a row as a finding.
+
+**Ports.** Each shipment and market name carries the port gazetteer's `port_id` (`oep:port_*`; 85 of 97), found by
+QID and followed through `same_place_as` to the id the gazetteer keeps, so a row joins Urquhart, Lloyd's, TTJ and
+CLIWOC through the gazetteer. No port id: Naraingunge, Mergui, Daet, Harbin, Machala, Clyde, Magdeburg, Paris, and
+the regions Continent, Europe, Baltic (the gazetteer's `port_europa` is a CLIWOC region string, not a port).
+Against Urquhart 1910's export lists (same goods through `concept_series`, or the same commodity group), 81 of the
+180 commodity–port-of-shipment pairs agree, 74 do not, 14 ports have no 1910 export list and 11 are not in 1910
+(Macassar). Most disagreements are short Urquhart lists rather than Economist errors (Manila copra, Para cocoa,
+Saigon and Bombay fish maws sold as isinglass), plus Urquhart's "raw jute" at Calcutta, which reaches no concept.
+A few are two commodities run together in one paragraph (Para gambier): read the context.
+
+Name-only matches that are wrong here (they may be right for the sources they came from, so nothing was changed
+there): in the port gazetteer "Lagos" is Lagos in Portugal (Q732548), "Cleveland" is Cleveland, Ohio (Q37320),
+"La Plata" the Argentine city (Q44059), "Rio Grande" a river in Guinea-Bissau (Q10361613) and "Palm" is Palma.
+The archive layer's Guzerat is the modern state of Gujarat (Q1061, formed 1960) and its Dacca the modern capital
+(Q1354): worth a look there.

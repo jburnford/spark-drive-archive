@@ -1,0 +1,104 @@
+# The Economist, "Foreign and Colonial Produce Markets" (Mincing Lane, weekly): the bold words that open each paragraph, linked to a commodity.
+# lead: as printed, upper-cased, punctuation dropped. kind: commodity (one concept) | subhead (a branch of the parent's market; concept may be narrower) | group (several goods in one paragraph: mine its text with the commodity gazetteer) | caption (a table caption inside a paragraph, not a paragraph).
+# parent: the lead this one sits under (sugar's sub-markets). concept_id: from commodity_gazetteer.tsv, by the printed word; blank for groups.
+# Leads not listed here end nothing and are not read: run parse_economist.py --leads-report to see unlisted leads that follow a produce heading.
+lead	kind	parent	concept_id	pref_label	rationale
+SUGAR	commodity		htc:0360	Sugar	gazetteer form "sugar"
+HOME REFINED	subhead	SUGAR	htc:0360	Sugar	refined sugar made in the UK; paragraph follows SUGAR
+BRITISH REFINED	subhead	SUGAR	htc:0360	Sugar	variant of HOME REFINED
+FOREIGN REFINED	subhead	SUGAR	htc:0360	Sugar	refined sugar imported (French, German, Russian makes)
+BEET	subhead	SUGAR	htc:0776	Sugar Unrefined Beetroot	gazetteer form "beet sugar"; f.o.b. Hamburg futures
+BEETROOT	subhead	SUGAR	htc:0776	Sugar Unrefined Beetroot	variant of BEET
+BETROOT	subhead	SUGAR	htc:0776	Sugar Unrefined Beetroot	OCR or print variant of BEETROOT
+CANE-GROWN	subhead	SUGAR	htc:0360	Sugar	cane sugar by origin (Trinidad, Demerara, Mauritius...); gazetteer "sugar cane" -> Sugar
+CANE GROWN	subhead	SUGAR	htc:0360	Sugar	variant of CANE-GROWN
+GLUCOSE	commodity		htc:0732	Glucose	gazetteer form "glucose"
+RUM	commodity		htc:0098	Spirits Rum	gazetteer form "rum"
+COFFEE	commodity		htc:0076	Coffee	gazetteer form "coffee"
+SANTOS COFFEE	caption	COFFEE	htc:0076	Coffee	caption of the Santos futures table; Santos = port of shipment
+TEA	commodity		htc:0081	Tea	gazetteer form "tea"
+COCOA	commodity		htc:0138	Cocoa	gazetteer form "cocoa"
+COCOA BUTTER	commodity		htc:1461	Cocoa Butter	gazetteer form "cocoa butter"
+COCOA SHELLS	commodity		htc:0833	Cocoa Husks and Shells	gazetteer form "cocoa husks and shells"
+RICE	commodity		htc:0164	Rice	gazetteer form "rice"
+SAGO	commodity		htc:0699	Sago	gazetteer form "sago"
+SAGO FLOUR	commodity		htc:1093	Sago and Sago Flour	gazetteer form "sago and sago flour"
+TAPIOCA	commodity		htc:0960	Tapioca	gazetteer form "tapioca"
+ARROWROOT	commodity		htc:0451	Arrowroot	gazetteer form "arrowroot"
+BLACK PEPPER	commodity		htc:0149	Pepper (Spice)	gazetteer form "pepper"; black and white are one concept
+WHITE PEPPER	commodity		htc:0149	Pepper (Spice)	gazetteer form "pepper"; black and white are one concept
+CLOVES	commodity		htc:0573	Spices Cloves	gazetteer form "cloves"
+NUTMEGS	commodity		htc:0618	Spices Nutmegs	gazetteer form "nutmegs"
+MACE	commodity		htc:0980	Mace	gazetteer form "mace"
+CINNAMON	commodity		htc:0460	Spices Cinnamon	gazetteer form "cinnamon"
+CASSIA LIGNEA	commodity		htc:0719	Spices Cassia Lignea	gazetteer form "cassia lignia"
+CASSIA	commodity		htc:0719	Spices Cassia Lignea	the market's cassia is cassia lignea (bark); check against text
+GINGER	commodity		htc:0671	Ginger Spice	market ginger is the dried spice (Cochin, Jamaica, African); gazetteer "ginger spice"
+PIMENTO	commodity		htc:1001	Pimento	gazetteer form "pimento"
+CHILLIES	commodity		htc:doc_capsicum	Capsicum	gazetteer form "chillies"
+CAPSICUMS	commodity		htc:doc_capsicum	Capsicum	gazetteer form "capsicum"
+VANILLOES	commodity		htc:doc_vanilla	Vanilla	vanilloes = vanilla pods
+SPICE	group					spices in general; mine text
+SHELLAC	commodity		htc:0983	Gum Lac	gazetteer form "shellac"
+GAMBIER	commodity		htc:0355	Gambier	gazetteer form "gambier"
+INDIA-RUBBER	commodity		htc:0142	India Rubber	gazetteer form "india rubber"
+RUBBER	commodity		htc:0142	India Rubber	same market as INDIA-RUBBER (Para, plantation)
+JUTE	commodity		htc:0529	Jute	gazetteer form "jute"
+HEMP	commodity		htc:0649	Hemp	paragraph covers Manila, sisal, New Zealand hemp etc.; mine text for kinds
+COIR	commodity		htc:1543	Coir Fibre	gazetteer form "coir"
+TALLOW	commodity		htc:0022	Tallow	gazetteer form "tallow"
+TURPENTINE	commodity		htc:0684	Turpentine	gazetteer form "turpentine"
+ROSIN	commodity		htc:0562	Rosin	gazetteer form "rosin"
+PETROLEUM	commodity		htc:0742	Petroleum	gazetteer form "petroleum"
+LINSEED	commodity		htc:0954	Linseed Seeds	gazetteer form "linseed"
+RAPESEED	commodity		htc:0231	Seeds Rape	gazetteer form "rape seed"
+RAPESSEED	commodity		htc:0231	Seeds Rape	print or OCR variant of RAPESEED
+COTTONSEED	commodity		htc:0367	Cotton Seeds	gazetteer form "cotton seeds"
+COPRA	commodity		htc:doc_copperah	Copperah	gazetteer form "copra"
+OIL CAKES	commodity		htc:0166	Oil Cake	gazetteer form "oil cakes"
+OILS	group					vegetable and fish oils (palm, cocoanut, olive...); mine text
+METALS	group					copper, tin, lead, spelter, iron; mine text
+DRUGS	group					drugs auctions; mine text
+GUMS	group					gums; mine text
+FRUIT	group					dried fruit (currants, raisins...); mine text
+ISINGLASS	commodity		htc:0290	Isinglass	gazetteer form "isinglass"
+IVORY	commodity		htc:0224	Ivory (Elephant Sea Cow Sea Horse or Sea Moose Teeth)	gazetteer form "ivory"
+BARK	commodity		htc:1768	Bark	cinchona bark in the drug sales; check context
+QUININE	commodity		htc:1685	Quinine and Quinine Salts	gazetteer form "quinine"
+INDIGO	commodity		htc:0062	Indigo	gazetteer form "indigo"
+HIDES	commodity		htc:0060	Hides	gazetteer form "hides"
+BEEROOT	subhead	SUGAR	htc:0776	Sugar Unrefined Beetroot	OCR or print variant of BEETROOT
+BUYERS REFINED	subhead	SUGAR	htc:0360	Sugar	sugar sub-market (refiners' buying); paragraph follows SUGAR
+INDIAN SUGARCANE CROPS	note	SUGAR	htc:0360	Sugar	crop report printed inside the sugar market
+INDIAN SUGAR CROPS	note	SUGAR	htc:0360	Sugar	crop report printed inside the sugar market
+SUGAR IN MAURITIUS	note	SUGAR	htc:0360	Sugar	crop report printed inside the sugar market
+ARGENTINE SUGAR IMPORTS	note	SUGAR	htc:0360	Sugar	trade note printed inside the sugar market
+COCOAS	commodity		htc:0138	Cocoa	variant of COCOA
+COCOANUT	commodity		htc:0843	Cocoa nuts	desiccated cocoanut sales; gazetteer "coconut" -> Cocoa nuts
+DESICCATED COCOANUT	commodity		htc:0843	Cocoa nuts	gazetteer "coconut" -> Cocoa nuts
+COCA	commodity		htc:doc_coca	Coca	gazetteer form "coca" (leaves; St Lucia, Dominica sales)
+PEPPER	commodity		htc:0149	Pepper (Spice)	gazetteer form "pepper"
+INDIA RUBBER	commodity		htc:0142	India Rubber	variant of INDIA-RUBBER
+CASSIA VERA	subhead	CASSIA	htc:0719	Spices Cassia Lignea	cassia bark sold as "vera" (Padang); check text
+JAPAN CASSIA	subhead	CASSIA	htc:0719	Spices Cassia Lignea	Japanese cassia bark; check text
+HIDES CAPE	commodity		htc:0060	Hides	hides of the Cape; lead names the origin
+PEPPERMENT OIL	commodity		htc:1773	Peppermint	print or OCR variant of peppermint oil
+CHEMICALS	group					chemicals; mine text
+TIN	group					tin (Straits, Banca, Australian); no single customs concept; mine text
+ZINC	group					zinc/spelter; no single customs concept; mine text
+FRIDAY EVENING	skip					dateline under POSTSCRIPT; the report goes on
+TAPIOC	commodity		htc:0960	Tapioca	OCR or print variant of TAPIOCA
+TAPIOA	commodity		htc:0960	Tapioca	OCR or print variant of TAPIOCA
+CLUCOSE	commodity		htc:0732	Glucose	OCR or print variant of GLUCOSE
+CONTINENTAL GRANULATED	subhead	SUGAR	htc:0360	Sugar	beet granulated from the Continent; paragraph follows SUGAR
+TAMARINDS	commodity		htc:0597	Tamarinds	gazetteer form "tamarinds"
+CANARYSEED	commodity		htc:1792	Canary Seeds	gazetteer form "canary seeds"
+CAMPHOR	commodity		htc:1791	Camphor Unrefined	market camphor is crude (Japan, Formosa); check text for refined
+SHEEPSKINS	commodity		htc:0441	Sheep Skins	gazetteer form "sheep skins"
+SKINS	group					skins of several animals; mine text
+INDIAN CROPS	note				crop report printed among the produce markets; mine text
+MADRAS RICE CROP	note	RICE	htc:0164	Rice	crop report printed among the produce markets
+OILSEED CROPS	note				crop report printed among the produce markets; mine text
+COCO A BUTTER	commodity		htc:1461	Cocoa Butter	OCR split of COCOA BUTTER
+GUM	group				gums (animi, copal, arabic); mine text
+BUM	commodity		htc:0098	Spirits Rum	OCR misreading of RUM (1910-03-12)
