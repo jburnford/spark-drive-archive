@@ -299,7 +299,7 @@ def main():
     ap.add_argument('--ocr-root', required=True)
     ap.add_argument('--build', default=os.path.join(REPO, 'build', 'economist'))
     ap.add_argument('--out', default=os.path.join(REPO, 'build', 'economist_site'))
-    ap.add_argument('--base-url', default='https://jburnford.github.io/the_economist/')
+    ap.add_argument('--base-url', default='https://jimclifford.ca/the_economist/')
     a = ap.parse_args()
 
     with open(os.path.join(a.ocr_root, 'manifest', 'volumes.tsv'), encoding='utf-8') as fh:
