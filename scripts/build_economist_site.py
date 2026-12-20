@@ -7,21 +7,32 @@ and the ocr_13 manifest. Output: a static site (plain HTML, CSS and a little Jav
 no external fonts or scripts) for GitHub Pages or any web server. Scans are not copied: each page image
 is loaded from the Internet Archive item the OCR was made from.
 
-Pages:
-  index.html                     the run, issue by issue
-  issues/<date>.html             one issue's contents, by section
-  a/<date>/<slug>.html           one article: text, details, tags, citation; scan on the right
+The full run (about 8,000 items) is too big for one GitHub Pages site (1 GB) and one search index, so the
+site is split: a hub, and one site per period (PERIODS), each in its own repository and served from the same
+host, so every link is root-relative (/the_economist_1908_1925/a/...).
+
+Hub (the_economist/):
+  index.html                     the run, issue by issue (links into the period sites)
+  search.html                    full-text search: the period sites' Pagefind indexes, merged in the browser
   commodities.html, commodity/<concept>.html   articles naming each commodity
   places.html, place/<qid>.html  articles naming each place (growths, ports, markets, countries)
-  search.html + data/articles.json             search titles, sections, tags and dates
-  about.html                     sources, method, limits, rights
+  about.html, 404.html           (404 sends old /the_economist/a/... addresses to their period site)
+  assets/                        CSS and JavaScript for every site
+Period site (the_economist_<start>_<end>/):
+  index.html                     the period's issues
+  issues/<date>.html             one issue's contents, by section
+  a/<date>/<slug>.html           one article: text, details, tags, citation; scan on the right
+  pagefind/                      the period's search index (with --pagefind)
 
-An article's address is its issue date and a slug of its title and printed page, so it does not change
-when the parser is improved (unless the title or page it reads changes).
+An article's address is its period, issue date and a slug of its title and printed page, so it does not
+change when the parser is improved (unless the title or page it reads changes). Period boundaries are part
+of every address: never change them.
 
 Usage:
   python3 scripts/build_economist_site.py --ocr-root /path/to/ocr_13 [--build build/economist]
-                                          [--out build/economist_site]
+                                          [--out build/economist_sites] [--pagefind]
+Each site is written to <out>/<site name>/; copy each into its repository. Serve <out> itself to test
+(python3 -m http.server -d build/economist_sites), since links are root-relative.
 """
 import argparse
 import collections
@@ -33,14 +44,33 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 csv.field_size_limit(sys.maxsize)
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 
-SITE_TITLE = 'The Economist, 1870 and 1908–1915'
-SITE_SUB = 'A reading edition of the public-domain issues: clean text beside the page scan'
+SITE_TITLE = 'The Economist: a reading edition'
+SITE_SUB = 'The public-domain issues of The Economist, article by article, with each page’s scan beside its text'
+HOST = 'https://jimclifford.ca'
+HUB = 'the_economist'
+# Period sites. Every article address contains its period's site name: never move a boundary.
+PERIODS = [(1843, 1869), (1870, 1889), (1890, 1907), (1908, 1925)]
+PAGEFIND = 'pagefind@1.6.0'
+
+
+def period_site(year):
+    year = int(year)
+    for s, e in PERIODS:
+        if s <= year <= e:
+            return f'{HUB}_{s}_{e}'
+    raise ValueError(f'no period for {year}')
+
+
+def u(site, path=''):
+    """Root-relative address of a page in one of the sites."""
+    return f'/{site}/{path}'
 SECTIONS = [
     ('leader', 'Leading articles'),
     ('notes', 'Notes on Business and Finance'),
@@ -172,6 +202,9 @@ border-top:1px solid var(--rule);padding-top:.8rem}
 border:1px solid var(--rule);border-radius:.3rem;background:#fff}
 .search-box input[type=search]{flex:1;min-width:16rem}
 .result{padding:.55rem 0;border-bottom:1px dotted var(--rule)}.result .small{display:block}
+#search{--pagefind-ui-primary:var(--accent);--pagefind-ui-text:var(--ink);--pagefind-ui-background:#fff;
+--pagefind-ui-border:var(--rule);--pagefind-ui-tag:var(--mark);--pagefind-ui-font:var(--sans);margin-top:1rem}
+#search mark{background:var(--mark);color:inherit}
 .warn{font-family:var(--sans);font-size:.82rem;background:var(--mark);padding:.5rem .8rem;border-radius:.3rem}
 @media (max-width:900px){.reader{grid-template-columns:1fr}.reader .scan{position:relative;top:0;height:80vh}
 .reader .text{justify-self:stretch;padding:1.2rem}}
@@ -210,44 +243,29 @@ ARTICLE_JS = r'''
 '''
 
 SEARCH_JS = r'''
-(async function(){
-  const q=document.getElementById('q'), sec=document.getElementById('sec'), y0=document.getElementById('y0'),
-        out=document.getElementById('out'), count=document.getElementById('count');
-  const res=await fetch('data/articles.json'); const data=await res.json();
-  const S=data.sections, A=data.articles;
-  const params=new URLSearchParams(location.search); q.value=params.get('q')||''; sec.value=params.get('s')||'';
-  y0.value=params.get('y')||'';
-  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-  function run(){
-    const terms=norm(q.value).split(/\s+/).filter(Boolean), s=sec.value, y=y0.value;
-    const hits=[];
-    for(const a of A){
-      if(s && a.s!==s) continue; if(y && !a.d.startsWith(y)) continue;
-      const hay=norm(a.t+' '+a.k+' '+a.x);
-      if(terms.every(t=>hay.includes(t))) hits.push(a);
-      if(hits.length>=500) break;
-    }
-    count.textContent=(hits.length>=500?'500+':hits.length)+' articles';
-    out.innerHTML=hits.map(a=>'<div class="result"><a href="a/'+a.u+'.html">'+a.t+'</a>'+
-      '<span class="small">'+a.dn+' · '+S[a.s]+(a.p?' · p. '+a.p:'')+(a.k?' · '+a.k:'')+'</span></div>').join('');
-    history.replaceState(null,'','?'+new URLSearchParams({q:q.value,s:s,y:y}).toString());
-  }
-  [q,sec,y0].forEach(e=>e.addEventListener('input',run)); run();
+(function(){
+  const el=document.getElementById('search'); if(!el || !window.PagefindUI) return;
+  const b=JSON.parse(el.dataset.bundles);           // period sites with an index, latest first
+  const ui=new PagefindUI({element:'#search', bundlePath:'/'+b[0]+'/pagefind/', baseUrl:'/'+b[0]+'/',
+    mergeIndex:b.slice(1).map(s=>({bundlePath:'/'+s+'/pagefind/', baseUrl:'/'+s+'/'})),
+    showImages:false, showSubResults:true, excerptLength:40, pageSize:10, resetStyles:false,
+    translations:{placeholder:'Search the text of every article'}});
+  const q=new URLSearchParams(location.search).get('q'); if(q) ui.triggerSearch(q);
 })();
 '''
 
 
-def page(title, body, depth, extra_head='', scripts=''):
-    r = '../' * depth
+def page(title, body, extra_head='', scripts=''):
+    h = lambda path='': u(HUB, path)
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · {esc(SITE_TITLE)}</title>
-<link rel="stylesheet" href="{r}assets/site.css">{extra_head}
+<link rel="stylesheet" href="{h('assets/site.css')}">{extra_head}
 </head><body>
-<header class="site"><a class="brand" href="{r}index.html">{esc(SITE_TITLE)}</a>
-<nav><a href="{r}index.html">Issues</a><a href="{r}search.html">Search</a><a href="{r}commodities.html">Commodities</a>
-<a href="{r}places.html">Places</a><a href="{r}about.html">About</a></nav></header>
+<header class="site"><a class="brand" href="{h()}">{esc(SITE_TITLE)}</a>
+<nav><a href="{h()}">Issues</a><a href="{h('search.html')}">Search</a><a href="{h('commodities.html')}">Commodities</a>
+<a href="{h('places.html')}">Places</a><a href="{h('about.html')}">About</a></nav></header>
 {body}
 {scripts}
 </body></html>
@@ -297,7 +315,7 @@ def render_text(text, printed, ia):
         def rep(m):
             n = int(m.group(1))
             pp = printed.get(n, '')
-            return (f'<span class="pgmark" data-page="{n}" title="Show this scan page">'
+            return (f'<span class="pgmark" data-page="{n}" data-pagefind-ignore title="Show this scan page">'
                     f'scan {n + 1}{" · p. " + esc(pp) if pp else ""}</span>')
         return PAGE_TOKEN.sub(rep, s)
 
@@ -314,7 +332,7 @@ def render_text(text, printed, ia):
         elif para.endswith('[table]') and len(PAGE_TOKEN.sub('', para).strip()) == len('[table]'):
             pre = marks(esc(PAGE_TOKEN.sub(lambda m_: m_.group(0), para[:-7])))
             pg = f' data-page="{last_page}"' if last_page is not None else ''
-            out.append(f'{pre}<div class="table-note"{pg}>Table: read it on the scan '
+            out.append(f'{pre}<div class="table-note" data-pagefind-ignore{pg}>Table: read it on the scan '
                        f'(the OCR\'s figures are not checked)</div>')
         else:
             s = esc(para)
@@ -324,12 +342,31 @@ def render_text(text, printed, ia):
     return '\n'.join(out)
 
 
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(text)
+
+
+def calendar(dates):
+    """Year / month grid of issue dates, each linking to its issue page in its period site."""
+    years = collections.OrderedDict()
+    for d in dates:
+        years.setdefault(d[:4], collections.OrderedDict()).setdefault(int(d[5:7]), []).append(d)
+    return '<div class="years">' + ''.join(
+        f'<div class="year"><h3>{y}</h3>' + ''.join(
+            f'<div class="mo"><span class="small">{MONTHS[mo - 1][:3]}</span>' + ''.join(
+                f'<a href="{u(period_site(d[:4]), "issues/" + d + ".html")}">{int(d[8:])}</a>' for d in dd)
+            + '</div>' for mo, dd in months.items()) + '</div>'
+        for y, months in years.items()) + '</div>'
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ocr-root', required=True)
     ap.add_argument('--build', default=os.path.join(REPO, 'build', 'economist'))
-    ap.add_argument('--out', default=os.path.join(REPO, 'build', 'economist_site'))
-    ap.add_argument('--base-url', default='https://jimclifford.ca/the_economist/')
+    ap.add_argument('--out', default=os.path.join(REPO, 'build', 'economist_sites'))
+    ap.add_argument('--pagefind', action='store_true', help=f'index each period site with npx {PAGEFIND}')
     a = ap.parse_args()
 
     with open(os.path.join(a.ocr_root, 'manifest', 'volumes.tsv'), encoding='utf-8') as fh:
@@ -364,14 +401,10 @@ def main():
 
     if os.path.exists(a.out):
         shutil.rmtree(a.out)
-    for d in ('assets', 'a', 'issues', 'commodity', 'place', 'data'):
-        os.makedirs(os.path.join(a.out, d), exist_ok=True)
-    with open(os.path.join(a.out, 'assets', 'site.css'), 'w', encoding='utf-8') as fh:
-        fh.write(CSS)
-    with open(os.path.join(a.out, 'assets', 'article.js'), 'w', encoding='utf-8') as fh:
-        fh.write(ARTICLE_JS)
-    with open(os.path.join(a.out, 'assets', 'search.js'), 'w', encoding='utf-8') as fh:
-        fh.write(SEARCH_JS)
+    hub = os.path.join(a.out, HUB)
+    write(os.path.join(hub, 'assets', 'site.css'), CSS)
+    write(os.path.join(hub, 'assets', 'article.js'), ARTICLE_JS)
+    write(os.path.join(hub, 'assets', 'search.js'), SEARCH_JS)
 
     # ids
     by_issue = collections.defaultdict(list)
@@ -395,17 +428,23 @@ def main():
     commodity_idx = collections.defaultdict(list)
     place_idx = collections.defaultdict(list)
     labels = {}
-    search = []
+    n_art = 0
+    sites = collections.Counter()
     sec_order = {s: k for k, (s, _) in enumerate(SECTIONS)}
 
     issues = sorted(by_issue, key=iso_date)
+
+    def issue_url(v):
+        d = iso_date(v)
+        return u(period_site(d[:4]), 'issues/' + d + '.html')
     for ii, v in enumerate(issues):
         m = manifest[v]
         ia = m['ia_identifier']
         d = iso_date(v)
         vol_iss = re.search(r'Vol (\d+) Iss (\d+)', m['title'])
         vol, iss = (vol_iss.group(1), vol_iss.group(2)) if vol_iss else (m['volume'], '')
-        os.makedirs(os.path.join(a.out, 'a', d), exist_ok=True)
+        P = period_site(d[:4])
+        sites[P] += 1
         rows = by_issue[v]
         for k, r in enumerate(rows):
             key = (v, r['art_no'])
@@ -443,29 +482,32 @@ def main():
             cite = (f'‘{r["_title"]}’, <i>The Economist</i>, vol. {esc(vol)}'
                     + (f', no. {esc(iss)}' if iss else '') + f' ({nice_date(d)})'
                     + (f', p. {esc(r["_page"])}' if r['_page'] else '') + '.')
-            url = a.base_url + 'a/' + r['_id'] + '.html'
+            url = HOST + u(P, 'a/' + r['_id'] + '.html')
+            sec_name = SECTION_NAME.get(r['section'], r['section'])
             prev_a = rows[k - 1] if k else None
             next_a = rows[k + 1] if k + 1 < len(rows) else None
             subs = r['subheads'].split(' | ') if r['subheads'] else []
             tag_html = ''
             if com:
                 tag_html += '<dt>Commodities</dt><dd class="tags">' + ''.join(
-                    f'<a href="../../commodity/{t["tag_id"].replace(":", "-")}.html">{esc(t["label"])} <span>{t["n"]}</span></a>'
+                    f'<a href="{u(HUB, "commodity/" + t["tag_id"].replace(":", "-") + ".html")}">{esc(t["label"])} <span>{t["n"]}</span></a>'
                     for t in com) + '</dd>'
             if plc:
                 tag_html += '<dt>Places</dt><dd class="tags">' + ''.join(
-                    f'<a href="../../place/{t["tag_id"]}.html">{esc(t["label"])} <span>{t["n"]}</span></a>'
+                    f'<a href="{u(HUB, "place/" + t["tag_id"] + ".html")}">{esc(t["label"])} <span>{t["n"]}</span></a>'
                     for t in plc) + '</dd>'
             pmap = {s: printed[v].get(s, '') for s in range(max(0, first - 2), min(int(m['pages']), last + 3))}
             body = f'''<div class="reader">
-<article class="text">
-<p class="meta"><a href="../../issues/{d}.html">{nice_date(d)}</a> · {esc(SECTION_NAME.get(r['section'], r['section']))}
+<span hidden data-pagefind-filter="section">{esc(sec_name)}</span><span hidden data-pagefind-filter="year">{d[:4]}</span>
+<span hidden data-pagefind-meta="date">{nice_date(d)}{(' · p. ' + esc(r['_page'])) if r['_page'] else ''}</span>
+<article class="text" data-pagefind-body data-pagefind-sort="date:{d}">
+<p class="meta" data-pagefind-ignore><a href="{u(P, 'issues/' + d + '.html')}">{nice_date(d)}</a> · {esc(sec_name)}
 {(' · p. ' + esc(r['_page'])) if r['_page'] else ''}</p>
 <h1>{esc(r['_title'])}</h1>
 {body_html}
-<dl class="details">
-<dt>Issue</dt><dd><a href="../../issues/{d}.html">{nice_date(d)}</a>, vol. {esc(vol)}{(', no. ' + esc(iss)) if iss else ''}</dd>
-<dt>Section</dt><dd>{esc(SECTION_NAME.get(r['section'], r['section']))}</dd>
+<dl class="details" data-pagefind-ignore>
+<dt>Issue</dt><dd><a href="{u(P, 'issues/' + d + '.html')}">{nice_date(d)}</a>, vol. {esc(vol)}{(', no. ' + esc(iss)) if iss else ''}</dd>
+<dt>Section</dt><dd>{esc(sec_name)}</dd>
 {('<dt>Contents title</dt><dd>' + esc(r['toc_title']) + (', p. ' + esc(r['toc_page']) if r['toc_page'] else '') + '</dd>') if r['toc_title'] else ''}
 <dt>Pages</dt><dd>scan {first + 1}{('–' + str(last + 1)) if last != first else ''}{(' · printed p. ' + esc(r['_page'])) if r['_page'] else ''}</dd>
 {('<dt>Subheads</dt><dd>' + esc('; '.join(title_case(x) for x in subs[:12])) + '</dd>') if subs else ''}
@@ -474,7 +516,7 @@ def main():
 <dt>Source</dt><dd><a href="https://archive.org/details/{esc(ia)}">Internet Archive scan</a> ·
 OCR: Chandra 2, <a href="https://github.com/jburnford/ocr_13">ocr_13</a> (CC0) · text not corrected by hand</dd>
 </dl>
-<div class="pager"><span>{('← <a href="' + prev_a['_id'].split('/', 1)[1] + '.html">' + esc(prev_a['_title']) + '</a>') if prev_a else ''}</span>
+<div class="pager" data-pagefind-ignore><span>{('← <a href="' + prev_a['_id'].split('/', 1)[1] + '.html">' + esc(prev_a['_title']) + '</a>') if prev_a else ''}</span>
 <span>{('<a href="' + next_a['_id'].split('/', 1)[1] + '.html">' + esc(next_a['_title']) + '</a> →') if next_a else ''}</span></div>
 </article>
 <aside class="scan" data-ia="{esc(ia)}" data-first="{first}" data-last="{last}" data-max="{int(m['pages']) - 1}"
@@ -485,13 +527,9 @@ OCR: Chandra 2, <a href="https://github.com/jburnford/ocr_13">ocr_13</a> (CC0) �
 <div class="view"><img loading="eager" alt=""></div>
 </aside>
 </div>'''
-            with open(os.path.join(a.out, 'a', r['_id'] + '.html'), 'w', encoding='utf-8') as fh:
-                fh.write(page(r['_title'], body, 2, scripts='<script src="../../assets/article.js"></script>'))
-            plain = PAGE_TOKEN.sub('', text)
-            first_words = re.sub(r'^[§\s]*', '', plain.split('\n')[0])[:160]
-            search.append({'u': r['_id'], 'd': d, 'dn': nice_date(d), 's': r['section'], 't': esc(r['_title']),
-                           'p': r['_page'], 'k': esc(', '.join(t['label'] for t in (com[:4] + plc[:4]))),
-                           'x': esc(first_words)})
+            write(os.path.join(a.out, P, 'a', r['_id'] + '.html'),
+                  page(r['_title'], body, scripts=f'<script src="{u(HUB, "assets/article.js")}"></script>'))
+            n_art += 1
 
         # issue page
         secs = collections.OrderedDict()
@@ -499,7 +537,7 @@ OCR: Chandra 2, <a href="https://github.com/jburnford/ocr_13">ocr_13</a> (CC0) �
             secs.setdefault(r['section'], []).append(r)
         toc = ''.join(
             f'<h2 class="sec">{esc(SECTION_NAME.get(s, s))}</h2><ul class="plain toc">' + ''.join(
-                f'<li><a href="../a/{r["_id"]}.html">{esc(r["_title"])}</a><span class="pg">'
+                f'<li><a href="{u(P, "a/" + r["_id"] + ".html")}">{esc(r["_title"])}</a><span class="pg">'
                 f'{("p. " + esc(r["_page"])) if r["_page"] else ""}</span></li>' for r in rs) + '</ul>'
             for s, rs in secs.items())
         prev_i = issues[ii - 1] if ii else None
@@ -508,36 +546,41 @@ OCR: Chandra 2, <a href="https://github.com/jburnford/ocr_13">ocr_13</a> (CC0) �
 {esc(m['pages'])} scan pages · <a href="https://archive.org/details/{esc(ia)}">scan at the Internet Archive</a></p>
 <h1>The Economist, {nice_date(d)}</h1>
 <div class="toc">{toc}</div>
-<div class="pager"><span>{('← <a href="' + iso_date(prev_i) + '.html">' + nice_date(iso_date(prev_i)) + '</a>') if prev_i else ''}</span>
-<span>{('<a href="' + iso_date(next_i) + '.html">' + nice_date(iso_date(next_i)) + '</a> →') if next_i else ''}</span></div></main>'''
-        with open(os.path.join(a.out, 'issues', d + '.html'), 'w', encoding='utf-8') as fh:
-            fh.write(page(f'The Economist, {nice_date(d)}', body, 1))
+<div class="pager"><span>{('← <a href="' + issue_url(prev_i) + '">' + nice_date(iso_date(prev_i)) + '</a>') if prev_i else ''}</span>
+<span>{('<a href="' + issue_url(next_i) + '">' + nice_date(iso_date(next_i)) + '</a> →') if next_i else ''}</span></div></main>'''
+        write(os.path.join(a.out, P, 'issues', d + '.html'), page(f'The Economist, {nice_date(d)}', body))
 
-    # index
-    years = collections.OrderedDict()
-    for v in issues:
-        d = iso_date(v)
-        years.setdefault(d[:4], []).append(d)
-    yhtml = ''
-    for y, ds in years.items():
-        months = collections.OrderedDict()
-        for d in ds:
-            months.setdefault(int(d[5:7]), []).append(d)
-        yhtml += f'<div class="year"><h3>{y}</h3>' + ''.join(
-            f'<div class="mo"><span class="small">{MONTHS[mo - 1][:3]}</span>' + ''.join(
-                f'<a href="issues/{d}.html">{int(d[8:])}</a>' for d in dd) + '</div>' for mo, dd in months.items()) + '</div>'
-    n_art = len(search)
+    dates = [iso_date(v) for v in issues]
+    years = sorted({d[:4] for d in dates})
+    live = [f'{HUB}_{s}_{e}' for s, e in reversed(PERIODS) if f'{HUB}_{s}_{e}' in sites]
+    span = ', '.join(f'{nice_date(min(ds))} – {nice_date(max(ds))}' if len(ds) > 1 else nice_date(ds[0])
+                     for ds in ([d for d in dates if period_site(d[:4]) == P] for P in reversed(live)))
+
+    # hub index
     body = f'''<main class="page"><h1>{esc(SITE_TITLE)}</h1>
-<p class="lede">{esc(SITE_SUB)}. {len(issues)} weekly issues, {n_art:,} articles: leaders, notes on business and
-finance, foreign and colonial correspondence, letters, reviews, company meetings and the commercial reports.</p>
-<form class="search-box" action="search.html"><input type="search" name="q" placeholder="Search titles, commodities, places…">
+<p class="lede">{esc(SITE_SUB)}. Now {len(issues):,} issues ({esc(span)}), {n_art:,} articles: leaders, notes on
+business and finance, foreign and colonial correspondence, letters, reviews, company meetings and the commercial
+reports. More years follow as their OCR is finished.</p>
+<form class="search-box" action="{u(HUB, 'search.html')}"><input type="search" name="q" placeholder="Search the text of every article…">
 <button>Search</button></form>
-<div class="years">{yhtml}</div>
+{calendar(dates)}
 <p class="small" style="margin-top:2rem">An independent reading edition made from public-domain scans for the
-Global Ghost Acres project. Not affiliated with The Economist Group. <a href="about.html">About the text and its limits</a>.</p>
+Global Ghost Acres project. Not affiliated with The Economist Group. <a href="{u(HUB, 'about.html')}">About the text and its limits</a>.</p>
 </main>'''
-    with open(os.path.join(a.out, 'index.html'), 'w', encoding='utf-8') as fh:
-        fh.write(page('Issues', body, 0))
+    write(os.path.join(hub, 'index.html'), page('Issues', body))
+
+    # period indexes
+    for s, e in PERIODS:
+        P = f'{HUB}_{s}_{e}'
+        if P not in sites:
+            continue
+        pd = [d for d in dates if period_site(d[:4]) == P]
+        body = f'''<main class="page"><p class="meta"><a href="{u(HUB)}">{esc(SITE_TITLE)}</a></p>
+<h1>The Economist, {s}–{e}</h1>
+<p class="lede">{len(pd):,} issues read so far. <a href="{u(HUB, 'search.html')}">Search every period</a>.</p>
+{calendar(pd)}</main>'''
+        write(os.path.join(a.out, P, 'index.html'), page(f'{s}–{e}', body))
+        write(os.path.join(a.out, P, '.nojekyll'), '')
 
     # tag pages
     def tag_pages(idx, kind, folder, index_name, heading):
@@ -549,47 +592,48 @@ Global Ghost Acres project. Not affiliated with The Economist Group. <a href="ab
             for row in rows:
                 by_year.setdefault(row[0][:4], []).append(row)
             lst = ''.join(f'<h2>{y}</h2><ul class="plain">' + ''.join(
-                f'<li><a href="../a/{u}.html">{esc(t)}</a> <span class="small">{nice_date(dd)} · '
+                f'<li><a href="{u(period_site(dd[:4]), "a/" + uu + ".html")}">{esc(t)}</a> <span class="small">{nice_date(dd)} · '
                 f'{esc(SECTION_NAME.get(s, s))} · {n} mention{"s" if n > 1 else ""}</span></li>'
-                for dd, u, t, s, n in yr) + '</ul>' for y, yr in by_year.items())
+                for dd, uu, t, s, n in yr) + '</ul>' for y, yr in by_year.items())
             ext = (f'<a href="https://www.wikidata.org/wiki/{tid}">Wikidata {tid}</a>' if kind == 'p'
                    else f'concept {esc(tid)} in the Global Ghost Acres vocabulary')
             body = f'''<main class="page"><p class="meta">{heading} · {ext}</p><h1>{esc(lab)}</h1>
 <p class="small">{len(rows)} articles print a name for this {'commodity' if kind == 'c' else 'place'}. A name is a
 finding aid, not a finding: read the article.</p>{lst}</main>'''
-            fn = tid.replace(':', '-') + '.html'
-            with open(os.path.join(a.out, folder, fn), 'w', encoding='utf-8') as fh:
-                fh.write(page(lab, body, 1))
+            write(os.path.join(hub, folder, tid.replace(':', '-') + '.html'), page(lab, body))
         lst = '<ul class="plain">' + ''.join(
-            f'<li><a href="{folder}/{tid.replace(":", "-")}.html">{esc(labels[(kind, tid)])}</a> '
+            f'<li><a href="{u(HUB, folder + "/" + tid.replace(":", "-") + ".html")}">{esc(labels[(kind, tid)])}</a> '
             f'<span class="small">{len(rows)} articles</span></li>' for tid, rows in items) + '</ul>'
-        with open(os.path.join(a.out, index_name), 'w', encoding='utf-8') as fh:
-            fh.write(page(heading, f'<main class="page"><h1>{heading}</h1>{lst}</main>', 0))
+        write(os.path.join(hub, index_name), page(heading, f'<main class="page"><h1>{heading}</h1>{lst}</main>'))
 
     tag_pages(commodity_idx, 'c', 'commodity', 'commodities.html', 'Commodities')
     tag_pages(place_idx, 'p', 'place', 'places.html', 'Places')
 
-    # search
-    with open(os.path.join(a.out, 'data', 'articles.json'), 'w', encoding='utf-8') as fh:
-        json.dump({'sections': SECTION_NAME, 'articles': search}, fh, ensure_ascii=False, separators=(',', ':'))
-    opts = ''.join(f'<option value="{s}">{esc(n)}</option>' for s, n in SECTIONS)
-    yopts = ''.join(f'<option value="{y}">{y}</option>' for y in years)
+    # search: every period's Pagefind index, merged in the browser
+    pf = live[0] + '/pagefind/'
     body = f'''<main class="page"><h1>Search</h1>
-<div class="search-box"><input type="search" id="q" placeholder="e.g. rubber Malaya, Brazil coffee, Ceylon tea">
-<select id="sec"><option value="">All sections</option>{opts}</select>
-<select id="y0"><option value="">All years</option>{yopts}</select></div>
-<p class="small" id="count"></p><div id="out"></div>
-<p class="small">Searches article titles, the commodities and places each article names, and its first words.
-Full-text search is to come.</p></main>'''
-    with open(os.path.join(a.out, 'search.html'), 'w', encoding='utf-8') as fh:
-        fh.write(page('Search', body, 0, scripts='<script src="assets/search.js"></script>'))
+<p class="small">Searches the full text of every article ({n_art:,}), with filters for section and year. Words are
+matched as the OCR read them: try other spellings, and read the scan.</p>
+<div id="search" data-bundles="{esc(json.dumps(live))}"></div>
+<noscript><p class="warn">Search needs JavaScript.</p></noscript></main>'''
+    write(os.path.join(hub, 'search.html'), page('Search', body,
+          extra_head=f'\n<link rel="stylesheet" href="/{pf}pagefind-ui.css">',
+          scripts=f'<script src="/{pf}pagefind-ui.js"></script><script src="{u(HUB, "assets/search.js")}"></script>'))
+
+    # old single-site addresses (/the_economist/a/..., /issues/...) -> their period site
+    periods_js = json.dumps([[s, e, f'{HUB}_{s}_{e}'] for s, e in PERIODS])
+    body = f'''<main class="page"><h1>Page not found</h1>
+<p>Try the <a href="{u(HUB)}">list of issues</a> or <a href="{u(HUB, 'search.html')}">search</a>.</p></main>
+<script>(function(){{const m=location.pathname.match(/^\\/{HUB}\\/(a|issues)\\/(\\d{{4}})(.*)$/); if(!m) return;
+for(const [s,e,p] of {periods_js}) if(+m[2]>=s&&+m[2]<=e){{location.replace('/'+p+'/'+m[1]+'/'+m[2]+m[3]); return;}}}})();</script>'''
+    write(os.path.join(hub, '404.html'), page('Page not found', body))
 
     built = datetime.date.today().isoformat()
+    sites_list = ''.join(f'<li><a href="{u(P)}">{P}</a>: {sites[P]:,} issues</li>' for P in reversed(live))
     body = f'''<main class="page"><h1>About this edition</h1>
 <p>This site reads the issues of <i>The Economist</i> that are in the public domain and scanned at the
-<a href="https://archive.org/">Internet Archive</a>: the issue of 1 January 1870 and the weekly issues from January 1908
-to April 1915. More years will follow as their OCR is finished. It is an independent reading edition, not affiliated
-with The Economist Group.</p>
+<a href="https://archive.org/">Internet Archive</a>: now {esc(span)}. More years will follow as their OCR is
+finished. It is an independent reading edition, not affiliated with The Economist Group.</p>
 <h2>How the text was made</h2>
 <p>Each page was read by Chandra 2 OCR (the text is published as <a href="https://github.com/jburnford/ocr_13">ocr_13</a>,
 CC0). The issue is split into articles at the headings its own table of contents lists; other headings are kept as
@@ -603,18 +647,24 @@ the scan. Prices and quantities quoted in the prose may carry OCR errors.</p>
 <p>Each article lists the commodities and places it names, matched against the Global Ghost Acres commodity
 gazetteer and a curated table of growths, ports and markets linked to Wikidata as the places were at the time. A tag
 says a name is printed in the article; it is a finding aid, not a finding.</p>
+<h2>Search</h2>
+<p>Search covers the full text of every article. Each period below is its own site with its own index
+(<a href="https://pagefind.app/">Pagefind</a>); the search page asks all of them at once.</p>
+<ul>{sites_list}</ul>
 <h2>Citing</h2>
 <p>Each article has a fixed address and a citation to the printed page. Cite the printed issue and page; the
 address helps others find the text.</p>
 <p class="small">Built {built} from ocr_13 by <code>scripts/build_economist_site.py</code> in the
 <a href="https://github.com/jburnford/spark-drive-archive">Global Ghost Acres</a> repository.</p></main>'''
-    with open(os.path.join(a.out, 'about.html'), 'w', encoding='utf-8') as fh:
-        fh.write(page('About', body, 0))
-    with open(os.path.join(a.out, '.nojekyll'), 'w') as fh:
-        fh.write('')
-    print(f'wrote {len(issues)} issues, {n_art} articles, {len(commodity_idx)} commodities, '
-          f'{len(place_idx)} places to {a.out}')
+    write(os.path.join(hub, 'about.html'), page('About', body))
+    write(os.path.join(hub, '.nojekyll'), '')
 
+    if a.pagefind:
+        for P in live:
+            subprocess.run(['npx', '-y', PAGEFIND, '--site', os.path.join(a.out, P)], check=True)
+    print(f'wrote {len(issues)} issues, {n_art} articles, {len(commodity_idx)} commodities, '
+          f'{len(place_idx)} places; sites: {HUB}, ' + ', '.join(f'{P} ({sites[P]} issues)' for P in live)
+          + f' in {a.out}')
 
 if __name__ == '__main__':
     main()

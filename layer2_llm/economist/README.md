@@ -120,8 +120,22 @@ place table) each article names, with counts. Tags are finding aids: a name prin
 
 ## Reading site
 
-`scripts/build_economist_site.py --ocr-root <ocr_13>` writes `build/economist_site/`, a static site: each article's
+`scripts/build_economist_site.py --ocr-root <ocr_13> --pagefind` writes `build/economist_sites/`: each article's
 text beside the scan of its page (loaded from the Internet Archive item, page `n{scan}`; no scan is copied), which
-follows the text as it is read; issue contents by section; commodity and place pages; search over titles, tags and
-dates; a citation to the printed page for each article. Addresses are `a/<date>/p<printed page>-<title slug>.html`.
-It is meant to be published as a standalone site (`jburnford/the_economist`); the code and data stay here.
+follows the text as it is read; issue contents by section; commodity and place pages; full-text search; a citation
+to the printed page for each article. The code and data stay here; each site is published from its own repository.
+
+The full run (about 8,000 items) is too big for one GitHub Pages site (1 GB) and one search index (a trial index of
+23,687 articles took 8.8 GB of memory), so the site is split by period, all served from jimclifford.ca:
+
+- `the_economist` (hub, `jburnford/the_economist`): the issue calendar, commodity and place pages, search, about,
+  shared CSS and JavaScript, and a 404 page that sends the first, single-site addresses to their period site.
+- `the_economist_<start>_<end>` (`jburnford/the_economist_<start>_<end>`), for 1843–1869, 1870–1889, 1890–1907 and
+  1908–1925: the issue and article pages, `a/<date>/p<printed page>-<title slug>.html`, and the period's
+  [Pagefind](https://pagefind.app/) index (`npx pagefind@1.6.0`, run at build time only; nothing is installed in
+  the sites). A period site exists once it has an issue.
+
+The search page loads every period's index with Pagefind's `mergeIndex`, with filters for section and year. Links
+are root-relative, so test by serving `build/economist_sites` itself. The period boundaries are part of every
+article's address: never change them. At 1908–1915, the period site is 334 MB (113 MB of it index) in about 48,800
+files, about 14 KB an article, so each full period should stay under 1 GB.
