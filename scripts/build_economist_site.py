@@ -258,6 +258,36 @@ def page(title, body, depth, extra_head='', scripts=''):
 
 PAGE_TOKEN = re.compile(r'⟦p(\d+)⟧')
 
+# Chandra writes fractions as LaTeX ($4\frac{3}{8}$) and dollar signs as \$. Show them as print does.
+VULGAR = {'1/2': '½', '1/4': '¼', '3/4': '¾', '1/8': '⅛', '3/8': '⅜', '5/8': '⅝', '7/8': '⅞',
+          '1/3': '⅓', '2/3': '⅔'}
+SUP = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
+SUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
+FRAC = re.compile(r'\\frac\s*\{\s*(\d{1,3})\s*\}\s*\{\s*(\d{1,3})\s*\}')
+MATH = re.compile(r'\$([^$\n]{1,60}?)\$')
+
+
+def _frac(m):
+    a, b = m.group(1), m.group(2)
+    return VULGAR.get(f'{a}/{b}') or f'{a.translate(SUP)}⁄{b.translate(SUB)}'
+
+
+def tidy_math(s):
+    if '$' not in s and '\\frac' not in s:
+        return s
+    s = s.replace('\\$', '\ue000')
+
+    def span(m):
+        if '\\' not in m.group(1) and '^' not in m.group(1):
+            return m.group(0)          # plain dollar amounts: leave alone
+        inner = FRAC.sub(_frac, m.group(1)).replace('\\,', '').replace('\\ ', ' ')
+        inner = re.sub(r'\^\{?\\circ\}?', '°', inner)
+        return m.group(0) if '\\' in inner or '{' in inner else inner.strip()
+
+    s = MATH.sub(span, s)
+    s = FRAC.sub(_frac, s)
+    return s.replace('\ue000', '$')
+
 
 def render_text(text, printed, ia):
     """Article text (paragraphs, § subheads, [table], ⟦pN⟧ page marks) to HTML."""
@@ -273,7 +303,7 @@ def render_text(text, printed, ia):
 
     last_page = None
     for para in text.split('\n'):
-        para = para.strip()
+        para = tidy_math(para.strip())
         if not para:
             continue
         m = PAGE_TOKEN.search(para)
