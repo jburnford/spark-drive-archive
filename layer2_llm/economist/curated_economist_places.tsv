@@ -62,7 +62,7 @@ Bassein	shipment	Q870103	Pathein	oep:port_bassein	exact	port_gazetteer	Bassein r
 Moulmein	shipment	Q685941	Mawlamyine	oep:port_moulmein	exact	archive	Moulmein rice
 Mergui	shipment	Q1018163	Myeik		exact	archive	Mergui goods
 Guzerat	hold						Guzerat rapeseed and linseed; archive links the modern state of Gujarat (Q1061, formed 1960); no period item for the region found: needs a decision
-Wynaad	hold						Wynaad coffee; Wayanad district (Q1364427) dates from 1980; snapshot item Q26777773 has no description: needs a decision
+Wynaad	growth	Q26777773	Wynaad		same_area		Wynaad coffee and pepper, 1908-13: the planting district, a taluk of Malabar District (Madras Presidency) with no item of its own; Q26777773 is the Wynaad plateau (GeoNames 1252828), the land the growth came from. Not Wayanad district (Q1364427, formed 1980) or the wildlife sanctuary (Q3595858)
 Java	growth	Q3757	Java		exact	cust4_origins	Java tea, sugar, cocoa; CUST 4 link
 White Java	growth	Q3757	Java		exact	cust4_origins	white Java sugar
 Javas	growth	Q3757	Java		exact	cust4_origins	plural trade name for Java sugar

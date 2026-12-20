@@ -1,0 +1,20 @@
+# Commodity-gazetteer forms left out when tagging Economist articles (scripts/tag_economist_articles.py):
+# in The Economist's prose they mostly mean something other than the goods. Checked on ocr_13 1.0.0
+# (1908-15) by the most frequent forms in tagged articles.
+surface_norm	rationale
+books	reviews, "books received", company books: not the trade good
+turkey	the Ottoman Empire, not the bird
+peru	the country, not Peruvian bark or balsam
+train	railway trains, not train oil
+chair	the chair of a company meeting
+deals	transactions; timber deals are rare in this prose
+shot	"shot" as verb and in idioms
+pitch	verb and idiom
+hide	verb ("to hide")
+orange	Orange Free State, Orange River Colony
+martin	a surname (Martin's Bank, Sir R. Martin)
+fisher	a surname (Lord Fisher, Irving Fisher)
+elder	a surname (Elder Dempster)
+stone	the weight, and stone buildings
+blood	idiom ("new blood"); dried blood is rare here
+boxes	packaging and ballot boxes

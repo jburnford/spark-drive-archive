@@ -62,8 +62,11 @@ The names printed in the paragraphs, as places of the years printed, each with a
 - **shipment**: a port of shipment that names the goods and stands for its hinterland (Santos coffee, Para rubber,
   Manila hemp, Singapore pepper, Calcutta linseed);
 - **market**: where they were sold, priced, delivered or processed (London, Hull, Hamburg f.o.b., Dundee);
-- **not_place** (Palm oil, town tallow, Maragogipe coffee, brokers and estate companies) and **hold** (11 names
-  that need a decision: Guzerat, Wynaad, some China tea districts and estate marks).
+- **not_place** (Palm oil, town tallow, Maragogipe coffee, brokers and estate companies) and **hold** (10 names
+  that need a decision: Guzerat, some China tea districts and estate marks). Guzerat is always the "yellow
+  Guzerat" grade of rapeseed, named for Gujarat; it waits for an item for the region as it was. Wynaad is linked
+  to the Wynaad plateau (Q26777773, `same_area`): the planting taluk of Malabar has no item, and Wayanad district
+  dates from 1980.
 
 QIDs are reused from CUST 4 origins, Layer 1, the archive layer, the port gazetteer and the text pilot wherever the
 project already links the name, so the layers join; the rest were taken from the Wikidata snapshot of 2026-11-09 and
@@ -92,3 +95,33 @@ there): in the port gazetteer "Lagos" is Lagos in Portugal (Q732548), "Cleveland
 "La Plata" the Argentine city (Q44059), "Rio Grande" a river in Guinea-Bissau (Q10361613) and "Palm" is Palma.
 The archive layer's Guzerat is the modern state of Gujarat (Q1061, formed 1960) and its Dacca the modern capital
 (Q1354): worth a look there.
+
+## Articles (whole issues)
+
+`scripts/parse_economist_articles.py --ocr-root <ocr_13>` splits every weekly issue into articles and writes
+`build/economist/economist_articles.tsv.gz` (one row per article: section, title, contents title and page, scan
+and printed pages, subheads, tables counted, text) and `economist_article_issues.tsv` (per issue: contents titles,
+how many were matched). Each issue of 1908–15 prints a table of contents, and the parser lets it decide which
+headings start an article: a heading that matches a contents title starts one, a section heading (Notes on
+Business and Finance, Foreign and Colonial Correspondence, Company Meetings…) sets the section, run-in bold titles
+start the Notes and the Correspondence, a heading naming a company starts a meeting report, and any other heading
+is a subhead. The text keeps its paragraphs (joined across page turns), marks subheads (`§ `), tables (`[table]`,
+not read: the figures are Chandra's) and where each scan page begins (`⟦pN⟧`).
+
+On ocr_13 1.0.0: 24,070 articles from 382 weekly issues (377 with a contents table). 85% of contents titles start an
+article; most of the rest are the statistical pages (Price Current, Stock Market Prices, Bank Returns, Hamburg
+Coffee and Sugar), which are tables. Leaders, Notes, Correspondence, Letters and Reviews were checked against the
+contents and the scans of sample issues (1910, 1913). The produce report is better read from `parse_economist.py`,
+which skips the advertisements printed inside it; the site uses that.
+
+`scripts/tag_economist_articles.py` writes `economist_article_tags.tsv.gz`: the commodities (commodity gazetteer
+forms, less `ambiguous_alone` and the words in `curated_economist_article_skip_forms.tsv`) and places (the curated
+place table) each article names, with counts. Tags are finding aids: a name printed is not a finding.
+
+## Reading site
+
+`scripts/build_economist_site.py --ocr-root <ocr_13>` writes `build/economist_site/`, a static site: each article's
+text beside the scan of its page (loaded from the Internet Archive item, page `n{scan}`; no scan is copied), which
+follows the text as it is read; issue contents by section; commodity and place pages; search over titles, tags and
+dates; a citation to the printed page for each article. Addresses are `a/<date>/p<printed page>-<title slug>.html`.
+It is meant to be published as a standalone site (`jburnford/the_economist`); the code and data stay here.
