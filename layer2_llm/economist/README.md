@@ -16,7 +16,7 @@ issue date, scan page, printed page, the lead as printed, and the commodity conc
 |---|---|
 | Issues in ocr_13 1.0.0 | 501: 382 weekly, 82 monthly trade supplements, 8 commercial histories, 15 other supplements, 14 volume indexes |
 | Weekly issues with the report found | 378 of 382 (the other 4 are part-scans, 22–30 pages) |
-| Paragraphs | 14,910 (12,182 one commodity, 1,251 sugar sub-markets, 1,467 group paragraphs such as METALS, OILS, DRUGS) |
+| Paragraphs | 16,518 (13,520 one commodity, 1,349 sugar sub-markets, 1,639 group paragraphs such as METALS, OILS, DRUGS; 2,359 of them in the Postscript) |
 | Concepts reached through the lead | 52 |
 
 ## Files
@@ -33,16 +33,22 @@ issue date, scan page, printed page, the lead as printed, and the commodity conc
 
 ## How the parse works, and its limits
 
-- The report starts at its heading and ends at the next section heading of the stock lists or the meat and cattle
-  markets. An advertisement or other heading in the column pauses it; a known lead within the next scan page
-  resumes it.
+- The report starts at its heading, or at its dateline ("Mincing Lane, February 21.") where the OCR lost the
+  heading. A section heading of the stock lists, the Price Current or the meat and cattle markets stops it; an
+  advertisement or other heading in the column pauses it, and it gives up after a scan page with no known lead.
+  But the report runs on in columns beside the Price Current and stock tables, so a stop only suspends it: the
+  next paragraph that opens with a curated lead and has text takes it up again. Leads are read bold
+  (`**SUGAR.**—`), plain with a dash (`SUGAR.—`) or bare (`RUM steady`, taken only when the whole lead is curated).
+  Before suspension (2026-12-20) the parse missed about 1,130 paragraphs, mostly at the end of the report
+  (cottonseed, turpentine, linseed, rapeseed, petroleum, tallow); about 140 are still missed, mostly where the
+  OCR reads them before the report's heading.
 - Paragraphs the OCR ran together are split at a known lead inside the text (`split_inline`).
 - A paragraph that stops mid-sentence at the foot of a page takes the first line of the next page (`run_on`) and
   nothing more, because the next page is often another report. Some continuations are lost that way: low recall,
   by choice.
 - `(Continued on page N)` jumps are followed to `(Continued from page N)` (`continued`).
 - The microfilm sometimes repeats a page; repeated paragraphs are dropped.
-- Paragraphs over 2,500 characters are flagged `check_long` (10): read them before use.
+- Paragraphs over 2,500 characters are flagged `check_long` (13): read them before use.
 - Tables inside a paragraph (imports, deliveries and stocks; Santos futures) are counted, not parsed.
 - **Figures are not checked.** Prices, package counts, tonnages and stocks in the paragraphs are raw Chandra OCR:
   digits can be misread and table rows can slip. This layer uses the paragraphs for which goods and which origins
@@ -75,9 +81,9 @@ meant, when a trade grade is only named for a place (Ferozepore rapeseed), or wh
 modern item covers the same ground (Lampong, Dacca district).
 
 `scripts/link_economist_places.py` writes `build/economist/economist_paragraph_places.tsv.gz`: one row per curated
-name printed in a paragraph, with its commodity, role, QID and the words around it. On ocr_13 1.0.0: 44,990
-mentions; 71% of paragraphs name at least one growth or port of shipment; 984 distinct commodity-place pairs over
-194 places. A row says the name was printed in that week's report on that commodity. Mostly that is a growth sold
+name printed in a paragraph, with its commodity, role, QID and the words around it. On ocr_13 1.0.0: 49,319
+mentions; 71% of paragraphs name at least one growth or port of shipment; 1,102 distinct concept-place pairs over
+218 places (a group paragraph counts as one concept). A row says the name was printed in that week's report on that commodity. Mostly that is a growth sold
 that week, but it can be news ("reticence on the part of India"): read the context before using a row as a finding.
 
 **Ports.** Each shipment and market name carries the port gazetteer's `port_id` (`oep:port_*`; 85 of 97), found by
@@ -122,10 +128,8 @@ Company). 377 issues now have one produce report; produce paragraphs remain unde
 (misspelt or comma leads, a line broken by a page turn), down from 81. Run `parse_economist.py` first.
 
 The produce report is better read from `parse_economist.py`, which skips the advertisements printed inside it; the
-site uses that, and adds the report's paragraphs with a curated lead that `parse_economist.py` missed. There are
-about 1,130 of these, in 255 reports, mostly from the end of the report (cottonseed, turpentine, linseed,
-rapeseed, petroleum, tallow), where it runs on beside the stock tables: a gap in `economist_produce_paragraphs`
-itself, not yet fixed.
+site uses that, and adds the report's paragraphs with a curated lead that `parse_economist.py` still misses (137,
+in 103 reports).
 
 `scripts/tag_economist_articles.py` writes `economist_article_tags.tsv.gz`: the commodities (commodity gazetteer
 forms, less `ambiguous_alone` and the words in `curated_economist_article_skip_forms.tsv`) and places (the curated
