@@ -2,79 +2,80 @@
 # A works on the map is classed by its label, so it reaches a draft industry; this table says which v5 trades (and so which processes and materials) that class can stand for. It does not say what a particular works made.
 # relation: same (the draft industry and the trade cover the same work) | one_of (the draft industry is spread over several trades; each is a possibility, not a finding) | part (the draft industry is one part of a wider trade).
 # basis: proposed = drafted from the two lists' labels and scope notes on 2026-12-20, not yet reviewed.
-draft_industry_id	trade_id	relation	basis	note
-draft:brewing_malting	trade:brewing_and_malting	same	proposed	
-draft:distilling	trade:spirit_distilling	one_of	proposed	
-draft:distilling	trade:spirit_compounding_rectifying_and_methylating	one_of	proposed	London's distillers were largely rectifiers and compounders.
-draft:sugar_refining	trade:sugar_and_glucose	same	proposed	
-draft:grain_milling	trade:grain_milling	same	proposed	
-draft:confectionery	trade:cocoa_confectionery_and_fruit_preserving	part	proposed	The trade also takes in fruit preserving.
-draft:food_preserving	trade:preserved_meat_poultry_and_fish_pickle_sauce_and	one_of	proposed	
-draft:food_preserving	trade:cocoa_confectionery_and_fruit_preserving	one_of	proposed	Jam and preserves.
-draft:food_preserving	trade:bread_and_biscuit	one_of	proposed	
-draft:aerated_waters	trade:aerated_waters_cider_british_made_wines_non_alco	part	proposed	The trade also takes in vinegar, cider and British wines.
-draft:tobacco	trade:tobacco	same	proposed	
-draft:heavy_chemicals	trade:chemicals_coal_tar_products_drugs_and_perfumery	part	proposed	
-draft:manures	trade:fertilizer_glue_sheep_dip_and_disinfectant	part	proposed	
-draft:animal_byproducts	trade:fertilizer_glue_sheep_dip_and_disinfectant	one_of	proposed	Glue, size and gelatine.
-draft:animal_byproducts	trade:oil_and_tallow	one_of	proposed	Tallow melting.
-draft:soap	trade:soap_and_candle	part	proposed	
-draft:candles	trade:soap_and_candle	part	proposed	
-draft:paint_varnish	trade:paint_colour_and_varnish	one_of	proposed	
-draft:paint_varnish	trade:ink_gum_and_sealing_wax	one_of	proposed	Printing ink.
-draft:drugs_perfumery	trade:chemicals_coal_tar_products_drugs_and_perfumery	part	proposed	
-draft:matches_explosives	trade:match_and_firelighter	one_of	proposed	
-draft:matches_explosives	trade:explosives_ammunition_and_fireworks	one_of	proposed	
-draft:oil_seed_refining	trade:seed_crushing	one_of	proposed	
-draft:oil_seed_refining	trade:oil_and_tallow	one_of	proposed	Oil refining other than seed crushing.
-draft:gas_coke	trade:gas_undertakings	same	proposed	
-draft:tar_asphalt	trade:chemicals_coal_tar_products_drugs_and_perfumery	one_of	proposed	Coal tar distilling.
-draft:tar_asphalt	trade:glass_stone_roofing_felts_and_miscellaneous	one_of	proposed	Asphalt and paving blocks.
-draft:smelting_refining	trade:lead_tin_zinc_and_other_metal	one_of	proposed	
-draft:smelting_refining	trade:copper_and_brass	one_of	proposed	
-draft:smelting_refining	trade:gold_and_silver_refining	one_of	proposed	
-draft:smelting_refining	trade:iron_and_steel	one_of	proposed	
-draft:founding	trade:iron_and_steel	one_of	proposed	Iron founding.
-draft:founding	trade:copper_and_brass	one_of	proposed	Brass founding.
-draft:founding	trade:typefounding_stereotyping_engraving_and_die_sink	one_of	proposed	Type founding.
-draft:metal_goods	trade:lead_tin_zinc_and_other_metal	one_of	proposed	Lead pipe and sheet.
-draft:metal_goods	trade:wire	one_of	proposed	
-draft:metal_goods	trade:tinplate	one_of	proposed	
-draft:metal_goods	trade:galvanised_sheet_hardware_hollow_ware_tinned_and	one_of	proposed	
-draft:metal_goods	trade:wrought_iron_and_steel_tube	one_of	proposed	
-draft:engineering	trade:engineering	part	proposed	
-draft:electrical	trade:engineering	part	proposed	The census puts electrical engineering in the engineering trades.
-draft:shipbuilding	trade:shipbuilding_and_marine_engineering	same	proposed	
-draft:vehicles	trade:carriage_cart_and_wagon	one_of	proposed	
-draft:vehicles	trade:cycle_and_motor	one_of	proposed	
-draft:textiles	trade:cotton	one_of	proposed	
-draft:textiles	trade:woollen_and_worsted	one_of	proposed	
-draft:textiles	trade:jute_hemp_and_linen	one_of	proposed	
-draft:textiles	trade:silk	one_of	proposed	
-draft:textiles	trade:cocoanut_fibre_horsehair_feather_and_sundry_vege	one_of	proposed	
-draft:dyeing_finishing	trade:bleaching_dyeing_printing_and_finishing	same	proposed	
-draft:rope	trade:rope_twine_and_net	one_of	proposed	
-draft:rope	trade:canvas_goods_and_sack	one_of	proposed	Sailcloth and sails.
-draft:leather	trade:leather	one_of	proposed	
-draft:leather	trade:fellmongery	one_of	proposed	
-draft:leather	trade:fancy_fur	one_of	proposed	
-draft:leather	trade:hatters_fur	one_of	proposed	
-draft:clothing	trade:clothing_handkerchief_and_millinery	one_of	proposed	
-draft:clothing	trade:boot_and_shoe	one_of	proposed	
-draft:clothing	trade:hat_bonnet_and_cap	one_of	proposed	
-draft:sawmilling	trade:timber	same	proposed	
-draft:cooperage	trade:coopering	same	proposed	
-draft:furniture_pianos	trade:furniture_house_furnishings_and_upholstery	one_of	proposed	
-draft:furniture_pianos	trade:musical_instruments	one_of	proposed	Pianos.
-draft:furniture_pianos	trade:brush	one_of	proposed	
-draft:paper	trade:paper	same	proposed	
-draft:printing	trade:printing_and_bookbinding	one_of	proposed	
-draft:printing	trade:printing_and_publishing_of_newspapers_and_other	one_of	proposed	
-draft:rubber	trade:indiarubber	same	proposed	
-draft:glass	trade:glass_stone_roofing_felts_and_miscellaneous	part	proposed	
-draft:pottery	trade:china_and_earthenware	one_of	proposed	
-draft:pottery	trade:brick_and_fireclay	one_of	proposed	Terracotta and fireclay goods.
-draft:building_materials	trade:cement	one_of	proposed	
-draft:building_materials	trade:brick_and_fireclay	one_of	proposed	
-draft:building_materials	trade:limestone_quarries_and_lime_kilns	one_of	proposed	Lime burning.
-draft:building_materials	trade:glass_stone_roofing_felts_and_miscellaneous	one_of	proposed	Artificial stone.
+# processes: the trade's processes this draft industry covers, as process ids joined by ';'. Empty = all of them. A works then reaches only those processes' materials. Named only where the trade plainly holds work the map classes apart.
+draft_industry_id	trade_id	relation	basis	note	processes
+draft:brewing_malting	trade:brewing_and_malting	same	proposed		
+draft:distilling	trade:spirit_distilling	one_of	proposed		
+draft:distilling	trade:spirit_compounding_rectifying_and_methylating	one_of	proposed	London's distillers were largely rectifiers and compounders.	
+draft:sugar_refining	trade:sugar_and_glucose	same	proposed		
+draft:grain_milling	trade:grain_milling	same	proposed		
+draft:confectionery	trade:cocoa_confectionery_and_fruit_preserving	part	proposed	The trade also takes in fruit preserving.	
+draft:food_preserving	trade:preserved_meat_poultry_and_fish_pickle_sauce_and	one_of	proposed		
+draft:food_preserving	trade:cocoa_confectionery_and_fruit_preserving	one_of	proposed	Jam and preserves.	
+draft:food_preserving	trade:bread_and_biscuit	one_of	proposed		
+draft:aerated_waters	trade:aerated_waters_cider_british_made_wines_non_alco	part	proposed	The trade also takes in vinegar, cider and British wines.	
+draft:tobacco	trade:tobacco	same	proposed		
+draft:heavy_chemicals	trade:chemicals_coal_tar_products_drugs_and_perfumery	part	proposed		
+draft:manures	trade:fertilizer_glue_sheep_dip_and_disinfectant	part	proposed		
+draft:animal_byproducts	trade:fertilizer_glue_sheep_dip_and_disinfectant	one_of	proposed	Glue, size and gelatine.	
+draft:animal_byproducts	trade:oil_and_tallow	one_of	proposed	Tallow melting.	
+draft:soap	trade:soap_and_candle	part	proposed	Soap boiling and the glycerine recovered from its lyes; candle making and paraffin wax refining are the candle works' part (Stage 2 soap test, 2026-12-21).	proc:soap_making;proc:soft_soap_boiling;proc:glycerine_recovery
+draft:candles	trade:soap_and_candle	part	proposed	Candle making, wax refining and the glycerine from splitting fats; soap boiling is the soap works' part (2026-12-21).	proc:candle_making;proc:paraffin_wax_refining;proc:glycerine_recovery
+draft:paint_varnish	trade:paint_colour_and_varnish	one_of	proposed		
+draft:paint_varnish	trade:ink_gum_and_sealing_wax	one_of	proposed	Printing ink.	
+draft:drugs_perfumery	trade:chemicals_coal_tar_products_drugs_and_perfumery	part	proposed		
+draft:matches_explosives	trade:match_and_firelighter	one_of	proposed		
+draft:matches_explosives	trade:explosives_ammunition_and_fireworks	one_of	proposed		
+draft:oil_seed_refining	trade:seed_crushing	one_of	proposed		
+draft:oil_seed_refining	trade:oil_and_tallow	one_of	proposed	Oil refining other than seed crushing.	
+draft:gas_coke	trade:gas_undertakings	same	proposed		
+draft:tar_asphalt	trade:chemicals_coal_tar_products_drugs_and_perfumery	one_of	proposed	Coal tar distilling.	
+draft:tar_asphalt	trade:glass_stone_roofing_felts_and_miscellaneous	one_of	proposed	Asphalt and paving blocks.	
+draft:smelting_refining	trade:lead_tin_zinc_and_other_metal	one_of	proposed		
+draft:smelting_refining	trade:copper_and_brass	one_of	proposed		
+draft:smelting_refining	trade:gold_and_silver_refining	one_of	proposed		
+draft:smelting_refining	trade:iron_and_steel	one_of	proposed		
+draft:founding	trade:iron_and_steel	one_of	proposed	Iron founding.	
+draft:founding	trade:copper_and_brass	one_of	proposed	Brass founding.	
+draft:founding	trade:typefounding_stereotyping_engraving_and_die_sink	one_of	proposed	Type founding.	
+draft:metal_goods	trade:lead_tin_zinc_and_other_metal	one_of	proposed	Lead pipe and sheet.	
+draft:metal_goods	trade:wire	one_of	proposed		
+draft:metal_goods	trade:tinplate	one_of	proposed		
+draft:metal_goods	trade:galvanised_sheet_hardware_hollow_ware_tinned_and	one_of	proposed		
+draft:metal_goods	trade:wrought_iron_and_steel_tube	one_of	proposed		
+draft:engineering	trade:engineering	part	proposed		
+draft:electrical	trade:engineering	part	proposed	The census puts electrical engineering in the engineering trades.	
+draft:shipbuilding	trade:shipbuilding_and_marine_engineering	same	proposed		
+draft:vehicles	trade:carriage_cart_and_wagon	one_of	proposed		
+draft:vehicles	trade:cycle_and_motor	one_of	proposed		
+draft:textiles	trade:cotton	one_of	proposed		
+draft:textiles	trade:woollen_and_worsted	one_of	proposed		
+draft:textiles	trade:jute_hemp_and_linen	one_of	proposed		
+draft:textiles	trade:silk	one_of	proposed		
+draft:textiles	trade:cocoanut_fibre_horsehair_feather_and_sundry_vege	one_of	proposed		
+draft:dyeing_finishing	trade:bleaching_dyeing_printing_and_finishing	same	proposed		
+draft:rope	trade:rope_twine_and_net	one_of	proposed		
+draft:rope	trade:canvas_goods_and_sack	one_of	proposed	Sailcloth and sails.	
+draft:leather	trade:leather	one_of	proposed		
+draft:leather	trade:fellmongery	one_of	proposed		
+draft:leather	trade:fancy_fur	one_of	proposed		
+draft:leather	trade:hatters_fur	one_of	proposed		
+draft:clothing	trade:clothing_handkerchief_and_millinery	one_of	proposed		
+draft:clothing	trade:boot_and_shoe	one_of	proposed		
+draft:clothing	trade:hat_bonnet_and_cap	one_of	proposed		
+draft:sawmilling	trade:timber	part	proposed	The census trade also takes in cork cutting and timber preserving, which the map classes elsewhere or not at all (Stage 2 timber test, 2026-12-21).	proc:sawmilling;proc:joinery;proc:wood_turning
+draft:cooperage	trade:coopering	same	proposed		
+draft:furniture_pianos	trade:furniture_house_furnishings_and_upholstery	one_of	proposed		
+draft:furniture_pianos	trade:musical_instruments	one_of	proposed	Pianos.	
+draft:furniture_pianos	trade:brush	one_of	proposed		
+draft:paper	trade:paper	same	proposed		
+draft:printing	trade:printing_and_bookbinding	one_of	proposed		
+draft:printing	trade:printing_and_publishing_of_newspapers_and_other	one_of	proposed		
+draft:rubber	trade:indiarubber	same	proposed		
+draft:glass	trade:glass_stone_roofing_felts_and_miscellaneous	part	proposed		
+draft:pottery	trade:china_and_earthenware	one_of	proposed		
+draft:pottery	trade:brick_and_fireclay	one_of	proposed	Terracotta and fireclay goods.	
+draft:building_materials	trade:cement	one_of	proposed		
+draft:building_materials	trade:brick_and_fireclay	one_of	proposed		
+draft:building_materials	trade:limestone_quarries_and_lime_kilns	one_of	proposed	Lime burning.	
+draft:building_materials	trade:glass_stone_roofing_felts_and_miscellaneous	one_of	proposed	Artificial stone.	

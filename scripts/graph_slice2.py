@@ -6,7 +6,7 @@ Nodes                                         Relationships
   Trade        {id: trade:…}  Cd. 6320 trade     (Process)-[:IN_TRADE {placement}]->(Trade)
   Process      {id: proc:…}                      (Process)-[:TAKES|YIELDS {link_id, counts, …, quote}]->(Material)
   Material     {id: mat:…}                       (Material)-[:MAPS_TO {relation, basis}]->(Commodity)
-  MapIndustry  {id: draft:…}  the map's list     (MapIndustry)-[:MAY_BE_TRADE {relation, basis}]->(Trade)
+  MapIndustry  {id: draft:…}  the map's list     (MapIndustry)-[:MAY_BE_TRADE {relation, basis, processes}]->(Trade)
   Works        {id: os1893_0565}  one OS label   (MapIndustry)-[:WITHIN {relation}]->(Industry)   the 18 of slice 1
   Firm         {id: firm:…}                      (Works)-[:CLASSED_AS {basis}]->(MapIndustry)
   TtjRoute     shipments between two ports       (Firm)-[:NAMED_AT {check, how, note}]->(Works)
@@ -84,6 +84,7 @@ def add(W, root, concepts, gaz, place):
         if r["home_trade_id"] in trades and (pid, r["home_trade_id"]) not in placed:
             W.write("rel_in_trade", R3 + ["placement", "printed_products", "printed_page"],
                     [pid, r["home_trade_id"], "IN_TRADE", "home", "", ""])
+            placed.add((pid, r["home_trade_id"]))
     mats = {}
     for r in read_tsv(cur / "curated_v5_materials.tsv"):
         mats[r["material_id"]] = r
@@ -151,8 +152,14 @@ def add(W, root, concepts, gaz, place):
     draft_ids = {r["industry_id"] for r in drafts}
     for r in read_tsv(ldn / "curated_draft_industry_v5_trades.tsv"):
         if r["draft_industry_id"] in draft_ids and r["trade_id"] in trades:
-            W.write("rel_may_be_trade", R3 + ["relation", "basis", "note"],
-                    [r["draft_industry_id"], r["trade_id"], "MAY_BE_TRADE", r["relation"], r["basis"], r["note"]])
+            named = [x.strip() for x in (r.get("processes") or "").split(";") if x.strip()]
+            stray = [x for x in named if (x, r["trade_id"]) not in placed]
+            if stray:
+                raise SystemExit(f"curated_draft_industry_v5_trades.tsv: {r['draft_industry_id']} names "
+                                 f"{', '.join(stray)}, not a process of {r['trade_id']}")
+            W.write("rel_may_be_trade", R3 + ["relation", "basis", "note", "processes"],
+                    [r["draft_industry_id"], r["trade_id"], "MAY_BE_TRADE", r["relation"], r["basis"], r["note"],
+                     ";".join(named)])
     hand = {r["record_id"]: r for r in read_tsv(ldn / "curated_os_works_readings.tsv")}
     recs = read_tsv(ldn / "london_industry_records.tsv")
     by_type = defaultdict(Counter)
