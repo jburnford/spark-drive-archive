@@ -1176,11 +1176,26 @@ def main():
         raise SystemExit(f"No *_rows.csv under {SRC_ROOT} (set OE_CUST4_ROOT)")
 
     ledger = []  # one dict per ledger line
+    # A volume is one year's ledger, and its id begins with that year. Where the transcription's year column
+    # disagrees on some pages (1851 part 2: 466 lines on 19 pages read "1858"), the volume's year is used and the
+    # lines are counted here; a volume whose pages mostly disagree stops the build, since that is a misfiled part.
+    year_fixed = Counter()
     for path in files:
         rows, spec = read_volume(path)
+        vol_year = path.parent.name[:4]
+        if not vol_year.isdigit():
+            raise SystemExit(f"{path}: volume id does not begin with a year")
+        wrong = [r for r in rows if r["year"].strip() != vol_year]
+        if len(wrong) * 2 > len(rows):
+            raise SystemExit(f"{path}: {len(wrong)} of {len(rows)} lines carry a year other than {vol_year}")
+        for r in wrong:
+            year_fixed[(path.parent.name, r["year"].strip())] += 1
+            r["year"] = vol_year
         for r in rows:
             r["_spec"], r["_file"] = spec, path.name
             ledger.append(r)
+    for (vol, y), n in sorted(year_fixed.items()):
+        print(f"  year column corrected to the volume's year: {vol}: {n} lines read as {y!r}")
 
     ledger, repeated = drop_repeated_images(ledger)
     origin_totals = load_origin_totals(ledger)
