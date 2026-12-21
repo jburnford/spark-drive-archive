@@ -124,6 +124,14 @@ company starts a meeting report, and any other heading is a subhead. New Loans a
 Issues) is a section of its own (a leading article on new issues stays a leader); Public Income and Expenditure
 goes with the statistics; Books Received keeps its short notices. A section heading printed as a plain line holds
 the text that follows under the section's name until a heading starts an article.
+- A contents page printed as several tables, each under its department's heading (1870: The Economist, The
+  Bankers' Gazette and Commercial Times, The Railway Monitor; the Banking Numbers: English, Scottish, Irish,
+  Colonial and Foreign banks), is read whole, each entry in its department. In 1870 the second and third tables
+  had been read as text, so the leaders went to the Bankers' Gazette; the Banking Numbers now split at each bank
+  their contents list (about 150 entries) instead of one account of 218,000 characters. A heading with nothing
+  under it (a group of banks whose banks each start an article) is dropped.
+- A curated produce lead run in to a correspondent's letter ("FLOUR.—At Paris, yesterday, ...") is a paragraph of
+  the letter, not an article.
 - A second contents table in a volume starts the section `supplement`: the Banking Numbers (their contents a plain
   dotted list), other supplements, and in 1912-07-06 and 1912-07-27 the following week's issue bound into the same
   film (1912-07-13 and 1912-08-03 are filmed without their contents). A contents page filmed twice is skipped.
@@ -141,7 +149,7 @@ the text that follows under the section's name until a heading starts an article
   only the second filming printed a heading, the first filming is dropped instead. The text keeps its paragraphs (joined across page turns), marks subheads (`§ `), tables (`[table]`,
 not read: the figures are Chandra's) and where each scan page begins (`⟦pN⟧`).
 
-On ocr_13 1.0.0: 24,386 articles from 382 weekly issues (380 with a contents table; 1912-07-13 and 1912-08-03 have
+On ocr_13 1.0.0: 24,848 articles from 382 weekly issues (380 with a contents table; 1912-07-13 and 1912-08-03 have
 none in the OCR). 85% of the 20,842 contents titles start an article; most of the rest are the statistical pages (Price Current, Stock Market Prices, Bank Returns, Hamburg
 Coffee and Sugar), which are tables. Leaders, Notes, Correspondence, Letters and Reviews were checked against the
 contents and the scans of sample issues (1910, 1913).
@@ -164,19 +172,27 @@ took in their advertisements (255 reports held company or prospectus text); now 
 still hold some notice text. 378 issues have one produce report, all in the Commercial Times; produce paragraphs
 remain under another title in 1 issue (1908-11-28), down from 81.
 
-The produce report is better read from `parse_economist.py`, which skips the advertisements printed inside it; the
-site uses that, and adds the report's paragraphs with a curated lead that `parse_economist.py` still misses (about
-140).
+The produce report is better read from `parse_economist.py`, which skips the advertisements printed inside it.
+`parse_economist.produce_report_text` builds the report from those paragraphs (with `[table]` after a paragraph
+that had tables, and the report's paragraphs with a curated lead that `parse_economist.py` still misses, about
+140); the site shows it and lists its paragraph leads, and the tags are made from it, so advertisements printed
+among its pages (Teacher's whisky, Bovril) no longer tag the report.
 
 `scripts/tag_economist_articles.py` writes `economist_article_tags.tsv.gz`: the commodities (commodity gazetteer
 forms, less `ambiguous_alone` and the words in `curated_economist_article_skip_forms.tsv`) and places (the curated
-place table) each article names, with counts. Tags are finding aids: a name printed is not a finding.
+place table) each article names, with counts. Tags are finding aids: a name printed is not a finding. In the
+produce report each commodity paragraph's lead counts as its curated concept, so a misread lead (COCA for COCOA,
+ROBIN for ROSIN) tags the goods it names, and leads under four letters (RUM) are counted.
 
 Outside the produce report the prose uses many trade names otherwise. Skip forms with scope `prose` (provisions:
 legal provisions; plate glass: the insurance class; coin, potash salts, piling, sand, bark) are tagged only in the
-report. A place is not tagged after a title (Mr Hull, M. Bark), inside a longer name (New South Wales, South
-American, Cape Breton, Straits of Magellan, Baltic Exchange), and Gulf (currants) and Para (rubber) are not tagged
-in ordinary articles. This halved the Wales and Para tags and cut Gulf of Corinth from 401 mentions to 69.
+report (also benjamin: the first name; chairs, knees, pictures, photographs, manuscripts). Other Articles (a
+customs residual) is never tagged, nor archangel (angelica): in The Economist it is the White Sea port, now a
+place. A place is not tagged after a title (Mr Hull, M. Bark), inside a longer name (New South Wales, South
+American, Cape Breton, Straits of Magellan, Baltic Exchange), joined by a hyphen to another capitalised word
+(Anglo-Japan), nor Santos or Dumont in Santos Dumont, the aviator, and Gulf (currants) and Para (rubber) are not tagged in ordinary articles. This
+halved the Wales and Para tags and cut Gulf of Corinth from 401 mentions to 69. Checked 2026-12-20 against an
+outside review of the site.
 
 ## Reading site
 
@@ -184,6 +200,18 @@ in ordinary articles. This halved the Wales and Para tags and cut Gulf of Corint
 text beside the scan of its page (loaded from the Internet Archive item, page `n{scan}`; no scan is copied), which
 follows the text as it is read; issue contents by section; commodity and place pages; full-text search; a citation
 to the printed page for each article. The code and data stay here; each site is published from its own repository.
+
+- An article's title is its heading as printed, or its contents title where the heading lost letters ("French F
+  Traders"); where the two differ otherwise, the contents title is as often the misread one.
+- Each article lists every commodity and place it names (past twenty, folded under "n more"), and the commodity
+  and place pages count them all. A place shows the name The Economist prints and the Wikidata label after it where
+  they differ ("Bombay (Mumbai)", "India (British Raj)"); adjectives and trade grades are not shown as names. Pages
+  for names in more than 600 articles (London) are split by year. The index pages have a filter box.
+- The issue calendar greys weeks missing from a run, and links each week's supplement (S) and the half-year
+  indexes to their scans: ocr_13 has 105 supplements and 14 indexes that this edition does not read yet.
+- The scan viewer shows when a page is loading (the Internet Archive makes each image on request), fetches the
+  next page ahead, turns pages with the arrow keys, and loads a 2,400-pixel image when zoomed. A table on an
+  article's first page shows that page when clicked.
 
 The full run (about 8,000 items) is too big for one GitHub Pages site (1 GB) and one search index (a trial index of
 23,687 articles took 8.8 GB of memory), so the site is split by period, all served from jimclifford.ca:
@@ -197,5 +225,6 @@ The full run (about 8,000 items) is too big for one GitHub Pages site (1 GB) and
 
 The search page loads every period's index with Pagefind's `mergeIndex`, with filters for section and year. Links
 are root-relative, so test by serving `build/economist_sites` itself. The period boundaries are part of every
-article's address: never change them. At 1908–1915, the period site is 334 MB (113 MB of it index) in about 48,800
-files, about 14 KB an article, so each full period should stay under 1 GB.
+article's address: never change them. At 1908–1915 (381 issues), the period site is 458 MB (172 MB of it index)
+in about 50,400 files, about 1.2 MB an issue. The whole period, about 936 issues, would come to about 1.1 GB, over the
+1 GB GitHub Pages limit: article pages or the index must be made smaller before the later years are added.

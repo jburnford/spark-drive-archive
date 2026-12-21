@@ -15,7 +15,11 @@ the number of mentions and the printed forms found.
   markets), matched case-sensitively as in link_economist_places.py. Outside the produce report a
   name is not tagged after a title (Mr Hull, Sir R. Para), as part of a longer name (New South Wales,
   South American, Cape Breton, Cape Verde, Straits of Magellan, Baltic Exchange), and the trade names
-  that mean a grade or a market in the produce report (Gulf currants, Para rubber) are not tagged.
+  that mean a grade or a market in the produce report (Gulf currants, Para rubber) are not tagged,
+  nor a name joined by a hyphen to another capitalised word (Anglo-Japan); Santos Dumont, the aviator,
+  is neither Santos nor the Dumont estates.
+- The produce report is tagged from its paragraphs as parse_economist.py reads them (produce_report_text),
+  so the advertisements and notices printed among its pages are not tagged as the report.
 
 A tag says a name is printed in the article. It is a finding aid: read the article before using it.
 
@@ -36,6 +40,9 @@ REPO = os.path.dirname(HERE)
 GAZ = os.path.join(REPO, 'human_trade', 'layer1_human', 'grounding', 'commodity_gazetteer.tsv')
 PLACES = os.path.join(REPO, 'layer2_llm', 'economist', 'curated_economist_places.tsv')
 SKIP = os.path.join(REPO, 'layer2_llm', 'economist', 'curated_economist_article_skip_forms.tsv')
+sys.path.insert(0, HERE)
+from parse_economist import LEADS_TSV, load_leads, produce_report_text  # noqa: E402
+PRODUCE_TITLE = re.compile(r'PRODUCE\s+MARKET')
 
 
 def read_tsv(path):
@@ -44,6 +51,14 @@ def read_tsv(path):
 
 
 WORD = re.compile(r"[A-Za-z][A-Za-z'’]*")
+
+
+def hyphen_joined(text, spans, i, j):
+    """Words i..j-1 are joined by a hyphen to a capitalised word before or after (Santos-Dumont)."""
+    a, b = spans[i][0], spans[j - 1][1]
+    before = re.search(r"[A-Z][A-Za-z'’]*-$", text[max(0, a - 30):a])
+    after = re.match(r"-[A-Z]", text[b:b + 2])
+    return bool(before or after)
 
 
 def key(s, lower):
@@ -96,10 +111,17 @@ def main():
     # outside the produce report
     titles = {'Mr', 'Mrs', 'Messrs', 'Sir', 'Lord', 'Lady', 'Dr', 'M', 'Mme', 'Capt', 'Captain', 'Col',
               'Colonel', 'General', 'Admiral', 'Herr', 'Senor', 'Signor', 'Baron', 'Count', 'Professor', 'Prof'}
-    longer_before = {'Wales': {('New', 'South')}, 'American': {('South',), ('Central',), ('Latin',)}}
+    longer_before = {'Wales': {('New', 'South')}, 'American': {('South',), ('Central',), ('Latin',)},
+                     'Dumont': {('Santos',)}}
     longer_after = {'Cape': {'Breton', 'Verd', 'Verde', 'Cod', 'Horn'}, 'Straits': {'of'},
-                    'Baltic': {'Exchange', 'Provinces'}}
+                    'Baltic': {'Exchange', 'Provinces'}, 'Santos': {'Dumont'}}
     prose_never = {('Gulf',), ('Para',)}
+
+    leads = load_leads(LEADS_TSV)
+    produce = collections.defaultdict(list)
+    with gzip.open(os.path.join(a.build, 'economist_produce_paragraphs.tsv.gz'), 'rt', encoding='utf-8') as fh:
+        for p in csv.DictReader(fh, delimiter='\t'):
+            produce[p['volume_id']].append(p)
 
     src = os.path.join(a.build, 'economist_articles.tsv.gz')
     out = os.path.join(a.build, 'economist_article_tags.tsv.gz')
@@ -109,10 +131,14 @@ def main():
         w = csv.DictWriter(fo, cols, delimiter='\t', lineterminator='\n')
         w.writeheader()
         for art in csv.DictReader(fi, delimiter='\t'):
-            text = (art['title'] + ' . ' + art['text']).replace('’', "'")
-            words = WORD.findall(text)
+            prose = not PRODUCE_TITLE.search(art['title'].upper())
+            body = art['text']
+            if not prose and produce.get(art['volume_id']):
+                body = produce_report_text(body, produce[art['volume_id']], leads, concept_leads=True)[0].replace('**', '')
+            text = (art['title'] + ' . ' + body).replace('’', "'")
+            spans = [(m.start(), m.end()) for m in WORD.finditer(text)]
+            words = [text[x:y] for x, y in spans]
             lower = [x.lower() for x in words]
-            prose = not re.search(r'PRODUCE\s+MARKET', art['title'].upper())
             tags = collections.defaultdict(lambda: [0, collections.Counter(), None])
             for i, j, k in find(lower, com, com_max):
                 if prose and k in prose_skip:
@@ -131,6 +157,8 @@ def main():
                     if any(tuple(words[max(0, i - len(b)):i]) == b for b in longer_before.get(k[-1], ())):
                         continue
                     if j < len(words) and words[j] in longer_after.get(k[0], ()):
+                        continue
+                    if hyphen_joined(text, spans, i, j):
                         continue
                 qid, label, role, form = places[k]
                 t = tags[('place', qid)]

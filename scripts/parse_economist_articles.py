@@ -147,6 +147,10 @@ def toc_slots(row):
         text, page, bold, ended = toc_cell(re.sub(r'</p>\s*<p[^>]*>', ' ', c, flags=re.I))
         nxt = re.sub(r'<[^>]+>', '', cells[k + 1]).strip() if k + 1 < len(cells) else None
         if not text:
+            if nxt == '' and k % 2 == 0:
+                slots.append([])                    # an empty title/page pair keeps its column's place
+                k += 2
+                continue
             k += 1
             continue
         if re.fullmatch(r'\d{1,4}', text):          # a page cell with no title before it
@@ -244,6 +248,21 @@ def parse_toc(lines, start):
             last_page = pg
             out.append({'title': joined.strip(), 'page': page, 'header': False, 'section': section})
             carry = ''
+    # 1870: the contents run as several tables, each under its department's heading ("THE BANKERS'
+    # GAZETTE AND COMMERCIAL TIMES.", "THE RAILWAY MONITOR."): read them all, each entry in its department
+    nxt = [k for k in range(i + 1, min(i + 6, len(lines))) if lines[k].strip()]
+    if nxt and MD_HEAD.match(lines[nxt[0]].strip()) and len(lines[nxt[0]].strip()) <= 80:
+        h = nxt[0]
+        after = [k for k in range(h + 1, min(h + 6, len(lines))) if lines[k].strip()]
+        if after and lines[after[0]].lstrip().startswith('<table'):
+            more, end = parse_toc(lines, h)
+            if sum(bool(e['page']) for e in more) >= 2:
+                header = clean_heading(lines[h]).rstrip('.: ')
+                for e in more:
+                    if not e['section']:
+                        e['section'] = header
+                out.extend(more)
+                i = end
     return out, i
 
 
@@ -689,6 +708,12 @@ def parse_issue(path, volume_id, produce_keys=()):
         if run_in and section in ('notes', 'correspondence', 'letters', 'reviews', 'leader'):
             title = run_in.group(1).strip().rstrip('.')
             idx = toc_match(title, toc_norms, matched, toc, page_no(page_of[i]), section) if has_toc else None
+            lead, info = match_lead(title, LEADS)
+            if idx is None and art is not None and info is not None and lead == norm_lead(title):
+                # a market quotation in a correspondent's letter ("FLOUR.—At Paris, yesterday, ..."):
+                # a paragraph of the letter, not an article
+                add(art, s.replace('**', ''), i)
+                continue
             if section in ('notes', 'correspondence') or idx is not None:
                 if idx is not None:
                     matched.add(idx)
@@ -710,8 +735,9 @@ def parse_issue(path, volume_id, produce_keys=()):
                 a['section'] = 'statistics'
             elif re.search(r'ASSURANCE|INSURANCE|PROSPECTUS|NOTICE', a['title'].upper()):
                 a['section'] = 'back_matter'
-    arts[:] = [a for a in arts if a['heading_kind'] != 'section' or
-               any(x.strip() and not x.startswith(('⟦', '§')) for x in a['parts'])]
+    # drop headings with nothing under them: empty department holders, and a group heading of the Banking
+    # Number ("PRIVATE BANKS OF ENGLAND AND WALES") whose banks each start their own article
+    arts[:] = [a for a in arts if any(x.strip() and not x.startswith(('⟦', '§')) for x in a['parts'])]
 
     # recall of the contents table: (index, title) of each title that is not a section header
     toc_titles = [(k, t['title']) for k, t in enumerate(toc) if not t['header']]

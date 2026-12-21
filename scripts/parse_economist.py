@@ -172,6 +172,50 @@ def split_inline(p, leads):
     return out
 
 
+# Shared with tag_economist_articles.py and build_economist_site.py: the produce report as read here
+# (clean paragraphs, without the advertisements and notices printed among them), as article text.
+PAGE_TOKEN = re.compile(r'⟦p(\d+)⟧')
+# a produce paragraph opens with its lead in capitals: "LINSEED.—", "GLUCOSE quiet.", "**RAPESEED** firm"
+LEAD_PARA = re.compile(r"^\**(?!TABLE )([A-Z][A-Z &'’-]{2,40}?)\**[.,]?\**\s*(?:[—–]|[a-z])")
+
+
+def squash(s):
+    return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+def produce_report_text(article_text, paras, leads, concept_leads=False):
+    """The produce report's text from its paragraphs (rows of economist_produce_paragraphs.tsv.gz):
+    "**Lead.**— text" per paragraph, ⟦pN⟧ where a new scan page begins, [table] after a paragraph that
+    had tables, "§ Postscript" before the Postscript. Paragraphs of the article that the produce parser
+    did not take (a lead it missed, a paragraph printed beside the stock tables) are kept, before the
+    Postscript. concept_leads: write a commodity paragraph's lead as its curated concept's label, so that a
+    misread lead (COCA for COCOA, ROBIN for ROSIN) is tagged as the goods it names. Returns (text, leads in order)."""
+    out, lastp, names = [], None, []
+    for p in paras:
+        sp = int(p['scan_page'])
+        mark = f'⟦p{sp}⟧' if sp != lastp and lastp is not None else ''
+        lastp = sp
+        if p['section'] == 'postscript' and not any(x.startswith('§ Postscript') for x in out):
+            out.append('§ Postscript')
+        lead = p['pref_label'] if concept_leads and p['kind'] == 'commodity' and p['pref_label'] else p['lead'].title()
+        out.append(f'{mark}**{lead}.**— {p["text"]}')
+        if int(p.get('n_tables') or 0):
+            out.append('[table]')
+        if p['lead'].title() not in names:
+            names.append(p['lead'].title())
+    covered = squash(' '.join(p['text'] for p in paras))
+
+    def has_lead(x):
+        m = LEAD_PARA.match(x)
+        return bool(m) and match_lead(m.group(1), leads)[1] is not None
+    missed = [x for x in PAGE_TOKEN.sub('', article_text).split('\n')
+              if len(x) > 60 and has_lead(x) and squash(x)[30:80] not in covered]
+    if missed:
+        at = next((k for k, x in enumerate(out) if x.startswith('§ Postscript')), len(out))
+        out[at:at] = missed
+    return '\n'.join(out), names
+
+
 def parse_issue(path, leads, unlisted, trace=None):
     """Return the paragraphs of the produce report(s) in one issue. trace: a list to which (line text, event)
     is appended where the report stops or pauses, for diagnosis."""
