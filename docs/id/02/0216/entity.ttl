@@ -9,6 +9,7 @@
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_8421>, <http://vocab.getty.edu/aat/300011914>, <http://www.wikidata.org/entity/Q287>, <http://zbw.eu/stw/descriptor/14150-4> ;
     skos:broader <id/sub/sub_hewn_round_wd_q287/#concept> ;
     skos:definition "a general term for all large pieces of wood; the trunks of trees. *See TIMBRE*. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 392]"@en ;
+    skos:editorialNote "Curated link (narrower kind of htc:0950 Wood and Timber (Not Sawn or Split)): From the tariff of 1842 to 1860 CUST 4 enters all hewn wood under one heading, 'Wood and Timber, Not Sawn or Split' (1842 to 1860 here); 'Timber, not otherwise described, 8 inches square or upwards' runs 1809 to 1846, its last years beside the joint heading. Both occur in 1846, sharing no origin."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0216" ;
     skos:prefLabel "Timber Unenumerated"@en ;
@@ -24,6 +25,7 @@
     <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1891"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/09/0950/#concept> ;
     <ontology/observationCount/#resource> "167"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_24_Cork_and_Wood" ;
