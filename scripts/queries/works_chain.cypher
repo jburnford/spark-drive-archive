@@ -49,6 +49,20 @@ RETURN m.label AS material, collect(DISTINCT CASE WHEN p:Trade THEN '(the trade 
        c.id AS heading_id, c.label AS heading, x.relation AS heading_relation, x.basis AS heading_basis
 ORDER BY material, heading;
 
+// 3b. One step back: a material with no heading that a home process yields (palm-kernel oil from seed crushing,
+//     oleine from candle making). The inputs of that process and their headings. Read 'made_by' before using a row:
+//     the works did not run that process, and the process took other inputs for other products.
+MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)
+CALL { WITH t, mt MATCH (p:Process)-[:IN_TRADE]->(t) WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';') RETURN p
+       UNION WITH t RETURN t AS p }
+MATCH (p)-[l:TAKES]->(m:Material) WHERE l.counts AND NOT (m)-[:MAPS_TO]->(:Commodity)
+MATCH (q:Process)-[y:YIELDS]->(m) WHERE y.counts
+MATCH (q)-[i:TAKES]->(m2:Material) WHERE i.counts AND i.slice = y.slice
+OPTIONAL MATCH (m2)-[x:MAPS_TO]->(c:Commodity)
+RETURN DISTINCT m.label AS material, q.label AS made_by, y.slice AS slice, m2.label AS input_of_that_process,
+       c.id AS heading_id, c.label AS heading, x.relation AS heading_relation
+ORDER BY material, made_by, slice, input_of_that_process, heading;
+
 // 4. CUST 4: value by origin (place as it was) for those headings. Withheld commodity-years return null.
 MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)
 CALL { WITH t, mt MATCH (p:Process)-[:IN_TRADE]->(t) WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';') RETURN p
