@@ -77,11 +77,13 @@ SECTIONS = [
     ('notes', 'Notes on Business and Finance'),
     ('correspondence', 'Foreign and Colonial Correspondence'),
     ('letters', 'Letters to the Editor'),
-    ('reviews', 'Reviews of Books and New Issues'),
+    ('reviews', 'Reviews of Books'),
+    ('new_issues', 'New Loans and Capital Issues'),
     ('company_meetings', 'Company Meetings'),
     ('commercial', 'The Commercial Times'),
     ('statistics', "Bankers' Gazette, stock and traffic returns"),
     ('back_matter', 'Notices and prospectuses'),
+    ('supplement', 'Supplement (with its own contents)'),
 ]
 SECTION_NAME = dict(SECTIONS)
 SMALL = {'a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'or', 'the', 'to',

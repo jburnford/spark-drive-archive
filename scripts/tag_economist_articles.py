@@ -9,8 +9,13 @@ the number of mentions and the printed forms found.
   insensitively on word boundaries. Forms flagged ambiguous_alone, forms under four letters and the
   forms in curated_economist_article_skip_forms.tsv (words that mostly mean something else in The
   Economist's prose: "China" the country, "Bank" the institution) are left out.
+  A skip form with scope "prose" is left out of ordinary articles only: in the produce report it is
+  the trade heading ("PROVISIONS", "MACE", "BARK").
 - Places: the names in curated_economist_places.tsv with a QID (growths, ports of shipment and
-  markets), matched case-sensitively as in link_economist_places.py.
+  markets), matched case-sensitively as in link_economist_places.py. Outside the produce report a
+  name is not tagged after a title (Mr Hull, Sir R. Para), as part of a longer name (New South Wales,
+  South American, Cape Breton, Cape Verde, Straits of Magellan, Baltic Exchange), and the trade names
+  that mean a grade or a market in the produce report (Gulf currants, Para rubber) are not tagged.
 
 A tag says a name is printed in the article. It is a finding aid: read the article before using it.
 
@@ -66,7 +71,9 @@ def main():
     ap.add_argument('--build', default=os.path.join(REPO, 'build', 'economist'))
     a = ap.parse_args()
 
-    skip = {r['surface_norm'].lower() for r in read_tsv(SKIP)} if os.path.exists(SKIP) else set()
+    skip_rows = read_tsv(SKIP) if os.path.exists(SKIP) else []
+    skip = {r['surface_norm'].lower() for r in skip_rows if (r.get('scope') or 'all') == 'all'}
+    prose_skip = {key(r['surface_norm'], True) for r in skip_rows if r.get('scope') == 'prose'}
     com = {}
     for r in read_tsv(GAZ):
         f = r['surface_norm'].strip().lower()
@@ -86,6 +93,13 @@ def main():
                 places[k] = (r['qid'], r['wd_label'], r['role'], r['name_as_printed'])
     place_max = max(len(k) for k in places)
     not_after = {'rubber', 'tinto'}
+    # outside the produce report
+    titles = {'Mr', 'Mrs', 'Messrs', 'Sir', 'Lord', 'Lady', 'Dr', 'M', 'Mme', 'Capt', 'Captain', 'Col',
+              'Colonel', 'General', 'Admiral', 'Herr', 'Senor', 'Signor', 'Baron', 'Count', 'Professor', 'Prof'}
+    longer_before = {'Wales': {('New', 'South')}, 'American': {('South',), ('Central',), ('Latin',)}}
+    longer_after = {'Cape': {'Breton', 'Verd', 'Verde', 'Cod', 'Horn'}, 'Straits': {'of'},
+                    'Baltic': {'Exchange', 'Provinces'}}
+    prose_never = {('Gulf',), ('Para',)}
 
     src = os.path.join(a.build, 'economist_articles.tsv.gz')
     out = os.path.join(a.build, 'economist_article_tags.tsv.gz')
@@ -98,8 +112,11 @@ def main():
             text = (art['title'] + ' . ' + art['text']).replace('’', "'")
             words = WORD.findall(text)
             lower = [x.lower() for x in words]
+            prose = not re.search(r'PRODUCE\s+MARKET', art['title'].upper())
             tags = collections.defaultdict(lambda: [0, collections.Counter(), None])
             for i, j, k in find(lower, com, com_max):
+                if prose and k in prose_skip:
+                    continue
                 cid, label, grp, form = com[k]
                 t = tags[('commodity', cid)]
                 t[0] += 1
@@ -108,6 +125,13 @@ def main():
             for i, j, k in find(words, places, place_max):
                 if j < len(lower) and lower[j] in not_after:      # India-rubber, Rio Tinto
                     continue
+                if prose:
+                    if k in prose_never or (i > 0 and words[i - 1] in titles):
+                        continue
+                    if any(tuple(words[max(0, i - len(b)):i]) == b for b in longer_before.get(k[-1], ())):
+                        continue
+                    if j < len(words) and words[j] in longer_after.get(k[0], ()):
+                        continue
                 qid, label, role, form = places[k]
                 t = tags[('place', qid)]
                 t[0] += 1

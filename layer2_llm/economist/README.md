@@ -16,8 +16,8 @@ issue date, scan page, printed page, the lead as printed, and the commodity conc
 |---|---|
 | Issues in ocr_13 1.0.0 | 501: 382 weekly, 82 monthly trade supplements, 8 commercial histories, 15 other supplements, 14 volume indexes |
 | Weekly issues with the report found | 378 of 382 (the other 4 are part-scans, 22–30 pages) |
-| Paragraphs | 16,518 (13,520 one commodity, 1,349 sugar sub-markets, 1,639 group paragraphs such as METALS, OILS, DRUGS; 2,359 of them in the Postscript) |
-| Concepts reached through the lead | 52 |
+| Paragraphs | 16,416 (13,424 one commodity, 1,363 sugar sub-markets, 1,619 group paragraphs such as METALS, OILS, DRUGS, TIMBER; 2,240 of them in the Postscript) |
+| Concepts reached through the lead | 54 |
 
 ## Files
 
@@ -42,13 +42,22 @@ issue date, scan page, printed page, the lead as printed, and the commodity conc
   Before suspension (2026-12-20) the parse missed about 1,130 paragraphs, mostly at the end of the report
   (cottonseed, turpentine, linseed, rapeseed, petroleum, tallow); about 140 are still missed, mostly where the
   OCR reads them before the report's heading.
+- A contents entry or a table cell naming the report does not start it (it once made "Rubber Planting in Ceylon"
+  a RUBBER paragraph). A lead is shortened to a curated one ("SKINS TANNED EI GOAT" to SKINS) only when the words
+  dropped are not those of another kind of heading (PLANTING, TREES, PROPERTIES, BROKERS, DUTIES…). A lead printed
+  on a line of its own starts its paragraph; a curated caption on its own line ("SANTOS COFFEE.") is skipped and
+  no longer pauses the report; a short title-case notice ("Insurance.") pauses it. "POSTSCRIPT. Friday Evening.
+  SUGAR.—…" on one line keeps its paragraph.
+- Price Current rows printed beside the report ("TEA—duty 5d per lb—Congou…", "Per ton St. Petersburg…") and
+  Chandra's own summaries run into the text ("Market news for…", "Advertisement for…") are left out.
 - Paragraphs the OCR ran together are split at a known lead inside the text (`split_inline`).
 - A paragraph that stops mid-sentence at the foot of a page takes the first line of the next page (`run_on`) and
   nothing more, because the next page is often another report. Some continuations are lost that way: low recall,
   by choice.
 - `(Continued on page N)` jumps are followed to `(Continued from page N)` (`continued`).
-- The microfilm sometimes repeats a page; repeated paragraphs are dropped.
-- Paragraphs over 2,500 characters are flagged `check_long` (13): read them before use.
+- The microfilm sometimes repeats a page; repeated paragraphs are dropped (in the report or its Postscript alike),
+  and so is a lead left with no text because its continuation was read on the repeated page.
+- Paragraphs over 2,500 characters are flagged `check_long` (12): read them before use.
 - Tables inside a paragraph (imports, deliveries and stocks; Santos futures) are counted, not parsed.
 - **Figures are not checked.** Prices, package counts, tonnages and stocks in the paragraphs are raw Chandra OCR:
   digits can be misread and table rows can slip. This layer uses the paragraphs for which goods and which origins
@@ -81,8 +90,8 @@ meant, when a trade grade is only named for a place (Ferozepore rapeseed), or wh
 modern item covers the same ground (Lampong, Dacca district).
 
 `scripts/link_economist_places.py` writes `build/economist/economist_paragraph_places.tsv.gz`: one row per curated
-name printed in a paragraph, with its commodity, role, QID and the words around it. On ocr_13 1.0.0: 49,319
-mentions; 71% of paragraphs name at least one growth or port of shipment; 1,102 distinct concept-place pairs over
+name printed in a paragraph, with its commodity, role, QID and the words around it. On ocr_13 1.0.0: 49,213
+mentions; 71% of paragraphs name at least one growth or port of shipment; 1,088 distinct concept-place pairs over
 218 places (a group paragraph counts as one concept). A row says the name was printed in that week's report on that commodity. Mostly that is a growth sold
 that week, but it can be news ("reticence on the part of India"): read the context before using a row as a finding.
 
@@ -109,31 +118,65 @@ The archive layer's Guzerat is the modern state of Gujarat (Q1061, formed 1960) 
 and printed pages, subheads, tables counted, text) and `economist_article_issues.tsv` (per issue: contents titles,
 how many were matched). Each issue of 1908–15 prints a table of contents, and the parser lets it decide which
 headings start an article: a heading that matches a contents title starts one, a section heading (Notes on
-Business and Finance, Foreign and Colonial Correspondence, Company Meetings…) sets the section, run-in bold titles
-start the Notes and the Correspondence, a heading naming a company starts a meeting report, and any other heading
-is a subhead. The text keeps its paragraphs (joined across page turns), marks subheads (`§ `), tables (`[table]`,
+Business and Finance, Foreign and Colonial Correspondence, Company Meetings…, also printed as a plain line: "The
+Commercial Times.") sets the section, run-in bold titles start the Notes and the Correspondence, a heading naming a
+company starts a meeting report, and any other heading is a subhead. New Loans and New Companies (New Capital
+Issues) is a section of its own (a leading article on new issues stays a leader); Public Income and Expenditure
+goes with the statistics; Books Received keeps its short notices. A section heading printed as a plain line holds
+the text that follows under the section's name until a heading starts an article.
+- A second contents table in a volume starts the section `supplement`: the Banking Numbers (their contents a plain
+  dotted list), other supplements, and in 1912-07-06 and 1912-07-27 the following week's issue bound into the same
+  film (1912-07-13 and 1912-08-03 are filmed without their contents). A contents page filmed twice is skipped.
+
+- The contents table is read in its printed forms: a title and its page in one cell or two, whole lists in one
+  cell split by line breaks, titles wrapped over two rows, a dotted title whose page the OCR lost ("War .....").
+  Contents section headers (Notes, Correspondence, Letters, Reviews) hold only for the entries printed under them.
+- An exact contents title always matches; a looser match (a word subset, a prefix, a close spelling, or half of
+  two titles the OCR read as one) must also fall within 3 printed pages of the contents page and in the same
+  section. This stopped department titles (Corn Trade) going to a note on the same subject.
+- In Company Meetings a company heading starts a meeting only if it does not read as a subhead of the chairman's
+  speech ("BANK PREMISES ACCOUNT", "THE COMPANY'S INVESTMENTS") unless it carries Limited or Ltd. A "meeting" with no
+  meeting in it (no meeting, chairman, presided, shareholders) is filed as statistics (a bank return) or notices.
+- The microfilm sometimes films a page twice: a page whose long lines were mostly read already is dropped, or, if
+  only the second filming printed a heading, the first filming is dropped instead. The text keeps its paragraphs (joined across page turns), marks subheads (`§ `), tables (`[table]`,
 not read: the figures are Chandra's) and where each scan page begins (`⟦pN⟧`).
 
-On ocr_13 1.0.0: 24,306 articles from 382 weekly issues (377 with a contents table). 86% of contents titles start an
-article; most of the rest are the statistical pages (Price Current, Stock Market Prices, Bank Returns, Hamburg
+On ocr_13 1.0.0: 24,386 articles from 382 weekly issues (380 with a contents table; 1912-07-13 and 1912-08-03 have
+none in the OCR). 85% of the 20,842 contents titles start an article; most of the rest are the statistical pages (Price Current, Stock Market Prices, Bank Returns, Hamburg
 Coffee and Sugar), which are tables. Leaders, Notes, Correspondence, Letters and Reviews were checked against the
 contents and the scans of sample issues (1910, 1913).
 
 The produce report needs three more rules, because its heading is often lost and it runs on in columns beside the
 stock tables: where the heading is missing, its Mincing Lane dateline starts it; its Postscript, printed after the
 Price Current, is put back in it; and a paragraph that `parse_economist.py` found in the report, or that opens with
-a curated lead ("LINSEED.—"), goes to it from under whatever table heading it fell. The report is recognised by
-its title (Produce Market(s)), not by the word Produce (company meetings such as the East Indian Tea and Produce
-Company). 377 issues now have one produce report; produce paragraphs remain under another title in 6 issues
-(misspelt or comma leads, a line broken by a page turn), down from 81. Run `parse_economist.py` first.
+a curated lead ("LINSEED.—"), goes to it from under whatever table heading it fell, and the report follows on from
+there. "(Continued from page N.)" before a curated lead takes it up again after the stock tables. The report is
+recognised by its title (Produce Market(s)), not by the word Produce (company meetings such as the East Indian Tea
+and Produce Company). Run `parse_economist.py` first.
+
+The Postscript ends the report, even printed as a plain line ("POSTSCRIPT. Friday Evening."): what follows is
+notices, prospectuses and advertisements (section `back_matter`), except the meat, cattle and provision markets
+printed after it, which stay with the Commercial Times (the notices after them start articles of their own). A
+notice heading inside the report's pages (a bank, an assurance society, a prospectus) starts a notice of its own,
+and the report takes up again at its next lead, or at a sentence carried over to the next page when the report
+stopped mid-sentence. Before these rules the report was the last article of 290 issues and
+took in their advertisements (255 reports held company or prospectus text); now it is last in none, and 8 reports
+still hold some notice text. 378 issues have one produce report, all in the Commercial Times; produce paragraphs
+remain under another title in 1 issue (1908-11-28), down from 81.
 
 The produce report is better read from `parse_economist.py`, which skips the advertisements printed inside it; the
-site uses that, and adds the report's paragraphs with a curated lead that `parse_economist.py` still misses (137,
-in 103 reports).
+site uses that, and adds the report's paragraphs with a curated lead that `parse_economist.py` still misses (about
+140).
 
 `scripts/tag_economist_articles.py` writes `economist_article_tags.tsv.gz`: the commodities (commodity gazetteer
 forms, less `ambiguous_alone` and the words in `curated_economist_article_skip_forms.tsv`) and places (the curated
 place table) each article names, with counts. Tags are finding aids: a name printed is not a finding.
+
+Outside the produce report the prose uses many trade names otherwise. Skip forms with scope `prose` (provisions:
+legal provisions; plate glass: the insurance class; coin, potash salts, piling, sand, bark) are tagged only in the
+report. A place is not tagged after a title (Mr Hull, M. Bark), inside a longer name (New South Wales, South
+American, Cape Breton, Straits of Magellan, Baltic Exchange), and Gulf (currants) and Para (rubber) are not tagged
+in ordinary articles. This halved the Wales and Para tags and cut Gulf of Corinth from 401 mentions to 69.
 
 ## Reading site
 
