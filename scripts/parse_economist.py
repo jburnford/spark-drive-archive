@@ -35,7 +35,10 @@ PAGE = re.compile(r'^(\d+)-{20,}\s*$')
 PRODUCE = re.compile(r'(FOREIGN (AND|&|&AMP;) COLONIAL|COLONIAL (AND|&|&AMP;) FOREIGN) PRODUCE MARKET', re.I)
 # The report's dateline, which starts it where the OCR lost the heading: "Mincing Lane, February 21."
 MINCING = re.compile(r"^\W*(?:For Reports of To-?Day.{0,90}?)?Mincing\s+lane,?\s+[A-Za-z]+\.?\s+\d{1,2}", re.I)
-POSTSCRIPT = re.compile(r'^(#{1,4}\s*)?\**POSTSCRIPT', re.I)
+POSTSCRIPT = re.compile(r'^(#{1,4}\s*)?\**POSTSCRIPT\b\.?\**\s*(?:\([^)]{0,30}\)\.?)?\s*'
+                        r'(?:\**\s*Friday,?\s+Evening\.?\**)?\s*(.*)$', re.I)
+# a contents entry ("Foreign and Colonial Produce Markets ..... 1061") or a table cell, not the report's heading
+NOT_HEADING = re.compile(r'^<|\.{3,}\s*\d{1,4}\s*$')
 CONT_FROM = re.compile(r'^\(?Continued from page (\d+)', re.I)
 CONT_ON = re.compile(r'\(?Continued on page (\d+)', re.I)
 LEAD = re.compile(r'^\*\*([^*]{2,60}?)\*\*\s*[.,:;]*\s*[—–-]*\s*(.*)$')
@@ -108,7 +111,29 @@ HARD_STOP = re.compile(r'^(#{1,4}\s*)?\**\s*(CORPORATION STOCKS|CORPORATION BOND
                        r'LONDON,? FRIDAY|RAILWAYS|BRITISH FUNDS|LONDON STOCK MARKETS|COMMERCIAL TIMES|PRICES CURRENT|'
                        r'THE (CORN|COTTON|WOOL) TRADE|BANKS? AND DISCOUNT|INSURANCE COMPANIES|PROVISIONS)\b', re.I)
 # Chandra's prose description of a table it could not lay out: never part of a paragraph.
-TABLE_PROSE = re.compile(r'^Table (with|showing|listing)\b')
+TABLE_PROSE = re.compile(r'^(Table (with|showing|listing)|(An? )?[Aa]dvertisement (for|of|from)|Market news (for|from|of)|'
+                         r'(A|This|The) table (with|showing|lists|listing|of))\b')
+# a Price Current row printed beside the report ("TEA—duty 5d per lb", "SHELLS—M.-O.-P. per cwt")
+PRICE_ROW = re.compile(r'^\W*(duty\b|Timber\s*(&|and)\s*Hewn|[^.]{0,30}\bper (lb|cwt|ton|gal|gallon|cask|case|chest)\b[^.]{0,20}$)', re.I)
+SUMMARY_IN_TEXT = re.compile(r'(?:(?<=[.;] )|^)(?:Market news|An? advertisement|Advertisement) (?:for|of|from) [^.]{0,200}\.')
+PRICE_DOTS = re.compile(r'\.{2,}\s*(spot\s*)?\d+\s+\d')
+PRICE_START = re.compile(r'^\W*(duty\b|per (lb|cwt|ton|gal|gallon|load|standard)\b|Timber\s*(&|and)\s*Hewn)', re.I)
+POUNDS_SLASH = re.compile(r'\b\d+/\d+/\d+\b')          # "27/0/0"
+
+
+def price_current(text):
+    """True for Price Current rows that ran into the report's text: "duty 5d per lb—Congou—Common... 0 4 1/2 0 5",
+    "Per ton St. Petersburg, layer 50 15 0 0", "Para, fine, hard... spot 8 4.", "Manila, boid... 27/0/0 11/0/0"."""
+    if PRICE_START.match(text) or len(POUNDS_SLASH.findall(text)) >= 2:
+        return True
+    dots = len(PRICE_DOTS.findall(text))
+    return dots >= 2 or (dots == 1 and len(text) < 200)
+# a short notice heading in title case ("Insurance.", "Head Office.")
+TITLE_LINE = re.compile(r"^([A-Z][a-z'’]+[,.]?\s+){0,3}[A-Z][a-z'’]+\.$")
+# words that make a heading something other than the market paragraph its first word names
+# ("RUBBER PLANTING IN CEYLON", "PETROLEUM PROPERTIES IN JAVA"): no shortening past them
+NOT_MARKET = {'PLANTING', 'PLANTED', 'PLANTATION', 'PLANTATIONS', 'TREES', 'PROPERTIES', 'BROKERS', 'DUTIES',
+              'COMPANY', 'COMPANIES', 'SHARES', 'ESTATES', 'INDUSTRY', 'CULTIVATION', 'CONCESSIONS', 'TRADE'}
 INLINE_LEAD = re.compile(r'(?<=[.;:)\d] )(?:\*\*)?([A-Z][A-Z\'’ -]{2,30}?)\.?(?:\*\*)?\s*[—–]+\s*'
                          r'|(?<=[.;] )(?:\*\*)?([A-Z]{3,}(?:[- ][A-Z]{3,})?)(?:\*\*)?\s+(?=[a-z])')
 PAUSE_PAGES = 1   # an advertisement may interrupt the report; give up after this many scan pages without a lead
@@ -118,6 +143,8 @@ def match_lead(raw, leads):
     """The curated lead for a printed lead, trying shorter word-prefixes ("BRITISH REFINED STEADY")."""
     words = norm_lead(raw).split()
     for k in range(len(words), 0, -1):
+        if k < len(words) and NOT_MARKET & set(words[k:]):
+            continue
         info = leads.get(' '.join(words[:k]))
         if info:
             return ' '.join(words[:k]), info
@@ -167,7 +194,13 @@ def parse_issue(path, leads, unlisted, trace=None):
         nonlocal cur
         if cur:
             cur['text'] = re.sub(r'\s+', ' ', ' '.join(cur['text'])).strip()
-            paras.extend(split_inline(cur, leads))
+            # Chandra's summary of a block it did not transcribe, run into the text
+            cur['text'] = SUMMARY_IN_TEXT.sub(' ', cur['text']).strip()
+            for q in split_inline(cur, leads):
+                if price_current(q['text']):
+                    note('price current text', q['text'])   # "duty 5d per lb—Congou—Common... 0 4 1/2 0 5"
+                    continue
+                paras.append(q)
         cur = None
 
     def lead_of(s):
@@ -210,11 +243,15 @@ def parse_issue(path, leads, unlisted, trace=None):
             s = raw.strip()
             if not s:
                 continue
-            if PRODUCE.search(s[:60]) or (not started and MINCING.match(s)):
+            if (PRODUCE.search(s[:60]) and not NOT_HEADING.search(s)) or (not started and MINCING.match(s)):
                 close(); section, paused, seen_lead, started, suspended = 'produce', None, False, True, None
                 continue
-            if POSTSCRIPT.match(s):
-                close(); section, paused, seen_lead, suspended = 'postscript', None, False, None; continue
+            pm = POSTSCRIPT.match(s)
+            if pm and len(s) < 600:
+                close(); section, paused, seen_lead, suspended = 'postscript', None, False, None
+                s = pm.group(2).strip()          # "POSTSCRIPT. Friday Evening. SUGAR.—Home refined ..."
+                if not s:
+                    continue
             m = CONT_FROM.match(s)
             if m and pending_cont:
                 section, fields = pending_cont
@@ -227,7 +264,8 @@ def parse_issue(path, leads, unlisted, trace=None):
                 continue
             if section is None:
                 lm = lead_of(s) if suspended else None
-                if not (lm and lm[2] and lm[2]['kind'] not in ('skip', 'caption') and len(lm[0].group(2)) >= 20):
+                if not (lm and lm[2] and lm[2]['kind'] not in ('skip', 'caption') and len(lm[0].group(2)) >= 20
+                        and not PRICE_ROW.match(lm[0].group(2))):
                     continue
                 note('resumed', s)
                 section, suspended, paused = suspended, None, None
@@ -236,6 +274,23 @@ def parse_issue(path, leads, unlisted, trace=None):
             if HARD_STOP.match(s):
                 stop('hard stop', s); continue
             lm = lead_of(s)
+            if lm and lm[2] and PRICE_ROW.match(lm[0].group(2)):
+                note('price current row', s)
+                continue
+            if not lm and HEADING.match(s) and not s.startswith(('<', '#')):
+                full = match_lead(s, leads)
+                if full[1] and full[0] == norm_lead(s):
+                    if full[1]['kind'] in ('skip', 'caption'):
+                        continue             # "SANTOS COFFEE." over its futures table
+                    # the lead printed on a line of its own, its paragraph below
+                    close(); seen_lead = True; paused = None
+                    info = full[1]
+                    cur = dict(section=section, lead=full[0], kind=info['kind'], parent=info['parent'],
+                               concept_id=info['concept_id'], pref_label=info['pref_label'],
+                               scan_page=scan_page, printed_page=ppage, text=[],
+                               continued=0, n_tables=0, split_inline=0, run_on=0)
+                    first_content = False
+                    continue
             if lm:
                 m, lead, info = lm
                 if info and info['kind'] == 'skip':
@@ -257,7 +312,7 @@ def parse_issue(path, leads, unlisted, trace=None):
                     unlisted[lead] += 1
                     note('pause: unlisted bold lead', s)
                     pause(scan_page); first_content = False; continue
-            if TABLE_PROSE.match(s) or (HEADING.match(s) and not s.startswith('<')):
+            if TABLE_PROSE.match(s) or (HEADING.match(s) and not s.startswith('<')) or TITLE_LINE.match(s):
                 if cur is None and not seen_lead:
                     continue                 # "TRANSACTIONS OF THE WEEK", "MINCING LANE, FRIDAY EVENING"
                 note('pause: heading or table prose', s)
@@ -292,8 +347,10 @@ def parse_issue(path, leads, unlisted, trace=None):
     # Microfilm sometimes repeats a page (the same printed page filmed twice): keep the first reading.
     kept, seen = [], set()
     for p in paras:
-        key = (p['section'], p['lead'], re.sub(r'[^a-z]', '', p['text'].lower())[:150])
-        if key in seen and len(key[2]) > 20:
+        key = (p['lead'], re.sub(r'[^a-z]', '', p['text'].lower())[:150])
+        if not key[1]:
+            continue        # a lead whose text was read on a repeated page ("Continued from page 711")
+        if key in seen and len(key[1]) > 20:
             continue
         seen.add(key)
         kept.append(p)
