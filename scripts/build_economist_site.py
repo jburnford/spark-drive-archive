@@ -307,6 +307,22 @@ def tidy_math(s):
     return s.replace('\ue000', '$')
 
 
+# a produce paragraph opens with its lead in capitals: "LINSEED.—", "GLUCOSE quiet.", "**RAPESEED** firm"
+LEAD_PARA = re.compile(r"^\**(?!TABLE )([A-Z][A-Z &'’-]{2,40}?)\**[.,]?\**\s*(?:[—–]|[a-z])")
+sys.path.insert(0, HERE)
+from parse_economist import LEADS_TSV, load_leads, match_lead  # noqa: E402
+LEADS = load_leads(LEADS_TSV)
+
+
+def produce_lead(x):
+    m = LEAD_PARA.match(x)
+    return bool(m) and match_lead(m.group(1), LEADS)[1] is not None
+
+
+def squash(s):
+    return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
 def render_text(text, printed, ia):
     """Article text (paragraphs, § subheads, [table], ⟦pN⟧ page marks) to HTML."""
     out = []
@@ -449,7 +465,7 @@ def main():
         for k, r in enumerate(rows):
             key = (v, r['art_no'])
             text = r['text']
-            is_produce = r['section'] == 'commercial' and 'PRODUCE' in r['title'].upper() and produce.get(v)
+            is_produce = bool(re.search(r'PRODUCE\s+MARKET', r['title'].upper())) and produce.get(v)
             if is_produce:
                 paras, lastp = [], None
                 for p in produce[v]:
@@ -460,6 +476,14 @@ def main():
                             and not any(x.startswith('§ Postscript') for x in paras):
                         paras.append('§ Postscript')
                     paras.append(f'{mark}**{p["lead"].title()}.**— {p["text"]}')
+                # paragraphs of the report that the produce parser did not take (a lead it missed, a
+                # paragraph printed beside the stock tables): keep them, before the Postscript
+                covered = squash(' '.join(p['text'] for p in produce[v]))
+                missed = [x for x in PAGE_TOKEN.sub('', text).split('\n')
+                          if len(x) > 60 and produce_lead(x) and squash(x)[30:80] not in covered]
+                if missed:
+                    at = next((k for k, x in enumerate(paras) if x.startswith('§ Postscript')), len(paras))
+                    paras[at:at] = missed
                 text = '\n'.join(paras)
             first, last = int(r['scan_page']), int(r['last_scan_page'] or r['scan_page'])
             if is_produce:

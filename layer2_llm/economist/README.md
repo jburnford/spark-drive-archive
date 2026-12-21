@@ -108,11 +108,24 @@ start the Notes and the Correspondence, a heading naming a company starts a meet
 is a subhead. The text keeps its paragraphs (joined across page turns), marks subheads (`§ `), tables (`[table]`,
 not read: the figures are Chandra's) and where each scan page begins (`⟦pN⟧`).
 
-On ocr_13 1.0.0: 24,070 articles from 382 weekly issues (377 with a contents table). 85% of contents titles start an
+On ocr_13 1.0.0: 24,306 articles from 382 weekly issues (377 with a contents table). 86% of contents titles start an
 article; most of the rest are the statistical pages (Price Current, Stock Market Prices, Bank Returns, Hamburg
 Coffee and Sugar), which are tables. Leaders, Notes, Correspondence, Letters and Reviews were checked against the
-contents and the scans of sample issues (1910, 1913). The produce report is better read from `parse_economist.py`,
-which skips the advertisements printed inside it; the site uses that.
+contents and the scans of sample issues (1910, 1913).
+
+The produce report needs three more rules, because its heading is often lost and it runs on in columns beside the
+stock tables: where the heading is missing, its Mincing Lane dateline starts it; its Postscript, printed after the
+Price Current, is put back in it; and a paragraph that `parse_economist.py` found in the report, or that opens with
+a curated lead ("LINSEED.—"), goes to it from under whatever table heading it fell. The report is recognised by
+its title (Produce Market(s)), not by the word Produce (company meetings such as the East Indian Tea and Produce
+Company). 377 issues now have one produce report; produce paragraphs remain under another title in 6 issues
+(misspelt or comma leads, a line broken by a page turn), down from 81. Run `parse_economist.py` first.
+
+The produce report is better read from `parse_economist.py`, which skips the advertisements printed inside it; the
+site uses that, and adds the report's paragraphs with a curated lead that `parse_economist.py` missed. There are
+about 1,130 of these, in 255 reports, mostly from the end of the report (cottonseed, turpentine, linseed,
+rapeseed, petroleum, tallow), where it runs on beside the stock tables: a gap in `economist_produce_paragraphs`
+itself, not yet fixed.
 
 `scripts/tag_economist_articles.py` writes `economist_article_tags.tsv.gz`: the commodities (commodity gazetteer
 forms, less `ambiguous_alone` and the words in `curated_economist_article_skip_forms.tsv`) and places (the curated

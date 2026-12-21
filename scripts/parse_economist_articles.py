@@ -29,6 +29,7 @@ Output (build/economist/, not committed):
   economist_article_issues.tsv     one row per weekly issue: articles found, contents titles matched
 """
 import argparse
+import collections
 import csv
 import difflib
 import gzip
@@ -39,7 +40,7 @@ import sys
 csv.field_size_limit(sys.maxsize)
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from parse_economist import PAGE, issue_kind, printed_page  # noqa: E402
+from parse_economist import LEADS_TSV, PAGE, issue_kind, load_leads, match_lead, printed_page  # noqa: E402
 
 TOC_HEAD = re.compile(r'^(#{1,4}\s*)?\**\s*(TABLE OF )?CONTENTS\.?\**\s*$', re.I)
 TD = re.compile(r'<td[^>]*>(.*?)</td>', re.S)
@@ -69,6 +70,9 @@ COMPANY = re.compile(r'\b(COMPANY|COMPANIES|LIMITED|LTD|BANK|BANKING|CORPORATION
 
 
 OWN = re.compile(r"^(THE )?(COMPANY|BANK|CORPORATION|SOCIETY)['’]S\b")   # "THE COMPANY'S GARDENS" is a subhead
+# The produce report's dateline ("Mincing Lane, February 21."), sometimes after "For Reports of To-Day's
+# Business ... see Postscript". Where the OCR lost the report's heading, the dateline starts it.
+MINCING = re.compile(r"^\W*(?:For Reports of To-?Day.{0,90}?)?Mincing\s+lane,?\s+[A-Za-z]+\.?\s+\d{1,2}", re.I)
 AFTER_PRODUCE_OK = re.compile(r'^(POSTSCRIPT|FRIDAY)', re.I)
 
 
@@ -131,8 +135,13 @@ def parse_toc(lines, start):
     return out, i
 
 
+def stem(w):
+    """MARKETS -> MARKET, so "Produce Markets" (contents) meets "PRODUCE MARKET" (heading)."""
+    return w[:-1] if len(w) > 4 and w.endswith('S') and not w.endswith(('SS', 'US', 'IS')) else w
+
+
 def tokens(s):
-    return {w for w in norm(s).split() if w not in STOP}
+    return {stem(w) for w in norm(s).split() if w not in STOP}
 
 
 def toc_match(heading, toc_norms, used=()):
@@ -147,7 +156,7 @@ def toc_match(heading, toc_norms, used=()):
             continue
         if h == t or first == t or (len(t) >= 12 and (h.startswith(t) or t.startswith(h) and len(h) >= 12)):
             return idx
-        tt = {w for w in t.split() if w not in STOP}
+        tt = {stem(w) for w in t.split() if w not in STOP}
         if len(tt) >= 2 and tt <= ht:
             return idx
         r = difflib.SequenceMatcher(None, h, t).ratio()
@@ -189,7 +198,34 @@ def heading_kind(line):
     return None
 
 
-def parse_issue(path, volume_id):
+LEADS = load_leads(LEADS_TSV)
+# a produce paragraph's opening lead: "LINSEED.—", "**RAPESEED** quiet", "**COFFEE.**—"
+LEAD_LINE = re.compile(r"^\**([A-Z][A-Z &'’-]{2,40}?)\.?\**\s*(?:[.]?\s*[—–]|\s+(?=[a-z]))")
+
+
+def is_produce(title):
+    """The Mincing Lane report ("Foreign and Colonial Produce Markets"), not a company with Produce in its name."""
+    return bool(re.search(r'PRODUCE\s+MARKET', title.upper()))
+
+
+def squash(s):
+    return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+def load_produce_keys(path):
+    """volume_id -> the opening of each produce-market paragraph that parse_economist.py found. The report
+    runs on in columns beside the stock tables, so its later paragraphs can fall under a table's heading."""
+    keys = collections.defaultdict(list)
+    if os.path.exists(path):
+        with gzip.open(path, 'rt', encoding='utf-8') as fh:
+            for r in csv.DictReader(fh, delimiter='\t'):
+                k = squash(r['text'])[:50]
+                if len(k) >= 40:
+                    keys[r['volume_id']].append(k)
+    return keys
+
+
+def parse_issue(path, volume_id, produce_keys=()):
     with gzip.open(path, 'rt', encoding='utf-8') as fh:
         raw = fh.read().split('\n')
     # page of each line, printed page of each scan page
@@ -266,6 +302,30 @@ def parse_issue(path, volume_id):
                 s = rest
         if DATE_ONLY.match(s):
             continue
+        if (produce_keys and len(s) > 60 and section in ('commercial', 'statistics', 'company_meetings', 'back_matter')
+                and (art is None or not is_produce(art['title']))):
+            q = squash(s)[:400]
+            pa = next((x for x in reversed(arts) if is_produce(x['title'])), None)
+            lm = LEAD_LINE.match(s)
+            by_lead = pa is not None and lm and match_lead(lm.group(1), LEADS)[1] is not None
+            if by_lead or any(k in q for k in produce_keys):
+                if pa is None:
+                    keep = art
+                    idx = next((k for k, n in toc_norms if 'PRODUCE MARKET' in n and k not in matched), None)
+                    if idx is not None:
+                        matched.add(idx)
+                    new_article('FOREIGN AND COLONIAL PRODUCE MARKET', 'produce_paragraph', i, idx)
+                    pa, art = art, keep if keep is not None else art
+                add(pa, s, i)
+                continue
+        if (MINCING.match(s) and section in ('commercial', 'statistics') and not produce_seen
+                and (art is None or not is_produce(art['title']))):
+            idx = next((k for k, n in toc_norms if 'PRODUCE MARKET' in n and k not in matched), None)
+            if idx is not None:
+                matched.add(idx)
+            new_article('FOREIGN AND COLONIAL PRODUCE MARKET', 'dateline', i, idx)
+            add(art, s, i)
+            continue
         kind = heading_kind(s)
         run_in = RUN_IN.match(s) if not kind else None
         if kind:
@@ -281,6 +341,10 @@ def parse_issue(path, volume_id):
                 continue
             if re.match(r'^POSTSCRIPT', title, re.I) and section == 'commercial':
                 produce_seen = True
+                # the produce report's Postscript, printed after the Price Current tables, belongs to it
+                pa = next((x for x in reversed(arts) if is_produce(x['title'])), None)
+                if pa is not None:
+                    art = pa
             elif produce_seen and idx is None and section != 'back_matter' and not AFTER_PRODUCE_OK.match(title):
                 # after the produce report: prospectuses, notices and advertisements
                 section = 'back_matter'
@@ -369,6 +433,8 @@ def main():
     ap.add_argument('--out', default=os.path.join(os.path.dirname(HERE), 'build', 'economist'))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    # run parse_economist.py first: its produce paragraphs tell which lines belong to the produce report
+    produce_keys = load_produce_keys(os.path.join(a.out, 'economist_produce_paragraphs.tsv.gz'))
     with open(os.path.join(a.ocr_root, 'manifest', 'volumes.tsv'), encoding='utf-8') as fh:
         vols = list(csv.DictReader(fh, delimiter='\t'))
     cols = ['volume_id', 'date', 'year', 'art_no', 'section', 'title', 'toc_title', 'toc_page', 'heading_kind',
@@ -390,7 +456,7 @@ def main():
                 first = fh.read(4000)
             if issue_kind(v['volume_id'], first) != 'weekly':
                 continue
-            arts, toc_titles, matched = parse_issue(path, v['volume_id'])
+            arts, toc_titles, matched = parse_issue(path, v['volume_id'], produce_keys.get(v['volume_id'], ()))
             for k, art in enumerate(arts, 1):
                 text = join_paragraphs(art['parts'])
                 w.writerow({'volume_id': v['volume_id'], 'date': v['date'], 'year': v['year'], 'art_no': k,
