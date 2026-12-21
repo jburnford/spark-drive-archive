@@ -18,6 +18,10 @@ from public_rdf import MAPPING_SET, NAMESPACES, SITE, record_path, turtle_text
 DOCS = ROOT / "docs"
 GROUND = ROOT / "human_trade" / "layer1_human" / "grounding"
 CROSSWALK = "identifier-crosswalk.tsv"
+# Dark mode as on jimclifford.ca (same origin): the stored choice, applied before the page paints; docs/site.js switches it.
+MODE_HEAD_JS = ("(function(){var s=null;try{s=localStorage.getItem('tube-mode')}catch(e){}"
+                "if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme: dark)').matches))"
+                "document.documentElement.classList.add('dark')})();")
 STEMS = ("commodities_skos_extended", "end_use_network_skos")
 DATA = "https://raw.githubusercontent.com/jburnford/spark-drive-archive/main/human_trade/layer1_human/grounding/"
 
@@ -110,14 +114,16 @@ def render(graph, subject, labels, local_id, incoming_props=INCOMING):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(label)} · Global Ghost Acres</title><link rel="stylesheet" href="{root}records.css">
+<script>{MODE_HEAD_JS}</script>
 <link rel="canonical" href="{escape(uri.split('#')[0])}">
 <link rel="alternate" type="text/turtle" href="entity.ttl">
 <script type="application/ld+json">{embedded}</script></head>
-<body><header><nav><a href="{root}">Global Ghost Acres vocabulary</a></nav></header>
+<body><header class="site"><a class="brand" href="{root}"><i aria-hidden="true"></i><span>Global Ghost Acres<small>Linked open data</small></span></a>
+<nav aria-label="Site"><a href="{root}">Vocabulary</a><a class="home" href="https://jimclifford.ca/">jimclifford.ca</a><button class="mode" id="mode" type="button" aria-pressed="false">Dark mode</button></nav></header>
 <main id="{fragment}"><p class="notation">{escape(local_id)}</p><h1>{escape(label)}</h1>
 {definition_html}<dl>{''.join(details)}</dl>
 <footer><a href="{escape(uri)}">Permanent identifier</a> · <a href="entity.ttl">Download this record (Turtle)</a> · <a href="{root}{CROSSWALK}">Identifier crosswalk</a></footer>
-</main></body></html>
+</main><script src="{root}site.js"></script></body></html>
 """
 
 

@@ -25,6 +25,16 @@ import cust4_units  # noqa: E402  one quantity reader shared with the Layer 2 bu
 BASE = Path(__file__).resolve().parents[2] / "human_trade"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 REPO_URL = "https://github.com/jburnford/spark-drive-archive"
+# Dark mode as on jimclifford.ca (same origin): the stored choice "tube-mode", applied before the page paints,
+# and a button or the "d" key to switch it. docs/site.js does the same for the record pages.
+MODE_HEAD_JS = ("(function(){var s=null;try{s=localStorage.getItem('tube-mode')}catch(e){}"
+                "if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme: dark)').matches))"
+                "document.documentElement.classList.add('dark')})();")
+MODE_JS = ("(function(){var r=document.documentElement,b=document.getElementById('mode');"
+           "function sync(){var d=r.classList.contains('dark');b.textContent=d?'Light mode':'Dark mode';b.setAttribute('aria-pressed',d?'true':'false')}"
+           "function set(d){r.classList.toggle('dark',d);try{localStorage.setItem('tube-mode',d?'dark':'light')}catch(e){}sync()}"
+           "sync();b.onclick=function(){set(!r.classList.contains('dark'))};"
+           "addEventListener('keydown',function(e){if(e.key==='d'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))set(!r.classList.contains('dark'))})})();")
 RAW_URL = REPO_URL + "/raw/main/human_trade/layer1_human/grounding"
 GROUND = BASE / "layer1_human" / "grounding"
 CUST4 = BASE.parent / "layer2_llm" / "cust4"
@@ -714,199 +724,231 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Global Ghost Acres — Layer-1 Archival Commodity SKOS Vocabulary Inspector</title>
+<meta name="description" content="Global Ghost Acres: a linked-data vocabulary of nineteenth-century traded commodities, with the places, ports, ledgers and books that record where the inputs of production came from.">
+<link rel="preload" href="fonts/AtkinsonHyperlegibleNext-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/AtkinsonHyperlegibleNext-Bold.woff" as="font" type="font/woff" crossorigin>
 <style>
+@font-face {{ font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }}
+@font-face {{ font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }}
+/* The design language of jimclifford.ca: its palette, type and dark mode. On that site's map of
+   research lines this project is the Ghost Acres line, so its line here is the Ghost Acres green. */
 :root {{
-  --bg: #f8f6f1;
-  --surface: #ffffff;
-  --ink: #1e242b;
-  --muted: #5c6672;
-  --border: #dfd9cc;
-  --accent: #1d4e6b;
-  --accent-soft: #e7f0f5;
-  --exact: #146c43; --exact-bg: #dff3e8;
-  --close: #0d5c75; --close-bg: #dff0f5;
-  --broad: #7a4f01; --broad-bg: #fcf0d4;
-  --rel: #5b3286; --rel-bg: #efe6fa;
-  --res: #5c6672; --res-bg: #eceae4;
-  --un: #9b2226; --un-bg: #fce4e4;
+  --bg: #FDFCF9; --surface: #FFFFFF; --raised: #F6F4EE; --title: #22272B; --ink: #404040; --muted: #5C6166;
+  --border: #D9D5CB; --soft: #EFECE4; --field-edge: #BDB8AC; --accent: #1F5F96; --accent-soft: #E6EEF6;
+  --line: #2F8F4A; --station: #FDFCF9; --ring: #22272B;
+  --grid: #E7E4DC; --axis: #C2BEB4; --quote: #F6F1E4; --quote-rule: #C99700;
+  --exact: #22753A; --exact-bg: #E1F1E4;
+  --close: #1F5F96; --close-bg: #E2ECF6;
+  --broad: #7D6000; --broad-bg: #FBF0CC;
+  --rel: #6B3FB0; --rel-bg: #EEE7FA;
+  --res: #5C6166; --res-bg: #EEECE6;
+  --un: #A8462A; --un-bg: #FBE6DF;
+  --doc: #0C6356; --doc-bg: #DDF2EE;
+  --sans: "Atkinson Next", "Atkinson Hyperlegible", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}}
+html.dark {{
+  --bg: #1C1B19; --surface: #24231F; --raised: #2A2925; --title: #E8DFCB; --ink: #C4C3C0; --muted: #9A9790;
+  --border: #3A3935; --soft: #2F2E2A; --field-edge: #55534D; --accent: #6699D3; --accent-soft: #233140;
+  --line: #6DBF7B; --station: #1C1B19; --ring: #E8DFCB;
+  --grid: #34332F; --axis: #4A4944; --quote: #2A2822; --quote-rule: #E0B93A;
+  --exact: #8FD19B; --exact-bg: #1F3324;
+  --close: #8DB6E3; --close-bg: #1E2C3B;
+  --broad: #E0B93A; --broad-bg: #3A3220;
+  --rel: #C2A8F2; --rel-bg: #2E2640;
+  --res: #B5B2AB; --res-bg: #302F2B;
+  --un: #E89A85; --un-bg: #3D2621;
+  --doc: #7FD3C4; --doc-bg: #1C3330;
+  color-scheme: dark;
 }}
 * {{ box-sizing: border-box; }}
-body {{
-  margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--ink); line-height: 1.45;
-}}
-header {{
-  background: #17374b; color: #f8f6f1; padding: 24px 32px; border-bottom: 4px solid #b58d3d;
-}}
-header h1 {{
-  margin: 0 0 6px 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.65rem; font-weight: 700;
-}}
-header p {{ margin: 0; color: #cedae3; font-size: 0.92rem; max-width: 1120px; }}
-header p.about {{ margin-top: 8px; font-size: 0.86rem; }}
-header a {{ color: #f3d998; }}
+body {{ margin: 0; font: 16px/1.5 var(--sans); background: var(--bg); color: var(--ink); }}
+b, strong {{ color: var(--title); font-weight: 700; }}
+code {{ font-family: var(--mono); font-size: .86em; }}
+a {{ color: var(--accent); text-decoration: none; }}
+a:hover {{ text-decoration: underline; text-underline-offset: 3px; }}
+input, select, button {{ font-family: var(--sans); color: var(--ink); }}
+
+/* site header: a station on the Ghost Acres line */
+header.site {{ position: relative; z-index: 1100; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+  padding: 12px max(28px, env(safe-area-inset-right, 0px)) 11px max(28px, env(safe-area-inset-left, 0px));
+  background: var(--bg); border-bottom: 5px solid var(--line); }}
+header.site .brand {{ display: flex; align-items: center; gap: 12px; margin-right: auto; color: var(--title); font-size: 19px; font-weight: 700; line-height: 1.15; }}
+header.site .brand:hover {{ text-decoration: none; }}
+header.site .brand i {{ width: 19px; height: 19px; flex: none; border-radius: 50%; background: var(--station); border: 3px solid var(--ring); }}
+header.site .brand small {{ display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }}
+header.site nav {{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px; }}
+header.site nav a {{ color: var(--muted); font-weight: 700; }}
+header.site nav a:hover {{ color: var(--title); text-decoration: none; }}
+header.site nav a.home {{ color: var(--title); }}
+.mode {{ font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: none;
+  border: 2px solid var(--border); border-radius: 20px; padding: 5px 13px; cursor: pointer; }}
+.mode:hover {{ color: var(--title); border-color: var(--title); }}
+
+/* introduction */
+.intro {{ max-width: 1500px; margin: 0 auto; padding: 40px 28px 10px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 16px 56px; }}
+.label {{ margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }}
+.intro h1 {{ margin: 0 0 12px; font-size: clamp(38px, 5vw, 58px); line-height: 1.03; letter-spacing: -.015em; color: var(--title); }}
+.intro .sub {{ margin: 0 0 20px; font-size: clamp(19px, 2vw, 23px); line-height: 1.3; color: var(--title); max-width: 44ch; }}
+.intro .lede {{ margin: 0 0 14px; max-width: 80ch; font-size: 15px; }}
+.intro .meta {{ margin: 0 0 10px; font-size: 14px; color: var(--muted); max-width: 80ch; }}
+.intro aside {{ border-left: 5px solid var(--line); padding: 4px 0 4px 22px; font-size: 14px; align-self: start; }}
+.intro aside ul {{ list-style: none; margin: 0 0 12px; padding: 0; }}
+.intro aside li {{ padding: 2px 0; }}
+.intro aside p {{ margin: 0; color: var(--muted); }}
+footer.site {{ max-width: 1500px; margin: 0 auto; padding: 18px 28px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
+  font-size: 14px; color: var(--muted); }}
+footer.site::before {{ content: ""; flex-basis: 100%; height: 1px; background: var(--border); margin-bottom: 12px; }}
+
 .container {{ max-width: 1500px; margin: 0 auto; padding: 20px 28px 48px; }}
-.kpis {{
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px;
-}}
-.kpi {{
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px;
-}}
-.kpi .val {{ font-size: 1.4rem; font-weight: 700; color: var(--accent); }}
-.kpi .lbl {{ font-size: 0.77rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }}
-.kpi .sub {{ font-size: 0.79rem; color: var(--muted); margin-top: 4px; }}
-.tabs {{
-  display: flex; gap: 6px; border-bottom: 2px solid var(--border); margin-bottom: 18px; flex-wrap: wrap;
-}}
-.tab {{
-  padding: 9px 18px; border: none; background: transparent; cursor: pointer; font-weight: 600;
-  color: var(--muted); font-size: 0.92rem; border-bottom: 3px solid transparent; margin-bottom: -2px;
-}}
-.tab.active {{ color: var(--accent); border-bottom-color: var(--accent); background: rgba(29,78,107,0.06); }}
+.kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 26px; }}
+.kpi {{ background: var(--raised); border-radius: 4px; padding: 16px 18px 14px; }}
+.kpi .val {{ font-size: 1.6rem; font-weight: 700; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums; }}
+.kpi .lbl {{ font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-top: 5px; }}
+.kpi .sub {{ font-size: 13px; color: var(--muted); margin-top: 4px; }}
+.tabs {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }}
+.tab {{ font: 700 14px var(--sans); color: var(--title); background: none; border: 2px solid var(--border); border-radius: 22px; padding: 6px 14px; cursor: pointer; }}
+.tab:hover {{ border-color: var(--title); }}
+.tab.active {{ background: var(--title); border-color: var(--title); color: var(--bg); }}
 .panel {{ display: none; }}
 .panel.active {{ display: block; }}
-.charts-grid {{
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-bottom: 20px;
-}}
-.card {{
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px;
-}}
-.card h3 {{ margin: 0 0 12px 0; font-size: 0.95rem; font-family: Georgia, serif; color: var(--ink); }}
-.bar-row {{
-  display: grid; grid-template-columns: 200px 1fr 95px; gap: 8px; align-items: center;
-  margin-bottom: 6px; font-size: 0.81rem; cursor: pointer; padding: 2px 4px; border-radius: 4px;
-}}
+.charts-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px; margin-bottom: 20px; }}
+.card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 16px 18px; }}
+.card h3 {{ margin: 0 0 12px 0; font-size: 15px; color: var(--title); }}
+.bar-row {{ display: grid; grid-template-columns: 200px 1fr 95px; gap: 8px; align-items: center;
+  margin-bottom: 6px; font-size: 0.81rem; cursor: pointer; padding: 2px 4px; border-radius: 4px; }}
 .bar-row:hover {{ background: var(--accent-soft); }}
-.bar-track {{ background: #eeeae0; height: 12px; border-radius: 6px; overflow: hidden; }}
-.bar-fill {{ background: var(--accent); height: 100%; border-radius: 6px; }}
+.bar-track {{ background: var(--soft); height: 12px; border-radius: 6px; overflow: hidden; }}
+.bar-fill {{ background: var(--line); height: 100%; border-radius: 6px; }}
 .bar-val {{ text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }}
-.controls {{
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-  padding: 14px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-}}
-.controls input[type=text], .controls select {{
-  padding: 7px 10px; border: 1px solid #c9c2b2; border-radius: 6px; font-size: 0.85rem; background: #fff; max-width: 260px;
-}}
+.controls {{ background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 14px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
+.controls input[type=text], .controls select {{ padding: 7px 10px; border: 1px solid var(--field-edge); border-radius: 6px; font-size: 0.88rem;
+  background: var(--surface); max-width: 260px; }}
 .controls input[type=text] {{ flex: 1 1 280px; max-width: none; }}
-.controls button {{
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #f2efe7;
-  cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--ink);
-}}
-.controls button:hover {{ background: #e6e0d2; }}
+.controls button {{ padding: 6px 13px; border: 2px solid var(--border); border-radius: 20px; background: none;
+  cursor: pointer; font-size: 0.84rem; font-weight: 700; color: var(--title); }}
+.controls button:hover {{ border-color: var(--title); }}
 .meta-line {{ font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }}
-table {{
-  width: 100%; border-collapse: collapse; background: var(--surface);
-  border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 0.83rem;
-}}
-th {{
-  background: #f0ece2; text-align: left; padding: 9px 10px; font-weight: 600; color: #2b343d;
-  border-bottom: 2px solid var(--border); position: sticky; top: 0;
-}}
-td {{ padding: 8px 10px; border-bottom: 1px solid #eeeae0; vertical-align: top; }}
-tr.data-row:hover {{ background: #faf8f3; cursor: pointer; }}
-.mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }}
-.badge {{
-  display: inline-block; padding: 2px 7px; border-radius: 12px; font-size: 0.73rem;
-  font-weight: 600; white-space: nowrap;
-}}
+table {{ width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; font-size: 0.83rem; }}
+th {{ background: var(--raised); text-align: left; padding: 9px 10px; font-weight: 700; color: var(--title); border-bottom: 2px solid var(--border); position: sticky; top: 0; }}
+td {{ padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }}
+tr.data-row:hover {{ background: var(--raised); cursor: pointer; }}
+.mono {{ font-family: var(--mono); font-size: 0.78rem; }}
+.badge {{ display: inline-block; padding: 2px 7px; border-radius: 12px; font-size: 0.73rem; font-weight: 700; white-space: nowrap; }}
 .b-exact {{ background: var(--exact-bg); color: var(--exact); }}
 .b-close {{ background: var(--close-bg); color: var(--close); }}
 .b-broad {{ background: var(--broad-bg); color: var(--broad); }}
 .b-rel {{ background: var(--rel-bg); color: var(--rel); }}
 .b-res {{ background: var(--res-bg); color: var(--res); }}
 .b-un {{ background: var(--un-bg); color: var(--un); }}
-.b-tag {{ background: #eef1f4; color: #364554; font-weight: 500; margin: 1px 2px 1px 0; }}
-.b-alt {{ background: #e8f3ee; color: #1a5c40; font-weight: 500; margin: 1px 3px 1px 0; }}
-.b-link {{ background: #efe8fa; color: #4c267a; cursor: pointer; border: 1px solid #d7c7ee; margin: 2px 4px 2px 0; }}
-.b-link:hover {{ background: #e1d4f7; }}
-.b-comb {{ background: #fff0db; color: #874700; cursor: pointer; border: 1px solid #f0cfa0; margin: 2px 4px 2px 0; }}
-.b-comb:hover {{ background: #fce2be; }}
-.b-agg {{ background: #fff3cd; color: #856404; }}
-.b-doc {{ background: #e0f5f1; color: #0c6356; border: 1px solid #a8dfd4; font-weight: 600; }}
-.b-sub {{ background: #e9f2fa; color: #194d75; border: 1px solid #bdd7ee; cursor: pointer; margin: 2px 3px 2px 0; }}
-.b-sub:hover {{ background: #d6e7f7; }}
-a {{ color: var(--accent); text-decoration: none; }}
-a:hover {{ text-decoration: underline; }}
-.detail-row td {{ background: #fcfbf7; padding: 14px 18px; border-bottom: 2px solid var(--border); }}
-.detail-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; font-size: 0.83rem; }}
-.detail-box {{ background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }}
-.detail-box h4 {{ margin: 0 0 6px 0; font-size: 0.77rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.03em; }}
-.def-quote {{
-  background: #f7f4ec; border-left: 3px solid #b58d3d; padding: 8px 12px; margin-bottom: 10px;
-  font-family: Georgia, serif; font-size: 0.87rem; color: #2b2720; border-radius: 0 6px 6px 0;
-}}
-pre.ttl {{
-  background: #1e242b; color: #e9eef3; padding: 10px 12px; border-radius: 6px;
-  font-size: 0.76rem; overflow-x: auto; margin: 10px 0 0 0;
-}}
+.b-tag {{ background: var(--soft); color: var(--ink); font-weight: 400; margin: 1px 2px 1px 0; }}
+.b-alt {{ background: var(--exact-bg); color: var(--exact); font-weight: 400; margin: 1px 3px 1px 0; }}
+.b-link {{ background: var(--rel-bg); color: var(--rel); cursor: pointer; border: 1px solid color-mix(in srgb, var(--rel) 30%, transparent); margin: 2px 4px 2px 0; }}
+.b-comb {{ background: var(--broad-bg); color: var(--broad); cursor: pointer; border: 1px solid color-mix(in srgb, var(--broad) 30%, transparent); margin: 2px 4px 2px 0; }}
+.b-agg {{ background: var(--broad-bg); color: var(--broad); }}
+.b-doc {{ background: var(--doc-bg); color: var(--doc); border: 1px solid color-mix(in srgb, var(--doc) 30%, transparent); }}
+.b-sub {{ background: var(--close-bg); color: var(--close); border: 1px solid color-mix(in srgb, var(--close) 30%, transparent); cursor: pointer; margin: 2px 3px 2px 0; }}
+.b-link:hover, .b-comb:hover, .b-sub:hover {{ border-color: currentColor; }}
+.detail-row td {{ background: var(--raised); padding: 14px 18px; border-bottom: 2px solid var(--border); }}
+.detail-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 12px; font-size: 0.83rem; }}
+.detail-box {{ background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; }}
+.detail-box h4 {{ margin: 0 0 6px 0; font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: .1em; }}
+.def-quote {{ background: var(--quote); border-left: 4px solid var(--quote-rule); padding: 8px 12px; margin-bottom: 10px;
+  font-size: 0.87rem; color: var(--title); border-radius: 0 4px 4px 0; }}
+pre.ttl {{ background: #1e242b; color: #e9eef3; padding: 10px 12px; border-radius: 4px; font-size: 0.76rem; overflow-x: auto; margin: 10px 0 0 0; }}
+html.dark pre.ttl {{ background: #141311; }}
 .pager {{ display: flex; gap: 6px; align-items: center; margin-top: 12px; justify-content: center; }}
-.pager button {{ padding: 5px 12px; border: 1px solid var(--border); background: #fff; border-radius: 5px; cursor: pointer; }}
+.pager button {{ padding: 5px 13px; border: 2px solid var(--border); background: none; color: var(--title); border-radius: 20px; cursor: pointer; font-weight: 700; }}
 .pager button:disabled {{ opacity: 0.45; cursor: default; }}
-details.tree-sec {{
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-  padding: 10px 14px; margin-bottom: 10px;
-}}
-details.tree-sec > summary {{ cursor: pointer; font-weight: 700; font-size: 0.98rem; color: var(--accent); }}
-details.tree-grp {{ margin: 8px 0 6px 16px; border-left: 3px solid #c9b996; padding-left: 12px; }}
-details.tree-grp > summary {{ cursor: pointer; font-weight: 600; font-size: 0.89rem; color: #2a3b47; }}
+details.tree-sec {{ background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 10px 14px; margin-bottom: 10px; }}
+details.tree-sec > summary {{ cursor: pointer; font-weight: 700; font-size: 0.98rem; color: var(--title); }}
+details.tree-grp {{ margin: 8px 0 6px 16px; border-left: 4px solid var(--line); padding-left: 12px; }}
+details.tree-grp > summary {{ cursor: pointer; font-weight: 700; font-size: 0.89rem; color: var(--title); }}
 details.tree-sub {{ margin: 5px 0 5px 16px; border-left: 2px solid var(--border); padding-left: 10px; }}
-details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83rem; color: var(--muted); }}
+details.tree-sub > summary {{ cursor: pointer; font-weight: 700; font-size: 0.83rem; color: var(--muted); }}
 .leaf-list {{ margin: 5px 0 8px 10px; font-size: 0.81rem; display: flex; flex-wrap: wrap; gap: 6px; }}
-.leaf-chip {{ background: #f4f1e8; border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; cursor: pointer; }}
+.leaf-chip {{ background: var(--raised); border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; cursor: pointer; }}
 .leaf-chip:hover {{ background: var(--accent-soft); border-color: var(--accent); }}
 /* Visual SVG Tree */
-.vtree-layout {{
-  display: grid; grid-template-columns: 1fr 350px; gap: 14px; align-items: start;
-}}
-@media (max-width: 1080px) {{
-  .vtree-layout {{ grid-template-columns: 1fr; }}
-}}
-.vtree-stage {{
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-  height: 740px; position: relative; overflow: hidden; cursor: grab; user-select: none;
-}}
+.vtree-layout {{ display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 14px; align-items: start; }}
+@media (max-width: 1080px) {{ .vtree-layout {{ grid-template-columns: minmax(0, 1fr); }} }}
+.vtree-stage {{ background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  height: 740px; position: relative; overflow: hidden; cursor: grab; user-select: none; }}
 .vtree-stage.dragging {{ cursor: grabbing; }}
 .vtree-stage svg {{ width: 100%; height: 100%; display: block; }}
-.vtree-side {{
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-  padding: 14px 16px; max-height: 740px; overflow-y: auto; font-size: 0.83rem;
-}}
-.vtree-side h3 {{ margin: 0 0 6px 0; font-family: Georgia, serif; font-size: 1.02rem; color: var(--accent); }}
-.vtree-legend {{
-  position: absolute; bottom: 10px; left: 12px; background: rgba(255,255,255,0.92);
-  border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;
-  font-size: 0.74rem; color: var(--muted); pointer-events: none; display: flex; gap: 10px; flex-wrap: wrap;
-}}
+.vtree-side {{ background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 14px 16px; max-height: 740px; overflow-y: auto; font-size: 0.83rem; }}
+.vtree-side h3 {{ margin: 0 0 6px 0; font-size: 1.02rem; color: var(--title); }}
+.vtree-legend {{ position: absolute; bottom: 10px; left: 12px; background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border); border-radius: 4px; padding: 6px 10px;
+  font-size: 0.74rem; color: var(--muted); pointer-events: none; display: flex; gap: 10px; flex-wrap: wrap; }}
 .lm-grid {{ display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }}
-@media (max-width: 1000px) {{ .lm-grid {{ grid-template-columns: 1fr; }} }}
+@media (max-width: 1000px) {{ .lm-grid {{ grid-template-columns: minmax(0, 1fr); }} }}
 .vtree-node {{ cursor: pointer; }}
-.vtree-node text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1e242b; }}
-.vtree-node:hover text {{ fill: #1d4e6b; font-weight: 700; }}
-.vtree-link {{ fill: none; stroke: #c9c1b0; stroke-width: 1.3; }}
-.vtree-link.hi {{ stroke: #b58d3d; stroke-width: 2.6; }}
+.vtree-node text {{ font-family: var(--sans); fill: var(--title); }}
+.vtree-node:hover text {{ fill: var(--accent); font-weight: 700; }}
+.vtree-link {{ fill: none; stroke: var(--axis); stroke-width: 1.3; }}
+.vtree-link.hi {{ stroke: var(--line); stroke-width: 2.6; }}
 .vtree-rel-arc {{ fill: none; stroke: #6f42c1; stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0.75; }}
 .vtree-comb-arc {{ fill: none; stroke: #c96a00; stroke-width: 1.8; opacity: 0.85; }}
+.leaflet-container {{ font-family: var(--sans); }}
+html.dark .leaflet-tooltip, html.dark .leaflet-popup-content-wrapper, html.dark .leaflet-popup-tip {{ background: var(--surface); color: var(--ink); border-color: var(--border); }}
+html.dark .leaflet-tooltip-top::before {{ border-top-color: var(--surface); }}
+html.dark .leaflet-tooltip-bottom::before {{ border-bottom-color: var(--surface); }}
+html.dark .leaflet-tooltip-left::before {{ border-left-color: var(--surface); }}
+html.dark .leaflet-tooltip-right::before {{ border-right-color: var(--surface); }}
+@media (max-width: 900px) {{
+  .intro {{ grid-template-columns: minmax(0, 1fr); padding: 28px 16px 4px; }}
+  .container {{ padding: 16px 16px 40px; }}
+  header.site {{ padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }}
+  footer.site {{ padding: 16px 16px 32px; }}
+  .bar-row {{ grid-template-columns: minmax(0, 120px) 1fr 70px; }}
+}}
+@media (max-width: 600px) {{ header.site nav {{ gap: 4px 14px; font-size: 14px; }} }}
 </style>
+<script>{MODE_HEAD_JS}</script>
 </head>
 <body>
-<header>
-  <h1>Global Ghost Acres — 19th-Century Archival Trade SKOS Vocabulary &amp; Text-Mining Gazetteer</h1>
-  <p>4-tier historical commodity SKOS vocabulary (9 Macro-Sectors → 44 Commodity Groups → {len(sub_ids)} Substance Groups → <strong>2,066 Layer-1 customs-enumerated</strong> + <strong>{len(doc_concepts):,} document-attested text-mining</strong> + <strong>{len(led_concepts):,} ledger-attested</strong> + <strong>{len(jnl_concepts):,} journal-attested</strong> <code>htc:</code> concepts, <strong>{gaz_cnt:,}</strong> gazetteer surface forms; dual-typed as <code>skos:Concept</code> &amp; <code>crm:E55_Type</code> for LINCS / CIDOC CRM compatibility), enriched from 6 19th-century commercial dictionaries, Danika's Drugs Project (<em>British Pharmacopoeia</em> 1867 / Savory 1865 / 1866 Customs List), Wikidata, AGROVOC, STW, Getty AAT, and Catalogue of Life. Generated {date.today().isoformat()}.</p>
-  <p class="about">Vocabulary version {VOCAB_VERSION} · Project lead: Jim Clifford, HGIS Lab, University of Saskatchewan ·
-    Public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>); <a href="{REPO_URL}/blob/main/CITATION.cff">please cite</a> ·
-    <a href="{REPO_URL}">Code, data &amp; documentation on GitHub</a> ·
-    Download: <a href="{SITE}data/global-ghost-acres.ttl.gz">full graph (Turtle, gzip)</a>,
-    <a href="{SITE}void.ttl">dataset description (VoID)</a>,
-    <a href="{SITE}identifier-crosswalk.tsv">identifier crosswalk</a>,
-    <a href="{RAW_URL}/commodities_skos_extended.ttl">SKOS vocabulary (Turtle)</a>,
-    <a href="{RAW_URL}/commodities_skos_extended.jsonld">JSON-LD</a>,
-    <a href="{RAW_URL}/commodity_gazetteer.tsv">text-mining gazetteer (TSV)</a>,
-    <a href="{RAW_URL}/places_grounding.jsonl">places (JSONL)</a>,
-    <a href="{RAW_URL}/end_use_network_links.tsv">end-use links (TSV)</a>,
-    <a href="{RAW_URL}/commodities_mappings.sssom.tsv">mappings (SSSOM)</a>,
-    <a href="{CUST4_URL}/cust4_observations.tsv.gz">CUST 4 ledger lines (TSV, gzip)</a> ·
-    <a href="{REPO_URL}/blob/main/MANIFEST.json">all files &amp; checksums</a></p>
-  <p class="about">How this was made: the research design is the project lead's: the decision to build from the primary sources, the questions that drove the work (above all, what was hidden inside the unenumerated commodity headings), the approach of working from both directions (from the customs commodities out to their uses, and from the major industries back to their inputs), and the plan to ground as much as possible in Wikidata. The trade observations were transcribed by hand by paid research assistants. The code, classification rules, editorial notes and documentation were written by large language models, working to the project lead's instructions and reviewed by the project lead. Definitions and quotes are verbatim from the cited dictionaries, selected by keyword matching and only partly hand-checked.</p>
+<header class="site">
+  <a class="brand" href="{SITE}"><i aria-hidden="true"></i><span>Global Ghost Acres<small>Linked open data</small></span></a>
+  <nav aria-label="Site">
+    <a href="#downloads">Downloads</a>
+    <a href="{SITE}london_industry/">London industry map</a>
+    <a href="{REPO_URL}">GitHub</a>
+    <a class="home" href="https://jimclifford.ca/">jimclifford.ca</a>
+    <button class="mode" id="mode" type="button" aria-pressed="false">Dark mode</button>
+  </nav>
 </header>
+
+<section class="intro">
+  <div>
+    <p class="label">Commodity vocabulary and gazetteer · version {VOCAB_VERSION}</p>
+    <h1>Global Ghost Acres</h1>
+    <p class="sub">Where the British world's inputs of production came from, and how that changed: nineteenth-century commodities, the places that grew, mined or shipped them, and the sources that say so.</p>
+    <p class="lede">4-tier historical commodity SKOS vocabulary (9 Macro-Sectors → 44 Commodity Groups → {len(sub_ids)} Substance Groups → <strong>2,066 Layer-1 customs-enumerated</strong> + <strong>{len(doc_concepts):,} document-attested text-mining</strong> + <strong>{len(led_concepts):,} ledger-attested</strong> + <strong>{len(jnl_concepts):,} journal-attested</strong> <code>htc:</code> concepts, <strong>{gaz_cnt:,}</strong> gazetteer surface forms; dual-typed as <code>skos:Concept</code> &amp; <code>crm:E55_Type</code> for LINCS / CIDOC CRM compatibility), enriched from 6 19th-century commercial dictionaries, Danika's Drugs Project (<em>British Pharmacopoeia</em> 1867 / Savory 1865 / 1866 Customs List), Wikidata, AGROVOC, STW, Getty AAT, and Catalogue of Life. Generated {date.today().isoformat()}.</p>
+    <p class="meta">Project lead: <a href="https://jimclifford.ca/">Jim Clifford</a>, HGIS Lab, University of Saskatchewan ·
+      Public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>); <a href="{REPO_URL}/blob/main/CITATION.cff">please cite</a> ·
+      <a href="{REPO_URL}">code, data and documentation on GitHub</a></p>
+    <p class="meta">How this was made: the research design is the project lead's: the decision to build from the primary sources, the questions that drove the work (above all, what was hidden inside the unenumerated commodity headings), the approach of working from both directions (from the customs commodities out to their uses, and from the major industries back to their inputs), and the plan to ground as much as possible in Wikidata. The trade observations were transcribed by hand by paid research assistants. The code, classification rules, editorial notes and documentation were written by large language models, working to the project lead's instructions and reviewed by the project lead. Definitions and quotes are verbatim from the cited dictionaries, selected by keyword matching and only partly hand-checked.</p>
+  </div>
+  <aside id="downloads" aria-label="Downloads">
+    <p class="label">Downloads</p>
+    <ul>
+      <li><a href="{SITE}data/global-ghost-acres.ttl.gz">Full graph (Turtle, gzip)</a></li>
+      <li><a href="{SITE}void.ttl">Dataset description (VoID)</a></li>
+      <li><a href="{SITE}identifier-crosswalk.tsv">Identifier crosswalk</a></li>
+      <li><a href="{RAW_URL}/commodities_skos_extended.ttl">SKOS vocabulary (Turtle)</a> · <a href="{RAW_URL}/commodities_skos_extended.jsonld">JSON-LD</a></li>
+      <li><a href="{RAW_URL}/commodity_gazetteer.tsv">Text-mining gazetteer (TSV)</a></li>
+      <li><a href="{RAW_URL}/places_grounding.jsonl">Places (JSONL)</a></li>
+      <li><a href="{RAW_URL}/end_use_network_links.tsv">End-use links (TSV)</a></li>
+      <li><a href="{RAW_URL}/commodities_mappings.sssom.tsv">Mappings (SSSOM)</a></li>
+      <li><a href="{CUST4_URL}/cust4_observations.tsv.gz">CUST 4 ledger lines (TSV, gzip)</a></li>
+    </ul>
+    <p><a href="{REPO_URL}/blob/main/MANIFEST.json">All files and checksums</a></p>
+  </aside>
+</section>
 
 <div class="container">
   <div class="kpis" id="kpis"></div>
@@ -1085,10 +1127,10 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     </table>
   </div>
 
-    <div id="lm-tip" style="position:fixed;display:none;pointer-events:none;z-index:2000;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.18);padding:6px 9px;font-size:0.8rem;max-width:300px"></div>
+    <div id="lm-tip" style="position:fixed;display:none;pointer-events:none;z-index:2000;background:var(--surface);border:1px solid var(--border);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.18);padding:6px 9px;font-size:0.8rem;max-width:300px"></div>
   <!-- TAB: MAP OF LEDGER ORIGINS -->
   <div id="tab-map" class="panel">
-    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
       <strong>Where Britain's imports came from, and what they were, {led_span}.</strong>
       The map shows the countries and places the customs ledgers (CUST 4) enter goods under; the treemap shows the commodities, grouped by sector.
       The two are linked: click a place to see what came from it, or click a commodity to see where it came from.
@@ -1125,30 +1167,30 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
       <span id="map-selection" style="font-size:0.88rem"></span>
     </div>
     <div id="map-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
-    <div id="sp-bar" style="display:none;font-size:0.82rem;color:#444;margin:-2px 0 8px 2px;line-height:1.5"></div>
+    <div id="sp-bar" style="display:none;font-size:0.82rem;color:var(--ink);margin:-2px 0 8px 2px;line-height:1.5"></div>
     <div class="lm-grid">
-      <div id="map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
+      <div id="map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:var(--soft)"></div>
       <div>
-        <div id="tm-title" style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px"></div>
-        <div id="tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden"></div>
+        <div id="tm-title" style="font-size:1rem;color:var(--accent);margin-bottom:4px"></div>
+        <div id="tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:hidden"></div>
         <div id="tm-legend" style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.76rem;color:var(--muted);margin:6px 0 0 2px"></div>
       </div>
     </div>
-    <div style="margin-top:14px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px 8px 12px">
-      <div id="ot-title" style="font-family:Georgia,serif;font-size:1rem;color:var(--accent)"></div>
-      <div id="ot-sub" style="font-size:0.8rem;color:#666;margin:2px 0 6px 0"></div>
-      <div id="ot-legend" style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:0.78rem;color:#444;margin:0 0 6px 0"></div>
+    <div style="margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px 8px 12px">
+      <div id="ot-title" style="font-size:1rem;color:var(--accent)"></div>
+      <div id="ot-sub" style="font-size:0.8rem;color:var(--muted);margin:2px 0 6px 0"></div>
+      <div id="ot-legend" style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:0.78rem;color:var(--ink);margin:0 0 6px 0"></div>
       <div id="ot-chart" style="position:relative;height:300px"></div>
       <details style="margin-top:6px;font-size:0.82rem"><summary style="cursor:pointer;color:var(--accent)">The figures as a table</summary>
         <div style="overflow-x:auto"><table id="ot-table" style="font-size:0.78rem"></table></div></details>
     </div>
-    <h3 id="lm-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
+    <h3 id="lm-table-title" style="color:var(--accent);margin:14px 0 6px 0"></h3>
     <table>
       <thead id="lm-thead"></thead>
       <tbody id="lm-tbody"></tbody>
     </table>
     <div id="sp-section" style="display:none">
-      <h3 id="sp-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 2px 0"></h3>
+      <h3 id="sp-title" style="color:var(--accent);margin:14px 0 2px 0"></h3>
       <div style="font-size:0.82rem;color:var(--muted);margin:0 0 6px 0">Each country or region the ledger enters the goods under,
         and the ports in it that G. D. Urquhart's <em>Dues and Charges on Shipping</em> (1910) lists as exporting them. Urquhart wrote
         eleven years after the ledger and gives no quantities: this is evidence that a port handled the goods, not a record that the
@@ -1164,7 +1206,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
 
   <!-- TAB: TIMBER TRADES JOURNAL -->
   <div id="tab-timber" class="panel">
-    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
       <strong>Timber cargoes arriving at British and Irish ports, 1874–1900, port by port.</strong>
       From the weekly import lists of the <em>Timber Trades Journal</em>: {ttj_stats["shipments"]:,} shipments between {ttj_stats["ports"]} ports.
       Click a port to see where its cargoes went or came from and what they were; click a product in the treemap to see the ports that shipped and received it.
@@ -1187,13 +1229,13 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     </div>
     <div id="tt-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
     <div class="lm-grid">
-      <div id="tt-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
+      <div id="tt-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:var(--soft)"></div>
       <div>
-        <div id="tt-tm-title" style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px"></div>
-        <div id="tt-tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden"></div>
+        <div id="tt-tm-title" style="font-size:1rem;color:var(--accent);margin-bottom:4px"></div>
+        <div id="tt-tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:hidden"></div>
       </div>
     </div>
-    <h3 id="tt-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
+    <h3 id="tt-table-title" style="color:var(--accent);margin:14px 0 6px 0"></h3>
     <table>
       <thead id="tt-thead"></thead>
       <tbody id="tt-tbody"></tbody>
@@ -1202,7 +1244,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
 
   <!-- TAB: PORT GAZETTEER -->
   <div id="tab-ports" class="panel">
-    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
       <strong>Ports, and when a source shows them in use.</strong>
       {port_stats["ports"]:,} ports named in seven sources; the {port_stats["mapped"]:,} with a known position are on the map.
       Ship logbooks (CLIWOC) name a port as the start or end of a voyage, chiefly 1750–1850; Enslaved.org records slave-trade voyages at a port, 1590s–1860s;
@@ -1241,14 +1283,14 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     </div>
     <div id="po-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
     <div class="lm-grid">
-      <div id="po-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
+      <div id="po-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:var(--soft)"></div>
       <div>
-        <div style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px">Ports on the map, by region</div>
+        <div style="font-size:1rem;color:var(--accent);margin-bottom:4px">Ports on the map, by region</div>
         <table><thead><tr><th>Region</th><th style="text-align:right">Ports</th><th style="text-align:right">Logbooks</th><th style="text-align:right">Enslaved.org</th><th style="text-align:right">Timber</th><th style="text-align:right">Canadian tables</th><th style="text-align:right">Urquhart 1910</th><th style="text-align:right">Lloyd's 1889–90</th><th style="text-align:right">Lloyd's 1830s</th></tr></thead>
         <tbody id="po-regions"></tbody></table>
       </div>
     </div>
-    <h3 id="po-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
+    <h3 id="po-table-title" style="color:var(--accent);margin:14px 0 6px 0"></h3>
     <table>
       <thead><tr><th>Port</th><th>Wikidata</th><th>Ship logbooks</th><th>Enslaved.org voyages</th><th>Canadian trade tables</th><th>Urquhart 1910</th><th style="text-align:right">Ships registered 1889–90</th><th style="text-align:right">Lloyd's 1830s: home port · voyage · built</th><th style="text-align:right">Timber shipments 1874–1900</th></tr></thead>
       <tbody id="po-tbody"></tbody>
@@ -1257,7 +1299,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
 
   <!-- TAB: ARCHIVE PAGE MENTIONS -->
   <div id="tab-archive" class="panel">
-    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:10px;font-size:0.9rem;line-height:1.5">
       <strong>What the archives talk about, and where.</strong>
       Letters, reports and ledgers photographed in {arch_stats["collections"]} archival collections, chiefly the economic-botany files of the
       Royal Botanic Gardens, Kew, and timber merchants' records in the Scottish Business Archives, Glasgow.
@@ -1278,14 +1320,14 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
     </div>
     <div id="ar-note" style="font-size:0.82rem;color:var(--muted);margin:-4px 0 8px 2px"></div>
     <div class="lm-grid">
-      <div id="ar-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:#e8eef2"></div>
+      <div id="ar-map" style="height:560px;border:1px solid var(--border);border-radius:8px;background:var(--soft)"></div>
       <div>
-        <div id="ar-tm-title" style="font-family:Georgia,serif;font-size:1rem;color:var(--accent);margin-bottom:4px"></div>
-        <div id="ar-tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden"></div>
+        <div id="ar-tm-title" style="font-size:1rem;color:var(--accent);margin-bottom:4px"></div>
+        <div id="ar-tm" style="position:relative;height:420px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:hidden"></div>
         <div id="ar-legend" style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.76rem;color:var(--muted);margin:6px 0 0 2px"></div>
       </div>
     </div>
-    <h3 id="ar-table-title" style="font-family:Georgia,serif;color:var(--accent);margin:14px 0 6px 0"></h3>
+    <h3 id="ar-table-title" style="color:var(--accent);margin:14px 0 6px 0"></h3>
     <table>
       <thead id="ar-thead"></thead>
       <tbody id="ar-tbody"></tbody>
@@ -1294,7 +1336,7 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
 
   <!-- TAB: CUST 4 LEDGERS (LAYER 2) -->
   <div id="tab-ledgers" class="panel">
-    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:0.9rem;line-height:1.5">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:0.9rem;line-height:1.5">
       <p style="margin:0 0 8px 0"><strong>British import ledgers, The National Archives (Kew), CUST 4.</strong>
       Each ledger lists, country by country, the quantity, value and duty of every commodity imported in one year.
       {led_tot["lines"]:,} ledger lines from {led_tot["parts"]} transcribed parts are published so far, and
@@ -1311,14 +1353,14 @@ details.tree-sub > summary {{ cursor: pointer; font-weight: 600; font-size: 0.83
         <a href="{REPO_URL}/blob/main/layer2_llm/cust4/README.md">how the layer is built</a> ·
         <a href="{REPO_URL}/blob/main/layer2_llm/cust4/CUST4_INGEST_REPORT.md">ingest report</a></p>
     </div>
-    <h3 style="font-family:Georgia,serif;color:var(--accent);margin:0 0 6px 0">Coverage by year</h3>
+    <h3 style="color:var(--accent);margin:0 0 6px 0">Coverage by year</h3>
     <table style="margin-bottom:18px">
       <thead><tr><th>Year</th><th>Reference</th><th style="text-align:right">Parts transcribed</th><th style="text-align:right">Ledger lines</th>
         <th style="text-align:right">Linked to a concept</th><th style="text-align:right">Not a commodity</th>
         <th style="text-align:right">New concept needed</th><th style="text-align:right">Not yet linked</th></tr></thead>
       <tbody id="ledger-years"></tbody>
     </table>
-    <h3 style="font-family:Georgia,serif;color:var(--accent);margin:0 0 6px 0">Ledger lines by commodity and year</h3>
+    <h3 style="color:var(--accent);margin:0 0 6px 0">Ledger lines by commodity and year</h3>
     <div class="controls">
       <input type="text" id="lq" placeholder="Search commodity or htc number..." oninput="renderLedgers()">
       <span id="ledger-count" style="font-size:0.85rem;color:var(--muted);align-self:center"></span>
@@ -1576,16 +1618,16 @@ function renderTable() {{
           ${{c.agg ? ' <span class="badge b-agg">Aggregate</span>' : ''}}
           ${{c.def ? ' <span class="badge b-tag" title="Has 19th-century dictionary definition">19c def</span>' : ''}}
           ${{altHtml}}
-          <div style="font-size:0.75rem;color:#5c6672">${{c.basis === 'doc' ? ('roles: ' + esc((c.roles||[]).join(', ') || 'minor commodity')) : (c.basis === 'led' || c.basis === 'jnl') ? esc((c.ser || []).join('; ')) : ('head: ' + esc(c.h))}}</div>
+          <div style="font-size:0.75rem;color:var(--muted)">${{c.basis === 'doc' ? ('roles: ' + esc((c.roles||[]).join(', ') || 'minor commodity')) : (c.basis === 'led' || c.basis === 'jnl') ? esc((c.ser || []).join('; ')) : ('head: ' + esc(c.h))}}</div>
         </td>
         <td style="text-align:right;font-variant-numeric:tabular-nums">${{c.basis === 'doc' ? '<span style="color:#0c6356;font-size:0.74rem">doc</span>' : c.basis === 'led' ? '<span style="color:#0c6356;font-size:0.74rem">ledger</span>' : c.basis === 'jnl' ? '<span style="color:#0c6356;font-size:0.74rem">journal</span>' : fmt(c.r)}}</td>
         <td>
           <div style="font-weight:600;font-size:0.8rem">${{esc(c.grpl)}}</div>
-          <div style="font-size:0.74rem;color:#5c6672">${{esc(c.secl)}}</div>
+          <div style="font-size:0.74rem;color:var(--muted)">${{esc(c.secl)}}</div>
           <span class="badge b-tag">${{c.lb}}</span>
         </td>
-        <td><span class="badge b-tag">${{c.s}}</span><div class="mono" style="margin-top:2px;color:#5c6672">${{c.si.replace('SITC4_','SITC ')}}</div></td>
-        <td>${{wdHtml}}${{c.wdesc ? `<div style="font-size:0.74rem;color:#5c6672;margin-top:2px">${{esc(c.wdesc.slice(0,95))}}</div>` : ''}}</td>
+        <td><span class="badge b-tag">${{c.s}}</span><div class="mono" style="margin-top:2px;color:var(--muted)">${{c.si.replace('SITC4_','SITC ')}}</div></td>
+        <td>${{wdHtml}}${{c.wdesc ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px">${{esc(c.wdesc.slice(0,95))}}</div>` : ''}}</td>
         <td>${{lodParts.join(' ')}}</td>
       </tr>
     `);
@@ -1595,7 +1637,7 @@ function renderTable() {{
         ? `<div class="def-quote"><strong>19th-Century Commercial Definition:</strong> ${{esc(c.def)}}</div>`
         : '';
       const snBlock = c.sn
-        ? `<div class="def-quote" style="border-left-color:#1d4e6b;background:#eef5f9"><strong>Historical Scope Note (<code>skos:scopeNote</code>):</strong> ${{esc(c.sn)}}</div>`
+        ? `<div class="def-quote" style="border-left-color:var(--accent);background:var(--accent-soft)"><strong>Historical Scope Note (<code>skos:scopeNote</code>):</strong> ${{esc(c.sn)}}</div>`
         : '';
       const dsrcHtml = c.dsrc.length
         ? c.dsrc.map(([cit, uri]) => `<div><a target="_blank" href="${{esc(uri)}}">${{esc(cit)}} ↗</a></div>`).join('')
@@ -1744,7 +1786,7 @@ function renderPlaces() {{
       <td>${{qHtml}}</td>
       <td>${{esc(p.lbl || '—')}}</td>
       <td class="mono">${{p.ys && p.ys.length ? p.ys[0] + '–' + p.ys[1] : '—'}}</td>
-      <td class="mono" style="color:#5c6672">${{esc(p.src || '—')}}</td>
+      <td class="mono" style="color:var(--muted)">${{esc(p.src || '—')}}</td>
     </tr>`;
   }}).join('');
 }}
@@ -2009,7 +2051,7 @@ function vtreeNodeColor(n) {{
   const mode = document.getElementById('vt-color').value;
   if (vtMatchIds.has(n.id)) return '#d99b1e';
   if (mode === 'mapping' && n.concept) return REL_COLORS[n.concept.rel] || '#5c6672';
-  if (n.kind === 'root') return '#17374b';
+  if (n.kind === 'root') return '#2F8F4A';
   return SEC_COLORS[n.sector] || '#1d4e6b';
 }}
 
@@ -2086,7 +2128,7 @@ function renderVTree() {{
     const hasKids = n.children.length > 0;
     const r = n.kind === 'root' ? 8 : (n.kind === 'sector' ? 7 : (n.kind === 'group' ? 5.5 : (n.kind === 'subgroup' ? 4.5 : Math.max(3.5, Math.min(6, Math.log10(n.rows + 1) * 1.9)))));
     const col = vtreeNodeColor(n);
-    const fill = (hasKids && !n.expanded) ? col : '#ffffff';
+    const fill = (hasKids && !n.expanded) ? col : 'var(--surface)';
     const strokeW = (n.id === vtSelectedId || vtMatchIds.has(n.id)) ? 3 : 2;
     const lblText = n.label.length > 44 ? n.label.slice(0, 42) + '…' : n.label;
     const countTag = hasKids ? ` (${{n.count}})` : (n.concept && n.concept.basis !== 'customs' ? (n.concept.basis === 'led' ? ' · [ledger]' : n.concept.basis === 'jnl' ? ' · [journal]' : ' · [doc]') : ` · ${{fmt(n.rows)}}`);
@@ -2098,7 +2140,7 @@ function renderVTree() {{
       <g class="vtree-node" transform="translate(${{n._x}},${{n._y}})" onclick="onVTreeClick('${{esc(n.id)}}')">
         <circle r="${{r.toFixed(1)}}" fill="${{fill}}" stroke="${{col}}" stroke-width="${{strokeW}}"${{dashAttr}} />
         ${{hasKids ? `<text x="0" y="3" text-anchor="middle" font-size="8.5" font-weight="700" fill="${{n.expanded ? col : '#fff'}}">${{n.expanded ? '−' : '+'}}</text>` : ''}}
-        <text x="${{(r + 6).toFixed(1)}}" y="3.8" font-size="${{fontS}}" font-weight="${{fontW}}">${{esc(lblText)}}<tspan fill="#6c757d" font-weight="400" font-size="9.8">${{esc(countTag)}}</tspan></text>
+        <text x="${{(r + 6).toFixed(1)}}" y="3.8" font-size="${{fontS}}" font-weight="${{fontW}}">${{esc(lblText)}}<tspan fill="var(--muted)" font-weight="400" font-size="9.8">${{esc(countTag)}}</tspan></text>
       </g>
     `);
   }}
@@ -2133,14 +2175,14 @@ function renderVTreeInspector(n) {{
       <div class="mono" style="color:var(--muted);margin-bottom:8px">${{esc(n.id)}}</div>
       <div><strong>Concepts:</strong> ${{fmt(n.count)}} · <strong>Layer-1 Rows:</strong> ${{fmt(n.rows)}} (${{pct(n.rows, META.total_comm_rows)}})</div>
       ${{n.children.length ? `<div style="margin-top:10px"><strong>Direct Children (${{n.children.length}}):</strong>${{topKids}}${{n.children.length > 12 ? `<div style="color:var(--muted);margin-top:4px">… +${{n.children.length - 12}} more</div>` : ''}}</div>` : ''}}
-      ${{n.kind === 'sector' || n.kind === 'group' ? `<div style="margin-top:12px"><button onclick="switchTab('concepts',document.getElementById('btn-concepts'));clearFilters();document.getElementById('${{n.kind==='sector'?'f-sec':'f-grp'}}').value='${{n.id}}';resetAndRender();" style="padding:6px 10px;border:1px solid var(--border);border-radius:5px;background:#f2efe7;cursor:pointer;font-weight:600">Filter in Table Browser →</button></div>` : ''}}
+      ${{n.kind === 'sector' || n.kind === 'group' ? `<div style="margin-top:12px"><button onclick="switchTab('concepts',document.getElementById('btn-concepts'));clearFilters();document.getElementById('${{n.kind==='sector'?'f-sec':'f-grp'}}').value='${{n.id}}';resetAndRender();" style="padding:6px 10px;border:1px solid var(--border);border-radius:5px;background:var(--raised);color:var(--title);cursor:pointer;font-weight:700">Filter in Table Browser →</button></div>` : ''}}
     `;
     return;
   }}
   const c = n.concept;
   const alts = c.alts.length ? '<div style="margin:6px 0">' + c.alts.map(a => `<span class="badge b-alt">${{esc(a)}}</span>`).join('') + '</div>' : '';
   const def = c.def ? `<div class="def-quote" style="margin:8px 0">${{esc(c.def)}}</div>` : '';
-  const sn = c.sn ? `<div class="def-quote" style="margin:8px 0;border-left-color:#1d4e6b;background:#eef5f9"><strong>Scope Note:</strong> ${{esc(c.sn)}}</div>` : '';
+  const sn = c.sn ? `<div class="def-quote" style="margin:8px 0;border-left-color:var(--accent);background:var(--accent-soft)"><strong>Scope Note:</strong> ${{esc(c.sn)}}</div>` : '';
   const dsrc = c.dsrc.length ? '<div style="margin:4px 0"><strong>Sources:</strong> ' + c.dsrc.map(([cit,u]) => `<a target="_blank" href="${{esc(u)}}">${{esc(cit)}} ↗</a>`).join(' · ') + '</div>' : '';
   const wd = c.wd.length ? `${{relBadge(c.rel)}} ` + c.wd.map(([q,l]) => `<a class="mono" target="_blank" href="https://www.wikidata.org/wiki/${{q}}">${{q}}</a> ${{esc(l)}}`).join(' + ') : relBadge(c.rel);
   const taxa = c.tx.length ? '<div style="margin:5px 0"><strong>Taxa:</strong> ' + c.tx.map(([q,nm]) => `<a target="_blank" href="https://www.wikidata.org/wiki/${{q}}"><em>${{esc(nm||q)}}</em></a>`).join(', ') + '</div>' : '';
@@ -2164,7 +2206,7 @@ function renderVTreeInspector(n) {{
     ${{comb}}
     ${{relc}}
     <div style="margin-top:12px">
-      <button onclick="jumpToConcept('${{c.id}}')" style="padding:6px 10px;border:1px solid var(--border);border-radius:5px;background:#f2efe7;cursor:pointer;font-weight:600">Open Full Record &amp; Turtle →</button>
+      <button onclick="jumpToConcept('${{c.id}}')" style="padding:6px 10px;border:1px solid var(--border);border-radius:5px;background:var(--raised);color:var(--title);cursor:pointer;font-weight:700">Open Full Record &amp; Turtle →</button>
     </div>
   `;
 }}
@@ -2191,7 +2233,7 @@ function buildIndustryButtons() {{
   for (const r of END_USES) counts[r.industry_id] = (counts[r.industry_id] || 0) + 1;
   box.innerHTML = Object.entries(IND_META).map(([id, m]) => {{
     const active = (id === activeIndId);
-    const st = active ? 'background:#1d4e6b;color:#fff;border-color:#1d4e6b' : '';
+    const st = active ? 'background:var(--title);color:var(--bg);border-color:var(--title)' : '';
     return `<button onclick="selectIndustry('${{id}}')" id="indbtn-${{id}}" style="${{st}}">${{esc(m.label)}} <span style="opacity:0.75">(${{counts[id]||0}})</span></button>`;
   }}).join('');
 }}
@@ -2258,7 +2300,7 @@ function renderIndustries() {{
   const totQ = rows.reduce((s, x) => s + (x.evidence_quotes || []).length, 0);
 
   let html = `
-    <div class="card" style="margin-bottom:14px;border-left:4px solid #1d4e6b">
+    <div class="card" style="margin-bottom:14px;border-left:4px solid var(--line)">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
         <h3 style="margin:0;font-size:1.15rem">${{esc(meta.label)}} <span class="mono" style="font-weight:400;color:var(--muted)">(${{activeIndId}})</span></h3>
         <div>
@@ -2446,7 +2488,7 @@ function drawMapCircles() {{
     const chosen = st.place === p;
     L.circleMarker([p.lat, p.lon], {{radius: 3 + 27 * Math.sqrt(n / max), color: chosen ? '#111' : '#fff', weight: chosen ? 2.5 : 1,
         fillColor: hue, fillOpacity: st.place && !chosen ? 0.35 : 0.75}})
-      .bindTooltip(`<strong>${{lmFmt(n)}}</strong><br>${{esc(p.l)}}` + (st.concept ? `<br><span style="color:#666">${{esc(lmLabel(st.concept))}}</span>` : ''))
+      .bindTooltip(`<strong>${{lmFmt(n)}}</strong><br>${{esc(p.l)}}` + (st.concept ? `<br><span style="color:var(--muted)">${{esc(lmLabel(st.concept))}}</span>` : ''))
       .on('click', () => {{ st.place = chosen ? null : p; drawLinked(); }})
       .addTo(MAPLAYER);
   }});
@@ -2490,19 +2532,19 @@ function drawTreemap() {{
     const hue = SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED];
     const head = s.w > 70 && s.h > 44 ? HEAD : 0;
     if (head) {{ const hd = document.createElement('div');
-      hd.style.cssText = `position:absolute;left:${{s.x + GAP}}px;top:${{s.y + GAP}}px;width:${{s.w - 2 * GAP}}px;height:${{head - 1}}px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10.5px;line-height:${{head - 1}}px;font-weight:700;color:#1e242b;border-top:3px solid ${{hue}};box-sizing:border-box;padding-left:2px`;
+      hd.style.cssText = `position:absolute;left:${{s.x + GAP}}px;top:${{s.y + GAP}}px;width:${{s.w - 2 * GAP}}px;height:${{head - 1}}px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10.5px;line-height:${{head - 1}}px;font-weight:700;color:var(--title);border-top:3px solid ${{hue}};box-sizing:border-box;padding-left:2px`;
       hd.textContent = s.label; box.appendChild(hd); }}
     const kids = s.kids.sort((a, b) => b.v - a.v);
     for (const k of squarify(kids, s.x + GAP, s.y + GAP + head, s.w - 2 * GAP, s.h - 2 * GAP - head)) {{
       const w = k.w - 1, h = k.h - 1; if (w < 1 || h < 1) continue;
       const cell = document.createElement('div'), chosen = st.concept === k.cid;
       cell.style.cssText = `position:absolute;left:${{k.x}}px;top:${{k.y}}px;width:${{w}}px;height:${{h}}px;box-sizing:border-box;overflow:hidden;cursor:pointer;`
-        + `background:color-mix(in srgb, ${{hue}} ${{st.concept && !chosen ? 18 : 42}}%, #fff);outline:${{chosen ? '2.5px solid #111' : 'none'}};outline-offset:-2px;`
-        + 'font-size:10.5px;line-height:1.2;color:#1e242b;padding:2px 3px';
+        + `background:color-mix(in srgb, ${{hue}} ${{st.concept && !chosen ? 18 : 42}}%, var(--surface));outline:${{chosen ? '2.5px solid var(--title)' : 'none'}};outline-offset:-2px;`
+        + 'font-size:10.5px;line-height:1.2;color:var(--title);padding:2px 3px';
       if (w > 46 && h > 15) cell.textContent = lmLabel(k.cid) + (h > 30 ? '\\n' + lmFmt(k.v) : '');
       cell.style.whiteSpace = 'pre-line';
       cell.tabIndex = 0;
-      const tip = `<strong>${{lmFmt(k.v)}}</strong> (${{(100 * k.v / grand).toFixed(1)}}%)<br>${{esc(lmLabel(k.cid))}}<br><span style="color:#666">${{esc(s.label)}}</span>`;
+      const tip = `<strong>${{lmFmt(k.v)}}</strong> (${{(100 * k.v / grand).toFixed(1)}}%)<br>${{esc(lmLabel(k.cid))}}<br><span style="color:var(--muted)">${{esc(s.label)}}</span>`;
       cell.onpointermove = ev => {{ cell.style.filter = 'brightness(0.93)'; lmTip(ev, tip); }};
       cell.onpointerleave = () => {{ cell.style.filter = ''; lmTip(null); }};
       const pick = () => {{ st.concept = chosen ? null : k.cid; lmTip(null); drawLinked(); }};
@@ -2512,7 +2554,7 @@ function drawTreemap() {{
     }}
   }}
   document.getElementById('tm-legend').innerHTML = secList.map(s =>
-    `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:color-mix(in srgb, ${{SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED]}} 42%, #fff);border-top:3px solid ${{SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED]}};box-sizing:border-box"></span>${{esc(s.label)}} (${{(100 * s.v / grand).toFixed(0)}}%)</span>`).join('');
+    `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:color-mix(in srgb, ${{SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED]}} 42%, var(--surface));border-top:3px solid ${{SECTOR_HUE[s.id] || SECTOR_HUE[UNLINKED]}};box-sizing:border-box"></span>${{esc(s.label)}} (${{(100 * s.v / grand).toFixed(0)}}%)</span>`).join('');
 }}
 // ---- Change over time: one stacked bar per transcribed year, on a true time axis ----
 // A commodity chosen: its sources by place. Only a place chosen: what came from it, by sector. Neither: all goods
@@ -2723,7 +2765,7 @@ function drawOverTime() {{
   if (anyThin) {{
     const tk = document.createElement('span');
     tk.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px dashed #9aa0a6;box-sizing:border-box"></span>Dashed: too little of it that year to share out';
-    tk.style.color = '#666'; leg.appendChild(tk);
+    tk.style.color = 'var(--muted)'; leg.appendChild(tk);
   }}
   // geometry
   const W = box.clientWidth, H = box.clientHeight, M = {{l: 52, r: 10, t: v ? 22 : 8, b: 30}};
@@ -2745,12 +2787,12 @@ function drawOverTime() {{
   // gridlines and y ticks
   for (let i = 0; i <= nTicks; i++) {{
     const val = step * i, yy = Y(val);
-    svg += `<line x1="${{M.l}}" x2="${{W - M.r}}" y1="${{yy}}" y2="${{yy}}" stroke="${{i ? '#e7e7e7' : '#c2c2c2'}}" stroke-width="1"/>`;
-    svg += `<text x="${{M.l - 6}}" y="${{yy + 3.5}}" text-anchor="end" font-size="10.5" fill="#666" style="font-variant-numeric:tabular-nums">${{share ? Math.round(val * 100) + '%' : (v ? '£' : '') + compact(val)}}</text>`;
+    svg += `<line x1="${{M.l}}" x2="${{W - M.r}}" y1="${{yy}}" y2="${{yy}}" stroke="${{i ? 'var(--grid)' : 'var(--axis)'}}" stroke-width="1"/>`;
+    svg += `<text x="${{M.l - 6}}" y="${{yy + 3.5}}" text-anchor="end" font-size="10.5" fill="var(--muted)" style="font-variant-numeric:tabular-nums">${{share ? Math.round(val * 100) + '%' : (v ? '£' : '') + compact(val)}}</text>`;
   }}
   // decade ticks
   for (let d = Math.ceil(y0 / 10) * 10; d <= y1; d += 10)
-    svg += `<text x="${{X(d)}}" y="${{H - M.b + 16}}" text-anchor="middle" font-size="10.5" fill="#666">${{d}}</text>`
+    svg += `<text x="${{X(d)}}" y="${{H - M.b + 16}}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${{d}}</text>`
       + `<line x1="${{X(d)}}" x2="${{X(d)}}" y1="${{M.t + ph}}" y2="${{M.t + ph + 4}}" stroke="#c2c2c2"/>`;
   // where the measure of value changes
   if (v) {{
@@ -2761,7 +2803,7 @@ function drawOverTime() {{
       const b = i < years.length ? (X(+years[i - 1]) + X(+years[i])) / 2 : W - M.r;
       if (start) svg += `<line x1="${{a}}" x2="${{a}}" y1="${{M.t - 14}}" y2="${{M.t + ph}}" stroke="#c2c2c2" stroke-width="1"/>`;
       const lab = OT_ERA[measures[years[start]]] || '';
-      if (b - a > 60) svg += `<text x="${{(Math.max(a, M.l) + b) / 2}}" y="${{M.t - 7}}" text-anchor="middle" font-size="10.5" fill="#666">${{esc(lab)}}</text>`;
+      if (b - a > 60) svg += `<text x="${{(Math.max(a, M.l) + b) / 2}}" y="${{M.t - 7}}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${{esc(lab)}}</text>`;
       start = i;
     }}
   }}
@@ -2781,7 +2823,7 @@ function drawOverTime() {{
       svg += rr ? `<path d="M${{x}},${{yTop + h}}V${{yTop + rr}}Q${{x}},${{yTop}} ${{x + rr}},${{yTop}}H${{x + bw - rr}}Q${{x + bw}},${{yTop}} ${{x + bw}},${{yTop + rr}}V${{yTop + h}}Z" fill="${{r.color}}" opacity="${{op}}"/>`
         : `<rect x="${{x}}" y="${{yTop}}" width="${{bw}}" height="${{h}}" fill="${{r.color}}" opacity="${{op}}"/>`;
     }});
-    if (chosen) svg += `<rect x="${{x - 2.5}}" y="${{Y(acc) - 2.5}}" width="${{bw + 5}}" height="${{Y(0) - Y(acc) + 5}}" fill="none" stroke="#111" stroke-width="1.5" rx="2"/>`;
+    if (chosen) svg += `<rect x="${{x - 2.5}}" y="${{Y(acc) - 2.5}}" width="${{bw + 5}}" height="${{Y(0) - Y(acc) + 5}}" fill="none" stroke="var(--title)" stroke-width="1.5" rx="2"/>`;
     // hit target: the whole column, wider than the bar
     const hw = Math.max(bw + 4, 12);
     svg += `<rect class="ot-hit" data-y="${{y}}" x="${{X(+y) - hw / 2}}" y="${{M.t}}" width="${{hw}}" height="${{ph}}" fill="transparent" tabindex="0" style="cursor:pointer;outline:none"/>`;
@@ -2791,9 +2833,9 @@ function drawOverTime() {{
   const tip = y => {{
     const t = tot[y], rows = list.filter(r => r.vals[y] > 0).slice().reverse();
     const head = `<strong>${{y}}</strong> · ${{esc(what)}} · ${{fmtAmt(t, y)}}`
-      + (v && measures[y] ? `<br><span style="color:#666">${{esc(OT_ERA[measures[y]])}}</span>` : '')
-      + (partial[y] ? `<br><span style="color:#666">Only ${{partial[y][0]}} of ${{partial[y][1]}} parts of this ledger transcribed</span>` : '')
-      + (q && cover[y] && cover[y][0] < cover[y][1] ? `<br><span style="color:#666">${{lmNum(cover[y][0])}} of ${{lmNum(cover[y][1])}} lines give an amount in ${{mixed ? (OT_FAM[famOf(y)] || '').toLowerCase() : 'this unit'}}</span>` : '');
+      + (v && measures[y] ? `<br><span style="color:var(--muted)">${{esc(OT_ERA[measures[y]])}}</span>` : '')
+      + (partial[y] ? `<br><span style="color:var(--muted)">Only ${{partial[y][0]}} of ${{partial[y][1]}} parts of this ledger transcribed</span>` : '')
+      + (q && cover[y] && cover[y][0] < cover[y][1] ? `<br><span style="color:var(--muted)">${{lmNum(cover[y][0])}} of ${{lmNum(cover[y][1])}} lines give an amount in ${{mixed ? (OT_FAM[famOf(y)] || '').toLowerCase() : 'this unit'}}</span>` : '');
     if (thin[y]) return head + `<br>Only £${{lmNum(thin[y][0])}} of it in this year's transcribed pages, against £${{lmNum(thin[y][1])}} `
       + 'in the middle year: too little to say where it came from.';
     return head + '<br>' + rows.map(r => `<span style="display:inline-block;width:10px;height:2px;background:${{r.color}};vertical-align:3px;margin-right:5px"></span>`
@@ -2880,7 +2922,7 @@ async function drawSupply() {{
       const port = SP.ports[p];
       L.circleMarker([port[2], port[3]], {{...spDot(b.lv), pane: 'spPorts'}})
         .bindTooltip(`<strong>${{esc(port[1])}}</strong><br>Urquhart (1910) lists “${{esc(b.term)}}” among its exports, which ${{SP_LEVEL[b.lv]}}.`
-          + `<br><span style="color:#666">Ledger origin: ${{esc(SP.origins[b.o][0])}}<br>Click for Urquhart's entry</span>`)
+          + `<br><span style="color:var(--muted)">Ledger origin: ${{esc(SP.origins[b.o][0])}}<br>Click for Urquhart's entry</span>`)
         .on('click', e => poUrquhart(port[0], e.target))
         .addTo(SPLAYER);
     }});
@@ -2901,11 +2943,11 @@ async function drawSupply() {{
       .sort((a, b) => a[1] - b[1] || SP.ports[a[0]][1].localeCompare(SP.ports[b[0]][1]));
     const weakOnly = !ports.length && [...(byOrigin.get(o) || [])].length;
     const cell = ports.length ? ports.map(([p, lv]) => lv === 0 ? `<strong>${{esc(SP.ports[p][1])}}</strong>`
-        : lv < SP_STRONG ? esc(SP.ports[p][1]) : `<span style="color:#888">${{esc(SP.ports[p][1])}}</span>`).join(', ')
-      : `<span style="color:#888">${{weakOnly ? 'Weak matches only (tick “weak matches” above to show them).' : SP_STATUS[stt] || ''}}</span>`;
+        : lv < SP_STRONG ? esc(SP.ports[p][1]) : `<span style="color:var(--muted)">${{esc(SP.ports[p][1])}}</span>`).join(', ')
+      : `<span style="color:var(--muted)">${{weakOnly ? 'Weak matches only (tick “weak matches” above to show them).' : SP_STATUS[stt] || ''}}</span>`;
     return `<tr><td>${{esc(SP.origins[o][0])}}</td><td style="text-align:right">${{lmNum(v)}}</td>`
       + `<td style="text-align:right">${{total ? (100 * v / total).toFixed(1) + '%' : ''}}</td><td>${{cell}}</td></tr>`;
-  }}).join('') || '<tr><td colspan="4" style="color:#888">No ledger origin of this commodity in this selection.</td></tr>';
+  }}).join('') || '<tr><td colspan="4" style="color:var(--muted)">No ledger origin of this commodity in this selection.</td></tr>';
   sec.style.display = '';
 }}
 
@@ -2980,7 +3022,7 @@ function drawTimber() {{
   marks.sort((a, b) => b[1] - a[1]).forEach(([k, n, hue, word]) => {{
     const p = TT.ports[k];
     L.circleMarker([p.lat, p.lon], {{radius: 2.5 + 22 * Math.sqrt(n / max), color: '#fff', weight: 1, fillColor: hue, fillOpacity: 0.72}})
-      .bindTooltip(`<strong>${{ttShips(n)}}</strong> ${{word}}<br>${{esc(p.n)}}` + (p.w && p.w !== p.n ? ` <span style="color:#666">(${{esc(p.w)}})</span>` : ''))
+      .bindTooltip(`<strong>${{ttShips(n)}}</strong> ${{word}}<br>${{esc(p.n)}}` + (p.w && p.w !== p.n ? ` <span style="color:var(--muted)">(${{esc(p.w)}})</span>` : ''))
       .on('click', () => {{ st.port = k; st.form = null; drawTimber(); }})
       .addTo(TTLAYER);
   }});
@@ -3004,12 +3046,12 @@ function drawTimberTreemap() {{
     const w = k.w - 2, h = k.h - 2; if (w < 1 || h < 1) continue;
     const cell = document.createElement('div'), chosen = st.form === k.f, form = TT.forms[k.f];
     cell.style.cssText = `position:absolute;left:${{k.x + 1}}px;top:${{k.y + 1}}px;width:${{w}}px;height:${{h}}px;box-sizing:border-box;overflow:hidden;cursor:pointer;white-space:pre-line;`
-      + `background:color-mix(in srgb, #008300 ${{st.form !== null && !chosen ? 12 : 30}}%, #fff);outline:${{chosen ? '2.5px solid #111' : 'none'}};outline-offset:-2px;`
-      + 'font-size:10.5px;line-height:1.2;color:#1e242b;padding:2px 3px';
+      + `background:color-mix(in srgb, #008300 ${{st.form !== null && !chosen ? 12 : 30}}%, var(--surface));outline:${{chosen ? '2.5px solid var(--title)' : 'none'}};outline-offset:-2px;`
+      + 'font-size:10.5px;line-height:1.2;color:var(--title);padding:2px 3px';
     if (w > 44 && h > 15) cell.textContent = form.f + (h > 30 ? '\\n' + lmNum(k.v) : '');
     cell.tabIndex = 0;
     const tip = `<strong>${{lmNum(k.v)}}</strong> (${{(100 * k.v / grand).toFixed(1)}}%)<br>${{esc(form.f)}}`
-      + (form.l ? `<br><span style="color:#666">Concept: ${{esc(form.l)}}</span>` : '<br><span style="color:#666">No concept yet</span>');
+      + (form.l ? `<br><span style="color:var(--muted)">Concept: ${{esc(form.l)}}</span>` : '<br><span style="color:var(--muted)">No concept yet</span>');
     cell.onpointermove = ev => {{ cell.style.filter = 'brightness(0.93)'; lmTip(ev, tip); }};
     cell.onpointerleave = () => {{ cell.style.filter = ''; lmTip(null); }};
     const pick = () => {{ st.form = chosen ? null : k.f; st.port = null; lmTip(null); drawTimber(); }};
@@ -3025,7 +3067,7 @@ function drawTimberTable(out, inn) {{
     const tot = ttFormTotals(), g = [...tot.values()].reduce((a, b) => a + b, 0);
     title = `Products arriving at all ports, ${{yr}}`; head = ['Product', 'Concept in the vocabulary', 'Cargo mentions', 'Share'];
     rows = [...tot].sort((a, b) => b[1] - a[1]).map(([f, v]) => [esc(TT.forms[f].f),
-      TT.forms[f].c ? `<span class="badge b-comb" style="cursor:pointer" onclick="jumpToConcept('${{TT.forms[f].c}}')">${{TT.forms[f].c}}</span> ${{esc(TT.forms[f].l)}}` : '<span style="color:#888">none yet</span>',
+      TT.forms[f].c ? `<span class="badge b-comb" style="cursor:pointer" onclick="jumpToConcept('${{TT.forms[f].c}}')">${{TT.forms[f].c}}</span> ${{esc(TT.forms[f].l)}}` : '<span style="color:var(--muted)">none yet</span>',
       lmNum(v), (100 * v / g).toFixed(1) + '%']);
   }} else {{
     const what = st.form !== null ? TT.forms[st.form].f : TT.ports[st.port].n;
@@ -3099,7 +3141,7 @@ function drawArchive() {{
     const p = AR.places[k], chosen = st.place === k;
     L.circleMarker([p.lat, p.lon], {{radius: 3 + 25 * Math.sqrt(n / max), color: chosen ? '#111' : '#fff', weight: chosen ? 2.5 : 1,
         fillColor: hue, fillOpacity: st.place !== null && !chosen ? 0.3 : 0.72}})
-      .bindTooltip(`<strong>${{arPages(n)}}</strong><br>${{esc(p.l)}}` + (st.concept !== null ? `<br><span style="color:#666">near ${{esc(arLabel(st.concept))}}</span>` : ''))
+      .bindTooltip(`<strong>${{arPages(n)}}</strong><br>${{esc(p.l)}}` + (st.concept !== null ? `<br><span style="color:var(--muted)">near ${{esc(arLabel(st.concept))}}</span>` : ''))
       .on('click', () => {{ st.place = chosen ? null : k; drawArchive(); }})
       .addTo(ARLAYER);
   }}
@@ -3123,10 +3165,10 @@ function drawArchiveTreemap() {{
     if (k.cid !== null) seen.set(sec[0], sec[1]);
     const name = k.cid === null ? lmNum(k.n) + ' smaller commodities' : arLabel(k.cid);
     cell.style.cssText = `position:absolute;left:${{k.x + 1}}px;top:${{k.y + 1}}px;width:${{w}}px;height:${{h}}px;box-sizing:border-box;overflow:hidden;white-space:pre-line;`
-      + `cursor:${{k.cid === null ? 'default' : 'pointer'}};background:color-mix(in srgb, ${{hue}} ${{st.concept !== null && !chosen ? 12 : 32}}%, #fff);`
-      + `outline:${{chosen ? '2.5px solid #111' : 'none'}};outline-offset:-2px;font-size:10.5px;line-height:1.2;color:#1e242b;padding:2px 3px`;
+      + `cursor:${{k.cid === null ? 'default' : 'pointer'}};background:color-mix(in srgb, ${{hue}} ${{st.concept !== null && !chosen ? 12 : 32}}%, var(--surface));`
+      + `outline:${{chosen ? '2.5px solid var(--title)' : 'none'}};outline-offset:-2px;font-size:10.5px;line-height:1.2;color:var(--title);padding:2px 3px`;
     if (w > 44 && h > 15) cell.textContent = name + (h > 30 ? '\\n' + lmNum(k.v) : '');
-    const tip = `<strong>${{arPages(k.v)}}</strong> (${{(100 * k.v / grand).toFixed(1)}}%)<br>${{esc(name)}}<br><span style="color:#666">${{esc(sec[1])}}</span>`;
+    const tip = `<strong>${{arPages(k.v)}}</strong> (${{(100 * k.v / grand).toFixed(1)}}%)<br>${{esc(name)}}<br><span style="color:var(--muted)">${{esc(sec[1])}}</span>`;
     cell.onpointermove = ev => {{ cell.style.filter = 'brightness(0.93)'; lmTip(ev, tip); }};
     cell.onpointerleave = () => {{ cell.style.filter = ''; lmTip(null); }};
     if (k.cid !== null) {{
@@ -3138,7 +3180,7 @@ function drawArchiveTreemap() {{
     box.appendChild(cell);
   }}
   document.getElementById('ar-legend').innerHTML = [...seen].map(([id, label]) =>
-    `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:color-mix(in srgb, ${{SECTOR_HUE[id] || SECTOR_HUE[UNLINKED]}} 32%, #fff);border:1px solid ${{SECTOR_HUE[id] || SECTOR_HUE[UNLINKED]}}"></span>${{esc(label)}}</span>`).join('');
+    `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:color-mix(in srgb, ${{SECTOR_HUE[id] || SECTOR_HUE[UNLINKED]}} 32%, var(--surface));border:1px solid ${{SECTOR_HUE[id] || SECTOR_HUE[UNLINKED]}}"></span>${{esc(label)}}</span>`).join('');
 }}
 function drawArchiveTable(placeRows) {{
   const st = arState, right = v => `<td style="text-align:right">${{v}}</td>`;
@@ -3209,13 +3251,13 @@ async function poUrquhart(uid, marker) {{
     const open = new Set(['Population', 'Imports', 'Import', 'Exports', 'Export']);
     const short = u[8].filter(a => open.has(a[0]) && a[1].length < 400), long = u[8].filter(a => !short.includes(a));
     marker.bindPopup(`<div style="max-height:340px;overflow-y:auto;font-size:0.82rem;line-height:1.4">`
-      + `<strong style="font-size:0.95rem">${{esc(u[0])}}</strong><br><span style="color:#666">${{esc(u[1])}}`
+      + `<strong style="font-size:0.95rem">${{esc(u[0])}}</strong><br><span style="color:var(--muted)">${{esc(u[1])}}`
       + (u[6].length ? ' · also ' + esc(u[6].join(', ')) : '') + `</span>`
       + (u[7] ? `<p style="margin:6px 0">${{para(u[7])}}</p>` : '')
       + (u[5] && !short.some(a => a[0] === 'Population') ? `<p style="margin:4px 0"><strong>Population.</strong> ${{esc(u[5])}}</p>` : '')
       + short.map(a => `<p style="margin:4px 0"><strong>${{esc(a[0])}}.</strong> ${{para(a[1])}}</p>`).join('')
       + long.map(a => `<details style="margin:3px 0"><summary style="cursor:pointer"><strong>${{esc(a[0])}}</strong></summary><div style="margin:3px 0 6px 0">${{para(a[1])}}</div></details>`).join('')
-      + `<p style="margin:8px 0 0;color:#666">G. D. Urquhart, <em>Dues and Charges on Shipping in Foreign and Colonial Ports</em> (1910), `
+      + `<p style="margin:8px 0 0;color:var(--muted)">G. D. Urquhart, <em>Dues and Charges on Shipping in Foreign and Colonial Ports</em> (1910), `
       + `<a href="https://archive.org/details/dueschargesonshi00urqurich/page/n${{u[3] - 1}}/mode/1up" target="_blank" rel="noopener">p. ${{u[2]}}</a>. `
       + `Machine transcription, not checked by hand.</p></div>`, {{maxWidth: 440, minWidth: 300}});
   }}
@@ -3247,7 +3289,7 @@ function drawPorts() {{
     const row = r < 0 ? other : reg[r], off = r < 0 ? 0 : 1;
     row[off]++; if (m & 2) row[off + 1]++; if (m & 4) row[off + 2]++; if (m & 1) row[off + 3]++; if (m & 8) row[off + 4]++; if (m & 16) row[off + 5]++; if (m & 32) row[off + 6]++; if (m & 64) row[off + 7]++;
   }}
-  const td = v => `<td style="text-align:right">${{v ? lmNum(v) : '<span style="color:#aaa">0</span>'}}</td>`;
+  const td = v => `<td style="text-align:right">${{v ? lmNum(v) : '<span style="color:var(--muted)">0</span>'}}</td>`;
   document.getElementById('po-regions').innerHTML = reg.map(r => `<tr><td>${{r[0]}}</td>` + r.slice(1).map(td).join('') + '</tr>').join('')
     + `<tr><td>Elsewhere</td>` + other.map(td).join('') + '</tr>';
   document.getElementById('po-note').textContent = lmNum(shown.length) + ' ports shown'
@@ -3288,6 +3330,9 @@ function renderLedgers() {{
 initDashboard();
 renderTable();
 </script>
+<footer class="site"><span>Global Ghost Acres · <a href="https://jimclifford.ca/">Jim Clifford</a>, Department of History, University of Saskatchewan</span>
+<span>Design from <a href="https://jimclifford.ca/">jimclifford.ca</a> · Set in Atkinson Hyperlegible Next (Braille Institute, SIL OFL) · Press <b>d</b> for dark mode</span></footer>
+<script>{MODE_JS}</script>
 </body>
 </html>
 """

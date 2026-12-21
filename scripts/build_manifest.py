@@ -22,7 +22,8 @@ PUBLISHED = (
     + sorted((ROOT / "dictionaries").glob("*.jsonl")) + sorted((ROOT / "dictionaries").glob("*.tsv"))
     + [ROOT / "human_trade" / "layer1_human" / "human_trade_observations.tsv.gz", ROOT / "docs" / "index.html",
        ROOT / "docs" / "data" / "global-ghost-acres.ttl.gz", ROOT / "docs" / "data" / "open-empire.ttl.gz", ROOT / "docs" / "void.ttl",
-       DOCS / ".nojekyll", DOCS / "records.css", ROOT / "docs" / "identifier-crosswalk.tsv"]
+       DOCS / ".nojekyll", DOCS / "records.css", DOCS / "site.js", ROOT / "docs" / "identifier-crosswalk.tsv"]
+    + sorted((DOCS / "fonts").glob("*"))
     + sorted((ROOT / "human_trade" / "layer1_human" / "names").glob("*.tsv"))
     + sorted(p for p in (ROOT / "layer2_llm" / "cust4").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
     + sorted(p for p in (ROOT / "layer2_llm" / "ttj").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
