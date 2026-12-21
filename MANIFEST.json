@@ -65,7 +65,7 @@
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
-    "sha256": "0ec18ff8576df3a012ec5027e7618c0aafbc188e4c5446918e82d6a17f735285",
+    "sha256": "f1fa9743a4a2d25de0da4d379d8facc32e71a37b01ffa781531eb8b24351364e",
     "count": 3891,
     "crosswalk": "docs/identifier-crosswalk.tsv"
   },
@@ -208,8 +208,8 @@
       "bytes": 345036
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "7dbfec522686a973e67f3efd598506700a3eab150d12478df25517eb1e9e68c2",
-      "bytes": 4623277
+      "sha256": "668490f5653142ea362750dc5a4d7909ca40702235c4f01139b2e5f5ac9abe3b",
+      "bytes": 4631481
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
       "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
@@ -252,8 +252,8 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "7dbfec522686a973e67f3efd598506700a3eab150d12478df25517eb1e9e68c2",
-      "bytes": 4623277
+      "sha256": "668490f5653142ea362750dc5a4d7909ca40702235c4f01139b2e5f5ac9abe3b",
+      "bytes": 4631481
     },
     "docs/data/global-ghost-acres.ttl.gz": {
       "sha256": "c6f395a6155023c4b0d02ac569424ef84f027e30991fb34d1dec575c3ef7f0e9",
@@ -272,12 +272,28 @@
       "bytes": 0
     },
     "docs/records.css": {
-      "sha256": "49a7e8dac20b1abe78fced4ef8e0a7174173a9d3bb3244e2c6498365dc676991",
-      "bytes": 1052
+      "sha256": "916c124de3d862c5715019f0e28cbbda31e7732da4e36e0a62b2c4ed61856bd8",
+      "bytes": 3410
+    },
+    "docs/site.js": {
+      "sha256": "60cc95d92696012e80b9133bfc6c4816344ed3ea1dc16e09cf445317d446e0d4",
+      "bytes": 1019
     },
     "docs/identifier-crosswalk.tsv": {
       "sha256": "67139f601247687f827b41e82ebe172a92fc4dfe389bbcb819597bc968271a92",
       "bytes": 635700
+    },
+    "docs/fonts/AtkinsonHyperlegibleNext-Bold.woff": {
+      "sha256": "ca5d2841dd0792953d96c3df327f948c7be8a7157326957b16074d252fdd1772",
+      "bytes": 23928
+    },
+    "docs/fonts/AtkinsonHyperlegibleNext-Regular.woff": {
+      "sha256": "15839a405050d65cac21de0e82a18c922aaba63626399e4b344591a0a0985161",
+      "bytes": 23108
+    },
+    "docs/fonts/OFL.txt": {
+      "sha256": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030",
+      "bytes": 4431
     },
     "human_trade/layer1_human/names/commodities.tsv": {
       "sha256": "a210a544064a5a9e5b2d15f2964362947908779ea74604c4279252dcca148824",
