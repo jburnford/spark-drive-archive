@@ -219,12 +219,17 @@ The full run (about 8,000 items) is too big for one GitHub Pages site (1 GB) and
 - `the_economist` (hub, `jburnford/the_economist`): the issue calendar, commodity and place pages, search, about,
   shared CSS and JavaScript, and a 404 page that sends the first, single-site addresses to their period site.
 - `the_economist_<start>_<end>` (`jburnford/the_economist_<start>_<end>`), for 1843–1869, 1870–1889, 1890–1907 and
-  1908–1925: the issue and article pages, `a/<date>/p<printed page>-<title slug>.html`, and the period's
+  1908–1925: the issue and article pages, `a/<date>/p<printed page>-<title slug>.html`. A period site exists
+  once it has an issue.
+- `the_economist_<start>_<end>_search` (`jburnford/the_economist_<start>_<end>_search`): that period's
   [Pagefind](https://pagefind.app/) index (`npx pagefind@1.6.0`, run at build time only; nothing is installed in
-  the sites). A period site exists once it has an issue.
+  the sites), in `pagefind/`. It is kept apart from the pages so that each stays under the 1 GB GitHub Pages limit;
+  every site is on the same host, so the browser loads it as if it were local.
 
-The search page loads every period's index with Pagefind's `mergeIndex`, with filters for section and year. Links
-are root-relative, so test by serving `build/economist_sites` itself. The period boundaries are part of every
-article's address: never change them. At 1908–1915 (381 issues), the period site is 458 MB (172 MB of it index)
-in about 50,400 files, about 1.2 MB an issue. The whole period, about 936 issues, would come to about 1.1 GB, over the
-1 GB GitHub Pages limit: article pages or the index must be made smaller before the later years are added.
+The search page loads every period's index with Pagefind's `mergeIndex`, each with the period site as its base URL,
+with filters for section and year. Links are root-relative, so test by serving `build/economist_sites` itself. The
+period boundaries are part of every article's address: never change them. At 1908–1915 (381 issues) the article
+pages come to 236 MB (about 50,400 files) and the index to 115 MB, about 0.6 and 0.3 MB an issue. The whole
+1908–1925 period (about 936 issues) would be about 580 MB of pages and 280 MB of index; 1843–1869 (about 1,400
+issues), the largest, about 870 MB of pages. Should a period's pages still outgrow 1 GB, store each issue's article
+text compressed and unpack it in the browser (about 4 to 1), keeping one small page per article address.

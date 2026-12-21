@@ -23,7 +23,11 @@ Period site (the_economist_<start>_<end>/):
   issues/<date>.html             one issue's contents, by section
   404.html                       sends an article address a later parse no longer makes to its issue
   a/<date>/<slug>.html           one article: text, details, tags, citation; scan on the right
-  pagefind/                      the period's search index (with --pagefind)
+Search site (the_economist_<start>_<end>_search/), with --pagefind:
+  pagefind/                      the period's search index, kept out of the period site so that the pages and
+                                 the index each stay under the 1 GB GitHub Pages limit; its results link back
+                                 to the period site
+  index.html                     a note pointing to the hub
 
 An article's address is its period, issue date and a slug of its title and printed page, so it does not
 change when the parser is improved (unless the title or page it reads changes). Period boundaries are part
@@ -57,6 +61,7 @@ SITE_TITLE = 'The Economist: a reading edition'
 SITE_SUB = 'The public-domain issues of The Economist, article by article, with each page’s scan beside its text'
 HOST = 'https://jimclifford.ca'
 HUB = 'the_economist'
+SEARCH_SUFFIX = '_search'   # a period's index is published as its own site: <period site>_search
 # Period sites. Every article address contains its period's site name: never move a boundary.
 PERIODS = [(1843, 1869), (1870, 1889), (1890, 1907), (1908, 1925)]
 PAGEFIND = 'pagefind@1.6.0'
@@ -273,8 +278,8 @@ SEARCH_JS = r'''
 (function(){
   const el=document.getElementById('search'); if(!el || !window.PagefindUI) return;
   const b=JSON.parse(el.dataset.bundles);           // period sites with an index, latest first
-  const ui=new PagefindUI({element:'#search', bundlePath:'/'+b[0]+'/pagefind/', baseUrl:'/'+b[0]+'/',
-    mergeIndex:b.slice(1).map(s=>({bundlePath:'/'+s+'/pagefind/', baseUrl:'/'+s+'/'})),
+  const ui=new PagefindUI({element:'#search', bundlePath:'/'+b[0]+'_search/pagefind/', baseUrl:'/'+b[0]+'/',
+    mergeIndex:b.slice(1).map(s=>({bundlePath:'/'+s+'_search/pagefind/', baseUrl:'/'+s+'/'})),
     showImages:false, showSubResults:true, excerptLength:40, pageSize:10, resetStyles:false,
     translations:{placeholder:'Search the text of every article'}});
   const q=new URLSearchParams(location.search).get('q'); if(q) ui.triggerSearch(q);
@@ -770,8 +775,8 @@ the article.</p>'''
     tag_pages(commodity_idx, 'c', 'commodity', 'commodities.html', 'Commodities')
     tag_pages(place_idx, 'p', 'place', 'places.html', 'Places')
 
-    # search: every period's Pagefind index, merged in the browser
-    pf = live[0] + '/pagefind/'
+    # search: every period's Pagefind index (in its own search site), merged in the browser
+    pf = live[0] + SEARCH_SUFFIX + '/pagefind/'
     body = f'''<main class="page"><h1>Search</h1>
 <p class="small">Searches the full text of every article ({n_art:,}), with filters for section and year. Words are
 matched as the OCR read them: try other spellings, and read the scan.</p>
@@ -811,8 +816,9 @@ is shown by the name The Economist prints, with the Wikidata label after it wher
 "India (British Raj)". A tag says a name is printed in the article; it is a finding aid, not a finding. The produce
 report is tagged from its paragraphs only, not from the advertisements printed among its pages.</p>
 <h2>Search</h2>
-<p>Search covers the full text of every article. Each period below is its own site with its own index
-(<a href="https://pagefind.app/">Pagefind</a>); the search page asks all of them at once.</p>
+<p>Search covers the full text of every article. Each period below is its own site, with its index
+(<a href="https://pagefind.app/">Pagefind</a>) published beside it as a site of its own; the search page asks all of
+them at once.</p>
 <ul>{sites_list}</ul>
 <h2>Citing</h2>
 <p>Each article has a fixed address and a citation to the printed page. Cite the printed issue and page; the
@@ -824,7 +830,13 @@ address helps others find the text.</p>
 
     if a.pagefind:
         for P in live:
-            subprocess.run(['npx', '-y', PAGEFIND, '--site', os.path.join(a.out, P)], check=True)
+            S = P + SEARCH_SUFFIX
+            write(os.path.join(a.out, S, 'index.html'), page(f'Search index, {P}', f'''<main class="page">
+<h1>Search index</h1><p>This site holds the search index for <a href="{u(P)}">{P}</a>. Search it from the
+<a href="{u(HUB, 'search.html')}">search page</a>.</p></main>'''))
+            write(os.path.join(a.out, S, '.nojekyll'), '')
+            subprocess.run(['npx', '-y', PAGEFIND, '--site', os.path.join(a.out, P),
+                            '--output-path', os.path.abspath(os.path.join(a.out, S, 'pagefind'))], check=True)
     print(f'wrote {len(issues)} issues, {n_art} articles, {len(commodity_idx)} commodities, '
           f'{len(place_idx)} places; sites: {HUB}, ' + ', '.join(f'{P} ({sites[P]} issues)' for P in live)
           + f' in {a.out}')
