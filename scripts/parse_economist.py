@@ -32,13 +32,17 @@ LEADS_TSV = os.path.join(REPO, 'layer2_llm', 'economist', 'curated_economist_pro
 
 PAGE = re.compile(r'^(\d+)-{20,}\s*$')
 # The produce report's own heading, and the postscript that sometimes repeats a few markets on Friday.
-PRODUCE = re.compile(r'(FOREIGN AND COLONIAL|COLONIAL AND FOREIGN) PRODUCE MARKET', re.I)
+PRODUCE = re.compile(r'(FOREIGN (AND|&|&AMP;) COLONIAL|COLONIAL (AND|&|&AMP;) FOREIGN) PRODUCE MARKET', re.I)
+# The report's dateline, which starts it where the OCR lost the heading: "Mincing Lane, February 21."
+MINCING = re.compile(r"^\W*(?:For Reports of To-?Day.{0,90}?)?Mincing\s+lane,?\s+[A-Za-z]+\.?\s+\d{1,2}", re.I)
 POSTSCRIPT = re.compile(r'^(#{1,4}\s*)?\**POSTSCRIPT', re.I)
 CONT_FROM = re.compile(r'^\(?Continued from page (\d+)', re.I)
 CONT_ON = re.compile(r'\(?Continued on page (\d+)', re.I)
 LEAD = re.compile(r'^\*\*([^*]{2,60}?)\*\*\s*[.,:;]*\s*[—–-]*\s*(.*)$')
 # Some issues print the lead unbolded: "SUGAR.—After opening the week..."
 LEAD_PLAIN = re.compile(r'^([A-Z][A-Z &\'’-]{1,40}?)\.?\s*[—–]+\s*(.*)$')
+# ... or with no dash at all: "RUM steady in value", "BLACK PEPPER quiet" (taken only if the whole lead is curated)
+LEAD_BARE = re.compile(r"^([A-Z][A-Z'’-]{2,}(?:[ -][A-Z'’-]{2,}){0,2})\s+(?=[a-z(])(.*)$")
 # A heading that is not a produce lead: markdown heading, or a line in capitals.
 HEADING = re.compile(r'^(#{1,4}\s+\S.*|[A-Z][A-Z ,.&\'’—–-]{8,}\.?)\s*$')
 RUNNING_HEAD = re.compile(r'(THE ECONOMIST|^\[?\s*[A-Z][a-z]+\.? \d{1,2}, \d{4}\.?\]?$|^\d{1,4}$)')
@@ -141,8 +145,9 @@ def split_inline(p, leads):
     return out
 
 
-def parse_issue(path, leads, unlisted):
-    """Return the paragraphs of the produce report(s) in one issue."""
+def parse_issue(path, leads, unlisted, trace=None):
+    """Return the paragraphs of the produce report(s) in one issue. trace: a list to which (line text, event)
+    is appended where the report stops or pauses, for diagnosis."""
     with gzip.open(path, 'rt', encoding='utf-8') as fh:
         lines = fh.readlines()
     paras = []
@@ -151,6 +156,11 @@ def parse_issue(path, leads, unlisted):
     cur = None              # current paragraph
     pending_cont = None     # (section, lead fields) waiting for "(Continued from page N)"
     seen_lead = False
+    started = False         # the report's heading or dateline has been seen
+    # The report runs on in columns beside the Price Current and stock tables, past "Continued on page" notes
+    # and advertisements. Where it stops or gives up, it is suspended, not ended: the next paragraph that opens
+    # with a curated lead takes it up again.
+    suspended = None
     LEAD_FIELDS = ('section', 'lead', 'kind', 'parent', 'concept_id', 'pref_label')
 
     def close():
@@ -159,6 +169,31 @@ def parse_issue(path, leads, unlisted):
             cur['text'] = re.sub(r'\s+', ' ', ' '.join(cur['text'])).strip()
             paras.extend(split_inline(cur, leads))
         cur = None
+
+    def lead_of(s):
+        """(match, lead, info) for a line opening with a lead, else None."""
+        m = LEAD.match(s) or LEAD_PLAIN.match(s)
+        bare = False
+        if not m:
+            m, bare = LEAD_BARE.match(s), True
+        if not m:
+            return None
+        lead, info = match_lead(m.group(1), leads)
+        if bare and (not info or lead != norm_lead(m.group(1))):
+            return None
+        return m, lead, info
+
+    def stop(event, s):
+        nonlocal section, paused, suspended
+        note(event, s)
+        close()
+        if section:
+            suspended = section
+        section, paused = None, None
+
+    def note(event, s):
+        if trace is not None:
+            trace.append((s[:100], event))
 
     def pause(scan_page):
         nonlocal paused
@@ -169,16 +204,17 @@ def parse_issue(path, leads, unlisted):
     for scan_page, plines in split_pages(lines):
         ppage = printed_page(plines)
         if section and paused is not None and scan_page > paused + PAUSE_PAGES:
-            section, paused = None, None
+            stop('gave up after pause', f'page {scan_page}')
         first_content = True
         for i, raw in enumerate(plines):
             s = raw.strip()
             if not s:
                 continue
-            if PRODUCE.search(s[:60]):
-                close(); section, paused, seen_lead = 'produce', None, False; continue
+            if PRODUCE.search(s[:60]) or (not started and MINCING.match(s)):
+                close(); section, paused, seen_lead, started, suspended = 'produce', None, False, True, None
+                continue
             if POSTSCRIPT.match(s):
-                close(); section, paused, seen_lead = 'postscript', None, False; continue
+                close(); section, paused, seen_lead, suspended = 'postscript', None, False, None; continue
             m = CONT_FROM.match(s)
             if m and pending_cont:
                 section, fields = pending_cont
@@ -190,14 +226,18 @@ def parse_issue(path, leads, unlisted):
                     cur['text'].append(rest)
                 continue
             if section is None:
-                continue
+                lm = lead_of(s) if suspended else None
+                if not (lm and lm[2] and lm[2]['kind'] not in ('skip', 'caption') and len(lm[0].group(2)) >= 20):
+                    continue
+                note('resumed', s)
+                section, suspended, paused = suspended, None, None
             if i < 8 and RUNNING_HEAD.search(s) and len(s) < 60:
                 continue                     # running head at the top of a page
             if HARD_STOP.match(s):
-                close(); section, paused = None, None; continue
-            m = LEAD.match(s) or LEAD_PLAIN.match(s)
-            if m:
-                lead, info = match_lead(m.group(1), leads)
+                stop('hard stop', s); continue
+            lm = lead_of(s)
+            if lm:
+                m, lead, info = lm
                 if info and info['kind'] == 'skip':
                     continue
                 if info and info['kind'] == 'caption':
@@ -209,13 +249,18 @@ def parse_issue(path, leads, unlisted):
                                scan_page=scan_page, printed_page=ppage, text=[m.group(2)],
                                continued=0, n_tables=0, split_inline=0, run_on=0)
                     first_content = False
+                    if CONT_ON.search(s):        # "RAPESEED quiet ... (Continued on page 869)."
+                        pending_cont = (section, {k: cur[k] for k in LEAD_FIELDS})
+                        stop('continued on', s)
                     continue
                 if s.startswith('**'):       # an unlisted bold lead: an advertisement or notice
                     unlisted[lead] += 1
+                    note('pause: unlisted bold lead', s)
                     pause(scan_page); first_content = False; continue
             if TABLE_PROSE.match(s) or (HEADING.match(s) and not s.startswith('<')):
                 if cur is None and not seen_lead:
                     continue                 # "TRANSACTIONS OF THE WEEK", "MINCING LANE, FRIDAY EVENING"
+                note('pause: heading or table prose', s)
                 pause(scan_page); first_content = False; continue
             if paused is not None or cur is None:
                 first_content = False
@@ -229,16 +274,18 @@ def parse_issue(path, leads, unlisted):
                 # first text on a new page: a run-on only if the paragraph stopped mid-sentence
                 prev = (cur['text'][-1] if cur['text'] else '').rstrip()
                 if prev.endswith(('.', ':', '!', '?', ')')) and s[:1].isupper():
+                    note('pause: new page, sentence ended', s)
                     pause(scan_page); first_content = False; continue
                 cur['run_on'] = 1
                 cur['text'].append(s)
+                note('pause: run-on at new page', s)
                 pause(scan_page); first_content = False
                 continue                     # the next lines may belong to another report: wait for a lead
             first_content = False
             if CONT_ON.search(s):
                 cur['text'].append(s)
                 pending_cont = (section, {k: cur[k] for k in LEAD_FIELDS})
-                close(); section = None
+                stop('continued on', s)
                 continue
             cur['text'].append(s)
     close()

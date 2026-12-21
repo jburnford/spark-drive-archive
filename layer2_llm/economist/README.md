@@ -16,7 +16,7 @@ issue date, scan page, printed page, the lead as printed, and the commodity conc
 |---|---|
 | Issues in ocr_13 1.0.0 | 501: 382 weekly, 82 monthly trade supplements, 8 commercial histories, 15 other supplements, 14 volume indexes |
 | Weekly issues with the report found | 378 of 382 (the other 4 are part-scans, 22–30 pages) |
-| Paragraphs | 14,910 (12,182 one commodity, 1,251 sugar sub-markets, 1,467 group paragraphs such as METALS, OILS, DRUGS) |
+| Paragraphs | 16,518 (13,520 one commodity, 1,349 sugar sub-markets, 1,639 group paragraphs such as METALS, OILS, DRUGS; 2,359 of them in the Postscript) |
 | Concepts reached through the lead | 52 |
 
 ## Files
@@ -33,16 +33,22 @@ issue date, scan page, printed page, the lead as printed, and the commodity conc
 
 ## How the parse works, and its limits
 
-- The report starts at its heading and ends at the next section heading of the stock lists or the meat and cattle
-  markets. An advertisement or other heading in the column pauses it; a known lead within the next scan page
-  resumes it.
+- The report starts at its heading, or at its dateline ("Mincing Lane, February 21.") where the OCR lost the
+  heading. A section heading of the stock lists, the Price Current or the meat and cattle markets stops it; an
+  advertisement or other heading in the column pauses it, and it gives up after a scan page with no known lead.
+  But the report runs on in columns beside the Price Current and stock tables, so a stop only suspends it: the
+  next paragraph that opens with a curated lead and has text takes it up again. Leads are read bold
+  (`**SUGAR.**—`), plain with a dash (`SUGAR.—`) or bare (`RUM steady`, taken only when the whole lead is curated).
+  Before suspension (2026-12-20) the parse missed about 1,130 paragraphs, mostly at the end of the report
+  (cottonseed, turpentine, linseed, rapeseed, petroleum, tallow); about 140 are still missed, mostly where the
+  OCR reads them before the report's heading.
 - Paragraphs the OCR ran together are split at a known lead inside the text (`split_inline`).
 - A paragraph that stops mid-sentence at the foot of a page takes the first line of the next page (`run_on`) and
   nothing more, because the next page is often another report. Some continuations are lost that way: low recall,
   by choice.
 - `(Continued on page N)` jumps are followed to `(Continued from page N)` (`continued`).
 - The microfilm sometimes repeats a page; repeated paragraphs are dropped.
-- Paragraphs over 2,500 characters are flagged `check_long` (10): read them before use.
+- Paragraphs over 2,500 characters are flagged `check_long` (13): read them before use.
 - Tables inside a paragraph (imports, deliveries and stocks; Santos futures) are counted, not parsed.
 - **Figures are not checked.** Prices, package counts, tonnages and stocks in the paragraphs are raw Chandra OCR:
   digits can be misread and table rows can slip. This layer uses the paragraphs for which goods and which origins
@@ -62,8 +68,11 @@ The names printed in the paragraphs, as places of the years printed, each with a
 - **shipment**: a port of shipment that names the goods and stands for its hinterland (Santos coffee, Para rubber,
   Manila hemp, Singapore pepper, Calcutta linseed);
 - **market**: where they were sold, priced, delivered or processed (London, Hull, Hamburg f.o.b., Dundee);
-- **not_place** (Palm oil, town tallow, Maragogipe coffee, brokers and estate companies) and **hold** (11 names
-  that need a decision: Guzerat, Wynaad, some China tea districts and estate marks).
+- **not_place** (Palm oil, town tallow, Maragogipe coffee, brokers and estate companies) and **hold** (10 names
+  that need a decision: Guzerat, some China tea districts and estate marks). Guzerat is always the "yellow
+  Guzerat" grade of rapeseed, named for Gujarat; it waits for an item for the region as it was. Wynaad is linked
+  to the Wynaad plateau (Q26777773, `same_area`): the planting taluk of Malabar has no item, and Wayanad district
+  dates from 1980.
 
 QIDs are reused from CUST 4 origins, Layer 1, the archive layer, the port gazetteer and the text pilot wherever the
 project already links the name, so the layers join; the rest were taken from the Wikidata snapshot of 2026-11-09 and
@@ -72,9 +81,9 @@ meant, when a trade grade is only named for a place (Ferozepore rapeseed), or wh
 modern item covers the same ground (Lampong, Dacca district).
 
 `scripts/link_economist_places.py` writes `build/economist/economist_paragraph_places.tsv.gz`: one row per curated
-name printed in a paragraph, with its commodity, role, QID and the words around it. On ocr_13 1.0.0: 44,990
-mentions; 71% of paragraphs name at least one growth or port of shipment; 984 distinct commodity-place pairs over
-194 places. A row says the name was printed in that week's report on that commodity. Mostly that is a growth sold
+name printed in a paragraph, with its commodity, role, QID and the words around it. On ocr_13 1.0.0: 49,319
+mentions; 71% of paragraphs name at least one growth or port of shipment; 1,102 distinct concept-place pairs over
+218 places (a group paragraph counts as one concept). A row says the name was printed in that week's report on that commodity. Mostly that is a growth sold
 that week, but it can be news ("reticence on the part of India"): read the context before using a row as a finding.
 
 **Ports.** Each shipment and market name carries the port gazetteer's `port_id` (`oep:port_*`; 85 of 97), found by
@@ -92,3 +101,58 @@ there): in the port gazetteer "Lagos" is Lagos in Portugal (Q732548), "Cleveland
 "La Plata" the Argentine city (Q44059), "Rio Grande" a river in Guinea-Bissau (Q10361613) and "Palm" is Palma.
 The archive layer's Guzerat is the modern state of Gujarat (Q1061, formed 1960) and its Dacca the modern capital
 (Q1354): worth a look there.
+
+## Articles (whole issues)
+
+`scripts/parse_economist_articles.py --ocr-root <ocr_13>` splits every weekly issue into articles and writes
+`build/economist/economist_articles.tsv.gz` (one row per article: section, title, contents title and page, scan
+and printed pages, subheads, tables counted, text) and `economist_article_issues.tsv` (per issue: contents titles,
+how many were matched). Each issue of 1908–15 prints a table of contents, and the parser lets it decide which
+headings start an article: a heading that matches a contents title starts one, a section heading (Notes on
+Business and Finance, Foreign and Colonial Correspondence, Company Meetings…) sets the section, run-in bold titles
+start the Notes and the Correspondence, a heading naming a company starts a meeting report, and any other heading
+is a subhead. The text keeps its paragraphs (joined across page turns), marks subheads (`§ `), tables (`[table]`,
+not read: the figures are Chandra's) and where each scan page begins (`⟦pN⟧`).
+
+On ocr_13 1.0.0: 24,306 articles from 382 weekly issues (377 with a contents table). 86% of contents titles start an
+article; most of the rest are the statistical pages (Price Current, Stock Market Prices, Bank Returns, Hamburg
+Coffee and Sugar), which are tables. Leaders, Notes, Correspondence, Letters and Reviews were checked against the
+contents and the scans of sample issues (1910, 1913).
+
+The produce report needs three more rules, because its heading is often lost and it runs on in columns beside the
+stock tables: where the heading is missing, its Mincing Lane dateline starts it; its Postscript, printed after the
+Price Current, is put back in it; and a paragraph that `parse_economist.py` found in the report, or that opens with
+a curated lead ("LINSEED.—"), goes to it from under whatever table heading it fell. The report is recognised by
+its title (Produce Market(s)), not by the word Produce (company meetings such as the East Indian Tea and Produce
+Company). 377 issues now have one produce report; produce paragraphs remain under another title in 6 issues
+(misspelt or comma leads, a line broken by a page turn), down from 81. Run `parse_economist.py` first.
+
+The produce report is better read from `parse_economist.py`, which skips the advertisements printed inside it; the
+site uses that, and adds the report's paragraphs with a curated lead that `parse_economist.py` still misses (137,
+in 103 reports).
+
+`scripts/tag_economist_articles.py` writes `economist_article_tags.tsv.gz`: the commodities (commodity gazetteer
+forms, less `ambiguous_alone` and the words in `curated_economist_article_skip_forms.tsv`) and places (the curated
+place table) each article names, with counts. Tags are finding aids: a name printed is not a finding.
+
+## Reading site
+
+`scripts/build_economist_site.py --ocr-root <ocr_13> --pagefind` writes `build/economist_sites/`: each article's
+text beside the scan of its page (loaded from the Internet Archive item, page `n{scan}`; no scan is copied), which
+follows the text as it is read; issue contents by section; commodity and place pages; full-text search; a citation
+to the printed page for each article. The code and data stay here; each site is published from its own repository.
+
+The full run (about 8,000 items) is too big for one GitHub Pages site (1 GB) and one search index (a trial index of
+23,687 articles took 8.8 GB of memory), so the site is split by period, all served from jimclifford.ca:
+
+- `the_economist` (hub, `jburnford/the_economist`): the issue calendar, commodity and place pages, search, about,
+  shared CSS and JavaScript, and a 404 page that sends the first, single-site addresses to their period site.
+- `the_economist_<start>_<end>` (`jburnford/the_economist_<start>_<end>`), for 1843–1869, 1870–1889, 1890–1907 and
+  1908–1925: the issue and article pages, `a/<date>/p<printed page>-<title slug>.html`, and the period's
+  [Pagefind](https://pagefind.app/) index (`npx pagefind@1.6.0`, run at build time only; nothing is installed in
+  the sites). A period site exists once it has an issue.
+
+The search page loads every period's index with Pagefind's `mergeIndex`, with filters for section and year. Links
+are root-relative, so test by serving `build/economist_sites` itself. The period boundaries are part of every
+article's address: never change them. At 1908–1915, the period site is 334 MB (113 MB of it index) in about 48,800
+files, about 14 KB an article, so each full period should stay under 1 GB.
