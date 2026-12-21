@@ -8,6 +8,8 @@
 //   classed_by        how the works was put in a map industry (map_label, hand_reading, coder_type)
 //   trade_relation    same | part | one_of, and trade_basis (proposed until reviewed). Where the trades table names
 //                     processes for the map industry, only those processes are followed
+//   process           '(the trade as a whole)' marks a link whose quote names no process. It is kept even where the
+//                     map industry is narrowed to some processes, so read it as the trade's, not this works'
 //   counts            false for foreign, carried-over or former practice (eligibility.py); table 2 keeps them, marked
 //   heading_relation  the crosswalk's word. joint_heading and aggregate mean the value is not all this material's:
 //                     read it, never add it to the material in full
@@ -28,26 +30,29 @@ RETURN w.id AS works_id, w.name AS works, w.edition AS edition, w.map_type AS ma
 ORDER BY trade;
 
 // 2. What the trades' processes took and yielded, with the source of each link
-MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)<-[:IN_TRADE]-(p:Process)
-  WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';')
+MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)
+CALL { WITH t, mt MATCH (p:Process)-[:IN_TRADE]->(t) WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';') RETURN p
+       UNION WITH t RETURN t AS p }
 MATCH (p)-[l:TAKES|YIELDS]->(m:Material)
-RETURN t.label AS trade, mt.relation AS trade_relation, p.label AS process, type(l) AS link, m.label AS material,
+RETURN t.label AS trade, mt.relation AS trade_relation, CASE WHEN p:Trade THEN '(the trade as a whole)' ELSE p.label END AS process, type(l) AS link, m.label AS material,
        l.relation AS role, l.slice AS slice, l.counts AS counts, l.why_not AS why_not, l.grade AS grade,
        l.citation AS citation, l.quote AS quote
 ORDER BY trade, process, link, material, slice;
 
 // 3. Materials taken (links that count) and the customs headings they map to; materials with no heading are kept
-MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)<-[:IN_TRADE]-(p:Process)
-  WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';')
+MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)
+CALL { WITH t, mt MATCH (p:Process)-[:IN_TRADE]->(t) WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';') RETURN p
+       UNION WITH t RETURN t AS p }
 MATCH (p)-[l:TAKES]->(m:Material) WHERE l.counts
 OPTIONAL MATCH (m)-[x:MAPS_TO]->(c:Commodity)
-RETURN m.label AS material, collect(DISTINCT p.label) AS processes, collect(DISTINCT l.slice) AS slices,
+RETURN m.label AS material, collect(DISTINCT CASE WHEN p:Trade THEN '(the trade as a whole)' ELSE p.label END) AS processes, collect(DISTINCT l.slice) AS slices,
        c.id AS heading_id, c.label AS heading, x.relation AS heading_relation, x.basis AS heading_basis
 ORDER BY material, heading;
 
 // 4. CUST 4: value by origin (place as it was) for those headings. Withheld commodity-years return null.
-MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)<-[:IN_TRADE]-(p:Process)
-  WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';')
+MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)
+CALL { WITH t, mt MATCH (p:Process)-[:IN_TRADE]->(t) WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';') RETURN p
+       UNION WITH t RETURN t AS p }
 MATCH (p)-[l:TAKES]->(m:Material)-[x:MAPS_TO]->(c0:Commodity) WHERE l.counts
 WITH DISTINCT m, x, c0
 MATCH (c0)-[:SAME_GOODS_AS*0..3]-(sx:Commodity)
@@ -70,8 +75,9 @@ RETURN material, heading_relation, how, heading, year, origin, relation,
 ORDER BY material, heading, year, value_pounds DESC;
 
 // 5. Urquhart: ports whose printed export list names those headings, by edition
-MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)<-[:IN_TRADE]-(p:Process)
-  WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';')
+MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)
+CALL { WITH t, mt MATCH (p:Process)-[:IN_TRADE]->(t) WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';') RETURN p
+       UNION WITH t RETURN t AS p }
 MATCH (p)-[l:TAKES]->(m:Material)-[x:MAPS_TO]->(c0:Commodity) WHERE l.counts
 WITH DISTINCT m, x, c0
 MATCH (c0)-[:SAME_GOODS_AS*0..3]-(sx:Commodity)
@@ -91,8 +97,9 @@ RETURN m.label AS material, heading_relation, how, c.label AS heading, li.editio
 ORDER BY material, heading, edition;
 
 // 6. Text claims (first pass, Qwen: finding aids) naming those headings, by place and period of printing
-MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)<-[:IN_TRADE]-(p:Process)
-  WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';')
+MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)
+CALL { WITH t, mt MATCH (p:Process)-[:IN_TRADE]->(t) WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';') RETURN p
+       UNION WITH t RETURN t AS p }
 MATCH (p)-[l:TAKES]->(m:Material)-[x:MAPS_TO]->(c0:Commodity) WHERE l.counts
 WITH DISTINCT m, x, c0
 MATCH (c0)-[:SAME_GOODS_AS*0..3]-(sx:Commodity)
