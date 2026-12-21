@@ -47,6 +47,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 
 csv.field_size_limit(sys.maxsize)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,6 +60,9 @@ HUB = 'the_economist'
 # Period sites. Every article address contains its period's site name: never move a boundary.
 PERIODS = [(1843, 1869), (1870, 1889), (1890, 1907), (1908, 1925)]
 PAGEFIND = 'pagefind@1.6.0'
+BIG_TAG_PAGE = 600
+PLACES_TSV = os.path.join(REPO, 'layer2_llm', 'economist', 'curated_economist_places.tsv')
+ADJECTIVE = re.compile(r'(?<!st)(an|ish|ese|ch|ic)$')     # American, British, Chinese, Dutch, Baltic; not Afghanistan      # a commodity or place page with more articles than this is split by year
 
 
 def period_site(year):
@@ -177,15 +181,21 @@ border:1px solid var(--rule);border-radius:1rem;text-decoration:none;background:
 /* article: text left, scan right */
 .reader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 3rem)}
 .reader .text{padding:1.6rem 2rem 5rem;max-width:44rem;justify-self:end;width:100%}
-.reader .text p{margin:0 0 .95rem;text-align:justify;hyphens:auto}
+.reader .text p{margin:0 0 .95rem}
 .reader .scan{position:sticky;top:3rem;height:calc(100vh - 3rem);background:#2a2824;display:flex;flex-direction:column}
 .scan .bar{display:flex;gap:.5rem;align-items:center;padding:.45rem .7rem;font-family:var(--sans);font-size:.8rem;
 color:#e9e2d2;background:#1c1a17}
 .scan .bar button{font:inherit;color:inherit;background:#3a362f;border:0;border-radius:.3rem;padding:.25rem .6rem;cursor:pointer}
-.scan .bar button:hover{background:#4c473e}.scan .bar a{color:#cfe3ea;margin-left:auto}
+.scan .bar button:hover{background:#4c473e}.scan .bar button[aria-pressed=true]{background:#6b6253}
+.scan .busy{visibility:hidden;color:#e9c46a}.scan.loading .busy{visibility:visible}.scan.loading img{opacity:.55}.scan .bar a{color:#cfe3ea;margin-left:auto}
 .scan .view{flex:1;overflow:auto;text-align:center}
 .scan img{max-width:100%;height:auto;display:block;margin:0 auto;background:#ece6d8;min-height:40vh}
 .scan.zoom img{max-width:none;width:180%}
+.year .gap{display:inline-block;margin:0 .5rem .2rem 0;font-family:var(--sans);font-size:.85rem;color:#b9b2a3}
+.year a.sup{font-size:.65rem;margin-left:-.35rem;vertical-align:super;text-decoration:none}
+.tags details.more{display:inline}.tags details.more summary{display:inline-block;cursor:pointer;font-family:var(--sans);
+font-size:.78rem;color:var(--muted);padding:.1rem .5rem;margin:0 .3rem .35rem 0}
+.tags details.more[open] summary{display:block}
 .pgmark{display:inline-block;font-family:var(--sans);font-size:.7rem;color:var(--muted);border:1px solid var(--rule);
 border-radius:.25rem;padding:0 .35rem;margin:0 .2rem;cursor:pointer;vertical-align:.1em}
 .pgmark.on{background:var(--mark);color:var(--ink)}
@@ -219,9 +229,18 @@ ARTICLE_JS = r'''
   const img=scan.querySelector('img'), label=scan.querySelector('.label'), ext=scan.querySelector('a.ia');
   const ia=scan.dataset.ia, first=+scan.dataset.first, last=+scan.dataset.last, max=+scan.dataset.max;
   const printed=JSON.parse(scan.dataset.printed||'{}');
+  const zoomBtn=scan.querySelector('.zoom');
   let cur=first;
-  function show(n){ if(n<0||n>max) return; cur=n;
-    img.src='https://archive.org/download/'+ia+'/page/n'+n+'_w1200.jpg';
+  const src=(n,w)=>'https://archive.org/download/'+ia+'/page/n'+n+'_w'+w+'.jpg';
+  const width=()=>scan.classList.contains('zoom')?2400:1200;
+  // the Internet Archive makes each page image on request, so the first load can take a few seconds:
+  // say so, and fetch the next page while the reader reads this one
+  img.addEventListener('load',()=>{ scan.classList.remove('loading');
+    if(cur<max){ const pre=new Image(); pre.src=src(cur+1,1200); } });
+  img.addEventListener('error',()=>scan.classList.remove('loading'));
+  function show(n){ if(n<0||n>max) return;
+    const s=src(n,width()); if(n===cur && img.getAttribute('src')===s) return; cur=n;
+    scan.classList.add('loading'); img.src=s;
     img.alt='Scan page '+(n+1)+' of the issue';
     label.textContent='Scan '+(n+1)+(printed[n]?' · printed p. '+printed[n]:'')+(n<first||n>last?' (outside this article)':'');
     ext.href='https://archive.org/details/'+ia+'/page/n'+n+'/mode/1up';
@@ -229,7 +248,12 @@ ARTICLE_JS = r'''
   }
   scan.querySelector('.prev').onclick=()=>show(cur-1);
   scan.querySelector('.next').onclick=()=>show(cur+1);
-  scan.querySelector('.zoom').onclick=()=>scan.classList.toggle('zoom');
+  zoomBtn.onclick=()=>{ const on=scan.classList.toggle('zoom'); zoomBtn.setAttribute('aria-pressed',on);
+    img.src=src(cur,width()); if(on) scan.classList.add('loading'); };
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if(e.key==='ArrowLeft'){ show(cur-1); e.preventDefault(); }
+    else if(e.key==='ArrowRight'){ show(cur+1); e.preventDefault(); } });
   document.querySelectorAll('[data-page]').forEach(m=>{ if(m.closest('.scan')) return;
     m.addEventListener('click',()=>show(+m.dataset.page)); });
   // the scan follows the text: when a page marker passes the top third of the screen, turn the page
@@ -241,7 +265,7 @@ ARTICLE_JS = r'''
     }); },{rootMargin:'0px 0px -65% 0px'});
     marks.forEach(m=>io.observe(m));
   }
-  show(first);
+  cur=-1; show(first);
 })();
 '''
 
@@ -254,6 +278,18 @@ SEARCH_JS = r'''
     showImages:false, showSubResults:true, excerptLength:40, pageSize:10, resetStyles:false,
     translations:{placeholder:'Search the text of every article'}});
   const q=new URLSearchParams(location.search).get('q'); if(q) ui.triggerSearch(q);
+})();
+'''
+
+
+FILTER_JS = r'''
+(function(){
+  const box=document.getElementById('filter'); if(!box) return;
+  const items=[...document.querySelectorAll('ul.filtered li')];
+  const fold=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const keys=items.map(li=>fold(li.querySelector('a').textContent));
+  box.addEventListener('input',()=>{ const q=fold(box.value.trim());
+    items.forEach((li,k)=>{ li.hidden=q!=='' && !keys[k].includes(q); }); });
 })();
 '''
 
@@ -276,8 +312,6 @@ def page(title, body, extra_head='', scripts=''):
 
 
 # --------------------------------------------------------------------------------------------- render
-
-PAGE_TOKEN = re.compile(r'⟦p(\d+)⟧')
 
 # Chandra writes fractions as LaTeX ($4\frac{3}{8}$) and dollar signs as \$. Show them as print does.
 VULGAR = {'1/2': '½', '1/4': '¼', '3/4': '¾', '1/8': '⅛', '3/8': '⅜', '5/8': '⅝', '7/8': '⅞',
@@ -310,23 +344,12 @@ def tidy_math(s):
     return s.replace('\ue000', '$')
 
 
-# a produce paragraph opens with its lead in capitals: "LINSEED.—", "GLUCOSE quiet.", "**RAPESEED** firm"
-LEAD_PARA = re.compile(r"^\**(?!TABLE )([A-Z][A-Z &'’-]{2,40}?)\**[.,]?\**\s*(?:[—–]|[a-z])")
 sys.path.insert(0, HERE)
-from parse_economist import LEADS_TSV, load_leads, match_lead  # noqa: E402
+from parse_economist import LEADS_TSV, PAGE_TOKEN, load_leads, produce_report_text  # noqa: E402
 LEADS = load_leads(LEADS_TSV)
 
 
-def produce_lead(x):
-    m = LEAD_PARA.match(x)
-    return bool(m) and match_lead(m.group(1), LEADS)[1] is not None
-
-
-def squash(s):
-    return re.sub(r'[^a-z0-9]', '', s.lower())
-
-
-def render_text(text, printed, ia):
+def render_text(text, printed, first):
     """Article text (paragraphs, § subheads, [table], ⟦pN⟧ page marks) to HTML."""
     out = []
 
@@ -338,7 +361,7 @@ def render_text(text, printed, ia):
                     f'scan {n + 1}{" · p. " + esc(pp) if pp else ""}</span>')
         return PAGE_TOKEN.sub(rep, s)
 
-    last_page = None
+    last_page = first          # a table before the first page turn is on the article's first page
     for para in text.split('\n'):
         para = tidy_math(para.strip())
         if not para:
@@ -350,7 +373,7 @@ def render_text(text, printed, ia):
             out.append(f'<h3>{marks(esc(title_case(para[2:])))}</h3>')
         elif para.endswith('[table]') and len(PAGE_TOKEN.sub('', para).strip()) == len('[table]'):
             pre = marks(esc(PAGE_TOKEN.sub(lambda m_: m_.group(0), para[:-7])))
-            pg = f' data-page="{last_page}"' if last_page is not None else ''
+            pg = f' data-page="{last_page}"'
             out.append(f'{pre}<div class="table-note" data-pagefind-ignore{pg}>Table: read it on the scan '
                        f'(the OCR\'s figures are not checked)</div>')
         else:
@@ -361,21 +384,84 @@ def render_text(text, printed, ia):
     return '\n'.join(out)
 
 
+def tag_list(items, shown=20):
+    """Tag links (href, label, mentions), most mentioned first; past `shown`, folded under "n more"."""
+    a = [f'<a href="{h}">{esc(lab)} <span>{n}</span></a>' for h, lab, n in items]
+    if len(a) <= shown:
+        return ''.join(a)
+    return ''.join(a[:shown]) + f'<details class="more"><summary>{len(a) - shown} more</summary>{"".join(a[shown:])}</details>'
+
+
+ABBREV = re.compile(r'\b[A-Za-z]\.')
+TITLE_STOP = {'A', 'I', 'O', 'V', 'X'}
+
+
+def damaged_heading(title, toc_title):
+    """The heading lost letters that its contents title prints ("French F Traders" / "French Free
+    Traders"): every word only the heading has is one or two letters (not an initial or a numeral) and
+    begins a longer word only the contents title has. Elsewhere the heading is kept: where the two
+    differ, the contents title is as often the one misread."""
+    words = lambda x: re.findall(r"[A-Z0-9']+", ABBREV.sub(' ', x.upper().replace('&', ' AND ')))
+    b, t = words(title), words(toc_title)
+    only_b = [w for w in b if w not in t]
+    only_t = [w for w in t if w not in b]
+    return bool(only_b) and all(
+        len(w) <= 2 and w not in TITLE_STOP and not w.isdigit()
+        and any(x.startswith(w) and len(x) > len(w) + 1 for x in only_t) for w in only_b)
+
+
+def squash(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write(text)
 
 
-def calendar(dates):
-    """Year / month grid of issue dates, each linking to its issue page in its period site."""
+def missing_weeks(dates):
+    """Saturdays inside a run of weekly issues with no issue within three days: weeks not in ocr_13."""
+    ds = sorted(datetime.date.fromisoformat(d) for d in dates)
+    out = []
+    for a, b in zip(ds, ds[1:]):
+        if not 7 < (b - a).days <= 60:
+            continue
+        x = a + datetime.timedelta(days=(5 - a.weekday()) % 7 or 7)
+        while x < b:
+            if min(abs((x - y).days) for y in (a, b)) > 3:
+                out.append(x.isoformat())
+            x += datetime.timedelta(days=7)
+    return out
+
+
+def calendar(dates, extras=None):
+    """Year / month grid of issue dates, each linking to its issue page in its period site. Weeks missing
+    from a run are shown greyed; extras (supplements and half-year indexes in ocr_13 that this edition does
+    not read yet) link to their scans."""
+    extras = extras or {'supplement': {}, 'index': {}}
     years = collections.OrderedDict()
-    for d in dates:
+    for d in sorted(set(dates) | set(missing_weeks(dates))):
         years.setdefault(d[:4], collections.OrderedDict()).setdefault(int(d[5:7]), []).append(d)
+    have = set(dates)
+
+    def day(d):
+        if d not in have:
+            return (f'<span class="gap" title="{nice_date(d)}: no issue for this week in ocr_13 yet">'
+                    f'{int(d[8:])}</span>')
+        sup = ''.join(f'<a class="sup" href="https://archive.org/details/{esc(ia)}" title="Supplement of '
+                      f'{nice_date(d)}: scan at the Internet Archive (not read in this edition yet)">S</a>'
+                      for ia in extras['supplement'].get(d, []))
+        return f'<a href="{u(period_site(d[:4]), "issues/" + d + ".html")}">{int(d[8:])}</a>{sup}'
+
+    def index_links(y):
+        xs = extras['index'].get(y, [])
+        return ('<p class="small">Index: ' + ', '.join(
+            f'<a href="https://archive.org/details/{esc(ia)}">{esc(lab)}</a>' for lab, ia in xs) + '</p>') if xs else ''
     return '<div class="years">' + ''.join(
-        f'<div class="year"><h3>{y}</h3>' + ''.join(
-            f'<div class="mo"><span class="small">{MONTHS[mo - 1][:3]}</span>' + ''.join(
-                f'<a href="{u(period_site(d[:4]), "issues/" + d + ".html")}">{int(d[8:])}</a>' for d in dd)
+        f'<div class="year"><h3>{y}</h3>{index_links(y)}' + ''.join(
+            f'<div class="mo"><span class="small">{MONTHS[mo - 1][:3]}</span>' + ''.join(day(d) for d in dd)
             + '</div>' for mo, dd in months.items()) + '</div>'
         for y, months in years.items()) + '</div>'
 
@@ -390,6 +476,18 @@ def main():
 
     with open(os.path.join(a.ocr_root, 'manifest', 'volumes.tsv'), encoding='utf-8') as fh:
         manifest = {r['volume_id']: r for r in csv.DictReader(fh, delimiter='\t')}
+
+    # supplements and half-year indexes: in ocr_13, not read by this edition yet (their tables are for a
+    # later pass); the calendar links them to their scans
+    extras = {'supplement': collections.defaultdict(list), 'index': collections.defaultdict(list)}
+    for v, mrow in manifest.items():
+        if re.search(r'\bSupplement\b', mrow['title']):
+            m_ = re.search(r'(\d{4}-\d{2}-\d{2})', v)
+            if m_:
+                extras['supplement'][m_.group(1)].append(mrow['ia_identifier'])
+        elif re.search(r'\bIndex\b', mrow['title']):
+            lab = f"vol. {mrow['volume']}" if mrow['volume'] else mrow['year']
+            extras['index'][mrow['year']].append((lab, mrow['ia_identifier']))
 
     # issue -> scan page -> printed page, from the article rows and the produce paragraphs
     arts = list(read_tsv_gz(os.path.join(a.build, 'economist_articles.tsv.gz')))
@@ -424,6 +522,7 @@ def main():
     write(os.path.join(hub, 'assets', 'site.css'), CSS)
     write(os.path.join(hub, 'assets', 'article.js'), ARTICLE_JS)
     write(os.path.join(hub, 'assets', 'search.js'), SEARCH_JS)
+    write(os.path.join(hub, 'assets', 'filter.js'), FILTER_JS)
 
     # ids
     by_issue = collections.defaultdict(list)
@@ -434,6 +533,8 @@ def main():
             continue
         d = iso_date(v)
         t = title_case(r['title']) or 'Untitled'
+        if r['toc_title'] and damaged_heading(r['title'], r['toc_title']):
+            t = title_case(r['toc_title'])
         pp = r['printed_page'] or printed[v].get(int(r['scan_page']), '')
         slug = (f'p{pp}-' if pp else f's{int(r["scan_page"]) + 1}-') + slugify(t)
         base, k = f'{d}/{slug}', 2
@@ -443,6 +544,28 @@ def main():
         used.add(f'{d}/{slug}')
         r['_id'], r['_title'], r['_page'], r['_date'] = f'{d}/{slug}', t, pp, d
         by_issue[v].append(r)
+
+    # a place is shown by the name The Economist prints for it, with the item's label after it if that differs:
+    # "Bombay (Mumbai)", "Holland (Netherlands)". Adjectives (American, Italian, Cuban) and trade grades
+    # (Brown Cawnpore) are not names: where only they are printed, the label alone is shown.
+    relation = {}
+    with open(PLACES_TSV, encoding='utf-8') as fh:
+        for r in csv.DictReader((l for l in fh if not l.startswith('#')), delimiter='\t'):
+            relation[r['name_as_printed'].replace('St.', 'St')] = r['relation']
+    printed_forms = collections.defaultdict(collections.Counter)
+    for ts in tags.values():
+        for t in ts:
+            if t['tag_type'] == 'place' and t['forms']:
+                for k, f in enumerate(t['forms'].split('; ')):
+                    printed_forms[t['tag_id']][f] += int(t['n']) if k == 0 else 1
+
+    def place_label(t):
+        lab, forms = t['label'], printed_forms[t['tag_id']]
+        if any(squash(f) == squash(lab) for f in forms):
+            return lab
+        names = [f for f, _ in forms.most_common()
+                 if relation.get(f, 'exact') != 'named_for' and not ADJECTIVE.search(f)]
+        return f'{names[0]} ({lab})' if names else lab
 
     commodity_idx = collections.defaultdict(list)
     place_idx = collections.defaultdict(list)
@@ -469,41 +592,27 @@ def main():
             key = (v, r['art_no'])
             text = r['text']
             is_produce = bool(re.search(r'PRODUCE\s+MARKET', r['title'].upper())) and produce.get(v)
+            subs = r['subheads'].split(' | ') if r['subheads'] else []
             if is_produce:
-                paras, lastp = [], None
-                for p in produce[v]:
-                    sp = int(p['scan_page'])
-                    mark = f'⟦p{sp}⟧' if sp != lastp and lastp is not None else ''
-                    lastp = sp
-                    if p['section'] == 'postscript' and (not paras or not paras[-1].startswith('§ Postscript')) \
-                            and not any(x.startswith('§ Postscript') for x in paras):
-                        paras.append('§ Postscript')
-                    paras.append(f'{mark}**{p["lead"].title()}.**— {p["text"]}')
-                # paragraphs of the report that the produce parser did not take (a lead it missed, a
-                # paragraph printed beside the stock tables): keep them, before the Postscript
-                covered = squash(' '.join(p['text'] for p in produce[v]))
-                missed = [x for x in PAGE_TOKEN.sub('', text).split('\n')
-                          if len(x) > 60 and produce_lead(x) and squash(x)[30:80] not in covered]
-                if missed:
-                    at = next((k for k, x in enumerate(paras) if x.startswith('§ Postscript')), len(paras))
-                    paras[at:at] = missed
-                text = '\n'.join(paras)
+                # the report as the produce parser reads it: its paragraphs, without the advertisements
+                # and notices printed among its pages (the tags are made from the same text)
+                text, subs = produce_report_text(text, produce[v], LEADS)
             first, last = int(r['scan_page']), int(r['last_scan_page'] or r['scan_page'])
             if is_produce:
                 sps = [int(p['scan_page']) for p in produce[v]]
                 first, last = min(sps), max(sps)
-            body_html = render_text(text, printed[v], ia)
+            body_html = render_text(text, printed[v], first)
             if is_produce:
                 body_html = re.sub(r'\*\*([^*]+?)\*\*', r'<span class="lead">\1</span>', body_html)
             tg = sorted(tags.get(key, []), key=lambda t: -int(t['n']))
-            com = [t for t in tg if t['tag_type'] == 'commodity'][:20]
-            plc = [t for t in tg if t['tag_type'] == 'place'][:20]
+            com = [t for t in tg if t['tag_type'] == 'commodity']
+            plc = [t for t in tg if t['tag_type'] == 'place']
             for t in com:
                 cid = t['tag_id']
                 labels[('c', cid)] = t['label']
                 commodity_idx[cid].append((d, r['_id'], r['_title'], r['section'], int(t['n'])))
             for t in plc:
-                labels[('p', t['tag_id'])] = t['label']
+                labels[('p', t['tag_id'])] = place_label(t)
                 place_idx[t['tag_id']].append((d, r['_id'], r['_title'], r['section'], int(t['n'])))
 
             cite = (f'‘{r["_title"]}’, <i>The Economist</i>, vol. {esc(vol)}'
@@ -513,16 +622,13 @@ def main():
             sec_name = SECTION_NAME.get(r['section'], r['section'])
             prev_a = rows[k - 1] if k else None
             next_a = rows[k + 1] if k + 1 < len(rows) else None
-            subs = r['subheads'].split(' | ') if r['subheads'] else []
             tag_html = ''
             if com:
-                tag_html += '<dt>Commodities</dt><dd class="tags">' + ''.join(
-                    f'<a href="{u(HUB, "commodity/" + t["tag_id"].replace(":", "-") + ".html")}">{esc(t["label"])} <span>{t["n"]}</span></a>'
-                    for t in com) + '</dd>'
+                tag_html += '<dt>Commodities</dt><dd class="tags">' + tag_list(
+                    [(u(HUB, "commodity/" + t["tag_id"].replace(":", "-") + ".html"), t["label"], t["n"]) for t in com]) + '</dd>'
             if plc:
-                tag_html += '<dt>Places</dt><dd class="tags">' + ''.join(
-                    f'<a href="{u(HUB, "place/" + t["tag_id"] + ".html")}">{esc(t["label"])} <span>{t["n"]}</span></a>'
-                    for t in plc) + '</dd>'
+                tag_html += '<dt>Places</dt><dd class="tags">' + tag_list(
+                    [(u(HUB, "place/" + t["tag_id"] + ".html"), labels[('p', t['tag_id'])], t["n"]) for t in plc]) + '</dd>'
             pmap = {s: printed[v].get(s, '') for s in range(max(0, first - 2), min(int(m['pages']), last + 3))}
             body = f'''<div class="reader">
 <span hidden data-pagefind-filter="section">{esc(sec_name)}</span><span hidden data-pagefind-filter="year">{d[:4]}</span>
@@ -537,7 +643,7 @@ def main():
 <dt>Section</dt><dd>{esc(sec_name)}</dd>
 {('<dt>Contents title</dt><dd>' + esc(r['toc_title']) + (', p. ' + esc(r['toc_page']) if r['toc_page'] else '') + '</dd>') if r['toc_title'] else ''}
 <dt>Pages</dt><dd>scan {first + 1}{('–' + str(last + 1)) if last != first else ''}{(' · printed p. ' + esc(r['_page'])) if r['_page'] else ''}</dd>
-{('<dt>Subheads</dt><dd>' + esc('; '.join(title_case(x) for x in subs[:12])) + '</dd>') if subs else ''}
+{(('<dt>Paragraphs</dt><dd>' + esc('; '.join(subs)) + '</dd>') if is_produce else ('<dt>Subheads</dt><dd>' + esc('; '.join(title_case(x) for x in subs[:12])) + '</dd>')) if subs else ''}
 {tag_html}
 <dt>Cite as</dt><dd><div class="cite">{cite} {esc(url)}</div></dd>
 <dt>Source</dt><dd><a href="https://archive.org/details/{esc(ia)}">Internet Archive scan</a> ·
@@ -546,10 +652,11 @@ OCR: Chandra 2, <a href="https://github.com/jburnford/ocr_13">ocr_13</a> (CC0) �
 <div class="pager" data-pagefind-ignore><span>{('← <a href="' + prev_a['_id'].split('/', 1)[1] + '.html">' + esc(prev_a['_title']) + '</a>') if prev_a else ''}</span>
 <span>{('<a href="' + next_a['_id'].split('/', 1)[1] + '.html">' + esc(next_a['_title']) + '</a> →') if next_a else ''}</span></div>
 </article>
-<aside class="scan" data-ia="{esc(ia)}" data-first="{first}" data-last="{last}" data-max="{int(m['pages']) - 1}"
+<aside class="scan" aria-label="Scan of the printed page" data-ia="{esc(ia)}" data-first="{first}" data-last="{last}" data-max="{int(m['pages']) - 1}"
  data-printed="{esc(json.dumps(pmap))}">
-<div class="bar"><button class="prev" title="Previous page">◀</button><span class="label"></span>
-<button class="next" title="Next page">▶</button><button class="zoom" title="Zoom">⤢</button>
+<div class="bar"><button class="prev" title="Previous page (←)" aria-label="Previous scan page">◀</button><span class="label" aria-live="polite"></span>
+<button class="next" title="Next page (→)" aria-label="Next scan page">▶</button><button class="zoom" title="Zoom" aria-label="Zoom the scan" aria-pressed="false">⤢</button>
+<span class="busy">loading…</span>
 <a class="ia" target="_blank" rel="noopener">Open at the Internet Archive ↗</a></div>
 <div class="view"><img loading="eager" alt=""></div>
 </aside>
@@ -587,10 +694,11 @@ OCR: Chandra 2, <a href="https://github.com/jburnford/ocr_13">ocr_13</a> (CC0) �
     body = f'''<main class="page"><h1>{esc(SITE_TITLE)}</h1>
 <p class="lede">{esc(SITE_SUB)}. Now {len(issues):,} issues ({esc(span)}), {n_art:,} articles: leaders, notes on
 business and finance, foreign and colonial correspondence, letters, reviews, company meetings and the commercial
-reports. More years follow as their OCR is finished.</p>
+reports. More years follow as their OCR is finished. A grey date is a week not in the OCR yet; <i>S</i> links
+the scan of that week's supplement, and the half-year indexes are linked under each year (neither is read here yet).</p>
 <form class="search-box" action="{u(HUB, 'search.html')}"><input type="search" name="q" placeholder="Search the text of every article…">
 <button>Search</button></form>
-{calendar(dates)}
+{calendar(dates, extras)}
 <p class="small" style="margin-top:2rem">An independent reading edition made from public-domain scans for the
 Global Ghost Acres project. Not affiliated with The Economist Group. <a href="{u(HUB, 'about.html')}">About the text and its limits</a>.</p>
 </main>'''
@@ -605,7 +713,7 @@ Global Ghost Acres project. Not affiliated with The Economist Group. <a href="{u
         body = f'''<main class="page"><p class="meta"><a href="{u(HUB)}">{esc(SITE_TITLE)}</a></p>
 <h1>The Economist, {s}–{e}</h1>
 <p class="lede">{len(pd):,} issues read so far. <a href="{u(HUB, 'search.html')}">Search every period</a>.</p>
-{calendar(pd)}</main>'''
+{calendar(pd, extras)}</main>'''
         write(os.path.join(a.out, P, 'index.html'), page(f'{s}–{e}', body))
         write(os.path.join(a.out, P, '.nojekyll'), '')
         # an article address that a later parse no longer makes: send the reader to its issue's contents
@@ -619,26 +727,45 @@ if(m) location.replace('/{P}/issues/'+m[1]+'.html');}})();</script>'''
     # tag pages
     def tag_pages(idx, kind, folder, index_name, heading):
         items = sorted(idx.items(), key=lambda kv: -len(kv[1]))
+        noun = 'commodity' if kind == 'c' else 'place'
         for tid, rows in items:
             lab = labels[(kind, tid)]
             rows = sorted(rows)
             by_year = collections.OrderedDict()
             for row in rows:
                 by_year.setdefault(row[0][:4], []).append(row)
-            lst = ''.join(f'<h2>{y}</h2><ul class="plain">' + ''.join(
-                f'<li><a href="{u(period_site(dd[:4]), "a/" + uu + ".html")}">{esc(t)}</a> <span class="small">{nice_date(dd)} · '
-                f'{esc(SECTION_NAME.get(s, s))} · {n} mention{"s" if n > 1 else ""}</span></li>'
-                for dd, uu, t, s, n in yr) + '</ul>' for y, yr in by_year.items())
+            name = tid.replace(':', '-')
             ext = (f'<a href="https://www.wikidata.org/wiki/{tid}">Wikidata {tid}</a>' if kind == 'p'
                    else f'concept {esc(tid)} in the Global Ghost Acres vocabulary')
-            body = f'''<main class="page"><p class="meta">{heading} · {ext}</p><h1>{esc(lab)}</h1>
-<p class="small">{len(rows)} articles print a name for this {'commodity' if kind == 'c' else 'place'}. A name is a
-finding aid, not a finding: read the article.</p>{lst}</main>'''
-            write(os.path.join(hub, folder, tid.replace(':', '-') + '.html'), page(lab, body))
-        lst = '<ul class="plain">' + ''.join(
+            head = f'''<p class="meta"><a href="{u(HUB, index_name)}">{heading}</a> · {ext}</p><h1>{esc(lab)}</h1>
+<p class="small">{len(rows)} articles print a name for this {noun}. A name is a finding aid, not a finding: read
+the article.</p>'''
+
+            def year_list(yr):
+                return '<ul class="plain">' + ''.join(
+                    f'<li><a href="{u(period_site(dd[:4]), "a/" + uu + ".html")}">{esc(t)}</a> <span class="small">{nice_date(dd)} · '
+                    f'{esc(SECTION_NAME.get(s, s))} · {n} mention{"s" if n > 1 else ""}</span></li>'
+                    for dd, uu, t, s, n in yr) + '</ul>'
+            if len(rows) > BIG_TAG_PAGE:
+                # a name printed in thousands of articles (London): one page per year, so each loads quickly
+                lst = '<ul class="plain">' + ''.join(
+                    f'<li><a href="{u(HUB, folder + "/" + name + "/" + y + ".html")}">{y}</a> '
+                    f'<span class="small">{len(yr)} articles</span></li>' for y, yr in by_year.items()) + '</ul>'
+                for y, yr in by_year.items():
+                    body = f'''<main class="page"><p class="meta"><a href="{u(HUB, folder + "/" + name + ".html")}">{esc(lab)}</a>, all years · {ext}</p>
+<h1>{esc(lab)}, {y}</h1><p class="small">{len(yr)} articles of {y} print a name for this {noun}.</p>{year_list(yr)}</main>'''
+                    write(os.path.join(hub, folder, name, y + '.html'), page(f'{lab}, {y}', body))
+            else:
+                lst = ''.join(f'<h2>{y}</h2>' + year_list(yr) for y, yr in by_year.items())
+            write(os.path.join(hub, folder, name + '.html'), page(lab, f'<main class="page">{head}{lst}</main>'))
+        lst = '<ul class="plain filtered">' + ''.join(
             f'<li><a href="{u(HUB, folder + "/" + tid.replace(":", "-") + ".html")}">{esc(labels[(kind, tid)])}</a> '
             f'<span class="small">{len(rows)} articles</span></li>' for tid, rows in items) + '</ul>'
-        write(os.path.join(hub, index_name), page(heading, f'<main class="page"><h1>{heading}</h1>{lst}</main>'))
+        body = f'''<main class="page"><h1>{heading}</h1>
+<p class="small">{len(items):,} {heading.lower()} named in the articles, most often named first.</p>
+<div class="search-box"><input type="search" id="filter" placeholder="Filter {heading.lower()}…" aria-label="Filter {heading.lower()}"></div>
+{lst}</main>'''
+        write(os.path.join(hub, index_name), page(heading, body, scripts=f'<script src="{u(HUB, "assets/filter.js")}"></script>'))
 
     tag_pages(commodity_idx, 'c', 'commodity', 'commodities.html', 'Commodities')
     tag_pages(place_idx, 'p', 'place', 'places.html', 'Places')
@@ -679,8 +806,10 @@ follows the text as you scroll.</p>
 the scan. Prices and quantities quoted in the prose may carry OCR errors.</p>
 <h2>Commodities and places</h2>
 <p>Each article lists the commodities and places it names, matched against the Global Ghost Acres commodity
-gazetteer and a curated table of growths, ports and markets linked to Wikidata as the places were at the time. A tag
-says a name is printed in the article; it is a finding aid, not a finding.</p>
+gazetteer and a curated table of growths, ports and markets linked to Wikidata as the places were at the time. A place
+is shown by the name The Economist prints, with the Wikidata label after it where that differs: "Calcutta (Kolkata)",
+"India (British Raj)". A tag says a name is printed in the article; it is a finding aid, not a finding. The produce
+report is tagged from its paragraphs only, not from the advertisements printed among its pages.</p>
 <h2>Search</h2>
 <p>Search covers the full text of every article. Each period below is its own site with its own index
 (<a href="https://pagefind.app/">Pagefind</a>); the search page asks all of them at once.</p>
