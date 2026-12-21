@@ -58,6 +58,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 
 SITE_TITLE = 'The Economist: a reading edition'
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'economist_site_fonts')
+FONT_FILES = ['AtkinsonHyperlegibleNext-Regular.woff', 'AtkinsonHyperlegibleNext-Bold.woff', 'OFL.txt']
 SITE_SUB = 'The public-domain issues of The Economist, article by article, with each page’s scan beside its text'
 HOST = 'https://jimclifford.ca'
 HUB = 'the_economist'
@@ -156,76 +158,101 @@ def read_tsv_gz(path):
 # --------------------------------------------------------------------------------------------- templates
 
 CSS = r'''
-:root{--paper:#fbf8f1;--ink:#1d1b17;--muted:#6b655a;--rule:#ddd5c4;--accent:#1f4e5f;--mark:#f3e7c4;
---serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
---sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@font-face{font-family:"Atkinson Next";src:url("fonts/AtkinsonHyperlegibleNext-Regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url("fonts/AtkinsonHyperlegibleNext-Bold.woff") format("woff");font-weight:700;font-display:swap}
+/* the design language of jimclifford.ca: its palette, type, dark mode, and lines with stations */
+:root{--paper:#FDFCF9;--raised:#F6F4EE;--title:#22272B;--ink:#404040;--muted:#5C6166;--rule:#D9D5CB;--accent:#1F5F96;
+--line:#2F8F4A;--line-t:#22753A;--station:#FDFCF9;--ring:#22272B;--mark:#F3E7C4;--field:#FFFFFF;
+--sans:"Atkinson Next","Atkinson Hyperlegible",Arial,sans-serif;--serif:var(--sans)}
+html.dark{--paper:#1C1B19;--raised:#24231F;--title:#E8DFCB;--ink:#C4C3C0;--muted:#9A9790;--rule:#3A3935;--accent:#6699D3;
+--line:#6DBF7B;--line-t:#6DBF7B;--station:#1C1B19;--ring:#E8DFCB;--mark:#4A4230;--field:#24231F}
 *{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink)}
-body{font-family:var(--serif);font-size:18px;line-height:1.55}
-a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
-a:hover{text-decoration-thickness:2px}
-header.site{border-bottom:1px solid var(--rule);padding:.7rem 1.4rem;display:flex;gap:1.4rem;align-items:baseline;
-flex-wrap:wrap;font-family:var(--sans);font-size:.88rem;background:var(--paper);position:sticky;top:0;z-index:5}
-header.site .brand{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--ink);text-decoration:none;
-margin-right:auto}
-header.site nav a{margin-left:1rem;color:var(--muted);text-decoration:none}
-header.site nav a:hover{color:var(--accent)}
-main.page{max-width:60rem;margin:0 auto;padding:1.6rem 1.4rem 4rem}
-h1{font-size:2rem;line-height:1.2;margin:.3rem 0 .6rem;font-weight:600}
-h2{font-size:1.3rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--rule);padding-bottom:.25rem;font-weight:600}
-h3{font-size:1.05rem;margin:1.4rem 0 .4rem;font-variant:small-caps;letter-spacing:.03em;font-weight:600}
-.meta,.small{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
-.lede{font-size:1.1rem;color:var(--muted);margin-top:0}
-ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:.28rem 0;border-bottom:1px dotted var(--rule)}
-.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.2rem}
-.year h3{margin-top:0}.year .mo{display:flex;gap:.1rem;align-items:baseline}.year .mo .small{width:2.4rem}.year a{display:inline-block;margin:0 .5rem .2rem 0;font-family:var(--sans);font-size:.85rem}
-.toc .sec{margin-top:1.4rem}.toc li{display:flex;gap:.8rem}.toc li .pg{margin-left:auto;font-family:var(--sans);
-font-size:.8rem;color:var(--muted);white-space:nowrap}
-.tags a{display:inline-block;font-family:var(--sans);font-size:.78rem;padding:.1rem .5rem;margin:0 .3rem .35rem 0;
-border:1px solid var(--rule);border-radius:1rem;text-decoration:none;background:#fff8}
-.tags a span{color:var(--muted)}
+body{font:18px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+b,strong{color:var(--title);font-weight:700}
+header.site{padding:.8rem 1.6rem .7rem;display:flex;gap:.6rem 1.6rem;align-items:center;flex-wrap:wrap;font-size:.9rem;
+background:var(--paper);position:sticky;top:0;z-index:5;border-bottom:5px solid var(--line)}
+header.site .brand{display:flex;align-items:center;gap:.7rem;font-size:1.15rem;font-weight:700;color:var(--title);margin-right:auto}
+header.site .brand:hover{text-decoration:none}
+header.site .brand i{width:19px;height:19px;flex:none;border-radius:50%;background:var(--station);border:3px solid var(--ring)}
+header.site .brand small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header.site nav{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:center}
+header.site nav a{color:var(--muted);font-weight:700}
+header.site nav a:hover{color:var(--title);text-decoration:none}
+.mode{font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;
+border:2px solid var(--rule);border-radius:20px;padding:.3rem .8rem;cursor:pointer}
+.mode:hover{color:var(--title);border-color:var(--title)}
+main.page{max-width:62rem;margin:0 auto;padding:2rem 1.6rem 5rem}
+h1{font-size:2.4rem;line-height:1.12;margin:.3rem 0 .8rem;font-weight:700;color:var(--title);letter-spacing:-.01em}
+h2{font-size:1.5rem;line-height:1.2;margin:2.4rem 0 .8rem;font-weight:700;color:var(--title)}
+h3{font-size:1.05rem;margin:1.4rem 0 .4rem;font-weight:700;color:var(--title)}
+.meta,.small{font-size:.85rem;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--ink);margin-top:0;max-width:64ch}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:.3rem 0;border-bottom:1px solid var(--rule)}
+/* calendar: each year a line, each issue a stop on it */
+.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1.6rem 2rem;align-items:start}
+.year{position:relative;padding-left:1.9rem}
+.year::before{content:"";position:absolute;left:7px;top:.7rem;bottom:.2rem;width:5px;border-radius:3px;background:var(--line)}
+.year h3{margin:0 0 .3rem;font-size:1.3rem;position:relative}
+.year h3::before{content:"";position:absolute;left:calc(-1.9rem);top:.2rem;width:19px;height:19px;border-radius:50%;
+background:var(--station);border:3px solid var(--ring);box-sizing:border-box}
+.year .mo{display:flex;flex-wrap:wrap;gap:0 .1rem;align-items:baseline}
+.year .mo .small{width:2.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.year a{display:inline-block;margin:0 .45rem .2rem 0;font-size:.88rem;font-weight:700}
+.year .gap{display:inline-block;margin:0 .45rem .2rem 0;font-size:.88rem;color:var(--rule);font-weight:700}
+.year p a{display:inline;margin:0}.year p{margin:.1rem 0 .5rem}
+.year a.sup{font-size:.62rem;margin-left:-.35rem;vertical-align:super}
+.toc .sec{margin-top:1.6rem}.toc li{display:flex;gap:.8rem}.toc li .pg{margin-left:auto;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.toc h2,.label{font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+/* tags as chips */
+.tags a{display:inline-block;font-size:.8rem;font-weight:700;color:var(--title);padding:.15rem .7rem;margin:0 .3rem .4rem 0;
+border:2px solid var(--rule);border-radius:22px}
+.tags a:hover{border-color:var(--title);text-decoration:none}
+.tags a span{color:var(--muted);font-weight:400}
+.tags details.more{display:inline}.tags details.more summary{display:inline-block;cursor:pointer;font-size:.8rem;font-weight:700;
+color:var(--accent);padding:.15rem .5rem;margin:0 .3rem .4rem 0}
+.tags details.more[open] summary{display:block}
 /* article: text left, scan right */
-.reader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 3rem)}
-.reader .text{padding:1.6rem 2rem 5rem;max-width:44rem;justify-self:end;width:100%}
-.reader .text p{margin:0 0 .95rem}
-.reader .scan{position:sticky;top:3rem;height:calc(100vh - 3rem);background:#2a2824;display:flex;flex-direction:column}
-.scan .bar{display:flex;gap:.5rem;align-items:center;padding:.45rem .7rem;font-family:var(--sans);font-size:.8rem;
-color:#e9e2d2;background:#1c1a17}
-.scan .bar button{font:inherit;color:inherit;background:#3a362f;border:0;border-radius:.3rem;padding:.25rem .6rem;cursor:pointer}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 3.4rem)}
+.reader .text{padding:1.8rem 2.2rem 5rem;max-width:44rem;justify-self:end;width:100%}
+.reader .text p{margin:0 0 1rem}
+.reader .scan{position:sticky;top:3.4rem;height:calc(100vh - 3.4rem);background:#2a2824;display:flex;flex-direction:column}
+.scan .bar{display:flex;gap:.5rem;align-items:center;padding:.45rem .7rem;font-size:.8rem;color:#e9e2d2;background:#1c1a17}
+.scan .bar button{font:inherit;font-weight:700;color:inherit;background:#3a362f;border:0;border-radius:20px;padding:.25rem .8rem;cursor:pointer}
 .scan .bar button:hover{background:#4c473e}.scan .bar button[aria-pressed=true]{background:#6b6253}
-.scan .busy{visibility:hidden;color:#e9c46a}.scan.loading .busy{visibility:visible}.scan.loading img{opacity:.55}.scan .bar a{color:#cfe3ea;margin-left:auto}
+.scan .busy{visibility:hidden;color:#e9c46a}.scan.loading .busy{visibility:visible}.scan.loading img{opacity:.55}
+.scan .bar a{color:#a9c8ea;margin-left:auto}
 .scan .view{flex:1;overflow:auto;text-align:center}
 .scan img{max-width:100%;height:auto;display:block;margin:0 auto;background:#ece6d8;min-height:40vh}
 .scan.zoom img{max-width:none;width:180%}
-.year .gap{display:inline-block;margin:0 .5rem .2rem 0;font-family:var(--sans);font-size:.85rem;color:#b9b2a3}
-.year a.sup{font-size:.65rem;margin-left:-.35rem;vertical-align:super;text-decoration:none}
-.tags details.more{display:inline}.tags details.more summary{display:inline-block;cursor:pointer;font-family:var(--sans);
-font-size:.78rem;color:var(--muted);padding:.1rem .5rem;margin:0 .3rem .35rem 0}
-.tags details.more[open] summary{display:block}
-.pgmark{display:inline-block;font-family:var(--sans);font-size:.7rem;color:var(--muted);border:1px solid var(--rule);
-border-radius:.25rem;padding:0 .35rem;margin:0 .2rem;cursor:pointer;vertical-align:.1em}
-.pgmark.on{background:var(--mark);color:var(--ink)}
-.table-note{font-family:var(--sans);font-size:.8rem;color:var(--muted);border-left:3px solid var(--rule);
-padding:.3rem .7rem;margin:0 0 1rem;cursor:pointer}
+.pgmark{display:inline-block;font-size:.7rem;font-weight:700;color:var(--muted);border:2px solid var(--rule);
+border-radius:20px;padding:0 .45rem;margin:0 .2rem;cursor:pointer;vertical-align:.1em}
+.pgmark.on{background:var(--ring);border-color:var(--ring);color:var(--paper)}
+.table-note{font-size:.82rem;color:var(--muted);border-left:5px solid var(--rule);border-radius:3px;padding:.3rem .8rem;margin:0 0 1rem;cursor:pointer}
 .table-note:hover{border-color:var(--accent)}
-.lead{font-variant:small-caps;font-weight:600;letter-spacing:.02em}
-.details{margin:1.6rem 0;padding:1rem 1.1rem;background:#fff9;border:1px solid var(--rule);border-radius:.4rem;
-font-family:var(--sans);font-size:.82rem;line-height:1.5}
-.details dt{color:var(--muted);float:left;width:7.5rem;clear:left}.details dd{margin:0 0 .3rem 7.8rem}
-.cite{font-family:var(--serif);font-size:.9rem;background:var(--paper);border:1px dashed var(--rule);padding:.5rem .7rem;
-margin-top:.4rem;user-select:all}
-.pager{display:flex;justify-content:space-between;gap:1rem;font-family:var(--sans);font-size:.85rem;margin-top:2rem;
-border-top:1px solid var(--rule);padding-top:.8rem}
-.search-box{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
-.search-box input,.search-box select{font:inherit;font-family:var(--sans);font-size:.95rem;padding:.45rem .6rem;
-border:1px solid var(--rule);border-radius:.3rem;background:#fff}
+.lead{font-weight:700;color:var(--title)}
+.details{margin:1.8rem 0;padding:1.1rem 1.3rem;background:var(--raised);border-radius:4px;font-size:.85rem;line-height:1.5}
+.details dt{color:var(--muted);float:left;width:7.5rem;clear:left;font-weight:700;font-size:.72rem;letter-spacing:.1em;
+text-transform:uppercase;padding-top:.15rem}.details dd{margin:0 0 .35rem 7.8rem}
+.cite{font-size:.9rem;background:var(--paper);border:1px dashed var(--rule);padding:.5rem .7rem;margin-top:.4rem;user-select:all}
+.pager{display:flex;justify-content:space-between;gap:1rem;font-size:.88rem;font-weight:700;margin-top:2.2rem;
+border-top:1px solid var(--rule);padding-top:.9rem}
+.search-box{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0}
+.search-box input,.search-box select{font:inherit;font-size:1rem;padding:.5rem .9rem;border:2px solid var(--rule);
+border-radius:22px;background:var(--field);color:var(--title)}
+.search-box input:focus{outline:none;border-color:var(--accent)}
+.search-box button{font:700 .85rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--paper);
+background:var(--accent);border:0;border-radius:22px;padding:.5rem 1.1rem;cursor:pointer}
 .search-box input[type=search]{flex:1;min-width:16rem}
-.result{padding:.55rem 0;border-bottom:1px dotted var(--rule)}.result .small{display:block}
-#search{--pagefind-ui-primary:var(--accent);--pagefind-ui-text:var(--ink);--pagefind-ui-background:#fff;
---pagefind-ui-border:var(--rule);--pagefind-ui-tag:var(--mark);--pagefind-ui-font:var(--sans);margin-top:1rem}
+.result{padding:.55rem 0;border-bottom:1px solid var(--rule)}.result .small{display:block}
+#search{--pagefind-ui-primary:var(--accent);--pagefind-ui-text:var(--ink);--pagefind-ui-background:var(--field);
+--pagefind-ui-border:var(--rule);--pagefind-ui-tag:var(--raised);--pagefind-ui-font:var(--sans);--pagefind-ui-border-radius:22px;margin-top:1rem}
 #search mark{background:var(--mark);color:inherit}
-.warn{font-family:var(--sans);font-size:.82rem;background:var(--mark);padding:.5rem .8rem;border-radius:.3rem}
+.warn{font-size:.85rem;background:var(--raised);border-left:5px solid #C99700;padding:.55rem .9rem;border-radius:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media (max-width:900px){.reader{grid-template-columns:1fr}.reader .scan{position:relative;top:0;height:80vh}
-.reader .text{justify-self:stretch;padding:1.2rem}}
+.reader .text{justify-self:stretch;padding:1.2rem}header.site{position:static}}
 '''
 
 ARTICLE_JS = r'''
@@ -305,14 +332,34 @@ def page(title, body, extra_head='', scripts=''):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · {esc(SITE_TITLE)}</title>
+<link rel="preload" href="{h('assets/fonts/AtkinsonHyperlegibleNext-Regular.woff')}" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="{h('assets/site.css')}">{extra_head}
+<script>{MODE_HEAD_JS}</script>
 </head><body>
-<header class="site"><a class="brand" href="{h()}">{esc(SITE_TITLE)}</a>
-<nav><a href="{h()}">Issues</a><a href="{h('search.html')}">Search</a><a href="{h('commodities.html')}">Commodities</a>
-<a href="{h('places.html')}">Places</a><a href="{h('about.html')}">About</a></nav></header>
+<header class="site"><a class="brand" href="{h()}"><i aria-hidden="true"></i><span>{esc(SITE_TITLE)}
+<small>Global Ghost Acres</small></span></a>
+<nav aria-label="Site"><a href="{h()}">Issues</a><a href="{h('search.html')}">Search</a><a href="{h('commodities.html')}">Commodities</a>
+<a href="{h('places.html')}">Places</a><a href="{h('about.html')}">About</a>
+<button class="mode" id="mode" type="button" aria-pressed="false">Dark mode</button></nav></header>
 {body}
+<script src="{h('assets/mode.js')}"></script>
 {scripts}
 </body></html>
+'''
+
+
+# dark mode: the same stored choice (and "d" key) as jimclifford.ca, which is the same origin
+MODE_HEAD_JS = ("(function(){var s=null;try{s=localStorage.getItem('tube-mode')}catch(e){}"
+                "if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme: dark)').matches))"
+                "document.documentElement.classList.add('dark')})();")
+MODE_JS = r'''
+(function(){
+  const root=document.documentElement, btn=document.getElementById('mode'); if(!btn) return;
+  function sync(){const d=root.classList.contains('dark'); btn.textContent=d?'Light mode':'Dark mode'; btn.setAttribute('aria-pressed',d?'true':'false');}
+  function set(d){root.classList.toggle('dark',d); try{localStorage.setItem('tube-mode',d?'dark':'light')}catch(e){} sync();}
+  sync(); btn.onclick=()=>set(!root.classList.contains('dark'));
+  addEventListener('keydown',e=>{if(e.key==='d'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) set(!root.classList.contains('dark'));});
+})();
 '''
 
 
@@ -445,7 +492,7 @@ def calendar(dates, extras=None):
     """Year / month grid of issue dates, each linking to its issue page in its period site. Weeks missing
     from a run are shown greyed; extras (supplements and half-year indexes in ocr_13 that this edition does
     not read yet) link to their scans."""
-    extras = extras or {'supplement': {}, 'index': {}}
+    extras = extras or {'supplement': {}, 'index': {}, 'other': {}}
     years = collections.OrderedDict()
     for d in sorted(set(dates) | set(missing_weeks(dates))):
         years.setdefault(d[:4], collections.OrderedDict()).setdefault(int(d[5:7]), []).append(d)
@@ -462,8 +509,10 @@ def calendar(dates, extras=None):
 
     def index_links(y):
         xs = extras['index'].get(y, [])
-        return ('<p class="small">Index: ' + ', '.join(
+        out = ('<p class="small">Index: ' + ', '.join(
             f'<a href="https://archive.org/details/{esc(ia)}">{esc(lab)}</a>' for lab, ia in xs) + '</p>') if xs else ''
+        return out + ''.join(f'<p class="small"><a href="https://archive.org/details/{esc(ia)}">{esc(lab)}</a> '
+                             '(scan; not read in this edition yet)</p>' for lab, ia in extras['other'].get(y, []))
     return '<div class="years">' + ''.join(
         f'<div class="year"><h3>{y}</h3>{index_links(y)}' + ''.join(
             f'<div class="mo"><span class="small">{MONTHS[mo - 1][:3]}</span>' + ''.join(day(d) for d in dd)
@@ -484,9 +533,12 @@ def main():
 
     # supplements and half-year indexes: in ocr_13, not read by this edition yet (their tables are for a
     # later pass); the calendar links them to their scans
-    extras = {'supplement': collections.defaultdict(list), 'index': collections.defaultdict(list)}
+    extras = {'supplement': collections.defaultdict(list), 'index': collections.defaultdict(list),
+              'other': collections.defaultdict(list)}
     for v, mrow in manifest.items():
-        if re.search(r'\bSupplement\b', mrow['title']):
+        if v.endswith('_preliminary-number'):
+            extras['other'][mrow['year']].append((f"Preliminary number, {mrow['date']}", mrow['ia_identifier']))
+        elif re.search(r'\bSupplement\b', mrow['title']):
             m_ = re.search(r'(\d{4}-\d{2}-\d{2})', v)
             if m_:
                 extras['supplement'][m_.group(1)].append(mrow['ia_identifier'])
@@ -528,6 +580,10 @@ def main():
     write(os.path.join(hub, 'assets', 'article.js'), ARTICLE_JS)
     write(os.path.join(hub, 'assets', 'search.js'), SEARCH_JS)
     write(os.path.join(hub, 'assets', 'filter.js'), FILTER_JS)
+    write(os.path.join(hub, 'assets', 'mode.js'), MODE_JS)
+    os.makedirs(os.path.join(hub, 'assets', 'fonts'), exist_ok=True)
+    for f in FONT_FILES:                      # Atkinson Hyperlegible Next (SIL OFL 1.1), as on jimclifford.ca
+        shutil.copy(os.path.join(FONT_DIR, f), os.path.join(hub, 'assets', 'fonts', f))
 
     # ids
     by_issue = collections.defaultdict(list)
@@ -824,7 +880,9 @@ them at once.</p>
 <p>Each article has a fixed address and a citation to the printed page. Cite the printed issue and page; the
 address helps others find the text.</p>
 <p class="small">Built {built} from ocr_13 by <code>scripts/build_economist_site.py</code> in the
-<a href="https://github.com/jburnford/spark-drive-archive">Global Ghost Acres</a> repository.</p></main>'''
+<a href="https://github.com/jburnford/spark-drive-archive">Global Ghost Acres</a> repository. Design after
+<a href="https://jimclifford.ca/">jimclifford.ca</a>; set in Atkinson Hyperlegible Next (Braille Institute,
+<a href="{u(HUB, 'assets/fonts/OFL.txt')}">SIL Open Font License</a>). Press <b>d</b> for dark mode.</p></main>'''
     write(os.path.join(hub, 'about.html'), page('About', body))
     write(os.path.join(hub, '.nojekyll'), '')
 

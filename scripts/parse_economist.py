@@ -74,6 +74,8 @@ def load_leads(path):
 def issue_kind(volume_id, first_text):
     if volume_id.endswith('_index'):
         return 'volume_index'
+    if volume_id.endswith('_preliminary-number'):   # August 1843 prospectus number: no day, not a weekly issue
+        return 'preliminary_number'
     if volume_id.endswith('_supplement'):
         if re.search(r'MONTHLY TRADE SUPPLEMENT', first_text, re.I):
             return 'monthly_trade_supplement'

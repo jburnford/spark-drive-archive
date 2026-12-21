@@ -194,6 +194,13 @@ American, Cape Breton, Straits of Magellan, Baltic Exchange), joined by a hyphen
 halved the Wales and Para tags and cut Gulf of Corinth from 401 mentions to 69. Checked 2026-12-20 against an
 outside review of the site.
 
+**1843 onwards (added 2026-12-21).** The first issues (September 1843 on, read in a Colab Chandra run and added
+to ocr_13's `main` branch before its next release) print their contents with each leader dash in its own cell
+("Spain | - | - | - | - | 196") or before the page ("- 281"), and a lone "-" for "same page as above": the parser
+drops leader cells and keeps the page number (`leader_cells`). 11 November 1843 stays partly split: its contents
+table lost the left column's page numbers in the OCR. The August 1843 *Preliminary Number* (a prospectus, printed
+"AUGUST, 1843", no day) is not a weekly issue (`issue_kind` → `preliminary_number`): the calendar links its scan.
+
 ## Reading site
 
 `scripts/build_economist_site.py --ocr-root <ocr_13> --pagefind` writes `build/economist_sites/`: each article's
@@ -233,3 +240,10 @@ pages come to 236 MB (about 50,400 files) and the index to 115 MB, about 0.6 and
 1908–1925 period (about 936 issues) would be about 580 MB of pages and 280 MB of index; 1843–1869 (about 1,400
 issues), the largest, about 870 MB of pages. Should a period's pages still outgrow 1 GB, store each issue's article
 text compressed and unpack it in the browser (about 4 to 1), keeping one small page per article address.
+
+**Design (2026-12-21).** The site follows the design language of [jimclifford.ca](https://jimclifford.ca/): its
+palette, Atkinson Hyperlegible Next (Braille Institute, SIL OFL 1.1; the font files and licence are in
+`scripts/economist_site_fonts/` and copied into the hub's `assets/fonts/`), small uppercase labels, the
+line-and-station motif (the header rule and each calendar year as a line, in the Ghost Acres green) and its dark
+mode, which shares jimclifford.ca's stored choice (`tube-mode`) and **d** key, since both are on one origin. All of
+it is in the one stylesheet (`CSS`) and `MODE_JS`, so a shared design for the user's sites can replace it.

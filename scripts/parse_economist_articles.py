@@ -129,13 +129,41 @@ def toc_cell(c):
     return text, '', bold, bool(re.search(r'\.{3,}\s*$', text))
 
 
+LEADER = re.compile(r'[-–—.·\s]+')
+
+
+def leader_cells(row):
+    """Cells that hold only leader dashes (1843: "Spain | - | - | - | - | 196"), or leader and page ("- 281"):
+    the page keeps only its number; a run of leader cells before a page number is dropped; a run before anything else stands for the page ("-", same page as above) and becomes
+    one empty page cell, so title/page pairs keep their places."""
+    out, k = [], 0
+    plain = [re.sub(r'<[^>]+>', '', c).strip() for c in row]
+    for i, c in enumerate(plain):
+        m = re.fullmatch(r'[-–—.·\s]+(\d{1,4})', c)      # "- 281": leader and page in one cell
+        if m:
+            row = row[:i] + [m.group(1)] + row[i + 1:]
+            plain[i] = m.group(1)
+    while k < len(row):
+        if plain[k] and LEADER.fullmatch(plain[k]):
+            j = k
+            while j < len(row) and plain[j] and LEADER.fullmatch(plain[j]):
+                j += 1
+            if not (j < len(row) and re.fullmatch(r'\d{1,4}', plain[j])):
+                out.append('')
+            k = j
+            continue
+        out.append(row[k])
+        k += 1
+    return out
+
+
 def toc_slots(row):
     """The (title, page) entries of one contents row, by column slot.
 
     Rows come as title/page pairs ("The Port of London ....." | "1220"), as one cell holding both
     ("Tariff Reform..... 1207"), or as one cell holding a whole list split by <br/>.
     """
-    slots, k, cells = [], 0, row
+    slots, k, cells = [], 0, leader_cells(row)
     while k < len(cells):
         c = cells[k]
         segs = [s for s in CELL_BREAK.split(c) if re.sub(r'<[^>]+>', '', s).strip()]
