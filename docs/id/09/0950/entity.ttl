@@ -18,6 +18,7 @@
     <ontology/ghostAcresDomain/#resource> "timber_forestry" ;
     <ontology/groundingStatus/#resource> "grounded_wikidata_v4" ;
     <ontology/harvestMode/#resource> "forest_harvest" ;
+    <ontology/hasNarrowerKind/#resource> <id/00/0029/#concept>, <id/01/0176/#concept>, <id/02/0216/#concept>, <id/03/0396/#concept>, <id/04/0417/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1870"^^<http://www.w3.org/2001/XMLSchema#integer> ;
