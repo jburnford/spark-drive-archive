@@ -21,6 +21,7 @@ Hub (the_economist/):
 Period site (the_economist_<start>_<end>/):
   index.html                     the period's issues
   issues/<date>.html             one issue's contents, by section
+  404.html                       sends an article address a later parse no longer makes to its issue
   a/<date>/<slug>.html           one article: text, details, tags, citation; scan on the right
   pagefind/                      the period's search index (with --pagefind)
 
@@ -605,6 +606,13 @@ Global Ghost Acres project. Not affiliated with The Economist Group. <a href="{u
 {calendar(pd)}</main>'''
         write(os.path.join(a.out, P, 'index.html'), page(f'{s}–{e}', body))
         write(os.path.join(a.out, P, '.nojekyll'), '')
+        # an article address that a later parse no longer makes: send the reader to its issue's contents
+        body = f'''<main class="page"><h1>Page not found</h1>
+<p>This article may have been re-split since the address was made. Try the <a href="{u(P)}">issues of {s}–{e}</a>
+or <a href="{u(HUB, 'search.html')}">search</a>.</p></main>
+<script>(function(){{const m=location.pathname.match(/^\\/{P}\\/a\\/(\\d{{4}}-\\d{{2}}-\\d{{2}})\\//);
+if(m) location.replace('/{P}/issues/'+m[1]+'.html');}})();</script>'''
+        write(os.path.join(a.out, P, '404.html'), page('Page not found', body))
 
     # tag pages
     def tag_pages(idx, kind, folder, index_name, heading):
