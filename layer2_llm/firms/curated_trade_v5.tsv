@@ -1,0 +1,1001 @@
+heading	activity	process_id	trade_id	material_id	match	commodity_id	note	basis	checked_on
+merchant	unclear							reader (Sonnet), checked by Claude	2026-12-21
+grocer	retail							reader (Sonnet), checked by Claude	2026-12-21
+draper	retail							reader (Sonnet), checked by Claude	2026-12-21
+builder	make	proc:building_construction			same			reader (Sonnet), checked by Claude	2026-12-21
+solicitor	service							reader (Sonnet), checked by Claude	2026-12-21
+wine merchant	deal							reader (Sonnet), checked by Claude	2026-12-21
+manufacturer	unclear						West Riding sense clothier possible	reader (Sonnet), checked by Claude	2026-12-21
+commission agent	service							reader (Sonnet), checked by Claude	2026-12-21
+coal merchant	deal			mat:coal				reader (Sonnet), checked by Claude	2026-12-21
+tailor	make	proc:tailoring			same			reader (Sonnet), checked by Claude	2026-12-21
+spirit merchant	deal			mat:spirits				reader (Sonnet), checked by Claude	2026-12-21
+auctioneer	service							reader (Sonnet), checked by Claude	2026-12-21
+engineer	make		trade:engineering					reader (Sonnet), checked by Claude	2026-12-21
+printer	make	proc:letterpress_printing			part		could be calico or lithographic printer	reader (Sonnet), checked by Claude	2026-12-21
+cotton spinner	make	proc:cotton_spinning		mat:cotton_raw	same			reader (Sonnet), checked by Claude	2026-12-21
+dealer	unclear							reader (Sonnet), checked by Claude	2026-12-21
+tea dealer	deal							reader (Sonnet), checked by Claude	2026-12-21
+contractor	make		trade:building_and_contracting				general contractor	reader (Sonnet), checked by Claude	2026-12-21
+stationer	retail							reader (Sonnet), checked by Claude	2026-12-21
+surgeon	service							reader (Sonnet), checked by Claude	2026-12-21
+farmer	make						no agriculture process	reader (Sonnet), checked by Claude	2026-12-21
+ironmonger	retail							reader (Sonnet), checked by Claude	2026-12-21
+attorney	service							reader (Sonnet), checked by Claude	2026-12-21
+joiner	make	proc:joinery			same			reader (Sonnet), checked by Claude	2026-12-21
+estate agent	service							reader (Sonnet), checked by Claude	2026-12-21
+cotton manufacturer	make	proc:cotton_weaving		mat:cotton_raw	part		may include spinning	reader (Sonnet), checked by Claude	2026-12-21
+timber merchant	deal			mat:timber_hewn; mat:timber_sawn				reader (Sonnet), checked by Claude	2026-12-21
+surveyor	service							reader (Sonnet), checked by Claude	2026-12-21
+painter	make	proc:building_construction			part		house painter	reader (Sonnet), checked by Claude	2026-12-21
+linen draper	retail			mat:linen_piece_goods				reader (Sonnet), checked by Claude	2026-12-21
+brewer	make	proc:brewing		mat:beer	same			reader (Sonnet), checked by Claude	2026-12-21
+plumber	make	proc:building_construction			part		plumbing work in building; not the making of sanitary appliances	Claude fix	2026-12-21
+druggist	retail							reader (Sonnet), checked by Claude	2026-12-21
+milliner	make	proc:millinery			same		also retail	reader (Sonnet), checked by Claude	2026-12-21
+provision merchant	deal						may be retail	reader (Sonnet), checked by Claude	2026-12-21
+hosier	retail							reader (Sonnet), checked by Claude	2026-12-21
+cabinet maker	make	proc:cabinet_making			same			reader (Sonnet), checked by Claude	2026-12-21
+jeweller	retail	proc:jewellery_making			part		sells and makes	reader (Sonnet), checked by Claude	2026-12-21
+commission merchant	deal							reader (Sonnet), checked by Claude	2026-12-21
+valuer	service							reader (Sonnet), checked by Claude	2026-12-21
+corn merchant	deal					htc:sub_cereals_gr_wd_q12117	corn = grain kind unstated	Claude: corn in British usage is grain in general	2026-12-21
+ship broker	service							reader (Sonnet), checked by Claude	2026-12-21
+woollen draper	retail			mat:woollen_cloth				reader (Sonnet), checked by Claude	2026-12-21
+maltster	make	proc:malting		mat:malt	same			reader (Sonnet), checked by Claude	2026-12-21
+miller	make	proc:grain_milling		mat:flour	same		flour miller assumed	reader (Sonnet), checked by Claude	2026-12-21
+apothecary	service						medical practitioner and dispenser	reader (Sonnet), checked by Claude	2026-12-21
+iron founder	make	proc:iron_founding			same			reader (Sonnet), checked by Claude	2026-12-21
+glazier	make	proc:building_construction			part			reader (Sonnet), checked by Claude	2026-12-21
+upholsterer	make	proc:upholstery			same			reader (Sonnet), checked by Claude	2026-12-21
+chemist	retail						chemist and druggist	reader (Sonnet), checked by Claude	2026-12-21
+clothier	unclear						West Riding cloth maker or a seller of ready-made clothes: decide by the notice	Claude fix	2026-12-21
+warehouseman	deal						London textile wholesaler	reader (Sonnet), checked by Claude	2026-12-21
+outfitter	retail							reader (Sonnet), checked by Claude	2026-12-21
+insurance broker	service							reader (Sonnet), checked by Claude	2026-12-21
+provision dealer	deal						may be retail	reader (Sonnet), checked by Claude	2026-12-21
+butcher	retail	proc:slaughtering			part			reader (Sonnet), checked by Claude	2026-12-21
+bookseller	retail							reader (Sonnet), checked by Claude	2026-12-21
+agent	unclear							reader (Sonnet), checked by Claude	2026-12-21
+shoe manufacturer	make	proc:boot_shoe		mat:boots_shoes	same			reader (Sonnet), checked by Claude	2026-12-21
+ironfounder	make	proc:iron_founding			same			reader (Sonnet), checked by Claude	2026-12-21
+mercer	retail							reader (Sonnet), checked by Claude	2026-12-21
+haberdasher	retail							reader (Sonnet), checked by Claude	2026-12-21
+brass founder	make	proc:brassware_making		mat:brass	same			reader (Sonnet), checked by Claude	2026-12-21
+stock broker	service							reader (Sonnet), checked by Claude	2026-12-21
+boot manufacturer	make	proc:boot_shoe		mat:boots_shoes	same			reader (Sonnet), checked by Claude	2026-12-21
+dyer	make	proc:dyeing			same			reader (Sonnet), checked by Claude	2026-12-21
+share broker	service							reader (Sonnet), checked by Claude	2026-12-21
+baker	make	proc:bread_baking			same			Claude fix	2026-12-21
+accountant	service							reader (Sonnet), checked by Claude	2026-12-21
+carpenter	make	proc:building_construction; proc:joinery			part			reader (Sonnet), checked by Claude	2026-12-21
+decorator	make	proc:building_construction			part		house decorator	reader (Sonnet), checked by Claude	2026-12-21
+confectioner	retail	proc:sugar_confectionery_making			part		also pastry	reader (Sonnet), checked by Claude	2026-12-21
+banker	service							reader (Sonnet), checked by Claude	2026-12-21
+publisher	service							reader (Sonnet), checked by Claude	2026-12-21
+woollen manufacturer	make	proc:woollen_weaving_milling; proc:woollen_carding_spinning		mat:woollen_cloth	part			reader (Sonnet), checked by Claude	2026-12-21
+common brewer	make	proc:brewing		mat:beer	same		brews for sale	reader (Sonnet), checked by Claude	2026-12-21
+architect	service							reader (Sonnet), checked by Claude	2026-12-21
+lace manufacturer	make	proc:lace_net_making			same			reader (Sonnet), checked by Claude	2026-12-21
+pawnbroker	service							reader (Sonnet), checked by Claude	2026-12-21
+corn dealer	deal					htc:sub_cereals_gr_wd_q12117		Claude: corn in British usage is grain in general	2026-12-21
+silk mercer	retail							reader (Sonnet), checked by Claude	2026-12-21
+carrier	service							reader (Sonnet), checked by Claude	2026-12-21
+iron merchant	deal							reader (Sonnet), checked by Claude	2026-12-21
+worsted spinner	make	proc:worsted_alpaca_mohair_spinning			same			reader (Sonnet), checked by Claude	2026-12-21
+house agent	service							reader (Sonnet), checked by Claude	2026-12-21
+machine maker	make	proc:machinery_making			same			reader (Sonnet), checked by Claude	2026-12-21
+linen	unclear						fragment	reader (Sonnet), checked by Claude	2026-12-21
+broker	unclear							reader (Sonnet), checked by Claude	2026-12-21
+hatter	retail	proc:felt_hat_making; proc:silk_hat_making		mat:hats	part		makes and sells	reader (Sonnet), checked by Claude	2026-12-21
+dress maker	make	proc:dressmaking			same			reader (Sonnet), checked by Claude	2026-12-21
+factor	unclear							reader (Sonnet), checked by Claude	2026-12-21
+machinist	make		trade:engineering				ambiguous: also sewing machinist	reader (Sonnet), checked by Claude	2026-12-21
+hat manufacturer	make	proc:felt_hat_making; proc:silk_hat_making		mat:hats	part			reader (Sonnet), checked by Claude	2026-12-21
+corn factor	deal					htc:sub_cereals_gr_wd_q12117		Claude: corn in British usage is grain in general	2026-12-21
+woolstapler	deal			mat:wool				reader (Sonnet), checked by Claude	2026-12-21
+engraver	make	proc:plate_block_engraving			part		also die-sinking, roller engraving	reader (Sonnet), checked by Claude	2026-12-21
+tanner	make	proc:tanning		mat:hides	same			reader (Sonnet), checked by Claude	2026-12-21
+medical practitioner	service							reader (Sonnet), checked by Claude	2026-12-21
+stone merchant	deal							reader (Sonnet), checked by Claude	2026-12-21
+oil merchant	deal			mat:oil_kind_not_stated				reader (Sonnet), checked by Claude	2026-12-21
+land agent	service							reader (Sonnet), checked by Claude	2026-12-21
+licensed victualler	service							reader (Sonnet), checked by Claude	2026-12-21
+calico printer	make	proc:calico_textile_printing			same			reader (Sonnet), checked by Claude	2026-12-21
+undertaker	service							reader (Sonnet), checked by Claude	2026-12-21
+drysalter	deal							reader (Sonnet), checked by Claude	2026-12-21
+bookbinder	make	proc:bookbinding			same			reader (Sonnet), checked by Claude	2026-12-21
+silk manufacturer	make	proc:silk_weaving			part		also throwing	reader (Sonnet), checked by Claude	2026-12-21
+silversmith	make	proc:silversmithing			same			reader (Sonnet), checked by Claude	2026-12-21
+physician	service							reader (Sonnet), checked by Claude	2026-12-21
+millwright	make		trade:engineering					reader (Sonnet), checked by Claude	2026-12-21
+earthenware manufacturer	make	proc:earthenware_tile_making		mat:china_earthenware	part			reader (Sonnet), checked by Claude	2026-12-21
+appraiser	service							reader (Sonnet), checked by Claude	2026-12-21
+cotton broker	deal			mat:cotton_raw				reader (Sonnet), checked by Claude	2026-12-21
+currier	make	proc:currying			same			reader (Sonnet), checked by Claude	2026-12-21
+importer	unclear							reader (Sonnet), checked by Claude	2026-12-21
+brick manufacturer	make	proc:brick_making		mat:clay	same			reader (Sonnet), checked by Claude	2026-12-21
+seedsman	retail							reader (Sonnet), checked by Claude	2026-12-21
+tallow chandler	make	proc:candle_making; proc:tallow_melting		mat:tallow; mat:candles	part			reader (Sonnet), checked by Claude	2026-12-21
+insurance agent	service							reader (Sonnet), checked by Claude	2026-12-21
+brick maker	make	proc:brick_making		mat:clay	same			reader (Sonnet), checked by Claude	2026-12-21
+nurseryman	make						horticulture, no process	reader (Sonnet), checked by Claude	2026-12-21
+cheesemonger	retail							reader (Sonnet), checked by Claude	2026-12-21
+porter merchant	deal			mat:beer				reader (Sonnet), checked by Claude	2026-12-21
+wheelwright	make	proc:carriage_building			part			reader (Sonnet), checked by Claude	2026-12-21
+coal master	make	proc:coal_mining		mat:coal	same			reader (Sonnet), checked by Claude	2026-12-21
+worsted manufacturer	make	proc:worsted_weaving; proc:worsted_alpaca_mohair_spinning			part			reader (Sonnet), checked by Claude	2026-12-21
+manufacturing chemist	make		trade:chemicals_coal_tar_products_drugs_and_perfumery					reader (Sonnet), checked by Claude	2026-12-21
+tobacconist	retail							reader (Sonnet), checked by Claude	2026-12-21
+boot maker	make	proc:boot_shoe		mat:boots_shoes	same			reader (Sonnet), checked by Claude	2026-12-21
+shoe maker	make	proc:boot_shoe		mat:boots_shoes	same			reader (Sonnet), checked by Claude	2026-12-21
+wharfinger	service							reader (Sonnet) 2026-12-21	2026-12-21
+coach builder	make	proc:carriage_building			same			reader (Sonnet) 2026-12-21	2026-12-21
+woollen merchant	deal			mat:woollen_cloth				reader (Sonnet) 2026-12-21	2026-12-21
+corn miller	make	proc:grain_milling		mat:flour	same			reader (Sonnet) 2026-12-21	2026-12-21
+coal dealer	deal			mat:coal				reader (Sonnet) 2026-12-21	2026-12-21
+bleacher	make	proc:bleaching			same			reader (Sonnet) 2026-12-21	2026-12-21
+wholesale	unclear						fragment	reader (Sonnet) 2026-12-21	2026-12-21
+mineral water manufacturer	make	proc:aerated_water_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+colliery proprietor	make	proc:coal_mining		mat:coal	same			reader (Sonnet) 2026-12-21	2026-12-21
+chartered accountant	service							reader (Sonnet) 2026-12-21	2026-12-21
+seed merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+flour dealer	deal			mat:flour				reader (Sonnet) 2026-12-21	2026-12-21
+plasterer	make	proc:building_construction			part			reader (Sonnet) 2026-12-21	2026-12-21
+leather merchant	deal			mat:leather				reader (Sonnet), checked by Fable	2026-12-21
+accoucheur	service							reader (Sonnet) 2026-12-21	2026-12-21
+florist	retail							reader (Sonnet) 2026-12-21	2026-12-21
+lithographer	make	proc:lithographic_printing			same			reader (Sonnet) 2026-12-21	2026-12-21
+hop merchant	deal			mat:hops				reader (Sonnet) 2026-12-21	2026-12-21
+photographer	make	proc:photographic_work			part			reader (Sonnet) 2026-12-21	2026-12-21
+smith	make	proc:blacksmithing			same			reader (Sonnet) 2026-12-21	2026-12-21
+ale merchant	deal			mat:beer				reader (Sonnet) 2026-12-21	2026-12-21
+furniture dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+tea merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+gilder	make		trade:ivory_bone_horn_picture_frame_and_fancy_articles				also building gilding	reader (Sonnet) 2026-12-21	2026-12-21
+slate merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+saddler	make	proc:saddlery_harness			same		also retail	reader (Sonnet) 2026-12-21	2026-12-21
+proprietor	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+harness maker	make	proc:saddlery_harness			same			reader (Sonnet) 2026-12-21	2026-12-21
+brickmaker	make	proc:brick_making		mat:clay	same			reader (Sonnet) 2026-12-21	2026-12-21
+bricklayer	make	proc:building_construction			part			reader (Sonnet) 2026-12-21	2026-12-21
+conveyancer	service							reader (Sonnet) 2026-12-21	2026-12-21
+dressmaker	make	proc:dressmaking			same			reader (Sonnet) 2026-12-21	2026-12-21
+stuff merchant	deal						worsted stuffs	reader (Sonnet) 2026-12-21	2026-12-21
+blacksmith	make	proc:blacksmithing			same			reader (Sonnet) 2026-12-21	2026-12-21
+tile manufacturer	make	proc:brick_making; proc:earthenware_tile_making			part		roofing or floor tile	reader (Sonnet), checked by Fable	2026-12-21
+coke merchant	deal			mat:coke				reader (Sonnet) 2026-12-21	2026-12-21
+chymist	retail						chemist and druggist	reader (Sonnet) 2026-12-21	2026-12-21
+salesman	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+watch maker	make	proc:watch_making; proc:watch_clock_repairing			part			reader (Sonnet) 2026-12-21	2026-12-21
+paper hanger	make	proc:building_construction			part			reader (Sonnet) 2026-12-21	2026-12-21
+tobacco manufacturer	make	proc:tobacco_cutting_snuff; proc:cigar_making; proc:cigarette_making		mat:tobacco_manufactured	part			reader (Sonnet) 2026-12-21	2026-12-21
+cooper	make	proc:cooperage		mat:casks	same			reader (Sonnet) 2026-12-21	2026-12-21
+woollen cloth manufacturer	make	proc:woollen_weaving_milling		mat:woollen_cloth	part			reader (Sonnet) 2026-12-21	2026-12-21
+ship builder	make	proc:wooden_shipbuilding; proc:iron_steel_shipbuilding		mat:ships	part			reader (Sonnet) 2026-12-21	2026-12-21
+electrical engineer	make	proc:electrical_machinery_instrument_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+cloth manufacturer	make	proc:woollen_weaving_milling		mat:woollen_cloth	part		cloth assumed woollen	reader (Sonnet) 2026-12-21	2026-12-21
+livery stable keeper	service							reader (Sonnet), checked by Fable	2026-12-21
+tin plate worker	make	proc:soldering_tinware		mat:tinplate	same			reader (Sonnet) 2026-12-21	2026-12-21
+shipbroker	service							reader (Sonnet) 2026-12-21	2026-12-21
+finisher	unclear						probably cloth finisher, fibre unstated	reader (Sonnet) 2026-12-21	2026-12-21
+shipping agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+rag merchant	deal			mat:rags				reader (Sonnet) 2026-12-21	2026-12-21
+wool merchant	deal			mat:wool				reader (Sonnet) 2026-12-21	2026-12-21
+watchmaker	make	proc:watch_making; proc:watch_clock_repairing			part			reader (Sonnet), checked by Fable	2026-12-21
+glover	make	proc:leather_glove_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+coach maker	make	proc:carriage_building			same			reader (Sonnet) 2026-12-21	2026-12-21
+copartner	unclear						fragment	reader (Sonnet) 2026-12-21	2026-12-21
+soap manufacturer	make	proc:soap_making; proc:soft_soap_boiling		mat:soap	part			reader (Sonnet), checked by Fable	2026-12-21
+cloth merchant	deal						cloth kind unstated	reader (Sonnet) 2026-12-21	2026-12-21
+lime merchant	deal			mat:lime				reader (Sonnet) 2026-12-21	2026-12-21
+brazier	make	proc:coppersmithing			same			reader (Sonnet), checked by Fable	2026-12-21
+paper manufacturer	make	proc:paper_making		mat:paper	same			reader (Sonnet), checked by Fable	2026-12-21
+iron master	make	proc:iron_smelting; proc:iron_puddling		mat:pig_iron	part			reader (Sonnet) 2026-12-21	2026-12-21
+perfumer	make	proc:perfumery			same			reader (Sonnet), checked by Fable	2026-12-21
+schoolmaster	service							reader (Sonnet) 2026-12-21	2026-12-21
+fruit merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+brush manufacturer	make	proc:brush_making		mat:brushes	same			reader (Sonnet) 2026-12-21	2026-12-21
+brassfounder	make	proc:brassware_making		mat:brass	same			reader (Sonnet) 2026-12-21	2026-12-21
+boiler maker	make	proc:boiler_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+cotton merchant	deal			mat:cotton_raw				reader (Sonnet) 2026-12-21	2026-12-21
+grazier	make						stock farmer	reader (Sonnet) 2026-12-21	2026-12-21
+cutler	make	proc:cutlery_making			same		also retail	reader (Sonnet) 2026-12-21	2026-12-21
+shopkeeper	retail							reader (Sonnet) 2026-12-21	2026-12-21
+fishmonger	retail							reader (Sonnet) 2026-12-21	2026-12-21
+sail maker	make		trade:canvas_goods_and_sack					reader (Sonnet) 2026-12-21	2026-12-21
+glass merchant	deal			mat:glass				reader (Sonnet) 2026-12-21	2026-12-21
+iron manufacturer	make	proc:iron_puddling; proc:iron_smelting			part			reader (Sonnet) 2026-12-21	2026-12-21
+newspaper proprietor	service		trade:printing_and_publishing_of_newspapers_and_other					reader (Sonnet) 2026-12-21	2026-12-21
+boat builder	make	proc:wooden_shipbuilding; proc:iron_steel_shipbuilding		mat:ships	part			reader (Sonnet) 2026-12-21	2026-12-21
+chemical manufacturer	make		trade:chemicals_coal_tar_products_drugs_and_perfumery					reader (Sonnet) 2026-12-21	2026-12-21
+waste dealer	deal						waste kind unstated	reader (Sonnet) 2026-12-21	2026-12-21
+manufacturers' agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+colonial broker	deal							reader (Sonnet) 2026-12-21	2026-12-21
+furrier	make	proc:fur_making_up; proc:fur_dressing_dyeing			part			reader (Sonnet) 2026-12-21	2026-12-21
+brandy merchant	deal			mat:spirits				reader (Sonnet) 2026-12-21	2026-12-21
+shoe dealer	retail			mat:boots_shoes				reader (Sonnet) 2026-12-21	2026-12-21
+stuff manufacturer	make	proc:worsted_weaving			part		worsted stuffs	reader (Sonnet) 2026-12-21	2026-12-21
+coffee dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+ship agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+sugar refiner	make	proc:sugar_refining		mat:refined_sugar	same			reader (Sonnet) 2026-12-21	2026-12-21
+meat salesman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+rope maker	make	proc:rope_twine		mat:cordage	same			reader (Sonnet) 2026-12-21	2026-12-21
+goldsmith	make	proc:silversmithing; proc:jewellery_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+leather seller	deal			mat:leather				reader (Sonnet) 2026-12-21	2026-12-21
+cotton waste dealer	deal			mat:cotton_waste				reader (Sonnet), checked by Fable	2026-12-21
+hotel keeper	service							reader (Sonnet) 2026-12-21	2026-12-21
+stone mason	make	proc:stone_dressing			same			reader (Sonnet) 2026-12-21	2026-12-21
+cigar merchant	deal			mat:tobacco_manufactured				reader (Sonnet), checked by Fable	2026-12-21
+yarn agent	service							reader (Sonnet), checked by Fable	2026-12-21
+colour manufacturer	make	proc:dry_colour_making; proc:paint_colour		mat:paints_colours	part			reader (Sonnet) 2026-12-21	2026-12-21
+house decorator	make	proc:building_construction			part			reader (Sonnet) 2026-12-21	2026-12-21
+manchester warehouseman	deal			mat:cotton_piece_goods				reader (Sonnet) 2026-12-21	2026-12-21
+forwarding agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+oil	unclear						fragment	reader (Sonnet) 2026-12-21	2026-12-21
+fustian manufacturer	make	proc:cotton_weaving; proc:velvet_fustian_cutting			part			reader (Sonnet) 2026-12-21	2026-12-21
+ship chandler	retail							reader (Sonnet) 2026-12-21	2026-12-21
+lighterman	service							reader (Sonnet) 2026-12-21	2026-12-21
+house furnisher	retail							reader (Sonnet) 2026-12-21	2026-12-21
+slater	make	proc:building_construction			part			reader (Sonnet), checked by Fable	2026-12-21
+carver	make	proc:wood_turning			part			reader (Sonnet) 2026-12-21	2026-12-21
+shipowner	service							reader (Sonnet), checked by Fable	2026-12-21
+linen manufacturer	make	proc:linen_weaving; proc:flax_spinning		mat:linen_piece_goods	part			reader (Sonnet) 2026-12-21	2026-12-21
+glass manufacturer	make	proc:flint_glass_making; proc:sheet_plate_glass_making; proc:glass_bottle_making		mat:glass	part			reader (Sonnet) 2026-12-21	2026-12-21
+gas fitter	make		trade:heating_lighting_ventilating_and_sanitary_engine					reader (Sonnet) 2026-12-21	2026-12-21
+metal merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+spirit dealer	deal			mat:spirits				reader (Sonnet) 2026-12-21	2026-12-21
+beer merchant	deal			mat:beer				reader (Sonnet) 2026-12-21	2026-12-21
+rope manufacturer	make	proc:rope_twine		mat:cordage	same			reader (Sonnet) 2026-12-21	2026-12-21
+repairer	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+manufacturing jeweller	make	proc:jewellery_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+produce broker	deal							reader (Sonnet) 2026-12-21	2026-12-21
+market gardener	make						horticulture, no process	reader (Sonnet) 2026-12-21	2026-12-21
+common carrier	service							reader (Sonnet) 2026-12-21	2026-12-21
+coal proprietor	make	proc:coal_mining		mat:coal	part		owner; may be coal merchant	reader (Sonnet) 2026-12-21	2026-12-21
+china manufacturer	make	proc:china_making; proc:earthenware_tile_making		mat:china_earthenware	part			reader (Sonnet) 2026-12-21	2026-12-21
+cotton dealer	deal			mat:cotton_raw				reader (Sonnet), checked by Fable	2026-12-21
+hosiery manufacturer	make	proc:hosiery_knitting			same			reader (Sonnet) 2026-12-21	2026-12-21
+stockbroker	service							reader (Sonnet), checked by Fable	2026-12-21
+cigar manufacturer	make	proc:cigar_making		mat:tobacco_manufactured	same			reader (Sonnet) 2026-12-21	2026-12-21
+clock maker	make	proc:clock_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+fellmonger	make	proc:fellmongery		mat:sheepskins; mat:pulled_wool	same			reader (Sonnet) 2026-12-21	2026-12-21
+optician	retail	proc:optical_instrument_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+lime burner	make	proc:lime_burning		mat:lime	same			reader (Sonnet) 2026-12-21	2026-12-21
+innkeeper	service							reader (Sonnet) 2026-12-21	2026-12-21
+dairyman	retail			mat:fresh_milk				reader (Sonnet), checked by Fable	2026-12-21
+cheese factor	deal							reader (Sonnet) 2026-12-21	2026-12-21
+whitesmith	make		trade:blacksmithing				tinsmith or finishing smith	reader (Sonnet) 2026-12-21	2026-12-21
+music seller	retail							reader (Sonnet) 2026-12-21	2026-12-21
+malster	make	proc:malting		mat:malt	same			reader (Sonnet) 2026-12-21	2026-12-21
+attorneys at law	service							reader (Sonnet) 2026-12-21	2026-12-21
+carpet manufacturer	make	proc:carpet_rug_weaving			same			reader (Sonnet), checked by Fable	2026-12-21
+cycle manufacturer	make	proc:cycle_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+steel manufacturer	make	proc:steel_making; proc:steel_rolling_forging; proc:crucible_steel_making		mat:steel_ingots_bars	part			reader (Sonnet) 2026-12-21	2026-12-21
+schoolmistress	service							reader (Sonnet) 2026-12-21	2026-12-21
+tile maker	make	proc:brick_making; proc:earthenware_tile_making			part		roofing or floor tile	reader (Sonnet) 2026-12-21	2026-12-21
+cotton doubler	make	proc:cotton_spinning		mat:cotton_yarn	same			reader (Sonnet) 2026-12-21	2026-12-21
+vendor	unclear							reader (Sonnet), checked by Fable	2026-12-21
+carman	service							reader (Sonnet), checked by Fable	2026-12-21
+paper maker	make	proc:paper_making		mat:paper	same			reader (Sonnet) 2026-12-21	2026-12-21
+boot dealer	retail			mat:boots_shoes				reader (Sonnet) 2026-12-21	2026-12-21
+glass dealer	deal			mat:glass				reader (Sonnet) 2026-12-21	2026-12-21
+cab proprietor	service							reader (Sonnet) 2026-12-21	2026-12-21
+watch manufacturer	make	proc:watch_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+quarryman	make	proc:stone_quarrying; proc:slate_quarrying; proc:limestone_quarrying			part			reader (Sonnet), checked by Fable	2026-12-21
+varnish manufacturer	make	proc:varnish_making		mat:varnish	same			reader (Sonnet) 2026-12-21	2026-12-21
+packer	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+porter dealer	deal			mat:beer				reader (Sonnet) 2026-12-21	2026-12-21
+file manufacturer	make	proc:edge_tool_file_saw_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+spinner	make						fibre unstated	reader (Sonnet) 2026-12-21	2026-12-21
+steel merchant	deal			mat:steel_ingots_bars				reader (Sonnet) 2026-12-21	2026-12-21
+ironmaster	make	proc:iron_smelting; proc:iron_puddling		mat:pig_iron	part			reader (Sonnet) 2026-12-21	2026-12-21
+paperhanger	make	proc:building_construction			part			reader (Sonnet) 2026-12-21	2026-12-21
+potter	make	proc:earthenware_tile_making		mat:china_earthenware	part			reader (Sonnet) 2026-12-21	2026-12-21
+civil engineer	service							reader (Sonnet) 2026-12-21	2026-12-21
+advertising agent	service							reader (Sonnet), checked by Fable	2026-12-21
+auditor	service							reader (Sonnet) 2026-12-21	2026-12-21
+shipwright	make	proc:wooden_shipbuilding; proc:ship_repairing		mat:ships	part			reader (Sonnet) 2026-12-21	2026-12-21
+distiller	make	proc:pot_still_distilling; proc:patent_still_distilling		mat:spirits	part			reader (Sonnet) 2026-12-21	2026-12-21
+coach proprietor	service							reader (Sonnet), checked by Fable	2026-12-21
+tool maker	make		trade:tool_and_implement					reader (Sonnet) 2026-12-21	2026-12-21
+fruiter	retail							reader (Sonnet) 2026-12-21	2026-12-21
+leather cutter	deal			mat:leather			cuts leather for shoemakers	reader (Sonnet) 2026-12-21	2026-12-21
+flax spinner	make	proc:flax_spinning		mat:flax	same			reader (Sonnet) 2026-12-21	2026-12-21
+silk merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+twine manufacturer	make	proc:rope_twine		mat:cordage	same			reader (Sonnet) 2026-12-21	2026-12-21
+victualler	service							reader (Sonnet) 2026-12-21	2026-12-21
+china dealer	retail			mat:china_earthenware				reader (Sonnet) 2026-12-21	2026-12-21
+flour factor	deal			mat:flour				reader (Sonnet) 2026-12-21	2026-12-21
+colourman	retail			mat:paints_colours				reader (Sonnet) 2026-12-21	2026-12-21
+mantle manufacturer	make	proc:dressmaking			same			reader (Sonnet) 2026-12-21	2026-12-21
+colour merchant	deal			mat:paints_colours				reader (Sonnet) 2026-12-21	2026-12-21
+potato merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+letter press printer	make	proc:letterpress_printing			same			reader (Sonnet) 2026-12-21	2026-12-21
+silk throwster	make	proc:silk_throwing		mat:thrown_silk	same			reader (Sonnet) 2026-12-21	2026-12-21
+timber dealer	deal			mat:timber_hewn; mat:timber_sawn				reader (Sonnet) 2026-12-21	2026-12-21
+poulterer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+hardwareman	retail							reader (Sonnet) 2026-12-21	2026-12-21
+paper merchant	deal			mat:paper				reader (Sonnet) 2026-12-21	2026-12-21
+hardware merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+flour merchant	deal			mat:flour				reader (Sonnet) 2026-12-21	2026-12-21
+japanner	make	proc:soldering_tinware			part			reader (Sonnet) 2026-12-21	2026-12-21
+soda water manufacturer	make	proc:aerated_water_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+fruit salesman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+maker	unclear						fragment	reader (Sonnet) 2026-12-21	2026-12-21
+italian warehouseman	retail							reader (Sonnet) 2026-12-21	2026-12-21
+gasfitter	make		trade:heating_lighting_ventilating_and_sanitary_engine					reader (Sonnet) 2026-12-21	2026-12-21
+leather factor	deal			mat:leather				reader (Sonnet) 2026-12-21	2026-12-21
+job master	service							reader (Sonnet) 2026-12-21	2026-12-21
+umbrella manufacturer	make	proc:umbrella_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+lead merchant	deal			mat:pig_lead				reader (Sonnet) 2026-12-21	2026-12-21
+tea broker	deal							reader (Sonnet) 2026-12-21	2026-12-21
+veterinary surgeon	service							reader (Sonnet) 2026-12-21	2026-12-21
+pork butcher	retail	proc:sausage_making; proc:bacon_curing			part			reader (Sonnet) 2026-12-21	2026-12-21
+cattle dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+fancy draper	retail							reader (Sonnet), checked by Fable	2026-12-21
+ale	unclear			mat:beer			fragment	reader (Sonnet), checked by Fable	2026-12-21
+fish salesman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+restaurant keeper	service							reader (Sonnet) 2026-12-21	2026-12-21
+taylor	make	proc:tailoring			same			reader (Sonnet) 2026-12-21	2026-12-21
+paint manufacturer	make	proc:paint_colour		mat:paints_colours	same			reader (Sonnet), checked by Fable	2026-12-21
+packing case maker	make	proc:packing_case_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+mechanical engineer	make		trade:engineering					reader (Sonnet) 2026-12-21	2026-12-21
+oilman	retail			mat:oil_kind_not_stated				reader (Sonnet) 2026-12-21	2026-12-21
+wool dealer	deal			mat:wool				reader (Sonnet) 2026-12-21	2026-12-21
+cloth finisher	make	proc:textile_finishing			same			reader (Sonnet) 2026-12-21	2026-12-21
+liquor merchant	deal						wine or spirits	reader (Sonnet) 2026-12-21	2026-12-21
+leather dresser	make	proc:currying; proc:tawing_light_leather		mat:leather_dressed	part			reader (Sonnet) 2026-12-21	2026-12-21
+coffee merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+snuff manufacturer	make	proc:tobacco_cutting_snuff		mat:tobacco_manufactured	same			reader (Sonnet) 2026-12-21	2026-12-21
+ribbon manufacturer	make	proc:silk_weaving			part			reader (Sonnet) 2026-12-21	2026-12-21
+woollen warehouseman	deal			mat:woollen_cloth				reader (Sonnet), checked by Fable	2026-12-21
+scribbling miller	make	proc:woollen_carding_spinning			part		scribbling = carding wool	reader (Sonnet) 2026-12-21	2026-12-21
+nail manufacturer	make	proc:nail_making			same			reader (Sonnet), checked by Fable	2026-12-21
+aerated water manufacturer	make	proc:aerated_water_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+wholesale merchant	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+laceman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+coachbuilder	make	proc:carriage_building; proc:motor_body_building			part			reader (Sonnet) 2026-12-21	2026-12-21
+lithographic printer	make	proc:lithographic_printing			same			reader (Sonnet) 2026-12-21	2026-12-21
+hairdresser	service							reader (Sonnet), checked by Fable	2026-12-21
+greengrocer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+straw hat manufacturer	make	proc:straw_hat_bonnet_making		mat:hats	same			reader (Sonnet) 2026-12-21	2026-12-21
+wholesale dealer	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+horse dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+salt merchant	deal			mat:salt				reader (Sonnet) 2026-12-21	2026-12-21
+paper dealer	deal			mat:paper				reader (Sonnet) 2026-12-21	2026-12-21
+linen merchant	deal			mat:linen_piece_goods				reader (Sonnet) 2026-12-21	2026-12-21
+ship owner	service							reader (Sonnet) 2026-12-21	2026-12-21
+mealman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+wine dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+glove manufacturer	make	proc:leather_glove_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+hay dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+wood turner	make	proc:wood_turning			same			reader (Sonnet) 2026-12-21	2026-12-21
+hay merchant	deal							reader (Sonnet), checked by Fable	2026-12-21
+cement manufacturer	make	proc:cement_lime		mat:cement	same			reader (Sonnet) 2026-12-21	2026-12-21
+metal broker	deal							reader (Sonnet), checked by Fable	2026-12-21
+builders' merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+attorny	service						misspelt attorney	reader (Sonnet) 2026-12-21	2026-12-21
+shipper	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+trimming manufacturer	make						passementerie, no process	reader (Sonnet) 2026-12-21	2026-12-21
+electro plater	make	proc:electroplating			same			reader (Sonnet) 2026-12-21	2026-12-21
+button manufacturer	make	proc:metal_button_making; proc:nonmetal_button_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+cap manufacturer	make	proc:cap_making		mat:hats	same			reader (Sonnet), checked by Fable	2026-12-21
+chapman	retail							reader (Sonnet) 2026-12-21	2026-12-21
+seller	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+architects agent	service						fragment of architect's agent	reader (Sonnet) 2026-12-21	2026-12-21
+corn broker	deal					htc:sub_cereals_gr_wd_q12117		Claude: corn in British usage is grain in general	2026-12-21
+fish merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+makers up	unclear						fragment	reader (Sonnet) 2026-12-21	2026-12-21
+leather dealer	deal			mat:leather				reader (Sonnet) 2026-12-21	2026-12-21
+laundryman	make	proc:laundry_work			same			reader (Sonnet) 2026-12-21	2026-12-21
+furnishing ironmonger	retail							reader (Sonnet) 2026-12-21	2026-12-21
+stamper	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+cycle agent	retail							reader (Sonnet) 2026-12-21	2026-12-21
+public accountant	service							reader (Sonnet) 2026-12-21	2026-12-21
+custom house agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+woollen cloth merchant	deal			mat:woollen_cloth				reader (Sonnet) 2026-12-21	2026-12-21
+silk dyer	make	proc:dyeing			part			reader (Sonnet) 2026-12-21	2026-12-21
+oil refiner	make	proc:oil_refining; proc:oil_refining_nonseed			part			reader (Sonnet) 2026-12-21	2026-12-21
+electro plate manufacturer	make	proc:electroplating			same			reader (Sonnet) 2026-12-21	2026-12-21
+financial agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+sawyer	make	proc:sawmilling			same			reader (Sonnet) 2026-12-21	2026-12-21
+carriage builder	make	proc:carriage_building			same			reader (Sonnet) 2026-12-21	2026-12-21
+power loom cloth manufacturer	make						fibre unstated (cotton or woollen)	reader (Sonnet) 2026-12-21	2026-12-21
+potato salesman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+rectifier	make	proc:rectifying_compounding		mat:spirits	same			reader (Sonnet) 2026-12-21	2026-12-21
+coppersmith	make	proc:coppersmithing			same			reader (Sonnet) 2026-12-21	2026-12-21
+block maker	make						ship, printing or calico blocks	reader (Sonnet) 2026-12-21	2026-12-21
+plater	make	proc:electroplating			part		doubt: plated ware likely for a firm, but ship or silver plater possible	reader (Sonnet), Fable doubt	2026-12-21
+oil manufacturer	make		trade:oil_and_tallow					reader (Sonnet) 2026-12-21	2026-12-21
+common brewers merchant	deal			mat:beer			artefact of common brewer's merchant	reader (Sonnet) 2026-12-21	2026-12-21
+london	unclear						fragment	reader (Sonnet) 2026-12-21	2026-12-21
+coal factor	deal			mat:coal				reader (Sonnet) 2026-12-21	2026-12-21
+porter brewer	make	proc:brewing		mat:beer	same			reader (Sonnet) 2026-12-21	2026-12-21
+manure merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+lamp manufacturer	make	proc:brass_lamp_fittings			same			reader (Sonnet) 2026-12-21	2026-12-21
+glass bottle manufacturer	make	proc:glass_bottle_making		mat:glass	same			reader (Sonnet) 2026-12-21	2026-12-21
+farrier	make	proc:blacksmithing			part			reader (Sonnet) 2026-12-21	2026-12-21
+ship chandlery	retail							reader (Sonnet) 2026-12-21	2026-12-21
+yarn merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+collier	make	proc:coal_mining		mat:coal	same			reader (Sonnet) 2026-12-21	2026-12-21
+tavern keeper	service							reader (Sonnet) 2026-12-21	2026-12-21
+furnisher	retail							reader (Sonnet) 2026-12-21	2026-12-21
+ship store dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+calenderer	make	proc:textile_finishing			part			reader (Sonnet) 2026-12-21	2026-12-21
+coal exporter	deal			mat:coal				reader (Sonnet), checked by Fable	2026-12-21
+mason	make	proc:stone_dressing; proc:building_construction			part			reader (Sonnet) 2026-12-21	2026-12-21
+straw dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+calico manufacturer	make	proc:cotton_weaving			same			reader (Sonnet) 2026-12-21	2026-12-21
+wire worker	make	proc:wire_goods_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+cattle salesman	deal							reader (Sonnet), checked by Fable	2026-12-21
+railway contractor	make	proc:civil_engineering			part			reader (Sonnet) 2026-12-21	2026-12-21
+linendraper	retail			mat:linen_piece_goods				reader (Sonnet) 2026-12-21	2026-12-21
+smallware manufacturer	make						textile or metal smallwares	reader (Sonnet), checked by Fable	2026-12-21
+habit maker	make	proc:dressmaking			part		riding habits	reader (Sonnet) 2026-12-21	2026-12-21
+cabinet manufacturer	make	proc:cabinet_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+company	unclear							reader (Sonnet), checked by Fable	2026-12-21
+brush maker	make	proc:brush_making		mat:brushes	same			reader (Sonnet) 2026-12-21	2026-12-21
+furniture broker	deal							reader (Sonnet) 2026-12-21	2026-12-21
+millwrights maker	make		trade:engineering				artefact: millwright, machine maker	reader (Sonnet) 2026-12-21	2026-12-21
+shirt manufacturer	make	proc:shirt_underclothing_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+hair dresser	service							reader (Sonnet) 2026-12-21	2026-12-21
+ship smith	make	proc:blacksmithing			part			reader (Sonnet) 2026-12-21	2026-12-21
+elastic web manufacturer	make	proc:elastic_web_weaving			same			reader (Sonnet) 2026-12-21	2026-12-21
+costumier	make		trade:clothing_handkerchief_and_millinery					reader (Sonnet) 2026-12-21	2026-12-21
+motor engineer	make	proc:cycle_motor_repairing			part			reader (Sonnet) 2026-12-21	2026-12-21
+shipbuilder	make	proc:wooden_shipbuilding; proc:iron_steel_shipbuilding		mat:ships	part			reader (Sonnet) 2026-12-21	2026-12-21
+dental surgeon	service							reader (Sonnet), checked by Fable	2026-12-21
+muslin manufacturer	make	proc:cotton_weaving			part			reader (Sonnet) 2026-12-21	2026-12-21
+card maker	make						wool cards or playing cards	reader (Sonnet) 2026-12-21	2026-12-21
+gardener	make						horticulture, no process	reader (Sonnet) 2026-12-21	2026-12-21
+coalmaster	make	proc:coal_mining		mat:coal	same			reader (Sonnet) 2026-12-21	2026-12-21
+ginger beer manufacturer	make	proc:brewed_soft_drink_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+fruiterer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+brick merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+paper stainer	make	proc:paper_staining			same			reader (Sonnet) 2026-12-21	2026-12-21
+hop factor	deal			mat:hops				reader (Sonnet) 2026-12-21	2026-12-21
+cutlery manufacturer	make	proc:cutlery_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+consulting engineer	service							reader (Sonnet) 2026-12-21	2026-12-21
+law stationer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+mantle maker	make	proc:dressmaking			same			reader (Sonnet) 2026-12-21	2026-12-21
+surgeon dentist	service							reader (Sonnet) 2026-12-21	2026-12-21
+boarding house keeper	service							reader (Sonnet) 2026-12-21	2026-12-21
+designer	service							reader (Sonnet) 2026-12-21	2026-12-21
+east india merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+china merchant	deal			mat:china_earthenware				reader (Sonnet), checked by Fable	2026-12-21
+cake merchant	deal						oil-cake or cakes ambiguous	reader (Sonnet) 2026-12-21	2026-12-21
+electrical	unclear						fragment	reader (Sonnet) 2026-12-21	2026-12-21
+dentist	service							reader (Sonnet) 2026-12-21	2026-12-21
+grease manufacturer	make	proc:tallow_melting; proc:lubricant_making		mat:lubricating_oils	part			reader (Sonnet) 2026-12-21	2026-12-21
+starch manufacturer	make	proc:starch_making		mat:starch	same			reader (Sonnet) 2026-12-21	2026-12-21
+spindle maker	make	proc:machinery_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+artist	service							reader (Sonnet) 2026-12-21	2026-12-21
+soap boiler	make	proc:soap_making		mat:soap	same			reader (Sonnet) 2026-12-21	2026-12-21
+lace merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+laundry proprietor	make	proc:laundry_work			same			reader (Sonnet) 2026-12-21	2026-12-21
+practitioner	service						medical	reader (Sonnet) 2026-12-21	2026-12-21
+cornfactor	deal							reader (Sonnet) 2026-12-21	2026-12-21
+copper plate printer	make	proc:lithographic_printing			part		plate printing	reader (Sonnet), checked by Fable	2026-12-21
+saw manufacturer	make	proc:edge_tool_file_saw_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+tin plate manufacturer	make	proc:tinplate_making; proc:black_plate_rolling		mat:tinplate	part			reader (Sonnet) 2026-12-21	2026-12-21
+hotel proprietor	service							reader (Sonnet) 2026-12-21	2026-12-21
+sanitary engineer	make	proc:sanitary_water_appliances			same			reader (Sonnet) 2026-12-21	2026-12-21
+cement merchant	deal			mat:cement				reader (Sonnet) 2026-12-21	2026-12-21
+money lender	service							reader (Sonnet) 2026-12-21	2026-12-21
+electrician	make		trade:engineering					reader (Sonnet) 2026-12-21	2026-12-21
+account book manufacturer	make	proc:stationery_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+omnibus proprietor	service							reader (Sonnet) 2026-12-21	2026-12-21
+cloth agent	service							reader (Sonnet), checked by Fable	2026-12-21
+mustard manufacturer	make	proc:spice_grinding			same			reader (Sonnet) 2026-12-21	2026-12-21
+ale dealer	deal			mat:beer				reader (Sonnet) 2026-12-21	2026-12-21
+carpet warehouseman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+brass finisher	make	proc:brassware_making		mat:brass	same			reader (Sonnet) 2026-12-21	2026-12-21
+game dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+newspaper printer	make	proc:letterpress_printing			part			reader (Sonnet) 2026-12-21	2026-12-21
+silver plater	make	proc:electroplating; proc:silversmithing			part			reader (Sonnet) 2026-12-21	2026-12-21
+looking glass manufacturer	make	proc:mirror_silvering			part			reader (Sonnet) 2026-12-21	2026-12-21
+woollen	unclear						fragment	reader (Sonnet) 2026-12-21	2026-12-21
+photographic artist	make	proc:photographic_work			part			reader (Sonnet) 2026-12-21	2026-12-21
+advertising contractor	service							reader (Sonnet) 2026-12-21	2026-12-21
+coal miner	make	proc:coal_mining		mat:coal	same			reader (Sonnet) 2026-12-21	2026-12-21
+wire manufacturer	make	proc:iron_steel_wire_drawing; proc:wire_goods_making	trade:wire		part			reader (Sonnet) 2026-12-21	2026-12-21
+tobacco merchant	deal			mat:tobacco_leaf				reader (Sonnet) 2026-12-21	2026-12-21
+chair manufacturer	make	proc:cabinet_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+pianoforte manufacturer	make	proc:piano_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+shoemaker	make	proc:boot_shoe			same			reader (Sonnet) 2026-12-21	2026-12-21
+earthenware dealer	deal			mat:china_earthenware				reader (Sonnet) 2026-12-21	2026-12-21
+sailmaker	make		trade:canvas_goods_and_sack				no sailmaking process	reader (Sonnet) 2026-12-21	2026-12-21
+nursery	make						nursery garden; no process	reader (Sonnet) 2026-12-21	2026-12-21
+wool broker	deal			mat:wool				reader (Sonnet) 2026-12-21	2026-12-21
+gun maker	make	proc:small_arms_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+straw merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+chain manufacturer	make	proc:chain_anchor_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+diamond merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+saw mill proprietor	make	proc:sawmilling			same			reader (Sonnet) 2026-12-21	2026-12-21
+land surveyor	service							reader (Sonnet) 2026-12-21	2026-12-21
+refiner	unclear							reader (Sonnet), checked by Fable	2026-12-21
+wheelwrights smith	make	proc:carriage_building; proc:blacksmithing			part		splitting artefact	reader (Sonnet) 2026-12-21	2026-12-21
+merchant tailor	make	proc:tailoring			same		sells cloth and makes up	reader (Sonnet) 2026-12-21	2026-12-21
+piercer	unclear							reader (Sonnet), checked by Fable	2026-12-21
+flannel manufacturer	make	proc:woollen_weaving_milling			same			reader (Sonnet) 2026-12-21	2026-12-21
+cycle dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+cycle maker	make	proc:cycle_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+soap maker	make	proc:soap_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+stonemason	make	proc:stone_dressing			same			reader (Sonnet) 2026-12-21	2026-12-21
+manufacturing chymist	make	proc:fine_chemicals; proc:chemicals_nes			part			reader (Sonnet) 2026-12-21	2026-12-21
+manufacturing confectioner	make	proc:sugar_confectionery_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+house painter	make	proc:building_construction			part		building trade	reader (Sonnet), checked by Fable	2026-12-21
+yarn spinner	make							reader (Sonnet) 2026-12-21	2026-12-21
+coal agent	deal			mat:coal				reader (Sonnet) 2026-12-21	2026-12-21
+stock dealer	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+publican	service							reader (Sonnet) 2026-12-21	2026-12-21
+cloth dresser	make	proc:textile_finishing			part			reader (Sonnet) 2026-12-21	2026-12-21
+fire brick manufacturer	make	proc:fireclay_goods			same			reader (Sonnet) 2026-12-21	2026-12-21
+bellhanger	make							reader (Sonnet) 2026-12-21	2026-12-21
+quarry owner	make	proc:stone_quarrying			part		stone type not stated	reader (Sonnet) 2026-12-21	2026-12-21
+stone masons builder	make	proc:stone_dressing; proc:building_construction			part		splitting artefact	reader (Sonnet) 2026-12-21	2026-12-21
+manager	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+mast maker	make	proc:wooden_shipbuilding		mat:masts	part			reader (Sonnet) 2026-12-21	2026-12-21
+fulling miller	make	proc:woollen_weaving_milling			part			reader (Sonnet), checked by Fable	2026-12-21
+out fitter	retail							reader (Sonnet) 2026-12-21	2026-12-21
+general	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+share dealer	service							reader (Sonnet) 2026-12-21	2026-12-21
+business agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+picture frame maker	make	proc:picture_frame_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+carter	service							reader (Sonnet) 2026-12-21	2026-12-21
+letterpress printer	make	proc:letterpress_printing			same			reader (Sonnet) 2026-12-21	2026-12-21
+cigar dealer	retail			mat:tobacco_manufactured				reader (Sonnet) 2026-12-21	2026-12-21
+cleaner	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+costume manufacturer	make	proc:dressmaking			part			reader (Sonnet) 2026-12-21	2026-12-21
+dry salter	deal							reader (Sonnet) 2026-12-21	2026-12-21
+furniture manufacturer	make	proc:cabinet_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+picture dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+son	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+rag dealer	deal			mat:rags				reader (Sonnet) 2026-12-21	2026-12-21
+silk spinner	make	proc:silk_waste_spinning; proc:silk_throwing			part			reader (Sonnet) 2026-12-21	2026-12-21
+flock manufacturer	make	proc:flock_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+leather manufacturer	make	proc:tanning; proc:currying	trade:leather		part			reader (Sonnet), checked by Fable	2026-12-21
+edge tool manufacturer	make	proc:edge_tool_file_saw_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+school mistress	service							reader (Sonnet) 2026-12-21	2026-12-21
+shipwrights builder	make	proc:wooden_shipbuilding; proc:building_construction			part		splitting artefact	reader (Sonnet) 2026-12-21	2026-12-21
+millwrights founder	make	proc:machinery_making; proc:iron_founding			part		splitting artefact	reader (Sonnet) 2026-12-21	2026-12-21
+tile merchant	deal							reader (Sonnet), checked by Fable	2026-12-21
+patent agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+lodging house keeper	service							reader (Sonnet) 2026-12-21	2026-12-21
+brother	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+shirt maker	make	proc:shirt_underclothing_making			same			reader (Sonnet), checked by Fable	2026-12-21
+quarry owners merchant	make	proc:stone_quarrying			part		splitting artefact	reader (Sonnet) 2026-12-21	2026-12-21
+agricultural implement maker	make	proc:agricultural_implement_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+masons builder	make	proc:stone_dressing; proc:building_construction			part		splitting artefact	reader (Sonnet) 2026-12-21	2026-12-21
+marine store dealer	deal			mat:scrap_iron; mat:junk_and_oakum				reader (Sonnet) 2026-12-21	2026-12-21
+stay manufacturer	make	proc:corset_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+cigar importer	deal			mat:tobacco_manufactured				reader (Sonnet) 2026-12-21	2026-12-21
+public house broker	service							reader (Sonnet), checked by Fable	2026-12-21
+coffee house keeper	service							reader (Sonnet) 2026-12-21	2026-12-21
+fender manufacturer	make	proc:stove_grate_founding			part			reader (Sonnet) 2026-12-21	2026-12-21
+candle manufacturer	make	proc:candle_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+bill broker	service							reader (Sonnet) 2026-12-21	2026-12-21
+box manufacturer	make	proc:packing_case_making; proc:cardboard_box_making			part		box type not stated	reader (Sonnet) 2026-12-21	2026-12-21
+parliamentary agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+bacon factor	deal							reader (Sonnet) 2026-12-21	2026-12-21
+shop keeper	retail							reader (Sonnet) 2026-12-21	2026-12-21
+marble mason	make	proc:stone_dressing			same			reader (Sonnet), checked by Fable	2026-12-21
+shoeing smith	make	proc:blacksmithing			part			reader (Sonnet) 2026-12-21	2026-12-21
+provision agent	deal							reader (Sonnet) 2026-12-21	2026-12-21
+spice merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+bolt manufacturer	make	proc:bolt_screw_rivet_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+colonial merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+colliery agent	deal			mat:coal				reader (Sonnet) 2026-12-21	2026-12-21
+iron worker	make		trade:iron_and_steel				ambiguous	reader (Sonnet) 2026-12-21	2026-12-21
+seed crusher	make	proc:seed_crushing			same			reader (Sonnet), checked by Fable	2026-12-21
+worsted stuff manufacturer	make	proc:worsted_weaving			same			reader (Sonnet) 2026-12-21	2026-12-21
+wholesale manufacturer	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+glue manufacturer	make	proc:glue_size_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+stone masons contractor	make	proc:stone_dressing; proc:building_construction			part		splitting artefact	reader (Sonnet), checked by Fable	2026-12-21
+upholder	make	proc:upholstery			part		upholsterer	reader (Sonnet) 2026-12-21	2026-12-21
+founder	make	proc:iron_founding			part		metal not stated	reader (Sonnet) 2026-12-21	2026-12-21
+bell hanger	make						"doubt: census pairs ""Locksmith, Bellhanger"" under lock making, but bell hanging is fitting work; empty is defensible"	reader (Sonnet), Fable doubt	2026-12-21
+salt manufacturer	make	proc:salt_boiling			same			reader (Sonnet) 2026-12-21	2026-12-21
+fancy woollen manufacturer	make	proc:woollen_weaving_milling			part		West Riding sense possible	reader (Sonnet) 2026-12-21	2026-12-21
+bedding manufacturer	make	proc:flock_making; proc:upholstery			part			reader (Sonnet) 2026-12-21	2026-12-21
+manure manufacturer	make	proc:manure_making			same			reader (Sonnet), checked by Fable	2026-12-21
+export merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+produce merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+restaurant proprietor	service							reader (Sonnet) 2026-12-21	2026-12-21
+mill furnisher	deal							reader (Sonnet) 2026-12-21	2026-12-21
+silkman	retail							reader (Sonnet) 2026-12-21	2026-12-21
+sizer	make							reader (Sonnet) 2026-12-21	2026-12-21
+fringe manufacturer	make							reader (Sonnet) 2026-12-21	2026-12-21
+saddlers' ironmonger	make	proc:saddlery_hardware			same			reader (Sonnet) 2026-12-21	2026-12-21
+shipsmith	make	proc:blacksmithing			part			reader (Sonnet) 2026-12-21	2026-12-21
+bone merchant	deal			mat:bones				reader (Sonnet) 2026-12-21	2026-12-21
+fancy warehouseman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+masons contractor	make	proc:stone_dressing; proc:building_construction			part			reader (Sonnet), checked by Fable	2026-12-21
+commission broker	service							reader (Sonnet) 2026-12-21	2026-12-21
+miner	make							reader (Sonnet) 2026-12-21	2026-12-21
+stone dealer	deal							reader (Sonnet), checked by Fable	2026-12-21
+pianoforte dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+skirt manufacturer	make	proc:dressmaking			part			reader (Sonnet) 2026-12-21	2026-12-21
+hosiery	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+house	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+seed factor	deal							reader (Sonnet) 2026-12-21	2026-12-21
+east india agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+reed maker	make							reader (Sonnet) 2026-12-21	2026-12-21
+gun manufacturer	make	proc:small_arms_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+pawn broker	service							reader (Sonnet) 2026-12-21	2026-12-21
+embosser	make							reader (Sonnet) 2026-12-21	2026-12-21
+underwriter	service							reader (Sonnet) 2026-12-21	2026-12-21
+patentee	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+smallware dealer	deal							reader (Sonnet), checked by Fable	2026-12-21
+india rubber manufacturer	make	proc:rubber_goods	trade:indiarubber		part			reader (Sonnet) 2026-12-21	2026-12-21
+shipping merchant	deal							reader (Sonnet), checked by Fable	2026-12-21
+bottler	make	proc:bottling			same			reader (Sonnet) 2026-12-21	2026-12-21
+waste merchant	deal			mat:cotton_waste				reader (Sonnet) 2026-12-21	2026-12-21
+art metal worker	make	proc:pewter_making			part			reader (Sonnet), checked by Fable	2026-12-21
+butter merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+wire drawer	make	proc:iron_steel_wire_drawing; proc:copper_brass_wire_drawing			part		metal not stated	reader (Sonnet), checked by Fable	2026-12-21
+small ware manufacturer	make							reader (Sonnet) 2026-12-21	2026-12-21
+west india merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+commercial agent	service							reader (Sonnet), checked by Fable	2026-12-21
+ship owners broker	service							reader (Sonnet) 2026-12-21	2026-12-21
+needle manufacturer	make	proc:needle_fishhook_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+bobbin manufacturer	make	proc:wood_turning			part			reader (Sonnet), checked by Fable	2026-12-21
+exporter	deal							reader (Sonnet) 2026-12-21	2026-12-21
+bootmaker	make	proc:boot_shoe			same			reader (Sonnet) 2026-12-21	2026-12-21
+fruit grower	make							reader (Sonnet), checked by Fable	2026-12-21
+ladies' tailor	make	proc:dressmaking			part		habits and mantles; doubt: tailored habits and costumes; dressmaking or tailoring both defensible	reader (Sonnet), Fable doubt	2026-12-21
+drug gist	retail							reader (Sonnet) 2026-12-21	2026-12-21
+silk warehouseman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+screw manufacturer	make	proc:bolt_screw_rivet_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+fancy dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+biscuit baker	make	proc:biscuit_cake_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+blacking manufacturer	make	proc:blacking_blacklead_polish_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+flint glass manufacturer	make	proc:flint_glass_making		mat:flint_glass	same			reader (Sonnet) 2026-12-21	2026-12-21
+organ builder	make	proc:organ_building			same			reader (Sonnet) 2026-12-21	2026-12-21
+news agent	retail							reader (Sonnet) 2026-12-21	2026-12-21
+commission weaver	make							reader (Sonnet), checked by Fable	2026-12-21
+newsagent	retail							reader (Sonnet) 2026-12-21	2026-12-21
+dresser	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+limeburner	make	proc:lime_burning		mat:lime	same			reader (Sonnet) 2026-12-21	2026-12-21
+poultry salesman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+cork manufacturer	make	proc:cork_cutting		mat:cork	same			reader (Sonnet) 2026-12-21	2026-12-21
+copper smith	make	proc:coppersmithing			same			reader (Sonnet), checked by Fable	2026-12-21
+general merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+pickle manufacturer	make	proc:pickle_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+ladies'	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+floor cloth manufacturer	make	proc:floorcloth_linoleum			same			reader (Sonnet) 2026-12-21	2026-12-21
+scribbler	make	proc:woollen_carding_spinning			part		scribbling = coarse carding	reader (Sonnet) 2026-12-21	2026-12-21
+bottle merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+carpet dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+rug manufacturer	make	proc:carpet_rug_weaving			same			reader (Sonnet) 2026-12-21	2026-12-21
+musical instrument dealer	retail							reader (Sonnet), checked by Fable	2026-12-21
+blackwell hall factor	deal			mat:woollen_cloth				reader (Sonnet) 2026-12-21	2026-12-21
+blanket manufacturer	make	proc:woollen_weaving_milling			same			reader (Sonnet) 2026-12-21	2026-12-21
+comb manufacturer	make	proc:ivory_turnery			part			reader (Sonnet) 2026-12-21	2026-12-21
+warehouse keeper	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+colliery owner	make	proc:coal_mining		mat:coal	same			reader (Sonnet) 2026-12-21	2026-12-21
+die sinker	make	proc:die_sinking			same			reader (Sonnet) 2026-12-21	2026-12-21
+egg merchant	deal							reader (Sonnet), checked by Fable	2026-12-21
+iron plate worker	make							reader (Sonnet) 2026-12-21	2026-12-21
+ship merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+tar distiller	make	proc:tar_distilling		mat:coal_tar	same			reader (Sonnet) 2026-12-21	2026-12-21
+jobmaster	service							reader (Sonnet) 2026-12-21	2026-12-21
+top maker	make	proc:wool_combing		mat:tops	same		doubt: Bradford top makers were often merchants putting wool out to commission combers	reader (Sonnet), Fable doubt	2026-12-21
+monumental mason	make	proc:stone_dressing			same			reader (Sonnet), checked by Fable	2026-12-21
+oil broker	deal							reader (Sonnet) 2026-12-21	2026-12-21
+chandelier manufacturer	make	proc:brass_lamp_fittings			same			reader (Sonnet) 2026-12-21	2026-12-21
+boot factor	deal			mat:boots_shoes				reader (Sonnet), checked by Fable	2026-12-21
+ladies' outfitter	retail							reader (Sonnet) 2026-12-21	2026-12-21
+furniture remover	service							reader (Sonnet) 2026-12-21	2026-12-21
+teacher	service							reader (Sonnet) 2026-12-21	2026-12-21
+oil dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+barge builder	make	proc:wooden_shipbuilding			part			reader (Sonnet) 2026-12-21	2026-12-21
+provision broker	deal							reader (Sonnet), checked by Fable	2026-12-21
+hardware dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+sharebroker	service							reader (Sonnet) 2026-12-21	2026-12-21
+manufacturing stationer	make	proc:stationery_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+manufacturing	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+librarian	service							reader (Sonnet), checked by Fable	2026-12-21
+box maker	make	proc:packing_case_making; proc:cardboard_box_making			part		box type not stated	reader (Sonnet) 2026-12-21	2026-12-21
+retailer	retail							reader (Sonnet), checked by Fable	2026-12-21
+shuttle maker	make	proc:machinery_making			part		doubt: shuttles are turned wood (cf. bobbin maker -> wood turning); machinery making is loose	reader (Sonnet), Fable doubt	2026-12-21
+mining engineer	service							reader (Sonnet), checked by Fable	2026-12-21
+mungo merchant	deal			mat:shoddy_mungo				reader (Sonnet) 2026-12-21	2026-12-21
+bicycle manufacturer	make	proc:cycle_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+button maker	make	proc:metal_button_making; proc:nonmetal_button_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+trunk maker	make	proc:packing_case_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+butter factor	deal							reader (Sonnet) 2026-12-21	2026-12-21
+enameller	make							reader (Sonnet) 2026-12-21	2026-12-21
+lock manufacturer	make	proc:lock_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+tool manufacturer	make		trade:tool_and_implement					reader (Sonnet) 2026-12-21	2026-12-21
+eating house keeper	service							reader (Sonnet), checked by Fable	2026-12-21
+size manufacturer	make	proc:glue_size_making		mat:size_gelatine	same			reader (Sonnet) 2026-12-21	2026-12-21
+sauce manufacturer	make	proc:sauce_condiment_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+poultry dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+spirit broker	deal			mat:spirits				reader (Sonnet) 2026-12-21	2026-12-21
+colour man	make	proc:paint_colour; proc:dry_colour_making			part		colourman	reader (Sonnet) 2026-12-21	2026-12-21
+gold	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+sack manufacturer	make	proc:sack_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+fancy manufacturer	make	proc:fancy_article_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+fancy cloth manufacturer	make	proc:woollen_weaving_milling			part			reader (Sonnet) 2026-12-21	2026-12-21
+chemical merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+draughtsman	service							reader (Sonnet) 2026-12-21	2026-12-21
+lemonade manufacturer	make	proc:aerated_water_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+gas engineer	make		trade:gas_undertakings					reader (Sonnet) 2026-12-21	2026-12-21
+fancy goods dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+blouse manufacturer	make	proc:dressmaking			part			reader (Sonnet) 2026-12-21	2026-12-21
+men's mercer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+lace dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+tinman	make	proc:soldering_tinware			same			reader (Sonnet), checked by Fable	2026-12-21
+wool stapler	deal			mat:wool				reader (Sonnet) 2026-12-21	2026-12-21
+coal owner	make	proc:coal_mining		mat:coal	same			reader (Sonnet) 2026-12-21	2026-12-21
+music dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+game salesman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+shoe factor	deal			mat:boots_shoes				reader (Sonnet) 2026-12-21	2026-12-21
+grey cloth agent	deal			mat:cotton_piece_goods				reader (Sonnet) 2026-12-21	2026-12-21
+wine broker	deal							reader (Sonnet) 2026-12-21	2026-12-21
+britannia metal manufacturer	make	proc:electroplating			same			reader (Sonnet) 2026-12-21	2026-12-21
+cordwainer	make	proc:boot_shoe			same			reader (Sonnet) 2026-12-21	2026-12-21
+corn chandler	retail			mat:grain_unmalted		htc:sub_cereals_gr_wd_q12117		Claude: corn in British usage is grain in general	2026-12-21
+cotton dyer	make	proc:dyeing			same			reader (Sonnet) 2026-12-21	2026-12-21
+turner	make	proc:wood_turning			part		material not stated	reader (Sonnet) 2026-12-21	2026-12-21
+chair maker	make	proc:cabinet_making			part		doubt: process is right; match should be part, not same (chairs are one branch of furniture)	Fable fix	2026-12-21
+linen drapers dealer	retail						splitting artefact	reader (Sonnet) 2026-12-21	2026-12-21
+lime dealer	deal			mat:lime				reader (Sonnet), checked by Fable	2026-12-21
+ship owners merchant	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+drugist	retail							reader (Sonnet) 2026-12-21	2026-12-21
+skin merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+stone	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+ship repairer	make	proc:ship_repairing			same			reader (Sonnet), checked by Fable	2026-12-21
+lace maker	make	proc:lace_net_making; proc:hand_lace_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+licenced victualler	service							reader (Sonnet), checked by Fable	2026-12-21
+hardware factor	deal							reader (Sonnet) 2026-12-21	2026-12-21
+school proprietor	service							reader (Sonnet) 2026-12-21	2026-12-21
+mortgage broker	service							reader (Sonnet), checked by Fable	2026-12-21
+cigarette manufacturer	make	proc:cigarette_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+sail cloth manufacturer	make	proc:sailcloth_canvas_weaving			same			reader (Sonnet) 2026-12-21	2026-12-21
+book seller	retail							reader (Sonnet) 2026-12-21	2026-12-21
+timber builder	make	proc:building_construction			part		splitting artefact	reader (Sonnet) 2026-12-21	2026-12-21
+shawl manufacturer	make							reader (Sonnet) 2026-12-21	2026-12-21
+glass cutter	make	proc:flint_glass_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+ink manufacturer	make	proc:writing_ink_making; proc:printing_ink			part			reader (Sonnet) 2026-12-21	2026-12-21
+cart owner	service							reader (Sonnet) 2026-12-21	2026-12-21
+machine tool maker	make	proc:machinery_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+hot water engineer	make	proc:heating_ventilating_apparatus			same			reader (Sonnet) 2026-12-21	2026-12-21
+skinner	make	proc:fur_dressing_dyeing; proc:fellmongery			part			reader (Sonnet) 2026-12-21	2026-12-21
+hide factor	deal			mat:hides				reader (Sonnet) 2026-12-21	2026-12-21
+working jeweller	make	proc:jewellery_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+pin manufacturer	make	proc:pin_smallware_making; proc:needle_fishhook_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+breeches maker	make	proc:tailoring			part			reader (Sonnet) 2026-12-21	2026-12-21
+table knife manufacturer	make	proc:cutlery_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+fancy stationer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+pastry cook	retail	proc:biscuit_cake_making			part			reader (Sonnet), checked by Fable	2026-12-21
+toy dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+woollen printer	make	proc:calico_textile_printing			part			reader (Sonnet) 2026-12-21	2026-12-21
+cowkeeper	make			mat:fresh_milk				reader (Sonnet) 2026-12-21	2026-12-21
+bottled beer merchant	deal			mat:beer				reader (Sonnet), checked by Fable	2026-12-21
+business transfer agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+tobaccoist	retail			mat:tobacco_manufactured				reader (Sonnet) 2026-12-21	2026-12-21
+cider merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+vinegar maker	make	proc:vinegar_making		mat:vinegar	same			reader (Sonnet) 2026-12-21	2026-12-21
+wine agent	service							Fable fix	2026-12-21
+shoe merchant	deal			mat:boots_shoes				reader (Sonnet) 2026-12-21	2026-12-21
+tallow merchant	deal			mat:tallow				reader (Sonnet) 2026-12-21	2026-12-21
+surgical instrument maker	make	proc:surgical_dental_instrument_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+shoddy merchant	deal			mat:shoddy_mungo				reader (Sonnet) 2026-12-21	2026-12-21
+galvanizer	make	proc:galvanising			same			reader (Sonnet) 2026-12-21	2026-12-21
+refreshment house keeper	service							reader (Sonnet), checked by Fable	2026-12-21
+electrical engineers contractor	make	proc:electrical_machinery_instrument_making; proc:line_construction			part		splitting artefact	reader (Sonnet), checked by Fable	2026-12-21
+coach master	service							reader (Sonnet) 2026-12-21	2026-12-21
+tinplate worker	make	proc:soldering_tinware			same			reader (Sonnet) 2026-12-21	2026-12-21
+collar manufacturer	make	proc:shirt_underclothing_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+stove manufacturer	make	proc:stove_grate_founding			same			reader (Sonnet) 2026-12-21	2026-12-21
+cork merchant	deal			mat:cork				reader (Sonnet), checked by Fable	2026-12-21
+carriage manufacturer	make	proc:carriage_building			same			reader (Sonnet) 2026-12-21	2026-12-21
+rivet manufacturer	make	proc:bolt_screw_rivet_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+stove grate manufacturer	make	proc:stove_grate_founding			same			reader (Sonnet) 2026-12-21	2026-12-21
+cut nail manufacturer	make	proc:nail_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+embroiderer	make							reader (Sonnet) 2026-12-21	2026-12-21
+clothing manufacturer	make	proc:tailoring			same		wholesale clothing	reader (Sonnet) 2026-12-21	2026-12-21
+land surveyors agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+zinc worker	make							reader (Sonnet) 2026-12-21	2026-12-21
+metal agent	deal							reader (Sonnet) 2026-12-21	2026-12-21
+ship chandlery maker	make							reader (Sonnet) 2026-12-21	2026-12-21
+bonnet manufacturer	make	proc:straw_hat_bonnet_making; proc:millinery			part			reader (Sonnet) 2026-12-21	2026-12-21
+mungo manufacturer	make	proc:shoddy_flock		mat:shoddy_mungo	same			reader (Sonnet), checked by Fable	2026-12-21
+co partner	unclear							reader (Sonnet), checked by Fable	2026-12-21
+slop seller	retail							reader (Sonnet) 2026-12-21	2026-12-21
+picture frame manufacturer	make	proc:picture_frame_making			same			reader (Sonnet), checked by Fable	2026-12-21
+oil warehouseman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+cotton waste spinner	make	proc:cotton_spinning		mat:cotton_waste	part			reader (Sonnet), checked by Fable	2026-12-21
+metal dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+fent dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+silk agent	deal			mat:raw_silk				reader (Sonnet) 2026-12-21	2026-12-21
+fish dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+boot	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+dealers in	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+brace manufacturer	make	proc:elastic_web_weaving			part			reader (Sonnet) 2026-12-21	2026-12-21
+parasol manufacturer	make	proc:umbrella_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+marble merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+fitter	make							reader (Sonnet) 2026-12-21	2026-12-21
+tube manufacturer	make	proc:tube_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+tin plate merchant	deal			mat:tinplate				reader (Sonnet) 2026-12-21	2026-12-21
+shoddy manufacturer	make	proc:shoddy_flock		mat:shoddy_mungo	same			reader (Sonnet) 2026-12-21	2026-12-21
+beer brewer	make	proc:brewing		mat:beer	same			reader (Sonnet) 2026-12-21	2026-12-21
+anchor smith	make	proc:chain_anchor_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+bag manufacturer	make	proc:sack_making			part		bag type not stated; doubt: could be paper or leather bags as well as sacks	reader (Sonnet), Fable doubt	2026-12-21
+clock manufacturer	make	proc:clock_making			same			reader (Sonnet), checked by Fable	2026-12-21
+owner	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+fruit broker	deal							reader (Sonnet) 2026-12-21	2026-12-21
+car proprietor	service							reader (Sonnet) 2026-12-21	2026-12-21
+ice merchant	deal							reader (Sonnet), checked by Fable	2026-12-21
+biscuit manufacturer	make	proc:biscuit_cake_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+poultry farmer	make							reader (Sonnet) 2026-12-21	2026-12-21
+harness manufacturer	make	proc:saddlery_harness			same			reader (Sonnet) 2026-12-21	2026-12-21
+print seller	retail							reader (Sonnet) 2026-12-21	2026-12-21
+fuller	make	proc:woollen_weaving_milling			part			reader (Sonnet), checked by Fable	2026-12-21
+worker	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+beer dealer	deal			mat:beer				reader (Sonnet) 2026-12-21	2026-12-21
+timber agent	deal			mat:timber_hewn; mat:timber_sawn				reader (Sonnet) 2026-12-21	2026-12-21
+quarry master	make	proc:stone_quarrying			part			reader (Sonnet) 2026-12-21	2026-12-21
+fine art dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+pattern card maker	make	proc:stationery_making			part			Fable fix	2026-12-21
+drug grinder	make	proc:drugs			part			reader (Sonnet) 2026-12-21	2026-12-21
+bookfeller	retail							reader (Sonnet) 2026-12-21	2026-12-21
+flax merchant	deal			mat:flax				reader (Sonnet), checked by Fable	2026-12-21
+chandler	retail			mat:candles				reader (Sonnet) 2026-12-21	2026-12-21
+pump maker	make	proc:machinery_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+pipe manufacturer	make							reader (Sonnet) 2026-12-21	2026-12-21
+lace warehouseman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+bobbin maker	make	proc:wood_turning			part			reader (Sonnet), checked by Fable	2026-12-21
+furnishing	unclear							reader (Sonnet), checked by Fable	2026-12-21
+colonial agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+paint merchant	deal			mat:paints_colours				reader (Sonnet) 2026-12-21	2026-12-21
+restaurateur	service							reader (Sonnet) 2026-12-21	2026-12-21
+court dressmaker	make	proc:dressmaking			same			reader (Sonnet) 2026-12-21	2026-12-21
+coachmaker	make	proc:carriage_building			same			reader (Sonnet) 2026-12-21	2026-12-21
+varnish maker	make	proc:varnish_making		mat:varnish	same			reader (Sonnet) 2026-12-21	2026-12-21
+barge owner	service							reader (Sonnet) 2026-12-21	2026-12-21
+wax chandler	make	proc:candle_making			same			reader (Sonnet), checked by Fable	2026-12-21
+sheep salesman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+iron dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+salt proprietor	make	proc:salt_boiling		mat:salt	part			reader (Sonnet) 2026-12-21	2026-12-21
+chronometer maker	make	proc:watch_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+metal worker	make							reader (Sonnet) 2026-12-21	2026-12-21
+timber broker	deal			mat:timber_hewn; mat:timber_sawn				reader (Sonnet) 2026-12-21	2026-12-21
+machine broker	deal							reader (Sonnet) 2026-12-21	2026-12-21
+sand merchant	deal			mat:sand				reader (Sonnet) 2026-12-21	2026-12-21
+haulier	service							reader (Sonnet) 2026-12-21	2026-12-21
+grease merchant	deal			mat:rough_fat				reader (Sonnet) 2026-12-21	2026-12-21
+civil	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+fruit dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+nut manufacturer	make	proc:bolt_screw_rivet_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+coach	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+roller maker	make							reader (Sonnet) 2026-12-21	2026-12-21
+insurance merchant	service							reader (Sonnet) 2026-12-21	2026-12-21
+blue manufacturer	make	proc:washing_blue_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+tow spinner	make	proc:flax_spinning		mat:flax_tow	part			reader (Sonnet) 2026-12-21	2026-12-21
+mahogany merchant	deal			mat:timber_hewn			doubt: timber_hewn label is fir, oak and other; mahogany is a furniture wood, fit is loose	reader (Sonnet), Fable doubt	2026-12-21
+paper agent	deal			mat:paper				reader (Sonnet) 2026-12-21	2026-12-21
+patentees manufacturer	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+woollendraper	retail							reader (Sonnet) 2026-12-21	2026-12-21
+thread manufacturer	make	proc:cotton_spinning			part		thread type not stated	reader (Sonnet) 2026-12-21	2026-12-21
+melter	make	proc:tallow_melting			part		ambiguous	reader (Sonnet) 2026-12-21	2026-12-21
+pewterer	make	proc:pewter_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+sugar broker	deal			mat:sugar				reader (Sonnet) 2026-12-21	2026-12-21
+commission warehouseman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+fly maker	make	proc:sports_goods_making			part		fishing flies	reader (Sonnet) 2026-12-21	2026-12-21
+basket manufacturer	make	proc:basket_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+tobacco broker	deal			mat:tobacco_leaf				reader (Sonnet), checked by Fable	2026-12-21
+post master	service							reader (Sonnet) 2026-12-21	2026-12-21
+agricultural implement manufacturer	make	proc:agricultural_implement_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+milk dealer	retail			mat:fresh_milk				reader (Sonnet) 2026-12-21	2026-12-21
+music hall proprietor	service							reader (Sonnet) 2026-12-21	2026-12-21
+noil merchant	deal			mat:noils				reader (Sonnet) 2026-12-21	2026-12-21
+weaver	make							reader (Sonnet) 2026-12-21	2026-12-21
+trader	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+hay salesman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+dairy man	retail			mat:fresh_milk				reader (Sonnet) 2026-12-21	2026-12-21
+alkali manufacturer	make	proc:alkali_making; proc:alkali_ammonia_soda		mat:alkali	part			reader (Sonnet) 2026-12-21	2026-12-21
+commission dealer	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+manufacturing silversmith	make	proc:silversmithing			same			reader (Sonnet) 2026-12-21	2026-12-21
+boot merchant	deal			mat:boots_shoes				reader (Sonnet) 2026-12-21	2026-12-21
+mineral merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+hat maker	make	proc:felt_hat_making; proc:silk_hat_making	trade:hat_bonnet_and_cap		part		hat type not stated	reader (Sonnet) 2026-12-21	2026-12-21
+deal merchant	deal			mat:timber_sawn				reader (Sonnet) 2026-12-21	2026-12-21
+silk broker	deal			mat:raw_silk				reader (Sonnet) 2026-12-21	2026-12-21
+basket maker	make	proc:basket_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+cabinetmaker	make	proc:cabinet_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+japaner	make	proc:soldering_tinware			part		japanned goods	reader (Sonnet) 2026-12-21	2026-12-21
+porter	service							reader (Sonnet) 2026-12-21	2026-12-21
+whip manufacturer	make	proc:saddlery_harness			part			reader (Sonnet) 2026-12-21	2026-12-21
+men midwive	service							reader (Sonnet) 2026-12-21	2026-12-21
+vinegar manufacturer	make	proc:vinegar_making		mat:vinegar	same			reader (Sonnet), checked by Fable	2026-12-21
+white lead manufacturer	make	proc:white_lead_making		mat:white_lead	same			reader (Sonnet) 2026-12-21	2026-12-21
+mechanic	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+paper hanging manufacturer	make	proc:paper_staining			same			reader (Sonnet) 2026-12-21	2026-12-21
+silk throwsters manufacturer	make	proc:silk_throwing		mat:thrown_silk	same			reader (Sonnet) 2026-12-21	2026-12-21
+tobacco dealer	deal			mat:tobacco_leaf; mat:tobacco_manufactured				reader (Sonnet) 2026-12-21	2026-12-21
+fancy box manufacturer	make	proc:fancy_article_making; proc:cardboard_box_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+manufacturing goldsmith	make	proc:silversmithing; proc:jewellery_making			part			reader (Sonnet), checked by Fable	2026-12-21
+account book maker	make	proc:stationery_making; proc:bookbinding			part			reader (Sonnet) 2026-12-21	2026-12-21
+tin manufacturer	make	proc:tinplate_making			part		tin or tinplate	reader (Sonnet) 2026-12-21	2026-12-21
+flax manufacturer	make	proc:flax_spinning; proc:linen_weaving		mat:flax	part			reader (Sonnet) 2026-12-21	2026-12-21
+hemp merchant	deal			mat:hemp				reader (Sonnet), checked by Fable	2026-12-21
+postmaster	service							reader (Sonnet) 2026-12-21	2026-12-21
+warehousesman	deal							reader (Sonnet), checked by Fable	2026-12-21
+spirit agent	deal			mat:spirits				reader (Sonnet) 2026-12-21	2026-12-21
+linen warehouseman	deal			mat:linen_piece_goods				reader (Sonnet), checked by Fable	2026-12-21
+coach manufacturer	make	proc:carriage_building			same			reader (Sonnet) 2026-12-21	2026-12-21
+coal carrier	service							reader (Sonnet) 2026-12-21	2026-12-21
+silk printer	make	proc:calico_textile_printing			part			reader (Sonnet) 2026-12-21	2026-12-21
+sculptor	make	proc:stone_dressing			part			reader (Sonnet) 2026-12-21	2026-12-21
+marine insurance broker	service							reader (Sonnet) 2026-12-21	2026-12-21
+trimming warehouseman	deal							reader (Sonnet) 2026-12-21	2026-12-21
+licensed victuallers merchant	service						doubt: splitting artefact: victualler (service) joined to merchant (deal)	reader (Sonnet), Fable doubt	2026-12-21
+mineral manufacturer	make	proc:aerated_water_making			part		mineral water assumed; doubt: mineral water is only assumed; heading is truncated	reader (Sonnet), Fable doubt	2026-12-21
+packing case manufacturer	make	proc:packing_case_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+fent merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+paper bag manufacturer	make	proc:paper_bag_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+carriage proprietor	service							reader (Sonnet) 2026-12-21	2026-12-21
+callico printer	make	proc:calico_textile_printing			same			reader (Sonnet) 2026-12-21	2026-12-21
+cheapside	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+london merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+wood merchant	deal			mat:timber_sawn				reader (Sonnet) 2026-12-21	2026-12-21
+yarn manufacturer	make							reader (Sonnet) 2026-12-21	2026-12-21
+hop dealer	deal			mat:hops				reader (Sonnet), checked by Fable	2026-12-21
+cook	service							reader (Sonnet) 2026-12-21	2026-12-21
+cork cutter	make	proc:cork_cutting		mat:cork	same			reader (Sonnet), checked by Fable	2026-12-21
+silver smith	make	proc:silversmithing			same			reader (Sonnet) 2026-12-21	2026-12-21
+feather merchant	deal							reader (Sonnet), checked by Fable	2026-12-21
+earthenware merchant	deal			mat:china_earthenware				reader (Sonnet) 2026-12-21	2026-12-21
+quarry proprietor	make	proc:stone_quarrying			part			reader (Sonnet) 2026-12-21	2026-12-21
+potato dealer	deal							reader (Sonnet) 2026-12-21	2026-12-21
+caterer	service							reader (Sonnet) 2026-12-21	2026-12-21
+shop fitter	make	proc:joinery			part			reader (Sonnet) 2026-12-21	2026-12-21
+motor	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+edge tool maker	make	proc:edge_tool_file_saw_making			same			reader (Sonnet), checked by Fable	2026-12-21
+notary	service							reader (Sonnet) 2026-12-21	2026-12-21
+raff merchant	deal			mat:timber_sawn			raff yard = timber	reader (Sonnet) 2026-12-21	2026-12-21
+whiting manufacturer	make	proc:whiting_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+bobbin turner	make	proc:wood_turning			same			reader (Sonnet) 2026-12-21	2026-12-21
+proctor	service							reader (Sonnet) 2026-12-21	2026-12-21
+woollen spinner	make	proc:woollen_carding_spinning			same			reader (Sonnet) 2026-12-21	2026-12-21
+silversmiths salesman	retail							reader (Sonnet) 2026-12-21	2026-12-21
+musical instrument seller	retail							reader (Sonnet) 2026-12-21	2026-12-21
+stiffener	make	proc:textile_finishing			part			reader (Sonnet) 2026-12-21	2026-12-21
+spindle manufacturer	make	proc:machinery_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+printseller	retail							reader (Sonnet) 2026-12-21	2026-12-21
+varnish merchant	deal			mat:varnish				reader (Sonnet) 2026-12-21	2026-12-21
+machinery merchant	deal							reader (Sonnet) 2026-12-21	2026-12-21
+window blind manufacturer	make	proc:soft_furnishing_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+mat manufacturer	make	proc:coir_mat_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+public accountants agent	service							reader (Sonnet) 2026-12-21	2026-12-21
+cotton cloth manufacturer	make	proc:cotton_weaving			same			reader (Sonnet) 2026-12-21	2026-12-21
+corset manufacturer	make	proc:corset_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+carting agent	service							reader (Sonnet), checked by Fable	2026-12-21
+forage merchant	deal			mat:cattle_foods				reader (Sonnet) 2026-12-21	2026-12-21
+children's outfitter	retail							reader (Sonnet) 2026-12-21	2026-12-21
+worsted coating manufacturer	make	proc:worsted_weaving			same			reader (Sonnet), checked by Fable	2026-12-21
+spade manufacturer	make	proc:agricultural_implement_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+machine ruler	make	proc:bookbinding			part		ruling	reader (Sonnet) 2026-12-21	2026-12-21
+purveyor	unclear							reader (Sonnet) 2026-12-21	2026-12-21
+lead manufacturer	make	proc:lead_goods_making			part			reader (Sonnet) 2026-12-21	2026-12-21
+hoyman	service							reader (Sonnet), checked by Fable	2026-12-21
+music publisher	service							reader (Sonnet) 2026-12-21	2026-12-21
+machine builder	make	proc:machinery_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+seed broker	deal							reader (Sonnet) 2026-12-21	2026-12-21
+gentlemen's outfitter	retail							reader (Sonnet) 2026-12-21	2026-12-21
+shirtmaker	make	proc:shirt_underclothing_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+debt collector	service							reader (Sonnet) 2026-12-21	2026-12-21
+engine maker	make	proc:engine_building			same			reader (Sonnet) 2026-12-21	2026-12-21
+house carpenter	make	proc:joinery; proc:building_construction			part			reader (Sonnet), checked by Fable	2026-12-21
+corset maker	make	proc:corset_making			same			reader (Sonnet) 2026-12-21	2026-12-21
+woollen drapers dealer	retail							reader (Sonnet) 2026-12-21	2026-12-21
+bridle cutter	make	proc:saddlery_harness			same			reader (Sonnet) 2026-12-21	2026-12-21
+turpentine distiller	make	proc:turpentine_making		mat:turpentine_oil	same			reader (Sonnet) 2026-12-21	2026-12-21
+brass manufacturer	make	proc:brass_founding; proc:brassware_making		mat:brass	part			reader (Sonnet) 2026-12-21	2026-12-21
+bread baker	make	proc:bread_baking			same			reader (Sonnet) 2026-12-21	2026-12-21
+spice dealer	deal							reader (Sonnet), checked by Fable	2026-12-21
+locksmith	make	proc:lock_making			same			reader (Sonnet), checked by Fable	2026-12-21
