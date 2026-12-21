@@ -98,9 +98,9 @@ mat:leather_dressed	Leather, dressed (curried or tawed)	substance	hides_skins
 mat:leather_japanned	Leather, varnished, japanned or enamelled	substance	hides_skins	
 mat:tobacco_leaf	Tobacco, unmanufactured	substance	foods	
 mat:quicksilver	Quicksilver (mercury)	substance	metals_ores	
-mat:oleine	"Oleine (commercial oleic acid, ""red oil"", ""wool oil"")"	substance	fats_oils	No heading. Evidence: Thorpe 1893 and Lewkowitsch 1904 name it as the candle works' liquid product.
+mat:oleine	"Oleine (commercial oleic acid, ""red oil"", ""wool oil"")"	substance	fats_oils	No customs heading: a home by-product, the liquid acid pressed from the candle works' stearine cakes (Thorpe 1893; Lewkowitsch 1904); its imports are reached through the inputs of candle making.
 mat:rough_fat	Rough fat from slaughterhouses	substance	slaughterhouse_residues	Home material, never passed customs.
-mat:palm_kernel_oil	Palm-kernel oil	substance	fats_oils	"No heading found for the oil; ""Nuts and Kernels for expressing Oil"" (htc:0223) is the seed, not the oil."
+mat:palm_kernel_oil	Palm-kernel oil	substance	fats_oils	"No customs heading for the oil: it was pressed in England from imported kernels (Spons 1882, ii, p. 1408), which the ledgers enter under ""Nuts and Kernels for expressing Oil"" (htc:0223; see mat:palm_kernels). Any oil imported ready made would fall under an unenumerated oil heading."
 mat:ammoniacal_liquor	Ammoniacal (gas) liquor	substance	coal_carbonisation	"Home material; the 1907 Census prints ""Ammoniacal Liquor"" as a product line (Cd. 6320, p. 834)."
 mat:bone_tar	Bone tar	substance	slaughterhouse_residues	
 mat:spent_oxide	Spent oxide of the gasworks	substance	sulphur_materials	Home material.
@@ -337,7 +337,7 @@ mat:woad	Woad	substance	dyestuffs_pigments	Named from its commodity heading; not
 mat:basic_slag	Basic slag	substance	minerals_clays	Named from its commodity heading; not reviewed as a material.
 mat:oxalic_acid	Oxalic Acid	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
 mat:soft_soap	Soft soap (potash soap)	substance	fats_oils	"No customs heading of its own: the ledgers print it under ""Soap"" (htc:0094) with hard soap (mat:hard_soap has its own ""Soap, Hard"" heading, htc:1268)."
-mat:caustic_potash	Caustic potash	substance	alkali_acid	No customs heading of its own.
+mat:caustic_potash	Caustic potash	substance	alkali_acid	No customs heading of its own: a home product, bought from the alkali-maker in iron drums (Hurst 1904, p. 27), where larger makers made their own; Thorpe 1893, vol. 3, p. 282 names muriate of potash (mat:muriate_of_potash) as a base for making it.
 mat:muriate_of_potash	Muriate of potash (potassium chloride)	substance	alkali_acid	Stassfurt salt; Thorpe 1893, vol. 3, p. 282 names it as a base for making caustic potash.
 mat:boiled_off_liquor	Boiled-off liquor (silk soap liquor)	substance	fats_oils	A by-product of silk boiling-off, reused in silk dyeing (Hurst 1904, pp. 42, 53).
 mat:sour_milk_whey	Sour milk, buttermilk and sour whey (bleachers' sours)	substance	foods	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
@@ -418,3 +418,4 @@ mat:northern_pine	Northern pine (Scotch or Baltic fir; red or yellow deal)	subst
 mat:white_deal	White deal (Norway spruce)	substance	timber_wood	Abies excelsa: the white or Christiania deal of the market (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2014). Added 2026-12-21; definition not yet written.
 mat:american_white_pine	American white pine (Weymouth pine)	substance	timber_wood	Pinus strobus of Canada and the northern United States, shipped as logs and deals (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2019). Added 2026-12-21; definition not yet written.
 mat:american_spruce	American spruce	substance	timber_wood	The spruce firs of British North America, as planks and deals (Spons ii, 1882, p. 2021, American white spruce). Added 2026-12-21; definition not yet written.
+mat:palm_kernels	Palm kernels	substance	oilseeds	The kernel of the oil-palm nut, shipped from West Africa and crushed in Europe for palm-kernel oil; Spons 1882 calls the same goods palm-nuts. Definition not yet written.
