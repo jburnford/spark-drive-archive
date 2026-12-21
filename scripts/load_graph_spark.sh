@@ -26,7 +26,7 @@ ssh spark bash -s <<EOF
 set -euo pipefail
 cd $BASE/import
 docker rm -f $NAME >/dev/null 2>&1 || true
-nodes=\$(for f in commodity substance industry place port source flow listing claim; do printf -- ' --nodes=/import/%s.csv' \$f; done)
+nodes=\$(for f in commodity substance industry place port source flow listing claim trade process material mapindustry works firm ttjroute ttjcargo archivepages tamentions ceylonimport; do printf -- ' --nodes=/import/%s.csv' \$f; done)
 rels=\$(for f in rel_*.csv; do printf -- ' --relationships=/import/%s' \$f; done)
 docker run --rm --user \$(id -u):\$(id -g) -v $BASE/data:/data -v $BASE/import:/import -v $BASE/logs:/logs $IMAGE \
   neo4j-admin database import full neo4j --overwrite-destination=true --multiline-fields=true \
@@ -51,6 +51,15 @@ CREATE CONSTRAINT port_id IF NOT EXISTS FOR (n:Port) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT industry_id IF NOT EXISTS FOR (n:Industry) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT substance_id IF NOT EXISTS FOR (n:Substance) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT source_id IF NOT EXISTS FOR (n:Source) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT trade_id IF NOT EXISTS FOR (n:Trade) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT process_id IF NOT EXISTS FOR (n:Process) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT material_id IF NOT EXISTS FOR (n:Material) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT works_id IF NOT EXISTS FOR (n:Works) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT firm_id IF NOT EXISTS FOR (n:Firm) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT mapindustry_id IF NOT EXISTS FOR (n:MapIndustry) REQUIRE n.id IS UNIQUE;
+CREATE INDEX works_name IF NOT EXISTS FOR (n:Works) ON (n.name);
+CREATE INDEX ttjroute_year IF NOT EXISTS FOR (n:TtjRoute) ON (n.year);
+CREATE INDEX ttjcargo_year IF NOT EXISTS FOR (n:TtjCargo) ON (n.year);
 CREATE INDEX flow_year IF NOT EXISTS FOR (n:Flow) ON (n.year);
 CREATE INDEX listing_edition IF NOT EXISTS FOR (n:Listing) ON (n.edition);
 CREATE INDEX claim_type IF NOT EXISTS FOR (n:Claim) ON (n.claim_type);
