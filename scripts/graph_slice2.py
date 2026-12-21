@@ -4,7 +4,7 @@ Called by build_graph.py after slice 1, with its writer and its commodity, port 
 
 Nodes                                         Relationships
   Trade        {id: trade:…}  Cd. 6320 trade     (Process)-[:IN_TRADE {placement}]->(Trade)
-  Process      {id: proc:…}                      (Process)-[:TAKES|YIELDS {link_id, counts, …, quote}]->(Material)
+  Process      {id: proc:…}                      (Process|Trade)-[:TAKES|YIELDS {link_id, counts, …, quote}]->(Material)  (from the Trade when the quote names no process)
   Material     {id: mat:…}                       (Material)-[:MAPS_TO {relation, basis}]->(Commodity)
   MapIndustry  {id: draft:…}  the map's list     (MapIndustry)-[:MAY_BE_TRADE {relation, basis, processes}]->(Trade)
   Works        {id: os1893_0565}  one OS label   (MapIndustry)-[:WITHIN {relation}]->(Industry)   the 18 of slice 1
@@ -105,9 +105,12 @@ def add(W, root, concepts, gaz, place):
             grade[r["link_id"]] = r["grade"]
     inputs, outputs = set(), set()
     for l in read_tsv(cur / "curated_v5_links.tsv"):
-        if l["process_id"] not in procs:
+        src = l["process_id"]
+        if src not in procs:   # the quote names no process: the link hangs on the trade itself
             stats["link_at_trade_level_only"] += 1
-            continue
+            src = l["trade_id"]
+            if src not in trades:
+                continue
         why = eligibility.why_not(l) or ""
         out = l["direction"] == "output"
         for mid in [m.strip() for m in l["material_ids"].split(";") if m.strip()]:
@@ -119,7 +122,7 @@ def add(W, root, concepts, gaz, place):
                     R3 + ["link_id", "relation", "yield_kind", "role_basis", "slice", "source_year", "counts:boolean",
                           "why_not", "grade", "evidence_kind", "place_scope", "year_scope", "practice",
                           "material_as_printed", "citation", "quote"],
-                    [l["process_id"], mid, "YIELDS" if out else "TAKES", l["link_id"], l["relation"], l["yield_kind"],
+                    [src, mid, "YIELDS" if out else "TAKES", l["link_id"], l["relation"], l["yield_kind"],
                      l["role_basis"], l["slice"], l["source_year"] or None, str(not why).lower(), why,
                      grade.get(l["link_id"], ""), l["evidence_kind"], l["place_scope"], l["year_scope"], l["practice"],
                      l["material_label"], l["source_citation"], l["quote"]])
