@@ -278,6 +278,11 @@ def main():
             sys.exit(f"crosswalk relation {x['relation']!r} ({x['material_id']} {x['concept_id']}) has no SKOS mapping")
         if x["material_id"] in used_m:
             add((iri("material", x["material_id"]), MAP[x["relation"]], iri("commodity", x["concept_id"])))
+            if x["relation"] == "joint_heading":
+                # SKOS has no predicate for "one of several goods entered together under this heading", so a joint
+                # heading and a merely related one would both be skos:relatedMatch. The published isCombinedInConcept
+                # keeps them apart: a value under the heading is not all this material's (Tallow and Stearine).
+                add((iri("material", x["material_id"]), T("isCombinedInConcept"), iri("commodity", x["concept_id"])))
 
     # --- evidence: one assertion per link and material, one quote per link -------------------------------
     n_ass = 0; n_audit = 0

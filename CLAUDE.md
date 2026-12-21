@@ -62,6 +62,12 @@ text claims (with quote, page and printing year), all tied to places and sources
   1892), and text claims by place and period. Every row says how it reached the input (`how`):
   the input itself, the same goods, a narrower kind, a joint heading that includes it, or another good
   printed with it under a joint heading (Madder Root for Madder). Read the last two before adding them up.
+- **From a works to its inputs:** `bash scripts/cypher.sh < scripts/queries/works_chain.cypher`, after setting
+  `$works` (an OS record id from `industry_sites/london/`, e.g. `os1893_0565`) and `$years`. It goes from the works
+  to the Cd. 6320 trades it may belong to, their processes, the materials they took (with source and quote), the
+  customs headings those map to, and CUST 4, Urquhart and text claims for the headings. It shows what works of that
+  kind could have used, never what the works bought; read `trade_relation`, `counts` and `heading_relation` on
+  each row.
 - **Rebuild** (after any table changes): `python3 scripts/build_graph.py && bash scripts/load_graph_spark.sh`
   (about a minute). The graph is never edited by hand: fix the curated tables, then rebuild.
 - **Model:** `(Flow|Listing|Claim)-[:OF]->(Commodity)`, `(Flow)-[:FROM]->(Place)`,
@@ -69,6 +75,14 @@ text claims (with quote, page and printing year), all tied to places and sources
   `(Flow|Listing|Claim)-[:IN]->(Source)`, `(Commodity)-[:USED_IN]->(Industry)`,
   `(Commodity)-[:SAME_GOODS_AS|INCLUDES]-(Commodity)`, `(Commodity)-[:FORM_OF]->(Substance)`,
   `(Claim)-[:OF_SUBSTANCE]->(Substance)`. Details in `scripts/build_graph.py`.
+  Slice 2 (`scripts/graph_slice2.py`, read its docstring before using a path):
+  `(Works)-[:CLASSED_AS]->(MapIndustry)-[:MAY_BE_TRADE]->(Trade)<-[:IN_TRADE]-(Process)-[:TAKES|YIELDS]->(Material)-[:MAPS_TO]->(Commodity)`,
+  `(Firm)-[:NAMED_AT]->(Works)`, `(MapIndustry)-[:WITHIN]->(Industry)`, `(TtjRoute)-[:FROM_PORT|TO_PORT]->(Port)`,
+  `(TtjCargo)-[:AT]->(Port)`, `(TtjCargo|ArchivePages|TaMentions|CeylonImport)-[:OF]->(Commodity)`,
+  `(ArchivePages)-[:NAMES_PLACE]->(Place)`. `MAY_BE_TRADE` comes from
+  `industry_sites/london/curated_draft_industry_v5_trades.tsv` (all rows `proposed` until reviewed). TAKES and
+  YIELDS carry `counts` (false for foreign, carried-over or former practice) and `why_not`. A TtjRoute and a
+  TtjCargo that share a port and year are not a shipment. The Economist's produce paragraphs are not loaded.
 - **Withheld values:** a commodity-year whose CUST 4 value is known to be short (a value the OCR could not
   read, or an error found by hand in `curated_cust4_withheld.tsv`) is listed in `cust4_values_withheld.tsv`,
   flagged `value_withheld` / `year_withheld` on its ledger lines and `withheld` on its Flows. Leave it out of

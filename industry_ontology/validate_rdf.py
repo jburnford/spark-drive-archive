@@ -157,6 +157,11 @@ def run(g, jl=None, shacl=True):
         got = [p for p in skos_maps if (m, p, c) in g]
         if (m, RDF.type, SKOS.Concept) in g and got != [want[x["relation"]]]:
             fail(f"{x['material_id']} -> {x['concept_id']}: {x['relation']} exported as {[p.n3() for p in got]}")
+        # a joint heading, and only a joint heading, also says the material is one of the goods combined in it
+        joint = (m, URIRef(BASE + "ontology/isCombinedInConcept/#resource"), c) in g
+        if (m, RDF.type, SKOS.Concept) in g and joint != (x["relation"] == "joint_heading"):
+            fail(f"{x['material_id']} -> {x['concept_id']}: {x['relation']} "
+                 f"{'has' if joint else 'lacks'} isCombinedInConcept")
 
     mapped = {o for p in (SKOS.closeMatch, SKOS.narrowMatch, SKOS.broadMatch, SKOS.relatedMatch, SKOS.exactMatch)
               for o in g.objects(None, p) if str(o).startswith(BASE + "id/")}
