@@ -14,7 +14,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TABLE = HERE / "curated" / "curated_v5_link_reviews.tsv"
 ROUND_ORDER = ["pilot_20261217", "pilot_gaps_20261217", "eb_check_20261217", "u_recheck_20261217",
-               "regrade_20261217", "round3_fixes_20261217", "stage2_20261221"]
+               "regrade_20261217", "round3_fixes_20261217", "stage2_20261221",
+               "eb1911_20261223"]
 GRADES = {"B", "C", "T", "U"}
 METHODS = {"mechanical", "model_reviewed", "human_adjudicated"}
 
