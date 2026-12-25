@@ -28,6 +28,11 @@ RETURN c.id AS input_id, c.label AS input, u.role_label AS role, u.citation AS e
        [s IN sibs WHERE NOT s IN xs AND NOT s IN downs AND NOT s IN ups | s.label] AS printed_with_it
 ORDER BY role, input;
 
+// 1b. What the industry makes, of the goods in the vocabulary (never counted among its inputs below)
+MATCH (c:Commodity)-[u:PRODUCT_OF]->(:Industry {label: $industry})
+RETURN c.id AS product_id, c.label AS product, u.citation AS evidence, u.quote AS quote
+ORDER BY product;
+
 // 2. CUST 4: value by origin (place as it was) in each year, by the heading it was printed under.
 //    A commodity-year whose value is known to be short (f.withheld, see layer2_llm/cust4/cust4_values_withheld.tsv)
 //    is returned with value_pounds null and the reason in `withheld`: do not add it up or chart it.

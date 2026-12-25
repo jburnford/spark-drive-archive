@@ -8,7 +8,7 @@
     "curated_concept_relations.tsv": 99,
     "curated_doc_tier_decisions.tsv": 299,
     "curated_end_use_added_links.tsv": 10,
-    "curated_end_use_link_decisions.tsv": 120,
+    "curated_end_use_link_decisions.tsv": 125,
     "curated_field_fixes.tsv": 172,
     "curated_gazetteer_forms.tsv": 338,
     "curated_overrides.tsv": 290,
@@ -65,8 +65,8 @@
   },
   "entity_pages": {
     "base": "https://jimclifford.ca/spark-drive-archive/",
-    "sha256": "f1fa9743a4a2d25de0da4d379d8facc32e71a37b01ffa781531eb8b24351364e",
-    "count": 3891,
+    "sha256": "4f8a8e48fb1e55532bfd9f795e1392a1d5ae84762e3085b48b285ce706db48ba",
+    "count": 3893,
     "crosswalk": "docs/identifier-crosswalk.tsv"
   },
   "sources": {
@@ -144,8 +144,8 @@
       "bytes": 7181
     },
     "human_trade/layer1_human/grounding/curated_end_use_link_decisions.tsv": {
-      "sha256": "98fd416d490ec8e464b6c098baf8fe384cd3719376882e5e4f08d61ceb7843ad",
-      "bytes": 20950
+      "sha256": "a11d25f5e301d00b55022b6796b57369b66948095648ac74bf9f33d227a064a5",
+      "bytes": 21718
     },
     "human_trade/layer1_human/grounding/curated_field_fixes.tsv": {
       "sha256": "730ec8e06439807cf51b85c33dbec2fd485916cb7076faa2a6e0d788a26caeab",
@@ -180,20 +180,20 @@
       "bytes": 6650
     },
     "human_trade/layer1_human/grounding/end_use_network_links.jsonl": {
-      "sha256": "692ebf14213b4d45d46bd42b3ca6713eab9f0201c43eb8be0f9177e6ad544553",
-      "bytes": 474267
+      "sha256": "1e65be5c6f4615bc6edfa736c9d1efedaf76e66c1d535ec04b84b34ea69a84bc",
+      "bytes": 474796
     },
     "human_trade/layer1_human/grounding/end_use_network_links.tsv": {
-      "sha256": "40511d6e9d9723a2c88682a6186cfac346fe70791c7f787201c606042b8db6d4",
-      "bytes": 202246
+      "sha256": "7b33e5861bb6b9529a14b185573712a8d641c17cb8c6800b5a7994eb423d91db",
+      "bytes": 202146
     },
     "human_trade/layer1_human/grounding/end_use_network_skos.jsonld": {
-      "sha256": "5a766e41ebbad9ba4f72a1d05cf2b268514c7081eddaac2ad1d76c25c612f5a3",
-      "bytes": 970285
+      "sha256": "cc0eb1f14a9f0f2c7234ea28f7712ecb7f4ee9f61c577b2855cb6b5dc9920349",
+      "bytes": 972110
     },
     "human_trade/layer1_human/grounding/end_use_network_skos.ttl": {
-      "sha256": "0f1938e4ccfd20d6338ce22de5b32dd1eaf590d9174e3ec38ab4dcc6d5935d9b",
-      "bytes": 761846
+      "sha256": "67fd3a4a039e42ea15acebfb33f43ca77ed9ef263d8e989d313161131bc38d9c",
+      "bytes": 763037
     },
     "human_trade/layer1_human/grounding/htc_id_registry.tsv": {
       "sha256": "d2f8a731d761b21b59a61ec608231f0fa01136a2598c9a204d071e341f7f9efd",
@@ -208,8 +208,8 @@
       "bytes": 345036
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "fdffa78491377d8587e8328509b84fd217c754491ab915a970da1e2e64e94f02",
-      "bytes": 4631481
+      "sha256": "c67013e59dd571873ee2e5b7925c26b3bdcbf84c30bc8f12f598fb971209db37",
+      "bytes": 4632282
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
       "sha256": "f5a740c0e7891261b5ad972c025ae6c0e66e1c018909586f707ca744e4b421db",
@@ -252,19 +252,19 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "fdffa78491377d8587e8328509b84fd217c754491ab915a970da1e2e64e94f02",
-      "bytes": 4631481
+      "sha256": "c67013e59dd571873ee2e5b7925c26b3bdcbf84c30bc8f12f598fb971209db37",
+      "bytes": 4632282
     },
     "docs/data/global-ghost-acres.ttl.gz": {
-      "sha256": "c6f395a6155023c4b0d02ac569424ef84f027e30991fb34d1dec575c3ef7f0e9",
-      "bytes": 519370
+      "sha256": "243f51219bfd9735eb9f9aea2d41830b5a6c6bd78a9d535704f0904292a44b43",
+      "bytes": 519677
     },
     "docs/data/open-empire.ttl.gz": {
-      "sha256": "c6f395a6155023c4b0d02ac569424ef84f027e30991fb34d1dec575c3ef7f0e9",
-      "bytes": 519370
+      "sha256": "243f51219bfd9735eb9f9aea2d41830b5a6c6bd78a9d535704f0904292a44b43",
+      "bytes": 519677
     },
     "docs/void.ttl": {
-      "sha256": "341bc6c009ec50eb4994d2b32664b866fb4cd5e07cc76faa98932be9cc176979",
+      "sha256": "fb41ed0e02c2996c9069f82a9ef5e724db63c86430267178e570540a1bda889c",
       "bytes": 573
     },
     "docs/.nojekyll": {

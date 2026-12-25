@@ -58,6 +58,7 @@ ROLE_LABELS = {
     "filler_or_admixture": "Binder, Dairy, Fibre & Admixture",
     "preservative_or_coating": "Preservative, Coating & Caulking",
     "refractory_material": "Refractory, Crucible & Mould Material",
+    "product": "Product of the Industry",   # made by the industry, not an input to it
 }
 
 # ============================================================================
@@ -1322,8 +1323,10 @@ def apply_curated_link_decisions(links):
     dec = {}
     with open(LINK_DECISIONS_PATH, encoding="utf-8") as fh:
         for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"):
-            if r["action"] not in ("drop", "repoint", "prune"):
+            if r["action"] not in ("drop", "repoint", "prune", "role"):
                 raise ValueError(f"curated_end_use_link_decisions.tsv: bad action {r['action']}")
+            if r["action"] == "role" and not r["new_role"]:
+                raise ValueError(f"curated_end_use_link_decisions.tsv: action role needs a new_role: {r}")
             if not r["rationale"].strip():
                 raise ValueError("curated_end_use_link_decisions.tsv: missing rationale")
             dec[(r["industry_id"], r["commodity_id"])] = r
@@ -1430,7 +1433,7 @@ EVIDENCE_TERMS = [
     ("oe:assertsCommodity", "owl:ObjectProperty", "commodity of the end-use assertion"),
     ("oe:assertsIndustry", "owl:ObjectProperty", "industry of the end-use assertion"),
     ("oe:hasEvidence", "owl:ObjectProperty", "passage offered as evidence for the assertion"),
-    ("oe:productionRole", "owl:DatatypeProperty", "role of the commodity in the industry"),
+    ("oe:productionRole", "owl:DatatypeProperty", "role of the commodity in the industry (product: the industry makes it; every other role is an input)"),
     ("oe:reviewStatus", "owl:DatatypeProperty", "reviewed | mined_multiple_quotes | mined_single_quote (keyword-mined, not yet read by a reviewer)"),
     ("oe:quoteText", "owl:DatatypeProperty", "verbatim text of the passage"),
     ("oe:retrievalMode", "owl:DatatypeProperty", "how the passage was retrieved (direct sentence or essay context)"),
@@ -1655,6 +1658,18 @@ def main():
             "rdfs:domain": {"@id": "skos:Concept"}, "rdfs:range": {"@id": "skos:Concept"},
             "owl:inverseOf": {"@id": "oe:usedInIndustry"},
         },
+        {
+            "@id": "oe:madeByIndustry", "@type": "owl:ObjectProperty",
+            "rdfs:label": {"@value": "commodity made by manufacturing industry", "@language": "en"},
+            "rdfs:domain": {"@id": "skos:Concept"}, "rdfs:range": {"@id": "skos:Concept"},
+            "owl:inverseOf": {"@id": "oe:makesCommodity"},
+        },
+        {
+            "@id": "oe:makesCommodity", "@type": "owl:ObjectProperty",
+            "rdfs:label": {"@value": "manufacturing industry makes commodity", "@language": "en"},
+            "rdfs:domain": {"@id": "skos:Concept"}, "rdfs:range": {"@id": "skos:Concept"},
+            "owl:inverseOf": {"@id": "oe:madeByIndustry"},
+        },
     ]
 
     jld_graph += [{"@id": pid, "@type": ptype, "rdfs:label": {"@value": plabel, "@language": "en"}} for pid, ptype, plabel in EVIDENCE_TERMS]
@@ -1669,7 +1684,7 @@ def main():
     # IRIs are stable (industry + commodity notation); no blank nodes.
     for r in links:
         aid = f"oe:use_{r['industry_id'].split('ind_')[-1]}__{r['commodity_id'].split(':')[1]}"
-        lbl = f"{r['commodity_label']} used in {r['industry_label']}"
+        lbl = f"{r['commodity_label']} {'made by' if r['production_role'] == 'product' else 'used in'} {r['industry_label']}"
         qids = [f"{aid}__q{i}" for i in range(1, len(r["evidence_quotes"]) + 1)]
         node = {"@id": aid, "@type": "oe:EndUseAssertion", "rdfs:label": {"@value": lbl, "@language": "en"},
                 "oe:assertsCommodity": {"@id": r["commodity_id"]}, "oe:assertsIndustry": {"@id": r["industry_id"]},
@@ -1688,7 +1703,8 @@ def main():
                               "oe:retrievalMode": q["mode"]})
 
     for ind_id, cfg in INDUSTRIES.items():
-        inputs = [r["commodity_id"] for r in by_ind[ind_id]]
+        inputs = [r["commodity_id"] for r in by_ind[ind_id] if r["production_role"] != "product"]
+        products = [r["commodity_id"] for r in by_ind[ind_id] if r["production_role"] == "product"]
         node = {
             "@id": ind_id, "@type": ["skos:Concept", "crm:E55_Type"],
             "rdfs:label": {"@value": cfg["label"], "@language": "en"},
@@ -1699,16 +1715,21 @@ def main():
         }
         if inputs:
             node["oe:usesCommodityInput"] = [{"@id": x} for x in inputs]
+        if products:
+            node["oe:makesCommodity"] = [{"@id": x} for x in products]
         jld_graph.append(node)
 
     for cid, clinks in sorted(by_comm.items()):
-        inds = [r["industry_id"] for r in clinks]
         lbl = clinks[0]["commodity_label"]
-        jld_graph.append({
+        node = {
             "@id": cid, "@type": ["skos:Concept", "crm:E55_Type"],
             "rdfs:label": {"@value": lbl, "@language": "en"},
-            "oe:usedInIndustry": [{"@id": x} for x in inds],
-        })
+        }
+        for prop, made in (("oe:usedInIndustry", False), ("oe:madeByIndustry", True)):
+            inds = [{"@id": r["industry_id"]} for r in clinks if (r["production_role"] == "product") == made]
+            if inds:
+                node[prop] = inds
+        jld_graph.append(node)
 
     write_graph(GROUND / "end_use_network_skos.jsonld", {
         "@context": {
@@ -1744,7 +1765,7 @@ def main():
         f"**Totals:** **{len(INDUSTRIES)}** industries · **{len(links):,}** commodity→industry links · **{len(by_comm):,}** distinct commodities (`{sum(1 for c in by_comm if not c.startswith('htc:doc_'))}` Layer-1 customs + `{sum(1 for c in by_comm if c.startswith('htc:doc_'))}` Document-Attested) · **{sum(r['mention_count'] for r in links):,}** keyword-matched sentences (mentions; the links file shows up to 3 verbatim quotes per link).",
         "",
         "## Overview Table",
-        "| Industry | Sector | Inputs | Layer-1 | Doc-Attested | Sentences | Top Multi-Book Inputs |",
+        "| Industry | Sector | Inputs and products | Layer-1 | Doc-Attested | Sentences | Top Multi-Book Inputs |",
         "|---|---|---:|---:|---:|---:|---|",
     ]
     for ind_id, cfg in INDUSTRIES.items():

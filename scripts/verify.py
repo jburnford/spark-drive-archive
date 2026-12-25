@@ -63,9 +63,16 @@ def main():
     fwd = set(net.subject_objects(oe("usedInIndustry")))
     inv = {(o, s) for s, o in net.subject_objects(oe("usesCommodityInput"))}
     check("every end-use link has its inverse", fwd == inv)
+    made = set(net.subject_objects(oe("madeByIndustry")))
+    check(f"every product link has its inverse, a vocabulary concept, and is not also an input ({len(made)})",
+          made == {(o, s) for s, o in net.subject_objects(oe("makesCommodity"))} and {s for s, _ in made} <= members
+          and not made & fwd)
     asserts = set(net.subjects(RDF.type, oe("EndUseAssertion")))
+    check("the product role and the product links agree",
+          {a for a in asserts if (a, oe("productionRole"), Literal("product")) in net}
+          == {a for a in asserts if (next(net.objects(a, oe("assertsCommodity"))), next(net.objects(a, oe("assertsIndustry")))) in made})
     pairs = {(next(net.objects(a, oe("assertsCommodity"))), next(net.objects(a, oe("assertsIndustry")))) for a in asserts}
-    check(f"every end-use link has an evidence record ({len(asserts)})", bool(asserts) and pairs == fwd)
+    check(f"every end-use link has an evidence record ({len(asserts)})", bool(asserts) and pairs == fwd | made)
     check("every evidence record cites at least one passage", all(any(net.objects(a, oe("hasEvidence"))) for a in asserts))
 
     registry = sum(1 for _ in open(GROUND / "htc_id_registry.tsv", encoding="utf-8")) - 1
