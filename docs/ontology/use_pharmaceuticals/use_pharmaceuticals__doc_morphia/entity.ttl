@@ -5,9 +5,10 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Morphia used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Morphia made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): The alkaloid extracted from opium by the manufacturing chemist (Simmonds 1892, Ure 1840); opium is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/doc/doc_morphia/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q1/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q2/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q3/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_multiple_quotes" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .

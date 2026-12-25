@@ -5,9 +5,10 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_calomel/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Calomel used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Calomel made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): A preparation of mercury; Ure gives the process as worked at Apothecaries' Hall. Quicksilver is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/doc/doc_calomel/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q1/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q2/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_multiple_quotes" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .

@@ -20,6 +20,6 @@
     <ontology/groundingStatus/#resource> "document_attested_grounded" ;
     <ontology/harvestMode/#resource> "unclassified" ;
     <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/madeByIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" ;
-    <ontology/subsumedInCustomsHeading/#resource> <id/01/0122/#concept> ;
-    <ontology/usedInIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
+    <ontology/subsumedInCustomsHeading/#resource> <id/01/0122/#concept> .

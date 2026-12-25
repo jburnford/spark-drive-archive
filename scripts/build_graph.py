@@ -13,6 +13,7 @@ Nodes                                   Relationships
   Substance  {id: htc:sub_…}              (Commodity)-[:INCLUDES]->(Commodity)        narrower kinds, combined parts
   Industry   {id: oe:ind_…}               (Commodity)-[:FORM_OF]->(Substance)         the vocabulary's substance group
   Place      {id: QID or minted id}       (Commodity)-[:USED_IN {role, quote, citation}]->(Industry)
+                                            (Commodity)-[:PRODUCT_OF {same}]->(Industry)   made, not an input
   Port       {id: oep:port_…}             (Port)-[:IS_PLACE]->(Place)
   Source     {id: src:…}                  (Flow|Listing|Claim)-[:OF]->(Commodity)
   Flow       CUST 4: value of one          (Flow)-[:FROM {relation}]->(Place)
@@ -246,7 +247,8 @@ def main():
         if r["commodity_id"] in concepts:
             W.write("rel_used_in", [":START_ID", ":END_ID", ":TYPE", "role", "role_label", "books:int",
                                     "mentions:int", "citation", "uri", "quote", "review_status"],
-                    [r["commodity_id"], r["industry_id"], "USED_IN", r["production_role"],
+                    [r["commodity_id"], r["industry_id"],
+                     "PRODUCT_OF" if r["production_role"] == "product" else "USED_IN", r["production_role"],
                      r["production_role_label"], r["book_count"] or None, r["mention_count"] or None,
                      r["primary_citation"], r["primary_uri"], r["primary_quote"],
                      review.get((r["industry_id"], r["commodity_id"]), "")])

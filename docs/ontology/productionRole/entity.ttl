@@ -5,4 +5,4 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <ontology/productionRole/#resource> a owl:DatatypeProperty ;
-    rdfs:label "role of the commodity in the industry"@en .
+    rdfs:label "role of the commodity in the industry (product: the industry makes it; every other role is an input)"@en .

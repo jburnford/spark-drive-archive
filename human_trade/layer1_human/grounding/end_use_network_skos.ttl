@@ -446,7 +446,7 @@
 
 <id/09/0951/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Quinine Sulphate of"@en ;
-    <ontology/usedInIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
+    <ontology/madeByIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
 
 <id/09/0964/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Extract of Bark or Other Vegetable Substance for Tanning or Dyeing"@en ;
@@ -682,7 +682,7 @@
 
 <id/doc/doc_calomel/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Calomel"@en ;
-    <ontology/usedInIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
+    <ontology/madeByIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
 
 <id/doc/doc_cardamom/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Cardamom"@en ;
@@ -702,7 +702,7 @@
 
 <id/doc/doc_cocaine/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Cocaine"@en ;
-    <ontology/usedInIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
+    <ontology/madeByIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
 
 <id/doc/doc_cocculus_indicus/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Cocculus Indicus"@en ;
@@ -738,7 +738,7 @@
 
 <id/doc/doc_laudanum/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Laudanum"@en ;
-    <ontology/usedInIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
+    <ontology/madeByIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
 
 <id/doc/doc_litharge/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Litharge"@en ;
@@ -754,7 +754,7 @@
 
 <id/doc/doc_morphia/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Morphia"@en ;
-    <ontology/usedInIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
+    <ontology/madeByIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
 
 <id/doc/doc_muriatic_acid/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Muriatic Acid"@en ;
@@ -945,7 +945,8 @@
     skos:inScheme <ontology/industry_scheme/#resource> ;
     skos:prefLabel "Pharmaceuticals & Druggists' Preparations"@en ;
     skos:topConceptOf <ontology/industry_scheme/#resource> ;
-    <ontology/usesCommodityInput/#resource> <id/00/0025/#concept>, <id/00/0097/#concept>, <id/01/0172/#concept>, <id/01/0185/#concept>, <id/01/0199/#concept>, <id/02/0285/#concept>, <id/03/0327/#concept>, <id/03/0360/#concept>, <id/03/0386/#concept>, <id/03/0399/#concept>, <id/04/0400/#concept>, <id/04/0460/#concept>, <id/05/0573/#concept>, <id/05/0578/#concept>, <id/06/0682/#concept>, <id/06/0683/#concept>, <id/06/0695/#concept>, <id/06/0697/#concept>, <id/07/0750/#concept>, <id/09/0911/#concept>, <id/09/0930/#concept>, <id/09/0951/#concept>, <id/10/1020/#concept>, <id/12/1201/#concept>, <id/13/1349/#concept>, <id/15/1520/#concept>, <id/15/1599/#concept>, <id/17/1701/#concept>, <id/17/1702/#concept>, <id/19/1914/#concept>, <id/19/1943/#concept>, <id/doc/doc_almond_oil/#concept>, <id/doc/doc_atropa_belladonna/#concept>, <id/doc/doc_calomel/#concept>, <id/doc/doc_cardamom/#concept>, <id/doc/doc_cocaine/#concept>, <id/doc/doc_gamboge/#concept>, <id/doc/doc_gentian/#concept>, <id/doc/doc_iodine/#concept>, <id/doc/doc_laudanum/#concept>, <id/doc/doc_morphia/#concept>, <id/doc/doc_neem_oil/#concept>, <id/doc/doc_nux_vomica/#concept>, <id/doc/doc_storax/#concept> .
+    <ontology/makesCommodity/#resource> <id/09/0951/#concept>, <id/doc/doc_calomel/#concept>, <id/doc/doc_cocaine/#concept>, <id/doc/doc_laudanum/#concept>, <id/doc/doc_morphia/#concept> ;
+    <ontology/usesCommodityInput/#resource> <id/00/0025/#concept>, <id/00/0097/#concept>, <id/01/0172/#concept>, <id/01/0185/#concept>, <id/01/0199/#concept>, <id/02/0285/#concept>, <id/03/0327/#concept>, <id/03/0360/#concept>, <id/03/0386/#concept>, <id/03/0399/#concept>, <id/04/0400/#concept>, <id/04/0460/#concept>, <id/05/0573/#concept>, <id/05/0578/#concept>, <id/06/0682/#concept>, <id/06/0683/#concept>, <id/06/0695/#concept>, <id/06/0697/#concept>, <id/07/0750/#concept>, <id/09/0911/#concept>, <id/09/0930/#concept>, <id/10/1020/#concept>, <id/12/1201/#concept>, <id/13/1349/#concept>, <id/15/1520/#concept>, <id/15/1599/#concept>, <id/17/1701/#concept>, <id/17/1702/#concept>, <id/19/1914/#concept>, <id/19/1943/#concept>, <id/doc/doc_almond_oil/#concept>, <id/doc/doc_atropa_belladonna/#concept>, <id/doc/doc_cardamom/#concept>, <id/doc/doc_gamboge/#concept>, <id/doc/doc_gentian/#concept>, <id/doc/doc_iodine/#concept>, <id/doc/doc_neem_oil/#concept>, <id/doc/doc_nux_vomica/#concept>, <id/doc/doc_storax/#concept> .
 
 <ontology/ind_rubber_waterproofing/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "India-Rubber, Gutta-Percha & Waterproofing"@en ;
@@ -987,14 +988,26 @@
     skos:topConceptOf <ontology/industry_scheme/#resource> ;
     <ontology/usesCommodityInput/#resource> <id/00/0021/#concept>, <id/00/0062/#concept>, <id/00/0072/#concept>, <id/00/0096/#concept>, <id/01/0109/#concept>, <id/01/0118/#concept>, <id/01/0136/#concept>, <id/01/0172/#concept>, <id/02/0203/#concept>, <id/02/0263/#concept>, <id/03/0302/#concept>, <id/03/0364/#concept>, <id/04/0471/#concept>, <id/05/0536/#concept>, <id/06/0677/#concept>, <id/08/0871/#concept>, <id/09/0975/#concept>, <id/13/1304/#concept>, <id/13/1377/#concept>, <id/18/1899/#concept>, <id/19/1932/#concept>, <id/20/2002/#concept>, <id/doc/doc_woad/#concept> .
 
-<ontology/industry_scheme/#resource> dcterms:created "2026-12-21"^^<http://www.w3.org/2001/XMLSchema#date> ;
+<ontology/industry_scheme/#resource> dcterms:created "2026-12-25"^^<http://www.w3.org/2001/XMLSchema#date> ;
     dcterms:title "Global Ghost Acres 19th-Century Manufacturing End-Use Scheme"@en ;
     a skos:ConceptScheme ;
     rdfs:label "Global Ghost Acres 19th-Century Manufacturing End-Use Scheme"@en ;
     skos:hasTopConcept <ontology/ind_brewing_distilling/#concept>, <ontology/ind_calico_printing/#concept>, <ontology/ind_candle_manufacture/#concept>, <ontology/ind_chocolate_confectionery/#concept>, <ontology/ind_cordage_shipbuilding/#concept>, <ontology/ind_glass_ceramics/#concept>, <ontology/ind_gunpowder_matches/#concept>, <ontology/ind_hats_brushes_upholstery/#concept>, <ontology/ind_leather_tanning/#concept>, <ontology/ind_metallurgy_tinplate/#concept>, <ontology/ind_paper_making/#concept>, <ontology/ind_perfumery_cosmetics/#concept>, <ontology/ind_pharmaceuticals/#concept>, <ontology/ind_rubber_waterproofing/#concept>, <ontology/ind_soap_manufacture/#concept>, <ontology/ind_sugar_refining/#concept>, <ontology/ind_varnish_paint_lacquer/#concept>, <ontology/ind_woollen_silk_dyeing/#concept> .
 
+<ontology/madeByIndustry/#resource> a owl:ObjectProperty ;
+    rdfs:domain skos:Concept ;
+    rdfs:label "commodity made by manufacturing industry"@en ;
+    rdfs:range skos:Concept ;
+    owl:inverseOf <ontology/makesCommodity/#resource> .
+
+<ontology/makesCommodity/#resource> a owl:ObjectProperty ;
+    rdfs:domain skos:Concept ;
+    rdfs:label "manufacturing industry makes commodity"@en ;
+    rdfs:range skos:Concept ;
+    owl:inverseOf <ontology/madeByIndustry/#resource> .
+
 <ontology/productionRole/#resource> a owl:DatatypeProperty ;
-    rdfs:label "role of the commodity in the industry"@en .
+    rdfs:label "role of the commodity in the industry (product: the industry makes it; every other role is an input)"@en .
 
 <ontology/quoteText/#resource> a owl:DatatypeProperty ;
     rdfs:label "verbatim text of the passage"@en .
@@ -5594,24 +5607,25 @@
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__0951/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Quinine Sulphate of used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Quinine Sulphate of made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): Extracted from cinchona bark (Simmonds 1892); the bark is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/09/0951/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__0951__q1/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__0951__q2/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_multiple_quotes" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__0951__q1/#resource> dcterms:bibliographicCitation "P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 322" ;
     dcterms:source <https://archive.org/details/b21780535/page/n322> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Quinine Sulphate of used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 322"@en ;
+    rdfs:label "Evidence for Quinine Sulphate of made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 322"@en ;
     <ontology/quoteText/#resource> "QUININE: a valuable alkaloid, extracted from Cinchona bark, and used as a stimulant and tonic in intermittents. The sulphate of quinine is used to a great extent in medicine, for a medicinal wine, and in other forms."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__0951__q2/#resource> dcterms:bibliographicCitation "Watt (1908), Commercial Products of India, scan p. 316" ;
     dcterms:source <https://archive.org/details/b31361584/page/n316/mode/1up> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Quinine Sulphate of used in Pharmaceuticals & Druggists' Preparations: Watt (1908), Commercial Products of India, scan p. 316"@en ;
+    rdfs:label "Evidence for Quinine Sulphate of made by Pharmaceuticals & Druggists' Preparations: Watt (1908), Commercial Products of India, scan p. 316"@en ;
     <ontology/quoteText/#resource> "It was raised in Paris in 1851 and one plant was presented to the Dutch, by whom it was successfully conveyed to Java ; and in 1873 Dr. van Gorkum reported that it was the chief form grown in Java—its most important alkaloid being QUININE."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
@@ -5824,24 +5838,25 @@
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_calomel/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Calomel used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Calomel made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): A preparation of mercury; Ure gives the process as worked at Apothecaries' Hall. Quicksilver is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/doc/doc_calomel/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q1/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q2/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_multiple_quotes" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q1/#resource> dcterms:bibliographicCitation "P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 74" ;
     dcterms:source <https://archive.org/details/b21780535/page/n74> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Calomel used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 74"@en ;
+    rdfs:label "Evidence for Calomel made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 74"@en ;
     <ontology/quoteText/#resource> "CALOMEL: a mild preparation of mercury, the dichloride, used as an alternative or purgative."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q2/#resource> dcterms:bibliographicCitation "Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. CALOMEL" ;
     dcterms:source <https://www.gutenberg.org/ebooks/44562> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Calomel used in Pharmaceuticals & Druggists' Preparations: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. CALOMEL"@en ;
+    rdfs:label "Evidence for Calomel made by Pharmaceuticals & Druggists' Preparations: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. CALOMEL"@en ;
     <ontology/quoteText/#resource> "Between 46 and 48 pounds of pure calomel are thus produced: it is to be washed and levigated in the usual way.” The above is the process used at Apothecaries’ Hall, London."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
@@ -5868,24 +5883,25 @@
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_cocaine/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Cocaine used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Cocaine made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): The alkaloid from coca leaves (Simmonds 1892); the leaf is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/doc/doc_cocaine/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q1/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q2/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_multiple_quotes" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q1/#resource> dcterms:bibliographicCitation "P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 456" ;
     dcterms:source <https://archive.org/details/b21780535/page/n456> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Cocaine used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 456"@en ;
+    rdfs:label "Evidence for Cocaine made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 456"@en ;
     <ontology/quoteText/#resource> "COCAINE: the alkaloid from coca leaves (Erythroxylon coca) used in ophthalmic and surgical operations."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q2/#resource> dcterms:bibliographicCitation "Watt (1908), Commercial Products of India, scan p. 536" ;
     dcterms:source <https://archive.org/details/b31361584/page/n536/mode/1up> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Cocaine used in Pharmaceuticals & Druggists' Preparations: Watt (1908), Commercial Products of India, scan p. 536"@en ;
+    rdfs:label "Evidence for Cocaine made by Pharmaceuticals & Druggists' Preparations: Watt (1908), Commercial Products of India, scan p. 536"@en ;
     <ontology/quoteText/#resource> "The first harvest may be expected eighteen months after the time of planting, and once successfully established, the shrubs yield for forty years. The Leaves. Crystallisable Cocaine Soil. Two Forms. High Rainfall. Collection. Age. Drying. Packing. Separation of Alkaloids. Medicine and Chemistry. Alkaloids. Anæsthesia."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
@@ -5957,46 +5973,48 @@
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_laudanum/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Laudanum used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Laudanum made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): A preparation of opium (Simmonds 1892); opium is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/doc/doc_laudanum/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_laudanum__q1/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_single_quote" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_laudanum__q1/#resource> dcterms:bibliographicCitation "P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 235" ;
     dcterms:source <https://archive.org/details/b21780535/page/n235> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Laudanum used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 235"@en ;
+    rdfs:label "Evidence for Laudanum made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 235"@en ;
     <ontology/quoteText/#resource> "LAUDANUM: a preparation of opium; a soporific and anodyne tincture used medicinally."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Morphia used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Morphia made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): The alkaloid extracted from opium by the manufacturing chemist (Simmonds 1892, Ure 1840); opium is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/doc/doc_morphia/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q1/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q2/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q3/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_multiple_quotes" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q1/#resource> dcterms:bibliographicCitation "P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 264" ;
     dcterms:source <https://archive.org/details/b21780535/page/n264> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Morphia used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 264"@en ;
+    rdfs:label "Evidence for Morphia made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 264"@en ;
     <ontology/quoteText/#resource> "MORPHIA: an important principle of opium, used as an anodyne, &c."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q2/#resource> dcterms:bibliographicCitation "Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. OPIUM" ;
     dcterms:source <https://www.gutenberg.org/ebooks/44562> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Morphia used in Pharmaceuticals & Druggists' Preparations: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. OPIUM"@en ;
+    rdfs:label "Evidence for Morphia made by Pharmaceuticals & Druggists' Preparations: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. OPIUM"@en ;
     <ontology/quoteText/#resource> "The meconic acid associated with this salifiable base has no narcotic power by itself, but may probably promote the activity of the morphia.” Opian or narcotine, and morphia, may be well prepared by the following process."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q3/#resource> dcterms:bibliographicCitation "P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854; Project Gutenberg #15191), section THE POPPY" ;
     dcterms:source <https://www.gutenberg.org/ebooks/15191> ;
     a <ontology/EvidenceQuote/#resource> ;
-    rdfs:label "Evidence for Morphia used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854; Project Gutenberg #15191), section THE POPPY"@en ;
+    rdfs:label "Evidence for Morphia made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854; Project Gutenberg #15191), section THE POPPY"@en ;
     <ontology/quoteText/#resource> "The chemical examination of different soils in connection with their opium-producing powers, presents a field for profitable and interesting inquiry; nor is the least important part of the investigation that which has reference to variations in the proportions of the alkaloids (especially the morphia and narcotine), which occur in opium produced in various l..."@en ;
     <ontology/retrievalMode/#resource> "direct_sentence" .
 
