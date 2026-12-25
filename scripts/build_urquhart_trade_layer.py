@@ -14,7 +14,7 @@ Output: layer2_llm/urquhart_1910/
         3rd ed. 1875, 7th ed. 1892; ports/urquhart_{year}_ports.jsonl):
           urquhart_{year}_trade_items.tsv          as urquhart_trade_items.tsv, for that edition
           urquhart_{year}_trade_review_queue.tsv   that edition's terms with no concept
-        The crosswalk was curated on the 1910 terms; its rows are checked for staleness against 1910 only, and
+        The crosswalk was curated chiefly on the 1910 terms; each row must match a term in at least one edition.
         curated_urquhart_trade_lists.tsv (keyed by 1910 port) applies to 1910 only. Earlier editions link to the
         1910 ports, and through them to the port gazetteer, in ports/urquhart_{year}_links.tsv.
 
@@ -262,9 +262,14 @@ def items_of(list_text):
 
 def main():
     targets, by_label, forms = load_vocabulary()
-    build_edition(1910, targets, by_label, forms)
+    unused = build_edition(1910, targets, by_label, forms)
     for year in EARLIER:
-        build_edition(year, targets, by_label, forms)
+        unused &= build_edition(year, targets, by_label, forms)
+    if unused:
+        msg = "; ".join(f"line {n} {key!r}" for n, key in sorted(unused)[:30])
+        if not os.environ.get("OE_LENIENT_FIXES"):
+            raise SystemExit(f"curated_urquhart_trade_crosswalk.tsv: rows that match no term in any edition (stale?): {msg}")
+        print(f"WARNING stale crosswalk rows: {msg}", file=sys.stderr)
 
 
 def build_edition(year, targets, by_label, forms):
@@ -394,14 +399,7 @@ def build_edition(year, targets, by_label, forms):
                     t["ports"].add(p["urquhart_id"])
                     t[direction] += 1
 
-    for kind, rows in (("crosswalk", list(xw_keys.values()) + xw_patterns),) if latest else ():
-        stale = [r for r in rows if not r["_used"]]
-        if stale:
-            msg = "; ".join(f"line {r['_line']} {r['term_key']!r}" for r in stale[:30])
-            if os.environ.get("OE_LENIENT_FIXES"):
-                print(f"WARNING stale {kind} rows: {msg}", file=sys.stderr)
-            else:
-                raise SystemExit(f"curated_urquhart_trade_crosswalk.tsv: rows that match no term (stale?): {msg}")
+    unused = {(r["_line"], r["term_key"]) for r in list(xw_keys.values()) + xw_patterns if not r["_used"]}
 
     # ---- candidate concepts for unmapped terms: shared words with a vocabulary label ----
     label_tokens = [(cid, v["label"], tokens(v["label"])) for cid, v in targets.items()]
@@ -441,7 +439,7 @@ def build_edition(year, targets, by_label, forms):
         n_linked = sum(1 for r in items if r["mapping_basis"] not in {"not_commodity", "unspecific"} and r["target_id"])
         print(f"{year}: lists {stats['lists']:,}  items {len(items):,}  goods {n_goods:,}  linked {n_linked:,} "
               f"({100 * n_linked / max(1, n_goods):.1f}%)  queue {len(queue):,}")
-        return
+        return unused
     write_tsv(OUT / "urquhart_trade_items.tsv", item_cols, items, SOURCE)
     term_cols = ["term_key", "term_example", "mentions", "ports", "in_imports", "in_exports", "target_id",
                  "target_label", "target_level", "mapping_basis", "mapping_relation"]
@@ -497,6 +495,7 @@ def build_edition(year, targets, by_label, forms):
           f"  terms {len(term_rows):,}  queue {len(queue):,} ({sum(r['mentions'] for r in queue):,} items)")
     for b, c in basis.most_common():
         print(f"  {b:22s} {c:6,}  {100 * c / n:5.1f}%")
+    return unused
 
 
 if __name__ == "__main__":

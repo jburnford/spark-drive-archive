@@ -5,9 +5,10 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_laudanum/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Laudanum used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Laudanum made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): A preparation of opium (Simmonds 1892); opium is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/doc/doc_laudanum/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_laudanum__q1/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_single_quote" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .

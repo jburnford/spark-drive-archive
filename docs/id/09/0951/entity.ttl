@@ -19,9 +19,9 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1911"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/madeByIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/observationCount/#resource> "28"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" ;
     <ontology/substanceHead/#resource> "Quinine Sulphate of" ;
-    <ontology/theodoridisBucket/#resource> "raw_materials" ;
-    <ontology/usedInIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> .
+    <ontology/theodoridisBucket/#resource> "raw_materials" .

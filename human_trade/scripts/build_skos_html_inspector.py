@@ -1674,7 +1674,7 @@ function renderTable() {{
               <div style="margin-top:4px"><strong>Combines (<code>oe:combinesConcept</code>):</strong> ${{combChips}}</div>
               <div style="margin-top:4px"><strong>Related (<code>skos:related</code>):</strong> ${{relChips}}</div>
               ${{kinBlock}}
-              ${{indChips ? `<div style="margin-top:6px"><strong>Industrial End-Uses (<code>oe:usedInIndustry</code>):</strong> ${{indChips}}</div>` : ''}}
+              ${{indChips ? `<div style="margin-top:6px"><strong>Industrial End-Uses (<code>oe:usedInIndustry</code>; products <code>oe:madeByIndustry</code>):</strong> ${{indChips}}</div>` : ''}}
             </div>
             <div class="detail-box">
               <h4>Archival Provenance &amp; Dictionary Sources</h4>
@@ -2224,6 +2224,9 @@ const ROLE_ORDER = [
   ['flavouring_or_scent', 'Flavouring, Spice & Perfume', '#9c4221'],
   ['solvent_or_fuel', 'Solvent, Flux, Fuel & Lubricant', '#495057'],
   ['filler_or_admixture', 'Binder, Dairy, Fibre & Admixture', '#4a5568'],
+  ['preservative_or_coating', 'Preservative, Coating & Caulking', '#5c4033'],
+  ['refractory_material', 'Refractory, Crucible & Mould Material', '#8a4b08'],
+  ['product', 'Product of the Industry (made, not an input)', '#1f3a5f'],
 ];
 
 function buildIndustryButtons() {{

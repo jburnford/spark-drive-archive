@@ -1,6 +1,9 @@
 """Offline checks for the static Linked Data distribution."""
 import csv
+import gc
 import gzip
+import multiprocessing
+import os
 from html.parser import HTMLParser
 from urllib.parse import urldefrag, urljoin
 
@@ -33,6 +36,35 @@ class RecordHTML(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "script":
             self.in_jsonld = False
+
+
+_SHARED = {}   # what every record is compared with; set before the workers fork, so nothing is copied to them
+
+
+def check_record(uri):
+    """None if this record's page, Turtle file and bulk triples agree and its links resolve; else (uri, reason)."""
+    site, files, subjects, bulk = (_SHARED[k] for k in ("site", "files", "subjects", "bulk"))
+    document, fragment = urldefrag(uri)
+    page = DOCS / document[len(site):] / "index.html"
+    try:
+        html = RecordHTML()
+        html.feed(page.read_text(encoding="utf-8"))
+        if fragment not in html.ids or not any(a.get("rel") == "canonical" and a["href"] == document for a in html.links):
+            raise ValueError("missing identifier or canonical document")
+        if not any(a.get("rel") == "alternate" and a.get("type") == "text/turtle" and a["href"] == "entity.ttl" for a in html.links):
+            raise ValueError("missing alternate Turtle link")
+        for a in html.links:
+            target, anchor = urldefrag(urljoin(document, a["href"]))
+            if target.startswith(site) and target not in files:
+                if target + "index.html" not in files or (anchor and target + "#" + anchor not in subjects):
+                    raise ValueError(f"unresolved link {a['href']}")
+        embedded = Graph().parse(data="".join(html.jsonld), format="json-ld")
+        alternate = Graph().parse(page.with_name("entity.ttl"), format="turtle")
+        if set(embedded) != set(alternate) or set(embedded) != set(bulk.triples((URIRef(uri), None, None))):
+            raise ValueError("graph differs")
+    except (ValueError, OSError, SyntaxError) as exc:
+        return uri, str(exc)
+    return None
 
 
 def verify_pages(manifest, extended, network, check):
@@ -71,28 +103,16 @@ def verify_pages(manifest, extended, network, check):
           {site + path for path in (download, "identifier-crosswalk.tsv", "void.ttl")}
           <= {urljoin(site, a["href"]) for a in home.links})
 
-    failures = []
     files = {site + p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*") if p.is_file()}
-    for uri in sorted(subjects):
-        document, fragment = urldefrag(uri)
-        page = DOCS / document[len(site):] / "index.html"
-        try:
-            html = RecordHTML()
-            html.feed(page.read_text(encoding="utf-8"))
-            if fragment not in html.ids or not any(a.get("rel") == "canonical" and a["href"] == document for a in html.links):
-                raise ValueError("missing identifier or canonical document")
-            if not any(a.get("rel") == "alternate" and a.get("type") == "text/turtle" and a["href"] == "entity.ttl" for a in html.links):
-                raise ValueError("missing alternate Turtle link")
-            for a in html.links:
-                target, anchor = urldefrag(urljoin(document, a["href"]))
-                if target.startswith(site) and target not in files:
-                    if target + "index.html" not in files or (anchor and target + "#" + anchor not in subjects):
-                        raise ValueError(f"unresolved link {a['href']}")
-            embedded = Graph().parse(data="".join(html.jsonld), format="json-ld")
-            alternate = Graph().parse(page.with_name("entity.ttl"), format="turtle")
-            if set(embedded) != set(alternate) or set(embedded) != set(bulk.triples((URIRef(uri), None, None))):
-                raise ValueError("graph differs")
-        except (ValueError, OSError, SyntaxError) as exc:
-            failures.append((uri, str(exc)))
+    _SHARED.update(site=site, files=files, subjects=subjects, bulk=bulk)
+    # the records are independent of one another: compare them side by side, every one of them
+    workers = min(6, os.cpu_count() or 1)
+    if workers > 1 and "fork" in multiprocessing.get_all_start_methods():
+        gc.freeze()
+        with multiprocessing.get_context("fork").Pool(workers) as pool:
+            results = pool.map(check_record, sorted(subjects), chunksize=32)
+    else:
+        results = [check_record(uri) for uri in sorted(subjects)]
+    failures = [r for r in results if r]
     check("every HTML record resolves its local links and embeds the same RDF as its Turtle and bulk records",
           not failures, failures[:3])

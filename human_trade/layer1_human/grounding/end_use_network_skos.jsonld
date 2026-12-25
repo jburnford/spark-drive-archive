@@ -22,7 +22,7 @@
         "@language": "en"
       },
       "dcterms:created": {
-        "@value": "2026-12-21",
+        "@value": "2026-12-25",
         "@type": "xsd:date"
       },
       "skos:hasTopConcept": [
@@ -117,6 +117,40 @@
       }
     },
     {
+      "@id": "oe:madeByIndustry/#resource",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": {
+        "@value": "commodity made by manufacturing industry",
+        "@language": "en"
+      },
+      "rdfs:domain": {
+        "@id": "skos:Concept"
+      },
+      "rdfs:range": {
+        "@id": "skos:Concept"
+      },
+      "owl:inverseOf": {
+        "@id": "oe:makesCommodity/#resource"
+      }
+    },
+    {
+      "@id": "oe:makesCommodity/#resource",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": {
+        "@value": "manufacturing industry makes commodity",
+        "@language": "en"
+      },
+      "rdfs:domain": {
+        "@id": "skos:Concept"
+      },
+      "rdfs:range": {
+        "@id": "skos:Concept"
+      },
+      "owl:inverseOf": {
+        "@id": "oe:madeByIndustry/#resource"
+      }
+    },
+    {
       "@id": "oe:EndUseAssertion/#resource",
       "@type": "owl:Class",
       "rdfs:label": {
@@ -160,7 +194,7 @@
       "@id": "oe:productionRole/#resource",
       "@type": "owl:DatatypeProperty",
       "rdfs:label": {
-        "@value": "role of the commodity in the industry",
+        "@value": "role of the commodity in the industry (product: the industry makes it; every other role is an input)",
         "@language": "en"
       }
     },
@@ -11016,7 +11050,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_morphia/#resource",
       "@type": "oe:EndUseAssertion/#resource",
       "rdfs:label": {
-        "@value": "Morphia used in Pharmaceuticals & Druggists' Preparations",
+        "@value": "Morphia made by Pharmaceuticals & Druggists' Preparations",
         "@language": "en"
       },
       "oe:assertsCommodity/#resource": {
@@ -11025,8 +11059,8 @@
       "oe:assertsIndustry/#resource": {
         "@id": "oe:ind_pharmaceuticals/#concept"
       },
-      "oe:productionRole/#resource": "primary_feedstock",
-      "oe:reviewStatus/#resource": "mined_multiple_quotes",
+      "oe:productionRole/#resource": "product",
+      "oe:reviewStatus/#resource": "reviewed",
       "oe:hasEvidence/#resource": [
         {
           "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q1/#resource"
@@ -11037,13 +11071,17 @@
         {
           "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q3/#resource"
         }
-      ]
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (role): The alkaloid extracted from opium by the manufacturing chemist (Simmonds 1892, Ure 1840); opium is the raw material.",
+        "@language": "en"
+      }
     },
     {
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q1/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Morphia used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 264",
+        "@value": "Evidence for Morphia made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 264",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -11060,7 +11098,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q2/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Morphia used in Pharmaceuticals & Druggists' Preparations: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. OPIUM",
+        "@value": "Evidence for Morphia made by Pharmaceuticals & Druggists' Preparations: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. OPIUM",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -11077,7 +11115,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_morphia__q3/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Morphia used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854; Project Gutenberg #15191), section THE POPPY",
+        "@value": "Evidence for Morphia made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Products of the Vegetable Kingdom (1854; Project Gutenberg #15191), section THE POPPY",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -11852,7 +11890,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__0951/#resource",
       "@type": "oe:EndUseAssertion/#resource",
       "rdfs:label": {
-        "@value": "Quinine Sulphate of used in Pharmaceuticals & Druggists' Preparations",
+        "@value": "Quinine Sulphate of made by Pharmaceuticals & Druggists' Preparations",
         "@language": "en"
       },
       "oe:assertsCommodity/#resource": {
@@ -11861,8 +11899,8 @@
       "oe:assertsIndustry/#resource": {
         "@id": "oe:ind_pharmaceuticals/#concept"
       },
-      "oe:productionRole/#resource": "primary_feedstock",
-      "oe:reviewStatus/#resource": "mined_multiple_quotes",
+      "oe:productionRole/#resource": "product",
+      "oe:reviewStatus/#resource": "reviewed",
       "oe:hasEvidence/#resource": [
         {
           "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__0951__q1/#resource"
@@ -11870,13 +11908,17 @@
         {
           "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__0951__q2/#resource"
         }
-      ]
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (role): Extracted from cinchona bark (Simmonds 1892); the bark is the raw material.",
+        "@language": "en"
+      }
     },
     {
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__0951__q1/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Quinine Sulphate of used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 322",
+        "@value": "Evidence for Quinine Sulphate of made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 322",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -11893,7 +11935,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__0951__q2/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Quinine Sulphate of used in Pharmaceuticals & Druggists' Preparations: Watt (1908), Commercial Products of India, scan p. 316",
+        "@value": "Evidence for Quinine Sulphate of made by Pharmaceuticals & Druggists' Preparations: Watt (1908), Commercial Products of India, scan p. 316",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -11910,7 +11952,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_calomel/#resource",
       "@type": "oe:EndUseAssertion/#resource",
       "rdfs:label": {
-        "@value": "Calomel used in Pharmaceuticals & Druggists' Preparations",
+        "@value": "Calomel made by Pharmaceuticals & Druggists' Preparations",
         "@language": "en"
       },
       "oe:assertsCommodity/#resource": {
@@ -11919,8 +11961,8 @@
       "oe:assertsIndustry/#resource": {
         "@id": "oe:ind_pharmaceuticals/#concept"
       },
-      "oe:productionRole/#resource": "primary_feedstock",
-      "oe:reviewStatus/#resource": "mined_multiple_quotes",
+      "oe:productionRole/#resource": "product",
+      "oe:reviewStatus/#resource": "reviewed",
       "oe:hasEvidence/#resource": [
         {
           "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q1/#resource"
@@ -11928,13 +11970,17 @@
         {
           "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q2/#resource"
         }
-      ]
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (role): A preparation of mercury; Ure gives the process as worked at Apothecaries' Hall. Quicksilver is the raw material.",
+        "@language": "en"
+      }
     },
     {
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q1/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Calomel used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 74",
+        "@value": "Evidence for Calomel made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 74",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -11951,7 +11997,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_calomel__q2/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Calomel used in Pharmaceuticals & Druggists' Preparations: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. CALOMEL",
+        "@value": "Evidence for Calomel made by Pharmaceuticals & Druggists' Preparations: Andrew Ure, A Dictionary of Arts, Manufactures, and Mines (2nd ed., 1840; Project Gutenberg #44562), s.v. CALOMEL",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -12400,7 +12446,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_cocaine/#resource",
       "@type": "oe:EndUseAssertion/#resource",
       "rdfs:label": {
-        "@value": "Cocaine used in Pharmaceuticals & Druggists' Preparations",
+        "@value": "Cocaine made by Pharmaceuticals & Druggists' Preparations",
         "@language": "en"
       },
       "oe:assertsCommodity/#resource": {
@@ -12409,8 +12455,8 @@
       "oe:assertsIndustry/#resource": {
         "@id": "oe:ind_pharmaceuticals/#concept"
       },
-      "oe:productionRole/#resource": "primary_feedstock",
-      "oe:reviewStatus/#resource": "mined_multiple_quotes",
+      "oe:productionRole/#resource": "product",
+      "oe:reviewStatus/#resource": "reviewed",
       "oe:hasEvidence/#resource": [
         {
           "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q1/#resource"
@@ -12418,13 +12464,17 @@
         {
           "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q2/#resource"
         }
-      ]
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (role): The alkaloid from coca leaves (Simmonds 1892); the leaf is the raw material.",
+        "@language": "en"
+      }
     },
     {
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q1/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Cocaine used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 456",
+        "@value": "Evidence for Cocaine made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 456",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -12441,7 +12491,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q2/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Cocaine used in Pharmaceuticals & Druggists' Preparations: Watt (1908), Commercial Products of India, scan p. 536",
+        "@value": "Evidence for Cocaine made by Pharmaceuticals & Druggists' Preparations: Watt (1908), Commercial Products of India, scan p. 536",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -13108,7 +13158,7 @@
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_laudanum/#resource",
       "@type": "oe:EndUseAssertion/#resource",
       "rdfs:label": {
-        "@value": "Laudanum used in Pharmaceuticals & Druggists' Preparations",
+        "@value": "Laudanum made by Pharmaceuticals & Druggists' Preparations",
         "@language": "en"
       },
       "oe:assertsCommodity/#resource": {
@@ -13117,19 +13167,23 @@
       "oe:assertsIndustry/#resource": {
         "@id": "oe:ind_pharmaceuticals/#concept"
       },
-      "oe:productionRole/#resource": "primary_feedstock",
-      "oe:reviewStatus/#resource": "mined_single_quote",
+      "oe:productionRole/#resource": "product",
+      "oe:reviewStatus/#resource": "reviewed",
       "oe:hasEvidence/#resource": [
         {
           "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_laudanum__q1/#resource"
         }
-      ]
+      ],
+      "skos:editorialNote": {
+        "@value": "Review decision (role): A preparation of opium (Simmonds 1892); opium is the raw material.",
+        "@language": "en"
+      }
     },
     {
       "@id": "oe:use_pharmaceuticals/use_pharmaceuticals__doc_laudanum__q1/#resource",
       "@type": "oe:EvidenceQuote/#resource",
       "rdfs:label": {
-        "@value": "Evidence for Laudanum used in Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 235",
+        "@value": "Evidence for Laudanum made by Pharmaceuticals & Druggists' Preparations: P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 235",
         "@language": "en"
       },
       "oe:quoteText/#resource": {
@@ -19212,9 +19266,6 @@
           "@id": "htc:03/0360/#concept"
         },
         {
-          "@id": "htc:doc/doc_morphia/#concept"
-        },
-        {
           "@id": "htc:doc/doc_gamboge/#concept"
         },
         {
@@ -19248,12 +19299,6 @@
           "@id": "htc:01/0185/#concept"
         },
         {
-          "@id": "htc:09/0951/#concept"
-        },
-        {
-          "@id": "htc:doc/doc_calomel/#concept"
-        },
-        {
           "@id": "htc:doc/doc_cardamom/#concept"
         },
         {
@@ -19276,9 +19321,6 @@
         },
         {
           "@id": "htc:19/1914/#concept"
-        },
-        {
-          "@id": "htc:doc/doc_cocaine/#concept"
         },
         {
           "@id": "htc:12/1201/#concept"
@@ -19326,10 +19368,24 @@
           "@id": "htc:doc/doc_almond_oil/#concept"
         },
         {
-          "@id": "htc:doc/doc_laudanum/#concept"
+          "@id": "htc:03/0386/#concept"
+        }
+      ],
+      "oe:makesCommodity/#resource": [
+        {
+          "@id": "htc:doc/doc_morphia/#concept"
         },
         {
-          "@id": "htc:03/0386/#concept"
+          "@id": "htc:09/0951/#concept"
+        },
+        {
+          "@id": "htc:doc/doc_calomel/#concept"
+        },
+        {
+          "@id": "htc:doc/doc_cocaine/#concept"
+        },
+        {
+          "@id": "htc:doc/doc_laudanum/#concept"
         }
       ]
     },
@@ -21477,7 +21533,7 @@
         "@value": "Quinine Sulphate of",
         "@language": "en"
       },
-      "oe:usedInIndustry/#resource": [
+      "oe:madeByIndustry/#resource": [
         {
           "@id": "oe:ind_pharmaceuticals/#concept"
         }
@@ -22526,7 +22582,7 @@
         "@value": "Calomel",
         "@language": "en"
       },
-      "oe:usedInIndustry/#resource": [
+      "oe:madeByIndustry/#resource": [
         {
           "@id": "oe:ind_pharmaceuticals/#concept"
         }
@@ -22609,7 +22665,7 @@
         "@value": "Cocaine",
         "@language": "en"
       },
-      "oe:usedInIndustry/#resource": [
+      "oe:madeByIndustry/#resource": [
         {
           "@id": "oe:ind_pharmaceuticals/#concept"
         }
@@ -22756,7 +22812,7 @@
         "@value": "Laudanum",
         "@language": "en"
       },
-      "oe:usedInIndustry/#resource": [
+      "oe:madeByIndustry/#resource": [
         {
           "@id": "oe:ind_pharmaceuticals/#concept"
         }
@@ -22820,7 +22876,7 @@
         "@value": "Morphia",
         "@language": "en"
       },
-      "oe:usedInIndustry/#resource": [
+      "oe:madeByIndustry/#resource": [
         {
           "@id": "oe:ind_pharmaceuticals/#concept"
         }

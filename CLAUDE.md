@@ -34,7 +34,7 @@ and a **year** (of the trade, or of the printing).
 | Vocabulary | 2,066 customs concepts + ledger, document and journal tiers; groups, sectors | `human_trade/layer1_human/grounding/commodities_concepts.jsonl`, `*_attested_concepts.jsonl` | concept |
 | Concept series | which concepts are the same goods, or include each other | `scripts/concept_series.py` (from `curated_concept_relations.tsv`) | concept |
 | Commodity gazetteer | 3,990 printed forms → concept, for text mining | `.../grounding/commodity_gazetteer.tsv` | form → concept |
-| End-use network | which commodities each of 18 industries used, with quotes | `.../grounding/end_use_network_links.tsv` | industry, concept |
+| End-use network | which commodities each of 18 industries used or (role `product`) made, with quotes | `.../grounding/end_use_network_links.tsv` | industry, concept |
 | Layer 1 (hand-transcribed) | British, Canadian and other trade tables | `human_trade/layer1_human/human_trade_observations.tsv.gz` | concept, place, year |
 | CUST 4 ledgers | UK imports by commodity and origin, 1809–1899 (machine-read) | `layer2_llm/cust4/cust4_observations.tsv.gz`; origins → places in `cust4_origins.tsv` | concept, origin, year |
 | Urquhart, *Dues and Charges on Shipping* | each port's printed import and export lists, 1869, 1875, 1892, 1910 | items linked to concepts in `layer2_llm/urquhart_1910/urquhart_trade_items.tsv` (1910) and `urquhart_{year}_trade_items.tsv` (1869, 1875, 1892); earlier editions linked to 1910 ports in `ports/urquhart_{year}_links.tsv` | port, concept, edition |
@@ -72,7 +72,8 @@ text claims (with quote, page and printing year), all tied to places and sources
   (about a minute). The graph is never edited by hand: fix the curated tables, then rebuild.
 - **Model:** `(Flow|Listing|Claim)-[:OF]->(Commodity)`, `(Flow)-[:FROM]->(Place)`,
   `(Listing)-[:AT]->(Port)-[:IS_PLACE]->(Place)`, `(Claim)-[:NAMES_PLACE]->(Place)`,
-  `(Flow|Listing|Claim)-[:IN]->(Source)`, `(Commodity)-[:USED_IN]->(Industry)`,
+  `(Flow|Listing|Claim)-[:IN]->(Source)`, `(Commodity)-[:USED_IN]->(Industry)` (inputs),
+  `(Commodity)-[:PRODUCT_OF]->(Industry)` (goods the industry makes, such as quinine; never counted as inputs),
   `(Commodity)-[:SAME_GOODS_AS|INCLUDES]-(Commodity)`, `(Commodity)-[:FORM_OF]->(Substance)`,
   `(Claim)-[:OF_SUBSTANCE]->(Substance)`. Details in `scripts/build_graph.py`.
   Slice 2 (`scripts/graph_slice2.py`, read its docstring before using a path):
@@ -83,6 +84,17 @@ text claims (with quote, page and printing year), all tied to places and sources
   `industry_sites/london/curated_draft_industry_v5_trades.tsv` (all rows `proposed` until reviewed). TAKES and
   YIELDS carry `counts` (false for foreign, carried-over or former practice) and `why_not`. A TtjRoute and a
   TtjCargo that share a port and year are not a shipment. The Economist's produce paragraphs are not loaded.
+- **What the graph was built from:** `MATCH (g:GraphMeta) RETURN g;` gives the commit, branch, whether files were
+  uncommitted, the build time and the ledger years. Compare it with your checkout before calling a value missing:
+  an old checkout shows less than the graph.
+- **Quantities:** `Flow.quantity` is in `Flow.quantity_unit` (weights in lb: 112 to the cwt); `Flow.unit_value` is pounds
+  sterling per that unit. Both are empty when any line lacks a figure or the lines mix measures (`unit_mixed`).
+  A sum of `quantity` is comparable with a sum of `value` only over Flows that have both. Early ledgers carry official
+  values, fixed rates that do not follow the market, so their unit value is not a price.
+- **One line, one figure:** ledgers of 1809–1827 print London, Out Ports, England, Scotland and Great Britain side by side.
+  `ledger_line()` in `scripts/build_graph.py` takes the widest total; never sum every `destination` row.
+- **Colonies in Urquhart:** `Listing.country` is the chapter as printed (Banjarmasin under Holland);
+  `Listing.country_1910` is the 1910 edition's chapter for the same port.
 - **Withheld values:** a commodity-year whose CUST 4 value is known to be short (a value the OCR could not
   read, or an error found by hand in `curated_cust4_withheld.tsv`) is listed in `cust4_values_withheld.tsv`,
   flagged `value_withheld` / `year_withheld` on its ledger lines and `withheld` on its Flows. Leave it out of

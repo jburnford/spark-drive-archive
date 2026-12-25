@@ -5,9 +5,10 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_cocaine/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Cocaine used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Cocaine made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): The alkaloid from coca leaves (Simmonds 1892); the leaf is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/doc/doc_cocaine/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q1/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__doc_cocaine__q2/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_multiple_quotes" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .

@@ -8,26 +8,26 @@ Made by `scripts/build_urquhart_trade_layer.py`. See README.md for how a term re
 
 - Lists read: 2,307 (972 import lists, 1,335 export lists) from 1,371 ports.
 - Items: 12,542, of which 400 name goods too loosely to place (*general merchandise*, *oil*) and 0 name no goods.
-- Items that name goods and reach the vocabulary: 11,069 of 12,142 (91.2%).
+- Items that name goods and reach the vocabulary: 11,074 of 12,142 (91.2%).
 - Ports with at least one item linked: 1,355 of 1,371.
-- Distinct terms: 1,702; in the review queue: 916 (1,062 items).
+- Distinct terms: 1,702; in the review queue: 911 (1,056 items).
 
 ## By basis
 
 | mapping_basis | items | share |
 |---|---:|---:|
 | concept_label | 6,009 | 47.9% |
-| curated_crosswalk | 4,307 | 34.3% |
-| unmapped | 1,062 | 8.5% |
+| curated_crosswalk | 4,312 | 34.4% |
+| unmapped | 1,056 | 8.4% |
 | gazetteer_form | 753 | 6.0% |
 | unspecific | 400 | 3.2% |
-| new_concept_needed | 11 | 0.1% |
+| new_concept_needed | 12 | 0.1% |
 
 ## Linked items by level of the target
 
 | target_level | items |
 |---|---:|
-| concept | 9,133 |
+| concept | 9,138 |
 | group | 1,211 |
 | sector | 725 |
 
@@ -48,10 +48,10 @@ Lists that only refer to another port ('See Suva') are read as that port's list 
 
 | sector | import items | export items |
 |---|---:|---:|
-| Food, Drink & Stimulants | 1,427 | 2,410 |
+| Food, Drink & Stimulants | 1,427 | 2,411 |
 | Minerals, Fuels, Metals & Industrial Manufactures | 1,748 | 820 |
 | Textile Fibres, Yarns, Fabrics & Apparel | 680 | 549 |
-| Latexes, Resins, Dyes, Drugs & Chemicals | 345 | 653 |
+| Latexes, Resins, Dyes, Drugs & Chemicals | 345 | 657 |
 | Timber, Lumber & Forest Products | 327 | 669 |
 | Oils, Fats, Oilseeds, Waxes & Soap | 81 | 453 |
 | Hides, Skins, Furs, Leather & Tanning Materials | 58 | 438 |

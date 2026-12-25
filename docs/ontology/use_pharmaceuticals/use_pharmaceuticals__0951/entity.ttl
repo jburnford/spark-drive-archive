@@ -5,9 +5,10 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <ontology/use_pharmaceuticals/use_pharmaceuticals__0951/#resource> a <ontology/EndUseAssertion/#resource> ;
-    rdfs:label "Quinine Sulphate of used in Pharmaceuticals & Druggists' Preparations"@en ;
+    rdfs:label "Quinine Sulphate of made by Pharmaceuticals & Druggists' Preparations"@en ;
+    skos:editorialNote "Review decision (role): Extracted from cinchona bark (Simmonds 1892); the bark is the raw material."@en ;
     <ontology/assertsCommodity/#resource> <id/09/0951/#concept> ;
     <ontology/assertsIndustry/#resource> <ontology/ind_pharmaceuticals/#concept> ;
     <ontology/hasEvidence/#resource> <ontology/use_pharmaceuticals/use_pharmaceuticals__0951__q1/#resource>, <ontology/use_pharmaceuticals/use_pharmaceuticals__0951__q2/#resource> ;
-    <ontology/productionRole/#resource> "primary_feedstock" ;
-    <ontology/reviewStatus/#resource> "mined_multiple_quotes" .
+    <ontology/productionRole/#resource> "product" ;
+    <ontology/reviewStatus/#resource> "reviewed" .
