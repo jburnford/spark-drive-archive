@@ -165,7 +165,8 @@ EB15_16 = rd("reading/eb_earlier_printings_EB15.tsv") + rd("reading/eb_earlier_p
 FALSE_TRIGRAM, REVISED_EB = {"E900", "E902", "E935"}, {"E810", "E957", "E1140", "E1144", "E1145", "E1131", "E1142"}
 test("1842/1850s passages first printed in 1824 or 1842 count; those first printed before 1820 do not",
      all(bool(why_not(L[r["link_id"]])) == (r["earliest_code"] in {"EB.1", "EB.4", "EB.5", "EB.7", "EB.9", "EB.10"})
-         for r in EB15_16 if r["earliest_code"] and r["link_id"] not in FALSE_TRIGRAM | REVISED_EB
+         for r in EB15_16 if r["earliest_code"] and r["link_id"] in L  # withdrawn links leave the check
+         and r["link_id"] not in FALSE_TRIGRAM | REVISED_EB
          and L[r["link_id"]]["evidence_kind"] != "foreign_practice" and not L[r["link_id"]]["practice"]))
 test("revised passages are noted but not carried (E810 citric/tartaric acid, E957 sapanwood)",
      all(not L[i]["year_scope"].startswith("text carried over") and "revised" in L[i]["notes"] for i in REVISED_EB))
@@ -290,6 +291,37 @@ test("failed and possible practice (R1365, R1368, E1230) are in the audit file, 
          and not list(_pg.subjects(_U("http://purl.org/dc/terms/identifier"), _Lit(k))) for k in ("R1365", "R1368", "E1230")))
 test("no review status without a logged check (no default value)",
      "machine_read_quote_checked" not in {str(o) for o in _pg.objects(None, _T("reviewStatus"))})
+
+# --- 15. student holdout (benchmark/make_holdout.py): frozen, and untouched by model or reviewer --------------------
+import json as _json  # noqa: E402
+_hm = _json.load(open(Path(__file__).parent / "benchmark" / "holdout_v1.json", encoding="utf-8"))
+_held = set(_hm["held_out_links"])
+test("holdout_v1 is frozen (its file matches the manifest)",
+     subprocess.run([sys.executable, "benchmark/make_holdout.py", "--check"], cwd=Path(__file__).parent,
+                    capture_output=True).returncode == 0)
+test("holdout_v1: 200 sampled, 100 hard, 30 of each double-scored",
+     _hm["probability_sample"] == 200 and _hm["hard_cases"] == 100 and _hm["double_scored"] == 60)
+test("no held-out link has a review event (students score them first)",
+     not (_held & {e["link_id"] for e in ALL_EV}), ", ".join(sorted(_held & {e["link_id"] for e in ALL_EV})))
+
+# --- 16. definitions for every concept (migration/definitions_v1.py) ------------------------------------------------
+import re as _re  # noqa: E402
+_defs = {r["concept_id"]: r for r in rd("curated/curated_v5_definitions.tsv")}
+_pl = {r["process_id"]: r["process_label"] for r in rd("curated/curated_v5_processes.tsv")}
+_ml = {r["material_id"]: r["material_label"] for r in rd("curated/curated_v5_materials.tsv")}
+_nl = lambda s: _re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+_miss = [c for c in list(_pl) + list(_ml) if c not in _defs or not all(_defs[c][k].strip() for k in ("definition", "scope_note", "exclusion_note"))]
+test("every process and material has a definition, scope note and exclusion note", not _miss, ", ".join(_miss[:20]))
+_own = {}
+for _c, _r in _defs.items():
+    for _x in filter(None, (s.strip() for s in _r["alt_labels"].split(";"))):
+        _own.setdefault(_nl(_x), set()).add(_c)
+_pref = {_nl(l): c for c, l in {**_pl, **_ml}.items()}
+_two = sorted(k for k, v in _own.items() if len(v) > 1 or (k in _pref and _pref[k] not in v))
+test("no alternative label names two concepts or another concept's preferred label", not _two, "; ".join(_two[:20]))
+_cand = {(r["concept_id"], _nl(r["label"])) for r in rd("curated/curated_v5_label_candidates.tsv")}
+test("unattested label candidates are not published as alternative labels",
+     not {(c, k) for k, v in _own.items() for c in v} & _cand)
 
 print(f"\n{len(fails)} failed" if fails else "\nall release tests passed")
 sys.exit(1 if fails else 0)

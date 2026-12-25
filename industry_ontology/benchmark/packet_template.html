@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><!--TITLE--></title>
+<style>
+/* A reading desk: the passage is the page, the grade sits beside it like a slip in the margin. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#16171a);--panel:light-dark(#ffffff,#1f2125);--ink:light-dark(#1c1c1c,#e9e7e2);--muted:light-dark(#5d5d5d,#a4a29c);--rule:light-dark(#dcd9d0,#34363b);--accent:light-dark(#1f4e8c,#8fb5ec);--mark:light-dark(#fff0a8,#5b4b00);--done:light-dark(#2e7d4f,#6fcf97);--warn:light-dark(#a15c00,#f2b46b)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--rule);background:var(--panel)}
+header h1{font-size:16px;margin:0;font-weight:650}
+header .sp{flex:1}
+.prog{color:var(--muted);font-variant-numeric:tabular-nums}
+button,.btn{font:inherit;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+main{display:grid;grid-template-columns:88px minmax(0,1fr) 360px;min-height:0}
+nav{overflow:auto;border-right:1px solid var(--rule);padding:8px 6px}
+nav button{display:flex;justify-content:space-between;width:100%;margin:0 0 3px;padding:4px 8px;font-variant-numeric:tabular-nums;font-size:13px}
+nav button.cur{border-color:var(--accent);font-weight:700}
+nav .g{font-weight:700;color:var(--done)}
+nav .g.q{color:var(--warn)}
+#read{overflow:auto;padding:20px clamp(16px,3vw,40px) 60px}
+.claim{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin-bottom:18px}
+.claim h2{font-size:20px;margin:0 0 8px;line-height:1.25}
+.claim dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0}
+.claim dt{color:var(--muted)}
+.claim dd{margin:0}
+.def{color:var(--muted);font-size:13.5px;margin:2px 0 0}
+.def b{color:var(--ink);font-weight:600}
+h3{font-size:13px;color:var(--muted);font-weight:600;margin:18px 0 6px}
+.quote{font:17px/1.6 Georgia,"Times New Roman",serif;border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:0}
+.page{position:relative;font:16px/1.7 Georgia,"Times New Roman",serif;white-space:pre-wrap;max-height:62vh;overflow:auto;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;max-width:72ch}
+.page mark{background:var(--mark);color:inherit;padding:1px 0}
+.page .sent{background:color-mix(in srgb,var(--mark) 38%,transparent)}
+.none{color:var(--muted);font-style:italic}
+aside{overflow:auto;border-left:1px solid var(--rule);background:var(--panel);padding:16px}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-weight:650;margin-bottom:6px}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.grades label{border:1px solid var(--rule);border-radius:6px;padding:6px 8px;cursor:pointer;display:block}
+.grades label b{font-size:18px;margin-right:6px}
+.grades label span{font-size:12.5px;color:var(--muted)}
+.grades input,.seg input{position:absolute;opacity:0}
+.grades label:has(input:checked),.seg label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.grades label:has(input:focus-visible),.seg label:has(input:focus-visible){outline:2px solid var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{border:1px solid var(--rule);border-radius:6px;padding:4px 10px;cursor:pointer}
+textarea,input[type=text]{font:inherit;width:100%;border:1px solid var(--rule);border-radius:6px;padding:6px 8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:8px;margin-top:12px}
+.row button{flex:1}
+.hint{color:var(--muted);font-size:12.5px}
+#guide{position:fixed;inset:0 0 0 auto;width:min(560px,100%);background:var(--panel);border-left:1px solid var(--rule);overflow:auto;padding:20px 22px;box-shadow:-8px 0 24px rgb(0 0 0/.15)}
+#guide table{border-collapse:collapse;width:100%}
+#guide td{border-top:1px solid var(--rule);padding:6px 6px 6px 0;vertical-align:top}
+#guide td:first-child{font-weight:700;font-size:18px;width:2em}
+#guide ol{padding-left:20px}
+#guide li{margin-bottom:6px}
+#saved{color:var(--done);font-size:13px}
+@media(max-width:1000px){body{overflow:auto;display:block}main{grid-template-columns:1fr}nav{display:flex;flex-wrap:wrap;gap:3px;border:0;border-bottom:1px solid var(--rule)}nav button{width:auto}#read,aside{overflow:visible}aside{border:0;border-top:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Grading packet</h1>
+  <span class="prog" id="prog"></span>
+  <span class="sp"></span>
+  <span id="saved"></span>
+  <button id="openGuide">Codebook (?)</button>
+  <label class="btn" for="imp">Load saved TSV</label><input id="imp" type="file" accept=".tsv,.txt" hidden>
+  <button id="exp" class="primary">Export answers (TSV)</button>
+</header>
+<main>
+  <nav id="nav" aria-label="Items"></nav>
+  <section id="read"></section>
+  <aside>
+    <form id="form" autocomplete="off">
+      <fieldset><legend>Grade</legend><div class="grades" id="grades"></div></fieldset>
+      <fieldset><legend>Reason</legend><textarea id="reason" placeholder="Quote the decisive words. For U or E, say what is missing or what it should be."></textarea></fieldset>
+      <fieldset><legend>Place and time the passage gives</legend>
+        <input type="text" id="place" placeholder="Place, or leave blank if none">
+        <input type="text" id="time" placeholder="Time, e.g. current at printing, 1820s, first printed 1810" style="margin-top:6px">
+      </fieldset>
+      <fieldset><legend>Knowledge used beyond the passage</legend>
+        <div class="seg" id="know"></div>
+        <textarea id="knowNote" placeholder="What did you need to know that the page does not say? (a term, a process, a place, a firm)" style="margin-top:6px;min-height:56px"></textarea>
+      </fieldset>
+      <fieldset><legend>Confidence</legend><div class="seg" id="conf"></div></fieldset>
+      <div class="row"><button type="button" id="prev">◀ Previous</button><button type="button" id="next" class="primary">Save and next ▶</button></div>
+      <p class="hint">Keys (outside a text box): B C T U E set the grade, ? marks it undecided, ← → move. Answers save in this browser as you go; export the TSV to send them back, and to keep a copy.</p>
+    </form>
+  </aside>
+</main>
+<div id="guide" hidden></div>
+<script id="packet" type="application/json">/*PACKET*/null</script>
+<script>
+{
+const P = JSON.parse(document.getElementById('packet').textContent);
+const KEY = 'grading:' + P.packet_id;
+const FIELDS = ['grade','reason','place','time','knowledge','knowledge_note','confidence','seconds','saved_at'];
+let ans = {}; try { ans = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { ans = {}; }
+let cur = 0, shownAt = Date.now();
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => { const e = document.createElement(tag); Object.assign(e, props); kids.forEach(k => e.append(k)); return e; };
+document.title = 'Grading · ' + P.grader + ' · ' + P.round;
+$('title').textContent = 'Grading · ' + P.grader + ' · ' + P.round;
+
+const GRADES = P.codebook.map(c => c[0]).concat(['?']);
+P.codebook.forEach(([g, name]) => $('grades').append(el('label', {}, [el('input', {type:'radio', name:'grade', value:g}), el('b', {textContent:g}), el('span', {textContent:name})])));
+$('grades').append(el('label', {}, [el('input', {type:'radio', name:'grade', value:'?'}), el('b', {textContent:'?'}), el('span', {textContent:'Undecided'})]));
+[['none','None'],['some','Some'],['essential','Essential']].forEach(([v, t]) => $('know').append(el('label', {}, [el('input', {type:'radio', name:'know', value:v}), document.createTextNode(t)])));
+[['sure','Sure'],['unsure','Unsure']].forEach(([v, t]) => $('conf').append(el('label', {}, [el('input', {type:'radio', name:'conf', value:v}), document.createTextNode(t)])));
+
+function guide() {
+  const g = $('guide'); g.replaceChildren();
+  g.append(el('button', {textContent:'Close', onclick:() => g.hidden = true, style:'float:right'}), el('h2', {textContent:'Codebook'}));
+  g.append(el('p', {textContent:'Each item is a claim: this material went into, or came out of, this process or trade, in Britain, in this period. Grade how far the passage supports it. Grade from the passage, not from what you know happened. Exactly one grade per item.'}));
+  const t = el('table'); P.codebook.forEach(([c, n, d]) => t.append(el('tr', {}, [el('td', {textContent:c}), el('td', {}, [el('b', {textContent:n + '. '}), document.createTextNode(d)])]))); g.append(t);
+  g.append(el('h3', {textContent:'Rules'})); const ol = el('ol'); P.rules.forEach(r => ol.append(el('li', {textContent:r}))); g.append(ol);
+  g.append(el('h3', {textContent:'Knowledge used'}), el('p', {textContent:'None: the page is enough. Some: you needed a term or background to read it. Essential: you could not have graded it without outside knowledge. Say what it was.'}));
+  g.append(el('p', {className:'hint', textContent:'Packet ' + P.packet_id + ', made ' + P.made + '. ' + P.items.length + ' items.'}));
+}
+guide();
+$('openGuide').onclick = () => { $('guide').hidden = !$('guide').hidden; };
+
+function defLine(o) {
+  const d = el('div', {className:'def'});
+  if (o.definition) d.append(document.createTextNode(o.definition));
+  if (o.includes) d.append(el('br'), el('b', {textContent:'Includes: '}), document.createTextNode(o.includes));
+  if (o.excludes) d.append(el('br'), el('b', {textContent:'Excludes: '}), document.createTextNode(o.excludes));
+  return d;
+}
+function row(dl, k, v) { if (!v) return; dl.append(el('dt', {textContent:k})); const dd = el('dd'); if (typeof v === 'string') dd.textContent = v; else dd.append(...v); dl.append(dd); }
+
+function render() {
+  const it = P.items[cur], r = $('read'); r.replaceChildren(); r.scrollTop = 0;
+  const c = el('div', {className:'claim'});
+  c.append(el('h2', {textContent:'Item ' + it.n + ' of ' + P.items.length}));
+  const dl = el('dl');
+  if (it.process) row(dl, 'Process', [el('b', {textContent:it.process.label}), defLine(it.process)]);
+  row(dl, 'Trade', it.trade + (it.trade_level ? ' (the claim is made of the trade as a whole)' : ''));
+  row(dl, 'Direction, role', it.role);
+  it.materials.forEach(m => row(dl, 'Material', [el('b', {textContent:m.label}), defLine(m)]));
+  if (it.printed_as && !it.materials.some(m => m.label.toLowerCase() === it.printed_as.toLowerCase())) row(dl, 'Named as', it.printed_as);
+  row(dl, 'Period claimed', it.period);
+  row(dl, 'Work', it.work || it.source);
+  if (it.work) row(dl, 'Cited as', it.source);
+  row(dl, 'Article', it.article);
+  row(dl, 'Section', it.section ? it.section + ' (nearest heading before the quote)' : '');
+  row(dl, 'Page', (it.page ? 'printed p. ' + it.page : '') + (it.scan ? (it.page ? ', ' : '') + 'scan image ' + it.scan : ''));
+  row(dl, 'Printed', it.printed + (it.first_printed ? ' · first printed ' + it.first_printed + ' (this printing repeats that text)' : ''));
+  c.append(dl); r.append(c);
+  r.append(el('h3', {textContent:'Quote'}), el('blockquote', {className:'quote', textContent:it.quote}));
+  r.append(el('h3', {textContent:'The page around it' + (it.where ? ' (' + it.where + ')' : '') + ': the quote is highlighted, the rest of its sentence shaded; scroll for more'}));
+  if (it.before || it.marked || it.after || it.pre || it.post) {
+    const pg = el('div', {className:'page'});
+    pg.append(document.createTextNode(it.before));
+    if (it.pre) pg.append(el('span', {className:'sent', textContent:it.pre}));
+    if (it.marked) pg.append(el('mark', {textContent:it.marked}));
+    if (it.post) pg.append(el('span', {className:'sent', textContent:it.post}));
+    pg.append(document.createTextNode(it.after));
+    r.append(pg);
+    const mk = pg.querySelector('mark'); if (mk) pg.scrollTop = Math.max(0, mk.offsetTop - pg.clientHeight / 3);
+    if (!it.marked) r.append(el('p', {className:'hint', textContent:'The quote could not be matched exactly on this page; read the page around it.'}));
+  } else r.append(el('p', {className:'none', textContent:'No page text is available for this item: grade from the quote.'}));
+  const a = ans[it.n] || {};
+  document.querySelectorAll('input[name=grade]').forEach(i => i.checked = i.value === a.grade);
+  document.querySelectorAll('input[name=know]').forEach(i => i.checked = i.value === a.knowledge);
+  document.querySelectorAll('input[name=conf]').forEach(i => i.checked = i.value === a.confidence);
+  $('reason').value = a.reason || ''; $('place').value = a.place || ''; $('time').value = a.time || ''; $('knowNote').value = a.knowledge_note || '';
+  shownAt = Date.now();
+  nav();
+}
+
+function nav() {
+  const n = $('nav'); n.replaceChildren();
+  P.items.forEach((it, i) => {
+    const g = (ans[it.n] || {}).grade || '';
+    const b = el('button', {className: i === cur ? 'cur' : '', onclick:() => { save(); cur = i; render(); }}, [document.createTextNode(String(it.n)), el('span', {className:'g' + (g === '?' ? ' q' : ''), textContent:g})]);
+    n.append(b);
+  });
+  const done = P.items.filter(it => (ans[it.n] || {}).grade && ans[it.n].grade !== '?').length;
+  $('prog').textContent = done + ' of ' + P.items.length + ' graded';
+}
+
+function save() {
+  const it = P.items[cur], v = n => (document.querySelector('input[name=' + n + ']:checked') || {}).value || '';
+  const prev = ans[it.n] || {};
+  const a = {grade:v('grade'), reason:$('reason').value.trim(), place:$('place').value.trim(), time:$('time').value.trim(),
+             knowledge:v('know'), knowledge_note:$('knowNote').value.trim(), confidence:v('conf')};
+  const changed = FIELDS.slice(0, 7).some(f => (a[f] || '') !== (prev[f] || ''));
+  const secs = (prev.seconds || 0) + Math.round((Date.now() - shownAt) / 1000);
+  shownAt = Date.now();
+  if (!changed && !prev.grade) { if (prev.seconds !== undefined || secs) { ans[it.n] = Object.assign({}, prev, {seconds:secs}); persist(); } return; }
+  ans[it.n] = Object.assign(a, {seconds:secs, saved_at: changed ? new Date().toISOString() : (prev.saved_at || '')});
+  persist();
+}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(ans)); $('saved').textContent = 'Saved in this browser'; }
+  catch (e) { $('saved').textContent = 'Not saved in the browser: export the TSV to keep your answers'; }
+}
+
+$('next').onclick = () => { save(); if (cur < P.items.length - 1) { cur++; render(); } else nav(); };
+$('prev').onclick = () => { save(); if (cur > 0) { cur--; render(); } };
+$('form').addEventListener('change', () => { save(); nav(); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest('textarea,input[type=text]') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toUpperCase();
+  if (GRADES.includes(k)) { const i = document.querySelector('input[name=grade][value="' + k + '"]'); if (i) { i.checked = true; save(); nav(); } }
+  else if (e.key === 'ArrowRight') $('next').click();
+  else if (e.key === 'ArrowLeft') $('prev').click();
+});
+
+const clean = s => String(s ?? '').replace(/[\t\r\n]+/g, ' ');
+$('exp').onclick = () => {
+  save();
+  const head = ['packet_id','grader','item'].concat(FIELDS);
+  const lines = [head.join('\t')].concat(P.items.map(it => { const a = ans[it.n] || {}; return [P.packet_id, P.grader, it.n].concat(FIELDS.map(f => a[f])).map(clean).join('\t'); }));
+  const blob = new Blob([lines.join('\n') + '\n'], {type:'text/tab-separated-values'});
+  const a = el('a', {href:URL.createObjectURL(blob), download:P.packet_id + '.answers.tsv'}); document.body.append(a); a.click(); a.remove();
+};
+$('imp').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rows = (await f.text()).split('\n').filter(Boolean).map(l => l.split('\t'));
+  const head = rows.shift(); if (!head || head[0] !== 'packet_id') { $('saved').textContent = 'That file is not an answers TSV'; return; }
+  let n = 0;
+  rows.forEach(r => { const o = Object.fromEntries(head.map((h, i) => [h, r[i] || ''])); if (o.packet_id !== P.packet_id) return;
+    const a = {}; FIELDS.forEach(f => a[f] = f === 'seconds' ? Number(o[f] || 0) : o[f]); if (a.grade || a.reason) { ans[o.item] = a; n++; } });
+  persist(); render(); $('saved').textContent = n ? 'Loaded ' + n + ' answers' : 'No answers for this packet in that file';
+};
+cur = Math.max(0, P.items.findIndex(it => !(ans[it.n] || {}).grade));
+render();
+}
+</script>
+</body>
+</html>

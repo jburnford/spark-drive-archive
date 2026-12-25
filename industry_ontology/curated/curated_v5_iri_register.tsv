@@ -27,7 +27,8 @@ E017	assertion	E017	mat:tallow		current		2026-12-17	seeded from 2b208ccb
 E017__q1	evidence	E017		9f1f4fb9ef8c2acd	current		2026-12-17	seeded from 2b208ccb
 E018	assertion	E018	mat:palm_oil		current		2026-12-17	seeded from 2b208ccb
 E018__q1	evidence	E018		e9d5977c90ed5a02	current		2026-12-17	seeded from 2b208ccb
-E019	assertion	E019	mat:stearine		current		2026-12-17	seeded from 2b208ccb
+E019	assertion	E019	mat:stearine		superseded	E019__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+E019__m2	assertion	E019	mat:stearic_acid		current		2026-12-18	curated_v5_links.tsv
 E019__q1	evidence	E019		d63425bf21e6e1a3	current		2026-12-17	seeded from 2b208ccb
 E020	assertion	E020	mat:paraffin_wax		current		2026-12-17	seeded from 2b208ccb
 E020__q1	evidence	E020		92c145acdd809d9c	current		2026-12-17	seeded from 2b208ccb
@@ -115,7 +116,8 @@ E079	assertion	E079	mat:coal_tar_pitch		current		2026-12-17	seeded from 2b208ccb
 E079__q1	evidence	E079		9c919bab93f95690	current		2026-12-17	seeded from 2b208ccb
 E081	assertion	E081	mat:creosote		current		2026-12-17	seeded from 2b208ccb
 E081__q1	evidence	E081		11e6736fd610b5ce	current		2026-12-17	seeded from 2b208ccb
-E082	assertion	E082	mat:naphtha		current		2026-12-17	seeded from 2b208ccb
+E082	assertion	E082	mat:naphtha		superseded	E082__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+E082__m2	assertion	E082	mat:coal_tar_naphtha		current		2026-12-18	curated_v5_links.tsv
 E082__q1	evidence	E082		4dc24441a0c1d208	current		2026-12-17	seeded from 2b208ccb
 E084	assertion	E084	mat:nitrobenzol		current		2026-12-17	seeded from 2b208ccb
 E084__q1	evidence	E084		f8cd8681d409bcb4	current		2026-12-17	seeded from 2b208ccb
@@ -192,7 +194,8 @@ E1028	assertion	E1028	mat:cudbear		current		2026-12-17	seeded from 2b208ccb
 E1028__q1	evidence	E1028		126adce3291e9a4a	current		2026-12-17	seeded from 2b208ccb
 E1029	assertion	E1029	mat:archil		current		2026-12-17	seeded from 2b208ccb
 E1029__q1	evidence	E1029		3e86d9fcbdcdbe24	current		2026-12-17	seeded from 2b208ccb
-E103	assertion	E103	mat:glucose		current		2026-12-17	seeded from 2b208ccb
+E103	assertion	E103	mat:glucose		superseded	E103__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+E103__m2	assertion	E103	mat:invert_sugar		current		2026-12-18	curated_v5_links.tsv
 E103__q1	evidence	E103		f7972cfefc7619af	current		2026-12-17	seeded from 2b208ccb
 E1030	assertion	E1030	mat:madder		current		2026-12-17	seeded from 2b208ccb
 E1030__q1	evidence	E1030		40df65cf3e521e3a	current		2026-12-17	seeded from 2b208ccb
@@ -631,6 +634,30 @@ E1256	assertion	E1256	mat:palm_oil		current		2026-12-17	curated_v5_links.tsv
 E1256__q1	evidence	E1256		c2c4a9c0c081a6bd	current		2026-12-17	curated_v5_links.tsv
 E1257	assertion	E1257	mat:leather_undressed		current		2026-12-17	curated_v5_links.tsv
 E1257__q1	evidence	E1257		15154d917c6a7140	current		2026-12-17	curated_v5_links.tsv
+E1258	assertion	E1258	mat:invert_sugar		current		2026-12-18	curated_v5_links.tsv
+E1258__q1	evidence	E1258		f500b43219fdbb7e	current		2026-12-18	curated_v5_links.tsv
+E1259	assertion	E1259	mat:invert_sugar		current		2026-12-18	curated_v5_links.tsv
+E1259__q1	evidence	E1259		5116a98e33b59d35	current		2026-12-18	curated_v5_links.tsv
+E1260	assertion	E1260	mat:spun_silk_yarn		current		2026-12-18	curated_v5_links.tsv
+E1260__q1	evidence	E1260		45de39ac81a63325	current		2026-12-18	curated_v5_links.tsv
+E1261	assertion	E1261	mat:spun_silk_yarn		current		2026-12-18	curated_v5_links.tsv
+E1261__q1	evidence	E1261		05b72c26e20b993b	current		2026-12-18	curated_v5_links.tsv
+E1262	assertion	E1262	mat:curled_hair		current		2026-12-18	curated_v5_links.tsv
+E1262__q1	evidence	E1262		4ab56a8e1c9c8580	current		2026-12-18	curated_v5_links.tsv
+E1263	assertion	E1263	mat:rosin_oil		current		2026-12-18	curated_v5_links.tsv
+E1263__q1	evidence	E1263		0eae43b315a10fda	current		2026-12-18	curated_v5_links.tsv
+E1264	assertion	E1264	mat:rosin_oil		current		2026-12-18	curated_v5_links.tsv
+E1264__q1	evidence	E1264		a86c9f056bb29df1	current		2026-12-18	curated_v5_links.tsv
+E1265	assertion	E1265	mat:methylated_spirit		current		2026-12-18	curated_v5_links.tsv
+E1265__q1	evidence	E1265		b2abc4478e5c39f0	current		2026-12-18	curated_v5_links.tsv
+E1266	assertion	E1266	mat:wood_naphtha		current		2026-12-18	curated_v5_links.tsv
+E1266__q1	evidence	E1266		7fc9b95af4f4fc2d	current		2026-12-18	curated_v5_links.tsv
+E1267	assertion	E1267	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
+E1267__q1	evidence	E1267		062df4e68496b263	current		2026-12-18	curated_v5_links.tsv
+E1268	assertion	E1268	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
+E1268__q1	evidence	E1268		744fca85ad799ca2	current		2026-12-18	curated_v5_links.tsv
+E1269	assertion	E1269	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
+E1269__q1	evidence	E1269		949f2542c101fe1a	current		2026-12-18	curated_v5_links.tsv
 E128	assertion	E128	mat:wood_for_distilling		current		2026-12-17	seeded from 2b208ccb
 E128__q1	evidence	E128		4ec7fb0b76e88b29	current		2026-12-17	seeded from 2b208ccb
 E132	assertion	E132	mat:timber_hewn		current		2026-12-17	seeded from 2b208ccb
@@ -679,8 +706,9 @@ E153	assertion	E153	mat:cotton_seed		current		2026-12-17	seeded from 2b208ccb
 E153__q1	evidence	E153		a5f92dbc1d469317	current		2026-12-17	seeded from 2b208ccb
 E154	assertion	E154	mat:niger_seed		current		2026-12-17	seeded from 2b208ccb
 E154__q1	evidence	E154		12ddeca53018ef19	current		2026-12-17	seeded from 2b208ccb
-E156	assertion	E156	mat:stearine		current		2026-12-17	seeded from 2b208ccb
+E156	assertion	E156	mat:stearine		superseded	E156__m3	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
 E156__m2	assertion	E156	mat:stearine_pitch		current		2026-12-17	seeded from 2b208ccb
+E156__m3	assertion	E156	mat:stearic_acid		current		2026-12-18	curated_v5_links.tsv
 E156__q1	evidence	E156		9ee4e789f58dc6c2	current		2026-12-17	seeded from 2b208ccb
 E160	assertion	E160	mat:peruvian_guano		current		2026-12-17	seeded from 2b208ccb
 E160__q1	evidence	E160		6ee49e33c4265970	current		2026-12-17	seeded from 2b208ccb
@@ -758,8 +786,10 @@ E230__q1	evidence	E230		066ae40f026d98a3	current		2026-12-17	seeded from 2b208cc
 E325	assertion	E325	mat:oxalic_acid		current		2026-12-17	seeded from 2b208ccb
 E325__q1	evidence	E325		ea7faf30d42a64d7	current		2026-12-17	seeded from 2b208ccb
 E384	assertion	E384	mat:white_lead		current		2026-12-17	seeded from 2b208ccb
+E384__m2	assertion	E384	mat:flint_glass		current		2026-12-18	curated_v5_links.tsv
 E384__q1	evidence	E384		d43a0e2d51260630	current		2026-12-17	seeded from 2b208ccb
 E386	assertion	E386	mat:saltpetre		current		2026-12-17	seeded from 2b208ccb
+E386__m2	assertion	E386	mat:flint_glass		current		2026-12-18	curated_v5_links.tsv
 E386__q1	evidence	E386		1cee579e93f57762	current		2026-12-17	seeded from 2b208ccb
 E388	assertion	E388	mat:tin_foil		current		2026-12-17	seeded from 2b208ccb
 E388__q1	evidence	E388		0d9f4dde24f3868b	current		2026-12-17	seeded from 2b208ccb
@@ -1184,7 +1214,8 @@ E797	assertion	E797	mat:flour		current		2026-12-17	seeded from 2b208ccb
 E797__q1	evidence	E797		af8c759c7eebd66c	current		2026-12-17	seeded from 2b208ccb
 E798	assertion	E798	mat:china_clay		current		2026-12-17	seeded from 2b208ccb
 E798__q1	evidence	E798		834b1e47f9dc9a01	current		2026-12-17	seeded from 2b208ccb
-E799	assertion	E799	mat:gypsum		current		2026-12-17	seeded from 2b208ccb
+E799	assertion	E799	mat:gypsum		superseded	E799__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+E799__m2	assertion	E799	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
 E799__q1	evidence	E799		a0887853653b6708	current		2026-12-17	seeded from 2b208ccb
 E800	assertion	E800	mat:starch		current		2026-12-17	seeded from 2b208ccb
 E800__m2	assertion	E800	mat:smalts		current		2026-12-17	seeded from 2b208ccb
@@ -1454,6 +1485,7 @@ E935__q1	evidence	E935		74f43ce200e9a5cc	current		2026-12-17	seeded from 2b208cc
 E936	assertion	E936	mat:bichromate_of_potash		current		2026-12-17	seeded from 2b208ccb
 E936__q1	evidence	E936		06b4d5c4aad87289	current		2026-12-17	seeded from 2b208ccb
 E937	assertion	E937	mat:nitrate_of_lead		current		2026-12-17	seeded from 2b208ccb
+E937__m2	assertion	E937	mat:sugar_of_lead		current		2026-12-18	curated_v5_links.tsv
 E937__q1	evidence	E937		06b4d5c4aad87289	current		2026-12-17	seeded from 2b208ccb
 E938	assertion	E938	mat:bark_quercitron		current		2026-12-17	seeded from 2b208ccb
 E938__q1	evidence	E938		2b92af073b34e56c	current		2026-12-17	seeded from 2b208ccb
@@ -1539,7 +1571,8 @@ E980	assertion	E980	mat:gum_tragacanth		current		2026-12-17	seeded from 2b208ccb
 E980__q1	evidence	E980		412b7a0510cabc59	current		2026-12-17	seeded from 2b208ccb
 E981	assertion	E981	mat:flummery		current		2026-12-17	seeded from 2b208ccb
 E981__q1	evidence	E981		bb917b8ef8bfa31a	current		2026-12-17	seeded from 2b208ccb
-E982	assertion	E982	mat:clay		current		2026-12-17	seeded from 2b208ccb
+E982	assertion	E982	mat:clay		superseded	E982__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+E982__m2	assertion	E982	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 E982__q1	evidence	E982		bb917b8ef8bfa31a	current		2026-12-17	seeded from 2b208ccb
 E983	assertion	E983	mat:sulphate_of_zinc		current		2026-12-17	seeded from 2b208ccb
 E983__q1	evidence	E983		bb917b8ef8bfa31a	current		2026-12-17	seeded from 2b208ccb
@@ -1670,6 +1703,7 @@ R0041__q1	evidence	R0041		3a55ef5153bbc1c3	current		2026-12-17	seeded from 2b208
 R0042	assertion	R0042	mat:spirits		current		2026-12-17	seeded from 2b208ccb
 R0042__q1	evidence	R0042		8546b67dab8b320c	current		2026-12-17	seeded from 2b208ccb
 R0043	assertion	R0043	mat:spirits		current		2026-12-17	seeded from 2b208ccb
+R0043__m2	assertion	R0043	mat:wood_naphtha		current		2026-12-18	curated_v5_links.tsv
 R0043__q1	evidence	R0043		b2abc4478e5c39f0	current		2026-12-17	seeded from 2b208ccb
 R0044	assertion	R0044	mat:spirits		current		2026-12-17	seeded from 2b208ccb
 R0044__q1	evidence	R0044		3468e1ab46870701	current		2026-12-17	seeded from 2b208ccb
@@ -1866,7 +1900,8 @@ R0128	assertion	R0128	mat:coke		current		2026-12-17	seeded from 2b208ccb
 R0128__q1	evidence	R0128		1fbfa2cd505500d7	current		2026-12-17	seeded from 2b208ccb
 R0129	assertion	R0129	mat:sulphate_of_ammonia		current		2026-12-17	seeded from 2b208ccb
 R0129__q1	evidence	R0129		7ad8bdae36201ea8	current		2026-12-17	seeded from 2b208ccb
-R0130	assertion	R0130	mat:soda_compounds		current		2026-12-17	seeded from 2b208ccb
+R0130	assertion	R0130	mat:soda_compounds		superseded	R0130__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0130__m2	assertion	R0130	mat:bicarbonate_of_soda		current		2026-12-18	curated_v5_links.tsv
 R0130__q1	evidence	R0130		518c1570061b65d3	current		2026-12-17	seeded from 2b208ccb
 R0131	assertion	R0131	mat:salt		current		2026-12-17	seeded from 2b208ccb
 R0131__q1	evidence	R0131		83dfe70071d73a0a	current		2026-12-17	seeded from 2b208ccb
@@ -2072,7 +2107,8 @@ R0223__q1	evidence	R0223		4d2ea0b675506360	current		2026-12-17	seeded from 2b208
 R0224	assertion	R0224	mat:coal_tar		current		2026-12-17	seeded from 2b208ccb
 R0224__q1	evidence	R0224		19d37afc472bf031	current		2026-12-17	seeded from 2b208ccb
 R0225	assertion	R0225	mat:benzol		current		2026-12-17	seeded from 2b208ccb
-R0225__m2	assertion	R0225	mat:naphtha		current		2026-12-17	seeded from 2b208ccb
+R0225__m2	assertion	R0225	mat:naphtha		superseded	R0225__m3	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0225__m3	assertion	R0225	mat:coal_tar_naphtha		current		2026-12-18	curated_v5_links.tsv
 R0225__q1	evidence	R0225		186390d6f0ec8d76	current		2026-12-17	seeded from 2b208ccb
 R0226	assertion	R0226	mat:aniline		current		2026-12-17	seeded from 2b208ccb
 R0226__q1	evidence	R0226		e4090366bc8ea016	current		2026-12-17	seeded from 2b208ccb
@@ -2172,7 +2208,8 @@ R0271__q1	evidence	R0271		ac9f9ed613d60304	current		2026-12-17	seeded from 2b208
 R0272	assertion	R0272	mat:glue_pieces		current		2026-12-17	seeded from 2b208ccb
 R0272__m2	assertion	R0272	mat:hides		current		2026-12-17	seeded from 2b208ccb
 R0272__q1	evidence	R0272		bb710e8a0ca6a729	current		2026-12-17	seeded from 2b208ccb
-R0273	assertion	R0273	mat:naphtha		current		2026-12-17	seeded from 2b208ccb
+R0273	assertion	R0273	mat:naphtha		superseded	R0273__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0273__m2	assertion	R0273	mat:shale_naphtha		current		2026-12-18	curated_v5_links.tsv
 R0273__q1	evidence	R0273		8c150788af21c9e3	current		2026-12-17	seeded from 2b208ccb
 R0274	assertion	R0274	mat:lime		current		2026-12-17	seeded from 2b208ccb
 R0274__q1	evidence	R0274		199cb37f0a699361	current		2026-12-17	seeded from 2b208ccb
@@ -2410,9 +2447,11 @@ R0371	assertion	R0371	mat:cordage_and_cables_coir		current		2026-12-17	seeded fr
 R0371__q1	evidence	R0371		6590d6862d97b166	current		2026-12-17	seeded from 2b208ccb
 R0372	assertion	R0372	mat:cordage_and_cables_coir		current		2026-12-17	seeded from 2b208ccb
 R0372__q1	evidence	R0372		6590d6862d97b166	current		2026-12-17	seeded from 2b208ccb
-R0373	assertion	R0373	mat:cordage_and_cables_coir		current		2026-12-17	seeded from 2b208ccb
+R0373	assertion	R0373	mat:cordage_and_cables_coir		superseded	R0373__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0373__m2	assertion	R0373	mat:coir_yarn		current		2026-12-18	curated_v5_links.tsv
 R0373__q1	evidence	R0373		b7ea18c613ac4ec0	current		2026-12-17	seeded from 2b208ccb
-R0374	assertion	R0374	mat:cordage_and_cables_coir		current		2026-12-17	seeded from 2b208ccb
+R0374	assertion	R0374	mat:cordage_and_cables_coir		superseded	R0374__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0374__m2	assertion	R0374	mat:coir_fibre		current		2026-12-18	curated_v5_links.tsv
 R0374__q1	evidence	R0374		838714a7b7c22fc4	current		2026-12-17	seeded from 2b208ccb
 R0375	assertion	R0375	mat:piassava_fibre_and_other_fibres_for_brush_making		current		2026-12-17	seeded from 2b208ccb
 R0375__q1	evidence	R0375		d109ae62337375fb	current		2026-12-17	seeded from 2b208ccb
@@ -2607,7 +2646,8 @@ R0463	assertion	R0463	mat:steel_ingots		current		2026-12-17	seeded from 2b208ccb
 R0463__q1	evidence	R0463		72802f06555aa70e	current		2026-12-17	seeded from 2b208ccb
 R0464	assertion	R0464	mat:coke		current		2026-12-17	seeded from 2b208ccb
 R0464__q1	evidence	R0464		7049d32c5c1e7407	current		2026-12-17	seeded from 2b208ccb
-R0465	assertion	R0465	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0465	assertion	R0465	mat:clay		superseded	R0465__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0465__m2	assertion	R0465	mat:fireclay		current		2026-12-18	curated_v5_links.tsv
 R0465__q1	evidence	R0465		22c5fa0093841195	current		2026-12-17	seeded from 2b208ccb
 R0466	assertion	R0466	mat:manganese_ore		current		2026-12-17	seeded from 2b208ccb
 R0466__q1	evidence	R0466		6b228c31807c715d	current		2026-12-17	seeded from 2b208ccb
@@ -2634,6 +2674,7 @@ R0476__q1	evidence	R0476		13011571cc0080a8	current		2026-12-17	seeded from 2b208
 R0477	assertion	R0477	mat:steel_ingots		current		2026-12-17	seeded from 2b208ccb
 R0477__q1	evidence	R0477		125b13aa1a502dc3	current		2026-12-17	seeded from 2b208ccb
 R0478	assertion	R0478	mat:steel_ingots_bars		current		2026-12-17	seeded from 2b208ccb
+R0478__m2	assertion	R0478	mat:steel_ingots		current		2026-12-18	curated_v5_links.tsv
 R0478__q1	evidence	R0478		70329ffc890b064c	current		2026-12-17	seeded from 2b208ccb
 R0479	assertion	R0479	mat:muriatic_acid		current		2026-12-17	seeded from 2b208ccb
 R0479__q1	evidence	R0479		3362a39a3bd48b71	current		2026-12-17	seeded from 2b208ccb
@@ -2961,14 +3002,17 @@ R0629	assertion	R0629	mat:salt		current		2026-12-17	seeded from 2b208ccb
 R0629__q1	evidence	R0629		98528524f76ba0ea	current		2026-12-17	seeded from 2b208ccb
 R0630	assertion	R0630	mat:clay		current		2026-12-17	seeded from 2b208ccb
 R0630__q1	evidence	R0630		56c6f6101c1b3fd6	current		2026-12-17	seeded from 2b208ccb
-R0631	assertion	R0631	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0631	assertion	R0631	mat:clay		superseded	R0631__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0631__m2	assertion	R0631	mat:fireclay		current		2026-12-18	curated_v5_links.tsv
 R0631__q1	evidence	R0631		3bc4fcda72d7b1c5	current		2026-12-17	seeded from 2b208ccb
-R0632	assertion	R0632	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0632	assertion	R0632	mat:clay		superseded	R0632__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0632__m2	assertion	R0632	mat:fireclay		current		2026-12-18	curated_v5_links.tsv
 R0632__q1	evidence	R0632		e77b87f612e3cfb4	current		2026-12-17	seeded from 2b208ccb
 R0633	assertion	R0633	mat:clay		current		2026-12-17	seeded from 2b208ccb
 R0633__q1	evidence	R0633		d139373bd31676e9	current		2026-12-17	seeded from 2b208ccb
-R0634	assertion	R0634	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0634	assertion	R0634	mat:clay		superseded	R0634__m3	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
 R0634__m2	assertion	R0634	mat:sand		current		2026-12-17	seeded from 2b208ccb
+R0634__m3	assertion	R0634	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 R0634__q1	evidence	R0634		0118999164eff122	current		2026-12-17	seeded from 2b208ccb
 R0635	assertion	R0635	mat:clay		current		2026-12-17	seeded from 2b208ccb
 R0635__q1	evidence	R0635		79c675878cdc9a13	current		2026-12-17	seeded from 2b208ccb
@@ -2988,25 +3032,31 @@ R0641__q1	evidence	R0641		778db4042302558a	current		2026-12-17	seeded from 2b208
 R0642	assertion	R0642	mat:sand		current		2026-12-17	seeded from 2b208ccb
 R0642__m2	assertion	R0642	mat:glue		current		2026-12-17	seeded from 2b208ccb
 R0642__q1	evidence	R0642		186eac6de6bff0ea	current		2026-12-17	seeded from 2b208ccb
-R0643	assertion	R0643	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0643	assertion	R0643	mat:clay		superseded	R0643__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0643__m2	assertion	R0643	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 R0643__q1	evidence	R0643		45de8e7e4f64cccf	current		2026-12-17	seeded from 2b208ccb
 R0644	assertion	R0644	mat:white_lead		current		2026-12-17	seeded from 2b208ccb
 R0644__q1	evidence	R0644		c6e2bf6be2c5e6fd	current		2026-12-17	seeded from 2b208ccb
 R0645	assertion	R0645	mat:coal		current		2026-12-17	seeded from 2b208ccb
 R0645__q1	evidence	R0645		e8a26790103e7529	current		2026-12-17	seeded from 2b208ccb
-R0646	assertion	R0646	mat:gypsum		current		2026-12-17	seeded from 2b208ccb
+R0646	assertion	R0646	mat:gypsum		superseded	R0646__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0646__m2	assertion	R0646	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
 R0646__q1	evidence	R0646		72e0ec572373272b	current		2026-12-17	seeded from 2b208ccb
-R0647	assertion	R0647	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0647	assertion	R0647	mat:clay		superseded	R0647__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0647__m2	assertion	R0647	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 R0647__q1	evidence	R0647		14d0262e2e28c85e	current		2026-12-17	seeded from 2b208ccb
-R0648	assertion	R0648	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0648	assertion	R0648	mat:clay		superseded	R0648__m3	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
 R0648__m2	assertion	R0648	mat:china_clay		current		2026-12-17	seeded from 2b208ccb
+R0648__m3	assertion	R0648	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 R0648__q1	evidence	R0648		c5e2aba5b9743798	current		2026-12-17	seeded from 2b208ccb
 R0649	assertion	R0649	mat:coal		current		2026-12-17	seeded from 2b208ccb
 R0649__q1	evidence	R0649		910a08c3c9c70d91	current		2026-12-17	seeded from 2b208ccb
-R0650	assertion	R0650	mat:gypsum		current		2026-12-17	seeded from 2b208ccb
+R0650	assertion	R0650	mat:gypsum		superseded	R0650__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0650__m2	assertion	R0650	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
 R0650__q1	evidence	R0650		4fa6e88b2022dc8e	current		2026-12-17	seeded from 2b208ccb
-R0651	assertion	R0651	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0651	assertion	R0651	mat:clay		superseded	R0651__m3	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
 R0651__m2	assertion	R0651	mat:china_clay		current		2026-12-17	seeded from 2b208ccb
+R0651__m3	assertion	R0651	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 R0651__q1	evidence	R0651		9da0d48608451720	current		2026-12-17	seeded from 2b208ccb
 R0652	assertion	R0652	mat:coal		current		2026-12-17	seeded from 2b208ccb
 R0652__q1	evidence	R0652		8b4032568f5986ac	current		2026-12-17	seeded from 2b208ccb
@@ -3015,11 +3065,13 @@ R0653__q1	evidence	R0653		0e9cccfd4881690e	current		2026-12-17	seeded from 2b208
 R0654	assertion	R0654	mat:china_clay		current		2026-12-17	seeded from 2b208ccb
 R0654__q1	evidence	R0654		18cadac712dc2727	current		2026-12-17	seeded from 2b208ccb
 R0655	assertion	R0655	mat:borax		current		2026-12-17	seeded from 2b208ccb
+R0655__m2	assertion	R0655	mat:flint_glass		current		2026-12-18	curated_v5_links.tsv
 R0655__q1	evidence	R0655		96574f7cb7a05ff1	current		2026-12-17	seeded from 2b208ccb
 R0656	assertion	R0656	mat:bones		current		2026-12-17	seeded from 2b208ccb
 R0656__q1	evidence	R0656		acb5cf1c8d37812c	current		2026-12-17	seeded from 2b208ccb
 R0657	assertion	R0657	mat:bones		current		2026-12-17	seeded from 2b208ccb
 R0657__m2	assertion	R0657	mat:china_clay		current		2026-12-17	seeded from 2b208ccb
+R0657__m3	assertion	R0657	mat:ground_cornish_stone		current		2026-12-21	curated_v5_links.tsv
 R0657__q1	evidence	R0657		de7073563aa89dae	current		2026-12-17	seeded from 2b208ccb
 R0658	assertion	R0658	mat:bones		current		2026-12-17	seeded from 2b208ccb
 R0658__q1	evidence	R0658		11a8f12a20a0eb6d	current		2026-12-17	seeded from 2b208ccb
@@ -3029,17 +3081,21 @@ R0660	assertion	R0660	mat:salt		current		2026-12-17	seeded from 2b208ccb
 R0660__q1	evidence	R0660		4cb573656c087f2d	current		2026-12-17	seeded from 2b208ccb
 R0661	assertion	R0661	mat:salt		current		2026-12-17	seeded from 2b208ccb
 R0661__q1	evidence	R0661		df972e45a0b07b66	current		2026-12-17	seeded from 2b208ccb
-R0662	assertion	R0662	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0662	assertion	R0662	mat:clay		superseded	R0662__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0662__m2	assertion	R0662	mat:fireclay		current		2026-12-18	curated_v5_links.tsv
 R0662__q1	evidence	R0662		1ff6f30e493178cf	current		2026-12-17	seeded from 2b208ccb
 R0663	assertion	R0663	mat:clay		current		2026-12-17	seeded from 2b208ccb
 R0663__q1	evidence	R0663		6cb310265af0604b	current		2026-12-17	seeded from 2b208ccb
 R0664	assertion	R0664	mat:salt		current		2026-12-17	seeded from 2b208ccb
 R0664__q1	evidence	R0664		e66bd19d6fb3ad34	current		2026-12-17	seeded from 2b208ccb
-R0665	assertion	R0665	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0665	assertion	R0665	mat:clay		superseded	R0665__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0665__m2	assertion	R0665	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 R0665__q1	evidence	R0665		10b29277b09af181	current		2026-12-17	seeded from 2b208ccb
-R0666	assertion	R0666	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0666	assertion	R0666	mat:clay		superseded	R0666__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0666__m2	assertion	R0666	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 R0666__q1	evidence	R0666		dde864772dd0aa8a	current		2026-12-17	seeded from 2b208ccb
-R0667	assertion	R0667	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0667	assertion	R0667	mat:clay		superseded	R0667__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0667__m2	assertion	R0667	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 R0667__q1	evidence	R0667		f7a6cd880df7e7d7	current		2026-12-17	seeded from 2b208ccb
 R0668	assertion	R0668	mat:clay		current		2026-12-17	seeded from 2b208ccb
 R0668__m2	assertion	R0668	mat:plumbago		current		2026-12-17	seeded from 2b208ccb
@@ -3048,7 +3104,8 @@ R0669	assertion	R0669	mat:plumbago		current		2026-12-17	seeded from 2b208ccb
 R0669__m2	assertion	R0669	mat:clay		current		2026-12-17	seeded from 2b208ccb
 R0669__q1	evidence	R0669		c7bf6e76d173eb72	current		2026-12-17	seeded from 2b208ccb
 R0670	assertion	R0670	mat:plumbago		current		2026-12-17	seeded from 2b208ccb
-R0670__m2	assertion	R0670	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0670__m2	assertion	R0670	mat:clay		superseded	R0670__m3	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0670__m3	assertion	R0670	mat:fireclay		current		2026-12-18	curated_v5_links.tsv
 R0670__q1	evidence	R0670		7c33b64053cac5ea	current		2026-12-17	seeded from 2b208ccb
 R0671	assertion	R0671	mat:sulphuric_acid		current		2026-12-17	seeded from 2b208ccb
 R0671__q1	evidence	R0671		38ba844ebda2b540	current		2026-12-17	seeded from 2b208ccb
@@ -3099,7 +3156,8 @@ R0692__m2	assertion	R0692	mat:limestone		current		2026-12-17	seeded from 2b208cc
 R0692__q1	evidence	R0692		e6fe4a1de260f893	current		2026-12-17	seeded from 2b208ccb
 R0693	assertion	R0693	mat:coal		current		2026-12-17	seeded from 2b208ccb
 R0693__q1	evidence	R0693		746fc5e2972910d7	current		2026-12-17	seeded from 2b208ccb
-R0694	assertion	R0694	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0694	assertion	R0694	mat:clay		superseded	R0694__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0694__m2	assertion	R0694	mat:fireclay		current		2026-12-18	curated_v5_links.tsv
 R0694__q1	evidence	R0694		a5d78866d756bb9d	current		2026-12-17	seeded from 2b208ccb
 R0695	assertion	R0695	mat:soda_ash		current		2026-12-17	seeded from 2b208ccb
 R0695__q1	evidence	R0695		85e7a3dfc061077b	current		2026-12-17	seeded from 2b208ccb
@@ -3129,7 +3187,8 @@ R0705	assertion	R0705	mat:salt_cake		current		2026-12-17	seeded from 2b208ccb
 R0705__q1	evidence	R0705		c9253bae0fd7409a	current		2026-12-17	seeded from 2b208ccb
 R0706	assertion	R0706	mat:sand		current		2026-12-17	seeded from 2b208ccb
 R0706__q1	evidence	R0706		98d72d31b2ce7c28	current		2026-12-17	seeded from 2b208ccb
-R0707	assertion	R0707	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R0707	assertion	R0707	mat:clay		superseded	R0707__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0707__m2	assertion	R0707	mat:fireclay		current		2026-12-18	curated_v5_links.tsv
 R0707__q1	evidence	R0707		3ca973d21da8a4ba	current		2026-12-17	seeded from 2b208ccb
 R0708	assertion	R0708	mat:coal		current		2026-12-17	seeded from 2b208ccb
 R0708__q1	evidence	R0708		a2dfc695791d8281	current		2026-12-17	seeded from 2b208ccb
@@ -3303,7 +3362,8 @@ R0784	assertion	R0784	mat:glue_pieces		current		2026-12-17	seeded from 2b208ccb
 R0784__q1	evidence	R0784		1b10afd3922a7142	current		2026-12-17	seeded from 2b208ccb
 R0785	assertion	R0785	mat:skins_furs_pelts_rabbit		current		2026-12-17	seeded from 2b208ccb
 R0785__q1	evidence	R0785		6f0128e9e0c61507	current		2026-12-17	seeded from 2b208ccb
-R0786	assertion	R0786	mat:gypsum		current		2026-12-17	seeded from 2b208ccb
+R0786	assertion	R0786	mat:gypsum		superseded	R0786__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0786__m2	assertion	R0786	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
 R0786__q1	evidence	R0786		9b9f4377f28dad28	current		2026-12-17	seeded from 2b208ccb
 R0787	assertion	R0787	mat:olive_oil		current		2026-12-17	seeded from 2b208ccb
 R0787__q1	evidence	R0787		35ad367c8bb78692	current		2026-12-17	seeded from 2b208ccb
@@ -3384,8 +3444,9 @@ R0823	assertion	R0823	mat:hats		current		2026-12-17	seeded from 2b208ccb
 R0823__q1	evidence	R0823		b0c1231b96c7ef86	current		2026-12-17	seeded from 2b208ccb
 R0824	assertion	R0824	mat:rags		current		2026-12-17	seeded from 2b208ccb
 R0824__q1	evidence	R0824		075bfa9d04fd672e	current		2026-12-17	seeded from 2b208ccb
-R0825	assertion	R0825	mat:junk_and_oakum		current		2026-12-17	seeded from 2b208ccb
+R0825	assertion	R0825	mat:junk_and_oakum		superseded	R0825__m3	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
 R0825__m2	assertion	R0825	mat:flax_tow		current		2026-12-17	seeded from 2b208ccb
+R0825__m3	assertion	R0825	mat:junk		current		2026-12-18	curated_v5_links.tsv
 R0825__q1	evidence	R0825		446f45455d2a4c55	current		2026-12-17	seeded from 2b208ccb
 R0826	assertion	R0826	mat:paper		current		2026-12-17	seeded from 2b208ccb
 R0826__q1	evidence	R0826		364a72fb32ed86f5	current		2026-12-17	seeded from 2b208ccb
@@ -3393,8 +3454,9 @@ R0827	assertion	R0827	mat:paper		current		2026-12-17	seeded from 2b208ccb
 R0827__q1	evidence	R0827		5f41bf4ad7518b96	current		2026-12-17	seeded from 2b208ccb
 R0828	assertion	R0828	mat:flax		current		2026-12-17	seeded from 2b208ccb
 R0828__m2	assertion	R0828	mat:hemp		current		2026-12-17	seeded from 2b208ccb
-R0828__m3	assertion	R0828	mat:junk_and_oakum		current		2026-12-17	seeded from 2b208ccb
+R0828__m3	assertion	R0828	mat:junk_and_oakum		superseded	R0828__m5	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
 R0828__m4	assertion	R0828	mat:jute		current		2026-12-17	seeded from 2b208ccb
+R0828__m5	assertion	R0828	mat:junk		current		2026-12-18	curated_v5_links.tsv
 R0828__q1	evidence	R0828		ae9cbbbef3c7d4d6	current		2026-12-17	seeded from 2b208ccb
 R0829	assertion	R0829	mat:jute_waste		current		2026-12-17	seeded from 2b208ccb
 R0829__q1	evidence	R0829		e13eba5f4d1175ca	current		2026-12-17	seeded from 2b208ccb
@@ -3525,7 +3587,8 @@ R0879	assertion	R0879	mat:plumbago		current		2026-12-17	seeded from 2b208ccb
 R0879__q1	evidence	R0879		fc9ad8b8b8c14869	current		2026-12-17	seeded from 2b208ccb
 R0880	assertion	R0880	mat:blue_vitriol		current		2026-12-17	seeded from 2b208ccb
 R0880__q1	evidence	R0880		5c131da952778521	current		2026-12-17	seeded from 2b208ccb
-R0881	assertion	R0881	mat:gypsum		current		2026-12-17	seeded from 2b208ccb
+R0881	assertion	R0881	mat:gypsum		superseded	R0881__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0881__m2	assertion	R0881	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
 R0881__q1	evidence	R0881		064626882bacfb45	current		2026-12-17	seeded from 2b208ccb
 R0882	assertion	R0882	mat:plumbago		current		2026-12-17	seeded from 2b208ccb
 R0882__q1	evidence	R0882		e47969abed0b73b5	current		2026-12-17	seeded from 2b208ccb
@@ -3555,10 +3618,12 @@ R0891__m2	assertion	R0891	mat:tin		current		2026-12-17	seeded from 2b208ccb
 R0891__m3	assertion	R0891	mat:spelter		current		2026-12-17	seeded from 2b208ccb
 R0891__q1	evidence	R0891		80e7c035ad47cc45	current		2026-12-17	seeded from 2b208ccb
 R0892	assertion	R0892	mat:glass		current		2026-12-17	seeded from 2b208ccb
+R0892__m2	assertion	R0892	mat:flint_glass		current		2026-12-18	curated_v5_links.tsv
 R0892__q1	evidence	R0892		0ccc3c9d874b474b	current		2026-12-17	seeded from 2b208ccb
 R0893	assertion	R0893	mat:quicksilver		current		2026-12-17	seeded from 2b208ccb
 R0893__q1	evidence	R0893		29edbfb8e4fef943	current		2026-12-17	seeded from 2b208ccb
-R0894	assertion	R0894	mat:gypsum		current		2026-12-17	seeded from 2b208ccb
+R0894	assertion	R0894	mat:gypsum		superseded	R0894__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0894__m2	assertion	R0894	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
 R0894__q1	evidence	R0894		f43d5fcdf3d370ed	current		2026-12-17	seeded from 2b208ccb
 R0895	assertion	R0895	mat:dextrine		current		2026-12-17	seeded from 2b208ccb
 R0895__q1	evidence	R0895		ba7499e1bbfd789f	current		2026-12-17	seeded from 2b208ccb
@@ -3572,10 +3637,10 @@ R0899	assertion	R0899	mat:ivory		current		2026-12-17	seeded from 2b208ccb
 R0899__q1	evidence	R0899		06f909be26d54834	current		2026-12-17	seeded from 2b208ccb
 R0900	assertion	R0900	mat:ivory_articles		current		2026-12-17	seeded from 2b208ccb
 R0900__q1	evidence	R0900		488e8d3aaea138e9	current		2026-12-17	seeded from 2b208ccb
-R0901	assertion	R0901	mat:ivory		current		2026-12-17	seeded from 2b208ccb
-R0901__q1	evidence	R0901		b09b8115f7c6ef98	current		2026-12-17	seeded from 2b208ccb
-R0902	assertion	R0902	mat:ivory		current		2026-12-17	seeded from 2b208ccb
-R0902__q1	evidence	R0902		06f909be26d54834	current		2026-12-17	seeded from 2b208ccb
+R0901	assertion	R0901	mat:ivory		withdrawn		2026-12-18	seeded from 2b208ccb; link withdrawn: Defines the game; does not say the table maker makes or uses ivory (overlaps 2026-12-18).
+R0901__q1	evidence	R0901		b09b8115f7c6ef98	withdrawn		2026-12-18	seeded from 2b208ccb; link withdrawn: Defines the game; does not say the table maker makes or uses ivory (overlaps 2026-12-18).
+R0902	assertion	R0902	mat:ivory		withdrawn		2026-12-18	seeded from 2b208ccb; link withdrawn: Same quote as R0899 on proc:ivory_turnery: billiard balls are turned by ivory turners (overlaps 2026-12-18).
+R0902__q1	evidence	R0902		06f909be26d54834	withdrawn		2026-12-18	seeded from 2b208ccb; link withdrawn: Same quote as R0899 on proc:ivory_turnery: billiard balls are turned by ivory turners (overlaps 2026-12-18).
 R0903	assertion	R0903	mat:caoutchouc		current		2026-12-17	seeded from 2b208ccb
 R0903__q1	evidence	R0903		f9e2d0af890993fb	current		2026-12-17	seeded from 2b208ccb
 R0904	assertion	R0904	mat:gum_arabic		current		2026-12-17	seeded from 2b208ccb
@@ -3612,7 +3677,8 @@ R0915	assertion	R0915	mat:paraffin_wax		current		2026-12-17	seeded from 2b208ccb
 R0915__q1	evidence	R0915		92277e0f133552d3	current		2026-12-17	seeded from 2b208ccb
 R0916	assertion	R0916	mat:paper		current		2026-12-17	seeded from 2b208ccb
 R0916__q1	evidence	R0916		b9b23159b646dbaf	current		2026-12-17	seeded from 2b208ccb
-R0917	assertion	R0917	mat:gypsum		current		2026-12-17	seeded from 2b208ccb
+R0917	assertion	R0917	mat:gypsum		superseded	R0917__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0917__m2	assertion	R0917	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
 R0917__q1	evidence	R0917		6dfc361cff30a832	current		2026-12-17	seeded from 2b208ccb
 R0918	assertion	R0918	mat:paper		current		2026-12-17	seeded from 2b208ccb
 R0918__m2	assertion	R0918	mat:size_gelatine		current		2026-12-17	seeded from 2b208ccb
@@ -3629,6 +3695,7 @@ R0922__q1	evidence	R0922		58738b5e5e4fd02e	current		2026-12-17	seeded from 2b208
 R0923	assertion	R0923	mat:citric_acid		current		2026-12-17	seeded from 2b208ccb
 R0923__q1	evidence	R0923		9aec51437309a8da	current		2026-12-17	seeded from 2b208ccb
 R0924	assertion	R0924	mat:tartaric_acid		current		2026-12-17	seeded from 2b208ccb
+R0924__m2	assertion	R0924	mat:bicarbonate_of_soda		current		2026-12-18	curated_v5_links.tsv
 R0924__q1	evidence	R0924		297be20c9b545f13	current		2026-12-17	seeded from 2b208ccb
 R0925	assertion	R0925	mat:beet_sugar		current		2026-12-17	seeded from 2b208ccb
 R0925__q1	evidence	R0925		436cd45c58196ae6	current		2026-12-17	seeded from 2b208ccb
@@ -3692,8 +3759,8 @@ R0954	assertion	R0954	mat:linseed_oil		current		2026-12-17	seeded from 2b208ccb
 R0954__q1	evidence	R0954		db4ff18c7bc866ea	current		2026-12-17	seeded from 2b208ccb
 R0955	assertion	R0955	mat:turpentine_oil		current		2026-12-17	seeded from 2b208ccb
 R0955__q1	evidence	R0955		5eac147ce533da23	current		2026-12-17	seeded from 2b208ccb
-R0956	assertion	R0956	mat:horse_hair		current		2026-12-17	seeded from 2b208ccb
-R0956__q1	evidence	R0956		6f88928b0e805864	current		2026-12-17	seeded from 2b208ccb
+R0956	assertion	R0956	mat:horse_hair		withdrawn		2026-12-18	seeded from 2b208ccb; link withdrawn: Same quote and material as R1094 on proc:brush_making; artists' hair pencils are brush making (splits 2026-12-18).
+R0956__q1	evidence	R0956		6f88928b0e805864	withdrawn		2026-12-18	seeded from 2b208ccb; link withdrawn: Same quote and material as R1094 on proc:brush_making; artists' hair pencils are brush making (splits 2026-12-18).
 R0957	assertion	R0957	mat:linseed_oil		current		2026-12-17	seeded from 2b208ccb
 R0957__q1	evidence	R0957		848cca3c75a35e4b	current		2026-12-17	seeded from 2b208ccb
 R0958	assertion	R0958	mat:gum_arabic		current		2026-12-17	seeded from 2b208ccb
@@ -3727,8 +3794,10 @@ R0971__q1	evidence	R0971		89c7971abcab24d0	current		2026-12-17	seeded from 2b208
 R0972	assertion	R0972	mat:cream_of_tartar		current		2026-12-17	seeded from 2b208ccb
 R0972__q1	evidence	R0972		6c897b1080959b45	current		2026-12-17	seeded from 2b208ccb
 R0973	assertion	R0973	mat:tartaric_acid		current		2026-12-17	seeded from 2b208ccb
+R0973__m2	assertion	R0973	mat:bicarbonate_of_soda		current		2026-12-18	curated_v5_links.tsv
 R0973__q1	evidence	R0973		f548d7fc0dc58f0a	current		2026-12-17	seeded from 2b208ccb
 R0974	assertion	R0974	mat:alum		current		2026-12-17	seeded from 2b208ccb
+R0974__m2	assertion	R0974	mat:bicarbonate_of_soda		current		2026-12-18	curated_v5_links.tsv
 R0974__q1	evidence	R0974		6d4ef20f3cbae6e5	current		2026-12-17	seeded from 2b208ccb
 R0975	assertion	R0975	mat:cream_of_tartar		current		2026-12-17	seeded from 2b208ccb
 R0975__q1	evidence	R0975		c3835a65c18bbc62	current		2026-12-17	seeded from 2b208ccb
@@ -4006,9 +4075,11 @@ R1111	assertion	R1111	mat:soda_ash		current		2026-12-17	seeded from 2b208ccb
 R1111__q1	evidence	R1111		cfb3287e35d6c9f2	current		2026-12-17	seeded from 2b208ccb
 R1112	assertion	R1112	mat:sulphuric_acid		current		2026-12-17	seeded from 2b208ccb
 R1112__q1	evidence	R1112		797a084fc3cf166d	current		2026-12-17	seeded from 2b208ccb
-R1113	assertion	R1113	mat:stearine		current		2026-12-17	seeded from 2b208ccb
+R1113	assertion	R1113	mat:stearine		superseded	R1113__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R1113__m2	assertion	R1113	mat:stearic_acid		current		2026-12-18	curated_v5_links.tsv
 R1113__q1	evidence	R1113		8805a5b0d7e879df	current		2026-12-17	seeded from 2b208ccb
-R1114	assertion	R1114	mat:stearine		current		2026-12-17	seeded from 2b208ccb
+R1114	assertion	R1114	mat:stearine		superseded	R1114__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R1114__m2	assertion	R1114	mat:stearic_acid		current		2026-12-18	curated_v5_links.tsv
 R1114__q1	evidence	R1114		0cb9308d2e215774	current		2026-12-17	seeded from 2b208ccb
 R1115	assertion	R1115	mat:bees_wax		current		2026-12-17	seeded from 2b208ccb
 R1115__q1	evidence	R1115		a0b0c2e6c94e6fe4	current		2026-12-17	seeded from 2b208ccb
@@ -4579,7 +4650,8 @@ R1398	assertion	R1398	mat:paper		current		2026-12-17	seeded from 2b208ccb
 R1398__q1	evidence	R1398		2f9d50c616b4a85a	current		2026-12-17	seeded from 2b208ccb
 R1399	assertion	R1399	mat:turpentine_oil		current		2026-12-17	seeded from 2b208ccb
 R1399__q1	evidence	R1399		5a31da7cd08802e8	current		2026-12-17	seeded from 2b208ccb
-R1400	assertion	R1400	mat:gypsum		current		2026-12-17	seeded from 2b208ccb
+R1400	assertion	R1400	mat:gypsum		superseded	R1400__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R1400__m2	assertion	R1400	mat:plaster_of_paris		current		2026-12-18	curated_v5_links.tsv
 R1400__q1	evidence	R1400		64020d7b74c5a2bb	current		2026-12-17	seeded from 2b208ccb
 R1401	assertion	R1401	mat:paper		current		2026-12-17	seeded from 2b208ccb
 R1401__q1	evidence	R1401		94045aff335e3f7d	current		2026-12-17	seeded from 2b208ccb
@@ -4894,6 +4966,7 @@ R1555__q1	evidence	R1555		35ddc0608b8718a1	current		2026-12-17	seeded from 2b208
 R1556	assertion	R1556	mat:copper		current		2026-12-17	seeded from 2b208ccb
 R1556__q1	evidence	R1556		9bb53267e1080b6b	current		2026-12-17	seeded from 2b208ccb
 R1557	assertion	R1557	mat:tin		current		2026-12-17	seeded from 2b208ccb
+R1557__m2	assertion	R1557	mat:antimony		current		2026-12-18	curated_v5_links.tsv
 R1557__q1	evidence	R1557		215188b79245e850	current		2026-12-17	seeded from 2b208ccb
 R1558	assertion	R1558	mat:copper		current		2026-12-17	seeded from 2b208ccb
 R1558__q1	evidence	R1558		215188b79245e850	current		2026-12-17	seeded from 2b208ccb
@@ -4933,7 +5006,8 @@ R1575	assertion	R1575	mat:cream_of_tartar		current		2026-12-17	seeded from 2b208
 R1575__q1	evidence	R1575		75ef85c7847bb9fa	current		2026-12-17	seeded from 2b208ccb
 R1576	assertion	R1576	mat:paper		current		2026-12-17	seeded from 2b208ccb
 R1576__q1	evidence	R1576		bc626c8d065e33d0	current		2026-12-17	seeded from 2b208ccb
-R1577	assertion	R1577	mat:clay		current		2026-12-17	seeded from 2b208ccb
+R1577	assertion	R1577	mat:clay		superseded	R1577__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R1577__m2	assertion	R1577	mat:ball_clay		current		2026-12-18	curated_v5_links.tsv
 R1577__q1	evidence	R1577		cacc280b6b9df315	current		2026-12-17	seeded from 2b208ccb
 R1578	assertion	R1578	mat:nitric_acid		current		2026-12-17	seeded from 2b208ccb
 R1578__q1	evidence	R1578		0dcebb5cfb13d92d	current		2026-12-17	seeded from 2b208ccb
@@ -5135,7 +5209,8 @@ R1676	assertion	R1676	mat:sulphuric_acid		current		2026-12-17	seeded from 2b208c
 R1676__q1	evidence	R1676		e080c2301a422c00	current		2026-12-17	seeded from 2b208ccb
 R1677	assertion	R1677	mat:lubricating_oils		current		2026-12-17	seeded from 2b208ccb
 R1677__q1	evidence	R1677		5ae770e1f2d5a69a	current		2026-12-17	seeded from 2b208ccb
-R1678	assertion	R1678	mat:naphtha		current		2026-12-17	seeded from 2b208ccb
+R1678	assertion	R1678	mat:naphtha		superseded	R1678__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R1678__m2	assertion	R1678	mat:shale_naphtha		current		2026-12-18	curated_v5_links.tsv
 R1678__q1	evidence	R1678		4c9df2067460fc34	current		2026-12-17	seeded from 2b208ccb
 R1679	assertion	R1679	mat:alkali		current		2026-12-17	seeded from 2b208ccb
 R1679__q1	evidence	R1679		4e0be967de55f2fb	current		2026-12-17	seeded from 2b208ccb
@@ -5337,7 +5412,8 @@ R1777	assertion	R1777	mat:coal_tar		current		2026-12-17	seeded from 2b208ccb
 R1777__q1	evidence	R1777		641bb238efd0e2fd	current		2026-12-17	seeded from 2b208ccb
 R1778	assertion	R1778	mat:coal_tar_pitch		current		2026-12-17	seeded from 2b208ccb
 R1778__q1	evidence	R1778		641bb238efd0e2fd	current		2026-12-17	seeded from 2b208ccb
-R1779	assertion	R1779	mat:naphtha		current		2026-12-17	seeded from 2b208ccb
+R1779	assertion	R1779	mat:naphtha		superseded	R1779__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R1779__m2	assertion	R1779	mat:coal_tar_naphtha		current		2026-12-18	curated_v5_links.tsv
 R1779__q1	evidence	R1779		641bb238efd0e2fd	current		2026-12-17	seeded from 2b208ccb
 R1780	assertion	R1780	mat:ammoniacal_liquor		current		2026-12-17	seeded from 2b208ccb
 R1780__q1	evidence	R1780		1809de3d74ff4e23	current		2026-12-17	seeded from 2b208ccb
@@ -5460,12 +5536,14 @@ R1838__q1	evidence	R1838		6270f52c3ac11888	current		2026-12-17	seeded from 2b208
 R1839	assertion	R1839	mat:gum_copal		current		2026-12-17	seeded from 2b208ccb
 R1839__q1	evidence	R1839		739fa25e3e362dca	current		2026-12-17	seeded from 2b208ccb
 R1840	assertion	R1840	mat:shellac		current		2026-12-17	seeded from 2b208ccb
+R1840__m2	assertion	R1840	mat:methylated_spirit		current		2026-12-18	curated_v5_links.tsv
 R1840__q1	evidence	R1840		cea81f25c8228714	current		2026-12-17	seeded from 2b208ccb
 R1841	assertion	R1841	mat:linseed_oil		current		2026-12-17	seeded from 2b208ccb
 R1841__q1	evidence	R1841		aade2fba286be7de	current		2026-12-17	seeded from 2b208ccb
 R1842	assertion	R1842	mat:turpentine_oil		current		2026-12-17	seeded from 2b208ccb
 R1842__q1	evidence	R1842		01f02d94bd418f53	current		2026-12-17	seeded from 2b208ccb
 R1843	assertion	R1843	mat:spirits		current		2026-12-17	seeded from 2b208ccb
+R1843__m2	assertion	R1843	mat:methylated_spirit		current		2026-12-18	curated_v5_links.tsv
 R1843__q1	evidence	R1843		a224ce1c41681fa7	current		2026-12-17	seeded from 2b208ccb
 R1844	assertion	R1844	mat:varnish		current		2026-12-17	seeded from 2b208ccb
 R1844__q1	evidence	R1844		6070c22cc0c09fb1	current		2026-12-17	seeded from 2b208ccb
@@ -5623,8 +5701,8 @@ R1920	assertion	R1920	mat:coal		current		2026-12-17	seeded from 2b208ccb
 R1920__q1	evidence	R1920		6c8bb79a4f4055b7	current		2026-12-17	seeded from 2b208ccb
 R1921	assertion	R1921	mat:spelter		current		2026-12-17	seeded from 2b208ccb
 R1921__q1	evidence	R1921		51db44a4a86cb587	current		2026-12-17	seeded from 2b208ccb
-R1922	assertion	R1922	mat:lead_ore		current		2026-12-17	seeded from 2b208ccb
-R1922__q1	evidence	R1922		6931955b49504627	current		2026-12-17	seeded from 2b208ccb
+R1922	assertion	R1922	mat:lead_ore		withdrawn		2026-12-18	seeded from 2b208ccb; link withdrawn: Ore washing at Bristol is ore preparation, not an output of zinc smelting (splits 2026-12-18).
+R1922__q1	evidence	R1922		6931955b49504627	withdrawn		2026-12-18	seeded from 2b208ccb; link withdrawn: Ore washing at Bristol is ore preparation, not an output of zinc smelting (splits 2026-12-18).
 R1923	assertion	R1923	mat:spelter		current		2026-12-17	seeded from 2b208ccb
 R1923__q1	evidence	R1923		debfd4fdcc2460c1	current		2026-12-17	seeded from 2b208ccb
 R1924	assertion	R1924	mat:brimstone		current		2026-12-17	seeded from 2b208ccb
@@ -5792,6 +5870,7 @@ R2004__q1	evidence	R2004		a9e5a5378102c149	current		2026-12-17	seeded from 2b208
 R2005	assertion	R2005	mat:blue_vitriol		current		2026-12-17	seeded from 2b208ccb
 R2005__q1	evidence	R2005		4b5c4fe3a51d362e	current		2026-12-17	seeded from 2b208ccb
 R2006	assertion	R2006	mat:nitrate_of_lead		current		2026-12-17	seeded from 2b208ccb
+R2006__m2	assertion	R2006	mat:sugar_of_lead		current		2026-12-18	curated_v5_links.tsv
 R2006__q1	evidence	R2006		f7dc773447909df2	current		2026-12-17	seeded from 2b208ccb
 R2007	assertion	R2007	mat:soap		current		2026-12-17	seeded from 2b208ccb
 R2007__q1	evidence	R2007		c2fd5f41634d871e	current		2026-12-17	seeded from 2b208ccb
@@ -5953,7 +6032,8 @@ R2085	assertion	R2085	mat:lard		current		2026-12-17	seeded from 2b208ccb
 R2085__q1	evidence	R2085		516191b0da00d9f6	current		2026-12-17	seeded from 2b208ccb
 R2086	assertion	R2086	mat:timber_sawn		current		2026-12-17	seeded from 2b208ccb
 R2086__q1	evidence	R2086		5e300676efe6decd	current		2026-12-17	seeded from 2b208ccb
-R2087	assertion	R2087	mat:stearine		current		2026-12-17	seeded from 2b208ccb
+R2087	assertion	R2087	mat:stearine		superseded	R2087__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R2087__m2	assertion	R2087	mat:stearic_acid		current		2026-12-18	curated_v5_links.tsv
 R2087__q1	evidence	R2087		dff6bf6b83bee742	current		2026-12-17	seeded from 2b208ccb
 R2088	assertion	R2088	mat:paper		current		2026-12-17	seeded from 2b208ccb
 R2088__q1	evidence	R2088		af18cd92dd6f3620	current		2026-12-17	seeded from 2b208ccb
@@ -6060,6 +6140,7 @@ R2138__q1	evidence	R2138		f22a166981636da9	current		2026-12-17	seeded from 2b208
 R2139	assertion	R2139	mat:flax_tow		current		2026-12-17	seeded from 2b208ccb
 R2139__q1	evidence	R2139		a725fda25458efe4	current		2026-12-17	seeded from 2b208ccb
 R2140	assertion	R2140	mat:shellac		current		2026-12-17	seeded from 2b208ccb
+R2140__m2	assertion	R2140	mat:methylated_spirit		current		2026-12-18	curated_v5_links.tsv
 R2140__q1	evidence	R2140		0aef3066cfbd2b33	current		2026-12-17	seeded from 2b208ccb
 R2141	assertion	R2141	mat:caoutchouc		current		2026-12-17	seeded from 2b208ccb
 R2141__q1	evidence	R2141		8967ccba40e23de1	current		2026-12-17	seeded from 2b208ccb
@@ -6179,7 +6260,8 @@ R2198	assertion	R2198	mat:salt		current		2026-12-17	seeded from 2b208ccb
 R2198__q1	evidence	R2198		f72b0d2c97c56e3a	current		2026-12-17	seeded from 2b208ccb
 R2199	assertion	R2199	mat:dye_woods_logwood		current		2026-12-17	seeded from 2b208ccb
 R2199__q1	evidence	R2199		f72b0d2c97c56e3a	current		2026-12-17	seeded from 2b208ccb
-R2200	assertion	R2200	mat:horse_hair		current		2026-12-17	seeded from 2b208ccb
+R2200	assertion	R2200	mat:horse_hair		superseded	R2200__m2	2026-12-18	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R2200__m2	assertion	R2200	mat:curled_hair		current		2026-12-18	curated_v5_links.tsv
 R2200__q1	evidence	R2200		214e6e8c146ddd45	current		2026-12-17	seeded from 2b208ccb
 R2201	assertion	R2201	mat:rosin		current		2026-12-17	seeded from 2b208ccb
 R2201__q1	evidence	R2201		d0b5da4df39c6ed7	current		2026-12-17	seeded from 2b208ccb
@@ -6196,6 +6278,7 @@ R2206__q1	evidence	R2206		80f9901fbed3b475	current		2026-12-17	seeded from 2b208
 R2207	assertion	R2207	mat:amber		current		2026-12-17	seeded from 2b208ccb
 R2207__q1	evidence	R2207		80f9901fbed3b475	current		2026-12-17	seeded from 2b208ccb
 R2208	assertion	R2208	mat:naphtha		current		2026-12-17	seeded from 2b208ccb
+R2208__m2	assertion	R2208	mat:methylated_spirit		current		2026-12-18	curated_v5_links.tsv
 R2208__q1	evidence	R2208		62d291264b7e7666	current		2026-12-17	seeded from 2b208ccb
 R2209	assertion	R2209	mat:spirits		current		2026-12-17	seeded from 2b208ccb
 R2209__q1	evidence	R2209		bc1d217f27a100a9	current		2026-12-17	seeded from 2b208ccb
@@ -6448,6 +6531,7 @@ R2332__q1	evidence	R2332		d228b8a4d7709546	current		2026-12-17	seeded from 2b208
 R2333	assertion	R2333	mat:linen_yarn		current		2026-12-17	seeded from 2b208ccb
 R2333__q1	evidence	R2333		cb600ea02f0d4ef4	current		2026-12-17	seeded from 2b208ccb
 R2334	assertion	R2334	mat:thrown_silk		current		2026-12-17	seeded from 2b208ccb
+R2334__m2	assertion	R2334	mat:spun_silk_yarn		current		2026-12-18	curated_v5_links.tsv
 R2334__q1	evidence	R2334		c61635052b1c37d8	current		2026-12-17	seeded from 2b208ccb
 R2335	assertion	R2335	mat:wool		current		2026-12-17	seeded from 2b208ccb
 R2335__q1	evidence	R2335		b7041ae847c2bab4	current		2026-12-17	seeded from 2b208ccb
@@ -6620,3 +6704,537 @@ R2418	assertion	R2418	mat:american_white_pine		current		2026-12-23	curated_v5_li
 R2418__q1	evidence	R2418		1526c19f985b9ab2	current		2026-12-23	curated_v5_links.tsv
 R2419	assertion	R2419	mat:northern_pine		current		2026-12-23	curated_v5_links.tsv
 R2419__q1	evidence	R2419		a186ce34bd7dd735	current		2026-12-23	curated_v5_links.tsv
+R2501	assertion	R2501	mat:asbestos		current		2026-12-21	curated_v5_links.tsv
+R2501__q1	evidence	R2501		1da6fd19e1b1298d	current		2026-12-21	curated_v5_links.tsv
+R2502	assertion	R2502	mat:asbestos		current		2026-12-21	curated_v5_links.tsv
+R2502__q1	evidence	R2502		38c82ac52d3f64dc	current		2026-12-21	curated_v5_links.tsv
+R2503	assertion	R2503	mat:asbestos		current		2026-12-21	curated_v5_links.tsv
+R2503__q1	evidence	R2503		ed5fe25cf9c699fd	current		2026-12-21	curated_v5_links.tsv
+R2504	assertion	R2504	mat:asbestos		current		2026-12-21	curated_v5_links.tsv
+R2504__q1	evidence	R2504		4448f7bb6b836a35	current		2026-12-21	curated_v5_links.tsv
+R2505	assertion	R2505	mat:asbestos_goods		current		2026-12-21	curated_v5_links.tsv
+R2505__q1	evidence	R2505		65a5d098066498a3	current		2026-12-21	curated_v5_links.tsv
+R2506	assertion	R2506	mat:asbestos		current		2026-12-21	curated_v5_links.tsv
+R2506__q1	evidence	R2506		0cbed4a25f169eae	current		2026-12-21	curated_v5_links.tsv
+R2507	assertion	R2507	mat:tincal		current		2026-12-21	curated_v5_links.tsv
+R2507__q1	evidence	R2507		7a8c3fe46e3349ef	current		2026-12-21	curated_v5_links.tsv
+R2508	assertion	R2508	mat:borate_of_lime		current		2026-12-21	curated_v5_links.tsv
+R2508__q1	evidence	R2508		7a8c3fe46e3349ef	current		2026-12-21	curated_v5_links.tsv
+R2509	assertion	R2509	mat:boracic_acid		current		2026-12-21	curated_v5_links.tsv
+R2509__q1	evidence	R2509		04fdb5bf1feae6d8	current		2026-12-21	curated_v5_links.tsv
+R2510	assertion	R2510	mat:mica		current		2026-12-21	curated_v5_links.tsv
+R2510__q1	evidence	R2510		0cbed4a25f169eae	current		2026-12-21	curated_v5_links.tsv
+R2511	assertion	R2511	mat:ganister		current		2026-12-21	curated_v5_links.tsv
+R2511__q1	evidence	R2511		f2ea4131f06edb13	current		2026-12-21	curated_v5_links.tsv
+R2512	assertion	R2512	mat:ganister		current		2026-12-21	curated_v5_links.tsv
+R2512__q1	evidence	R2512		64dfbdd313ae0b34	current		2026-12-21	curated_v5_links.tsv
+R2513	assertion	R2513	mat:ganister		current		2026-12-21	curated_v5_links.tsv
+R2513__q1	evidence	R2513		d37515aeaf870eea	current		2026-12-21	curated_v5_links.tsv
+R2514	assertion	R2514	mat:clay		current		2026-12-21	curated_v5_links.tsv
+R2514__q1	evidence	R2514		66a9c89dd4328966	current		2026-12-21	curated_v5_links.tsv
+R2515	assertion	R2515	mat:fireclay		current		2026-12-21	curated_v5_links.tsv
+R2515__q1	evidence	R2515		7c12b5f603f1d3f2	current		2026-12-21	curated_v5_links.tsv
+R2516	assertion	R2516	mat:flints		current		2026-12-21	curated_v5_links.tsv
+R2516__q1	evidence	R2516		22fef6ac05b6d107	current		2026-12-21	curated_v5_links.tsv
+R2517	assertion	R2517	mat:flints		current		2026-12-21	curated_v5_links.tsv
+R2517__q1	evidence	R2517		1186e4d2005a3655	current		2026-12-21	curated_v5_links.tsv
+R2518	assertion	R2518	mat:flints		current		2026-12-21	curated_v5_links.tsv
+R2518__q1	evidence	R2518		cbaad559a96061f5	current		2026-12-21	curated_v5_links.tsv
+R2519	assertion	R2519	mat:cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2519__q1	evidence	R2519		dfd4b3f1dda2fa47	current		2026-12-21	curated_v5_links.tsv
+R2520	assertion	R2520	mat:flints		current		2026-12-21	curated_v5_links.tsv
+R2520__m2	assertion	R2520	mat:cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2520__q1	evidence	R2520		c79fcf348aca9e51	current		2026-12-21	curated_v5_links.tsv
+R2521	assertion	R2521	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2521__q1	evidence	R2521		0d7b2c7e55a3162f	current		2026-12-21	curated_v5_links.tsv
+R2522	assertion	R2522	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2522__m2	assertion	R2522	mat:ground_cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2522__q1	evidence	R2522		31385d33f0ba0bdf	current		2026-12-21	curated_v5_links.tsv
+R2523	assertion	R2523	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2523__m2	assertion	R2523	mat:ground_cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2523__q1	evidence	R2523		35d5a4497b7b7bf3	current		2026-12-21	curated_v5_links.tsv
+R2524	assertion	R2524	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2524__q1	evidence	R2524		d7698610e603f447	current		2026-12-21	curated_v5_links.tsv
+R2525	assertion	R2525	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2525__q1	evidence	R2525		a82003c6341b1525	current		2026-12-21	curated_v5_links.tsv
+R2526	assertion	R2526	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2526__m2	assertion	R2526	mat:ground_cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2526__q1	evidence	R2526		fc2253e7212d6a0e	current		2026-12-21	curated_v5_links.tsv
+R2527	assertion	R2527	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2527__q1	evidence	R2527		0014ee16615efdce	current		2026-12-21	curated_v5_links.tsv
+R2528	assertion	R2528	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2528__q1	evidence	R2528		be70c363309293d1	current		2026-12-21	curated_v5_links.tsv
+R2529	assertion	R2529	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2529__q1	evidence	R2529		ab324dae292f4e92	current		2026-12-21	curated_v5_links.tsv
+R2530	assertion	R2530	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2530__q1	evidence	R2530		ab324dae292f4e92	current		2026-12-21	curated_v5_links.tsv
+R2531	assertion	R2531	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2531__q1	evidence	R2531		fdbcbc59eb2e1c26	current		2026-12-21	curated_v5_links.tsv
+R2532	assertion	R2532	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2532__q1	evidence	R2532		c16a56fbe25528e1	current		2026-12-21	curated_v5_links.tsv
+R2533	assertion	R2533	mat:ground_flint		current		2026-12-21	curated_v5_links.tsv
+R2533__q1	evidence	R2533		c16a56fbe25528e1	current		2026-12-21	curated_v5_links.tsv
+R2534	assertion	R2534	mat:ground_cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2534__q1	evidence	R2534		c6e2bf6be2c5e6fd	current		2026-12-21	curated_v5_links.tsv
+R2535	assertion	R2535	mat:ground_cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2535__q1	evidence	R2535		64645c0a67c77293	current		2026-12-21	curated_v5_links.tsv
+R2536	assertion	R2536	mat:ground_cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2536__q1	evidence	R2536		6ad0fefb594b279f	current		2026-12-21	curated_v5_links.tsv
+R2537	assertion	R2537	mat:ground_cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2537__q1	evidence	R2537		2189805504948e46	current		2026-12-21	curated_v5_links.tsv
+R2538	assertion	R2538	mat:ground_cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2538__q1	evidence	R2538		26129c012bc32fed	current		2026-12-21	curated_v5_links.tsv
+R2539	assertion	R2539	mat:cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2539__q1	evidence	R2539		9d489786e59c7999	current		2026-12-21	curated_v5_links.tsv
+R2540	assertion	R2540	mat:cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2540__q1	evidence	R2540		7786be1ce5ead711	current		2026-12-21	curated_v5_links.tsv
+R2541	assertion	R2541	mat:cornish_stone		current		2026-12-21	curated_v5_links.tsv
+R2541__q1	evidence	R2541		ee91655b3b548477	current		2026-12-21	curated_v5_links.tsv
+R2542	assertion	R2542	mat:guts		current		2026-12-21	curated_v5_links.tsv
+R2542__q1	evidence	R2542		4a60e0824381a9e5	current		2026-12-21	curated_v5_links.tsv
+R2543	assertion	R2543	mat:guts		current		2026-12-21	curated_v5_links.tsv
+R2543__q1	evidence	R2543		4daffa07f1df3f70	current		2026-12-21	curated_v5_links.tsv
+R2544	assertion	R2544	mat:gut_strings		current		2026-12-21	curated_v5_links.tsv
+R2544__q1	evidence	R2544		3ab615160d1503e3	current		2026-12-21	curated_v5_links.tsv
+R2545	assertion	R2545	mat:human_hair		current		2026-12-21	curated_v5_links.tsv
+R2545__q1	evidence	R2545		4ec23ad4f7d37d79	current		2026-12-21	curated_v5_links.tsv
+R2546	assertion	R2546	mat:wigs_and_hair_work		current		2026-12-21	curated_v5_links.tsv
+R2546__q1	evidence	R2546		4ec23ad4f7d37d79	current		2026-12-21	curated_v5_links.tsv
+R2547	assertion	R2547	mat:wigs_and_hair_work		current		2026-12-21	curated_v5_links.tsv
+R2547__q1	evidence	R2547		d0a13487d28637a9	current		2026-12-21	curated_v5_links.tsv
+R2548	assertion	R2548	mat:blister_steel		current		2026-12-21	curated_v5_links.tsv
+R2548__q1	evidence	R2548		7c3718b62081217e	current		2026-12-21	curated_v5_links.tsv
+R2549	assertion	R2549	mat:blister_steel		current		2026-12-21	curated_v5_links.tsv
+R2549__q1	evidence	R2549		2f9225a28e430461	current		2026-12-21	curated_v5_links.tsv
+R2550	assertion	R2550	mat:blister_steel		current		2026-12-21	curated_v5_links.tsv
+R2550__q1	evidence	R2550		2c4d97d717d567fe	current		2026-12-21	curated_v5_links.tsv
+R2551	assertion	R2551	mat:blister_steel		current		2026-12-21	curated_v5_links.tsv
+R2551__q1	evidence	R2551		1ec9c01a285889ae	current		2026-12-21	curated_v5_links.tsv
+R2552	assertion	R2552	mat:blister_steel		current		2026-12-21	curated_v5_links.tsv
+R2552__q1	evidence	R2552		1ec9c01a285889ae	current		2026-12-21	curated_v5_links.tsv
+R2553	assertion	R2553	mat:bar_iron		current		2026-12-21	curated_v5_links.tsv
+R2553__q1	evidence	R2553		5bc13d2116b60aee	current		2026-12-21	curated_v5_links.tsv
+R2554	assertion	R2554	mat:bar_iron		current		2026-12-21	curated_v5_links.tsv
+R2554__q1	evidence	R2554		ec82d7daf25505f6	current		2026-12-21	curated_v5_links.tsv
+R2555	assertion	R2555	mat:pyrites		current		2026-12-21	curated_v5_links.tsv
+R2555__q1	evidence	R2555		ea6fd44ea07499f6	current		2026-12-21	curated_v5_links.tsv
+R2556	assertion	R2556	mat:copperas		current		2026-12-21	curated_v5_links.tsv
+R2556__q1	evidence	R2556		ea6fd44ea07499f6	current		2026-12-21	curated_v5_links.tsv
+R2557	assertion	R2557	mat:scrap_iron		current		2026-12-21	curated_v5_links.tsv
+R2557__q1	evidence	R2557		e750ca5b1c4c851c	current		2026-12-21	curated_v5_links.tsv
+R2558	assertion	R2558	mat:pyrites		current		2026-12-21	curated_v5_links.tsv
+R2558__q1	evidence	R2558		9a2f8ecec86e1579	current		2026-12-21	curated_v5_links.tsv
+R2559	assertion	R2559	mat:copperas		current		2026-12-21	curated_v5_links.tsv
+R2559__q1	evidence	R2559		0da46fd7d75d282a	current		2026-12-21	curated_v5_links.tsv
+R2560	assertion	R2560	mat:scrap_iron		current		2026-12-21	curated_v5_links.tsv
+R2560__q1	evidence	R2560		e0cebb96b9c53498	current		2026-12-21	curated_v5_links.tsv
+R2561	assertion	R2561	mat:pyrites		current		2026-12-21	curated_v5_links.tsv
+R2561__q1	evidence	R2561		04844de90c327107	current		2026-12-21	curated_v5_links.tsv
+R2562	assertion	R2562	mat:copperas		current		2026-12-21	curated_v5_links.tsv
+R2562__q1	evidence	R2562		04844de90c327107	current		2026-12-21	curated_v5_links.tsv
+R2563	assertion	R2563	mat:blister_steel		current		2026-12-21	curated_v5_links.tsv
+R2563__q1	evidence	R2563		96b68688ca8086ab	current		2026-12-21	curated_v5_links.tsv
+R2564	assertion	R2564	mat:bar_iron		current		2026-12-21	curated_v5_links.tsv
+R2564__q1	evidence	R2564		ec82d7daf25505f6	current		2026-12-21	curated_v5_links.tsv
+R2565	assertion	R2565	mat:wood_charcoal		current		2026-12-21	curated_v5_links.tsv
+R2565__q1	evidence	R2565		ec82d7daf25505f6	current		2026-12-21	curated_v5_links.tsv
+R2566	assertion	R2566	mat:blister_steel		current		2026-12-21	curated_v5_links.tsv
+R2566__q1	evidence	R2566		6a83e724bece2f26	current		2026-12-21	curated_v5_links.tsv
+R2567	assertion	R2567	mat:blister_steel		current		2026-12-21	curated_v5_links.tsv
+R2567__q1	evidence	R2567		7f4789753a90510f	current		2026-12-21	curated_v5_links.tsv
+R2568	assertion	R2568	mat:puddled_bars		current		2026-12-21	curated_v5_links.tsv
+R2568__q1	evidence	R2568		1858e0cc6817cd56	current		2026-12-21	curated_v5_links.tsv
+R2569	assertion	R2569	mat:bar_iron		current		2026-12-21	curated_v5_links.tsv
+R2569__q1	evidence	R2569		c50c1bbbf3958f50	current		2026-12-21	curated_v5_links.tsv
+R2570	assertion	R2570	mat:mica_clay		current		2026-12-21	curated_v5_links.tsv
+R2570__q1	evidence	R2570		207e2c15b7ab03e2	current		2026-12-21	curated_v5_links.tsv
+R2571	assertion	R2571	mat:mica_clay		current		2026-12-21	curated_v5_links.tsv
+R2571__q1	evidence	R2571		81273fe8d691032e	current		2026-12-21	curated_v5_links.tsv
+R2572	assertion	R2572	mat:fireclay		current		2026-12-21	curated_v5_links.tsv
+R2572__q1	evidence	R2572		91bebbdbd4c53af2	current		2026-12-21	curated_v5_links.tsv
+R2573	assertion	R2573	mat:glue		current		2026-12-25	curated_v5_links.tsv
+R2573__q1	evidence	R2573		bc48018c927dc2d3	current		2026-12-25	curated_v5_links.tsv
+R2574	assertion	R2574	mat:bicarbonate_of_soda		current		2026-12-25	curated_v5_links.tsv
+R2574__q1	evidence	R2574		1d90e65fe4fde2b4	current		2026-12-25	curated_v5_links.tsv
+R2575	assertion	R2575	mat:bicarbonate_of_soda		current		2026-12-25	curated_v5_links.tsv
+R2575__q1	evidence	R2575		7a062adc336690da	current		2026-12-25	curated_v5_links.tsv
+R2576	assertion	R2576	mat:alkali_waste		current		2026-12-25	curated_v5_links.tsv
+R2576__q1	evidence	R2576		b0bd47f2034569c6	current		2026-12-25	curated_v5_links.tsv
+R2577	assertion	R2577	mat:copperas		current		2026-12-25	curated_v5_links.tsv
+R2577__q1	evidence	R2577		05b57f768d5eab72	current		2026-12-25	curated_v5_links.tsv
+R2578	assertion	R2578	mat:sulphuric_acid		current		2026-12-25	curated_v5_links.tsv
+R2578__q1	evidence	R2578		dfac024990ac52ed	current		2026-12-25	curated_v5_links.tsv
+R2579	assertion	R2579	mat:soda_ash		current		2026-12-25	curated_v5_links.tsv
+R2579__q1	evidence	R2579		b577767008999ee9	current		2026-12-25	curated_v5_links.tsv
+R2580	assertion	R2580	mat:asbestos_goods		current		2026-12-25	curated_v5_links.tsv
+R2580__q1	evidence	R2580		845af9279a99c393	current		2026-12-25	curated_v5_links.tsv
+R2581	assertion	R2581	mat:alum		current		2026-12-25	curated_v5_links.tsv
+R2581__q1	evidence	R2581		131be53146790c54	current		2026-12-25	curated_v5_links.tsv
+R2582	assertion	R2582	mat:canes_rattans_not_ground		current		2026-12-25	curated_v5_links.tsv
+R2582__q1	evidence	R2582		07b820c0f00934ff	current		2026-12-25	curated_v5_links.tsv
+R2583	assertion	R2583	mat:flour		current		2026-12-25	curated_v5_links.tsv
+R2583__q1	evidence	R2583		1a8cc822834e31b9	current		2026-12-25	curated_v5_links.tsv
+R2584	assertion	R2584	mat:sugar		current		2026-12-25	curated_v5_links.tsv
+R2584__q1	evidence	R2584		1a8cc822834e31b9	current		2026-12-25	curated_v5_links.tsv
+R2585	assertion	R2585	mat:muriatic_acid		current		2026-12-25	curated_v5_links.tsv
+R2585__q1	evidence	R2585		3c6c17eb2bfbcd8b	current		2026-12-25	curated_v5_links.tsv
+R2586	assertion	R2586	mat:cotton_raw		current		2026-12-25	curated_v5_links.tsv
+R2586__q1	evidence	R2586		142c84642a9f322b	current		2026-12-25	curated_v5_links.tsv
+R2587	assertion	R2587	mat:smalts		current		2026-12-25	curated_v5_links.tsv
+R2587__q1	evidence	R2587		1e66c0f0590176ca	current		2026-12-25	curated_v5_links.tsv
+R2588	assertion	R2588	mat:paper		current		2026-12-25	curated_v5_links.tsv
+R2588__q1	evidence	R2588		625055995f5228ac	current		2026-12-25	curated_v5_links.tsv
+R2589	assertion	R2589	mat:boracic_acid		current		2026-12-25	curated_v5_links.tsv
+R2589__q1	evidence	R2589		3bd997fd331454c1	current		2026-12-25	curated_v5_links.tsv
+R2590	assertion	R2590	mat:borate_of_lime		current		2026-12-25	curated_v5_links.tsv
+R2590__q1	evidence	R2590		1132284af4ce4a9f	current		2026-12-25	curated_v5_links.tsv
+R2591	assertion	R2591	mat:tin		current		2026-12-25	curated_v5_links.tsv
+R2591__q1	evidence	R2591		1df57eb98925aaae	current		2026-12-25	curated_v5_links.tsv
+R2592	assertion	R2592	mat:glass		current		2026-12-25	curated_v5_links.tsv
+R2592__q1	evidence	R2592		175c5ddf6544f312	current		2026-12-25	curated_v5_links.tsv
+R2593	assertion	R2593	mat:nitric_acid		current		2026-12-25	curated_v5_links.tsv
+R2593__q1	evidence	R2593		3b5146f9b1986c24	current		2026-12-25	curated_v5_links.tsv
+R2594	assertion	R2594	mat:salt		current		2026-12-25	curated_v5_links.tsv
+R2594__q1	evidence	R2594		425f88fd08a3f629	current		2026-12-25	curated_v5_links.tsv
+R2595	assertion	R2595	mat:yeast		current		2026-12-25	curated_v5_links.tsv
+R2595__q1	evidence	R2595		ccd679c2f3162c7e	current		2026-12-25	curated_v5_links.tsv
+R2596	assertion	R2596	mat:hops		current		2026-12-25	curated_v5_links.tsv
+R2596__q1	evidence	R2596		79f6776e3b7fbbda	current		2026-12-25	curated_v5_links.tsv
+R2597	assertion	R2597	mat:invert_sugar		current		2026-12-25	curated_v5_links.tsv
+R2597__q1	evidence	R2597		29c45f8c011e8029	current		2026-12-25	curated_v5_links.tsv
+R2598	assertion	R2598	mat:coal		current		2026-12-25	curated_v5_links.tsv
+R2598__q1	evidence	R2598		131d95e52f7b7c9c	current		2026-12-25	curated_v5_links.tsv
+R2599	assertion	R2599	mat:salt		current		2026-12-25	curated_v5_links.tsv
+R2599__q1	evidence	R2599		cf887e51bf8d1ba1	current		2026-12-25	curated_v5_links.tsv
+R2600	assertion	R2600	mat:sand		current		2026-12-25	curated_v5_links.tsv
+R2600__q1	evidence	R2600		b83f30543afb3434	current		2026-12-25	curated_v5_links.tsv
+R2601	assertion	R2601	mat:bristles		current		2026-12-25	curated_v5_links.tsv
+R2601__q1	evidence	R2601		611f3febab14bf71	current		2026-12-25	curated_v5_links.tsv
+R2602	assertion	R2602	mat:horse_hair		current		2026-12-25	curated_v5_links.tsv
+R2602__q1	evidence	R2602		21f7fec25d95d781	current		2026-12-25	curated_v5_links.tsv
+R2603	assertion	R2603	mat:shellac		current		2026-12-25	curated_v5_links.tsv
+R2603__q1	evidence	R2603		087a0484aac88485	current		2026-12-25	curated_v5_links.tsv
+R2604	assertion	R2604	mat:tar		current		2026-12-25	curated_v5_links.tsv
+R2604__q1	evidence	R2604		8594452084de1fad	current		2026-12-25	curated_v5_links.tsv
+R2605	assertion	R2605	mat:acetic_acid		current		2026-12-25	curated_v5_links.tsv
+R2605__q1	evidence	R2605		812e77cc2a84cdf8	current		2026-12-25	curated_v5_links.tsv
+R2606	assertion	R2606	mat:blue_vitriol		current		2026-12-25	curated_v5_links.tsv
+R2606__q1	evidence	R2606		7d0280e04d4b0b7f	current		2026-12-25	curated_v5_links.tsv
+R2607	assertion	R2607	mat:sulphate_of_zinc		current		2026-12-25	curated_v5_links.tsv
+R2607__q1	evidence	R2607		f35a357cecbc6a65	current		2026-12-25	curated_v5_links.tsv
+R2608	assertion	R2608	mat:sulphuric_acid		current		2026-12-25	curated_v5_links.tsv
+R2608__q1	evidence	R2608		5e92c7936cee28ed	current		2026-12-25	curated_v5_links.tsv
+R2609	assertion	R2609	mat:canes_rattans_not_ground		current		2026-12-25	curated_v5_links.tsv
+R2609__q1	evidence	R2609		6455ba37f6e20dd2	current		2026-12-25	curated_v5_links.tsv
+R2610	assertion	R2610	mat:worsted_yarn		current		2026-12-25	curated_v5_links.tsv
+R2610__q1	evidence	R2610		72bcc2c21f919ddd	current		2026-12-25	curated_v5_links.tsv
+R2611	assertion	R2611	mat:bone_ash		current		2026-12-25	curated_v5_links.tsv
+R2611__q1	evidence	R2611		02f4f040e7e6ef84	current		2026-12-25	curated_v5_links.tsv
+R2612	assertion	R2612	mat:tobacco_leaf		current		2026-12-25	curated_v5_links.tsv
+R2612__q1	evidence	R2612		1053dd021851c9a8	current		2026-12-25	curated_v5_links.tsv
+R2613	assertion	R2613	mat:benzol		current		2026-12-25	curated_v5_links.tsv
+R2613__q1	evidence	R2613		9ccf3851993e148e	current		2026-12-25	curated_v5_links.tsv
+R2614	assertion	R2614	mat:wood_charcoal		current		2026-12-25	curated_v5_links.tsv
+R2614__q1	evidence	R2614		7e93132d56f39bca	current		2026-12-25	curated_v5_links.tsv
+R2615	assertion	R2615	mat:scrap_iron		current		2026-12-25	curated_v5_links.tsv
+R2615__q1	evidence	R2615		f77c9d3e69536d94	current		2026-12-25	curated_v5_links.tsv
+R2616	assertion	R2616	mat:borax		current		2026-12-25	curated_v5_links.tsv
+R2616__q1	evidence	R2616		07929ebc1d267bc0	current		2026-12-25	curated_v5_links.tsv
+R2617	assertion	R2617	mat:cork		current		2026-12-25	curated_v5_links.tsv
+R2617__q1	evidence	R2617		99d7049c0328fd88	current		2026-12-25	curated_v5_links.tsv
+R2618	assertion	R2618	mat:coke		current		2026-12-25	curated_v5_links.tsv
+R2618__q1	evidence	R2618		ec05f82d1b8902b6	current		2026-12-25	curated_v5_links.tsv
+R2619	assertion	R2619	mat:blister_steel		current		2026-12-25	curated_v5_links.tsv
+R2619__q1	evidence	R2619		88db0a5c664a2d4d	current		2026-12-25	curated_v5_links.tsv
+R2620	assertion	R2620	mat:oil_kind_not_stated		current		2026-12-25	curated_v5_links.tsv
+R2620__q1	evidence	R2620		89e0747da5770729	current		2026-12-25	curated_v5_links.tsv
+R2621	assertion	R2621	mat:gum_benzoin		current		2026-12-25	curated_v5_links.tsv
+R2621__q1	evidence	R2621		8b7b0cbd0eac7049	current		2026-12-25	curated_v5_links.tsv
+R2622	assertion	R2622	mat:alkali		current		2026-12-25	curated_v5_links.tsv
+R2622__q1	evidence	R2622		079387fee3db70fc	current		2026-12-25	curated_v5_links.tsv
+R2623	assertion	R2623	mat:lime		current		2026-12-25	curated_v5_links.tsv
+R2623__q1	evidence	R2623		d4694cfaab62ef54	current		2026-12-25	curated_v5_links.tsv
+R2624	assertion	R2624	mat:oil_kind_not_stated		current		2026-12-25	curated_v5_links.tsv
+R2624__q1	evidence	R2624		d77d6ee05ffe422d	current		2026-12-25	curated_v5_links.tsv
+R2625	assertion	R2625	mat:sulphuric_acid		current		2026-12-25	curated_v5_links.tsv
+R2625__q1	evidence	R2625		af3da55ab38deacd	current		2026-12-25	curated_v5_links.tsv
+R2626	assertion	R2626	mat:coal_tar_dyes		current		2026-12-25	curated_v5_links.tsv
+R2626__q1	evidence	R2626		2f852c2d42278cff	current		2026-12-25	curated_v5_links.tsv
+R2627	assertion	R2627	mat:nitrate_of_lead		current		2026-12-25	curated_v5_links.tsv
+R2627__q1	evidence	R2627		c46efb8dee2ebe44	current		2026-12-25	curated_v5_links.tsv
+R2628	assertion	R2628	mat:worsted_yarn		current		2026-12-25	curated_v5_links.tsv
+R2628__q1	evidence	R2628		6e5a47fba40e6d96	current		2026-12-25	curated_v5_links.tsv
+R2629	assertion	R2629	mat:caustic_soda		current		2026-12-25	curated_v5_links.tsv
+R2629__q1	evidence	R2629		d0b8778baf639057	current		2026-12-25	curated_v5_links.tsv
+R2630	assertion	R2630	mat:chlorate_of_potash		current		2026-12-25	curated_v5_links.tsv
+R2630__q1	evidence	R2630		79f725f6a2f482e4	current		2026-12-25	curated_v5_links.tsv
+R2631	assertion	R2631	mat:aniline		current		2026-12-25	curated_v5_links.tsv
+R2631__q1	evidence	R2631		71066cbcf9ba24fe	current		2026-12-25	curated_v5_links.tsv
+R2632	assertion	R2632	mat:benzol		current		2026-12-25	curated_v5_links.tsv
+R2632__q1	evidence	R2632		0ab6cb0dcf2f1f75	current		2026-12-25	curated_v5_links.tsv
+R2633	assertion	R2633	mat:glue		current		2026-12-25	curated_v5_links.tsv
+R2633__q1	evidence	R2633		3e28418d3c7ada88	current		2026-12-25	curated_v5_links.tsv
+R2634	assertion	R2634	mat:molasses		current		2026-12-25	curated_v5_links.tsv
+R2634__q1	evidence	R2634		3e28418d3c7ada88	current		2026-12-25	curated_v5_links.tsv
+R2635	assertion	R2635	mat:plumbago		current		2026-12-25	curated_v5_links.tsv
+R2635__q1	evidence	R2635		dca8489397b3ea55	current		2026-12-25	curated_v5_links.tsv
+R2636	assertion	R2636	mat:blue_vitriol		current		2026-12-25	curated_v5_links.tsv
+R2636__q1	evidence	R2636		9e7647d084adfc29	current		2026-12-25	curated_v5_links.tsv
+R2637	assertion	R2637	mat:timber_sawn		current		2026-12-25	curated_v5_links.tsv
+R2637__q1	evidence	R2637		22c26a99ced872b1	current		2026-12-25	curated_v5_links.tsv
+R2638	assertion	R2638	mat:shellac		current		2026-12-25	curated_v5_links.tsv
+R2638__q1	evidence	R2638		23a3814b01207420	current		2026-12-25	curated_v5_links.tsv
+R2639	assertion	R2639	mat:skins_furs_pelts_beaver		current		2026-12-25	curated_v5_links.tsv
+R2639__q1	evidence	R2639		1aa00b7dc98a1554	current		2026-12-25	curated_v5_links.tsv
+R2640	assertion	R2640	mat:lime		current		2026-12-25	curated_v5_links.tsv
+R2640__q1	evidence	R2640		d64e5baf8f538fbe	current		2026-12-25	curated_v5_links.tsv
+R2641	assertion	R2641	mat:fireclay		current		2026-12-25	curated_v5_links.tsv
+R2641__q1	evidence	R2641		a86cb3dccc062ea5	current		2026-12-25	curated_v5_links.tsv
+R2642	assertion	R2642	mat:whale_oil		current		2026-12-25	curated_v5_links.tsv
+R2642__q1	evidence	R2642		d371a5c788e81ea1	current		2026-12-25	curated_v5_links.tsv
+R2643	assertion	R2643	mat:tinplate		current		2026-12-25	curated_v5_links.tsv
+R2643__q1	evidence	R2643		009febc87fc41c2f	current		2026-12-25	curated_v5_links.tsv
+R2644	assertion	R2644	mat:coal_tar		current		2026-12-25	curated_v5_links.tsv
+R2644__q1	evidence	R2644		bdb1b0caa2f62ae7	current		2026-12-25	curated_v5_links.tsv
+R2645	assertion	R2645	mat:maize		current		2026-12-25	curated_v5_links.tsv
+R2645__q1	evidence	R2645		5e9bcc7e7b58d744	current		2026-12-25	curated_v5_links.tsv
+R2646	assertion	R2646	mat:rice		current		2026-12-25	curated_v5_links.tsv
+R2646__q1	evidence	R2646		5e9bcc7e7b58d744	current		2026-12-25	curated_v5_links.tsv
+R2647	assertion	R2647	mat:starch		current		2026-12-25	curated_v5_links.tsv
+R2647__q1	evidence	R2647		af7b97cc771a61ab	current		2026-12-25	curated_v5_links.tsv
+R2648	assertion	R2648	mat:nitric_acid		current		2026-12-25	curated_v5_links.tsv
+R2648__q1	evidence	R2648		39d366e68261767d	current		2026-12-25	curated_v5_links.tsv
+R2649	assertion	R2649	mat:alkali		current		2026-12-25	curated_v5_links.tsv
+R2649__q1	evidence	R2649		33663ca8d8e6ea5a	current		2026-12-25	curated_v5_links.tsv
+R2650	assertion	R2650	mat:brimstone		current		2026-12-25	curated_v5_links.tsv
+R2650__q1	evidence	R2650		79cb16e489227ab1	current		2026-12-25	curated_v5_links.tsv
+R2651	assertion	R2651	mat:guts		current		2026-12-25	curated_v5_links.tsv
+R2651__q1	evidence	R2651		3af2f38448c60782	current		2026-12-25	curated_v5_links.tsv
+R2652	assertion	R2652	mat:gut_strings		current		2026-12-25	curated_v5_links.tsv
+R2652__q1	evidence	R2652		c83f6692fbc17c74	current		2026-12-25	curated_v5_links.tsv
+R2653	assertion	R2653	mat:nitrobenzol		current		2026-12-25	curated_v5_links.tsv
+R2653__q1	evidence	R2653		9398038d7fa367f6	current		2026-12-25	curated_v5_links.tsv
+R2654	assertion	R2654	mat:blast_furnace_slag		current		2026-12-25	curated_v5_links.tsv
+R2654__q1	evidence	R2654		e7f2e125f56db3b1	current		2026-12-25	curated_v5_links.tsv
+R2655	assertion	R2655	mat:isinglass		current		2026-12-25	curated_v5_links.tsv
+R2655__q1	evidence	R2655		9c67c1d27f0d2c21	current		2026-12-25	curated_v5_links.tsv
+R2656	assertion	R2656	mat:tortoise_or_turtle_shell_unmanufactured		current		2026-12-25	curated_v5_links.tsv
+R2656__q1	evidence	R2656		8142dd676ddf5d80	current		2026-12-25	curated_v5_links.tsv
+R2657	assertion	R2657	mat:white_deal		current		2026-12-25	curated_v5_links.tsv
+R2657__q1	evidence	R2657		66e87fd6a892de4a	current		2026-12-25	curated_v5_links.tsv
+R2658	assertion	R2658	mat:coal_tar_pitch		current		2026-12-25	curated_v5_links.tsv
+R2658__q1	evidence	R2658		15819b4f4e3b0cc3	current		2026-12-25	curated_v5_links.tsv
+R2659	assertion	R2659	mat:peat		current		2026-12-25	curated_v5_links.tsv
+R2659__q1	evidence	R2659		7dddc60321d4179e	current		2026-12-25	curated_v5_links.tsv
+R2660	assertion	R2660	mat:leather_dressed		current		2026-12-25	curated_v5_links.tsv
+R2660__q1	evidence	R2660		50c3d42b6fa8a762	current		2026-12-25	curated_v5_links.tsv
+R2661	assertion	R2661	mat:orchal		current		2026-12-25	curated_v5_links.tsv
+R2661__q1	evidence	R2661		dcfdd3e45f18f8a0	current		2026-12-25	curated_v5_links.tsv
+R2662	assertion	R2662	mat:archil		current		2026-12-25	curated_v5_links.tsv
+R2662__q1	evidence	R2662		1546d935dba9b96a	current		2026-12-25	curated_v5_links.tsv
+R2663	assertion	R2663	mat:cudbear		current		2026-12-25	curated_v5_links.tsv
+R2663__q1	evidence	R2663		c90244f74c632a1e	current		2026-12-25	curated_v5_links.tsv
+R2664	assertion	R2664	mat:litmus		current		2026-12-25	curated_v5_links.tsv
+R2664__q1	evidence	R2664		ed80ab0dc609f7e0	current		2026-12-25	curated_v5_links.tsv
+R2665	assertion	R2665	mat:litharge		current		2026-12-25	curated_v5_links.tsv
+R2665__q1	evidence	R2665		5636693b5f91a156	current		2026-12-25	curated_v5_links.tsv
+R2666	assertion	R2666	mat:sugar_of_lead		current		2026-12-25	curated_v5_links.tsv
+R2666__q1	evidence	R2666		56d104109a405833	current		2026-12-25	curated_v5_links.tsv
+R2667	assertion	R2667	mat:coke		current		2026-12-25	curated_v5_links.tsv
+R2667__q1	evidence	R2667		4599822a85b38548	current		2026-12-25	curated_v5_links.tsv
+R2668	assertion	R2668	mat:peat		current		2026-12-25	curated_v5_links.tsv
+R2668__q1	evidence	R2668		faae79b2ea70e3b5	current		2026-12-25	curated_v5_links.tsv
+R2669	assertion	R2669	mat:barley		current		2026-12-25	curated_v5_links.tsv
+R2669__q1	evidence	R2669		5997a6f073c361c1	current		2026-12-25	curated_v5_links.tsv
+R2670	assertion	R2670	mat:bichromate_of_potash		current		2026-12-25	curated_v5_links.tsv
+R2670__q1	evidence	R2670		1b28e438f0e424f4	current		2026-12-25	curated_v5_links.tsv
+R2671	assertion	R2671	mat:borax		current		2026-12-25	curated_v5_links.tsv
+R2671__q1	evidence	R2671		ed692a046814366d	current		2026-12-25	curated_v5_links.tsv
+R2672	assertion	R2672	mat:salt		current		2026-12-25	curated_v5_links.tsv
+R2672__q1	evidence	R2672		d62f9a143c6e1573	current		2026-12-25	curated_v5_links.tsv
+R2673	assertion	R2673	mat:saltpetre		current		2026-12-25	curated_v5_links.tsv
+R2673__q1	evidence	R2673		281065d696f2eda0	current		2026-12-25	curated_v5_links.tsv
+R2674	assertion	R2674	mat:muriatic_acid		current		2026-12-25	curated_v5_links.tsv
+R2674__q1	evidence	R2674		b7338afb5f7d9d46	current		2026-12-25	curated_v5_links.tsv
+R2675	assertion	R2675	mat:wood_charcoal		current		2026-12-25	curated_v5_links.tsv
+R2675__q1	evidence	R2675		50c820fb43205998	current		2026-12-25	curated_v5_links.tsv
+R2676	assertion	R2676	mat:saltpetre		current		2026-12-25	curated_v5_links.tsv
+R2676__q1	evidence	R2676		fe872563906634c8	current		2026-12-25	curated_v5_links.tsv
+R2677	assertion	R2677	mat:linseed_oil		current		2026-12-25	curated_v5_links.tsv
+R2677__q1	evidence	R2677		dbcf79d74118a389	current		2026-12-25	curated_v5_links.tsv
+R2678	assertion	R2678	mat:linseed_oil		current		2026-12-25	curated_v5_links.tsv
+R2678__q1	evidence	R2678		7cd5fb8a65a00bc7	current		2026-12-25	curated_v5_links.tsv
+R2679	assertion	R2679	mat:glass		current		2026-12-25	curated_v5_links.tsv
+R2679__q1	evidence	R2679		a04cf75aa9c058bf	current		2026-12-25	curated_v5_links.tsv
+R2680	assertion	R2680	mat:esparto		current		2026-12-25	curated_v5_links.tsv
+R2680__q1	evidence	R2680		13d73cc461d0aef9	current		2026-12-25	curated_v5_links.tsv
+R2681	assertion	R2681	mat:coal_tar_pitch		current		2026-12-25	curated_v5_links.tsv
+R2681__q1	evidence	R2681		77516af775e3ccc8	current		2026-12-25	curated_v5_links.tsv
+R2682	assertion	R2682	mat:yeast		current		2026-12-25	curated_v5_links.tsv
+R2682__q1	evidence	R2682		c2d2cb7c494c15f1	current		2026-12-25	curated_v5_links.tsv
+R2683	assertion	R2683	mat:ambergris		current		2026-12-25	curated_v5_links.tsv
+R2683__q1	evidence	R2683		666568822b03f33f	current		2026-12-25	curated_v5_links.tsv
+R2684	assertion	R2684	mat:gum_benzoin		current		2026-12-25	curated_v5_links.tsv
+R2684__q1	evidence	R2684		95c89d2e21c78f51	current		2026-12-25	curated_v5_links.tsv
+R2685	assertion	R2685	mat:musk		current		2026-12-25	curated_v5_links.tsv
+R2685__q1	evidence	R2685		b43af7e1820f4972	current		2026-12-25	curated_v5_links.tsv
+R2686	assertion	R2686	mat:myrrh		current		2026-12-25	curated_v5_links.tsv
+R2686__q1	evidence	R2686		e5b72ee4ee5fe6e3	current		2026-12-25	curated_v5_links.tsv
+R2687	assertion	R2687	mat:otto_of_roses		current		2026-12-25	curated_v5_links.tsv
+R2687__q1	evidence	R2687		e430decb35896745	current		2026-12-25	curated_v5_links.tsv
+R2688	assertion	R2688	mat:beer		current		2026-12-25	curated_v5_links.tsv
+R2688__q1	evidence	R2688		f218048f9088c482	current		2026-12-25	curated_v5_links.tsv
+R2689	assertion	R2689	mat:cream_of_tartar		current		2026-12-25	curated_v5_links.tsv
+R2689__q1	evidence	R2689		a84aca67c4140e0e	current		2026-12-25	curated_v5_links.tsv
+R2690	assertion	R2690	mat:tin		current		2026-12-25	curated_v5_links.tsv
+R2690__q1	evidence	R2690		f218048f9088c482	current		2026-12-25	curated_v5_links.tsv
+R2691	assertion	R2691	mat:peat		current		2026-12-25	curated_v5_links.tsv
+R2691__q1	evidence	R2691		7db244cac1fc8fa2	current		2026-12-25	curated_v5_links.tsv
+R2692	assertion	R2692	mat:varnish		current		2026-12-25	curated_v5_links.tsv
+R2692__q1	evidence	R2692		cd6b3ba9ff6b5e1b	current		2026-12-25	curated_v5_links.tsv
+R2693	assertion	R2693	mat:spelter		current		2026-12-25	curated_v5_links.tsv
+R2693__q1	evidence	R2693		30a9754a196da9f9	current		2026-12-25	curated_v5_links.tsv
+R2694	assertion	R2694	mat:woollen_rags		current		2026-12-25	curated_v5_links.tsv
+R2694__q1	evidence	R2694		7fa4270b54d15ede	current		2026-12-25	curated_v5_links.tsv
+R2695	assertion	R2695	mat:wood_charcoal		current		2026-12-25	curated_v5_links.tsv
+R2695__q1	evidence	R2695		6598f332ba9eb8ae	current		2026-12-25	curated_v5_links.tsv
+R2696	assertion	R2696	mat:sugar		current		2026-12-25	curated_v5_links.tsv
+R2696__q1	evidence	R2696		70af8d14be9e7447	current		2026-12-25	curated_v5_links.tsv
+R2697	assertion	R2697	mat:coal_tar		current		2026-12-25	curated_v5_links.tsv
+R2697__q1	evidence	R2697		324b917e3e01dc3c	current		2026-12-25	curated_v5_links.tsv
+R2698	assertion	R2698	mat:tar		current		2026-12-25	curated_v5_links.tsv
+R2698__q1	evidence	R2698		fd2073ea797dddef	current		2026-12-25	curated_v5_links.tsv
+R2699	assertion	R2699	mat:rosin		current		2026-12-25	curated_v5_links.tsv
+R2699__q1	evidence	R2699		114b136cf2fcabd8	current		2026-12-25	curated_v5_links.tsv
+R2700	assertion	R2700	mat:rosin_oil		current		2026-12-25	curated_v5_links.tsv
+R2700__q1	evidence	R2700		114b136cf2fcabd8	current		2026-12-25	curated_v5_links.tsv
+R2701	assertion	R2701	mat:nitrate_of_soda		current		2026-12-25	curated_v5_links.tsv
+R2701__q1	evidence	R2701		8cd6c0415f5cc392	current		2026-12-25	curated_v5_links.tsv
+R2702	assertion	R2702	mat:saltpetre		current		2026-12-25	curated_v5_links.tsv
+R2702__q1	evidence	R2702		512a6d061126a303	current		2026-12-25	curated_v5_links.tsv
+R2703	assertion	R2703	mat:linseed		current		2026-12-25	curated_v5_links.tsv
+R2703__q1	evidence	R2703		1f9173b8f96494dd	current		2026-12-25	curated_v5_links.tsv
+R2704	assertion	R2704	mat:linseed_oil		current		2026-12-25	curated_v5_links.tsv
+R2704__q1	evidence	R2704		3d28adcf1e461d34	current		2026-12-25	curated_v5_links.tsv
+R2705	assertion	R2705	mat:palm_kernel_oil		current		2026-12-25	curated_v5_links.tsv
+R2705__q1	evidence	R2705		5baf5af853c72952	current		2026-12-25	curated_v5_links.tsv
+R2706	assertion	R2706	mat:alkali		current		2026-12-25	curated_v5_links.tsv
+R2706__q1	evidence	R2706		2b036ec6cfe4f7da	current		2026-12-25	curated_v5_links.tsv
+R2707	assertion	R2707	mat:lubricating_oils		current		2026-12-25	curated_v5_links.tsv
+R2707__q1	evidence	R2707		b391ead1d4bb5a09	current		2026-12-25	curated_v5_links.tsv
+R2708	assertion	R2708	mat:shale_naphtha		current		2026-12-25	curated_v5_links.tsv
+R2708__q1	evidence	R2708		3f56cdf5d4f09ab1	current		2026-12-25	curated_v5_links.tsv
+R2709	assertion	R2709	mat:sulphate_of_ammonia		current		2026-12-25	curated_v5_links.tsv
+R2709__q1	evidence	R2709		519e71329eea405a	current		2026-12-25	curated_v5_links.tsv
+R2710	assertion	R2710	mat:shellac		current		2026-12-25	curated_v5_links.tsv
+R2710__q1	evidence	R2710		6839481fc67e84ff	current		2026-12-25	curated_v5_links.tsv
+R2711	assertion	R2711	mat:soap		current		2026-12-25	curated_v5_links.tsv
+R2711__q1	evidence	R2711		9443839601e7656b	current		2026-12-25	curated_v5_links.tsv
+R2712	assertion	R2712	mat:coal		current		2026-12-25	curated_v5_links.tsv
+R2712__q1	evidence	R2712		03a1fb7b3449b79a	current		2026-12-25	curated_v5_links.tsv
+R2713	assertion	R2713	mat:litharge		current		2026-12-25	curated_v5_links.tsv
+R2713__q1	evidence	R2713		79701f8d3a77f5e8	current		2026-12-25	curated_v5_links.tsv
+R2714	assertion	R2714	mat:palm_oil		current		2026-12-25	curated_v5_links.tsv
+R2714__q1	evidence	R2714		4a04b31bbf0e1313	current		2026-12-25	curated_v5_links.tsv
+R2715	assertion	R2715	mat:olive_oil		current		2026-12-25	curated_v5_links.tsv
+R2715__q1	evidence	R2715		930ebd357cb09d35	current		2026-12-25	curated_v5_links.tsv
+R2716	assertion	R2716	mat:brass		current		2026-12-25	curated_v5_links.tsv
+R2716__q1	evidence	R2716		8d9958956272b39b	current		2026-12-25	curated_v5_links.tsv
+R2717	assertion	R2717	mat:spelter		current		2026-12-25	curated_v5_links.tsv
+R2717__q1	evidence	R2717		1a89388f6751e734	current		2026-12-25	curated_v5_links.tsv
+R2718	assertion	R2718	mat:tinplate		current		2026-12-25	curated_v5_links.tsv
+R2718__q1	evidence	R2718		2ff41b7a26d19251	current		2026-12-25	curated_v5_links.tsv
+R2719	assertion	R2719	mat:varnish		current		2026-12-25	curated_v5_links.tsv
+R2719__q1	evidence	R2719		15af3669f3181dcf	current		2026-12-25	curated_v5_links.tsv
+R2720	assertion	R2720	mat:flour		current		2026-12-25	curated_v5_links.tsv
+R2720__q1	evidence	R2720		c5e687a953db577f	current		2026-12-25	curated_v5_links.tsv
+R2721	assertion	R2721	mat:wood_naphtha		current		2026-12-25	curated_v5_links.tsv
+R2721__q1	evidence	R2721		83b44b3ea81fd09d	current		2026-12-25	curated_v5_links.tsv
+R2722	assertion	R2722	mat:methylated_spirit		current		2026-12-25	curated_v5_links.tsv
+R2722__q1	evidence	R2722		83b44b3ea81fd09d	current		2026-12-25	curated_v5_links.tsv
+R2723	assertion	R2723	mat:oil_kind_not_stated		current		2026-12-25	curated_v5_links.tsv
+R2723__q1	evidence	R2723		7257bab9cd646e32	current		2026-12-25	curated_v5_links.tsv
+R2724	assertion	R2724	mat:sand		current		2026-12-25	curated_v5_links.tsv
+R2724__q1	evidence	R2724		249df9e843c9985f	current		2026-12-25	curated_v5_links.tsv
+R2725	assertion	R2725	mat:sand		current		2026-12-25	curated_v5_links.tsv
+R2725__q1	evidence	R2725		b892a640aa52ff38	current		2026-12-25	curated_v5_links.tsv
+R2726	assertion	R2726	mat:hats		current		2026-12-25	curated_v5_links.tsv
+R2726__q1	evidence	R2726		588313a1a14f0ad0	current		2026-12-25	curated_v5_links.tsv
+R2727	assertion	R2727	mat:brimstone		current		2026-12-25	curated_v5_links.tsv
+R2727__q1	evidence	R2727		b91fbe22fecc1812	current		2026-12-25	curated_v5_links.tsv
+R2728	assertion	R2728	mat:molasses		current		2026-12-25	curated_v5_links.tsv
+R2728__q1	evidence	R2728		51b5da2674141390	current		2026-12-25	curated_v5_links.tsv
+R2729	assertion	R2729	mat:sulphuric_acid		current		2026-12-25	curated_v5_links.tsv
+R2729__q1	evidence	R2729		efe3c8009f241486	current		2026-12-25	curated_v5_links.tsv
+R2730	assertion	R2730	mat:ivory		current		2026-12-25	curated_v5_links.tsv
+R2730__q1	evidence	R2730		01fc4cb7ee549cbe	current		2026-12-25	curated_v5_links.tsv
+R2731	assertion	R2731	mat:hides		current		2026-12-25	curated_v5_links.tsv
+R2731__q1	evidence	R2731		a45331666fb17ddc	current		2026-12-25	curated_v5_links.tsv
+R2732	assertion	R2732	mat:larch_bark		current		2026-12-25	curated_v5_links.tsv
+R2732__q1	evidence	R2732		2a29545f1e26f1ab	current		2026-12-25	curated_v5_links.tsv
+R2733	assertion	R2733	mat:mimosa_bark		current		2026-12-25	curated_v5_links.tsv
+R2733__q1	evidence	R2733		ba287ef9df8a8077	current		2026-12-25	curated_v5_links.tsv
+R2734	assertion	R2734	mat:myrabolans		current		2026-12-25	curated_v5_links.tsv
+R2734__q1	evidence	R2734		49a877a52671baa8	current		2026-12-25	curated_v5_links.tsv
+R2735	assertion	R2735	mat:carbolic_acid		current		2026-12-25	curated_v5_links.tsv
+R2735__q1	evidence	R2735		28a3902d37aba77b	current		2026-12-25	curated_v5_links.tsv
+R2736	assertion	R2736	mat:salt		current		2026-12-25	curated_v5_links.tsv
+R2736__q1	evidence	R2736		d5ec98f4d748752f	current		2026-12-25	curated_v5_links.tsv
+R2737	assertion	R2737	mat:sheepskins		current		2026-12-25	curated_v5_links.tsv
+R2737__q1	evidence	R2737		5a541d85c7d20e38	current		2026-12-25	curated_v5_links.tsv
+R2738	assertion	R2738	mat:teazles		current		2026-12-25	curated_v5_links.tsv
+R2738__q1	evidence	R2738		f2f995961e417483	current		2026-12-25	curated_v5_links.tsv
+R2739	assertion	R2739	mat:woollen_cloth		current		2026-12-25	curated_v5_links.tsv
+R2739__q1	evidence	R2739		75c45c28d9584617	current		2026-12-25	curated_v5_links.tsv
+R2740	assertion	R2740	mat:coal		current		2026-12-25	curated_v5_links.tsv
+R2740__q1	evidence	R2740		596c1eab3dcb8607	current		2026-12-25	curated_v5_links.tsv
+R2741	assertion	R2741	mat:tin		current		2026-12-25	curated_v5_links.tsv
+R2741__q1	evidence	R2741		84369fcc19bd520c	current		2026-12-25	curated_v5_links.tsv
+R2742	assertion	R2742	mat:tobacco_leaf		current		2026-12-25	curated_v5_links.tsv
+R2742__q1	evidence	R2742		2d4a2317a27023a2	current		2026-12-25	curated_v5_links.tsv
+R2743	assertion	R2743	mat:rosin		current		2026-12-25	curated_v5_links.tsv
+R2743__q1	evidence	R2743		ffe775f12c208158	current		2026-12-25	curated_v5_links.tsv
+R2744	assertion	R2744	mat:canes_rattans_not_ground		current		2026-12-25	curated_v5_links.tsv
+R2744__q1	evidence	R2744		62fde8d79801ad77	current		2026-12-25	curated_v5_links.tsv
+R2745	assertion	R2745	mat:gum_mastic		current		2026-12-25	curated_v5_links.tsv
+R2745__q1	evidence	R2745		5b3be569acc25d42	current		2026-12-25	curated_v5_links.tsv
+R2746	assertion	R2746	mat:linseed_oil		current		2026-12-25	curated_v5_links.tsv
+R2746__q1	evidence	R2746		79cc4c073b912444	current		2026-12-25	curated_v5_links.tsv
+R2747	assertion	R2747	mat:methylated_spirit		current		2026-12-25	curated_v5_links.tsv
+R2747__q1	evidence	R2747		737acabb203bede3	current		2026-12-25	curated_v5_links.tsv
+R2748	assertion	R2748	mat:shellac		current		2026-12-25	curated_v5_links.tsv
+R2748__q1	evidence	R2748		cf6e648cccf59162	current		2026-12-25	curated_v5_links.tsv
+R2749	assertion	R2749	mat:sugar_of_lead		current		2026-12-25	curated_v5_links.tsv
+R2749__q1	evidence	R2749		588a358823bfdaf7	current		2026-12-25	curated_v5_links.tsv
+R2750	assertion	R2750	mat:beer		current		2026-12-25	curated_v5_links.tsv
+R2750__q1	evidence	R2750		9f40868f3eb99e4e	current		2026-12-25	curated_v5_links.tsv
+R2751	assertion	R2751	mat:malt		current		2026-12-25	curated_v5_links.tsv
+R2751__q1	evidence	R2751		e89f447d6eb360dc	current		2026-12-25	curated_v5_links.tsv
+R2752	assertion	R2752	mat:acetic_acid		current		2026-12-25	curated_v5_links.tsv
+R2752__q1	evidence	R2752		8fbd7d34468189a2	current		2026-12-25	curated_v5_links.tsv
+R2753	assertion	R2753	mat:litharge		current		2026-12-25	curated_v5_links.tsv
+R2753__q1	evidence	R2753		73c637fe2b7c32ab	current		2026-12-25	curated_v5_links.tsv
+R2754	assertion	R2754	mat:tar		current		2026-12-25	curated_v5_links.tsv
+R2754__q1	evidence	R2754		b0210f4eeaa13b82	current		2026-12-25	curated_v5_links.tsv
+R2755	assertion	R2755	mat:wood_naphtha		current		2026-12-25	curated_v5_links.tsv
+R2755__q1	evidence	R2755		b0210f4eeaa13b82	current		2026-12-25	curated_v5_links.tsv
+R2756	assertion	R2756	mat:soda_ash		current		2026-12-25	curated_v5_links.tsv
+R2756__q1	evidence	R2756		f6ae68b62eb83def	current		2026-12-25	curated_v5_links.tsv
+R2757	assertion	R2757	mat:sulphuric_acid		current		2026-12-25	curated_v5_links.tsv
+R2757__q1	evidence	R2757		61105fc4f65c3fb6	current		2026-12-25	curated_v5_links.tsv
+R2758	assertion	R2758	mat:noils		current		2026-12-25	curated_v5_links.tsv
+R2758__q1	evidence	R2758		aa4b1c02cf8fff4e	current		2026-12-25	curated_v5_links.tsv
+R2759	assertion	R2759	mat:worsted_yarn		current		2026-12-25	curated_v5_links.tsv
+R2759__q1	evidence	R2759		503432e029bb44c3	current		2026-12-25	curated_v5_links.tsv
+R2760	assertion	R2760	mat:sulphuric_acid		current		2026-12-25	curated_v5_links.tsv
+R2760__q1	evidence	R2760		200621dbc0e7435f	current		2026-12-25	curated_v5_links.tsv
+R2761	assertion	R2761	mat:alum		current		2026-12-25	curated_v5_links.tsv
+R2761__q1	evidence	R2761		cd177784501ce349	current		2026-12-25	curated_v5_links.tsv
+R2762	assertion	R2762	mat:coal_tar_dyes		current		2026-12-25	curated_v5_links.tsv
+R2762__q1	evidence	R2762		d7b9d76d8f96c4be	current		2026-12-25	curated_v5_links.tsv
+R2763	assertion	R2763	mat:gum_senegal		current		2026-12-25	curated_v5_links.tsv
+R2763__q1	evidence	R2763		9f9f0536ccd64581	current		2026-12-25	curated_v5_links.tsv
+R2764	assertion	R2764	mat:indigo		current		2026-12-25	curated_v5_links.tsv
+R2764__q1	evidence	R2764		94d79675f52ef62b	current		2026-12-25	curated_v5_links.tsv
+R2765	assertion	R2765	mat:wood_and_timber_dye_woods_brazil_wood		current		2026-12-25	curated_v5_links.tsv
+R2765__q1	evidence	R2765		e7da141d42ea41ae	current		2026-12-25	curated_v5_links.tsv

@@ -25,7 +25,9 @@ never an output.
 | `curated_v5_link_assignments.tsv` | how each link of a v4 process that v5 splits was placed, by reading its quote |
 | `curated_v5_reading_list.tsv` | lead that is not yet evidence (v4 hypotheses and unread candidates): where to look, and what to look for |
 | `curated_v5_retired_ids.tsv` | draft process id folded or split by the review, and what replaced it |
-| `curated_v5_materials.tsv`, `curated_v5_material_commodity_crosswalk.tsv`, `curated_v5_sectors.tsv` | carried over from v4 unchanged |
+| `curated_v5_materials.tsv`, `curated_v5_material_commodity_crosswalk.tsv`, `curated_v5_sectors.tsv` | material, its mapping to a commodity heading, sector; carried over from v4, with materials since split, added and remapped by the scripts in `migration/` |
+| `curated_v5_definitions.tsv` | definition, scope note, exclusion note and period names of a process or material |
+| `curated_v5_link_reviews.tsv` | review event of a link (a log; `reviews.py` picks the current grade) |
 
 ## Slices
 
@@ -35,8 +37,9 @@ by its span, the span's last year is used.
 
 ## Rights
 
-Cd. 6320 is a ProQuest text. Every quote from it here is 15 words or fewer, and the build fails on a longer one. 24
-v4 quotes were cut to the 15-word span that names the material, and each link's notes say so.
+Cd. 6320 is a ProQuest text. Quotes from it are short passages of up to 60 words, never whole pages, and the build
+fails on a longer one. An earlier limit of 15 words cut 24 v4 quotes, as each link's notes say; most have not been
+restored yet.
 
 ## Outputs
 

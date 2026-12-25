@@ -1,6 +1,6 @@
 material_id	material_label	kind	family	note
 mat:tallow	Tallow	substance	fats_oils	
-mat:stearine	Stearine	substance	fats_oils	
+mat:stearine	Stearine (pressed fat)	substance	fats_oils	
 mat:palm_oil	Palm oil	substance	fats_oils	
 mat:coconut_oil	Coconut oil	substance	fats_oils	
 mat:cottonseed_oil	Cottonseed oil	substance	fats_oils	Crude and refined are one material here; oil refining (E156) is the process between them.
@@ -18,7 +18,7 @@ mat:coke	Coke	substance	coal_carbonisation
 mat:coal_tar	Coal tar	substance	coal_carbonisation	
 mat:coal_tar_pitch	Coal-tar pitch	substance	coal_carbonisation	
 mat:wood_pitch	Wood pitch	substance	timber_wood	
-mat:naphtha	Naphtha (coal-tar; also wood naphtha)	substance	coal_carbonisation	The heading does not say coal or wood naphtha.
+mat:naphtha	Naphtha (kind not stated)	substance	coal_carbonisation	The heading does not say coal or wood naphtha.
 mat:coal_tar_dyes	Coal-tar dyes	substance	dyestuffs_pigments	
 mat:alizarine	Alizarine (artificial)	substance	dyestuffs_pigments	
 mat:soda_ash	Soda ash	substance	alkali_acid	
@@ -34,7 +34,7 @@ mat:lime	Lime	substance	minerals_clays
 mat:limestone	Limestone	substance	minerals_clays	Home material; the heading only includes it.
 mat:chalk	Chalk	substance	minerals_clays	
 mat:china_clay	China clay	substance	minerals_clays	
-mat:clay	Clay	substance	minerals_clays	
+mat:clay	Clay (brick clay or kind not stated)	substance	minerals_clays	
 mat:copper_ore	Copper ore	substance	metals_ores	
 mat:copper_regulus	Copper regulus (matte) and precipitate	substance	metals_ores	
 mat:copper	Copper (unwrought)	substance	metals_ores	
@@ -45,7 +45,7 @@ mat:pig_iron	Pig iron	substance	metals_ores	Haematite and phosphoric pig are not
 mat:spiegeleisen	Spiegeleisen and ferro-manganese	substance	metals_ores	
 mat:iron_ore	Iron ore	substance	metals_ores	Cleveland ironstone, Cumberland and Spanish haematite and Irish ore are one material; the place is on the edge.
 mat:scrap_iron	Scrap iron and steel	substance	metals_ores	
-mat:steel_ingots_bars	Steel ingots, blooms, billets and bars	substance	metals_ores	
+mat:steel_ingots_bars	Steel blooms, billets and bars	substance	metals_ores	
 mat:tin	Tin (block tin)	substance	metals_ores	
 mat:lead_ore	Lead ore	substance	metals_ores	
 mat:pig_lead	Pig lead	substance	metals_ores	
@@ -67,7 +67,7 @@ mat:whale_oil	Whale oil (train oil)	substance	fats_oils
 mat:spermaceti	Spermaceti and sperm oil	substance	fats_oils	
 mat:starch	Starch	substance	starch_grain	
 mat:dextrine	Dextrine (British gum)	substance	starch_grain	
-mat:glucose	Glucose and invert sugar	substance	starch_grain	
+mat:glucose	Glucose	substance	starch_grain	
 mat:raw_sugar	Raw sugar	substance	starch_grain	
 mat:turpentine_oil	Oil of turpentine	substance	resins_gums	
 mat:shellac	Shellac	substance	resins_gums	
@@ -138,7 +138,7 @@ mat:molasses	Molasses	substance	starch_grain
 mat:spirits	Spirits	substance	spirits_solvents	
 mat:refined_sugar	Refined sugar	substance	starch_grain	
 mat:vinegar	Vinegar	substance	foods	
-mat:cocoa_chocolate	Cocoa, chocolate and confectionery	substance	foods	
+mat:cocoa_chocolate	Cocoa and chocolate	substance	foods	
 mat:margarine	Margarine	substance	fats_oils	
 mat:cattle_foods	Cattle foods (compound cakes and meals)	substance	oilseeds	Product of the 1907 Census trade (Cd. 6320, p. 469).
 mat:tobacco_manufactured	Manufactured tobacco, cigars and cigarettes	substance	foods	
@@ -150,7 +150,7 @@ mat:noils	Noils	substance	animal_fibres_hair	Product line of the 1907 Census (Cd
 mat:worsted_yarn	Worsted yarn	substance	animal_fibres_hair	
 mat:woollen_cloth	Woollen cloth (including shoddy cloths)	substance	animal_fibres_hair	
 mat:shoddy_mungo	Shoddy and mungo (pulled wool from rags)	substance	animal_fibres_hair	
-mat:thrown_silk	Thrown silk and spun silk yarn	substance	animal_fibres_hair	Product of the 1907 Census trade (Cd. 6320, p. 310).
+mat:thrown_silk	Thrown silk	substance	animal_fibres_hair	Product of the 1907 Census trade (Cd. 6320, p. 310).
 mat:linen_yarn	Linen yarn	substance	raw_fibres	
 mat:linen_piece_goods	Linen piece goods	substance	raw_fibres	
 mat:jute_yarn	Jute yarn	substance	raw_fibres	
@@ -260,8 +260,8 @@ mat:tar	Tar	group	resins_gums	Named from its commodity heading; not reviewed as 
 mat:wood_and_timber_hewn_teak	Wood and Timber Hewn Teak	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
 mat:timber_oak	Timber Oak	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
 mat:abaca	Abaca	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
+mat:cordage_and_cables_coir	Coir cordage and cables	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
 mat:masts	Masts	substance	timber_wood	Named from its commodity heading; not reviewed as a material. A use, not one wood: white pine from New England and later Canada, and fir from the Baltic and Norway. Before American independence England is said to have had its white pine masts from the American colonies, the finest from Maine (J. E. Defebaugh, History of the Lumber Industry of America, vol. 1 (Chicago, 1906), p. 528, quoting F. A. Michaux, North American Sylva (1810-13)).
-mat:cordage_and_cables_coir	Cordage and Cables Coir	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
 mat:litharge	Litharge	substance	lead_products	Named from its commodity heading; not reviewed as a material.
 mat:cobalt_ore	Cobalt Ore	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
 mat:zaffre	Zaffre	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
@@ -347,7 +347,7 @@ mat:fullers_earth	Fuller's earth	substance	minerals_clays	No customs heading lin
 mat:sulphate_of_potash	Sulphate of potash	substance	alkali_acid	"Ledger headings ""Potash, Sulphate of"" and, to 1870, the joint muriate, prussiate and sulphate concept; from the Britannica textile pass (2026-12-14)."
 mat:seaweed	Sea-weed (wrack, fucus) for kelp	substance	fish_marine	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:wood_ashes	Wood ashes (for pot and pearl ash)	substance	timber_wood	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
-mat:gypsum	Gypsum and plaster of Paris (calcined sulphate of lime)	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:gypsum	Gypsum (raw)	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:nitrate_of_silver	Nitrate of silver (marking ink)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:litmus	Litmus	substance	dyestuffs_pigments	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:tartaric_acid	Tartaric acid	substance	fruit_wine_acids	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
@@ -414,8 +414,43 @@ mat:sandalwood_oil	Sandalwood oil (santal oil)	substance	essential_oils	Minted 2
 mat:nutmeg_and_mace_oils	Essential oils of nutmeg and mace	substance	essential_oils	Minted 2026-12-16: the distilled oils the perfumer used, kept apart from the spices.
 mat:weld_extract	Weld extract (yellow colour)	substance	dyestuffs_pigments	Minted 2026-12-16: the vegetable extract a colour user bought, kept apart from the plant.
 mat:sugar	Sugar (form not stated)	substance	starch_grain	Minted 2026-12-17 for passages that name sugar without saying raw or refined (round-three review: keep the broader form the source prints).
-mat:northern_pine	Northern pine (Scotch or Baltic fir; red or yellow deal)	substance	timber_wood	Pinus sylvestris as the trade knew it: Memel, Riga, Dantzic and Scotch fir, sold sawn as red or yellow deal (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2019). Added from the Stage 2 timber test, 2026-12-21; definition not yet written.
-mat:white_deal	White deal (Norway spruce)	substance	timber_wood	Abies excelsa: the white or Christiania deal of the market (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2014). Added 2026-12-21; definition not yet written.
-mat:american_white_pine	American white pine (Weymouth pine)	substance	timber_wood	Pinus strobus of Canada and the northern United States, shipped as logs and deals (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2019); imported into Britain in large logs (McCulloch 1850, p. 1023) and sold there as Quebec yellow pine (Encyclopaedia Britannica 1911, vol. 26, p. 980, for the name). Before the Canadian trade it came to Britain from New England as masts: the finest timber was brought from Maine and particularly from the river Kennebeck, and ordinances of 1711 and 1721 kept mast trees for the Crown (J. E. Defebaugh, History of the Lumber Industry of America, vol. 1 (Chicago, 1906), p. 528, quoting F. A. Michaux, North American Sylva (1810-13)). Earlier than the first slice, so a note and not a link. Added 2026-12-21; definition not yet written.
-mat:american_spruce	American spruce	substance	timber_wood	The spruce firs of British North America, as planks and deals (Spons ii, 1882, p. 2021, American white spruce). Added 2026-12-21; definition not yet written.
-mat:palm_kernels	Palm kernels	substance	oilseeds	The kernel of the oil-palm nut, shipped from West Africa and crushed in Europe for palm-kernel oil; Spons 1882 calls the same goods palm-nuts. Definition not yet written.
+mat:stearic_acid	Candle stearine (stearic and palmitic acids)	substance	fats_oils	Splits (2026-12-18): split from mat:stearine.
+mat:invert_sugar	Invert sugar	substance	starch_grain	Splits (2026-12-18): split from mat:glucose.
+mat:coal_tar_naphtha	Coal-tar naphtha	substance	coal_carbonisation	Splits (2026-12-18): split from mat:naphtha.
+mat:shale_naphtha	Shale naphtha	substance	mineral_oils	Splits (2026-12-18): split from mat:naphtha.
+mat:wood_naphtha	Wood naphtha (wood spirit)	substance	spirits_solvents	Splits (2026-12-18): split from mat:naphtha.
+mat:fireclay	Fireclay	substance	minerals_clays	Splits (2026-12-18): split from mat:clay.
+mat:ball_clay	Ball clay (pipe clay)	substance	minerals_clays	Splits (2026-12-18): split from mat:clay.
+mat:methylated_spirit	Methylated spirit	substance	spirits_solvents	Splits (2026-12-18): split from mat:spirits.
+mat:spun_silk_yarn	Spun silk yarn	substance	animal_fibres_hair	Splits (2026-12-18): split from mat:thrown_silk.
+mat:curled_hair	Curled hair	substance	animal_fibres_hair	Splits (2026-12-18): split from mat:horse_hair.
+mat:junk	Junk (old rope)	substance	fibres_rags	Splits (2026-12-18): split from mat:junk_and_oakum.
+mat:rosin_oil	Rosin oil	substance	resins_gums	Splits (2026-12-18): minted with proc:rosin_distilling.
+mat:plaster_of_paris	Plaster of Paris (burnt gypsum)	substance	minerals_clays	Overlaps (2026-12-18): split from mat:gypsum by form.
+mat:coir_yarn	Coir yarn	substance	raw_fibres	Overlaps (2026-12-18): split from mat:cordage_and_cables_coir and mat:coir_fibre by form.
+mat:bicarbonate_of_soda	Bicarbonate of soda	substance	alkali_acid	Overlaps (2026-12-18): split from mat:soda_compounds.
+mat:antimony	Antimony (regulus)	substance	metals_ores	Overlaps (2026-12-18): the metal, for Britannia and type metal.
+mat:asbestos	Asbestos (raw fibre)	substance	minerals_clays	Missing materials (2026-12-19): draft v2 id.
+mat:asbestos_goods	Asbestos goods (packing, cloth, millboard)	substance	minerals_clays	Missing materials (2026-12-19): draft v2 id.
+mat:tincal	Tincal (crude borax)	substance	minerals_clays	Missing materials (2026-12-19): draft v2 id; crude borax as imported, split from mat:borax by form.
+mat:boracic_acid	Boracic acid	substance	alkali_acid	Missing materials (2026-12-19): draft v2 id.
+mat:borate_of_lime	Borate of lime (boronatrocalcite, pandermite, colemanite)	substance	minerals_clays	Missing materials (2026-12-19): draft v2 id.
+mat:mica	Mica (sheet and ground mica of commerce)	substance	minerals_clays	Missing materials (2026-12-19): draft v2 id; imported mica.
+mat:mica_clay	Fine mica (mica clay) from china-clay washing	substance	minerals_clays	Missing materials (2026-12-19): by-product of china clay working (Spons 1882).
+mat:ganister	Ganister	substance	minerals_clays	Missing materials (2026-12-19): draft v2 id.
+mat:flints	Flints (raw: chalk and beach flints)	substance	minerals_clays	Missing materials (2026-12-19): draft v2 id.
+mat:ground_flint	Ground flint (calcined, flint powder)	substance	minerals_clays	Missing materials (2026-12-19): draft v2 id; draft mat:calcined_flint folded in.
+mat:cornish_stone	Cornish stone (china stone)	substance	minerals_clays	Missing materials (2026-12-19): draft v2 id; the stone as quarried.
+mat:ground_cornish_stone	Ground Cornish stone (ground china stone)	substance	minerals_clays	Missing materials (2026-12-19): the ground form, as ground flint.
+mat:guts	Guts (raw intestines)	substance	slaughterhouse_residues	Missing materials (2026-12-19): replaces draft mat:sheep_guts: the species is not the form.
+mat:gut_strings	Gut strings (catgut)	substance	slaughterhouse_residues	Missing materials (2026-12-19): draft v2 id.
+mat:human_hair	Human hair	substance	animal_fibres_hair	Missing materials (2026-12-19): draft v2 id.
+mat:wigs_and_hair_work	Wigs and hair work	substance	animal_fibres_hair	Missing materials (2026-12-19): draft v2 id.
+mat:blister_steel	Blister steel (cemented bar)	substance	metals_ores	Missing materials (2026-12-19): draft v2 id.
+mat:bar_iron	Bar iron (wrought iron in merchant bars)	substance	metals_ores	Missing materials (2026-12-19): replaces draft mat:bar_iron_for_conversion_into_steel and mat:swedish_bar_iron (grade, not form).
+mat:puddled_bars	Puddled bars	substance	metals_ores	Missing materials (2026-12-19): printed apart from wrought iron bars in Cd. 6320.
+mat:northern_pine	Northern pine (Scotch or Baltic fir; red or yellow deal)	substance	timber_wood	Pinus sylvestris as the trade knew it: Memel, Riga, Dantzic and Scotch fir, sold sawn as red or yellow deal (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2019). Added from the Stage 2 timber test, 2026-12-21.
+mat:white_deal	White deal (Norway spruce)	substance	timber_wood	Abies excelsa: the white or Christiania deal of the market (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2014). Added 2026-12-21.
+mat:american_white_pine	American white pine (Weymouth pine)	substance	timber_wood	Pinus strobus of Canada and the northern United States, shipped as logs and deals (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2019); imported into Britain in large logs (McCulloch 1850, p. 1023) and sold there as Quebec yellow pine (Encyclopaedia Britannica 1911, vol. 26, p. 980, for the name). Before the Canadian trade it came to Britain from New England as masts: the finest timber was brought from Maine and particularly from the river Kennebeck, and ordinances of 1711 and 1721 kept mast trees for the Crown (J. E. Defebaugh, History of the Lumber Industry of America, vol. 1 (Chicago, 1906), p. 528, quoting F. A. Michaux, North American Sylva (1810-13)). Earlier than the first slice, so a note and not a link. Added 2026-12-21.
+mat:american_spruce	American spruce	substance	timber_wood	The spruce firs of British North America, as planks and deals (Spons ii, 1882, p. 2021, American white spruce). Added 2026-12-21.
+mat:palm_kernels	Palm kernels	substance	oilseeds	The kernel of the oil-palm nut, shipped from West Africa and crushed in Europe for palm-kernel oil; Spons 1882 calls the same goods palm-nuts.
