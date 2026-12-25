@@ -18,7 +18,7 @@ Nodes                                         Relationships
 What a path means, and does not:
   * A works reaches a material only through MAY_BE_TRADE and the trade's processes: what works of that kind could have
     used, never what this works bought. `relation` on MAY_BE_TRADE (same, part, one_of) and `basis` (proposed) say how
-    far to trust the step, and CLASSED_AS.basis says how the works was classed (label, hand reading, the coder's type).
+    far to trust the step, and CLASSED_AS.basis says how the works was classed (map label, hand reading, a directory's trade, the coder's type).
   * TAKES and YIELDS carry `counts` (industry_ontology/eligibility.py): false for foreign practice, text carried over
     from an earlier printing, and former or failed practice. Filter on it before treating a link as practice in its
     slice. `grade` is the reviewed grade where a review is logged.
@@ -164,7 +164,11 @@ def add(W, root, concepts, gaz, place):
                     [r["draft_industry_id"], r["trade_id"], "MAY_BE_TRADE", r["relation"], r["basis"], r["note"],
                      ";".join(named)])
     hand = {r["record_id"]: r for r in read_tsv(ldn / "curated_os_works_readings.tsv")}
+    directory = {r["record_id"]: r for r in read_tsv(ldn / "curated_os_works_directory_classes.tsv")}
     recs = read_tsv(ldn / "london_industry_records.tsv")
+    stray = set(directory) - {r["record_id"] for r in recs} | {r["industry"] for r in directory.values()} - draft_ids
+    if stray:
+        raise SystemExit(f"curated_os_works_directory_classes.tsv: unknown {', '.join(sorted(stray))}")
     by_type = defaultdict(Counter)
     found = {}
     for r in recs:
@@ -183,6 +187,8 @@ def add(W, root, concepts, gaz, place):
             cls, basis = found[rid], "map_label"
         elif rid in hand and hand[rid]["industry"] in draft_ids:
             cls, basis = [hand[rid]["industry"]], "hand_reading"
+        elif rid in directory:   # the label names only the firm or the premises; a directory gives the trade
+            cls, basis = [directory[rid]["industry"]], "directory"
         elif default.get(r["map_type"]):
             cls, basis = [default[r["map_type"]]], "coder_type"
         else:

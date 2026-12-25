@@ -26,7 +26,7 @@ ssh spark bash -s <<EOF
 set -euo pipefail
 cd $BASE/import
 docker rm -f $NAME >/dev/null 2>&1 || true
-nodes=\$(for f in commodity substance industry place port source flow listing claim trade process material mapindustry works firm ttjroute ttjcargo archivepages tamentions ceylonimport; do printf -- ' --nodes=/import/%s.csv' \$f; done)
+nodes=\$(for f in commodity substance industry place port source flow listing claim trade process material mapindustry works firm ttjroute ttjcargo archivepages tamentions ceylonimport graphmeta; do printf -- ' --nodes=/import/%s.csv' \$f; done)
 rels=\$(for f in rel_*.csv; do printf -- ' --relationships=/import/%s' \$f; done)
 docker run --rm --user \$(id -u):\$(id -g) -v $BASE/data:/data -v $BASE/import:/import -v $BASE/logs:/logs $IMAGE \
   neo4j-admin database import full neo4j --overwrite-destination=true --multiline-fields=true \
