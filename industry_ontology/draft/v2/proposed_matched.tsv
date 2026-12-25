@@ -5,7 +5,7 @@ sec:chemical_allied	alkali_ammonia_soda	aux	ammoniacal_liquor	9 7	9 7		unconfirm
 sec:chemical_allied	alkali_ammonia_soda	aux	coal	9 7	9 7		unconfirmed			
 sec:chemical_allied	alkali_ammonia_soda	aux	coke	9 7			confirmed	curated	R0128; R0133	
 sec:chemical_allied	alkali_ammonia_soda	aux	sulphate_of_ammonia	9 7			confirmed	curated	R0129; R0134	make-up ammonia
-sec:chemical_allied	alkali_ammonia_soda	out	bicarbonate_of_soda	9 7	7		partly	curated+held	Q1099; R0130	intermediate and sold product
+sec:chemical_allied	alkali_ammonia_soda	out	bicarbonate_of_soda	9 7			confirmed	curated+held	Q1099; R0130; R2575	intermediate and sold product
 sec:chemical_allied	alkali_ammonia_soda	out	caustic_soda	9 7	9 7		unconfirmed			causticised ash from the 1890s
 sec:chemical_allied	alkali_ammonia_soda	out	soda_ash	9 7			confirmed	curated	R0126; R0135	
 sec:chemical_allied	alkali_ammonia_soda	out	soda_crystals	9 7	9		partly	held	Q1100	
@@ -19,7 +19,7 @@ sec:chemical_allied	alkali_making	out	caustic_soda	4 9 7	4 9 7		unconfirmed
 sec:chemical_allied	alkali_making	out	salt_cake	4 9 7	7	4	partly	curated	R0137; R0935	
 sec:chemical_allied	alkali_making	out	soda_ash	4 9 7	7		partly	curated	R0934; R2231	
 sec:chemical_allied	alkali_making	out	soda_crystals	4 9 7	4 9 7		unconfirmed			
-sec:chemical_allied	alkali_making	by	alkali_waste	4 9 7	4 7		partly	curated	E140	tank waste; sulphur recovered by Chance process from 1888
+sec:chemical_allied	alkali_making	by	alkali_waste	4 9 7	4		partly	curated	E140; R2576	tank waste; sulphur recovered by Chance process from 1888
 sec:chemical_allied	alkali_making	by	brimstone	9 7	9		partly	curated	R1925	sulphur recovered from tank waste (Chance-Claus, 1888)
 sec:chemical_allied	alkali_making	by	muriatic_acid	4 9 7		9 7	confirmed_other_role	curated	Q1101; R0936; R1926	condensed after the 1863 Alkali Act; to bleaching powder
 sec:chemical_allied	alum_making	in	alum_slate	4			confirmed	curated	E838; R0117	Whitby and Hurlet shale
@@ -29,12 +29,12 @@ sec:chemical_allied	alum_making	in	china_clay	9 7			confirmed	curated	R0112; R01
 sec:chemical_allied	alum_making	in	muriate_of_potash	4 9			confirmed	curated	E842; R0110	soapers' and kelp salts, later Stassfurt
 sec:chemical_allied	alum_making	in	sulphate_of_ammonia	9 7	7		partly	curated	R1927	
 sec:chemical_allied	alum_making	in	sulphate_of_potash	4 9			confirmed	curated	E841; R0111	
-sec:chemical_allied	alum_making	in	sulphuric_acid	4 9 7	4 7		partly	curated	R0113	
+sec:chemical_allied	alum_making	in	sulphuric_acid	4 9 7	4		partly	curated	R0113; R2578	
 sec:chemical_allied	alum_making	aux	coal	4 9			confirmed	curated	E840; R0109; R0946	calcining shale and boiling
 sec:chemical_allied	alum_making	aux	stale_urine	4		4	other_role		E843	
 sec:chemical_allied	alum_making	out	alum	4 9 7	9		partly	curated	E844; R0118	
 sec:chemical_allied	alum_making	out	sulphate_of_alumina	9 7		7	confirmed_other_role	curated	R0114; R0945	
-sec:chemical_allied	alum_making	by	copperas	4			confirmed	curated	E845	Hurlet
+sec:chemical_allied	alum_making	by	copperas	4			confirmed	curated	E845; R2577	Hurlet
 sec:chemical_allied	ammonia_salts	in	ammoniacal_liquor	4 9 7		4	confirmed_other_role	curated	R0120; R0123; R0947	gas-works liquor
 sec:chemical_allied	ammonia_salts	in	muriatic_acid	4 9 7	4 9 7		unconfirmed			
 sec:chemical_allied	ammonia_salts	in	sulphuric_acid	4 9 7		4	confirmed_other_role	curated	E611; R0125; R0948; R1169	
@@ -70,8 +70,8 @@ sec:chemical_allied	bone_boiling	out	bone_meal	4 9 7	4 9 7		unconfirmed
 sec:chemical_allied	bone_boiling	out	size_gelatine	4 9 7	9 7		partly	curated	R0256	
 sec:chemical_allied	bone_boiling	by	ammoniacal_liquor	4 9 7	4 7		partly	curated	E052	
 sec:chemical_allied	bone_boiling	by	bone_tar	4 9 7	4		partly	curated+held	E052; Q0127; Q0128; Q1117	
-sec:chemical_allied	borax_refining	in	boracic_acid	4 9			confirmed	curated+held	Q0135; Q1120; R2509	main raw material 1820s-70s
-sec:chemical_allied	borax_refining	in	borate_of_lime	9 7	7		partly	curated+held	Q0134; R2508	
+sec:chemical_allied	borax_refining	in	boracic_acid	4 9			confirmed	curated+held	Q0135; Q1120; R2509; R2589	main raw material 1820s-70s
+sec:chemical_allied	borax_refining	in	borate_of_lime	9 7			confirmed	curated+held	Q0134; R2508; R2590	
 sec:chemical_allied	borax_refining	in	soda_ash	4 9 7	7	4	partly	curated	R1042; R1953	
 sec:chemical_allied	borax_refining	in	tincal	4 9	4		partly	curated+held	Q0133; R2507	
 sec:chemical_allied	borax_refining	out	borax	4 9 7			confirmed	curated+held	Q0136; Q1121; R1043; R2311	
@@ -174,11 +174,11 @@ sec:chemical_allied	dry_colour_making	out	chrome_yellow	4 9 7	9		partly	held	H00
 sec:chemical_allied	dry_colour_making	out	dry_colours_and_pigments	4 9 7	9		partly	held	Q0351; Q0364	
 sec:chemical_allied	dry_colour_making	out	prussian_blue	4 9 7			confirmed	curated	R0290; R1221; R1226	
 sec:chemical_allied	dry_colour_making	out	ultramarine	9 7			confirmed	held	Q0363; Q1211; Q1213	
-sec:chemical_allied	dyestuff_making	in	aniline	4 9 7	7		partly	curated	R0226; R2022	from benzol via nitrobenzol; Perkin 1856
+sec:chemical_allied	dyestuff_making	in	aniline	4 9 7			confirmed	curated	R0226; R2022; R2631	from benzol via nitrobenzol; Perkin 1856
 sec:chemical_allied	dyestuff_making	in	anthracene	9 7			confirmed	curated	R0227; R0230	alizarin from 1869
 sec:chemical_allied	dyestuff_making	in	arsenic_acid	4 9	4	9	partly_other_role		Q0369	magenta process until 1870s
-sec:chemical_allied	dyestuff_making	in	benzol	9 7	7		partly	curated	R0229; R2026	makers made their own aniline
-sec:chemical_allied	dyestuff_making	in	caustic_soda	9 7	7	9	partly_other_role		R1233	alizarin fusion
+sec:chemical_allied	dyestuff_making	in	benzol	9 7			confirmed	curated	R0229; R2026; R2632	makers made their own aniline
+sec:chemical_allied	dyestuff_making	in	caustic_soda	9 7		9 7	other_role		R1233; R2629	alizarin fusion
 sec:chemical_allied	dyestuff_making	in	naphthalene	9 7	9 7		unconfirmed			
 sec:chemical_allied	dyestuff_making	in	nitric_acid	4 9 7	9 7	4	partly_other_role		R2023	
 sec:chemical_allied	dyestuff_making	in	sulphuric_acid	9 7	9 7		unconfirmed			oleum
@@ -217,7 +217,7 @@ sec:chemical_allied	fine_chemicals	in	opium	4 9 7	7		partly	curated	R0202; R1255
 sec:chemical_allied	fine_chemicals	in	quicksilver	4 9	9		partly	curated	R0199	calomel, corrosive sublimate
 sec:chemical_allied	fine_chemicals	in	salt	4 9	9		partly	curated	R0200	
 sec:chemical_allied	fine_chemicals	in	spirits	4 9 7	4	9	partly	curated	Q1262; R0207	
-sec:chemical_allied	fine_chemicals	aux	lime	9			confirmed	curated	E164	alkaloid extraction
+sec:chemical_allied	fine_chemicals	aux	lime	9			confirmed	curated	E164; R2640	alkaloid extraction
 sec:chemical_allied	fine_chemicals	aux	sulphuric_acid	4 9 7	7	4	partly	curated	E165; R0199	ether
 sec:chemical_allied	fine_chemicals	out	calomel	4 9			confirmed	curated	R0201; R0205	
 sec:chemical_allied	fine_chemicals	out	chloroform	4 9 7	9		partly	held	H0073; Q1254	
@@ -241,7 +241,7 @@ sec:chemical_allied	fish_oil_making	in	whale_blubber	4 9 7	7		partly	held	H0087;
 sec:chemical_allied	fish_oil_making	in	whole_fish_for_oil	4 9 7			confirmed	held	H0088; H0089; Q1266	
 sec:chemical_allied	fish_oil_making	out	fish_oil	4 9 7	9		partly	curated	R0297; R0300	
 sec:chemical_allied	fish_oil_making	out	oil_fish_cod_liver	4 9 7			confirmed	curated	R0299; R1279; R1280	
-sec:chemical_allied	fish_oil_making	out	whale_oil	4 9 7	7		partly	curated	R0296; R0298	
+sec:chemical_allied	fish_oil_making	out	whale_oil	4 9 7			confirmed	curated	R0296; R0298; R2642	
 sec:chemical_allied	glue_size_making	in	bones	4 9 7	4		partly	curated	R0264; R0271	
 sec:chemical_allied	glue_size_making	in	glue_pieces	4 9 7			confirmed	curated	R0259; R0265; R0270; R0272	tannery skin parings
 sec:chemical_allied	glue_size_making	in	horn_piths	4 9 7	4 9 7		unconfirmed			the bony cores
@@ -264,7 +264,7 @@ sec:chemical_allied	high_explosives	in	glycerine	9 7			confirmed	curated	E024; R
 sec:chemical_allied	high_explosives	in	kieselguhr	9 7	7		partly	held	Q0517	
 sec:chemical_allied	high_explosives	in	nitrate_of_ammonia	9 7	9		partly	held	Q1300	permitted explosives
 sec:chemical_allied	high_explosives	in	nitric_acid	9 7		9 7	other_role		E025; R1351	
-sec:chemical_allied	high_explosives	in	nitrobenzol	9 7	7		partly	curated	E084	roburite, bellite
+sec:chemical_allied	high_explosives	in	nitrobenzol	9 7			confirmed	curated	E084; R2653	roburite, bellite
 sec:chemical_allied	high_explosives	in	saltpetre	9 7			confirmed	curated+held	Q0522; R1354; R2063	
 sec:chemical_allied	high_explosives	in	sulphuric_acid	9 7		9 7	other_role		E025; R1352	
 sec:chemical_allied	high_explosives	in	vaseline	9 7	9		partly	held	Q0523; Q1307	cordite
@@ -278,7 +278,7 @@ sec:chemical_allied	infant_invalid_food_making	in	refined_sugar	9 7	9 7		unconfi
 sec:chemical_allied	infant_invalid_food_making	out	infant_and_invalid_foods	9 7	9		partly	held	S0107	
 sec:chemical_allied	isinglass_finings	in	beer	4 9 7	7	4	partly	curated+held	Q1630; R1373; R1375	sour beer dissolves the isinglass
 sec:chemical_allied	isinglass_finings	in	fish_sounds	4 9 7	7		partly	held	Q0544; Q0546	Russian, Brazilian and East Indian
-sec:chemical_allied	isinglass_finings	in	isinglass	4 9 7	4 7		partly	curated	R1374	finings are made from isinglass
+sec:chemical_allied	isinglass_finings	in	isinglass	4 9 7	4		partly	curated	R1374; R2655	finings are made from isinglass
 sec:chemical_allied	isinglass_finings	in	vinegar	4 9 7	7	4	partly	curated	R1372; R1376	or vinegar
 sec:chemical_allied	isinglass_finings	aux	sulphurous_acid	9 7	9 7		unconfirmed			to cut and preserve the finings
 sec:chemical_allied	isinglass_finings	aux	tartaric_acid	9 7	9 7		unconfirmed			to cut the finings
@@ -293,10 +293,10 @@ sec:chemical_allied	lampblack_making	in	rosin	4 9 7	4		partly	curated	R0303; R03
 sec:chemical_allied	lampblack_making	in	tar	4 9 7	4		partly	curated	R0303; R0306	
 sec:chemical_allied	lampblack_making	out	lamp_black	4 9 7	7		partly	curated	R0302; R0304	
 sec:chemical_allied	linseed_oil_boiling	in	linseed_oil	4 9 7			confirmed	curated	R0308; R0310; R0313	
-sec:chemical_allied	linseed_oil_boiling	aux	litharge	4 9 7	7		partly	curated	R0309; R0311	driers
+sec:chemical_allied	linseed_oil_boiling	aux	litharge	4 9 7		4 9 7	other_role		R0309; R0311; R2665	driers
 sec:chemical_allied	linseed_oil_boiling	aux	manganese_ore	9 7	9 7		unconfirmed			
-sec:chemical_allied	linseed_oil_boiling	aux	minium	4 9			confirmed	curated	R0309; R2074	driers
-sec:chemical_allied	linseed_oil_boiling	aux	sugar_of_lead	4 9			confirmed	curated	R0312; R2073	
+sec:chemical_allied	linseed_oil_boiling	aux	minium	4 9		4	confirmed_other_role	curated	R0309; R2074	driers
+sec:chemical_allied	linseed_oil_boiling	aux	sugar_of_lead	4 9		4 9	other_role		R0312; R2073; R2666	
 sec:chemical_allied	linseed_oil_boiling	out	boiled_oil	4 9 7			confirmed	held	H0092; H0093; H0094; H0095	
 sec:chemical_allied	lubricant_making	in	lime	9 7			confirmed	curated	R0342; R2081	
 sec:chemical_allied	lubricant_making	in	lubricating_oils	9 7	9 7		unconfirmed			mineral oils, American and Russian
@@ -344,13 +344,13 @@ sec:chemical_allied	mordant_liquor_making	out	iron_liquor	4 9 7			confirmed	cura
 sec:chemical_allied	mordant_liquor_making	out	red_liquor	4 9 7			confirmed	curated	E1036; R0242; R0248	
 sec:chemical_allied	mordant_liquor_making	out	tin_salts	4 9 7	4 9	7	partly_other_role		R2097	
 sec:chemical_allied	nitric_acid_making	in	nitrate_of_soda	4 9 7			confirmed	curated	R0215; R0218; R0222	Chilean
-sec:chemical_allied	nitric_acid_making	in	saltpetre	4			confirmed	curated	R0215; R0217	
+sec:chemical_allied	nitric_acid_making	in	saltpetre	4			confirmed	curated	R0215; R0217; R2676	
 sec:chemical_allied	nitric_acid_making	in	sulphuric_acid	4 9 7	9		partly	curated	R0217; R0222	
 sec:chemical_allied	nitric_acid_making	out	nitric_acid	4 9 7			confirmed	curated	R0216; R0219; R0221	
 sec:chemical_allied	nitric_acid_making	by	salt_cake	4 9 7			confirmed	curated	R0223; R1476; R1477	nitre cake
 sec:chemical_allied	nitric_acid_making	by	sulphate_of_potash	4	4		unconfirmed		R0220	saltpetre route
 sec:chemical_allied	oil_refining	in	cottonseed_oil	9 7			confirmed	curated	R0353; R0357	
-sec:chemical_allied	oil_refining	in	linseed_oil	4 9 7	4 7		partly	curated	R0355	
+sec:chemical_allied	oil_refining	in	linseed_oil	4 9 7	4		partly	curated	R0355; R2677	
 sec:chemical_allied	oil_refining	in	rape_oil	4 9 7	4		partly	curated	R0359; R1482	
 sec:chemical_allied	oil_refining	aux	caustic_soda	9 7			confirmed	curated	R0354; R0358	
 sec:chemical_allied	oil_refining	aux	sulphuric_acid	4 9 7			confirmed	curated	E1235; R0351; R1483	
@@ -384,11 +384,11 @@ sec:chemical_allied	paint_colour	out	ships_composition_and_anti_fouling_paint	9 
 sec:chemical_allied	paraffin_wax_refining	in	crude_paraffin_scale	9 7	7		partly	held	Q0701	
 sec:chemical_allied	paraffin_wax_refining	aux	sulphuric_acid	9 7	9 7		unconfirmed			
 sec:chemical_allied	paraffin_wax_refining	out	paraffin_wax	9 7			confirmed	curated	R1525; R1526	
-sec:chemical_allied	perfumery	in	ambergris	4 9 7	4 7		partly	curated	R0164	
+sec:chemical_allied	perfumery	in	ambergris	4 9 7	4		partly	curated	R0164; R2683	
 sec:chemical_allied	perfumery	in	animal_fats_for_pomades	4 9 7	9 7		partly	held	Q0733	lard and suet
 sec:chemical_allied	perfumery	in	essential_oils	4 9 7	9 7		partly	held	Q1675	
 sec:chemical_allied	perfumery	in	flower_pomades	4 9 7	4 9		partly	held	H0062	imported Grasse pomades
-sec:chemical_allied	perfumery	in	musk	4 9 7	7		partly	curated	R0164; R1547	
+sec:chemical_allied	perfumery	in	musk	4 9 7			confirmed	curated	R0164; R1547; R2685	
 sec:chemical_allied	perfumery	in	olive_oil	4	4		unconfirmed		R0174	hair oils
 sec:chemical_allied	perfumery	in	spirits	4 9 7	9		partly	curated+held	Q0742; R0156; R0175	
 sec:chemical_allied	perfumery	in	synthetic_aromatics	9 7	9 7		unconfirmed			
@@ -405,12 +405,12 @@ sec:chemical_allied	potash_making	out	pearl_and_pot_ashes	4 9	4 9		unconfirmed
 sec:chemical_allied	seed_crushing	in	copra	9 7	9 7		unconfirmed			
 sec:chemical_allied	seed_crushing	in	cotton_seed	9 7		9	confirmed_other_role	curated	E032; E153; R1669	Egyptian, from about 1860
 sec:chemical_allied	seed_crushing	in	ground_nuts_and_other_oil_seeds	9 7	7	9	partly_other_role		Q0895	
-sec:chemical_allied	seed_crushing	in	linseed	4 9 7	7	9	partly	curated	R1664; R1667	Russian, Indian, Argentine
+sec:chemical_allied	seed_crushing	in	linseed	4 9 7		9	confirmed_other_role	curated	R1664; R1667; R2703	Russian, Indian, Argentine
 sec:chemical_allied	seed_crushing	in	rape_seed	4 9 7	4	9	partly	curated	E032; R1668	
 sec:chemical_allied	seed_crushing	out	arachis_oil	9 7	9 7		unconfirmed			
 sec:chemical_allied	seed_crushing	out	coconut_oil	9 7	9 7		unconfirmed			
 sec:chemical_allied	seed_crushing	out	cottonseed_oil	9 7			confirmed	curated	E034; R1672	
-sec:chemical_allied	seed_crushing	out	linseed_oil	4 9 7	7		partly	curated	R1665; R1670	
+sec:chemical_allied	seed_crushing	out	linseed_oil	4 9 7			confirmed	curated	R1665; R1670; R2704	
 sec:chemical_allied	seed_crushing	out	oil_cake	4 9 7			confirmed	curated	E033; E152; Q0902; R1666; R1673	
 sec:chemical_allied	seed_crushing	out	rape_oil	4 9 7	4		partly	curated	R1671; R2377	
 sec:chemical_allied	soap_making	in	barilla	4			confirmed	curated	E851	displaced by Leblanc soda after 1823 duty repeal
@@ -421,7 +421,7 @@ sec:chemical_allied	soap_making	in	cottonseed_oil	9 7			confirmed	curated	E008; 
 sec:chemical_allied	soap_making	in	kelp	4	4		unconfirmed			
 sec:chemical_allied	soap_making	in	oleine	9			confirmed	curated	E011	
 sec:chemical_allied	soap_making	in	palm_kernel_oil	9 7	7		partly	curated	E009	
-sec:chemical_allied	soap_making	in	palm_oil	4 9 7	7		partly	curated	E1256; E825	West African
+sec:chemical_allied	soap_making	in	palm_oil	4 9 7			confirmed	curated	E1256; E825; R2714	West African
 sec:chemical_allied	soap_making	in	rosin	4 9 7			confirmed	curated	E005; E825; R1705	American
 sec:chemical_allied	soap_making	in	silicate_of_soda	4 9 7	4 7		partly	held	Q0936; Q1458	Gossage's filler
 sec:chemical_allied	soap_making	in	soap_stock	9 7	7		partly	held	Q1459	
@@ -435,7 +435,7 @@ sec:chemical_allied	soap_making	by	soapers_salts_and_waste	4 9 7	4 9 7		unconfir
 sec:chemical_allied	soft_soap_boiling	in	caustic_potash	4 9 7	4		partly	curated	E735; R1714	
 sec:chemical_allied	soft_soap_boiling	in	cottonseed_oil	9 7			confirmed	curated	E736; R1713	
 sec:chemical_allied	soft_soap_boiling	in	linseed_oil	4 9 7			confirmed	curated	E1248; E736; E737; R1712	
-sec:chemical_allied	soft_soap_boiling	in	olive_oil	4 9			confirmed	curated	E737; R1716	best soft soaps
+sec:chemical_allied	soft_soap_boiling	in	olive_oil	4 9			confirmed	curated	E737; R1716; R2715	best soft soaps
 sec:chemical_allied	soft_soap_boiling	in	pearl_and_pot_ashes	4 9			confirmed	curated	E733; E830	
 sec:chemical_allied	soft_soap_boiling	in	tallow	4 9 7	7		partly	curated	E737; E832; R1719	a little tallow for the best kinds
 sec:chemical_allied	soft_soap_boiling	in	whale_oil	4 9 7	9		partly	curated	E736; E737; E831	
@@ -452,7 +452,7 @@ sec:chemical_allied	superphosphate_making	in	bones	4 9	4		partly	curated	E057	La
 sec:chemical_allied	superphosphate_making	in	mineral_phosphate	4 9 7			confirmed	curated	E058; E151; R1766	coprolites, then Florida, Carolina, Algerian phosphate; home coprolites 1840s-80s, then Carolina, Florida, North African rock
 sec:chemical_allied	superphosphate_making	in	peruvian_guano	9			confirmed	curated	E160	
 sec:chemical_allied	superphosphate_making	in	phosphatic_guano	9			confirmed	curated	E161	
-sec:chemical_allied	superphosphate_making	in	sulphuric_acid	4 9 7	4 7	9	partly_other_role		E059	
+sec:chemical_allied	superphosphate_making	in	sulphuric_acid	4 9 7	4		partly	curated	E059; R2729	
 sec:chemical_allied	superphosphate_making	out	superphosphate	4 9 7			confirmed	curated	E671; R0328; R1767	
 sec:chemical_allied	tallow_melting	in	rough_fat	4 9 7			confirmed	curated	E001; R0330; R0333	
 sec:chemical_allied	tallow_melting	out	tallow	4 9 7			confirmed	curated	E002; R0332; R0334	
@@ -462,7 +462,7 @@ sec:chemical_allied	tar_distilling	aux	caustic_soda	9 7	9		partly	curated	R2184	
 sec:chemical_allied	tar_distilling	aux	sulphuric_acid	9 7			confirmed	curated	R2182; R2185	washing benzol and naphtha
 sec:chemical_allied	tar_distilling	out	anthracene	9 7			confirmed	curated	E078; E676	
 sec:chemical_allied	tar_distilling	out	benzol	9 7			confirmed	curated	E676; R0225	
-sec:chemical_allied	tar_distilling	out	carbolic_acid	9 7	7		partly	curated	E077	
+sec:chemical_allied	tar_distilling	out	carbolic_acid	9 7			confirmed	curated	E077; R2735	
 sec:chemical_allied	tar_distilling	out	coal_tar_pitch	4 9 7			confirmed	curated	E079; E676; R1778	
 sec:chemical_allied	tar_distilling	out	creosote	4 9 7		4	confirmed_other_role	curated	E076; Q0996; Q0998; R2389	railway sleepers
 sec:chemical_allied	tar_distilling	out	naphtha	4 9 7	4 9		partly	curated	E676	
@@ -487,14 +487,14 @@ sec:chemical_allied	turpentine_making	in	crude_turpentine	4 9			confirmed	held	H
 sec:chemical_allied	turpentine_making	in	rosin	4 9 7	4 9 7		unconfirmed			rosin distilling
 sec:chemical_allied	turpentine_making	out	rosin_spirit_and_rosin_oil	4 9 7			confirmed	held	H0103; H0105; H0107	
 sec:chemical_allied	turpentine_making	out	turpentine_oil	4 9			confirmed	curated	R0335; R0339; R0340	
-sec:chemical_allied	turpentine_making	by	rosin	4 9			confirmed	curated	R0336; R1825	
+sec:chemical_allied	turpentine_making	by	rosin	4 9			confirmed	curated	R0336; R1825; R2743	
 sec:chemical_allied	varnish_making	in	asphalt_or_bitumen	4 9 7			confirmed	curated	R1835; R1847; R2206	black japans
 sec:chemical_allied	varnish_making	in	gum_copal	4 9 7	4		partly	curated	R1839; R1857	
 sec:chemical_allied	varnish_making	in	kauri_gum	9 7	9 7		unconfirmed			
-sec:chemical_allied	varnish_making	in	linseed_oil	4 9 7			confirmed	curated	R1828; R1841; R1859	
-sec:chemical_allied	varnish_making	in	methylated_spirit	9 7		7	confirmed_other_role	curated	Q1516; Q1519; R1840; R1843; R2208	
+sec:chemical_allied	varnish_making	in	linseed_oil	4 9 7			confirmed	curated	R1828; R1841; R1859; R2746	
+sec:chemical_allied	varnish_making	in	methylated_spirit	9 7			confirmed	curated	Q1516; Q1519; R1840; R1843; R2208; R2747	
 sec:chemical_allied	varnish_making	in	rosin	4 9 7			confirmed	curated+held	Q1513; R1845; R1864	
-sec:chemical_allied	varnish_making	in	shellac	4 9 7			confirmed	curated+held	Q1512; Q1518; R1827; R1840; R1858	spirit varnish
+sec:chemical_allied	varnish_making	in	shellac	4 9 7			confirmed	curated+held	Q1512; Q1518; R1827; R1840; R1858; R2748	spirit varnish
 sec:chemical_allied	varnish_making	in	spirits	4			confirmed	curated	Q1517; R1830; R1843; R2209	methylated spirit after 1855
 sec:chemical_allied	varnish_making	in	turpentine_oil	4 9 7	4		partly	curated	R1842; R1860	
 sec:chemical_allied	varnish_making	out	varnish	4 9 7	9		partly	curated	E617; R1831	
@@ -504,11 +504,11 @@ sec:chemical_allied	wood_distilling	out	acetate_of_lime	9 7			confirmed	held	Q15
 sec:chemical_allied	wood_distilling	out	acetic_acid	4 9 7			confirmed	curated	E678; R0233; R0236	pyroligneous acid
 sec:chemical_allied	wood_distilling	out	acetone	9 7		9	confirmed_other_role	held	Q1532; Q1536	for cordite
 sec:chemical_allied	wood_distilling	out	wood_charcoal	4 9 7		4 9	confirmed_other_role	curated	R0234; R0237; R1879	
-sec:chemical_allied	wood_distilling	out	wood_naphtha	4 9 7		9	confirmed_other_role	held	E1266; H0077; Q1070; Q1071; Q1537	
-sec:chemical_allied	wood_distilling	by	tar	4 9 7			confirmed	curated+held	Q1075; Q1076; R0235; R0238; R1880	wood tar
+sec:chemical_allied	wood_distilling	out	wood_naphtha	4 9 7		9	confirmed_other_role	held	E1266; H0077; Q1070; Q1071; Q1537; R2755	
+sec:chemical_allied	wood_distilling	by	tar	4 9 7			confirmed	curated+held	Q1075; Q1076; R0235; R0238; R1880; R2754	wood tar
 sec:clay_stone_building	abrasive_paper	in	emery	4 9 7			confirmed	held	H0385; H0386; Q0001	Naxos emery
 sec:clay_stone_building	abrasive_paper	in	glass	4 9 7	4 7		partly	curated	R0922	ground glass
-sec:clay_stone_building	abrasive_paper	in	glue	4 9 7	7		partly	curated	R0638; R0640; R0641; R0642	
+sec:clay_stone_building	abrasive_paper	in	glue	4 9 7			confirmed	curated	R0638; R0640; R0641; R0642; R2573	
 sec:clay_stone_building	abrasive_paper	in	paper	4 9 7	9 7		partly	curated	R0639	
 sec:clay_stone_building	abrasive_paper	in	sand	4 9 7	7		partly	curated	R0640; R0642	
 sec:clay_stone_building	abrasive_paper	out	emery_and_glass_paper	4 9 7	4 7		partly	held	Q0002	
@@ -522,7 +522,7 @@ sec:clay_stone_building	asbestos_goods	in	cotton_yarn	9 7	9 7		unconfirmed			eng
 sec:clay_stone_building	asbestos_goods	in	hemp	9 7	9 7		unconfirmed			
 sec:clay_stone_building	asbestos_goods	in	plumbago	9 7	9 7		unconfirmed			
 sec:clay_stone_building	asbestos_goods	in	tallow	9 7	9 7		unconfirmed			
-sec:clay_stone_building	asbestos_goods	out	asbestos_goods	9 7			confirmed	curated+held	Q0055; R2505; S0003	
+sec:clay_stone_building	asbestos_goods	out	asbestos_goods	9 7			confirmed	curated+held	Q0055; R2505; R2580; S0003	
 sec:clay_stone_building	asphalt_paving_block_making	in	asphalt_or_bitumen	4 9 7			confirmed	curated	R0616; R0618; R0621	Val de Travers, Seyssel, Trinidad
 sec:clay_stone_building	asphalt_paving_block_making	in	coal_tar	4 9 7	7		partly	curated	R0617; R0969	British asphalt
 sec:clay_stone_building	asphalt_paving_block_making	in	coal_tar_pitch	4 9 7	4		partly	curated	R0620; R0622	
@@ -539,8 +539,8 @@ sec:clay_stone_building	boiler_covering	out	boiler_and_pipe_covering	9 7	9		part
 sec:clay_stone_building	brick_making	in	chalk	4 9 7	7		partly	curated	R0627; R1083	
 sec:clay_stone_building	brick_making	in	clay	4 9 7			confirmed	curated	R0626; R0628; R0630	brick earth, Oxford clay (Fletton from 1880s), Etruria marl
 sec:clay_stone_building	brick_making	in	coal_ashes_and_cinders	4 9 7	9 7		partly	held	H0373; H0374; Q0172	town dust mixed in London stocks
-sec:clay_stone_building	brick_making	in	sand	4 9 7	9 7		partly	curated	R1084	
-sec:clay_stone_building	brick_making	aux	coal	4 9 7	9 7		partly	curated	R1082	clamps and kilns; Hoffmann kiln 1858
+sec:clay_stone_building	brick_making	in	sand	4 9 7	9		partly	curated	R1084; R2600	
+sec:clay_stone_building	brick_making	aux	coal	4 9 7	9		partly	curated	R1082; R2598	clamps and kilns; Hoffmann kiln 1858
 sec:clay_stone_building	brick_making	out	bricks	4 9 7	9	4	partly	held	Q0173; S0025	
 sec:clay_stone_building	brick_making	out	drain_tiles_and_pipes	4 9 7	4 9 7		unconfirmed			
 sec:clay_stone_building	brick_making	out	tiles	4 9 7	4	9	partly	held	Q1148; S0026	in the label
@@ -576,7 +576,7 @@ sec:clay_stone_building	cement_lime	aux	coal	9 7			confirmed	curated	R0601; R197
 sec:clay_stone_building	cement_lime	aux	coke	4 9 7	4		partly	curated	R0600; R1131	
 sec:clay_stone_building	cement_lime	out	cement	4 9 7		9	confirmed_other_role	curated	E705; R1128; R1132	Portland cement from 1824, common after 1850
 sec:clay_stone_building	cement_lime	out	lime	4 9 7	4 9 7		unconfirmed			
-sec:clay_stone_building	china_making	in	bone_ash	4 9 7	9		partly	curated+held	Q0256; Q0266; Q1183; Q1576; Q1754; R1584	bone china, Staffordshire
+sec:clay_stone_building	china_making	in	bone_ash	4 9 7	9		partly	curated+held	Q0256; Q0266; Q1183; Q1576; Q1754; R1584; R2611	bone china, Staffordshire
 sec:clay_stone_building	china_making	in	calcined_flint	4 9 7	9 7		partly	held	Q0257; Q1577	
 sec:clay_stone_building	china_making	in	ceramic_colours_and_gold	4 9 7	4 7		partly	held	Q0260	
 sec:clay_stone_building	china_making	in	china_clay	4 9 7			confirmed	curated	R0654; R0657; R0659	
@@ -615,7 +615,7 @@ sec:clay_stone_building	fibrous_plaster_making	in	canvas_and_scrim	9 7	9 7		unco
 sec:clay_stone_building	fibrous_plaster_making	in	plaster_of_paris	9 7	9 7		unconfirmed			
 sec:clay_stone_building	fibrous_plaster_making	in	timber_sawn	9 7	9 7		unconfirmed			laths
 sec:clay_stone_building	fibrous_plaster_making	out	fibrous_plaster_work	9 7	9 7		unconfirmed			
-sec:clay_stone_building	fireclay_goods	in	fireclay	4 9 7			confirmed	curated+held	Q0429; Q0435; Q1607; R0631; R0632	coal-measure fireclay, Stourbridge
+sec:clay_stone_building	fireclay_goods	in	fireclay	4 9 7			confirmed	curated+held	Q0429; Q0435; Q1607; R0631; R0632; R2641	coal-measure fireclay, Stourbridge
 sec:clay_stone_building	fireclay_goods	in	ganister	4 9 7	4 9		partly	curated+held	H0375; R2512	
 sec:clay_stone_building	fireclay_goods	aux	coal	4 9 7	4 9 7		unconfirmed			
 sec:clay_stone_building	fireclay_goods	out	fire_bricks_and_tiles	4 9 7	9		partly	held	Q0430; Q0436; Q1608	
@@ -709,7 +709,7 @@ sec:food_drink_tobacco	aerated_water_making	in	refined_sugar	4 9 7	4 9 7		unconf
 sec:food_drink_tobacco	aerated_water_making	in	saccharin	7			confirmed	held	H0028	cheap mineral waters
 sec:food_drink_tobacco	aerated_water_making	in	tartaric_acid	4 9 7	4		partly	curated	R0924; R0927	
 sec:food_drink_tobacco	aerated_water_making	in	water	4 9 7	4		partly	held	Q0005; Q0011	
-sec:food_drink_tobacco	aerated_water_making	aux	bicarbonate_of_soda	4 9 7	4	9 7	partly_other_role		Q0006; Q0012; R0924	or whiting and sulphuric acid to make the gas
+sec:food_drink_tobacco	aerated_water_making	aux	bicarbonate_of_soda	4 9 7	4	9 7	partly_other_role		Q0006; Q0012; R0924; R2574	or whiting and sulphuric acid to make the gas
 sec:food_drink_tobacco	aerated_water_making	aux	chalk	4 9 7	4		partly	curated	R0055; R0929	
 sec:food_drink_tobacco	aerated_water_making	aux	sulphuric_acid	4 9 7	4		partly	curated	R0055; R0928	with whiting or chalk, to generate carbonic acid
 sec:food_drink_tobacco	aerated_water_making	out	aerated_waters	4 9 7			confirmed	held	H0024; H0026; Q0013	
@@ -729,7 +729,7 @@ sec:food_drink_tobacco	baking_powder_health_saline_making	in	tartaric_acid	4 9 7
 sec:food_drink_tobacco	baking_powder_health_saline_making	out	baking_powder_and_health_salines	4 9 7	4		partly	held	Q0065; Q0071	
 sec:food_drink_tobacco	biscuit_cake_making	in	butter	4 9 7	9 7		partly	held	Q0088	
 sec:food_drink_tobacco	biscuit_cake_making	in	eggs	4 9 7	9 7		partly	held	Q0089	
-sec:food_drink_tobacco	biscuit_cake_making	in	flour	4 9 7	9 7		partly	curated	R0979	
+sec:food_drink_tobacco	biscuit_cake_making	in	flour	4 9 7	9		partly	curated	R0979; R2583	
 sec:food_drink_tobacco	biscuit_cake_making	in	lard	4 9 7	4 9 7		unconfirmed			
 sec:food_drink_tobacco	biscuit_cake_making	in	margarine	9 7	9 7		unconfirmed			bakers were its largest trade users
 sec:food_drink_tobacco	biscuit_cake_making	in	raisins_and_currants	4 9 7	4 9 7		unconfirmed			
@@ -750,7 +750,7 @@ sec:food_drink_tobacco	bottling	in	spirits	4 9 7	4 9		partly	curated	R0059
 sec:food_drink_tobacco	bottling	in	wine	4 9 7	4 9		partly	held	S0019	label names wines
 sec:food_drink_tobacco	bottling	out	bottled_beer_wines_and_spirits	4 9 7	4 7		partly	held	Q0138	
 sec:food_drink_tobacco	bread_baking	in	flour	4 9 7		4 7	confirmed_other_role	curated	R1054; R1058; R1062	
-sec:food_drink_tobacco	bread_baking	in	salt	4 9 7	9 7	4	partly_other_role		R1056	
+sec:food_drink_tobacco	bread_baking	in	salt	4 9 7	9	4	partly	curated	R1056; R2594	
 sec:food_drink_tobacco	bread_baking	in	water	4 9 7		4 7	confirmed_other_role	held	Q0153; Q0157; Q0160	
 sec:food_drink_tobacco	bread_baking	in	yeast	4 9 7		4 9 7	other_role		R1055; R1059; R1063	barm from breweries earlier; distillers' compressed yeast later
 sec:food_drink_tobacco	bread_baking	aux	coal	4 9 7	9 7	4	partly_other_role		R1057	oven fuel; coke later
@@ -762,7 +762,7 @@ sec:food_drink_tobacco	brewed_soft_drink_making	in	yeast	4 9 7	9	4 7	partly_othe
 sec:food_drink_tobacco	brewed_soft_drink_making	out	ginger_beer_and_herb_beers	4 9 7		7	confirmed_other_role	held	H0020; H0022; Q0162; Q0167; Q0169	
 sec:food_drink_tobacco	brewing	in	glucose	9 7	9		partly	curated	E627	
 sec:food_drink_tobacco	brewing	in	grain_unmalted	9 7			confirmed	curated	R0014; R1077	maize and rice grits after 1880
-sec:food_drink_tobacco	brewing	in	hops	4 9 7			confirmed	curated	E627; R0001; R0008	
+sec:food_drink_tobacco	brewing	in	hops	4 9 7			confirmed	curated	E627; R0001; R0008; R2596	
 sec:food_drink_tobacco	brewing	in	maize	9 7			confirmed	curated	R0013; R1079	grits, after the 1880 Free Mash Tun Act
 sec:food_drink_tobacco	brewing	in	malt	4 9 7			confirmed	curated	E626; R0001; R1076	
 sec:food_drink_tobacco	brewing	in	raw_sugar	4 9 7	4 9 7		unconfirmed			allowed in brewing from 1847, common after the 1880 Free Mash Tun Act
@@ -776,7 +776,7 @@ sec:food_drink_tobacco	brewing	aux	gypsum	9 7			confirmed	curated	R0010; R1962	B
 sec:food_drink_tobacco	brewing	aux	isinglass	4 9 7			confirmed	curated	R0003; R0009; R0016	finings
 sec:food_drink_tobacco	brewing	out	beer	4 9 7			confirmed	curated	E628; R0002; R0007	
 sec:food_drink_tobacco	brewing	by	brewers_grains	4 9 7	9		partly	curated	R0004; R0015	
-sec:food_drink_tobacco	brewing	by	yeast	4 9 7		7	confirmed_other_role	curated	R0012; R1075; R2312	
+sec:food_drink_tobacco	brewing	by	yeast	4 9 7			confirmed	curated	R0012; R1075; R2312; R2595	
 sec:food_drink_tobacco	british_wine_making	in	fruit	4 9 7	9 7		partly	held	H0014; Q1572	gooseberry, elder, orange
 sec:food_drink_tobacco	british_wine_making	in	ginger	4 9 7	4 9 7		unconfirmed			ginger wine
 sec:food_drink_tobacco	british_wine_making	in	grape_juice	7			confirmed	held	H0018	British wines largely from imported must by 1900
@@ -789,7 +789,7 @@ sec:food_drink_tobacco	butter_blending	aux	salt	9 7	9 7		unconfirmed
 sec:food_drink_tobacco	butter_blending	out	butter_blended	9 7	9		partly	held	Q0192	
 sec:food_drink_tobacco	butter_making	in	fresh_milk	4 9 7			confirmed	curated+held	Q0197; R1098; R1099	cream; factory creameries with separators after 1880
 sec:food_drink_tobacco	butter_making	aux	annatto_flag	4 9 7	4 9		partly	held	Q0200	colouring
-sec:food_drink_tobacco	butter_making	aux	salt	4 9 7	4 9		partly	curated	R1100	
+sec:food_drink_tobacco	butter_making	aux	salt	4 9 7	4 9	7	partly_other_role		R1100	
 sec:food_drink_tobacco	butter_making	out	butter	4 9 7			confirmed	held	Q0194; Q0196; Q0198	
 sec:food_drink_tobacco	butter_making	by	buttermilk_and_skim_milk	4 9 7	9		partly	held	Q0195; Q0199	
 sec:food_drink_tobacco	cattle_food_compounding	in	locust_beans	9 7	9 7		unconfirmed			
@@ -811,7 +811,7 @@ sec:food_drink_tobacco	cigar_making	in	tobacco_leaf	4 9 7	4		partly	curated	R115
 sec:food_drink_tobacco	cigar_making	out	cigars	4 9 7	4		partly	held	Q0271; Q0274	
 sec:food_drink_tobacco	cigarette_making	in	cardboard_boxes	9 7	9 7		unconfirmed			
 sec:food_drink_tobacco	cigarette_making	in	cigarette_paper	9 7			confirmed	held	Q0276; Q0278	
-sec:food_drink_tobacco	cigarette_making	in	tobacco_leaf	9 7	7		partly	curated	R1156	Virginia; Turkish
+sec:food_drink_tobacco	cigarette_making	in	tobacco_leaf	9 7			confirmed	curated	R1156; R2612	Virginia; Turkish
 sec:food_drink_tobacco	cigarette_making	out	cigarettes	9 7			confirmed	held	Q0277; Q0279	machine-made from the 1880s (Bonsack)
 sec:food_drink_tobacco	cocoa_chocolate_making	in	cocoa	4 9 7			confirmed	curated	R0074; R0077; R0079	cocoa beans
 sec:food_drink_tobacco	cocoa_chocolate_making	in	fresh_milk	7			confirmed	curated	R0081	milk chocolate from about 1900
@@ -841,20 +841,20 @@ sec:food_drink_tobacco	farinaceous_preparations	in	sago_and_tapioca	4 9 7	4 9 7	
 sec:food_drink_tobacco	farinaceous_preparations	out	corn_flour_and_farinaceous_foods	4 9 7	4 9		partly	held	S0079	
 sec:food_drink_tobacco	fish_smoking	in	haddock	4 9 7	4 9 7		unconfirmed			finnan haddock
 sec:food_drink_tobacco	fish_smoking	in	herrings	4 9 7	4 7		partly	held	Q0460	kippers and bloaters
-sec:food_drink_tobacco	fish_smoking	aux	salt	4 9 7	4 7		partly	curated	R1281	
+sec:food_drink_tobacco	fish_smoking	aux	salt	4 9 7	4 7	9	partly_other_role		R1281	
 sec:food_drink_tobacco	fish_smoking	aux	wood_sawdust_and_chips	4 9 7	4 7		partly	held	Q0461	oak chips
 sec:food_drink_tobacco	fish_smoking	out	smoked_fish	4 9 7	4 9 7		unconfirmed			
 sec:food_drink_tobacco	fruit_canning	in	fruit	9 7	9 7		unconfirmed			
 sec:food_drink_tobacco	fruit_canning	in	refined_sugar	9 7	9 7		unconfirmed			
-sec:food_drink_tobacco	fruit_canning	in	tinplate	9 7	7		partly	curated	R0096	
+sec:food_drink_tobacco	fruit_canning	in	tinplate	9 7			confirmed	curated	R0096; R2643	
 sec:food_drink_tobacco	fruit_canning	out	canned_and_bottled_fruit	9 7	9		partly	held	S0090	
 sec:food_drink_tobacco	fruit_juice_cordial_making	in	fruit	4 9 7	4		partly	held	H0030; Q0473; Q1278	raspberry, blackcurrant syrups
 sec:food_drink_tobacco	fruit_juice_cordial_making	in	lime_juice	4 9 7	4 9		partly	curated	R0056	
 sec:food_drink_tobacco	fruit_juice_cordial_making	in	refined_sugar	4 9 7	4		partly	curated+held	Q1279; R1300; R1303	
 sec:food_drink_tobacco	fruit_juice_cordial_making	out	cordials_and_fruit_syrups	4 9 7	4		partly	held	H0031; Q0474	
-sec:food_drink_tobacco	glucose_making	in	maize	9 7	7		partly	curated	R0068	
-sec:food_drink_tobacco	glucose_making	in	rice	9			confirmed	curated	R0068	with sago and tapioca flour
-sec:food_drink_tobacco	glucose_making	in	starch	9 7	7		partly	curated	R0068	
+sec:food_drink_tobacco	glucose_making	in	maize	9 7			confirmed	curated	R0068; R2645	
+sec:food_drink_tobacco	glucose_making	in	rice	9			confirmed	curated	R0068; R2646	with sago and tapioca flour
+sec:food_drink_tobacco	glucose_making	in	starch	9 7			confirmed	curated	R0068; R2647	
 sec:food_drink_tobacco	glucose_making	aux	animal_charcoal	9 7			confirmed	curated	R1325; R1330	decolorising
 sec:food_drink_tobacco	glucose_making	aux	chalk	9 7	7		partly	curated	R1324	neutralising
 sec:food_drink_tobacco	glucose_making	aux	sulphuric_acid	9 7	7		partly	curated	R0069; R0071	conversion
@@ -895,10 +895,10 @@ sec:food_drink_tobacco	lard_rendering	out	lard	4 9 7	4		partly	curated	R1383; R1
 sec:food_drink_tobacco	lard_rendering	by	greaves_for_dogs	4 9 7	4 9 7		unconfirmed			
 sec:food_drink_tobacco	maize_milling	in	maize	4 9 7	4 9 7		unconfirmed			
 sec:food_drink_tobacco	maize_milling	out	maize_meal_and_flour	4 9 7	4 9		partly	held	S0132	
-sec:food_drink_tobacco	malting	in	barley	4 9 7	7		partly	curated	R0017; R0018	
+sec:food_drink_tobacco	malting	in	barley	4 9 7			confirmed	curated	R0017; R0018; R2669	
 sec:food_drink_tobacco	malting	aux	coal	4 9 7	4		partly	curated+held	Q1350; R1417	kiln fuel; anthracite and coke preferred
-sec:food_drink_tobacco	malting	aux	coke	4 9 7	4 7		partly	curated	R1418	
-sec:food_drink_tobacco	malting	aux	peat	4 9 7	4 7		partly	curated	R2083	malt kilning
+sec:food_drink_tobacco	malting	aux	coke	4 9 7	4		partly	curated	R1418; R2667	
+sec:food_drink_tobacco	malting	aux	peat	4 9 7	4		partly	curated	R2083; R2668	malt kilning
 sec:food_drink_tobacco	malting	out	malt	4 9 7	4		partly	curated	E625; R0019	
 sec:food_drink_tobacco	malting	by	malt_culms	4 9 7	4 9		partly	held	Q0602	
 sec:food_drink_tobacco	margarine_making	in	arachis_oil	7			confirmed	curated	E028; R1430	
@@ -915,7 +915,7 @@ sec:food_drink_tobacco	meal_milling_other	out	barley_meal_and_pease_meal	4 9 7	4
 sec:food_drink_tobacco	meat_fish_preserving	in	fish	9 7	9 7		unconfirmed			
 sec:food_drink_tobacco	meat_fish_preserving	in	meat	4 9 7			confirmed	held	Q0618; Q0621; Q1357; Q1359	tinned meats; Australian and American meat largely canned abroad
 sec:food_drink_tobacco	meat_fish_preserving	in	tinplate	4 9 7	9 7	4	partly_other_role		R2291	cans
-sec:food_drink_tobacco	meat_fish_preserving	aux	salt	4 9 7	7		partly	curated	R1460; R2091	
+sec:food_drink_tobacco	meat_fish_preserving	aux	salt	4 9 7		4 9 7	other_role		R1460; R2091; R2672	
 sec:food_drink_tobacco	meat_fish_preserving	out	preserved_and_potted_meats_and_fish	4 9 7	9		partly	held	Q0619; Q1648; S0137	
 sec:food_drink_tobacco	oatmeal_milling	in	oats	4 9 7	4 9		partly	held	Q0671	
 sec:food_drink_tobacco	oatmeal_milling	out	oatmeal	4 9 7	4 9		partly	held	Q0672	
@@ -935,7 +935,7 @@ sec:food_drink_tobacco	pickle_making	in	pimento	4 9 7	4 9 7		unconfirmed
 sec:food_drink_tobacco	pickle_making	in	turmeric	4 9 7	4 9 7		unconfirmed			
 sec:food_drink_tobacco	pickle_making	in	vegetables	4 9 7			confirmed	held	Q0768; Q0772; S0155	
 sec:food_drink_tobacco	pickle_making	in	vinegar	4 9 7	9 7		partly	curated	R2261	
-sec:food_drink_tobacco	pickle_making	aux	salt	4 9 7	4		partly	curated	R1567; R2372	
+sec:food_drink_tobacco	pickle_making	aux	salt	4 9 7	4	9 7	partly_other_role		R1567; R2372	
 sec:food_drink_tobacco	pickle_making	out	pickles	4 9 7	9		partly	held	Q0769; Q1684; S0156	
 sec:food_drink_tobacco	pot_still_distilling	in	grain_unmalted	4 9 7	4		partly	curated	R0022; R0024	Irish pot-still mixed mash
 sec:food_drink_tobacco	pot_still_distilling	in	malt	4 9 7			confirmed	curated	R0020; R0022; R1581	
@@ -994,8 +994,8 @@ sec:food_drink_tobacco	spice_grinding	out	ground_chicory	4 9 7	4 9 7		unconfirme
 sec:food_drink_tobacco	spice_grinding	out	ground_spices	4 9 7	4 9 7		unconfirmed			
 sec:food_drink_tobacco	spirit_methylating	in	mineral_naphtha	9 7	9		partly	held	Q0963	from 1891
 sec:food_drink_tobacco	spirit_methylating	in	spirits	4 9 7			confirmed	curated	R0042; R0043; R0044	methylated spirit from 1855
-sec:food_drink_tobacco	spirit_methylating	in	wood_naphtha	4 9 7	4 7		partly	curated+held	H0004; H0006; Q1709; R0043	
-sec:food_drink_tobacco	spirit_methylating	out	methylated_spirit	4 9 7	4		partly	curated+held	E1265; H0005; Q0964	
+sec:food_drink_tobacco	spirit_methylating	in	wood_naphtha	4 9 7	4		partly	curated+held	H0004; H0006; Q1709; R0043; R2721	
+sec:food_drink_tobacco	spirit_methylating	out	methylated_spirit	4 9 7	4		partly	curated+held	E1265; H0005; Q0964; R2722	
 sec:food_drink_tobacco	starch_making	in	maize	4 9 7			confirmed	curated	E623; R1745; R2169	
 sec:food_drink_tobacco	starch_making	in	potatoes	4 9	9		partly	held	Q1469	
 sec:food_drink_tobacco	starch_making	in	rice	4 9 7			confirmed	curated	E623; R1737; R1744	rice starch from 1840
@@ -1026,8 +1026,8 @@ sec:food_drink_tobacco	sugar_refining	aux	blood	4 9			confirmed	curated	R0060; R
 sec:food_drink_tobacco	sugar_refining	aux	coal	4 9 7	4 9 7		unconfirmed			
 sec:food_drink_tobacco	sugar_refining	aux	lime	4 9 7	7		partly	curated	R0060; R2272	
 sec:food_drink_tobacco	sugar_refining	out	refined_sugar	4 9 7			confirmed	curated	E622; R0061; R0065	
-sec:food_drink_tobacco	sugar_refining	by	molasses	4 9 7		7	confirmed_other_role	curated	R0063; R0066; R2386	treacle and syrup
-sec:food_drink_tobacco	tobacco_cutting_snuff	in	tobacco_leaf	4 9 7	7		partly	curated+held	Q1030; R1815; R1820	
+sec:food_drink_tobacco	sugar_refining	by	molasses	4 9 7			confirmed	curated	R0063; R0066; R2386; R2728	treacle and syrup
+sec:food_drink_tobacco	tobacco_cutting_snuff	in	tobacco_leaf	4 9 7			confirmed	curated+held	Q1030; R1815; R1820; R2742	
 sec:food_drink_tobacco	tobacco_cutting_snuff	aux	liquorice	4 9 7			confirmed	curated+held	Q1026; R2191; R2192; R2194	for cake and twist; Cavendish made in bond, 1863 onward
 sec:food_drink_tobacco	tobacco_cutting_snuff	aux	olive_oil	4 9	4 9		unconfirmed			
 sec:food_drink_tobacco	tobacco_cutting_snuff	out	snuff	4 9 7			confirmed	held	Q1027; Q1029; S0245	
@@ -1035,7 +1035,7 @@ sec:food_drink_tobacco	tobacco_cutting_snuff	out	tobacco_manufactured	4 9 7			co
 sec:food_drink_tobacco	vinegar_making	in	acetic_acid	9 7	7		partly	curated	R2304	wood vinegar
 sec:food_drink_tobacco	vinegar_making	in	glucose	9 7	7		partly	curated	R0049	glucose vinegar
 sec:food_drink_tobacco	vinegar_making	in	grain_unmalted	9 7	7		partly	curated	R0047	
-sec:food_drink_tobacco	vinegar_making	in	malt	4 9 7	7		partly	curated	R0045; R0047	malt vinegar by fermentation and acetification
+sec:food_drink_tobacco	vinegar_making	in	malt	4 9 7			confirmed	curated	R0045; R0047; R2751	malt vinegar by fermentation and acetification
 sec:food_drink_tobacco	vinegar_making	in	raw_sugar	9 7	7		partly	curated	R0051	sugar vinegar
 sec:food_drink_tobacco	vinegar_making	out	vinegar	4 9 7			confirmed	curated	E653; R0046; R0048	
 sec:food_drink_tobacco	washing_blue_making	in	indigo	4	4		unconfirmed			
@@ -1067,7 +1067,7 @@ sec:iron_steel_engineering	bolt_screw_rivet_making	in	hoops_bars_and_rods	4 9 7	
 sec:iron_steel_engineering	bolt_screw_rivet_making	in	wire_rods	4 9 7	4 9 7		unconfirmed			wood screws
 sec:iron_steel_engineering	bolt_screw_rivet_making	out	bolts_nuts_screws_and_rivets	4 9 7	4 9		partly	held	H0286; H0287	
 sec:iron_steel_engineering	brass_lamp_fittings	in	brass	4 9 7	9		partly	curated	R0512; R1051	
-sec:iron_steel_engineering	brass_lamp_fittings	in	glass	4 9 7	9 7		partly	curated	R1052	chimneys and globes
+sec:iron_steel_engineering	brass_lamp_fittings	in	glass	4 9 7	9		partly	curated	R1052; R2592	chimneys and globes
 sec:iron_steel_engineering	brass_lamp_fittings	out	lamps_and_gas_fittings	4 9 7	9		partly	held	H0293; H0294; Q1568	
 sec:iron_steel_engineering	cable_making	in	asphalt_or_bitumen	9 7	9		partly	curated	R0511	bitumen cables
 sec:iron_steel_engineering	cable_making	in	caoutchouc	9 7	9		partly	curated	R0510	vulcanised rubber insulation
@@ -1077,7 +1077,7 @@ sec:iron_steel_engineering	cable_making	in	hemp	4	4		unconfirmed
 sec:iron_steel_engineering	cable_making	in	jute	4 9 7	4 9 7		unconfirmed			serving
 sec:iron_steel_engineering	cable_making	in	paper	7			confirmed	curated	R0511	paper-insulated cables
 sec:iron_steel_engineering	cable_making	in	pig_lead	9 7	9 7		unconfirmed			lead-sheathed cables
-sec:iron_steel_engineering	cable_making	in	tar	4 9 7	9 7		partly	curated	R1104	compound
+sec:iron_steel_engineering	cable_making	in	tar	4 9 7	9		partly	curated	R1104; R2604	compound
 sec:iron_steel_engineering	cable_making	in	wire_rods	4 9 7	7		partly	held	Q0204; Q0209	armouring
 sec:iron_steel_engineering	cable_making	out	telegraph_and_electric_cables	4 9 7			confirmed	held	H0279; Q0205; Q0210	
 sec:iron_steel_engineering	carriage_wagon_building	in	glass	4 9 7	4 9 7		unconfirmed			
@@ -1098,7 +1098,7 @@ sec:iron_steel_engineering	copper_brass_wire_drawing	in	brass	4 9 7	4		partly	cu
 sec:iron_steel_engineering	copper_brass_wire_drawing	in	copper	4 9 7	4 9 7		unconfirmed			
 sec:iron_steel_engineering	copper_brass_wire_drawing	out	brass_wire	4 9 7	9		partly	held	Q1585; S0055	
 sec:iron_steel_engineering	copper_brass_wire_drawing	out	copper_wire	4 9 7	9		partly	held	Q1584; S0056	telegraph then electrical conductor
-sec:iron_steel_engineering	crucible_steel_making	in	blister_steel	4 9 7			confirmed	curated+held	H0180; H0183; Q0331; Q1594; R2548; R2549	Swedish bar iron converted by cementation, Sheffield
+sec:iron_steel_engineering	crucible_steel_making	in	blister_steel	4 9 7			confirmed	curated+held	H0180; H0183; Q0331; Q1594; R2548; R2549; R2619	Swedish bar iron converted by cementation, Sheffield
 sec:iron_steel_engineering	crucible_steel_making	in	ferro_alloys	9 7	9 7		unconfirmed			alloy and high-speed steel from Mushet 1868, Taylor-White 1900
 sec:iron_steel_engineering	crucible_steel_making	in	swedish_bar_iron	4 9 7	4 9 7		unconfirmed			Dannemora iron
 sec:iron_steel_engineering	crucible_steel_making	aux	broken_glass	4 9 7	4 7		partly	held	Q1195; Q1757	cover flux, minor
@@ -1204,7 +1204,7 @@ sec:iron_steel_engineering	iron_smelting	out	pig_iron	4 9 7			confirmed	curated	
 sec:iron_steel_engineering	iron_smelting	out	spiegeleisen	9 7	9		partly	curated	R2350	from manganiferous ore
 sec:iron_steel_engineering	iron_smelting	by	ammoniacal_liquor	9 7	7		partly	curated	R1366	Scottish furnaces burning raw coal, recovered from 1880s
 sec:iron_steel_engineering	iron_smelting	by	blast_furnace_gas	9 7			confirmed	held	Q0541; Q0542	used for heating stoves and boilers
-sec:iron_steel_engineering	iron_smelting	by	blast_furnace_slag	4 9 7	7		partly	curated	E206; R0443	
+sec:iron_steel_engineering	iron_smelting	by	blast_furnace_slag	4 9 7			confirmed	curated	E206; R0443; R2654	
 sec:iron_steel_engineering	iron_steel_shipbuilding	in	armour_plate	9 7	9 7		unconfirmed			warships
 sec:iron_steel_engineering	iron_steel_shipbuilding	in	bolts_nuts_screws_and_rivets	4 9 7	4 9 7		unconfirmed			
 sec:iron_steel_engineering	iron_steel_shipbuilding	in	brass	4 9 7	4 9 7		unconfirmed			fittings
@@ -1305,7 +1305,7 @@ sec:iron_steel_engineering	pewter_making	in	pig_lead	4 9 7	7		partly	curated+hel
 sec:iron_steel_engineering	pewter_making	in	tin	4 9 7	9 7		partly	curated	R1551	
 sec:iron_steel_engineering	pewter_making	out	pewter_and_britannia_metal_ware	4 9 7	9		partly	held	Q0745; Q0753; Q1677	
 sec:iron_steel_engineering	pin_smallware_making	in	brass_wire	4 9 7	9 7		partly	held	Q0779; Q1686	
-sec:iron_steel_engineering	pin_smallware_making	in	tin	4 9 7	9 7		partly	curated	R1569	pin whitening
+sec:iron_steel_engineering	pin_smallware_making	in	tin	4 9 7	9		partly	curated	R1569; R2690	pin whitening
 sec:iron_steel_engineering	pin_smallware_making	in	wire_rods	9 7	9 7		unconfirmed			hair pins
 sec:iron_steel_engineering	pin_smallware_making	out	pins_and_metal_smallwares	4 9 7	9		partly	held	H0307; H0308; Q0780; Q1396; Q1687; Q1789	
 sec:iron_steel_engineering	primary_secondary_battery_making	in	blue_vitriol	4 9	4 9		unconfirmed			Daniell cell
@@ -1345,7 +1345,7 @@ sec:iron_steel_engineering	small_arms_making	out	small_arms	4 9 7	4 9		partly	he
 sec:iron_steel_engineering	soldering_tinware	in	black_sheets	4 9 7	4 9 7		unconfirmed			trays, coal vases
 sec:iron_steel_engineering	soldering_tinware	in	japan	4 9 7	9 7		partly	held	Q1462	japanned goods
 sec:iron_steel_engineering	soldering_tinware	in	solder	4 9 7	4 7		partly	held	H0204; H0238	
-sec:iron_steel_engineering	soldering_tinware	in	tinplate	4 9 7	4 7	9	partly_other_role		R1733	
+sec:iron_steel_engineering	soldering_tinware	in	tinplate	4 9 7	4	9	partly	curated	R1733; R2718	
 sec:iron_steel_engineering	soldering_tinware	aux	muriatic_acid	4 9 7	4 9		partly	curated	R0505	killed spirits
 sec:iron_steel_engineering	soldering_tinware	aux	rosin	4 9 7	9		partly	curated	R0502; R0504	flux
 sec:iron_steel_engineering	soldering_tinware	aux	sal_ammoniac	4 9 7	9 7		partly	curated	R0501	
@@ -1487,7 +1487,7 @@ sec:leather_canvas_rubber	fellmongery	out	pulled_wool	4 9 7			confirmed	curated	
 sec:leather_canvas_rubber	fellmongery	by	glue_pieces	4 9 7	4 9 7		unconfirmed			
 sec:clothing	felt_hat_making	in	dye_woods_logwood	4 9 7	7	4 9	partly_other_role		R0770; R0775	black dye
 sec:clothing	felt_hat_making	in	hatters_fur	4 9 7			confirmed	held	H0418; Q0425; Q0427; Q1252	
-sec:clothing	felt_hat_making	in	shellac	4 9 7		4 9	confirmed_other_role	curated	R0768; R0774; R2043	stiffening
+sec:clothing	felt_hat_making	in	shellac	4 9 7		4 9	confirmed_other_role	curated	R0768; R0774; R2043; R2638	stiffening
 sec:clothing	felt_hat_making	in	wool	4 9 7			confirmed	curated	R0766; R0771; R2340	wool felts
 sec:clothing	felt_hat_making	aux	copperas	4 9			confirmed	curated	R0770; R0775	logwood black
 sec:clothing	felt_hat_making	aux	methylated_spirit	4 9 7	4 9 7		unconfirmed			shellac solvent
@@ -1526,7 +1526,7 @@ sec:clothing	laundry_work	in	soap	4 9 7	4 9 7		unconfirmed
 sec:clothing	laundry_work	in	soda_crystals	4 9 7	4 9 7		unconfirmed			
 sec:clothing	laundry_work	in	starch	4 9 7	4 7	9	partly_other_role		R0820	
 sec:clothing	laundry_work	out	laundered_linen	4 9 7	4 9 7		unconfirmed			
-sec:clothing	leather_glove_making	in	leather_dressed	4 9 7	4		partly	curated	R0804; R0805	kid and lamb, Worcester, Yeovil
+sec:clothing	leather_glove_making	in	leather_dressed	4 9 7	4		partly	curated	R0804; R0805; R2660	kid and lamb, Worcester, Yeovil
 sec:clothing	leather_glove_making	out	gloves	4 9 7	9		partly	held	H0454; H0473; Q1636	
 sec:leather_canvas_rubber	leather_goods_making	in	finished_brass_goods	4 9 7	4 9 7		unconfirmed			
 sec:leather_canvas_rubber	leather_goods_making	in	leather_cloth	9 7	9 7		unconfirmed			
@@ -1608,13 +1608,13 @@ sec:clothing	shirt_underclothing_making	in	linen_piece_goods	4 9 7	4 9 7		unconf
 sec:clothing	shirt_underclothing_making	in	woollen_cloth	4 9 7	4 9 7		unconfirmed			flannel
 sec:clothing	shirt_underclothing_making	out	shirts_collars_and_underclothing	4 9 7	4 9		partly	held	H0470	Londonderry shirts
 sec:clothing	silk_hat_making	in	calico_bodies	4 9 7	4 7		partly	held	H0421	
-sec:clothing	silk_hat_making	in	shellac	4 9 7	4 7		partly	curated	R1688	
+sec:clothing	silk_hat_making	in	shellac	4 9 7	4		partly	curated	R1688; R2710	
 sec:clothing	silk_hat_making	in	silk_plush	4 9 7	7		partly	held	H0420; H0422	
 sec:clothing	silk_hat_making	out	hats	4 9 7	4		partly	curated	R0777; R1689	silk top hats replaced beaver from 1830s
 sec:clothing	straw_hat_bonnet_making	in	straw_plait	4 9 7	4 9		partly	held	H0426	
 sec:clothing	straw_hat_bonnet_making	out	straw_hats_and_bonnets	4 9 7	9		partly	held	Q0987; S0232	Luton
 sec:clothing	straw_plait_making	in	wheat_straw	4 9	9		partly	held	H0423	Luton, Hertfordshire
-sec:clothing	straw_plait_making	aux	brimstone	4 9	9		partly	curated	R0779	sulphur bleaching
+sec:clothing	straw_plait_making	aux	brimstone	4 9	9		partly	curated	R0779; R2727	sulphur bleaching
 sec:clothing	straw_plait_making	out	straw_plait	4 9	9		partly	held	H0424; H0425	Chinese, Japanese plait imported from 1870s
 sec:clothing	tailoring	in	buttons	4 9 7	4 9 7		unconfirmed			
 sec:clothing	tailoring	in	cut_velvets_and_corduroys	4 9 7	4 9 7		unconfirmed			working clothing
@@ -1627,9 +1627,9 @@ sec:leather_canvas_rubber	tanning	in	calf_skins	4 9 7	9 7		partly	curated	E1180
 sec:leather_canvas_rubber	tanning	in	divi_divi	4 9 7	7		partly	curated	E1198; R0720	
 sec:leather_canvas_rubber	tanning	in	gambier	4 9 7	4 7		partly	held	Q0992; Q1484; Q1715; Q1801	Straits
 sec:leather_canvas_rubber	tanning	in	hemlock_bark_extract	9 7			confirmed	held	H0403; H0405; Q1716	
-sec:leather_canvas_rubber	tanning	in	hides	4 9 7	7		partly	curated	E1179; E1223; E689	home kill; dry and wet-salted imports from River Plate, India, Australia
-sec:leather_canvas_rubber	tanning	in	mimosa_bark	9 7			confirmed	curated	E1189; R0718; R1775	Natal and Australian wattle
-sec:leather_canvas_rubber	tanning	in	myrabolans	9 7	7		partly	curated	E1188; R0716	India
+sec:leather_canvas_rubber	tanning	in	hides	4 9 7			confirmed	curated	E1179; E1223; E689; R2731	home kill; dry and wet-salted imports from River Plate, India, Australia
+sec:leather_canvas_rubber	tanning	in	mimosa_bark	9 7			confirmed	curated	E1189; R0718; R1775; R2733	Natal and Australian wattle
+sec:leather_canvas_rubber	tanning	in	myrabolans	9 7			confirmed	curated	E1188; R0716; R2734	India
 sec:leather_canvas_rubber	tanning	in	quebracho_wood	9 7	9		partly	held	Q0994	Argentine, from 1880s
 sec:leather_canvas_rubber	tanning	in	shumach	4 9 7	4		partly	curated	R0717; R0723	
 sec:leather_canvas_rubber	tanning	in	tanning_bark	4 9 7			confirmed	curated	E1184; E1227; R0714; R0722	English oak bark; then imported bark
@@ -1652,7 +1652,7 @@ sec:leather_canvas_rubber	tawing_light_leather	in	flour	4 9 7		4 7	confirmed_oth
 sec:leather_canvas_rubber	tawing_light_leather	in	goat_skins	4 9 7	4 9 7		unconfirmed			
 sec:leather_canvas_rubber	tawing_light_leather	in	kid_skins	4 9 7			confirmed	curated	E1181; E1215; R0744; R1781	
 sec:leather_canvas_rubber	tawing_light_leather	in	pelts	4 9 7	7		partly	held	Q1803; Q1806	
-sec:leather_canvas_rubber	tawing_light_leather	in	salt	4 9 7		4 9 7	other_role		E1210; R0739; R1790	
+sec:leather_canvas_rubber	tawing_light_leather	in	salt	4 9 7		4 9	confirmed_other_role	curated	E1210; R0739; R1790; R2736	
 sec:leather_canvas_rubber	tawing_light_leather	in	shumach	4 9 7	7		partly	curated	E1185; E1216; R0737	roan and skiver
 sec:leather_canvas_rubber	tawing_light_leather	in	whale_oil	4 9 7	4	9 7	partly_other_role		R0740; R0745	oil dressing
 sec:leather_canvas_rubber	tawing_light_leather	aux	dog_dung	4 9 7	4 9		partly	held	Q1491	puering
@@ -1700,7 +1700,7 @@ sec:mines_quarries	coal_mining	by	fireclay	4 9 7	4 9 7		unconfirmed
 sec:mines_quarries	coal_mining	by	ironstone	4 9	4 9		unconfirmed			blackband and clayband
 sec:mines_quarries	coke_byproduct_recovery	in	coal	9 7			confirmed	curated	R1160; R1164	Simon-Carvès ovens from 1882
 sec:mines_quarries	coke_byproduct_recovery	out	ammoniacal_liquor	9 7		9	confirmed_other_role	curated	R1162; R1166	
-sec:mines_quarries	coke_byproduct_recovery	out	benzol	7			confirmed	curated	R1163; R1168	
+sec:mines_quarries	coke_byproduct_recovery	out	benzol	7			confirmed	curated	R1163; R1168; R2613	
 sec:mines_quarries	coke_byproduct_recovery	out	coal_tar	9 7		9	confirmed_other_role	curated	R1161; R1165	
 sec:mines_quarries	coke_byproduct_recovery	out	coke	9 7	9 7		unconfirmed			
 sec:mines_quarries	coke_byproduct_recovery	out	sulphate_of_ammonia	9 7	9 7		unconfirmed			
@@ -1734,7 +1734,7 @@ sec:public_utility	gas_making	aux	retorts	4 9 7	4 9 7		unconfirmed
 sec:public_utility	gas_making	aux	sulphuric_acid	9 7	9 7		unconfirmed			
 sec:public_utility	gas_making	out	coal_gas	4 9 7	9		partly	curated	E679; R2054	
 sec:public_utility	gas_making	by	ammoniacal_liquor	4 9 7	4		partly	curated	E069; R2344	
-sec:public_utility	gas_making	by	coal_tar	4 9 7	4 7		partly	curated	E068	
+sec:public_utility	gas_making	by	coal_tar	4 9 7	4		partly	curated	E068; R2644	
 sec:public_utility	gas_making	by	coke	4 9 7	4 9		partly	curated	E067	
 sec:public_utility	gas_making	by	gas_lime	4 9 7	4 9 7		unconfirmed			
 sec:public_utility	gas_making	by	spent_oxide	9 7	9 7		unconfirmed			
@@ -1761,7 +1761,7 @@ sec:mines_quarries	limestone_quarrying	in	gunpowder	4 9 7	4 9 7		unconfirmed
 sec:mines_quarries	limestone_quarrying	out	limestone	4 9 7	4 9		partly	curated	R2360	flux and lime
 sec:mines_quarries	oil_shale_mining	in	gunpowder	9 7	9	7	partly_other_role		R1489	
 sec:mines_quarries	oil_shale_mining	out	oil_shale	9 7	9		partly	held	Q0676	West Lothian from 1851
-sec:mines_quarries	patent_fuel_making	in	coal_tar_pitch	4 9 7	7		partly	curated	R1532; R1536	binder
+sec:mines_quarries	patent_fuel_making	in	coal_tar_pitch	4 9 7			confirmed	curated	R1532; R1536; R2681	binder
 sec:mines_quarries	patent_fuel_making	in	small_coal	4 9 7	7		partly	held	Q0714; Q0715; Q0717; Q1671	South Wales
 sec:mines_quarries	patent_fuel_making	out	patent_fuel	4 9 7	4		partly	held	Q0718; Q1672; S0152	steamer fuel
 sec:mines_quarries	rock_salt_mining	out	salt	4 9 7	4 9		partly	curated	R2374	Cheshire, Droitwich, Middlesbrough; rock salt: Northwich, Winsford, Carrickfergus; Droitwich and Middlesbrough brine only
@@ -1778,14 +1778,14 @@ sec:mines_quarries	shale_oil_refining	aux	sulphuric_acid	9 7			confirmed	curated
 sec:mines_quarries	shale_oil_refining	out	burning_oil	9 7			confirmed	held	Q0909; Q0912; Q1450	
 sec:mines_quarries	shale_oil_refining	out	crude_paraffin_scale	9 7	7		partly	held	Q0908	
 sec:mines_quarries	shale_oil_refining	out	gas_oil	9 7	9 7		unconfirmed			for carburetted water gas
-sec:mines_quarries	shale_oil_refining	out	lubricating_oils	9 7	7		partly	curated	R1677	
+sec:mines_quarries	shale_oil_refining	out	lubricating_oils	9 7			confirmed	curated	R1677; R2707	
 sec:mines_quarries	shale_oil_refining	out	naphtha	9 7	9 7		unconfirmed			
 sec:mines_quarries	shale_retorting	in	coal	9 7		9	confirmed_other_role	held	Q0923; R1683	
 sec:mines_quarries	shale_retorting	in	oil_shale	9 7			confirmed	held	Q0915; Q0920	
 sec:mines_quarries	shale_retorting	in	torbanite_and_cannel_coal	4 9	4 9		unconfirmed			first feedstock
 sec:mines_quarries	shale_retorting	out	ammoniacal_liquor	9 7	7		partly	curated	R1684	
 sec:mines_quarries	shale_retorting	out	crude_shale_oil	9 7			confirmed	held	Q0916; Q0921	
-sec:mines_quarries	shale_retorting	out	sulphate_of_ammonia	9 7	7		partly	curated	R1685	
+sec:mines_quarries	shale_retorting	out	sulphate_of_ammonia	9 7			confirmed	curated	R1685; R2709	
 sec:mines_quarries	shale_retorting	by	spent_shale	9 7	7		partly	held	Q0917; R2156	
 sec:mines_quarries	slate_quarrying	in	gunpowder	4 9 7	4 9 7		unconfirmed			
 sec:mines_quarries	slate_quarrying	out	slates	4 9 7	4		partly	held	Q0933; S0203	Penrhyn, Dinorwic, Ffestiniog
@@ -1829,7 +1829,7 @@ sec:other_metals	brass_founding	in	copper	4 9 7			confirmed	curated	E219; E428; 
 sec:other_metals	brass_founding	in	nickel	4 9 7	4 7		partly	held	Q1741	nickel silver
 sec:other_metals	brass_founding	in	old_copper_brass	4 9 7	4		partly	curated	E221; R0559	
 sec:other_metals	brass_founding	in	spelter	4 9 7			confirmed	curated	E220; E428; R1048	calamine before 1840s
-sec:other_metals	brass_founding	in	tin	4 9 7	4 7		partly	curated+held	Q1128; R2284	gun-metal and bronze
+sec:other_metals	brass_founding	in	tin	4 9 7	4		partly	curated+held	Q1128; R2284; R2591	gun-metal and bronze
 sec:other_metals	brass_founding	in	zinc_ore	4			confirmed	curated+held	Q0140; R1955	
 sec:other_metals	brass_founding	aux	coke	4 9 7	4		partly	curated	R0557; R1050	melting fuel
 sec:other_metals	brass_founding	aux	crucibles	4 9 7		7	confirmed_other_role	held	Q0141; Q1122; Q1124; Q1131	
@@ -1843,7 +1843,7 @@ sec:other_metals	brassware_making	in	brass	4 9 7	4		partly	curated	R0561; R0562
 sec:other_metals	brassware_making	in	brass_wire	4 9 7	4 9 7		unconfirmed			
 sec:other_metals	brassware_making	in	sheet_brass	4 9 7	4 7		partly	held	H0333	finishing trade takes sheet and castings
 sec:other_metals	brassware_making	aux	lacquer	4 9 7	4 7	9	partly_other_role		Q1569; Q1747	
-sec:other_metals	brassware_making	aux	nitric_acid	4 9 7	9 7		partly	curated	R0560	bright dipping
+sec:other_metals	brassware_making	aux	nitric_acid	4 9 7	9		partly	curated	R0560; R2593	bright dipping
 sec:other_metals	brassware_making	out	finished_brass_goods	4 9 7	4		partly	held	H0334; Q1570; Q1744; S0022	
 sec:other_metals	cased_tube_making	in	iron_and_steel_tubes	9 7	7		partly	held	Q0232	
 sec:other_metals	cased_tube_making	in	sheet_brass	9 7	7		partly	held	Q1170	
@@ -1865,7 +1865,7 @@ sec:other_metals	copper_smelting	in	copper_regulus	9 7			confirmed	curated	E216;
 sec:other_metals	copper_smelting	in	crude_copper	4 9 7	4 9 7		unconfirmed			
 sec:other_metals	copper_smelting	aux	coal	4 9 7			confirmed	curated	E217; R0526; R0534	Welsh coal, reverberatory furnaces
 sec:other_metals	copper_smelting	aux	fluxes	4 9 7	7		partly	held	Q0299; Q0302	
-sec:other_metals	copper_smelting	aux	wood_charcoal	4 9			confirmed	curated	R0528; R0532	poling
+sec:other_metals	copper_smelting	aux	wood_charcoal	4 9			confirmed	curated	R0528; R0532; R2614	poling
 sec:other_metals	copper_smelting	out	copper	4 9 7			confirmed	curated	E716; R0527; R0531	
 sec:other_metals	copper_smelting	by	copper_slag	4 9 7			confirmed	held	Q0300; Q0303; Q0305	
 sec:other_metals	copper_smelting	by	precious_metals_from_ores	9 7	9 7		unconfirmed			
@@ -1879,7 +1879,7 @@ sec:other_metals	copper_sulphate_making	out	blue_vitriol	4 9 7			confirmed	curat
 sec:other_metals	coppersmithing	in	copper_sheets_rods_and_tubes	4 9 7	4 9 7		unconfirmed			
 sec:other_metals	coppersmithing	in	solder	4 9 7	4 9 7		unconfirmed			
 sec:other_metals	coppersmithing	in	tin	4 9 7	4 9 7		unconfirmed			tinning vessels
-sec:other_metals	coppersmithing	aux	borax	4 9 7	9 7		partly	curated	R0548	brazing flux
+sec:other_metals	coppersmithing	aux	borax	4 9 7	9		partly	curated	R0548; R2616	brazing flux
 sec:other_metals	coppersmithing	out	copper_vessels	4 9 7	4 9 7		unconfirmed			
 sec:other_metals	electroplating	in	britannia_metal	4 9 7	7		partly	held	Q1241; Q1246	plating base
 sec:other_metals	electroplating	in	copper	4			confirmed	curated	R2301	Sheffield plate
@@ -1904,7 +1904,7 @@ sec:other_metals	gold_leaf_thread_making	in	thrown_silk	4 9 7	9 7		partly	curate
 sec:other_metals	gold_leaf_thread_making	out	gold_leaf_and_gold_thread	4 9 7			confirmed	held	H0353; H0356; S0092	
 sec:other_metals	gold_refining	in	gold_bullion_and_dust	4 9 7	4		partly	held	H0345; H0346; H0348	Australian 1851, Californian, South African 1886
 sec:other_metals	gold_refining	in	refiners_sweepings_and_residues	4 9 7	4 9 7		unconfirmed			lemel, sweep
-sec:other_metals	gold_refining	aux	nitric_acid	4 9 7	7		partly	curated	R0585; R0589	parting
+sec:other_metals	gold_refining	aux	nitric_acid	4 9 7			confirmed	curated	R0585; R0589; R2648	parting
 sec:other_metals	gold_refining	aux	sulphuric_acid	4 9 7			confirmed	curated	R0586; R0589; R0590	
 sec:other_metals	gold_refining	out	fine_gold	4 9 7	4 9		partly	held	H0347; Q0507	
 sec:other_metals	gold_refining	by	fine_silver	4 9 7	4 9		partly	held	Q1289	
@@ -1922,7 +1922,7 @@ sec:other_metals	lead_smelting_refining	in	argentiferous_lead	9 7	9 7		unconfirm
 sec:other_metals	lead_smelting_refining	in	coal	4 9 7	7	4 9	partly_other_role		R0565; R0567	
 sec:other_metals	lead_smelting_refining	in	lead_ore	4 9 7			confirmed	curated	E148; R0563; R0569	Derbyshire, Pennine, Welsh galena; Spanish later
 sec:other_metals	lead_smelting_refining	in	old_and_scrap_lead	4 9 7	4 9		partly	held	H0338	re-smelting
-sec:other_metals	lead_smelting_refining	in	peat	4		4	other_role		R0564	ore hearths
+sec:other_metals	lead_smelting_refining	in	peat	4		4	other_role		R0564; R2659	ore hearths
 sec:other_metals	lead_smelting_refining	aux	lime	4 9 7	7		partly	curated	R0565; R2069	flux
 sec:other_metals	lead_smelting_refining	aux	spelter	9 7	9 7		unconfirmed			Parkes desilvering 1850
 sec:other_metals	lead_smelting_refining	out	pig_lead	4 9 7			confirmed	curated	E615; R0566; R0568	
@@ -1968,7 +1968,7 @@ sec:other_metals	solder_white_metal_making	out	type_metal	4 9 7	4 9		partly	held
 sec:other_metals	tin_smelting	in	anthracite_and_culm	4 9 7	7	4 9	partly_other_role		Q1010; Q1720; Q1723	
 sec:other_metals	tin_smelting	in	limestone	4 9 7	4 9 7		unconfirmed			
 sec:other_metals	tin_smelting	in	tin_ore	4 9 7	7		partly	held	Q1009; Q1719; Q1722	Cornish; then Bolivian and Straits ore; Straits tin came as metal; imported ore was Bolivian
-sec:other_metals	tin_smelting	out	tin	4 9 7	9 7		partly	curated	R1803	
+sec:other_metals	tin_smelting	out	tin	4 9 7	9		partly	curated	R1803; R2741	
 sec:other_metals	watch_clock_repairing	in	watch_and_clock_parts	4 9 7	4 9 7		unconfirmed			
 sec:other_metals	watch_clock_repairing	out	watch_and_clock_repairs	4 9 7	4 9		partly	held	S0254	
 sec:other_metals	watch_making	in	brass	4 9 7	4 9 7		unconfirmed			movements
@@ -1978,12 +1978,12 @@ sec:other_metals	watch_making	in	gold_and_silver_sheet_and_wire	4 9 7	4 9 7		unc
 sec:other_metals	watch_making	in	jewels_for_watches	4 9 7	4 9 7		unconfirmed			
 sec:other_metals	watch_making	out	watches	4 9 7	4 9 7		unconfirmed			Coventry, Prescot, Clerkenwell; Swiss and American competition
 sec:other_metals	white_lead_making	in	carbonic_acid_gas	9 7	9	7	partly_other_role		Q1062; Q1063	chamber process
-sec:other_metals	white_lead_making	in	litharge	4 9 7	9 7		partly	curated	R1872	precipitation (French) process: litharge dissolved in lead acetate
+sec:other_metals	white_lead_making	in	litharge	4 9 7	9		partly	curated	R1872; R2753	precipitation (French) process: litharge dissolved in lead acetate
 sec:other_metals	white_lead_making	in	pig_lead	4 9 7			confirmed	curated	E613; R0572; R0576	
 sec:other_metals	white_lead_making	in	spent_tan	4 9 7	7	4 9	partly_other_role		R0574; R0578	stack heating (earlier horse dung)
 sec:other_metals	white_lead_making	in	sugar_of_lead	4 9 7	9 7		partly	curated	R1873	precipitation process
 sec:other_metals	white_lead_making	in	vinegar	4 9 7	7	4 9	partly_other_role		R0573; R0577	Dutch stack process
-sec:other_metals	white_lead_making	aux	acetic_acid	9 7	7		partly	curated	R0577	replaced malt vinegar
+sec:other_metals	white_lead_making	aux	acetic_acid	9 7			confirmed	curated	R0577; R2752	replaced malt vinegar
 sec:other_metals	white_lead_making	out	litharge	4 9 7	4 9 7		unconfirmed			needs its own evidence as an output; may be made in the same lead works
 sec:other_metals	white_lead_making	out	minium	4 9 7	4 9 7		unconfirmed			red lead; red lead and litharge made by calcining lead, often by the same firms
 sec:other_metals	white_lead_making	out	sugar_of_lead	4 9 7	4 9 7		unconfirmed			needs its own evidence as an output
@@ -2027,7 +2027,7 @@ sec:paper_printing	bookbinding	in	glue	4 9 7	9		partly	curated	R0848; R0852
 sec:paper_printing	bookbinding	in	gold_leaf_and_gold_thread	4 9 7	9 7		partly	held	Q0130; Q1566	
 sec:paper_printing	bookbinding	in	leather_dressed	4 9 7			confirmed	curated	R0847; R0851; R0853	morocco, calf
 sec:paper_printing	bookbinding	in	millboard_and_strawboard	4 9 7	9 7		partly	held	Q0129	
-sec:paper_printing	bookbinding	in	paper	4 9 7	7		partly	curated	R0846; R0849	
+sec:paper_printing	bookbinding	in	paper	4 9 7			confirmed	curated	R0846; R0849; R2588	
 sec:paper_printing	bookbinding	in	thread_tapes_and_cords	4 9 7	9 7		partly	held	Q1119	
 sec:paper_printing	bookbinding	aux	albumen	4 9 7	4 7		partly	curated	R0850	glaire
 sec:paper_printing	bookbinding	out	bound_books	4 9 7	9		partly	held	H0478; H0479	
@@ -2057,12 +2057,12 @@ sec:paper_printing	gum_paste_making	out	office_gum	9 7	9		partly	held	H0539
 sec:paper_printing	gum_paste_making	out	paste	4 9 7	4 9		partly	held	S0094	
 sec:miscellaneous	gut_string_making	in	sheep_guts	4 9 7	7		partly	held	H0511; H0512; Q0512; Q0514	
 sec:miscellaneous	gut_string_making	aux	pearl_and_pot_ashes	4 9 7	7		partly	curated	R0886; R2062	cleaning lye
-sec:miscellaneous	gut_string_making	out	gut_strings	4 9 7	7		partly	curated+held	H0513; H0514; Q0513; R2544	
+sec:miscellaneous	gut_string_making	out	gut_strings	4 9 7			confirmed	curated+held	H0513; H0514; Q0513; R2544; R2652	
 sec:miscellaneous	ivory_turnery	in	bones	4 9 7	4 9 7		unconfirmed			
 sec:miscellaneous	ivory_turnery	in	celluloid	9 7	9		partly	held	S0114	
 sec:miscellaneous	ivory_turnery	in	horns_hoofs	4 9 7	4 9 7		unconfirmed			
 sec:miscellaneous	ivory_turnery	in	ivory	4 9 7			confirmed	curated	E702; R0897; R0899	African and Indian elephant ivory
-sec:miscellaneous	ivory_turnery	in	tortoise_or_turtle_shell_unmanufactured	9 7	9 7		unconfirmed		R0912	
+sec:miscellaneous	ivory_turnery	in	tortoise_or_turtle_shell_unmanufactured	9 7	9		partly	curated	R0912; R2656	
 sec:miscellaneous	ivory_turnery	in	vegetable_ivory	9 7	7		partly	held	Q0551	
 sec:miscellaneous	ivory_turnery	out	ivory_articles	4 9 7			confirmed	curated	E703; R0898; R0900	piano keys, billiard balls, knife handles
 sec:paper_printing	letterpress_printing	in	engraved_wood_blocks	4 9 7	4 9 7		unconfirmed			illustrated letterpress
@@ -2107,7 +2107,7 @@ sec:paper_printing	paper_coating	out	coated_and_art_paper	9 7	9		partly	held	H05
 sec:paper_printing	paper_making	in	alum	4 9 7		9 7	confirmed_other_role	curated	R0833; R0842; R0844; R1512	
 sec:paper_printing	paper_making	in	china_clay	4 9 7	4		partly	curated	R0830; R0841	loading
 sec:paper_printing	paper_making	in	cotton_waste	4 9 7	4 9 7		unconfirmed			
-sec:paper_printing	paper_making	in	esparto	4 9 7	4		partly	curated	E150; R0837	Spanish and North African, from 1861 (Routledge)
+sec:paper_printing	paper_making	in	esparto	4 9 7	4		partly	curated	E150; R0837; R2680	Spanish and North African, from 1861 (Routledge)
 sec:paper_printing	paper_making	in	gypsum	9 7	9		partly	curated	R0841	pearl hardening
 sec:paper_printing	paper_making	in	hemp	4 9 7	4 7		partly	curated	R0828	hemp waste and old rope
 sec:paper_printing	paper_making	in	junk_and_oakum	4 9 7	4 9 7		unconfirmed			brown and wrapping papers
@@ -2238,7 +2238,7 @@ sec:miscellaneous	surgical_bandage_dressing_making	in	linen_piece_goods	4 9 7	4 
 sec:miscellaneous	surgical_bandage_dressing_making	in	plaster_of_paris	9 7	7		partly	curated+held	Q1480; R0894	plaster bandages
 sec:miscellaneous	surgical_bandage_dressing_making	out	surgical_dressings	4 9 7	4 9		partly	held	H0533	
 sec:miscellaneous	surgical_dental_instrument_making	in	crucible_cast_steel	4 9 7	4 9 7		unconfirmed			
-sec:miscellaneous	surgical_dental_instrument_making	in	ivory	4 9	9		partly	curated	R2178	handles to the 1890s
+sec:miscellaneous	surgical_dental_instrument_making	in	ivory	4 9	9		partly	curated	R2178; R2730	handles to the 1890s
 sec:miscellaneous	surgical_dental_instrument_making	in	mahogany_and_furniture_woods	4 9	9		partly	held	Q1483	
 sec:miscellaneous	surgical_dental_instrument_making	in	nickel	9 7	9 7		unconfirmed			
 sec:miscellaneous	surgical_dental_instrument_making	out	surgical_and_dental_instruments	4 9 7	4 9		partly	held	H0532	
@@ -2268,12 +2268,12 @@ sec:paper_printing	typing_accessories_making	in	size_gelatine	9 7	9 7		unconfirm
 sec:paper_printing	typing_accessories_making	out	typing_and_copying_accessories	9 7	9		partly	held	H0505	
 sec:miscellaneous	wig_making	in	human_hair	4 9 7	7		partly	curated+held	Q1066; Q1067; R2545	French and Italian hair; Chinese later
 sec:miscellaneous	wig_making	out	wigs_and_hair_work	4 9 7	4		partly	curated+held	H0560; H0561; Q1068; R2546; R2547	
-sec:paper_printing	writing_ink_making	in	coal_tar_dyes	9 7	7		partly	curated	R1899	aniline inks
+sec:paper_printing	writing_ink_making	in	coal_tar_dyes	9 7			confirmed	curated	R1899; R2762	aniline inks
 sec:paper_printing	writing_ink_making	in	copperas	4 9 7	7		partly	curated	R0861; R1897	
 sec:paper_printing	writing_ink_making	in	dye_woods_logwood	4 9 7			confirmed	curated	R1911; R2219; R2308	
 sec:paper_printing	writing_ink_making	in	galls	4 9 7	7		partly	curated	R0861; R1896	Aleppo galls; Chinese and Japanese galls replaced Aleppo from the 1860s-70s
 sec:paper_printing	writing_ink_making	in	gum_arabic	4 9 7	7		partly	curated	Q1543; R0861; R1898	
-sec:paper_printing	writing_ink_making	in	indigo	4 9 7	7		partly	curated+held	Q1089; R2306	blue-black
+sec:paper_printing	writing_ink_making	in	indigo	4 9 7			confirmed	curated+held	Q1089; R2306; R2764	blue-black
 sec:paper_printing	writing_ink_making	in	nitrate_of_silver	4 9 7			confirmed	curated	R2220; R2223; R2225	marking ink
 sec:paper_printing	writing_ink_making	out	writing_ink	4 9 7			confirmed	held	H0483; H0484; Q1088	
 sec:textiles	artificial_silk_making	in	carbon_bisulphide	7	7		unconfirmed			
@@ -2296,10 +2296,10 @@ sec:textiles	bleaching	in	soda_ash	4 9 7		4 9 7	other_role		E785; R1026; R1950
 sec:textiles	bleaching	in	sulphuric_acid	4 9 7	7	4 9	partly_other_role		E788; R1027	souring
 sec:textiles	bleaching	aux	brimstone	4 9 7	4 9 7		unconfirmed			stoving woollens and silk
 sec:textiles	bleaching	aux	coal_gas	4 9 7	9 7		partly	curated	E803	singeing
-sec:textiles	bleaching	aux	muriatic_acid	9 7	7		partly	curated+held	Q1564; R1031	the usual sour beside sulphuric acid
+sec:textiles	bleaching	aux	muriatic_acid	9 7			confirmed	curated+held	Q1564; R1031; R2585	the usual sour beside sulphuric acid
 sec:textiles	bleaching	out	bleached_piece_goods	4 9 7	4		partly	held	Q1115; Q1739; S0014	
 sec:textiles	calico_textile_printing	in	acetate_of_chrome	9 7	9 7		unconfirmed			chrome mordant styles
-sec:textiles	calico_textile_printing	in	acetic_acid	4		4	other_role		E987	
+sec:textiles	calico_textile_printing	in	acetic_acid	4		4	other_role		E987; R2605	
 sec:textiles	calico_textile_printing	in	albumen	4 9 7	4 9		partly	curated	Q0213; R1965	pigment fixing
 sec:textiles	calico_textile_printing	in	alizarine	9 7	9 7		unconfirmed			
 sec:textiles	calico_textile_printing	in	alum	4		4	other_role		E986	second rank
@@ -2308,7 +2308,7 @@ sec:textiles	calico_textile_printing	in	bark_quercitron	4 9	9		partly	curated	E1
 sec:textiles	calico_textile_printing	in	bichromate_of_potash	4 9 7	9 7		partly	curated	E1002	chrome colours
 sec:textiles	calico_textile_printing	in	bleached_piece_goods	4 9 7	9 7		partly	held	Q1153	
 sec:textiles	calico_textile_printing	in	bleaching_powder	4 9	9	4	partly_other_role		E809; E964	discharges
-sec:textiles	calico_textile_printing	in	blue_vitriol	4		4	other_role		E984	
+sec:textiles	calico_textile_printing	in	blue_vitriol	4		4	other_role		E984; R2606	
 sec:textiles	calico_textile_printing	in	chlorate_of_potash	9 7	9 7		unconfirmed		E1019	aniline black
 sec:textiles	calico_textile_printing	in	citric_acid	4 9	9	4	partly_other_role		E962	
 sec:textiles	calico_textile_printing	in	coal_tar_dyes	9 7	9 7		unconfirmed			
@@ -2351,7 +2351,7 @@ sec:textiles	carpet_rug_weaving	in	cotton_yarn	4 9 7	4 7		partly	curated	R0370	c
 sec:textiles	carpet_rug_weaving	in	jute_yarn	9 7	7		partly	curated	R0370	backing
 sec:textiles	carpet_rug_weaving	in	linen_yarn	4 9 7	7		partly	curated	R0369; R0370	
 sec:textiles	carpet_rug_weaving	in	woollen_yarn	4 9 7	4 9 7		unconfirmed			carpet yarn
-sec:textiles	carpet_rug_weaving	in	worsted_yarn	4 9 7	7		partly	curated	R0368; R0370	
+sec:textiles	carpet_rug_weaving	in	worsted_yarn	4 9 7			confirmed	curated	R0368; R0370; R2610	
 sec:textiles	carpet_rug_weaving	out	carpets_and_rugs	4 9 7			confirmed	held	H0115; H0116; Q0229	Kidderminster, Halifax
 sec:textiles	coir_mat_making	in	coir_fibre	4 9 7	9 7		partly	held	Q0292	
 sec:textiles	coir_mat_making	in	cordage_and_cables_coir	4 9 7	9 7		partly	curated	R0371	Ceylon and Cochin coir yarn
@@ -2381,7 +2381,7 @@ sec:textiles	dyeing	in	bichromate_of_potash	4 9 7	7	9	partly	curated	E936; R2013
 sec:textiles	dyeing	in	blood	4		4	other_role		E918	old-process Turkey red
 sec:textiles	dyeing	in	brazil_wood	4 9			confirmed	held	Q1222; Q1228	
 sec:textiles	dyeing	in	camwood	4 9			confirmed	curated	E878; R1998	
-sec:textiles	dyeing	in	coal_tar_dyes	9 7	7		partly	curated	E085	
+sec:textiles	dyeing	in	coal_tar_dyes	9 7			confirmed	curated	E085; R2626	
 sec:textiles	dyeing	in	cochineal	4 9 7	7		partly	curated	E553; E864; R2011	scarlets on wool
 sec:textiles	dyeing	in	copperas	4 9 7	4 9 7		unconfirmed			
 sec:textiles	dyeing	in	cotton_piece_goods	4 9 7	9		partly	curated+held	E684; Q1225; R1228	
@@ -2415,17 +2415,17 @@ sec:textiles	dyeing	in	wool	4 9 7			confirmed	curated	R1995; R2003; R2335	dyed i
 sec:textiles	dyeing	in	woollen_cloth	4 9 7	4 9 7		unconfirmed			
 sec:textiles	dyeing	in	woollen_yarn	4 9 7	4 9		partly	held	S0067	
 sec:textiles	dyeing	in	worsted_stuffs	4 9 7	4 9 7		unconfirmed			
-sec:textiles	dyeing	in	worsted_yarn	4 9 7	4 9		partly	curated	R2336	
+sec:textiles	dyeing	in	worsted_yarn	4 9 7	4 9		partly	curated	R2336; R2628	
 sec:textiles	dyeing	aux	argol	4 9	4		partly	curated	R2004	
 sec:textiles	dyeing	aux	blue_vitriol	4 9			confirmed	curated+held	Q1223; R2005	logwood blacks
 sec:textiles	dyeing	aux	glaubers_salt	4 9 7	4 9 7		unconfirmed			
-sec:textiles	dyeing	aux	lime	4 9	4 9		unconfirmed			vats
-sec:textiles	dyeing	aux	nitrate_of_lead	4 9		4	confirmed_other_role	curated	E937; R2006	chrome yellows
+sec:textiles	dyeing	aux	lime	4 9	4 9		unconfirmed		R2623	vats
+sec:textiles	dyeing	aux	nitrate_of_lead	4 9		4	confirmed_other_role	curated	E937; R2006; R2627	chrome yellows
 sec:textiles	dyeing	aux	salt	4 9 7	9 7		partly	curated	E902	
 sec:textiles	dyeing	aux	soap	4 9			confirmed	curated	E754; E920; R2007	silk dyeing
 sec:textiles	dyeing	aux	soda_ash	9 7	7		partly	curated	E911; R2008	
 sec:textiles	dyeing	aux	sugar_of_lead	4 9		4	confirmed_other_role	curated	E937; R2006; R2009	chrome yellows
-sec:textiles	dyeing	aux	sulphuric_acid	4 9 7	7		partly	curated	E909; R2010	acid dyeing of wool
+sec:textiles	dyeing	aux	sulphuric_acid	4 9 7			confirmed	curated	E909; R2010; R2625	acid dyeing of wool
 sec:textiles	dyeing	out	dyed_piece_goods_and_yarn	4 9 7	4		partly	held	Q1229; S0068	
 sec:textiles	elastic_web_weaving	in	cotton_yarn	4 9 7	4 9		partly	curated	R0438	
 sec:textiles	elastic_web_weaving	in	rubber_thread	4 9 7	4 7		partly	held	Q1237	
@@ -2493,7 +2493,7 @@ sec:textiles	net_making	in	cordage	4 9 7	4 9 7		unconfirmed			twine
 sec:textiles	net_making	in	cotton_yarn	9 7	9 7		unconfirmed			
 sec:textiles	net_making	out	fishing_nets	4 9 7	4 9 7		unconfirmed			Bridport, Musselburgh
 sec:textiles	rag_sorting	in	rags	4 9 7			confirmed	curated+held	Q0817; Q0818; R0393; R1598; R1599	
-sec:textiles	rag_sorting	in	woollen_rags	4 9 7	9 7		partly	curated	R0398	
+sec:textiles	rag_sorting	in	woollen_rags	4 9 7	9		partly	curated	R0398; R2694	
 sec:textiles	rag_sorting	out	sorted_rags	4 9 7	4		partly	held	Q0816; Q1693; S0161	
 sec:textiles	rope_twine	in	abaca	4 9 7	4		partly	curated	R1625; R1635	Manila hemp
 sec:textiles	rope_twine	in	coir_fibre	4 9 7	4 7		partly	curated	R1626	coir rope
@@ -2502,7 +2502,7 @@ sec:textiles	rope_twine	in	flax	4 9 7	4 7		partly	curated	R1630	twines and lines
 sec:textiles	rope_twine	in	hemp	4 9 7			confirmed	curated	E668; R0426; R1624	
 sec:textiles	rope_twine	in	jute	9 7	7		partly	curated	R1628	
 sec:textiles	rope_twine	in	sisal	9 7	9 7		unconfirmed			
-sec:textiles	rope_twine	in	tar	4 9 7	7	4	partly	curated	R0427; R1627	Stockholm tar
+sec:textiles	rope_twine	in	tar	4 9 7		4	confirmed_other_role	curated	R0427; R1627; R2698	Stockholm tar
 sec:textiles	rope_twine	out	binder_twine	9 7	9		partly	held	S0168	from the 1880s
 sec:textiles	rope_twine	out	cordage	4 9 7			confirmed	curated+held	E669; Q0853; R0428; R1629	ordinary rope and cordage, the main product throughout
 sec:textiles	sailcloth_canvas_weaving	in	cotton_yarn	9 7	9 7		unconfirmed			cotton duck
@@ -2519,7 +2519,7 @@ sec:textiles	silk_making_up	out	silk_handkerchiefs_ties_and_trimmings	4 9 7	4 9	
 sec:textiles	silk_reeling	in	silk_cocoons	4 9	4		partly	curated	R1690	small; most reeling abroad
 sec:textiles	silk_reeling	out	raw_silk	4 9	4 9		unconfirmed			
 sec:textiles	silk_throwing	in	raw_silk	4 9 7			confirmed	curated	E1120; E1163; E1164; E555; E749	Italian, Chinese, Bengal
-sec:textiles	silk_throwing	in	soap	4 9 7	7	4 9	partly_other_role		E1121; E1122; R0409	
+sec:textiles	silk_throwing	in	soap	4 9 7		4 9 7	other_role		E1121; E1122; R0409; R2711	
 sec:textiles	silk_throwing	out	thrown_silk	4 9 7	4		partly	curated	E660; R0408	Macclesfield, Leek, Derby
 sec:textiles	silk_throwing	by	waste_silk	4 9 7	4 9 7		unconfirmed			
 sec:textiles	silk_waste_spinning	in	silk_noils	9 7	7		partly	curated	R1692	
@@ -2538,7 +2538,7 @@ sec:textiles	textile_finishing	in	gum_tragacanth	4 9 7	4 9 7		unconfirmed
 sec:textiles	textile_finishing	in	printed_piece_goods	4 9 7	4 9 7		unconfirmed			
 sec:textiles	textile_finishing	in	size_and_textile_finishing_materials	4 9 7	4 9 7		unconfirmed			
 sec:textiles	textile_finishing	in	starch	4 9 7	4 9 7		unconfirmed			
-sec:textiles	textile_finishing	in	woollen_cloth	4 9 7	7		partly	curated	E1079; E1104; R2189	commission finishing
+sec:textiles	textile_finishing	in	woollen_cloth	4 9 7			confirmed	curated	E1079; E1104; R2189; R2739	commission finishing
 sec:textiles	textile_finishing	in	worsted_stuffs	4 9 7	4 9 7		unconfirmed			
 sec:textiles	textile_finishing	out	finished_piece_goods	4 9 7	4 9 7		unconfirmed			calendered, mercerised from 1890s
 sec:textiles	vegetable_fibre_dressing	in	mexican_fibre	9 7	9 7		unconfirmed			
@@ -2552,15 +2552,15 @@ sec:textiles	wool_combing	in	scoured_wool	4 9 7	4 9 7		unconfirmed
 sec:textiles	wool_combing	aux	wood_charcoal	4			confirmed	curated	E1083	comb pots, gone by the late 1850s
 sec:textiles	wool_combing	out	tops	4 9 7	9		partly	curated	E642; R1881	machine combing (Lister, Holden) from 1840s
 sec:textiles	wool_combing	by	noils	4 9 7	9		partly	curated	E1084; E1107; E643	
-sec:textiles	wool_scouring	in	soda_ash	4 9 7	4 7	9	partly_other_role		R1886	
+sec:textiles	wool_scouring	in	soda_ash	4 9 7	4	9 7	partly_other_role		R1886; R2756	
 sec:textiles	wool_scouring	in	soft_soap	4 9 7		4 9 7	other_role		E1098; E743; E808; R1885	
 sec:textiles	wool_scouring	in	stale_urine	4 9		4 9	other_role		E1071; E1096; R1887	lant
 sec:textiles	wool_scouring	in	wool	4 9 7			confirmed	curated	E640; R1884; R2395	home clip; Australian, Cape and River Plate imports
-sec:textiles	wool_scouring	aux	sulphuric_acid	9 7	7		partly	curated	R2305	cracking suds for grease
+sec:textiles	wool_scouring	aux	sulphuric_acid	9 7			confirmed	curated	R2305; R2757	cracking suds for grease
 sec:textiles	wool_scouring	out	scoured_wool	4 9 7	4 9 7		unconfirmed			
 sec:textiles	wool_scouring	by	wool_grease	9 7	7		partly	held	Q1810	
 sec:textiles	woollen_carding_spinning	in	cotton_raw	9 7	9 7		unconfirmed			unions
-sec:textiles	woollen_carding_spinning	in	noils	4 9 7	9 7		partly	curated	E1085; E1108	
+sec:textiles	woollen_carding_spinning	in	noils	4 9 7	9		partly	curated	E1085; E1108; R2758	
 sec:textiles	woollen_carding_spinning	in	oleine	9 7	7	9	partly_other_role		E043	
 sec:textiles	woollen_carding_spinning	in	olive_oil	4 9 7	9	4 7	partly_other_role		E1075; E1100; R1888	gallipoli oil, wool oil
 sec:textiles	woollen_carding_spinning	in	scoured_wool	4 9 7	4 9 7		unconfirmed			
@@ -2578,15 +2578,15 @@ sec:textiles	worsted_alpaca_mohair_spinning	in	tops	4 9 7			confirmed	curated	E1
 sec:textiles	worsted_alpaca_mohair_spinning	out	worsted_yarn	4 9 7			confirmed	curated	E647; R1892; R1893	Bradford; alpaca from 1836 (Salt)
 sec:textiles	worsted_weaving	in	cotton_yarn	4 9 7	7		partly	curated	E1093; R1895	cotton warps from 1830s
 sec:textiles	worsted_weaving	in	thrown_silk	4 9 7	9 7		partly	curated	E1093; E1095	
-sec:textiles	worsted_weaving	in	worsted_yarn	4 9 7	4 7		partly	curated	R1894	
+sec:textiles	worsted_weaving	in	worsted_yarn	4 9 7	4		partly	curated	R1894; R2759	
 sec:textiles	worsted_weaving	out	worsted_stuffs	4 9 7	4 9		partly	held	S0267	
-sec:timber	basket_making	in	canes_rattans_not_ground	4 9 7	4 7		partly	curated	R0978	
+sec:timber	basket_making	in	canes_rattans_not_ground	4 9 7	4		partly	curated	R0978; R2582	
 sec:timber	basket_making	in	osiers	4 9 7	7		partly	held	Q0078; Q0084	home-grown and Belgian, Dutch osiers
 sec:timber	basket_making	out	baskets_and_wicker_work	4 9 7	7		partly	held	Q0079; Q0085	
 sec:timber	brush_making	in	bones	4 9 7	4 9 7		unconfirmed			handles and backs
-sec:timber	brush_making	in	bristles	4 9 7	7		partly	curated	R1089; R1093	Russian and Chinese hog bristles
+sec:timber	brush_making	in	bristles	4 9 7			confirmed	curated	R1089; R1093; R2601	Russian and Chinese hog bristles
 sec:timber	brush_making	in	dressed_brush_fibres	9 7	9 7		unconfirmed			
-sec:timber	brush_making	in	horse_hair	4 9 7	4 7		partly	curated	R1094	
+sec:timber	brush_making	in	horse_hair	4 9 7	4		partly	curated	R1094; R2602	
 sec:timber	brush_making	in	ivory	4 9 7	4 7		partly	curated	R1095	toilet brush backs
 sec:timber	brush_making	in	piassava_fibre_and_other_fibres_for_brush_making	9 7	9 7		unconfirmed			from 1850s
 sec:timber	brush_making	in	pitch	4 9 7	4 7		partly	held	Q0186	
@@ -2599,11 +2599,11 @@ sec:timber	cabinet_making	in	mahogany_and_furniture_woods	4 9 7	4 9 7		unconfirm
 sec:timber	cabinet_making	in	methylated_spirit	4 9 7	4 9 7		unconfirmed			french polish
 sec:timber	cabinet_making	in	screws_and_nails	4 9 7	4 9 7		unconfirmed			
 sec:timber	cabinet_making	in	sheet_and_plate_glass	4 9 7	4 9 7		unconfirmed			
-sec:timber	cabinet_making	in	shellac	4 9 7	4 7		partly	curated	R1101	French polish
+sec:timber	cabinet_making	in	shellac	4 9 7	4		partly	curated	R1101; R2603	French polish
 sec:timber	cabinet_making	in	timber_sawn	4 9 7	4 9 7		unconfirmed			
 sec:timber	cabinet_making	in	veneers	4 9 7	4 9 7		unconfirmed			
 sec:timber	cabinet_making	out	furniture	4 9 7	4		partly	held	Q0201; S0028	High Wycombe chairs, East London
-sec:timber	cane_working	in	canes_rattans_not_ground	4 9 7	4 7		partly	curated	R1117	Malacca, Singapore rattans
+sec:timber	cane_working	in	canes_rattans_not_ground	4 9 7	4		partly	curated	R1117; R2609	Malacca, Singapore rattans
 sec:timber	cane_working	out	canes_and_wicker	4 9 7	4 9 7		unconfirmed			chair cane, whangees
 sec:timber	carriage_building	in	coach_springs	4 9 7	4 9 7		unconfirmed			
 sec:timber	carriage_building	in	hoops_bars_and_rods	4 9 7	4 9 7		unconfirmed			smith's work
@@ -2620,7 +2620,7 @@ sec:timber	cooperage	in	rushes_and_flags	4 9 7	4 9 7		unconfirmed
 sec:timber	cooperage	in	staves	4 9 7	4 9 7		unconfirmed			Memel, Quebec, American oak staves
 sec:timber	cooperage	in	wooden_hoops	4 9 7	4 9 7		unconfirmed			
 sec:timber	cooperage	out	casks	4 9 7	9		partly	curated	R1176; R2327	
-sec:timber	cork_cutting	in	cork	4 9 7	7		partly	curated	R1184; R1186	Spanish and Portuguese cork bark
+sec:timber	cork_cutting	in	cork	4 9 7			confirmed	curated	R1184; R1186; R2617	Spanish and Portuguese cork bark
 sec:timber	cork_cutting	out	cut_corks	4 9 7			confirmed	curated	E699; R1185; R1187	
 sec:timber	cork_cutting	by	cork_waste	9 7	9 7		unconfirmed			to linoleum
 sec:timber	dry_white_coopering	in	timber_sawn	4 9 7	4 9 7		unconfirmed			
