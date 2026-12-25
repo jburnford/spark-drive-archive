@@ -83,6 +83,17 @@ text claims (with quote, page and printing year), all tied to places and sources
   `industry_sites/london/curated_draft_industry_v5_trades.tsv` (all rows `proposed` until reviewed). TAKES and
   YIELDS carry `counts` (false for foreign, carried-over or former practice) and `why_not`. A TtjRoute and a
   TtjCargo that share a port and year are not a shipment. The Economist's produce paragraphs are not loaded.
+- **What the graph was built from:** `MATCH (g:GraphMeta) RETURN g;` gives the commit, branch, whether files were
+  uncommitted, the build time and the ledger years. Compare it with your checkout before calling a value missing:
+  an old checkout shows less than the graph.
+- **Quantities:** `Flow.quantity` is in `Flow.quantity_unit` (weights in lb: 112 to the cwt); `Flow.unit_value` is pounds
+  sterling per that unit. Both are empty when any line lacks a figure or the lines mix measures (`unit_mixed`).
+  A sum of `quantity` is comparable with a sum of `value` only over Flows that have both. Early ledgers carry official
+  values, fixed rates that do not follow the market, so their unit value is not a price.
+- **One line, one figure:** ledgers of 1809–1827 print London, Out Ports, England, Scotland and Great Britain side by side.
+  `ledger_line()` in `scripts/build_graph.py` takes the widest total; never sum every `destination` row.
+- **Colonies in Urquhart:** `Listing.country` is the chapter as printed (Banjarmasin under Holland);
+  `Listing.country_1910` is the 1910 edition's chapter for the same port.
 - **Withheld values:** a commodity-year whose CUST 4 value is known to be short (a value the OCR could not
   read, or an error found by hand in `curated_cust4_withheld.tsv`) is listed in `cust4_values_withheld.tsv`,
   flagged `value_withheld` / `year_withheld` on its ledger lines and `withheld` on its Flows. Leave it out of

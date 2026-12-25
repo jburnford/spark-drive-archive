@@ -5,7 +5,7 @@
 //
 // What the result is: what works of this kind could have used, and where Britain got it. It is never what this
 // works bought. Each step carries how far to trust it:
-//   classed_by        how the works was put in a map industry (map_label, hand_reading, coder_type)
+//   classed_by        how the works was put in a map industry (map_label, hand_reading, directory, coder_type)
 //   trade_relation    same | part | one_of, and trade_basis (proposed until reviewed). Where the trades table names
 //                     processes for the map industry, only those processes are followed
 //   process           '(the trade as a whole)' marks a link whose quote names no process. It is kept even where the

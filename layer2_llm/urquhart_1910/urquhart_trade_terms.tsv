@@ -741,7 +741,7 @@ superphosphate of lime	superphosphate of lime	2	2	2	0	htc:led_superphosphate	Sup
 sweet potatoes	sweet potatoes	2	2	0	2				unmapped	
 swine	swine	2	2	0	2	htc:0037	Swine	concept	concept_label	exact
 tamarinds	tamarinds	2	2	0	2	htc:0597	Tamarinds	concept	concept_label	exact
-tartar	tartar	2	2	0	2				unmapped	
+tartar	tartar	2	2	0	2	htc:0871	Argol	concept	curated_crosswalk	close
 timber of all kinds	timber of all kinds	2	2	0	2				unmapped	
 tinned foods	tinned foods	2	2	2	0				unmapped	
 tinned vegetables	tinned vegetables	2	2	0	2				unmapped	
@@ -860,7 +860,7 @@ bobbins	bobbins	1	1	0	1				unmapped
 boilers	boilers	1	1	0	1				unmapped	
 bones blankets	bones. blankets	1	1	0	1				unmapped	
 boracic acid	Boracic acid	1	1	0	1	htc:1487	Boracic Acid	concept	concept_label	exact
-borate of lime	borate of lime	1	1	0	1				unmapped	
+borate of lime	borate of lime	1	1	0	1	htc:1511	Chemical Manufactures and Products Borate of Lime	concept	curated_crosswalk	exact
 borneo rubber	Borneo rubber	1	1	0	1				unmapped	
 braid	braid	1	1	0	1				unmapped	
 brass pans	brass pans	1	1	1	0				unmapped	
@@ -895,7 +895,7 @@ calcined bones	calcined bones	1	1	0	1				unmapped
 calico goods	Calico goods	1	1	1	0				unmapped	
 calicoes	calicoes	1	1	1	0				unmapped	
 camels from afghanistan	camels from afghanistan	1	1	0	1				unmapped	
-camphor oil	camphor oil	1	1	0	1				unmapped	
+camphor oil	camphor oil	1	1	0	1				new_concept_needed	
 canary seeds	canary seeds	1	1	0	1	htc:1792	Canary Seeds	concept	concept_label	exact
 candied fruit	candied fruit	1	1	0	1				unmapped	
 cane	cane	1	1	0	1				unmapped	
@@ -1257,7 +1257,7 @@ lamb skins	Lamb skins	1	1	0	1	htc:0235	Skins Furs Pelts Lamb Undressed	concept	g
 lath wood	lath wood	1	1	0	1				unmapped	
 laurel leaves	laurel leaves	1	1	0	1				unmapped	
 lava stone	lava stone	1	1	0	1				unmapped	
-lemon juice	lemon juice	1	1	0	1				unmapped	
+lemon juice	lemon juice	1	1	0	1	htc:led_juice_of_lemons_limes_or_oranges	Juice of Lemons, Limes or Oranges	concept	curated_crosswalk	narrower
 lemongrass oil	lemongrass oil	1	1	0	1				unmapped	
 limes	limes	1	1	0	1	htc:grp_industrial_minerals	Salt, Graphite, Clay, Stone & Building Minerals	group	curated_crosswalk	narrower
 linen textiles	linen textiles	1	1	1	0				unmapped	
@@ -1467,7 +1467,7 @@ raw petroleum	raw petroleum	1	1	1	0				unmapped
 raw textile products	raw textile products	1	1	0	1				unmapped	
 raw wax	raw wax	1	1	0	1				unmapped	
 raw zinc	raw zinc	1	1	1	0				unmapped	
-red argols	red argols	1	1	0	1				unmapped	
+red argols	red argols	1	1	0	1	htc:0871	Argol	concept	curated_crosswalk	narrower
 redwood	redwood	1	1	0	1				unmapped	
 refined and raw rape oil	refined and raw rape oil	1	1	0	1				unmapped	
 refined sugars	refined sugars	1	1	0	1	htc:0770	Sugar Refined	concept	curated_crosswalk	exact

@@ -37,6 +37,10 @@ CHAINS = {
 # Money written in pounds, shillings and pence; used only to check British + foreign = total on value columns.
 MONEY = [("pound", 240), ("s", 12), ("d", 1)]
 
+# The base unit's own name for each family, where the smallest part listed is not the one of size 1.
+BASE_NAMES = {"liquid": "gal", "timber_pieces": "piece", "troy_weight": "dwt", "timber_cubic": "cubic ft", "wood_fathoms": "cubic ft",
+              "proof_gallons": "proof gal", "great_hundreds": "great hundred"}
+
 AMOUNT_RE = re.compile(r"(\d+(?:\.\d+)*)?(?:\s*(\d+)/(\d+))?")
 
 
@@ -84,6 +88,11 @@ def read_parts(amount, chain):
     if m.group(2):
         q += Fraction(int(m.group(2)), int(m.group(3))) * chain[len(parts) - 1][1]
     return q
+
+
+def base_unit(family):
+    """The name of the unit read_quantity counts in: the part of size 1."""
+    return BASE_NAMES.get(family) or next(n for n, size in CHAINS[family] if size == 1)
 
 
 def read_quantity(amount, unit, scales):

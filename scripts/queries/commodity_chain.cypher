@@ -46,9 +46,13 @@ WITH c, m.s AS s, m.how AS how
 MATCH (f:Flow)-[:OF]->(s) WHERE f.year IN $years AND f.value > 0
 OPTIONAL MATCH (f)-[r:FROM]->(p:Place)
 WITH c, how, s.label AS heading, f.year AS year, coalesce(p.label, f.origin_as_printed) AS origin,
-     r.relation AS relation, f.withheld AS withheld, sum(f.value) AS value
+     r.relation AS relation, f.withheld AS withheld, sum(f.value) AS value,
+     count(*) AS flows, count(f.quantity) AS with_q, sum(f.quantity) AS q, collect(DISTINCT f.quantity_unit) AS units
 RETURN c.label AS input, how, heading, year, origin, relation,
-       CASE WHEN withheld IS NULL THEN round(value) END AS value_pounds, withheld
+       CASE WHEN withheld IS NULL THEN round(value) END AS value_pounds,
+       // only when every line has a quantity, all in one unit (weights in lb: 112 to the cwt)
+       CASE WHEN with_q = flows AND size(units) = 1 THEN round(q) END AS quantity,
+       CASE WHEN with_q = flows AND size(units) = 1 THEN units[0] END AS quantity_unit, withheld
 ORDER BY input, how, heading, year, value_pounds DESC;
 
 // 3. Urquhart: ports whose printed export list names the input, by edition

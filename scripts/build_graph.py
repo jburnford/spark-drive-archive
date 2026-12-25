@@ -22,6 +22,10 @@ Nodes                                   Relationships
              Urquhart import/export list
   Claim      one text-mined claim, with     (Claim)-[:OF_SUBSTANCE]->(Substance)     when no single heading fits
              its verbatim quote
+  GraphMeta  the commit, date and ledger years this graph was built from (one node)
+
+Flow.quantity is in Flow.quantity_unit (lb for weights: 112 to the cwt), and Flow.unit_value is pounds sterling per that
+unit; both are empty when any line lacks a figure or the lines use different kinds of measure (unit_mixed).
 
 How a claim reaches a commodity: its printed commodity, normalised (accents folded), is a form in the commodity
 gazetteer (not one flagged ambiguous when alone) that names one concept. Failing that it reaches a substance group
@@ -52,14 +56,17 @@ import gzip
 import json
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_cust4_layer import norm_key as cust4_key  # noqa: E402  the ledger's own origin key
+import cust4_units  # noqa: E402  the one reader of ledger quantities
 
 GROUND = ROOT / "human_trade" / "layer1_human" / "grounding"
 TIERS = ["commodities_concepts.jsonl", "ledger_attested_concepts.jsonl", "document_attested_concepts.jsonl",
@@ -110,6 +117,30 @@ def singular(k):
     elif len(t) > 3 and t.endswith("s") and not t.endswith("ss"):
         t = t[:-1]
     return " ".join(w[:-1] + [t])
+
+
+def ledger_line(cols):
+    """The rows that make up one printed ledger line's total, from {destination: row}. Ledgers of 1809-1827 print
+    London, Out Ports, England, Scotland and Great Britain side by side on one line; those are parts and sums of one
+    figure, so adding them all counts the goods two or three times. The widest total printed is taken; only where no
+    total has a value are its parts added."""
+    val = lambda d: d in cols and bool(cols[d]["value_pounds"] or cols[d]["real_value_pounds"])
+    for d in ("United Kingdom", "Great Britain"):
+        if val(d):
+            return [cols[d]]
+    parts = [["England"] if val("England") else [d for d in ("London", "Out Ports") if val(d)],
+             [d for d in ("Scotland",) if val(d)]]
+    got = [cols[d] for p in parts for d in p]
+    if got:
+        return got
+    rest = [d for d in cols if val(d)]
+    first = rest or [d for d in ("United Kingdom", "Great Britain", "England") if d in cols] or list(cols)
+    return [cols[first[0]]]
+
+
+def git(*args):
+    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
 
 
 class Writer:
@@ -205,14 +236,20 @@ def main():
 
     # ------------------------------------------------------------------ industries and end use
     industries = {}
+    review = {}   # reviewed (a decision in curated_end_use_link_decisions.tsv) or mined; the JSONL carries it
+    for line in open(GROUND / "end_use_network_links.jsonl", encoding="utf-8"):
+        if line.strip():
+            j = json.loads(line)
+            review[j["industry_id"], j["commodity_id"]] = j["review_status"]
     for r in read_tsv(GROUND / "end_use_network_links.tsv"):
         industries.setdefault(r["industry_id"], (r["industry_label"], r["industry_sector"]))
         if r["commodity_id"] in concepts:
             W.write("rel_used_in", [":START_ID", ":END_ID", ":TYPE", "role", "role_label", "books:int",
-                                    "mentions:int", "citation", "uri", "quote"],
+                                    "mentions:int", "citation", "uri", "quote", "review_status"],
                     [r["commodity_id"], r["industry_id"], "USED_IN", r["production_role"],
                      r["production_role_label"], r["book_count"] or None, r["mention_count"] or None,
-                     r["primary_citation"], r["primary_uri"], r["primary_quote"]])
+                     r["primary_citation"], r["primary_uri"], r["primary_quote"],
+                     review.get((r["industry_id"], r["commodity_id"]), "")])
     for iid, (lab, sec) in industries.items():
         W.write("industry", ["id:ID", "label", "sector", ":LABEL"], [iid, lab, sec, "Industry"])
 
@@ -243,33 +280,66 @@ def main():
         return sid
 
     # ------------------------------------------------------------------ CUST 4 flows
+    stats0 = Counter()
     origins = {r["origin_key"]: r for r in read_tsv(ROOT / "layer2_llm" / "cust4" / "cust4_origins.tsv")}
     agg = {}
+    scales = cust4_units.load_scales()
+    split_lines = defaultdict(dict)   # printed lines with several destination columns, held until all are read
+    years = set()
+
+    def add_line(rows):
+        r0 = rows[0]
+        k = (int(r0["year"]), r0["concept_id"], cust4_key(r0["origin_as_printed"]))
+        g = agg.setdefault(k, {"lines": 0, "valued": 0, "value": 0.0, "printed": Counter(), "headings": Counter(),
+                               "withheld": "", "qty": Counter(), "qlines": 0, "both": 0})
+        years.add(k[0])
+        # a commodity-year whose value is known to be short (cust4_values_withheld.tsv): kept, but marked
+        for fl in ("year_withheld", "value_withheld"):
+            if any(fl in r["qa_flags"] for r in rows):
+                g["withheld"] = fl
+        g["lines"] += 1
+        g["printed"][r0["origin_as_printed"]] += 1
+        g["headings"][r0["heading_full"]] += 1
+        vals = [r["value_pounds"] or r["real_value_pounds"] for r in rows]
+        if any(vals):
+            g["valued"] += 1
+            g["value"] += sum(float(v) for v in vals if v)
+        # a quantity counts only if every part of the line has one, in one kind of measure
+        qs = [None if r["amount_basis"] == "no_total_printed" else
+              cust4_units.read_quantity(r["amount_corrected"] or r["amount_as_printed"], r["unit_norm"], scales) for r in rows]
+        if all(qs) and len({q[0] for q in qs}) == 1:
+            g["qlines"] += 1
+            g["qty"][qs[0][0]] += float(sum(q[1] for q in qs))
+            g["both"] += all(vals)
+
     with gzip.open(ROOT / "layer2_llm" / "cust4" / "cust4_observations.tsv.gz", "rt", encoding="utf-8") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             if r["row_kind"] != "entry" or r["concept_id"] not in concepts:
                 continue
-            k = (int(r["year"]), r["concept_id"], cust4_key(r["origin_as_printed"]))
-            g = agg.setdefault(k, {"lines": 0, "valued": 0, "value": 0.0, "printed": Counter(), "headings": Counter(),
-                                   "withheld": ""})
-            # a commodity-year whose value is known to be short (cust4_values_withheld.tsv): kept, but marked
-            for fl in ("year_withheld", "value_withheld"):
-                if fl in r["qa_flags"]:
-                    g["withheld"] = fl
-            g["lines"] += 1
-            g["printed"][r["origin_as_printed"]] += 1
-            g["headings"][r["heading_full"]] += 1
-            v = r["value_pounds"] or r["real_value_pounds"]
-            if v:
-                g["valued"] += 1
-                g["value"] += float(v)
+            if r["destination"] == "United Kingdom":
+                add_line([r])
+            else:
+                split_lines[r["vol_id"], r["image_seq"], r["row_idx"]][r["destination"]] = r
+    for cols in split_lines.values():
+        add_line(ledger_line(cols))
     for (year, cid, okey), g in sorted(agg.items()):
         fid = f"flow:{year}:{cid}:{okey}"
         sid = source(f"src:cust4:{year}", f"TNA CUST 4 import ledger, {year}", year, "cust4_ledger")
+        # quantity: only when every line has one in the same kind of measure. unit_value is pounds sterling per
+        # quantity_unit, and only when every line has both figures and the value is not withheld
+        mixed = len(g["qty"]) > 1
+        fam = next(iter(g["qty"])) if len(g["qty"]) == 1 else ""
+        whole = bool(fam) and g["qlines"] == g["lines"]
+        qty = g["qty"][fam] if whole else None
+        uv = g["value"] / qty if whole and qty and g["both"] == g["lines"] and not g["withheld"] else None
         W.write("flow", ["id:ID", "year:int", "origin_key", "origin_as_printed", "headings", "lines:int",
-                         "valued_lines:int", "value:float", "withheld", ":LABEL"],
+                         "valued_lines:int", "value:float", "withheld", "quantity:float", "quantity_unit",
+                         "quantity_family", "quantity_lines:int", "unit_mixed:boolean", "unit_value:float", ":LABEL"],
                 [fid, year, okey, " | ".join(g["printed"]), " | ".join(g["headings"]), g["lines"], g["valued"],
-                 round(g["value"], 2) if g["valued"] else None, g["withheld"] or None, "Flow"])
+                 round(g["value"], 2) if g["valued"] else None, g["withheld"] or None,
+                 round(qty, 4) if qty is not None else None, cust4_units.base_unit(fam) if whole else None,
+                 fam or None, g["qlines"], str(mixed).lower(), float(f"{uv:.6g}") if uv is not None else None, "Flow"])
+        stats0["flow_" + ("quantity_whole" if whole else "quantity_mixed" if mixed else "quantity_part_or_none")] += 1
         W.write("rel_of", [":START_ID", ":END_ID", ":TYPE"], [fid, cid, "OF"])
         W.write("rel_in", [":START_ID", ":END_ID", ":TYPE"], [fid, sid, "IN"])
         o = origins.get(okey)
@@ -284,16 +354,20 @@ def main():
         if year == 1910:
             items = read_tsv(ROOT / "layer2_llm" / "urquhart_1910" / "urquhart_trade_items.tsv")
             port_of = uq_port
+            now = {r["urquhart_id"]: r["country"] for r in items}
         else:
             items = read_tsv(ROOT / "layer2_llm" / "urquhart_1910" / f"urquhart_{year}_trade_items.tsv")
-            port_of = {r[f"urquhart{year}_id"]: r["port_id"]
-                       for r in read_tsv(ROOT / "ports" / f"urquhart_{year}_links.tsv") if r.get("port_id")}
+            ulinks = read_tsv(ROOT / "ports" / f"urquhart_{year}_links.tsv")
+            port_of = {r[f"urquhart{year}_id"]: r["port_id"] for r in ulinks if r.get("port_id")}
+            # `country` is the chapter the edition prints the port under (Banjarmasin under Holland); country_1910 is
+            # the 1910 edition's chapter for the same port, which separates the colonies from the mother country
+            now = {r[f"urquhart{year}_id"]: r["country_1910"] for r in ulinks}
         for r in items:
             lid = f"list:{year}:{r['urquhart_id']}:{r['direction']}:{r['item_seq']}"
-            W.write("listing", ["id:ID", "edition:int", "urquhart_id", "port_name", "country", "page", "direction",
+            W.write("listing", ["id:ID", "edition:int", "urquhart_id", "port_name", "country", "country_1910", "page", "direction",
                                 "item_as_printed", "term", "target_id", "target_label", "target_level", "basis",
                                 "list_as_printed", ":LABEL"],
-                    [lid, year, r["urquhart_id"], r["port_name"], r["country"], r["printed_page"], r["direction"],
+                    [lid, year, r["urquhart_id"], r["port_name"], r["country"], now.get(r["urquhart_id"], ""), r["printed_page"], r["direction"],
                      r["item_as_printed"], r["term_as_read"], r["target_id"], r["target_label"], r["target_level"],
                      r["mapping_basis"], r["list_as_printed"], "Listing"])
             W.write("rel_in", [":START_ID", ":END_ID", ":TYPE"], [lid, sid, "IN"])
@@ -334,8 +408,13 @@ def main():
     for r in read_tsv(text / "curated_calico_text_place_links.tsv"):
         curated[nk(r["name_as_printed"])].append(r)
 
+    # words that name a place only in their own passage ("here"): never a lookup key by themselves
+    no_key = {nk(r["name_as_printed"]) for r in read_tsv(ROOT / "layer2_llm" / "text" / "curated_text_place_rejects.tsv")}
+
     def decided(name):
         for key in name:
+            if nk(key) in no_key:
+                continue
             cands = look.get(nk(key), [])
             pt = next((coords[c[0]] for c in cands if c[0] in coords), None)
             if cands and pt:
@@ -427,11 +506,20 @@ def main():
         for key in name:
             for r in curated.get(nk(key), []):
                 cx = r["context"].strip().lower()
+                # "the coast" decided for one page headed LABUAN says nothing of other books: a vague name (relation
+                # within) with no context of its own holds only where its place, or that heading, is in the section
+                if not cx and r["relation"] == "within":
+                    m = re.search(r"headed ([^;,]+)", r["basis"])
+                    own = {r["wd_label"].lower(), re.sub(r" (colony|protectorate|colony and protectorate)$", "", r["wd_label"].lower())}
+                    own |= {re.sub(r"^the ", "", m.group(1).strip(" .").lower())} if m else set()
+                    if own & ctx_anchors or any(re.search(r"\b" + re.escape(o) + r"\b", ctx_heads) for o in own):
+                        return r["qid"], r["wd_label"], (float(r["lat"]), float(r["lon"])), "curated_text_place_links", r["relation"]
+                    continue
                 if not cx or cx in ctx_anchors or re.search(r"\b" + re.escape(cx) + r"\b", ctx_heads):
                     return r["qid"], r["wd_label"], (float(r["lat"]), float(r["lon"])), "curated_text_place_links", r["relation"]
         return None
 
-    stats = Counter()
+    stats = Counter(stats0)
     unlinked = Counter()
     for i, c in enumerate(claims):
         k = c["claim"]
@@ -496,6 +584,14 @@ def main():
         W.write("place", ["id:ID", "label", "lat:float", "lon:float", "qid", ":LABEL"], [pid, lab, lat, lon, qid, "Place"])
     for sid, (title, year, kind) in sources.items():
         W.write("source", ["id:ID", "title", "year:int", "kind", ":LABEL"], [sid, title, year, kind, "Source"])
+    # what this graph was built from: compare with `git rev-parse HEAD` before setting a query against local tables
+    man = json.load(open(ROOT / "MANIFEST.json", encoding="utf-8"))
+    W.write("graphmeta", ["id:ID", "git_sha", "branch", "uncommitted_changes:boolean", "built_at", "vocabulary_version",
+                          "cust4_years:int", "cust4_first:int", "cust4_last:int", ":LABEL"],
+            ["graph:meta", git("rev-parse", "HEAD"), git("rev-parse", "--abbrev-ref", "HEAD"),
+             str(bool(git("status", "--porcelain", "--untracked-files=no"))).lower(),
+             datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), man["vocabulary_version"], len(years), min(years),
+             max(years), "GraphMeta"])
     W.close()
     # printed commodity names no claim could link: candidates for curated_gazetteer_forms.tsv (not loaded)
     with open(out / "claim_commodities_unlinked.tsv", "w", encoding="utf-8") as fh:
