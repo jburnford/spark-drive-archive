@@ -55,3 +55,24 @@ Now the Universal books are one series, and Lloyd's runs 1885, 1888, 1889, 1892.
 - The official-number misreads in 1881-1884 (above).
 - Still being read on plato: 1878, 1880, 1901-1914.
 - With 1.15 million entries, `link_ships.py --workers 3` needs more than 21 GB; run it on spark.
+
+## Run 17 (2026-12-16): 1878 and 1880
+
+Both books have the layout of 1877 and 1879 ("dim", with the official-number column rule) and give 15,898 and
+16,187 entries. Every other entries file came out byte for byte the same. With them, every 1830-1900 volume
+read on plato is linked.
+
+| | Run 16 | Run 17 |
+|---|---|---|
+| Volumes | 79 | 81 |
+| Entries | 1,150,481 | 1,182,195 |
+| Ships | 283,402 | 286,716 |
+| Entries linked to another volume | 85.7% | 85.9% |
+| Linked entries whose official numbers differ | 13.03% | 13.03% |
+| Live registry ids | 318,651 | 324,388 |
+
+Consecutive books now link at 75-77% (1877→1878→1879→1880), where the jumps 1877→1879 and 1879→1881 gave 71%
+and 65%; 1880→1881 is 70%. Entries linked to another volume: 1878 95%, 1880 94%.
+
+Not checked: the 1878 parse fills the "survey" field for 10,165 rows, against about 100 in its neighbours; a
+column may be landing in the wrong field.

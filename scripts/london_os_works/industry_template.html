@@ -8,31 +8,39 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 :root {
-  --bg: #f6f4ef; --panel: #ffffff; --ink: #1f2328; --muted: #5d6470; --line: #dedad1; --hover: #f1eee7;
-  --accent: #8a3b12; --sel: #fbf3e6;
+  --bg: #F6F4EE; --panel: #FDFCF9; --ink: #22272B; --muted: #5C6166; --line: #D9D5CB; --hover: #EFECE4;
+  --accent: #A8462A; --sel: #F8EAE4; --station: #FDFCF9; --ring: #22272B;
   --s0: #d08a1e; --s1: #7c45a8; --s2: #2f68a3; --s3: #c2417a; --s4: #4f8a2b; --s5: #8a6d4c; --none: #9aa0a6;
   --m0: #0f7a5a; --m1: #62b593; --m2: #8f78c0; --m3: #e0711b; --w2: #c0392b; --w3: #b4b9bf; --named: #1557a8;
   --e1893: #b3261e; --e1865: #5b4a8a;
   --st-osm-labels: #1d5fa8; --st-osm-junctions: #7a3fa8; --st-labels: #c96a12;
   --p0: #1b7f4b; --p1: #12868f; --p2: #c9910f; --p3: #8f8f8f; --test: #111;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #15171a; --panel: #1e2125; --ink: #e8e6e1; --muted: #a3a9b3; --line: #343940; --hover: #262a2f;
-    --accent: #e0915c; --sel: #2c2620; --test: #fff;
-  }
+/* dark mode as on jimclifford.ca: the stored choice, else the system setting (script in the head) */
+html.dark {
+  --bg: #1C1B19; --panel: #24231F; --ink: #E8DFCB; --muted: #9A9790; --line: #3A3935; --hover: #2F2E2A;
+  --accent: #DC7559; --sel: #3A2A22; --test: #fff; --station: #1C1B19; --ring: #E8DFCB;
 }
-:root[data-theme="dark"] {
-  --bg: #15171a; --panel: #1e2125; --ink: #e8e6e1; --muted: #a3a9b3; --line: #343940; --hover: #262a2f;
-  --accent: #e0915c; --sel: #2c2620; --test: #fff;
-}
+/* the design language of jimclifford.ca; on its map of research lines this is the Industrial London line */
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/AtkinsonHyperlegibleNext-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/AtkinsonHyperlegibleNext-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+.site { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: -16px -16px 16px; padding: 12px 16px 10px;
+  border-bottom: 5px solid var(--accent); }
+.site .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--ink); font-size: 16px; font-weight: 700; text-decoration: none; }
+.site .brand i { width: 17px; height: 17px; flex: none; border-radius: 50%; background: var(--station); border: 3px solid var(--ring); }
+.site a { color: var(--muted); font-weight: 700; font-size: 13px; text-decoration: none; }
+.site a:hover { color: var(--ink); }
+.site .home { color: var(--ink); }
+#darkmode { font: 700 11px "Atkinson Next", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  background: none; border: 2px solid var(--line); border-radius: 20px; padding: 4px 11px; cursor: pointer; }
+#darkmode:hover { color: var(--ink); border-color: var(--ink); }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
-  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  font: 14px/1.45 "Atkinson Next", "Atkinson Hyperlegible", Arial, sans-serif; }
 #app { display: grid; grid-template-columns: 400px 1fr; height: 100%; }
 #side { overflow-y: auto; border-right: 1px solid var(--line); background: var(--panel); padding: 16px 16px 24px; }
 #map { height: 100%; }
-h1 { font-size: 18px; margin: 0 0 4px; }
+h1 { font-size: 22px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.01em; }
 .sub { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
 h2 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 6px; }
 label.row { display: flex; align-items: center; gap: 8px; padding: 2px 0; cursor: pointer; font-size: 13.5px; }
@@ -86,16 +94,20 @@ input[type=search] { width: 100%; padding: 7px 9px; border: 1px solid var(--line
   #map { order: 1; }
 }
 </style>
+<script>(function(){var s=null;try{s=localStorage.getItem('tube-mode')}catch(e){}if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')})();</script>
 </head>
 <body>
 <div id="app">
   <aside id="side">
+    <div class="site"><a class="brand" href="../"><i aria-hidden="true"></i>Global Ghost Acres</a>
+      <a href="../">Vocabulary</a><a class="home" href="https://jimclifford.ca/">jimclifford.ca</a>
+      <button id="darkmode" type="button" aria-pressed="false">Dark mode</button></div>
     <h1>London industry, 1890s</h1>
     <p class="sub">Two sources, one industry list. <b>Shapes</b> are works the OS map labels
-      (your swipe-map layers). <b>Dots</b> are works and factories in the Post Office London
-      directory 1895 and Kelly's Suburban 1896, placed on streets drawn from the map. Both are
-      sorted into the draft list of 41 industries in 6 sectors. Pick a sector or industry
-      below to see where it was. Internal draft.</p>
+      (coded from the OS five-foot plan). <b>Dots</b> are works and factories in the Post Office
+      London directory 1895 and Kelly's Suburban 1896, placed on streets drawn from the map. Both
+      are sorted into the draft list of 41 industries in 6 sectors. Pick a sector or industry
+      below to see where it was. Draft: links marked probable or loose are unchecked.</p>
 
     <h2>Colour by</h2>
     <div class="seg" id="mode">
@@ -122,6 +134,7 @@ input[type=search] { width: 100%; padding: 7px 9px; border: 1px solid var(--line
     <label class="row"><input type="checkbox" data-tier="2"><span class="sw" style="background:var(--s2);opacity:.5;transform:scale(.75)"></span>directory: workshop trade<span class="count" id="t2"></span></label>
     <label class="row"><input type="checkbox" data-tier="3"><span class="sw" style="background:var(--s2);opacity:.5;transform:scale(.75)"></span>directory: other "manufacturer"<span class="count" id="t3"></span></label>
     <label class="row"><input type="checkbox" id="city">directory entries in the City and W.C. (mostly offices)</label>
+    <label class="row"><input type="checkbox" id="offices"><span class="sw" style="background:var(--ink);border-radius:2px;transform:scale(.8)"></span>City and W.C. offices linked to their works<span class="count" id="cOff"></span></label>
     <label class="row"><input type="checkbox" id="midst" checked>directory entries placed only mid-street</label>
     <label class="row"><input type="checkbox" id="uncl" checked>directory entries the list gives no industry</label>
 
@@ -138,8 +151,8 @@ input[type=search] { width: 100%; padding: 7px 9px; border: 1px solid var(--line
       <div id="hint"></div>
       <ul id="results"></ul>
       <h2>Base map</h2>
-      <label class="row"><input type="radio" name="base" value="light" checked>light grey (Esri)</label>
-      <label class="row"><input type="radio" name="base" value="os1893">OS five-foot, 1893–95 (NLS)</label>
+      <label class="row"><input type="radio" name="base" value="light">light grey (Esri)</label>
+      <label class="row"><input type="radio" name="base" value="os1893" checked>OS five-foot, 1893–95 (NLS)</label>
       <label class="row"><input type="radio" name="base" value="os1860s">OS five-foot, 1860s–70s (NLS)</label>
       <label class="row"><input type="radio" name="base" value="osm">OpenStreetMap</label>
       <label class="row"><input type="radio" name="base" value="none">none</label>
@@ -151,9 +164,20 @@ input[type=search] { width: 100%; padding: 7px 9px; border: 1px solid var(--line
       points to one industry. <b>Agreement.</b> A directory dot matches an OS works of the same
       industry within 100 m (placed by house number), 150 m (at a junction), or when its street
       passes within 40 m (placed mid-street; loose).
-      <br><br>Sources: OS works layers (your swipe map); PO London 1895 and Kelly's Suburban 1896
-      (Leicester scans, CC BY-NC); streets from the EPFL OS text layer (internal) and
-      OpenStreetMap (ODbL).</p>
+      <br><br><b>Sources.</b> Works: the project's layers coded from the OS five-foot plan of
+      London, 1860s–70s and 1893–95. Firms: Post Office London Directory, 1895, and Kelly's
+      Directory of the London Suburbs, Northern, 1896, read from the
+      <a href="https://leicester.contentdm.oclc.org/digital/collection/p16445coll4" target="_blank" rel="noopener">University of Leicester Special Collections</a>
+      scans; each dot links to the raw OCR of its page in
+      <a href="https://jimclifford.ca/ocr/" target="_blank" rel="noopener">the OCR library</a> (ocr_1, CC BY-NC).
+      Streets: drawn from the EPFL text layer of the OS London five-foot plan, 1891–96 (Zou,
+      Petitpierre and di Lenardo; <a href="https://doi.org/10.5281/zenodo.14982947" target="_blank" rel="noopener">sample, CC BY 4.0</a>),
+      and from &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>
+      (ODbL) where a period label or the directory's cross streets confirm the line. Histories: British History Online, cited by chapter and page.
+      <br><br><b>Data.</b> The extracted firms, works and links are CC0, in
+      <a href="https://github.com/jburnford/spark-drive-archive/tree/main/industry_sites/london" target="_blank" rel="noopener">industry_sites/london</a>
+      of the <a href="https://jimclifford.ca/spark-drive-archive/">Global Ghost Acres</a> repository;
+      the street lines and placed points are ODbL. Draft, December 2026.</p>
   </aside>
   <div id="map"></div>
 </div>
@@ -204,12 +228,59 @@ const bases = {
     {maxZoom: 20, maxNativeZoom: 19, minNativeZoom: 10, attribution: 'Historic maps reproduced with the permission of the <a href="https://maps.nls.uk/">National Library of Scotland</a>'}),
   none: L.layerGroup()
 };
-let base = bases.light.addTo(map);
+let base = bases.os1893.addTo(map);
 document.querySelectorAll('input[name=base]').forEach(r => r.addEventListener('change', e => {
   map.removeLayer(base); base = bases[e.target.value].addTo(map);
 }));
 
 const indNames = list => list.length ? list.map(i => esc(INDS[i][2])).join(' + ') : '<i>not placed by the list</i>';
+
+// ---- City and W.C. offices of the firms that ran the works (office_works.py)
+const OFFS = D.offices || [];
+const OFF_BY_RID = {};
+OFFS.forEach((o, j) => o[5].forEach(([k]) => (OFF_BY_RID[D.works[k][5]] = OFF_BY_RID[D.works[k][5]] || []).push(j)));
+const offHtml = rid => {
+  const js = OFF_BY_RID[rid];
+  if (!js) return '';
+  return `<div class="nm" style="border-left-style:dashed"><b>Office in the City or W.C. (PO 1895):</b>` +
+    js.map(j => { const o = OFFS[j], w = o[5].find(([k]) => D.works[k][5] === rid);
+      return `<br><a href="#" data-off="${j}">${esc(o[2])}, ${esc(o[4])}</a><br><span class="pp-muted">${esc(w[1])} · ${esc(w[2])}</span>`; }).join('') +
+    `<br><span class="pp-muted">The firm's own directory entry prints this office's address.</span></div>`;
+};
+const offLayer = L.layerGroup();
+function offPop(o) {
+  return `<b>${esc(o[2])}</b>${o[3] ? ', ' + esc(o[3]) : ''}<br>${esc(o[4])} <span class="pp-muted">(PO 1895 street section)</span>` +
+    `<div class="nm" style="border-left-style:dashed"><b>Works of this firm on the OS 1893–95 map:</b>` +
+    o[5].map(([k, basis, frow]) => `<br><a href="#" data-works="${k}">${esc(D.works[k][1])}</a> <span class="pp-muted">(${esc(D.works[k][5])})</span>` +
+      `<br><span class="pp-muted">${esc(basis)} · ${esc(frow)}</span>`).join('') +
+    `<br><span class="pp-muted">The firm's own directory entry prints this office's address.</span></div>`;
+}
+function drawOffices() {
+  offLayer.clearLayers();
+  OFFS.forEach((o, j) => {
+    o[5].forEach(([k]) => {
+      const c = wShapes[k][0].getBounds().getCenter();
+      offLayer.addLayer(L.polyline([[o[1], o[0]], [c.lat, c.lng]], {color: css('--ink'), weight: 1, opacity: .45, dashArray: '2 5', interactive: false}));
+    });
+    offLayer.addLayer(L.circleMarker([o[1], o[0]], {radius: 5, weight: 1.5, color: '#fff', fillColor: css('--ink'), fillOpacity: .9})
+      .bindPopup(() => offPop(o)));
+  });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-works], a[data-off]');
+  if (!a) return;
+  e.preventDefault();
+  if (a.dataset.works !== undefined) {
+    const k = +a.dataset.works, shp = wShapes[k][0];
+    if (!document.getElementById('w1893').checked) { document.getElementById('w1893').checked = true; wLayer[1893].addTo(map); }
+    map.fitBounds(shp.getBounds(), {maxZoom: 17, padding: [60, 60]});
+    setTimeout(() => shp.openPopup(), 400);
+  } else {
+    const o = OFFS[+a.dataset.off];
+    map.setView([o[1], o[0]], Math.max(map.getZoom(), 16));
+    L.popup().setLatLng([o[1], o[0]]).setContent(offPop(o)).openOn(map);
+  }
+});
 
 // ---- OS works
 const wLayer = {1893: L.layerGroup().addTo(map), 1865: L.layerGroup()};
@@ -254,7 +325,7 @@ const wShapes = D.works.map(w => {
       `<br><span class="pp-muted">${esc(dev[4].replace(/,/g, ', '))}</span>${gg(dev[5])}</div>` : '') +
     (nm ? `<div class="nm"><b>Named in the directory</b> (${esc(nm[0])}, by ${esc(nm[2])}):<br><b>${esc(nm[1])}</b>` +
       `<br><span class="pp-muted">${esc(nm[4])}${nm[4] ? ' · ' : ''}${esc(nm[3].replace(/,/g, ', '))}</span>${gg(nm[5])}</div>` : '') +
-    links() + wqHtml() + bhoHtml() + (grp ? `<div class="nm" style="border-left-style:dotted"><b>Firms of this industry on ${esc(grp[0])} (directory page):</b><br>${grp[1].split('; ').map(esc).join('<br>')}<br><span class="pp-muted">More works than firms, or several firms: one of these is likely, but the page doesn't say which.</span></div>` : '') + `<br>${WSTAT[st]}` + (firm ? `<br>directory: <b>${esc(firm)}</b>${trade ? ', ' + esc(trade) : ''}${n > 1 ? ` (+${n - 1} more)` : ''}` : '') +
+    links() + offHtml(rid) + wqHtml() + bhoHtml() + (grp ? `<div class="nm" style="border-left-style:dotted"><b>Firms of this industry on ${esc(grp[0])} (directory page):</b><br>${grp[1].split('; ').map(esc).join('<br>')}<br><span class="pp-muted">More works than firms, or several firms: one of these is likely, but the page doesn't say which.</span></div>` : '') + `<br>${WSTAT[st]}` + (firm ? `<br>directory: <b>${esc(firm)}</b>${trade ? ', ' + esc(trade) : ''}${n > 1 ? ` (+${n - 1} more)` : ''}` : '') +
     `<br><span class="pp-muted">${esc(rid)}</span>`;
   return polys.map(ring => L.polygon(ring.map(([x, y]) => [y, x]), {weight: 1}).bindPopup(pop));
 });
@@ -287,7 +358,15 @@ function sitePop(s) {
     `<br>Industry: <b>${indNames(inds)}</b><br><span class="pp-muted">${TIER[tier]} · ${SRC[src]} · placed ${PREC[prec]}</span>` +
     `<br><br>${SST[st]}${wn ? `: ${esc(wn)} (${d} m)` : ''}` +
     (s[18] && s[18].length ? `<div class="pg"><div class="pp-muted">On the directory page: ${esc(s[17])}</div>` +
-      s[18].map(([me, t]) => `<div class="${me ? 'me' : ''}${/here is/i.test(t) ? ' x' : ''}">${esc(t)}</div>`).join('') + '</div>' : '');
+      s[18].map(([me, t]) => `<div class="${me ? 'me' : ''}${/here is/i.test(t) ? ' x' : ''}">${esc(t)}</div>`).join('') + '</div>' : '') +
+    ocrLink(s[19]);
+}
+// the raw OCR of the entry's page: ocr_1 keeps each 25-page piece gzipped; page markers count from 0 at the piece's first page
+function ocrLink(r) {
+  if (!r || !D.ocr) return '';
+  const [vol, piece, first] = D.ocr.pieces[r[0]];
+  return `<br><a href="${D.ocr.repo}/blob/${D.ocr.commit}/text/${esc(vol)}/${esc(piece)}.md.gz" target="_blank" rel="noopener">Raw OCR, scan p. ${r[1]} ↗</a>` +
+    ` <span class="pp-muted">(${esc(piece)}.md.gz, page marker ${r[1] - first})</span>`;
 }
 const siteOk = s => (cityOn || !s[9]) && (midOn || s[6] !== 3);
 function drawSites() {
@@ -414,6 +493,9 @@ document.getElementById('city').addEventListener('change', e => { cityOn = e.tar
 document.getElementById('midst').addEventListener('change', e => { midOn = e.target.checked; redrawAll(); });
 document.getElementById('uncl').addEventListener('change', e => { unclOn = e.target.checked; redrawAll(); });
 function redrawAll() { drawWorks(); drawSites(); card(); tierCounts(); }
+drawOffices();
+document.getElementById('cOff').textContent = fmt(OFFS.length);
+document.getElementById('offices').addEventListener('change', e => e.target.checked ? offLayer.addTo(map) : map.removeLayer(offLayer));
 
 // ---- streets, tests (off by default)
 const stCol = {osm_labels: css('--st-osm-labels'), osm_junctions: css('--st-osm-junctions'), labels: css('--st-labels')};
@@ -474,5 +556,8 @@ map.on('moveend', () => { if (query.length < 3) drawEntries(); });
 
 legend(); redrawAll(); drawEntries();
 </script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('darkmode');
+function sync(){var d=r.classList.contains('dark');b.textContent=d?'Light mode':'Dark mode';b.setAttribute('aria-pressed',d?'true':'false')}
+b.onclick=function(){var d=!r.classList.contains('dark');r.classList.toggle('dark',d);try{localStorage.setItem('tube-mode',d?'dark':'light')}catch(e){}sync()};sync()})();</script>
 </body>
 </html>

@@ -38,6 +38,7 @@ the two are kept as separate ports. `enslaved_org_ports.tsv` is the extract the 
 |---|---|
 | `port_gazetteer.tsv` | One row per port: identifier, name, point and its source, Wikidata entry, how it was linked, the names as recorded. |
 | `curated_port_links.tsv` | Hand-curated links, applied before the rules: a chosen entry, or `none` to refuse a link. A row keyed `urquhart1910:<id>` keeps that entry of Urquhart (1910) as its own port. |
+| `curated_port_merges.tsv` | Ports that are the same place as another port: another spelling (Valpariso, Lerwich), a part of the port (London, Tilbury Docks), an anchorage of it, or a logbook's voyage string ("Downs via St Helena"). Each keeps its id and row and gets `same_place_as`, the port it is folded into; the Linked Places export writes one feature for the two. |
 | `port_review_queue.tsv` | Ports with no link, and joins of two sources made by name alone because one has no point, largest first, with entries of the same name. |
 | `PORT_GAZETTEER_REPORT.md` | Counts. Regenerated each build. |
 
@@ -190,6 +191,22 @@ Ports left unlinked by hand (91 and 84) are:
 - ports the 1910 extraction lacks: Zanzibar, Hong Kong, Gibraltar, Shimoda, the smaller Gold Coast and Swedish
   sawmill ports, and the Pacific guano islands.
 
+## Ports that are the same place
+
+Several rows can name one place: the CLIWOC logbooks spell a port many ways and write voyages as names
+("Carlise Bay Barbadoes", "Canton via Australia"), and several sources name the same harbour by its docks or roads.
+`curated_port_merges.tsv` folds such a row into the port it names (`same_place_as` in the gazetteer). Ids are
+permanent, so the folded row stays, and the tables that cite it (TTJ, archive, Urquhart, graph) are unchanged; the
+Linked Places export adds its names to the kept port and writes no feature for it. A group of rows that share one
+Wikidata entry but are different places (Shields and South Shields, Bilbao and Portugalete, Windsor and Sandwich ON)
+is not folded.
+
+The 2026-12-18 review of the unlinked ports (drafted with Claude from the Wikidata snapshot and the sources' own
+names and points; not yet checked against dated passages) added 344 links to `curated_port_links.tsv` (ten of them replacing earlier refusals that had found no entry) and 334
+folded rows. Its working table, with a class for every unlinked port (a known place, a spelling of a port already
+here, a voyage string, an anchorage, an OCR misreading, an obscure or ambiguous name), is kept outside the
+repository.
+
 ## Names that are not ports
 
 A logbook gives "China", "Afrika" or "Nouvelle Hollande" as where a voyage began or ended, and the gazetteer
@@ -227,6 +244,43 @@ other source; they are new ports with a Wikidata entry chosen by name and descri
 rules, and unlinked forms, are not in the table. The contracted spellings are in `port_name_variants.tsv`
 with `name_form` `contraction`, and are left out of the Linked Places export. The parsing and linking
 scripts are not yet in this repository.
+
+Six forms of this table are withdrawn (`curated_lloyds_1830s_withdrawn.tsv`, with reasons) because the
+1830-1900 reading below links them to another place: Grmth is Garmouth, not Greymouth; Ulvrstn is Ulverston,
+not Ulverstone in Tasmania.
+
+## Lloyd's Register, 1830-1900 (provisional)
+
+`lloyds_register_places.tsv` lists the places named in the ship entries of 81 volumes of Lloyd's Register,
+1830-1900 (about 1.18 million entries; volumes, scans and ship links in
+[jburnford/lloyds_register](https://github.com/jburnford/lloyds_register)), one row per role (`port_belonging_to`,
+`destined_voyage`, `built_where`) and printed form used three times or more, with the entries, ships, volumes,
+first and last year, and how it was linked (`link_basis`). It is written by `scripts/lloyds_places_all.py`
+from that repository's `data/` folder; the gazetteer carries the three counts per port
+(`lloyds_1830_1900_home_port_entries`, `_destination_entries`, `_built_entries`) and the source tag
+`lloyds_register_1830_1900`.
+
+Provisional, like the 1830s table: one machine reading (Chandra OCR), not checked against the page.
+
+A form is linked by, in order: a hand decision in `curated_lloyds_places.tsv` (then the 1830s one); the same
+form in the 1889-90 table (`earlier_lloyds`); register notation printed where a place belongs
+(`register_notation`); the rules above (exact name, apostrophe, cut short, vowels left out; tried also with a
+printed state or province cut off, `_without_region`, which must then appear in the port's Wikidata
+description, and with OCR digits read as letters, `_ocr_digit`); a port's name printed with its builder
+("Short Bros. Sunderland", `place_with_builder`). A four-letter form that keeps a vowel only proposes a port
+(`short_vowels_dropped`: Berm. fits Bierum). Where no rule decides, the same ships' other entries vote: a ship's
+place of build never changes, so two or more ships, three for the port of registry, at least three in four
+agreeing and the printed letters fitting the port's name, give `same_ships` (never for destinations, which
+change from voyage to voyage). Same-ships links stay in the table and do not enter the gazetteer.
+
+`curated_lloyds_places.tsv` holds the hand decisions for the most-used open forms (379 forms), each with its
+reason: `port`; `place_in_port` (Pallion, Southwick: in the port of Sunderland); `place`, a place no source here
+had named, by its Wikidata entry from the snapshot, checked by description and position (New Quay, Garmouth,
+Camogli), which becomes a new port in the gazetteer (`link_basis` `lloyds_curated_place`); `region`, `country`
+and `sea` with a Wikidata entry, reusing the entry the CUST 4 origins use where there is one (Ceylon is British
+Ceylon); `trade`; `not_a_place`; and `undecided`. Of all uses, 82% of home ports and 63% of places of build are
+linked to a gazetteer port, and 3% of places of build to a new place; most destinations not linked are regions
+or seas (West Indies, Mediterranean).
 
 ## Thin evidence
 

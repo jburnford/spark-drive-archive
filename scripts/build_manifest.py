@@ -22,7 +22,8 @@ PUBLISHED = (
     + sorted((ROOT / "dictionaries").glob("*.jsonl")) + sorted((ROOT / "dictionaries").glob("*.tsv"))
     + [ROOT / "human_trade" / "layer1_human" / "human_trade_observations.tsv.gz", ROOT / "docs" / "index.html",
        ROOT / "docs" / "data" / "global-ghost-acres.ttl.gz", ROOT / "docs" / "data" / "open-empire.ttl.gz", ROOT / "docs" / "void.ttl",
-       DOCS / ".nojekyll", DOCS / "records.css", ROOT / "docs" / "identifier-crosswalk.tsv"]
+       DOCS / ".nojekyll", DOCS / "records.css", DOCS / "site.js", ROOT / "docs" / "identifier-crosswalk.tsv"]
+    + sorted((DOCS / "fonts").glob("*"))
     + sorted((ROOT / "human_trade" / "layer1_human" / "names").glob("*.tsv"))
     + sorted(p for p in (ROOT / "layer2_llm" / "cust4").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
     + sorted(p for p in (ROOT / "layer2_llm" / "ttj").glob("*") if p.suffix in (".tsv", ".gz", ".md"))
@@ -39,9 +40,19 @@ def digest(path: Path) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+# Pages under docs/ that are applications, not entity records (no entity.ttl beside them).
+STANDALONE_PAGES = {"london_industry"}
+
+
+def record_html_pages():
+    """Every docs/*/.../index.html that is an entity record."""
+    return [p for p in DOCS.glob("*/**/index.html")
+            if p.relative_to(DOCS).parts[0] not in STANDALONE_PAGES]
+
+
 def entity_files_digest():
     result = hashlib.sha256()
-    pages = sorted((*DOCS.glob("*/**/index.html"), *DOCS.rglob("entity.ttl")))
+    pages = sorted((*record_html_pages(), *DOCS.rglob("entity.ttl")))
     for path in pages:
         result.update(f"{path.relative_to(DOCS).as_posix()}\t{digest(path)}\n".encode())
     return result.hexdigest()
@@ -80,7 +91,7 @@ def main():
         "entity_pages": {
             "base": SITE,
             "sha256": entity_files_digest(),
-            "count": sum(1 for p in (ROOT / "docs").glob("*/**/index.html")),
+            "count": len(record_html_pages()),
             "crosswalk": "docs/identifier-crosswalk.tsv",
         },
         "sources": sources(),

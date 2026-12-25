@@ -2,30 +2,30 @@
 
 Made by `scripts/link_cust4_urquhart_ports.py`. See README.md (section *Supplying ports*) for the method.
 
-The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,016 flows (origin and commodity), £481,296,581 declared value, from 112 origins.
+The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,125 flows (origin and commodity), £481,731,975 declared value, from 112 origins.
 
 ## Coverage by value
 
 | link_status | value | share |
 |---|---:|---:|
-| ports_found | £454,290,286 | 94.4% |
-| no_port_exports_it | £24,437,331 | 5.1% |
-| ports_without_export_lists | £875,546 | 0.2% |
+| ports_found | £454,708,574 | 94.4% |
+| no_port_exports_it | £24,453,532 | 5.1% |
+| ports_without_export_lists | £876,408 | 0.2% |
 | region_without_ports | £0 | 0.0% |
-| no_urquhart_ports | £1,693,418 | 0.4% |
+| no_urquhart_ports | £1,693,461 | 0.4% |
 
 | strongest match | value | share |
 |---|---:|---:|
-| same_concept | £160,620,187 | 33.4% |
+| same_concept | £160,620,187 | 33.3% |
 | same_commodity | £18,568,874 | 3.9% |
 | includes_kind | £5,680,599 | 1.2% |
-| term_covers_group | £45,059,319 | 9.4% |
-| same_group | £185,228,635 | 38.5% |
-| term_covers_sector | £17,292,822 | 3.6% |
+| term_covers_group | £45,112,661 | 9.4% |
+| same_group | £185,584,383 | 38.5% |
+| term_covers_sector | £17,302,020 | 3.6% |
 | residual_heading_in_group | £21,839,850 | 4.5% |
-| none | £27,006,295 | 5.6% |
+| none | £27,023,401 | 5.6% |
 
-Origins with no port in Urquhart: Channel Islands (£1,526,577); Madeira (£64,442); Gibraltar (£48,805); Whale Fisheries:- Northern (£35,592); Western coast of Africa not particularly designated (£11,316); Western Coast of Africa not particularly designated (£4,327); Spanish Possessions in Western Africa (Including Fernando Po) (£2,113); St. Helena (£246)
+Origins with no port in Urquhart: Channel Islands (£1,526,618); Madeira (£64,444); Gibraltar (£48,805); Whale Fisheries:- Northern (£35,592); Western coast of Africa not particularly designated (£11,316); Western Coast of Africa not particularly designated (£4,327); Spanish Possessions in Western Africa (Including Fernando Po) (£2,113); St. Helena (£246)
 
 ## The largest flows
 
@@ -100,7 +100,7 @@ The thirty largest commodities, and the share of their value whose origin has at
 | Tea | £10,620,127 | 98% |
 | Bacon | £10,399,601 | 93% |
 | Sugar | £10,132,396 | 93% |
-| Goods Unenumerated Manufactured | £8,980,953 | 0% |
+| Goods Unenumerated Manufactured | £8,980,956 | 0% |
 | Oxen and Bulls | £8,470,767 | 100% |
 | Silk Manufactures Broad Stuffs of Silk or Satin | £8,042,123 | 100% |
 | Beef Fresh | £7,345,264 | 98% |

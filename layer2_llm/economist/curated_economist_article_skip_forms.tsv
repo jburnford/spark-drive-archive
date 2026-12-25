@@ -1,0 +1,37 @@
+# Commodity-gazetteer forms left out when tagging Economist articles (scripts/tag_economist_articles.py):
+# in The Economist's prose they mostly mean something other than the goods. Checked on ocr_13 1.0.0
+# (1908-15) by the most frequent forms in tagged articles.
+# scope: all = never tagged; prose = not tagged outside the produce report, where the form is the trade heading.
+surface_norm	rationale	scope
+books	reviews, "books received", company books: not the trade good	all
+turkey	the Ottoman Empire, not the bird	all
+peru	the country, not Peruvian bark or balsam	all
+train	railway trains, not train oil	all
+chair	the chair of a company meeting	all
+deals	transactions; timber deals are rare in this prose	all
+shot	"shot" as verb and in idioms	all
+pitch	verb and idiom	all
+hide	verb ("to hide")	all
+orange	Orange Free State, Orange River Colony	all
+martin	a surname (Martin's Bank, Sir R. Martin)	all
+fisher	a surname (Lord Fisher, Irving Fisher)	all
+elder	a surname (Elder Dempster)	all
+stone	the weight, and stone buildings	all
+blood	idiom ("new blood"); dried blood is rare here	all
+boxes	packaging and ballot boxes	all
+provisions	legal provisions (of an Act, of the articles of association) and supplies; in the produce report the PROVISIONS heading (butter, bacon, cheese)	prose
+piling	piling up (debts, orders); timber piling is rare in the prose	prose
+plate glass	the Plate Glass insurance companies in company lists, not the goods	prose
+potash	potash salts (kainite, the German syndicate) and potash chemicals in the chemical reports, not the pot ashes of the customs heading	prose
+sand	oil sands in petroleum well reports and sand filling in mines; rarely the traded good	prose
+bark	M. Bark (the Russian finance minister) and bark renewal on tapped rubber trees; tanners' and cinchona bark are reported in the produce report	prose
+coin	money in the money-market columns, not a traded good	prose
+other articles	a customs residual heading; in prose "other articles of consumption", "other articles in the Review" (checked 2026-12-20)	all
+archangel	the Russian port of Archangel (timber, the tar grade in the price current), never archangel (angelica) root; tagged as a place instead	all
+benjamin	mostly the first name (Benjamin Morgan, Benjamin Disraeli); gum benjamin keeps its own form	prose
+chairs	the chair of a meeting, professorial chairs, cast-iron railway chairs; not the furniture heading	prose
+knees	figurative ("brought to its knees"); never ship-timber knees in the sample	prose
+pictures	word pictures ("draws pictures of"); the picture market is too rare to keep the form	prose
+photographs	illustrations in reports and books received, not the goods	prose
+manuscripts	authors' manuscripts and collections, not the goods	prose
+manuscript	authors' manuscripts, not the goods	prose

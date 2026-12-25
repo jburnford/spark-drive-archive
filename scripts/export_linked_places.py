@@ -14,6 +14,9 @@ Years: a spelling's `when` is given only when the years are those the spelling i
 Timber Trades Journal only the period the lists cover is known, and it is given as the citation's year range,
 not as a `when`. A port's own `when` runs from the first to the last year any source attests it.
 
+A port the gazetteer marks `same_place_as` another (another spelling, a part of the port, a voyage string;
+ports/curated_port_merges.tsv) is not written as a feature of its own: its names are added to the port it names.
+
 The link to Wikidata is `closeMatch`: the entry is the place the port is at, which is often a town or an
 island, not the harbour. The identifiers do not yet resolve to pages on the site.
 """
@@ -35,6 +38,7 @@ SOURCES = {
     "canadian_trade_tables": ("Canadian trade and navigation tables, 1763-1883 (Global Ghost Acres transcription)", SITE),
     "lloyds_register_1889_90": ("Lloyd's Register of British and Foreign Shipping, 1889-90 (port of registry)", ""),
     "lloyds_register_1830s": ("Lloyd's Register of Shipping, 1830, 1833, 1834 and 1838 (port belonging to, destined voyage, where built); provisional machine reading", ""),
+    "lloyds_register_1830_1900": ("Lloyd's Register of Shipping, 81 volumes 1830-1900 (port belonging to, destined voyage, where built); provisional machine reading", "https://github.com/jburnford/lloyds_register"),
     "urquhart_1910": ("G. D. Urquhart, Dues and Charges on Shipping in Foreign and Colonial Ports, 14th ed., 1910", ""),
 }
 
@@ -53,16 +57,26 @@ def main():
     unknown = {v["source"] for vs in variants.values() for v in vs} - set(SOURCES)
     if unknown:
         raise SystemExit("port_name_variants.tsv names a source with no citation here: " + ", ".join(sorted(unknown)))
+    # a port that is the same place as another (same_place_as) is folded into it: its names join the kept feature
+    folded = defaultdict(list)
+    for p in ports:
+        if p.get("same_place_as"):
+            folded[p["same_place_as"]].append(p["port_id"])
     features = []
     for p in ports:
-        names, years = [], []
-        for v in variants[p["port_id"]]:
+        if p.get("same_place_as"):
+            continue
+        names, years, seen = [], [], set()
+        for v in [v for pid in [p["port_id"]] + folded[p["port_id"]] for v in variants[pid]]:
             if v["name_form"] != "as_recorded" and v["name_form"] != "as_printed":
                 continue      # a printer's shortening or a name with its region attached is not a toponym
             label, url = SOURCES[v["source"]]
             cite = {"label": label}
             if url:
                 cite["@id"] = url
+            if (v["name_as_recorded"], v["source"], v["first_year"], v["last_year"]) in seen:
+                continue
+            seen.add((v["name_as_recorded"], v["source"], v["first_year"], v["last_year"]))
             name = {"toponym": v["name_as_recorded"], "citations": [cite]}
             if v["years_are"] == "attested":
                 name["when"] = span(v["first_year"], v["last_year"])

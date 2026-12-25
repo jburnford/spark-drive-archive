@@ -1,5 +1,9 @@
 # Lloyd's Register: ships followed across volumes, 1830-1900
 
+> **Moved.** This work now lives in its own repository, [jburnford/lloyds_register](https://github.com/jburnford/lloyds_register),
+> with its history, the code, the review notes and the derived tables (81 volumes, 1830-1900). New work happens there;
+> this folder is kept as it was on 2026-12-16 so that nothing pointing here breaks.
+
 Code for reading ship entries out of Lloyd's Register of Shipping and linking the entries for one ship across the yearly volumes. Each ship gets a registry id (`LRS…`) that is kept from one run to the next. This is the second Lloyd's product, after the ports, which feed `ports/lloyds_1830s_ports.tsv` and `ports/lloyds_1889_90_ports.tsv`.
 
 **Status: provisional.**
@@ -44,4 +48,4 @@ See `LINK_REVIEW_2026-12-10_renamings.md`.
 - `LINK_REVIEW_2026-12-10_renamings.md`: the renaming pass, the 1889 row loss, and the tonnage fix, each with before and after figures.
 - `LINK_REVIEW_2026-12-11_continuity.md`: why consecutive volumes link less than they should (columns slipping in Chandra's tables, numberless 1890s rows, the 1834 book), the table realignment that was tried, and the slips rule in the linker, with before and after figures.
 - `LINK_REVIEW_2026-12-13_dashless.md`: 1879 and 1893 Sailing added, and the dropped ditto dash in the 1890s sailing books (masters read as ship names), with before and after figures.
-- `LINK_REVIEW_2026-12-15_1880s_universal.md`: 1882, 1884, 1887, 1888, the 1888 Universal Register, 1897 and 1899 Steamers added, and the Universal Register given its own series, with before and after figures.
+- `LINK_REVIEW_2026-12-15_1880s_universal.md`: 1878, 1880, 1882, 1884, 1887, 1888, the 1888 Universal Register, 1897 and 1899 Steamers added, and the Universal Register given its own series, with before and after figures.

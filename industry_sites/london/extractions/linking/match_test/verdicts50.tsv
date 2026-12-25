@@ -1,0 +1,51 @@
+test_id	stratum	record_id	map_name	verdict	firm	evidence	checked_by
+1	named	os1893_0554	St. George's Brewery	not_found		No brewer on Assam st/Church la; BREWERS lines run together in the Trades parse; outside Suburban N. 1896 coverage	Claude 2026-12-12
+2	named	os1893_0843	Phoenix Printing Ink Works	match	Malcolm Wade & Phoenix Printing Ink Co. Ltd	Street: 60 Glaucus street E.; Glaucus st 3 m from footprint	Claude 2026-12-12
+3	named	os1893_0828	Floor Cloth and Linoleum Manufactory	match	Ridley, Whitley & Co.	"Kelly Suburban N 1896 Pt1 p476 (PDF) Lawrence road, South Tottenham, east side between Clyde rd and West Green rd: ""Ridley, Whitley & Co. floor cloth manufacturers"", next entry ""Tucker William Duncan, timber merchant (Phoenix timber yard)""; map prints LAWREN[CE ROAD], Phoenix Saw Mills and Timber Yard beside the works. Pt2 Trades p470 FLOOR CLOTH MANUFRS: Angel road, Upper Edmonton & Lawrence road, South Tottenham"	Claude 2026-12-12
+4	named	os1893_0672	White Lead Works	not_found		No white lead maker near Glengall rd, Peckham; name hits are Locke, Lancaster (Burdett rd E); outside Suburban N. 1896 coverage	Claude 2026-12-12
+5	named	os1893_0088	Candle & Night Light Works	probable	Field J. C. & J. Ltd, candle makers	Trades: 15 Lambeth Upper Marsh SE; footprint by Carlisle st/Canterbury music hall, next to Upper Marsh	Claude 2026-12-12
+6	named	os1893_0628	Metallic Cask Works	ambiguous	Francis Frederick & Sons / Noakes Benjamin & Co.	Two metallic cask makers SE (2 Parfitt road; Noakes address cut off); need the full entries; outside Suburban N. 1896 coverage	Claude 2026-12-12
+7	named	os1893_0010	Grove Works	match	Carson W. & Sons (colours, paints, varnishes)	Trades/Commercial: Grove works, Battersea SW; footprint at Battersea by Falcon wharf	Claude 2026-12-12
+8	named	os1893_0826	Mount Works (Printing Ink)	match	Pridge (Pride) Alfred, ink manufacturer	Trades: Mount works, High road, Upper Clapton NE; footprint at Upper Clapton. Puckridge & Nephew (goldbeaters' skin) also print Mount works	Claude 2026-12-12
+9	named	os1893_0671	Sauce and Pickle Works	match	Davis John, fish sauce & pickle maker	Street + Trades: Malt street, Old Kent road SE; Malt st 4 m	Claude 2026-12-12
+10	named	os1893_0608	Finsbury Distillery	probable	Bishop & Sons, distillers	Street: 18 Ropemaker st E.C.; map 'Finsbury Distillery' on Ropemaker st. Directory never prints 'Finsbury Distillery'	Claude 2026-12-12
+11	named	os1893_0979	Paper Box Manufactory	ambiguous		Many paper box makers in Hoxton; none on Gopsall st; outside Suburban N. 1896 coverage	Claude 2026-12-12
+12	named	os1893_0498	Victoria Mills (Corn)	probable	Fyfe David Adam	"Kelly Suburban N 1896 Pt1 p452 (PDF) Wharf road, Stratford: only corn firm in the street (""Fyfe David Adam, corn mer""; Pt2 p114 ""corn & forage mer. Wharf rd. Stratford E""); map prints WHARF ROAD 10 m. Directory gives no ""Victoria mills"" and lists him as merchant, not miller; Pt2 Trades MILLERS lists only Hunt Wm. & Jas. (steam), Abbey la. West Ham nearby, and the map prints a separate Abbey Mill (Corn) about 620 m away, so the Hunts fit that mill, not this one"	Claude 2026-12-12
+13	named	os1893_0425	Felt Works	probable	Anderson D. & Son Ltd, roofing felt makers	Trades: 812 Old Ford rd, Bow E; footprint in Bow, Old Ford rd not in the map's 120 m street list	Claude 2026-12-12
+14	named	os1893_0390	Paper Staining Works	not_found		No paper stainer near City rd basin; outside Suburban N. 1896 coverage	Claude 2026-12-12
+15	named	os1893_1010	Carpet Beating Works	not_found		Carpet beaters listed, none at Camberwell station rd; John Knight's works are at Willesden; outside Suburban N. 1896 coverage	Claude 2026-12-12
+16	named	os1893_0137	Ale Brewery	probable	Barclay, Perkins & Co.	Trades (revised parse): BREWERS, Park st. Borough SE; footprint by Clink st/Winchester wharf. Was hidden in a run-together BREWERS line	Claude 2026-12-12
+17	named	os1893_0446	Engine Works	probable	Penn John & Sons Ltd, engineers	Trades: Greenwich SE & Deptford pier; footprint by Penn street/Blackheath hill	Claude 2026-12-12
+18	named	os1893_1114	Hair & Wool Works	not_found		Hair/wool dealers in Bow and Old Ford, none on Dye House la; outside Suburban N. 1896 coverage	Claude 2026-12-12
+19	named	os1893_0589	Bed and Mattress Manufactory	not_found		Bedding makers in St Luke's, none on Banner st/Basket alley; outside Suburban N. 1896 coverage	Claude 2026-12-12
+20	named	os1893_0444	Deptford Brewery	probable	Norfolk Thomas & Sons, brewers	Trades (revised parse): BREWERS, Deptford bridge SE; map also prints Deptford Distillery = Holland & Co., distillers, Deptford bridge	Claude 2026-12-12
+21	named	os1893_0976	Lea Cut Oil Works	probable	Loder Son & Co., oil refiners	Street: St. Anne's row E.; St Anne's row 36 m	Claude 2026-12-12
+22	named	os1893_0372	Imperial Gas Works	not_found		Imperial Gas works, Haggerston: gas company not under a GAS heading with Haggerston; outside Suburban N. 1896 coverage	Claude 2026-12-12
+23	named	os1893_1050	Confectionery Works	not_found		Only retail confectioners round Dockhead; outside Suburban N. 1896 coverage	Claude 2026-12-12
+24	named	os1893_0886	Brush Manufactory	not_found		No brush maker near Wades pl/Ernest st; outside Suburban N. 1896 coverage	Claude 2026-12-12
+25	named	os1893_0083	Jam & Pickle Factory	probable	Crosse & Blackwell Ltd	Street: Belvedere road S.E. entry (truncated in OCR); Brand & Co. (sauce) has 'works, Lambeth' too	Claude 2026-12-12
+26	generic	os1893_0350	Tannery	ambiguous	Steele & Plimmer (curriers) / Junkison Walter (leather manufr)	Both on Rothsay st SE, 0 m; tannery could be either or neither; outside Suburban N. 1896 coverage	Claude 2026-12-12
+27	generic	os1893_0275	Foundry (Iron)	not_found		No ironfounder near Valentine row/Williams pl; outside Suburban N. 1896 coverage	Claude 2026-12-12
+28	generic	os1893_0629	Varnish Works	ambiguous	Dickinson A. J. / Abbott, Abbott & Co.	Varnish makers at Surrey canal, Deptford and Verney road; footprint at Surrey Canal Junction; outside Suburban N. 1896 coverage	Claude 2026-12-12
+29	generic	os1893_0212	Iron Foundry	not_found		Only iron plate workers and smiths on Jacob st; outside Suburban N. 1896 coverage	Claude 2026-12-12
+30	generic	os1893_0089	Oil Factory	not_found		Only oil & colour shops on Millbank st; outside Suburban N. 1896 coverage	Claude 2026-12-12
+31	generic	os1893_0579	Printing Works	not_found		Printers on City rd/East rd, none on New Charles st; outside Suburban N. 1896 coverage	Claude 2026-12-12
+32	generic	os1893_0721	Saw Mill	ambiguous	Norton & Sons / Bridgman A. & Co. / Esdaile & Co.	Three saw mills round City Road basin; outside Suburban N. 1896 coverage	Claude 2026-12-12
+33	generic	os1893_0488	Engineering Works	not_found		Matches only Princes st, Westminster (wrong place); outside Suburban N. 1896 coverage	Claude 2026-12-12
+34	generic	os1893_0895	Bakery	ambiguous		Many bakers on Kentish Town road; none tied to the wharf footprint; outside Suburban N. 1896 coverage	Claude 2026-12-12
+35	generic	os1893_0476	Match Manufactory	match	Bell R. & Co. Ltd, match manufacturers	Trades: offices & works, Bell road, St. Leonard st, Bromley-by-Bow E; bell road 45 m	Claude 2026-12-12
+36	generic	os1893_0110	Printing Works	probable	Clowes William & Sons Ltd, printers	Trades: Duke street, Stamford street SE; footprint on Coin st, ~150 m	Claude 2026-12-12
+37	generic	os1893_1055	Dye Works	not_found		No dyer at Bell la, Wandsworth; outside Suburban N. 1896 coverage	Claude 2026-12-12
+38	generic	os1893_0535	Marble Laundry	not_found		No 'Marble' laundry; outside Suburban N. 1896 coverage	Claude 2026-12-12
+39	generic	os1893_1090	Malthouse	not_found		No maltster at Swan wharf, Fulham; Suburban N. 1896 (pp166-180, reparsed): no maltster on Fulham High st, Church row or the riverside; only lead is the name: Stansfeld & Co., Swan brewery, is on Fulham rd at Walham green (p171), ~1.5 km off, so not tied	Claude 2026-12-12
+40	generic	os1893_1029	Cubitt Town Dry Dock	match	Rait & Gardiner	Trades: Cubitt town dry dock, Wharf road E; map prints CUBITT TOWN DRY DOCK	Claude 2026-12-12
+41	generic	os1893_0537	Saw Mill	probable	Haggis & Sons, saw mills	Trades: 1 Brunswick st, Blackfriars rd SE & 2-6 ...; brunswick street within 120 m	Claude 2026-12-12
+42	generic	os1893_0736	Rope Works	match	Dodd John David, rope maker	Street + Trades: 286A Lynton road, Bermondsey SE; Lynton rd 3 m	Claude 2026-12-12
+43	generic	os1893_0299	Tannery	ambiguous	Moore William (tanner) / Meinhardt & Co. / Roebuck & Garland	All Richardson st, Bermondsey, 11 m; Moore the only 'tanner'; outside Suburban N. 1896 coverage	Claude 2026-12-12
+44	generic	os1893_0346	Curriery	ambiguous	Swift F. & Co. / Morris John (tanner) / Bowron Bros.	Leather dressers and a tanner on Oxley st and Purbrook st, 46 m; outside Suburban N. 1896 coverage	Claude 2026-12-12
+45	generic	os1893_0929	Printing Works	probable	Eyre & Spottiswoode, Queen's printers	Street: East Harding st E.C. (Queen's Printing Office, 9 East Harding st); 12 m	Claude 2026-12-12
+46	generic	os1893_0480	Jam Manufactory	not_found		Only retail confectioners in Bermondsey; outside Suburban N. 1896 coverage	Claude 2026-12-12
+47	generic	os1893_0900	Foundry (iron)	not_found		No ironfounder near Crinan st, King's Cross; outside Suburban N. 1896 coverage	Claude 2026-12-12
+48	generic	os1893_0278	Distillery	not_found		DISTILLERS lines run together; nothing near Pocock st; outside Suburban N. 1896 coverage	Claude 2026-12-12
+49	generic	os1893_0919	Saw Mill	probable	Shephard J. & Co., saw mills	Trades: 36 Bacon st, Spitalfields E; Bacon st 72 m	Claude 2026-12-12
+50	generic	os1893_1076	Malthouse	match	Jupp & Sons	"Kelly Suburban N 1896 Pt1 p56 (PDF) Kew Bridge road, Brentford, south side: after ""here is Spring grove"" and ""here is the bridge"", ""Jupp & Sons, maltsters""; map malthouse 68 m from Kew bridge with GROVE printed 26 m. Jupp also has a malt house in Ferry lane (p54); Pt2 Trades MALTSTERS p525: Jupp & Sons, 84 & 85 High street & Kew Bridge road, Brentford & Strand-on-the-Green, Chiswick (only maltster by the bridge; Sich & Co. are at Lamb brewery, Church street, Chiswick)"	Claude 2026-12-12

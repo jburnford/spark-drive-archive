@@ -98,9 +98,9 @@ mat:leather_dressed	Leather, dressed (curried or tawed)	substance	hides_skins
 mat:leather_japanned	Leather, varnished, japanned or enamelled	substance	hides_skins	
 mat:tobacco_leaf	Tobacco, unmanufactured	substance	foods	
 mat:quicksilver	Quicksilver (mercury)	substance	metals_ores	
-mat:oleine	"Oleine (commercial oleic acid, ""red oil"", ""wool oil"")"	substance	fats_oils	No heading. Evidence: Thorpe 1893 and Lewkowitsch 1904 name it as the candle works' liquid product.
+mat:oleine	"Oleine (commercial oleic acid, ""red oil"", ""wool oil"")"	substance	fats_oils	No customs heading: a home by-product, the liquid acid pressed from the candle works' stearine cakes (Thorpe 1893; Lewkowitsch 1904); its imports are reached through the inputs of candle making.
 mat:rough_fat	Rough fat from slaughterhouses	substance	slaughterhouse_residues	Home material, never passed customs.
-mat:palm_kernel_oil	Palm-kernel oil	substance	fats_oils	"No heading found for the oil; ""Nuts and Kernels for expressing Oil"" (htc:0223) is the seed, not the oil."
+mat:palm_kernel_oil	Palm-kernel oil	substance	fats_oils	"No customs heading for the oil: it was pressed in England from imported kernels (Spons 1882, ii, p. 1408), which the ledgers enter under ""Nuts and Kernels for expressing Oil"" (htc:0223; see mat:palm_kernels). Any oil imported ready made would fall under an unenumerated oil heading."
 mat:ammoniacal_liquor	Ammoniacal (gas) liquor	substance	coal_carbonisation	"Home material; the 1907 Census prints ""Ammoniacal Liquor"" as a product line (Cd. 6320, p. 834)."
 mat:bone_tar	Bone tar	substance	slaughterhouse_residues	
 mat:spent_oxide	Spent oxide of the gasworks	substance	sulphur_materials	Home material.
@@ -260,8 +260,8 @@ mat:tar	Tar	group	resins_gums	Named from its commodity heading; not reviewed as 
 mat:wood_and_timber_hewn_teak	Wood and Timber Hewn Teak	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
 mat:timber_oak	Timber Oak	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
 mat:abaca	Abaca	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
-mat:masts	Masts	substance	timber_wood	Named from its commodity heading; not reviewed as a material.
 mat:cordage_and_cables_coir	Coir cordage and cables	substance	raw_fibres	Named from its commodity heading; not reviewed as a material.
+mat:masts	Masts	substance	timber_wood	Named from its commodity heading; not reviewed as a material. A use, not one wood: white pine from New England and later Canada, and fir from the Baltic and Norway. Before American independence England is said to have had its white pine masts from the American colonies, the finest from Maine (J. E. Defebaugh, History of the Lumber Industry of America, vol. 1 (Chicago, 1906), p. 528, quoting F. A. Michaux, North American Sylva (1810-13)).
 mat:litharge	Litharge	substance	lead_products	Named from its commodity heading; not reviewed as a material.
 mat:cobalt_ore	Cobalt Ore	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
 mat:zaffre	Zaffre	substance	metals_ores	Named from its commodity heading; not reviewed as a material.
@@ -337,14 +337,14 @@ mat:woad	Woad	substance	dyestuffs_pigments	Named from its commodity heading; not
 mat:basic_slag	Basic slag	substance	minerals_clays	Named from its commodity heading; not reviewed as a material.
 mat:oxalic_acid	Oxalic Acid	substance	alkali_acid	Named from its commodity heading; not reviewed as a material.
 mat:soft_soap	Soft soap (potash soap)	substance	fats_oils	"No customs heading of its own: the ledgers print it under ""Soap"" (htc:0094) with hard soap (mat:hard_soap has its own ""Soap, Hard"" heading, htc:1268)."
-mat:caustic_potash	Caustic potash	substance	alkali_acid	No customs heading of its own.
+mat:caustic_potash	Caustic potash	substance	alkali_acid	No customs heading of its own: a home product, bought from the alkali-maker in iron drums (Hurst 1904, p. 27), where larger makers made their own; Thorpe 1893, vol. 3, p. 282 names muriate of potash (mat:muriate_of_potash) as a base for making it.
 mat:muriate_of_potash	Muriate of potash (potassium chloride)	substance	alkali_acid	Stassfurt salt; Thorpe 1893, vol. 3, p. 282 names it as a base for making caustic potash.
 mat:boiled_off_liquor	Boiled-off liquor (silk soap liquor)	substance	fats_oils	A by-product of silk boiling-off, reused in silk dyeing (Hurst 1904, pp. 42, 53).
 mat:sour_milk_whey	Sour milk, buttermilk and sour whey (bleachers' sours)	substance	foods	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:sulphuret_of_lime	Sulphuret of lime (calcareous hepar: lime boiled with brimstone)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:stale_urine	Stale urine (lant)	substance	slaughterhouse_residues	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:fullers_earth	Fuller's earth	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
-mat:sulphate_of_potash	Sulphate of potash	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:sulphate_of_potash	Sulphate of potash	substance	alkali_acid	"Ledger headings ""Potash, Sulphate of"" and, to 1870, the joint muriate, prussiate and sulphate concept; from the Britannica textile pass (2026-12-14)."
 mat:seaweed	Sea-weed (wrack, fucus) for kelp	substance	fish_marine	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:wood_ashes	Wood ashes (for pot and pearl ash)	substance	timber_wood	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:gypsum	Gypsum (raw)	substance	minerals_clays	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
@@ -379,7 +379,7 @@ mat:sulphate_of_zinc	Sulphate of zinc (white vitriol)	substance	alkali_acid	No c
 mat:red_liquor	Red liquor (acetate/pyrolignite of alumina)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:cow_dung	Cow dung (dung beck)	substance	manure_materials	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:dung_substitute	Dung substitutes (silicate, arseniate or phosphate of soda)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
-mat:prussiate_of_potash	Prussiate of potash (yellow)	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
+mat:prussiate_of_potash	Prussiate of potash (yellow)	substance	alkali_acid	"Ledger heading ""Potash, Prussiate of"" (1810 to 1870), in the joint muriate, prussiate and sulphate concept; from the Britannica textile pass (2026-12-14)."
 mat:sulphate_of_alumina	Sulphate of alumina	substance	alkali_acid	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:oil_kind_not_stated	Oil (kind not stated)	substance	fats_oils	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
 mat:teazles	Teazles (fuller's thistle, Dipsacus fullonum)	substance	other	No customs heading linked yet; from the Britannica textile pass (2026-12-14).
@@ -449,3 +449,8 @@ mat:wigs_and_hair_work	Wigs and hair work	substance	animal_fibres_hair	Missing m
 mat:blister_steel	Blister steel (cemented bar)	substance	metals_ores	Missing materials (2026-12-19): draft v2 id.
 mat:bar_iron	Bar iron (wrought iron in merchant bars)	substance	metals_ores	Missing materials (2026-12-19): replaces draft mat:bar_iron_for_conversion_into_steel and mat:swedish_bar_iron (grade, not form).
 mat:puddled_bars	Puddled bars	substance	metals_ores	Missing materials (2026-12-19): printed apart from wrought iron bars in Cd. 6320.
+mat:northern_pine	Northern pine (Scotch or Baltic fir; red or yellow deal)	substance	timber_wood	Pinus sylvestris as the trade knew it: Memel, Riga, Dantzic and Scotch fir, sold sawn as red or yellow deal (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2019). Added from the Stage 2 timber test, 2026-12-21.
+mat:white_deal	White deal (Norway spruce)	substance	timber_wood	Abies excelsa: the white or Christiania deal of the market (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2014). Added 2026-12-21.
+mat:american_white_pine	American white pine (Weymouth pine)	substance	timber_wood	Pinus strobus of Canada and the northern United States, shipped as logs and deals (Waterston 1847, s.v. Pine; Spons ii, 1882, p. 2019); imported into Britain in large logs (McCulloch 1850, p. 1023) and sold there as Quebec yellow pine (Encyclopaedia Britannica 1911, vol. 26, p. 980, for the name). Before the Canadian trade it came to Britain from New England as masts: the finest timber was brought from Maine and particularly from the river Kennebeck, and ordinances of 1711 and 1721 kept mast trees for the Crown (J. E. Defebaugh, History of the Lumber Industry of America, vol. 1 (Chicago, 1906), p. 528, quoting F. A. Michaux, North American Sylva (1810-13)). Earlier than the first slice, so a note and not a link. Added 2026-12-21.
+mat:american_spruce	American spruce	substance	timber_wood	The spruce firs of British North America, as planks and deals (Spons ii, 1882, p. 2021, American white spruce). Added 2026-12-21.
+mat:palm_kernels	Palm kernels	substance	oilseeds	The kernel of the oil-palm nut, shipped from West Africa and crushed in Europe for palm-kernel oil; Spons 1882 calls the same goods palm-nuts.

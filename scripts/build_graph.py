@@ -35,6 +35,10 @@ printed (`places_unplaced`).
 
 Volume titles and printing years: layer2_llm/text/text_volumes.tsv.
 
+Slice 2 (scripts/graph_slice2.py, which describes it): the v5 industry ontology (Trade, Process, Material, with their
+sourced links), the London map (Works, Firm, MapIndustry) and three more evidence layers (Timber Trades Journal,
+archive page counts, Ceylon fertilisers).
+
 Inputs outside the repository (untracked review folders; override with --reviews):
   reviews/2026-12-11/text_pilot/   claims, sections, curated_calico_text_place_links.tsv
   reviews/2026-12-08/handbook_place_pilot/full_run/      handbook place grounding
@@ -473,6 +477,11 @@ def main():
         else:
             stats["commodity_unlinked"] += 1
             unlinked[ck(k.get("commodity_as_printed"))] += 1
+
+    # ------------------------------------------------------------------ slice 2 (scripts/graph_slice2.py)
+    import graph_slice2
+    for k, v in graph_slice2.add(W, ROOT, concepts, gaz, place).items():
+        stats["slice2_" + k] += v
 
     # ------------------------------------------------------------------ places and sources last (collected above)
     # a port with no Wikidata item is its own place (some origins and printed names are linked to it): one node
