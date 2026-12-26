@@ -8,6 +8,7 @@
     rdfs:label "Seal Skins Undressed"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300249785>, <http://www.wikidata.org/entity/Q302780> ;
     skos:broader <id/sub/sub_furs_marin_wd_q302780/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0052 Skins Furs Pelts Seal): Raw seal skins. The ledgers write 'Skins, Undrest, Seal' to 1818, 'Seal, in the hair, not tanned, tawed, or dressed' from 1842 to 1860, and 'Skins, Seal' in the years between and after."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0184" ;
     skos:prefLabel "Seal Skins Undressed"@en ;
@@ -24,6 +25,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "188"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/00/0052/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" ;
     <ontology/substanceHead/#resource> "Seal Skins" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

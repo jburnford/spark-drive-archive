@@ -17,12 +17,14 @@
     <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
     <ontology/groundingStatus/#resource> "grounded_wikidata_v4" ;
     <ontology/harvestMode/#resource> "animal_husbandry" ;
+    <ontology/hasNarrowerKind/#resource> <id/12/1207/#concept>, <id/12/1280/#concept>, <id/13/1310/#concept>, <id/13/1317/#concept>, <id/13/1318/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_pasture" ;
     <ontology/lastAttested/#resource> "1901"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "67"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/09/0935/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;
     <ontology/substanceHead/#resource> "Silk Thrown" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

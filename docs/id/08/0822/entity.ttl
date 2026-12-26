@@ -8,6 +8,7 @@
     rdfs:label "Esparto and other Vegetable Fibres for making Paper"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300014036>, <http://www.wikidata.org/entity/Q928533> ;
     skos:broader <id/sub/sub_bast_plant_wd_q928533/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:1361 Paper Making Materials Esparto and other Vegetable Fibres): The ledgers enter esparto as 'Rags, Esparto' or 'Rags, Esparto and other Vegetable Fibres' to 1892, and under 'Paper-making materials' from 1893."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0822" ;
     skos:prefLabel "Esparto and other Vegetable Fibres for making Paper"@en ;
@@ -23,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "36"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/13/1361/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;
     <ontology/substanceHead/#resource> "Esparto and other Vegetable Fibres for making Paper" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" ;

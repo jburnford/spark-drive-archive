@@ -8,6 +8,7 @@
     rdfs:label "Petroleum Refined"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300013001>, <http://www.wikidata.org/entity/Q22656>, <http://zbw.eu/stw/descriptor/14197-6> ;
     skos:broader <id/sub/sub_fossil_fue_wd_q22656/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0742 Petroleum): Refined petroleum has its own line from 1863 to 1881; from 1882 the ledgers enter petroleum in one line."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1010" ;
     skos:prefLabel "Petroleum Refined"@en ;
@@ -21,6 +22,7 @@
     <ontology/landBasis/#resource> "mineral" ;
     <ontology/lastAttested/#resource> "1881"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/07/0742/#concept> ;
     <ontology/observationCount/#resource> "25"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "refined_extract" ;
     <ontology/sitcCode/#resource> "SITC4_32_33_Mineral_Fuels" ;

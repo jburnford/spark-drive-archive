@@ -8,6 +8,7 @@
     rdfs:label "Zinc Crude"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_8517>, <http://vocab.getty.edu/aat/300011037>, <http://www.wikidata.org/entity/Q758>, <http://zbw.eu/stw/descriptor/14309-0> ;
     skos:broader <id/sub/sub_metals_sem_wd_q758/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0484 Zinc Crude in Cakes): 'Zinc, Crude' is a shorter wording of 'Zinc, Crude, in Cakes', used mainly from 1871 to 1875, when the longer wording is rare."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1180" ;
     skos:prefLabel "Zinc Crude"@en ;
@@ -23,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "18"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "smelted_semi" ;
+    <ontology/sameCommodityAs/#resource> <id/04/0484/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_67_68_Metals" ;
     <ontology/substanceHead/#resource> "Zinc Crude" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

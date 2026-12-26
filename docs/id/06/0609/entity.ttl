@@ -9,7 +9,7 @@
     skos:altLabel "elephant ivory"@en ;
     skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
     skos:definition "The name given to the teeth or tusks of the elephant, and of the walrus or sea-horse. Each male elephant come to maturity has 2 tusks. These are hollow at the root, tapering, and of various sizes, depending principally on the age of the animal. Colour externally yellowish, brownish, and sometimes dark, internally white. The best are large, straight, and light-coloured, without flaws; not very hollow in the stump, but solid and thick. The most esteemed come from Africa, being of a closer texture, and less liable to turn yellow, than those from the East Indies. The trade in London thus divide them:— First sort, weighing 70 lbs. or upwards; second sort, weighing 56 lbs. to 60 lbs.; [J. R. McCulloch, Dictionary of Commerce and Commercial Navigation (1880), scan p. 883]"@en ;
-    skos:editorialNote "Curated fields — definition use: Previous text was only a cross-reference ('See IVORY')."@en ;
+    skos:editorialNote "Curated fields — definition use: Previous text was only a cross-reference ('See IVORY')."@en, "Curated link (narrower kind of htc:0761 Teeth Elephants Sea Cow and Sea Horses): Elephants' teeth have their own line to 1870. From 1871 the ledgers enter them with the sea cow and sea horse teeth ('Teeth, Elephants', Sea Cow, &c.'). Before that the two lines stand side by side."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0609" ;
     skos:prefLabel "Elephants Teeth"@en ;
@@ -23,6 +23,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_wild_hunted" ;
     <ontology/lastAttested/#resource> "1847"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/07/0761/#concept> ;
     <ontology/observationCount/#resource> "58"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" ;

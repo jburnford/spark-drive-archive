@@ -8,6 +8,7 @@
     rdfs:label "Iron Pig"@en ;
     skos:broadMatch <http://www.wikidata.org/entity/Q901785> ;
     skos:broader <id/sub/sub_metals_sem_wd_q901785/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0933 Iron Pig and Puddled): Pig iron has its own line to 1881; from 1882 the ledgers enter 'Iron, Pig and Puddled'."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0342" ;
     skos:prefLabel "Iron Pig"@en ;
@@ -23,6 +24,7 @@
     <ontology/landBasis/#resource> "mineral" ;
     <ontology/lastAttested/#resource> "1901"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/09/0933/#concept> ;
     <ontology/observationCount/#resource> "112"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "smelted_semi" ;
     <ontology/sitcCode/#resource> "SITC4_67_68_Metals" ;
