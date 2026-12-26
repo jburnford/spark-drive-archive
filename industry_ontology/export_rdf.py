@@ -186,7 +186,7 @@ def main():
     for term, label in [("exclusionNote", "what the concept excludes, and the neighbouring concepts to use instead"),
                         ("countsForSlice", "whether the assertion counts as evidence for its slice"),
                         ("notCountedReason", "why the assertion does not count for its slice"),
-                        ("practiceStatus", "practice the passage describes: former, failed, proposed, possible"),
+                        ("practiceStatus", "practice the passage describes: former, failed, proposed, possible, declining (still in use, less than before)"),
                         ("placeNote", "place as the passage gives it (not grounded)"),
                         ("periodNote", "period the passage describes, when it differs from the printing"),
                         ("inputRelation", "how the passage has the input used: transformed into the product, or "

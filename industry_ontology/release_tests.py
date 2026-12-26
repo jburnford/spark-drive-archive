@@ -341,5 +341,20 @@ test("no 1797 link touches a pair the students score first (pairs not named here
 test("a British place is given for every B grade in 1797, and for no T",
      all((_k97(l)["grade"] == "B") == bool(l["place_scope"]) for l in _l97))
 
+# --- 18. the change model (migration/change_model.py) ----------------------------------------------------------------
+_ch = rd("curated/curated_v5_changes.tsv")
+test("a decline still counts, marked as declining (E851, barilla)", L["E851"]["practice"] == "declining" and not why_not(L["E851"]))
+test("'replaced' only where a source says the older thing ended",
+     all(c["extent"] == "wholly" and "ended" in c["older_after"] for c in _ch if c["kind"] == "replaced"))
+test("every change that names an older thing says what became of it", all(c["older_after"] for c in _ch if c["older_label"]))
+test("no change statement touches a pair the students score first (pairs not named here)",
+     not any((c["process_id"], c[k]) in _hp for c in _ch for k in ("older_id", "newer_id")))
+test("sumach is recorded for skins, not hides (CH030)",
+     all(c["process_id"] == "proc:tawing_light_leather" for c in _ch if "mat:shumach" in (c["older_id"], c["newer_id"])))
+test("gambier links are not filed as cutch (R0719, R0726)", all(L[i]["material_ids"] == "mat:gambier" for i in ("R0719", "R0726")))
+test("no evidence is 'not known', never an ending: each 'said ended' names its change",
+     all(not r[s].startswith("said ended") or r[s].split(": ")[1] in {c["change_id"] for c in _ch}
+         for r in rd("build/v5_states.tsv") for s in ("s1797", "s1840", "s1890", "s1907")))
+
 print(f"\n{len(fails)} failed" if fails else "\nall release tests passed")
 sys.exit(1 if fails else 0)

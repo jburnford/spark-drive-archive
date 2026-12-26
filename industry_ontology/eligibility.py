@@ -4,6 +4,9 @@ Used by build_v5.py (coverage), draft/match_proposals.py (proposal matching) and
 coverage table, the draft's statuses and any query agree. A link that does not count stays in the tables and on the
 page; it is only kept out of the counts.
 
+A practice said to be declining still counts: less is not none (user, 2026-12-26). It keeps practice = declining, so no
+query need read it as plain use; the decline itself is a row of curated_v5_changes.tsv.
+
 A link does not count when:
   - it describes foreign practice (evidence_kind foreign_practice);
   - its text was carried over from a printing before its slice (year_scope "text carried over from WORK (YEAR)",
@@ -22,7 +25,7 @@ slice "other role", never "confirmed".
 import re
 
 SLICE_FROM = {"s1797": 1768, "s1840": 1820, "s1890": 1870, "s1907": 1900}
-PRACTICE = {"", "former", "failed", "proposed", "possible"}
+PRACTICE = {"", "former", "failed", "proposed", "possible", "declining"}   # declining: still in use, less than before; it counts
 ROLE_BASIS = {"", "draft"}
 CARRIED = "text carried over"
 _TOLD = re.compile(r"\b(1\d{3})s?\s*\(told in")
@@ -148,7 +151,7 @@ def why_not(link):
     d = dating(link)
     if (link.get("year_scope", "") or "").startswith(CARRIED) and (d["first_from"] is None or d["first_from"] < lo_s):
         return CARRIED
-    if link.get("practice"):
+    if link.get("practice") and link["practice"] != "declining":
         return link["practice"] + " practice"
     iv = d["described"]
     if any(f is not None and lo_s <= f and t <= hi_s for f, t, _ in iv):
