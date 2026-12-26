@@ -31,9 +31,11 @@ never an output.
 
 ## Slices
 
-A link belongs to the slice of its source's printing year: `s1840` (c. 1840–60, printed to 1869), `s1890` (c. 1890,
+A link belongs to the slice of its source's printing year: `s1797` (c. 1797, printed 1768–1819; read from the
+Britannica 3rd edition), `s1840` (c. 1840–60, printed 1820–1869), `s1890` (c. 1890,
 printed 1870–1899), `s1907` (1907, printed 1900 on; Cd. 6320 was printed in 1912). For a multi-volume edition cited
-by its span, the span's last year is used.
+by its span, the span's last year is used. `s1797` rests on one work, so a process with nothing there is not a gap.
+Its links say what was done, never why it was thought to work: the chemistry and botany of 1797 are not our claims.
 
 ## Rights
 

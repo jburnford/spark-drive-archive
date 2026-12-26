@@ -323,5 +323,23 @@ _cand = {(r["concept_id"], _nl(r["label"])) for r in rd("curated/curated_v5_labe
 test("unattested label candidates are not published as alternative labels",
      not {(c, k) for k, v in _own.items() for c in v} & _cand)
 
+# --- 17. the 1797 slice (migration/eb1797_links.py): the 3rd edition and its Supplement, practice only --------------------
+_c97 = {r["claim"]: r for r in rd("migration/inputs/eb1797_claims_20261225.tsv")}
+_l97 = [l for l in L.values() if l["slice"] == "s1797"]
+_k97 = lambda l: _c97.get(l["placement_basis"].rsplit("claim ", 1)[-1])
+test("every 1797 link comes from one accepted claim, quote for quote",
+     len(_l97) == len(_c97) and all(_k97(l) and _k97(l)["quote"] == l["quote"] for l in _l97))
+test("1797 links cite the 3rd edition (1797) or its Supplement (1801)",
+     all(l["source_year"] in ("1797", "1801") and l["source_year"] in l["source_citation"] for l in _l97))
+_b97 = [l["link_id"] for l in _l97 if bool(l["practice"]) == (not why_not(l))]
+test("a 1797 link counts unless its practice was already past, reprinted or not", not _b97, ", ".join(_b97[:20]))
+test("text first printed in 1771 is dated 1771 (E731 as reprinted in 1797)",
+     all(dating(l)["first_from"] == int(_k97(l)["first_printed"]) for l in _l97 if _k97(l)["first_printed"] == "1771"))
+_hp = {(L[i]["process_id"], m) for i in _held for m in L[i]["material_ids"].split("; ")}
+test("no 1797 link touches a pair the students score first (pairs not named here)",
+     not any((l["process_id"], m) in _hp for l in _l97 for m in l["material_ids"].split("; ")))
+test("a British place is given for every B grade in 1797, and for no T",
+     all((_k97(l)["grade"] == "B") == bool(l["place_scope"]) for l in _l97))
+
 print(f"\n{len(fails)} failed" if fails else "\nall release tests passed")
 sys.exit(1 if fails else 0)

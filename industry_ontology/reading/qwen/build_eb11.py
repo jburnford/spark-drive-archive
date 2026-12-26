@@ -15,7 +15,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from build_sections import Index, HERE, ONT, words
 from build_confirm import names, present, SYN, GENERIC
-from eb11 import articles, pieces, cite
+import importlib, os
+EB = importlib.import_module(os.environ.get("EB_SOURCE", "eb11"))      # eb11, or eb3 for the 1797 pass
+articles, pieces, cite = EB.articles, EB.pieces, EB.cite
 from parse_raw import answer
 from eligibility import why_not
 
@@ -134,7 +136,7 @@ def main():
             keep = ps if len(ps) <= 4 else sorted(sorted(ps, key=lambda p: -value(p[1]))[:6])
             for i, t in keep:
                 if n < a.max_chars * 0.75 and (value(t) or i == 0): take(art, i, t)
-        found = [(s, d) for s, d in ix["making" if proc else "all"].search(ts, [k["label"][c].lower()], top=60)]
+        found = [(s, d) for s, d in ix["making" if proc and EB.__name__ == "eb11" else "all"].search(ts, [k["label"][c].lower()], top=60)]
         found = sorted(((value(d["text"]) + s / 10, d) for s, d in found if value(d["text"])), key=lambda x: -x[0])
         for s, d in found[: 12 if not proc else 6]: take(d["art"], d["i"], d["text"])
         if not chosen: return None

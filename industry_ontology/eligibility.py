@@ -12,13 +12,16 @@ A link does not count when:
   - the passage says the practice was former, failed, proposed or merely possible (column `practice`);
   - the passage describes a period before its slice (year_scope "describing 1800", "1820s (told in 1893)").
 
+The first slice opens with the first Britannica (1768-71), so a 1797 passage that repeats it counts for s1797, dated by
+that first printing. What the sources of the time believed about why a practice worked is no part of a link.
+
 Roles are separate from eligibility: role() gives the role a link can confirm. An output with no rank (yield_kind
 blank) and a role the reader did not find stated (role_basis "draft") confirm no role of their own: they mark the
 slice "other role", never "confirmed".
 """
 import re
 
-SLICE_FROM = {"s1840": 1820, "s1890": 1870, "s1907": 1900}
+SLICE_FROM = {"s1797": 1768, "s1840": 1820, "s1890": 1870, "s1907": 1900}
 PRACTICE = {"", "former", "failed", "proposed", "possible"}
 ROLE_BASIS = {"", "draft"}
 CARRIED = "text carried over"
@@ -41,7 +44,7 @@ def carried_from(year_scope):
     return int(years[-1]) if years else None
 
 
-SLICE_TO = {"s1840": 1869, "s1890": 1899, "s1907": 1912}   # s1907 closes with the Census report (Cd. 6320, 1912)
+SLICE_TO = {"s1797": 1819, "s1840": 1869, "s1890": 1899, "s1907": 1912}   # s1907 closes with the Census report (Cd. 6320, 1912)
 _YEAR = re.compile(r"\b(1\d{3})(s)?(?:-(\d{2,4}))?(?!\d)")
 _CONT = re.compile(r"\b(from|since|after|onwards)\b")
 

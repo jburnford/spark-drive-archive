@@ -32,7 +32,7 @@ OUT = HERE / "build"
 GROUND = REPO / "human_trade/layer1_human/grounding"
 CUST4 = REPO / "layer2_llm/cust4/cust4_observations.tsv.gz"
 
-SLICES = {"s1840": "c. 1840–60", "s1890": "c. 1890", "s1907": "1907"}
+SLICES = {"s1797": "c. 1797", "s1840": "c. 1840–60", "s1890": "c. 1890", "s1907": "1907"}
 FUNCTIONS = {"extraction", "cultivation_husbandry", "processing", "assembly", "utility_service"}
 DEVELOPMENTS = {"established", "mechanized", "expanded", "newly_introduced", "undetermined"}
 TRADE_STATUS = {"in_cop", "merged", "outside_cop"}
@@ -231,6 +231,8 @@ def main():
             ins = {m for l in ls if l["direction"] == "input" for m in l["material_ids"].split("; ")}
             outs = {m for l in ls if l["direction"] == "output" for m in l["material_ids"].split("; ")}
             expected = "yes"
+            if s == "s1797":
+                expected = "check"      # one source, and many processes had not begun: silence is not a gap
             if s == "s1840" and "newly_introduced" in dev:
                 expected = "check"      # may not have existed yet: a finding, not a gap, once a source says so
             if s == "s1907" and "historical" in p["census_status"]:
