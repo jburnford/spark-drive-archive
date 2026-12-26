@@ -27,6 +27,8 @@ never an output.
 | `curated_v5_retired_ids.tsv` | draft process id folded or split by the review, and what replaced it |
 | `curated_v5_materials.tsv`, `curated_v5_material_commodity_crosswalk.tsv`, `curated_v5_sectors.tsv` | material, its mapping to a commodity heading, sector; carried over from v4, with materials since split, added and remapped by the scripts in `migration/` |
 | `curated_v5_definitions.tsv` | definition, scope note, exclusion note and period names of a process or material |
+| `curated_v5_changes.tsv` | change statement: one source saying something was introduced, joined, gained on another, replaced it, declined, ended, moved its supply, changed its function or persisted; with the quote, how its date is known, what became of the older thing, and a check against other evidence |
+| `curated_v5_meanings.tsv` | sense of a word that meant different things at different times (soda, terra japonica, finery, steel) |
 | `curated_v5_link_reviews.tsv` | review event of a link (a log; `reviews.py` picks the current grade) |
 
 ## Slices
@@ -36,6 +38,20 @@ Britannica 3rd edition), `s1840` (c. 1840–60, printed 1820–1869), `s1890` (c
 printed 1870–1899), `s1907` (1907, printed 1900 on; Cd. 6320 was printed in 1912). For a multi-volume edition cited
 by its span, the span's last year is used. `s1797` rests on one work, so a process with nothing there is not a gap.
 Its links say what was done, never why it was thought to work: the chemistry and botany of 1797 are not our claims.
+
+## Change
+
+Links say what was used, and when. Change statements say that something altered. Rules:
+
+- **Most changes were partial, so overlap is the default.** A newer material `joined` the older one or `gained_on` it.
+  `replaced` needs a source saying the older one ended, and the build checks this. `older_after` says what is known of it.
+- **A decline is still use.** A link whose quote reports a decline has `practice = declining`: it counts, marked as reduced.
+- **Silence is not an ending.** `build/v5_states.tsv` gives each process and material, by slice, as attested, declining,
+  said ended (with the statement) or not known.
+- **A statement is a claim.** Sources disagree and both stay, with `check_result`. A date from the printing means "by then".
+- An ending has a scope: one works, one use, or everywhere. A law is a cause, with its own statement.
+
+The first statements cover four cases (soap alkali, blue dye, wrought iron, tanning). They are not yet in the RDF export.
 
 ## Rights
 

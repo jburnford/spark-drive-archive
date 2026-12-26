@@ -9,6 +9,7 @@ industry_ontology/build/:
   v5_coverage.tsv                   per process and slice: attested inputs and outputs, sources, reading-list rows
   v5_census_headings.tsv            census occupation headings related to each process
   v4_to_v5_crosswalk.tsv            every v4 process and industry id, and where it went
+  v5_states.tsv                     per process, material and slice: attested, declining, said ended, or not known
   graph.json                        for the industry network page
   hubs.json                         materials with their links by slice
   v5_counts.json                    summary counts
@@ -26,7 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
-from eligibility import why_not, PRACTICE, ROLE_BASIS
+from eligibility import why_not, PRACTICE, ROLE_BASIS, SLICE_TO
 CUR = Path(os.environ.get("V5_CURATED", HERE / "curated"))   # override only to test the checks
 OUT = HERE / "build"
 GROUND = REPO / "human_trade/layer1_human/grounding"
@@ -68,7 +69,35 @@ def short(name):
     return s
 
 
+CHANGE_KINDS = {"introduced", "joined", "gained_on", "replaced", "declined", "ended", "supply_shift", "function_changed", "persisted"}
+CHECKS = ("agrees", "conflict", "unclear", "not checked")
+
+
+def check_changes(check, changes, meanings, P, M):
+    """The change model's rules. Most changes were partial, so overlap is the default."""
+    known = set(P) | set(M)
+    check(len({c["change_id"] for c in changes}) == len(changes), "duplicate change ids")
+    for c in changes:
+        cid = c["change_id"]
+        check(c["kind"] in CHANGE_KINDS, f"{cid}: kind {c['kind']!r}")
+        check(not c["process_id"] or c["process_id"] in P, f"{cid}: process {c['process_id']!r}")
+        for side in ("older", "newer"):
+            check(not c[side + "_id"] or c[side + "_id"] in known, f"{cid}: {side}_id {c[side + '_id']!r}")
+        check(c["older_label"] or c["newer_label"], f"{cid}: nothing changed")
+        check(c["quote"].strip() and c["source_citation"].strip() and c["source_year"].isdigit(), f"{cid}: quote, citation or year missing")
+        check(c["date_basis"] in ("stated", "printing"), f"{cid}: date_basis {c['date_basis']!r}")
+        check(c["check_result"].startswith(CHECKS), f"{cid}: check_result {c['check_result']!r}")
+        check(c["kind"] != "replaced" or (c["extent"] == "wholly" and "ended" in c["older_after"]),
+              f"{cid}: 'replaced' needs a source saying the older thing ended; use joined or gained_on")
+        check(not c["older_label"] or c["older_after"].strip(), f"{cid}: say what is known of the older thing afterwards")
+    for m in meanings:
+        for x in multi(m["stands_for"]):
+            check(x in known, f"{m['meaning_id']}: stands for unknown {x}")
+
+
 def main():
+    changes = rd("curated_v5_changes.tsv")
+    meanings = rd("curated_v5_meanings.tsv")
     trades = rd("curated_v5_trades.tsv")
     procs = rd("curated_v5_processes.tsv")
     places = rd("curated_v5_process_trades.tsv")
@@ -177,6 +206,7 @@ def main():
     for x in xwalk:
         check(x["material_id"] in M, f"crosswalk material {x['material_id']!r}")
         check(x["relation"] in XW_RELATIONS, f"crosswalk relation {x['relation']!r} ({x['material_id']} {x['concept_id']})")
+    check_changes(check, changes, meanings, P, M)
     if err:
         print(f"{len(err)} check(s) failed:", file=sys.stderr)
         for e in err[:60]:
@@ -276,6 +306,27 @@ def main():
     wr("v5_coverage.tsv", cov_fields, cov)
     wr("v5_census_headings.tsv", list(heads[0].keys()), heads)
 
+    # states: what is known of each input in each slice. No evidence is "not known", never "gone".
+    att, dec = defaultdict(list), defaultdict(list)
+    for l in links:
+        if l["process_id"] and l["direction"] == "input" and not why_not(l):
+            for m in l["material_ids"].split("; "):
+                (dec if l["practice"] == "declining" else att)[l["process_id"], m, l["slice"]].append(l["link_id"])
+    ended = {}
+    for c in changes:
+        if c["kind"] in ("ended", "replaced") and c["extent"] == "wholly" and c["older_id"] in M and not c["check_result"].startswith("conflict"):
+            ended[c["process_id"], c["older_id"]] = c
+    st = []
+    for pid, m in sorted({(k[0], k[1]) for k in [*att, *dec]} | set(ended)):
+        row = {"process_id": pid, "material_id": m, "changes": "; ".join(c["change_id"] for c in changes
+               if c["process_id"] == pid and m in (c["older_id"], c["newer_id"]))}
+        for s in SLICES:
+            c = ended.get((pid, m))
+            row[s] = ("attested: " + ", ".join(att[pid, m, s]) if att[pid, m, s] else "declining: " + ", ".join(dec[pid, m, s]) if dec[pid, m, s]
+                      else ("said ended, unchecked: " if c["check_result"].startswith("not checked") else "said ended: ") + c["change_id"] if c and int(c["to_year"] or c["source_year"]) <= SLICE_TO[s] else "not known")
+        st.append(row)
+    wr("v5_states.tsv", ["process_id", "material_id", *SLICES, "changes"], st)
+
     # v4 -> v5 crosswalk
     xw = []
     v4p = defaultdict(set)
@@ -341,7 +392,8 @@ def main():
     g_secs = [{"id": s["sector_id"], "label": s["sector_label"], "section": s["section"]} for s in sectors]
     g_cov = [{k: r.get(k, "") for k in cov_fields} for r in cov]
     graph = {"version": "v5", "slices": [{"id": k, "label": v} for k, v in SLICES.items()], "sectors": g_secs,
-             "industries": g_trades, "materials": g_mats, "links": g_links, "coverage": g_cov}
+             "industries": g_trades, "materials": g_mats, "links": g_links, "coverage": g_cov,
+             "changes": changes, "meanings": meanings}
     json.dump(graph, open(OUT / "graph.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     # ---------------------------------------------------------------- hubs.json (materials by slice)
@@ -370,6 +422,7 @@ def main():
         "links_not_counted": Counter(why_not(l).split(",")[0] for l in links if why_not(l)),
         "links_role_not_stated": sum(1 for l in links if l.get("role_basis") == "draft"),
         "outputs_unranked": sum(1 for l in links if l["relation"] == "yields" and not l["yield_kind"]),
+        "changes": Counter(c["kind"] for c in changes),
         "reading_list": len(reading),
         "processes_covered": sum(1 for r in cov if r.get("covered") == "yes"),
         "processes_with_any_link": sum(1 for p in procs if n_links_p[p["process_id"]]),

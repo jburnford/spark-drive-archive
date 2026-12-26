@@ -495,6 +495,7 @@ E1185__q1	evidence	E1185		e765e5f673462ca7	current		2026-12-17	seeded from 2b208
 E1186	assertion	E1186	mat:valonia		current		2026-12-17	seeded from 2b208ccb
 E1186__q1	evidence	E1186		9b60c19abe30e684	current		2026-12-17	seeded from 2b208ccb
 E1187	assertion	E1187	mat:cutch		current		2026-12-17	seeded from 2b208ccb
+E1187__m2	assertion	E1187	mat:gambier		current		2026-12-26	curated_v5_links.tsv
 E1187__q1	evidence	E1187		541e83e259a4e763	current		2026-12-17	seeded from 2b208ccb
 E1188	assertion	E1188	mat:myrabolans		current		2026-12-17	seeded from 2b208ccb
 E1188__q1	evidence	E1188		79c8881c109d6b7f	current		2026-12-17	seeded from 2b208ccb
@@ -3213,7 +3214,8 @@ R0717	assertion	R0717	mat:shumach		current		2026-12-17	seeded from 2b208ccb
 R0717__q1	evidence	R0717		7e84181a62871a47	current		2026-12-17	seeded from 2b208ccb
 R0718	assertion	R0718	mat:mimosa_bark		current		2026-12-17	seeded from 2b208ccb
 R0718__q1	evidence	R0718		d9ff0d643f83d8fe	current		2026-12-17	seeded from 2b208ccb
-R0719	assertion	R0719	mat:cutch		current		2026-12-17	seeded from 2b208ccb
+R0719	assertion	R0719	mat:cutch		superseded	R0719__m2	2026-12-26	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0719__m2	assertion	R0719	mat:gambier		current		2026-12-26	curated_v5_links.tsv
 R0719__q1	evidence	R0719		865e9f9eec66a2d7	current		2026-12-17	seeded from 2b208ccb
 R0720	assertion	R0720	mat:divi_divi		current		2026-12-17	seeded from 2b208ccb
 R0720__q1	evidence	R0720		662694e67424dff2	current		2026-12-17	seeded from 2b208ccb
@@ -3227,7 +3229,8 @@ R0724	assertion	R0724	mat:lime		current		2026-12-17	seeded from 2b208ccb
 R0724__q1	evidence	R0724		754589aa5231ec2c	current		2026-12-17	seeded from 2b208ccb
 R0725	assertion	R0725	mat:pigeon_dung		current		2026-12-17	seeded from 2b208ccb
 R0725__q1	evidence	R0725		1de84187df62fbba	current		2026-12-17	seeded from 2b208ccb
-R0726	assertion	R0726	mat:cutch		current		2026-12-17	seeded from 2b208ccb
+R0726	assertion	R0726	mat:cutch		superseded	R0726__m2	2026-12-26	seeded from 2b208ccb; material no longer on the link (curated_v5_links.tsv)
+R0726__m2	assertion	R0726	mat:gambier		current		2026-12-26	curated_v5_links.tsv
 R0726__q1	evidence	R0726		865e9f9eec66a2d7	current		2026-12-17	seeded from 2b208ccb
 R0727	assertion	R0727	mat:bichromate_of_potash		current		2026-12-17	seeded from 2b208ccb
 R0727__q1	evidence	R0727		c8ed5d28b855673e	current		2026-12-17	seeded from 2b208ccb

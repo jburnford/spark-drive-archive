@@ -7,6 +7,8 @@ Nodes                                         Relationships
   Process      {id: proc:…}                      (Process|Trade)-[:TAKES|YIELDS {link_id, counts, …, quote}]->(Material)  (from the Trade when the quote names no process)
   Material     {id: mat:…}                       (Material)-[:MAPS_TO {relation, basis}]->(Commodity)
   MapIndustry  {id: draft:…}  the map's list     (MapIndustry)-[:MAY_BE_TRADE {relation, basis, processes}]->(Trade)
+  Change       {id: CH001}  a dated claim that   (Change)-[:IN_PROCESS]->(Process), (Change)-[:OLDER|NEWER {as_stated}]->(Material|Process)
+               something changed
   Works        {id: os1893_0565}  one OS label   (MapIndustry)-[:WITHIN {relation}]->(Industry)   the 18 of slice 1
   Firm         {id: firm:…}                      (Works)-[:CLASSED_AS {basis}]->(MapIndustry)
   TtjRoute     shipments between two ports       (Firm)-[:NAMED_AT {check, how, note}]->(Works)
@@ -22,6 +24,8 @@ What a path means, and does not:
   * TAKES and YIELDS carry `counts` (industry_ontology/eligibility.py): false for foreign practice, text carried over
     from an earlier printing, and former or failed practice. Filter on it before treating a link as practice in its
     slice. `grade` is the reviewed grade where a review is logged.
+  * A Change is one source's claim, with `check_result`. Most were partial: `joined` and `gained_on` leave the older thing in
+    use, and `older_after` says what is known of it. TAKES with practice = declining counts, as reduced use.
   * MAPS_TO.relation keeps the crosswalk's own word. `joint_heading` and `aggregate` mean a value under the heading is
     not all this material's (Tallow and Stearine): never add such a Flow to the material in full.
   * TtjRoute has no product and TtjCargo has no destination. They are separate node types and share only a port and
@@ -127,6 +131,18 @@ def add(W, root, concepts, gaz, place):
                      grade.get(l["link_id"], ""), l["evidence_kind"], l["place_scope"], l["year_scope"], l["practice"],
                      l["material_label"], l["source_citation"], l["quote"]])
             stats["link_" + ("yields" if out else "takes") + ("" if not why else "_not_counted")] += 1
+    # ------------------------------------------------------------------ change statements
+    cf = ["case", "kind", "extent", "when_stated", "from_year", "to_year", "date_basis", "place", "reason", "older_after",
+          "source_year", "first_printed", "source_citation", "quote", "check_result", "check_note"]
+    for r in read_tsv(cur / "curated_v5_changes.tsv"):
+        W.write("change", ["id:ID"] + cf + [":LABEL"], [r["change_id"]] + [r[k] for k in cf] + ["Change"])
+        stats["changes"] += 1
+        if r["process_id"] in procs:
+            W.write("rel_change_process", R3, [r["change_id"], r["process_id"], "IN_PROCESS"])
+        for side in ("older", "newer"):
+            if r[side + "_id"] in mats or r[side + "_id"] in procs:
+                W.write("rel_change_" + side, R3 + ["as_stated"],
+                        [r["change_id"], r[side + "_id"], side.upper(), r[side + "_label"]])
     # why an input has no customs heading: made by another process here, or not yet decided
     for mid in sorted(inputs - mapped):
         stats["input_unmapped_" + ("made_by_a_process" if mid in outputs else "no_route")] += 1
