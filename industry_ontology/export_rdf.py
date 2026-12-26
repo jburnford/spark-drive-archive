@@ -43,7 +43,7 @@ BASE = "https://jimclifford.ca/spark-drive-archive/"
 CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 PILOT = ["proc:brewing", "proc:lime_burning", "proc:iron_smelting", "proc:grain_milling",
          "proc:worsted_alpaca_mohair_spinning", "proc:soap_making", "proc:soft_soap_boiling", "proc:tanning"]
-SLICES = {"s1840": ("to 1869 (baseline c. 1840-1860)", "1820/1869"), "s1890": ("1870-1899 (c. 1890)", "1870/1899"),
+SLICES = {"s1797": ("to 1819 (baseline c. 1797)", "1768/1819"), "s1840": ("to 1869 (baseline c. 1840-1860)", "1820/1869"), "s1890": ("1870-1899 (c. 1890)", "1870/1899"),
           "s1907": ("1900 on (1907 Census of Production)", "1900/1912")}
 rd = lambda p: list(csv.DictReader(open(p, encoding="utf-8"), delimiter="\t"))
 slug = lambda cid: cid.split(":", 1)[1]
