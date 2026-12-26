@@ -19,8 +19,9 @@
     "curated_cust4_class_remainders.tsv": 115,
     "curated_cust4_concepts_by_origin.tsv": 5,
     "curated_cust4_hand_checked_figures.tsv": 15,
-    "curated_cust4_heading_crosswalk.tsv": 2310,
+    "curated_cust4_heading_crosswalk.tsv": 2311,
     "curated_cust4_ledger_files.tsv": 90,
+    "curated_cust4_lines_under_wrong_heading.tsv": 1,
     "curated_cust4_minted_concepts.tsv": 139,
     "curated_cust4_minted_places.tsv": 2,
     "curated_cust4_origin_crosswalk.tsv": 1875,
@@ -208,7 +209,7 @@
       "bytes": 345036
     },
     "human_trade/layer1_human/grounding/open_empire_layer1_skos_v4.html": {
-      "sha256": "cfc03ba76d0209a6bedab2f553623be7a85bf93c819887ccd98c3dbba258b44f",
+      "sha256": "e7a65b3ffb7ff03fb5b5121aafe1674a0b40b2df0c5cf6d000c31ef0096b8789",
       "bytes": 4633388
     },
     "human_trade/layer1_human/grounding/place_year_polities.tsv": {
@@ -252,7 +253,7 @@
       "bytes": 4348312
     },
     "docs/index.html": {
-      "sha256": "cfc03ba76d0209a6bedab2f553623be7a85bf93c819887ccd98c3dbba258b44f",
+      "sha256": "e7a65b3ffb7ff03fb5b5121aafe1674a0b40b2df0c5cf6d000c31ef0096b8789",
       "bytes": 4633388
     },
     "docs/data/global-ghost-acres.ttl.gz": {
@@ -308,8 +309,8 @@
       "bytes": 8080
     },
     "layer2_llm/cust4/CUST4_INGEST_REPORT.md": {
-      "sha256": "b189592a4cbe4c522d47327b290324180cc0d66d3e26118d6e603d591ec1e919",
-      "bytes": 26955
+      "sha256": "57e55b8b5d7373f61ab870cbd1fc2be8bca3277aab10359fbad08d25e26e94a9",
+      "bytes": 26990
     },
     "layer2_llm/cust4/CUST4_TWO_READINGS_REPORT.md": {
       "sha256": "ab0079f5ed6f144683cbbd64bd1cabe416086924b232b112e9765de74b8c6c0a",
@@ -324,8 +325,8 @@
       "bytes": 30414
     },
     "layer2_llm/cust4/README.md": {
-      "sha256": "8bf42d2fbe399e607f6a16df4cec7e5e7209fc161eac9b74628f79789300e1ff",
-      "bytes": 47938
+      "sha256": "5587ce987363cce66ff23532c8cfd4d85aab5986a49290550eabab1f6367fd50",
+      "bytes": 48507
     },
     "layer2_llm/cust4/UKTRADE_UPSTREAM_NOTES.md": {
       "sha256": "067041f5a46087bee0cdab1aae15953626429d61999a6c37c2e50647ae754c70",
@@ -352,12 +353,16 @@
       "bytes": 4461
     },
     "layer2_llm/cust4/curated_cust4_heading_crosswalk.tsv": {
-      "sha256": "b856ff5053ea321eff385f1a23b8e0e1f3c201022385487375da69012bbf9563",
-      "bytes": 565496
+      "sha256": "86bbc0753dc7e18b80c939b33cf6a530c4f673190021c66911bbfa47feb00aa2",
+      "bytes": 565834
     },
     "layer2_llm/cust4/curated_cust4_ledger_files.tsv": {
       "sha256": "876ed8f2b5af39135b3758ee79f3b30f63491e7ee6c2feea4df6f87876430b55",
       "bytes": 21228
+    },
+    "layer2_llm/cust4/curated_cust4_lines_under_wrong_heading.tsv": {
+      "sha256": "fe6c50e4da3b24051649ef260d52765ea5e9be7e7c86f0bbe87c088cd7f90141",
+      "bytes": 659
     },
     "layer2_llm/cust4/curated_cust4_minted_concepts.tsv": {
       "sha256": "6c0072885afca52107cce485ac52d45ade0000edae704eb428df802e99687009",
@@ -404,8 +409,8 @@
       "bytes": 6544
     },
     "layer2_llm/cust4/curated_uktrade_label_crosswalk.tsv": {
-      "sha256": "98ce464ce352777acc109ce79cbda258369b47912e2f6168185dcbad53737232",
-      "bytes": 332702
+      "sha256": "8065086b409bfe7a6a454c4a7d2a72edad2b4b11fa6cdd87526abb42413521aa",
+      "bytes": 332606
     },
     "layer2_llm/cust4/curated_uktrade_origin_crosswalk.tsv": {
       "sha256": "fbfece7508bccdacec6b28989f36f4ac253a0f37e47a2c6066dba9b7152c50e1",
@@ -416,12 +421,12 @@
       "bytes": 82156
     },
     "layer2_llm/cust4/cust4_headings.tsv": {
-      "sha256": "c79f45003cf03f0fbc29c948e590fd5c867136a188dc3aa18dff6d51aabe64ad",
-      "bytes": 33215419
+      "sha256": "8d68ba828aff2f91b35cab47415e5233e58595ea3ac98e08288ee24c4d2d06d9",
+      "bytes": 33215675
     },
     "layer2_llm/cust4/cust4_observations.tsv.gz": {
-      "sha256": "59c6514e602fd3be2ae97f24256529a27e331e2aef237ab7277778e4526cff6b",
-      "bytes": 40995215
+      "sha256": "ad1bd16041c7976927e2412faa3785a6360fec8be13db125db6bb362de8a4690",
+      "bytes": 40995307
     },
     "layer2_llm/cust4/cust4_origins.tsv": {
       "sha256": "1e6b84ef13e46bf5e6ccbd3437af62467cc17f2edac59bcf3d918dde85f150ef",
@@ -432,8 +437,8 @@
       "bytes": 36918
     },
     "layer2_llm/cust4/cust4_review_queue.tsv": {
-      "sha256": "8a4cb954e93120634b126b067277e1e2382a3573f80b81b99fb51f326084bdf3",
-      "bytes": 3821490
+      "sha256": "073318d89b20eef0239c20bc103d46319c99347aaf3cd962469b22fb757337db",
+      "bytes": 3821324
     },
     "layer2_llm/cust4/cust4_two_readings.tsv": {
       "sha256": "5f3c6927eba888bc9bf27c61e30b649cb5d9fc540a7814b18bdc689a44186c81",
@@ -820,8 +825,8 @@
       "bytes": 750431
     },
     "docs/data/cust4-map.json": {
-      "sha256": "21ad9cf05ac7f92ba68c605072f62e7c9806002646d7bc273c3350137c6c2912",
-      "bytes": 20552583
+      "sha256": "8540a54a1437bf5a7fa4a860bf01182c29af8e1ddb5a5486ae41aac0bec03721",
+      "bytes": 20553213
     },
     "docs/data/cust4-supplying-ports.json": {
       "sha256": "745bbce380454d16aa27a2a51716e1de6fd08f5b6645c7e92eac1c719a5c0abe",

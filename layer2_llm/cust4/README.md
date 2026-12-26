@@ -41,6 +41,7 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `curated_cust4_heading_crosswalk.tsv` | Curated heading-to-concept decisions, each with a rationale. |
 | `curated_cust4_minted_concepts.tsv` | Concepts defined from ledger headings that the vocabulary did not name, each placed in a commodity group with a rationale. |
 | `curated_cust4_concepts_by_origin.tsv` | A concept that is a different commodity when it comes from a given place: the ledgers' "Teak" from West Africa is African oak (*Oldfieldia africana*), not teak, and is moved to African Teak (African Oak). Each row names the concept and the place by their labels, and the build stops if either no longer matches. |
+| `curated_cust4_lines_under_wrong_heading.tsv` | Lines the clerk wrote against the wrong printed heading, where the ledger's own abstract shows which heading they belong to (1888: Victoria's tallow, written on the line for tar), with the evidence for each. The wording stays as printed; the concept and unit are corrected. A row that no longer fits its line stops the build. |
 | `curated_cust4_class_prefixes.tsv` | Class headings of the ledger and the concept a line under them falls back to. |
 | `curated_cust4_class_remainders.tsv` | For a class heading followed by words that name a concept of their own (*Fruit, Oranges*; *Oils, Linseed*), whether the line goes to that concept (`remainder`) or stays with the class (`class`, as for *Oil, Linseed*, which is linseed oil, not linseed). A pair not in the table stops the build. |
 | `curated_cust4_ledger_files.tsv` | How many image files each year's ledger is held in. A year with fewer parts in the build is partly transcribed, and is left off the map and the chart over time for now. |
@@ -180,7 +181,9 @@ an empty `ledger_page`, carry the flag `ledger_page_not_read`, and are cited by 
    Where the words after the class name a concept of their own, `curated_cust4_class_remainders.tsv` decides:
    `rule_class_prefix_remainder` sends *Fruit, Oranges* to *Oranges*; a `class` row keeps *Wool, Cotton* (cotton
    wool, not sheep's wool) or *Oil, Linseed* with the class.
-8. `not_commodity`, `new_concept_needed` (curated), or `unmapped`.
+8. `ledger_abstract_heading`: the line was written against the wrong heading, by the ledger's own abstract
+   (`curated_cust4_lines_under_wrong_heading.tsv`; this overrides the bases above).
+9. `not_commodity`, `new_concept_needed` (curated), or `unmapped`.
 
 `mapping_relation` is `exact`, `narrower` (the ledger heading is narrower than the concept, for example staves
 by length class), `broader`, or `as_hand_transcribed`.

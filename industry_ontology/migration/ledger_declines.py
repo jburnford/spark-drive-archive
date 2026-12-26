@@ -3,7 +3,7 @@
     python3 industry_ontology/migration/ledger_declines.py
 
 A screen of every CUST 4 heading found long declines the ontology did not explain. CH031-CH042 are from the
-Encyclopaedia Britannica, 11th ed. (1910-11), and give the cause its articles state; CH043-CH046 are from the sources cited. The check notes say what the ledgers
+Encyclopaedia Britannica, 11th ed. (1910-11), and give the cause its articles state; CH043-CH050 are from the sources cited. The check notes say what the ledgers
 show. A ledger shows the shape of a fall in imports: never its cause, and never what was still used at home.
 Also corrects CH010's note: the article's figures for indigo are values in pounds sterling, not weights.
 """
@@ -97,6 +97,30 @@ S2 = [
 ]
 
 
+S3 = [  # naval stores, 2026-12-26
+ (("CH047", "turpentine", "supply_shift", "", "", "crude turpentine distilled in England", "mat:turpentine_oil", "spirits and rosin distilled in the American pine woods", "mostly", "by 1880", "", "1880", "printing", "United States", "distilled near where the trees were tapped",
+  "continued, reduced: the crude import had almost ended by 1871",
+  "This distillation is carried on mainly on the streams near the localities of production.",
+  "agrees", "Raw turpentine is commodity htc:0684. Ledger, cwt: raw 481,465 in 1852, 185,474 in 1860, 6,650 in 1871, 66 in 1881; spirits 12,355 in 1852, 130,010 in 1860, 175,615 in 1871, 495,808 in 1899; rosin 273,643 in 1852 and 1,708,630 in 1899. So the fall is in where it was distilled, not in use. The Economist's price lists put a 5s duty on foreign spirits while English distillers worked raw turpentine (5 May 1849, scan image 25); the duty is gone from the lists by the end of 1855. That its removal helped the shift is an inference. The same page of Spons says large quantities of crude came to England during the Civil War; the ledger shows the reverse (3,120 cwt from the United States in 1862)."),
+  "1882", "Spons' Encyclopaedia of the Industrial Arts, Manufactures, and Commercial Products (London: Spon, 1879-82), p. 1688, s.v. Resinous and Gummy Substances: Common Turpentine [https://archive.org/details/cu31924014800613]"),
+ (("CH048", "turpentine", "supply_shift", "", "mat:turpentine_oil", "American spirits of turpentine", "mat:turpentine_oil", "French spirits of turpentine", "mostly", "1862-1865", "1862", "1865", "stated", "London", "blockade of the Confederate ports",
+  "returned: American spirits lead again by 1867",
+  "As the Federal Government will now have more leisure and power to make the blockade of the Confederate States more effectual, an advance in value has taken place.",
+  "agrees", "The end date is from the ledger. Spirits, cwt, from the United States and from France: 127,084 and 29 in 1860; 761 and 83,194 in 1863; 478 and 104,715 in 1865; 95,756 and 53,425 in 1867. Rosin moves the same way (France 355,953 of 385,722 cwt in 1863)."),
+  "1862", "The Economist (London), 11 January 1862, market report s.v. TURPENTINE, scan image 20"),
+ (("CH049", "turpentine", "gained_on", "", "mat:turpentine_oil", "spirits of turpentine", "", "petroleum spirit", "partly", "1862", "1862", "", "stated", "London", "turpentine scarce and dear in the American Civil War",
+  "continued: turpentine imports passed their pre-war level by 1867",
+  "We understand that the extract from petroleum, now being used as a substitute for turpentine, is daily increasing in favour.",
+  "agrees", "Ledger: spirits of turpentine 130,010 cwt in 1860, 66,533 in 1862, 154,464 in 1867. The ledger cannot show how much petroleum spirit was used this way."),
+  "1862", "The Economist (London), 13 December 1862, p. 1389, market report"),
+ (("CH050", "tar", "declined", "", "mat:tar", "wood tar from Russia, Sweden and America", "", "", "partly", "1877-1880", "1877", "1880", "stated", "United Kingdom", "",
+  "continued, reduced",
+  "The imports show a gradual diminution in quantity from 174,679 bar. in 1877; and in value, from 152,969l. in 1876.",
+  "agrees", "No source read gives a cause. Ledger, average barrels a year: 168,000 in 1864-74, 162,000 in 1875-84, 136,000 in 1885-94, 116,000 in 1895-99; so a slow fall of about a third, back to the level of the 1820s. The larger fall in value is price: about 34s a barrel in 1862, in the American Civil War, and 10s in 1887. Wooden shipbuilding for the British register fell much earlier and faster, from 166,210 tons in 1865 to 19,938 in 1880 (Encyclopaedia Britannica, 11th ed., s.v. SHIP), so new ships alone do not explain it; old wooden ships still afloat, rope and other uses would fit."),
+  "1882", "Spons' Encyclopaedia of the Industrial Arts, Manufactures, and Commercial Products (London: Spon, 1879-82), p. 1683, s.v. Resinous and Gummy Substances: Tars [https://archive.org/details/cu31924014800613]"),
+]
+
+
 def main():
     with open(OUT, encoding="utf-8", newline="") as f:
         r = csv.DictReader(f, delimiter="\t"); cols, rows = r.fieldnames, list(r)
@@ -106,7 +130,7 @@ def main():
         if d["change_id"] not in have:
             rows.append(d | {"source_year": "1911", "first_printed": "1911", "source_citation":
                         f"Encyclopaedia Britannica, 11th ed. (1910-11), vol. {v}, s.v. {t}, pp. {pp} [https://britannica11.org/article/{i}]"})
-    for s, y, cite in S2:
+    for s, y, cite in S2 + S3:
         d = dict(zip([c for c in F if c != "article"], s))
         if d["change_id"] not in have:
             rows.append(d | {"source_year": y, "first_printed": y, "source_citation": cite})
