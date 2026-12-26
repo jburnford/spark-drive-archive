@@ -8,6 +8,7 @@
     rdfs:label "Timber Lathwood 5ft long or upwards"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_8421>, <http://vocab.getty.edu/aat/300011914>, <http://www.wikidata.org/entity/Q287>, <http://zbw.eu/stw/descriptor/14150-4> ;
     skos:broader <id/sub/sub_sawn_lumbe_wd_q287/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0439 Wood and Timber Lathwood): A length class. The ledgers divide lathwood at 5 feet to 1841 and enter 'Wood and Timber, Lathwood' in one line from 1842."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0754" ;
     skos:prefLabel "Timber Lathwood 5ft long or upwards"@en ;
@@ -21,6 +22,7 @@
     <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1842"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/04/0439/#concept> ;
     <ontology/observationCount/#resource> "42"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "sawn_hewn" ;
     <ontology/sitcCode/#resource> "SITC4_24_Cork_and_Wood" ;

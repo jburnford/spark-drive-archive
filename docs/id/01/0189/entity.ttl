@@ -8,6 +8,7 @@
     rdfs:label "Bones for manure"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_1001>, <http://www.wikidata.org/entity/Q265868> ;
     skos:broader <id/sub/sub_fertilizer_wd_q265868/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0162 Bones (except Whalefins)): Bones are one line to 1860 ('Bones of Animals and Fish, except Whalefins'); from 1861 the ledgers divide them into bones for manure and bones for manufacturing purposes."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0189" ;
     skos:prefLabel "Bones for manure"@en ;
@@ -22,6 +23,7 @@
     <ontology/landBasis/#resource> "terrestrial_pasture" ;
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/01/0162/#concept> ;
     <ontology/observationCount/#resource> "185"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" ;

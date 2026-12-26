@@ -8,6 +8,7 @@
     rdfs:label "Hemp Rough or Undressed"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_3558>, <http://vocab.getty.edu/aat/300014043>, <http://www.wikidata.org/entity/Q13414920> ;
     skos:broader <id/sub/sub_bast_plant_wd_q13414920/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0423 Hemp Dressed or Undressed): Undressed hemp has its own line to 1881; from 1882 the ledgers enter 'Hemp, dressed or undressed'. The hand transcription also files the 'Hemp, undressed' lines of 1820 to 1881 under the joint heading."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0289" ;
     skos:prefLabel "Hemp Rough or Undressed"@en ;
@@ -21,6 +22,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1881"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/04/0423/#concept> ;
     <ontology/observationCount/#resource> "130"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;

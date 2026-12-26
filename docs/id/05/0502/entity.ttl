@@ -10,6 +10,7 @@
     skos:broader <id/sub/sub_fertilizer_wd_q275426/#concept> ;
     skos:closeMatch <http://vocab.getty.edu/aat/300192974> ;
     skos:definition "a commercial misnomer for whalebone; the imports in 1855 were 281 tons. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 422]"@en ;
+    skos:editorialNote "Curated link (same commodity as htc:0572 Whalebone): The ledgers enter 'Whalefins' to 1881 and 'Whalebone' from 1882; the 1889 ledger writes 'Whalebone (Whale fins)'."@en ;
     skos:exactMatch <http://www.wikidata.org/entity/Q275426> ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0502" ;
@@ -28,6 +29,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "71"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/05/0572/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q168366> ;
     <ontology/substanceHead/#resource> "Whale Fins" ;

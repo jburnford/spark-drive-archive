@@ -9,6 +9,7 @@
     skos:altLabel "sheepskin"@en ;
     skos:broader <id/sub/sub_raw_hides__wd_q1083901/#concept> ;
     skos:closeMatch <http://vocab.getty.edu/aat/300193374>, <http://www.wikidata.org/entity/Q1083901> ;
+    skos:editorialNote "Curated link (same commodity as htc:0034 Skins Furs Pelts Sheep Undressed): Raw sheep skins. The ledgers write 'Skins, Sheep' from 1820 to 1841 and 'Skins, Sheep, undressed' from the 1860s. Goat skins are joined in the same way."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0441" ;
     skos:prefLabel "Sheep Skins"@en ;
@@ -24,6 +25,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "85"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/00/0034/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_21_Hides_Skins_Furskins_Raw" ;
     <ontology/sourceTaxon/#resource> <http://www.wikidata.org/entity/Q29350771> ;
     <ontology/substanceHead/#resource> "Sheep Skins" ;

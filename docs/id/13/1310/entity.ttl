@@ -8,6 +8,7 @@
     rdfs:label "Silk Thrown Dyed Singles or Tram"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300014072>, <http://www.wikidata.org/entity/Q37681>, <http://zbw.eu/stw/descriptor/14125-3> ;
     skos:broader <id/sub/sub_animal_fib_wd_q37681/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0535 Silk Thrown): One of the five kinds of thrown silk entered from 1827 to 1870; from 1871 the ledgers enter 'Silk, Thrown' in one line."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1310" ;
     skos:prefLabel "Silk Thrown Dyed Singles or Tram"@en ;
@@ -21,6 +22,7 @@
     <ontology/landBasis/#resource> "terrestrial_pasture" ;
     <ontology/lastAttested/#resource> "1866"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/05/0535/#concept> ;
     <ontology/observationCount/#resource> "14"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;

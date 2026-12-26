@@ -19,6 +19,7 @@
     <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
     <ontology/groundingStatus/#resource> "grounded_wikidata_v4" ;
     <ontology/harvestMode/#resource> "animal_husbandry" ;
+    <ontology/hasNarrowerKind/#resource> <id/01/0189/#concept>, <id/05/0517/#concept> ;
     <ontology/inferredPrimarySource/#resource> <ontology/series_csp_canadian_exports_blankseries/#resource> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_pasture" ;

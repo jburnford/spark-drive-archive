@@ -51,7 +51,8 @@ Links say what was used, and when. Change statements say that something altered.
 - **A statement is a claim.** Sources disagree and both stay, with `check_result`. A date from the printing means "by then".
 - An ending has a scope: one works, one use, or everywhere. A law is a cause, with its own statement.
 
-The first statements cover four cases (soap alkali, blue dye, wrought iron, tanning). They are not yet in the RDF export.
+The first statements cover four cases (soap alkali, blue dye, wrought iron, tanning). A second set explains falls the CUST 4 ledgers show
+(`migration/ledger_declines.py`): a ledger gives the shape of a fall in imports, never its cause. They are not yet in the RDF export.
 
 ## Rights
 

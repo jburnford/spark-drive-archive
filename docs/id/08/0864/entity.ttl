@@ -8,6 +8,7 @@
     rdfs:label "Candles Stearine"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300037654>, <http://www.wikidata.org/entity/Q12888135> ;
     skos:broader <id/sub/sub_waxes_soap_wd_q12888135/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0738 Candles of all Sorts): Stearine candles have their own line to 1881; from 1882 the ledgers enter 'Candles, of all sorts'."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0864" ;
     skos:prefLabel "Candles Stearine"@en ;
@@ -24,6 +25,7 @@
     <ontology/madeOfMaterial/#resource> <http://www.wikidata.org/entity/Q19978142> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/materialConcept/#resource> <id/09/0910/#concept> ;
+    <ontology/narrowerKindOf/#resource> <id/07/0738/#concept> ;
     <ontology/observationCount/#resource> "33"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "manufactured" ;
     <ontology/sitcCode/#resource> "SITC4_55_Oils_Perfumes_Cleansing" ;

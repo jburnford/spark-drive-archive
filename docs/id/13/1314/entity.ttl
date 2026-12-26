@@ -8,7 +8,7 @@
     rdfs:label "Oil Turpentine Oil or Spirit of"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300015288>, <http://vocab.getty.edu/aat/300375603>, <http://www.wikidata.org/entity/Q201382> ;
     skos:broader <id/sub/sub_gums_resin_wd_q201382/#concept> ;
-    skos:editorialNote "Curated classification (group=grp_gums_resins_naval_stores): Oil/spirit of turpentine is a naval store distilled from pine resin, not a potable spirit; classifier matched 'Spirit'. Layer-1 observations: 14 rows, 1856–1876. Series: HCPP_Annual Statement of Trade ×14. Units: CWTS (Hundredweights) ×14. Top routes: World → United Kingdom ×3; France → United Kingdom ×2; United States → United Kingdom ×1; Russia → United Kingdom ×1."@en ;
+    skos:editorialNote "Curated classification (group=grp_gums_resins_naval_stores): Oil/spirit of turpentine is a naval store distilled from pine resin, not a potable spirit; classifier matched 'Spirit'. Layer-1 observations: 14 rows, 1856–1876. Series: HCPP_Annual Statement of Trade ×14. Units: CWTS (Hundredweights) ×14. Top routes: World → United Kingdom ×3; France → United Kingdom ×2; United States → United Kingdom ×1; Russia → United Kingdom ×1."@en, "Curated link (same commodity as htc:0578 Turpentine Oil): Oil of turpentine and spirit of turpentine are the same goods. The ledgers write 'Oil or Spirit of Turpentine' from the 1840s to 1860 and 'Oil, Turpentine' before and after. Common turpentine, the raw article, is a different heading."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1314" ;
     skos:prefLabel "Oil Turpentine Oil or Spirit of"@en ;
@@ -24,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "14"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "refined_extract" ;
+    <ontology/sameCommodityAs/#resource> <id/05/0578/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" ;
     <ontology/substanceHead/#resource> "Oil Turpentine Oil or Spirit of" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

@@ -7,6 +7,7 @@
 <id/08/0834/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Nitre Cubic"@en ;
     skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:1158 Nitrate of Soda): Cubic nitre is nitrate of soda. The ledgers write 'Nitre, Cubic' to 1892 and 'Manures, Nitrate of Soda (Nitre, Cubic)' from 1893."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0834" ;
     skos:prefLabel "Nitre Cubic"@en ;
@@ -21,6 +22,7 @@
     <ontology/lastAttested/#resource> "1891"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "35"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/11/1158/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" ;
     <ontology/substanceHead/#resource> "Nitre Cubic" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

@@ -8,6 +8,7 @@
     rdfs:label "Iron Bars"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300011002>, <http://www.wikidata.org/entity/Q677>, <http://zbw.eu/stw/descriptor/14281-3> ;
     skos:broader <id/sub/sub_metals_sem_wd_q677/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:1247 Iron Bar Angle Bolt and Rod): Bar iron has its own line to 1896; from 1897 the ledgers enter 'Iron, Bar, Angle, Bolt, and Rod'."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0233" ;
     skos:prefLabel "Iron Bars"@en ;
@@ -22,6 +23,7 @@
     <ontology/landBasis/#resource> "mineral" ;
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/12/1247/#concept> ;
     <ontology/observationCount/#resource> "159"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "smelted_semi" ;
     <ontology/sitcCode/#resource> "SITC4_67_68_Metals" ;

@@ -8,6 +8,7 @@
     rdfs:label "Silk Thrown dyed or not"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300014072>, <http://www.wikidata.org/entity/Q37681>, <http://zbw.eu/stw/descriptor/14125-3> ;
     skos:broader <id/sub/sub_animal_fib_wd_q37681/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0535 Silk Thrown): Thrown silk, all kinds. The ledgers write 'Silk, Thrown, not dyed' to 1826, 'Silk, Thrown' from 1871 to 1896, and 'Silk, Thrown, dyed or not dyed' from 1897. From 1827 to 1870 it is divided by kind and dyeing."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0935" ;
     skos:prefLabel "Silk Thrown dyed or not"@en ;
@@ -23,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "29"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/05/0535/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;
     <ontology/substanceHead/#resource> "Silk Thrown dyed or not" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

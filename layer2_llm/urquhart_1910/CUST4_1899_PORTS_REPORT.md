@@ -2,7 +2,7 @@
 
 Made by `scripts/link_cust4_urquhart_ports.py`. See README.md (section *Supplying ports*) for the method.
 
-The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,125 flows (origin and commodity), £481,731,975 declared value, from 112 origins.
+The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,140 flows (origin and commodity), £481,731,975 declared value, from 112 origins.
 
 ## Coverage by value
 
@@ -16,13 +16,13 @@ The 1899 ledger, lines mapped to a commodity, without the abstract for all count
 
 | strongest match | value | share |
 |---|---:|---:|
-| same_concept | £160,620,187 | 33.3% |
-| same_commodity | £18,568,874 | 3.9% |
-| includes_kind | £5,680,599 | 1.2% |
-| term_covers_group | £45,112,661 | 9.4% |
-| same_group | £185,619,873 | 38.5% |
+| same_concept | £159,398,976 | 33.1% |
+| same_commodity | £20,190,569 | 4.2% |
+| includes_kind | £6,767,843 | 1.4% |
+| term_covers_group | £45,106,240 | 9.4% |
+| same_group | £184,149,021 | 38.2% |
 | term_covers_sector | £17,302,020 | 3.6% |
-| residual_heading_in_group | £21,885,929 | 4.5% |
+| residual_heading_in_group | £21,875,474 | 4.5% |
 | none | £26,941,832 | 5.6% |
 
 Origins with no port in Urquhart: Channel Islands (£1,526,618); Madeira (£64,444); Gibraltar (£48,805); Whale Fisheries:- Northern (£35,592); Western coast of Africa not particularly designated (£11,316); Western Coast of Africa not particularly designated (£4,327); Spanish Possessions in Western Africa (Including Fernando Po) (£2,113); St. Helena (£246)

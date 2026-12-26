@@ -573,7 +573,7 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "dcterms:created": {
-        "@value": "2026-12-21",
+        "@value": "2026-12-26",
         "@type": "xsd:date"
       },
       "owl:versionInfo": "7.2",
@@ -9541,6 +9541,11 @@
           "@id": "oe:series_kew_cust_4/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:04/0441/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q1083901"
@@ -10868,6 +10873,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:01/0184/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -13602,6 +13612,20 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:02/0203/#concept"
+        },
+        {
+          "@id": "htc:05/0536/#concept"
+        },
+        {
+          "@id": "htc:06/0633/#concept"
+        },
+        {
+          "@id": "htc:07/0751/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -17987,6 +18011,12 @@
         "@value": "wicks covered with solidified oil or fat, for giving light. There are many varieties, dips and moulds being chiefly tallow, while hard and composition candles are made of spermaceti, stearine, paraffine, wax, or palm oil. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 77]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0738 Candles of all Sorts): Wax and tallow candles are filed under this heading to 1870; from 1882 the ledgers enter 'Candles, of all sorts'.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n77"
@@ -18008,6 +18038,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0738/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -19000,6 +19035,14 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:01/0189/#concept"
+        },
+        {
+          "@id": "htc:05/0517/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "htc1866:animal_part/#concept"
@@ -19375,6 +19418,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:18/1867/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -20577,6 +20625,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_21_Hides_Skins_Furskins_Raw",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0052 Skins Furs Pelts Seal): Raw seal skins. The ledgers write 'Skins, Undrest, Seal' to 1818, 'Seal, in the hair, not tanned, tawed, or dressed' from 1842 to 1860, and 'Skins, Seal' in the years between and after.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1809,
       "oe:lastAttested/#resource": 1909,
       "prov:hadPrimarySource": [
@@ -20593,6 +20647,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0052/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -20919,6 +20978,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0162 Bones (except Whalefins)): Bones are one line to 1860 ('Bones of Animals and Fish, except Whalefins'); from 1861 the ledgers divide them into bones for manure and bones for manufacturing purposes.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -20929,6 +20994,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0162/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -21734,6 +21804,10 @@
         {
           "@value": "Curated classification (group=grp_natural_dyestuffs; land_basis=terrestrial_forest): Heading is explicitly a dyewood (fustic, Brazil wood, sapan, Nicaragua wood, red/Guinea wood, braziletto); filed with Dye Woods Logwood (htc:0096) rather than building timber. Layer-1 observations: 176 rows, 1800–1869. Series: HCPP_Annual Statement of Trade ×109; HCPP_Other ×54; KEW_CUST 4 ×7; KEW_CUST 5 ×6. Units: Tons ×169; Tons.Hundredweights.Quarters.Pounds ×7. Top routes: World → United Kingdom ×15; Mexico → United Kingdom ×12; Brazil → United Kingdom ×11; New Granada → United Kingdom ×10.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0088 Dye Woods Unenumerated): Fustic has its own line to 1870. From 1871 the ledgers name only logwood among the dye woods and enter the rest as 'Dye Woods, Unenumerated'. Before 1871 the lines filed under that heading are camwood, barwood and other minor woods, entered beside this one.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1800,
@@ -21750,6 +21824,11 @@
         },
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0088/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -23143,6 +23222,11 @@
           "@id": "oe:series_kew_cust_4/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0761/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q82001"
@@ -23706,6 +23790,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_67_68_Metals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:1247 Iron Bar Angle Bolt and Rod): Bar iron has its own line to 1896; from 1897 the ledgers enter 'Iron, Bar, Angle, Bolt, and Rod'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -23725,6 +23815,11 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:12/1247/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -24827,6 +24922,11 @@
       "skos:related": [
         {
           "@id": "htc:05/0572/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:03/0380/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -27387,6 +27487,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_67_68_Metals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0785 Copper Unwrought and part Wrought): Unwrought copper has its own line to 1870 and from 1882; from 1871 to 1881 the ledgers enter copper unwrought or part wrought together.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1901,
       "prov:hadPrimarySource": [
@@ -27401,6 +27507,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0785/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -27451,6 +27562,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0423 Hemp Dressed or Undressed): Undressed hemp has its own line to 1881; from 1882 the ledgers enter 'Hemp, dressed or undressed'. The hand transcription also files the 'Hemp, undressed' lines of 1820 to 1881 under the joint heading.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
@@ -27465,6 +27582,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:04/0423/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -29904,6 +30026,15 @@
       ],
       "oe:hasNarrowerKind/#resource": [
         {
+          "@id": "htc:04/0447/#concept"
+        },
+        {
+          "@id": "htc:07/0741/#concept"
+        },
+        {
+          "@id": "htc:10/1091/#concept"
+        },
+        {
           "@id": "htc:11/1133/#concept"
         }
       ],
@@ -31044,6 +31175,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_67_68_Metals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0933 Iron Pig and Puddled): Pig iron has its own line to 1881; from 1882 the ledgers enter 'Iron, Pig and Puddled'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1836,
       "oe:lastAttested/#resource": 1901,
       "prov:hadPrimarySource": [
@@ -31065,6 +31202,11 @@
       "skos:related": [
         {
           "@id": "htc:01/0107/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:09/0933/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -33437,6 +33579,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_41_Animal_Oils_and_Fats",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0250 Train or Blubber (Whale Oils)): Train oil of the British fishery, not blubber or spermaceti (1809 to 1833), stands beside the train oil lines of other fisheries. The ledgers later enter 'Oil, Train or Blubber' in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1809,
       "oe:lastAttested/#resource": 1839,
       "prov:hadPrimarySource": [
@@ -33445,6 +33593,11 @@
         },
         {
           "@id": "oe:series_hcpp_other/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:02/0250/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -36052,6 +36205,14 @@
           "@id": "oe:series_kew_cust_4/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:02/0289/#concept"
+        },
+        {
+          "@id": "htc:08/0821/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q13414920"
@@ -37091,6 +37252,14 @@
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:06/0601/#concept"
+        },
+        {
+          "@id": "htc:07/0754/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q287"
@@ -37200,11 +37369,22 @@
           "@language": "en"
         }
       ],
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0034 Skins Furs Pelts Sheep Undressed): Raw sheep skins. The ledgers write 'Skins, Sheep' from 1820 to 1841 and 'Skins, Sheep, undressed' from the 1860s. Goat skins are joined in the same way.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1895,
       "oe:lastAttested/#resource": 1909,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:00/0034/#concept"
         }
       ],
       "skos:closeMatch": [
@@ -37566,11 +37746,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_08_Animal_Feeding_Stuff",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0323 Oil Seed Cakes): Linseed cake has its own line from 1861 to 1870 and from 1892; in other years the ledgers enter 'Oil Seed Cake' in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:03/0323/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -39156,6 +39347,10 @@
         {
           "@value": "Curated classification (group=grp_animal_fibres; processing_state=unspecified): Woollen rags (shoddy/mungo stock, 'for use as wool') are recovered animal fibre; filed with Wool Waste (htc:1688) rather than as manufactures or manure. Layer-1 observations: 77 rows, 1866–1896. Series: HCPP_Annual Statement of Trade ×77. Units: Tons ×77. Top routes: France → United Kingdom ×6; Holland → United Kingdom ×6; World → United Kingdom ×6; Belgium → United Kingdom ×6.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0664 Rags Woollen): Woollen rags are one line, 'Rags, Woollen', to 1860. From 1861 the ledgers divide them into rags for manure and rags not for manure ('torn up to be used as wool').",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1866,
@@ -39168,6 +39363,11 @@
       "oe:materialConcept/#resource": [
         {
           "@id": "htc:00/0021/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:06/0664/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -39832,6 +40032,14 @@
           "@id": "htc:13/1386/#concept"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:11/1180/#concept"
+        },
+        {
+          "@id": "htc:13/1389/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q758"
@@ -40123,6 +40331,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:06/0689/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -40757,11 +40970,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_67_68_Metals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0785 Copper Unwrought and part Wrought): Part-wrought copper has its own line to 1870 and from 1882; from 1871 to 1881 the ledgers enter copper unwrought or part wrought together.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0785/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -40928,6 +41152,12 @@
         "@value": "a commercial misnomer for whalebone; the imports in 1855 were 281 tons. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 422]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0572 Whalebone): The ledgers enter 'Whalefins' to 1881 and 'Whalebone' from 1882; the 1889 ledger writes 'Whalebone (Whale fins)'.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n422"
@@ -40953,6 +41183,11 @@
         }
       ],
       "skos:related": [
+        {
+          "@id": "htc:05/0572/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
         {
           "@id": "htc:05/0572/#concept"
         }
@@ -41772,11 +42007,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_29_Crude_Animal_Vegetable_Materials",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0162 Bones (except Whalefins)): Bones are one line to 1860 ('Bones of Animals and Fish, except Whalefins'); from 1861 the ledgers divide them into bones for manure and bones for manufacturing purposes.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1866,
       "oe:lastAttested/#resource": 1911,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0162/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -42528,6 +42774,14 @@
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:06/0639/#concept"
+        },
+        {
+          "@id": "htc:07/0798/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q47089651"
@@ -42811,6 +43065,28 @@
           "@id": "oe:series_kew_cust_5/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:09/0935/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:12/1207/#concept"
+        },
+        {
+          "@id": "htc:12/1280/#concept"
+        },
+        {
+          "@id": "htc:13/1310/#concept"
+        },
+        {
+          "@id": "htc:13/1317/#concept"
+        },
+        {
+          "@id": "htc:13/1318/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q37681"
@@ -42860,6 +43136,10 @@
         {
           "@value": "Curated classification (group=grp_natural_dyestuffs; land_basis=terrestrial_forest): Heading is explicitly a dyewood (fustic, Brazil wood, sapan, Nicaragua wood, red/Guinea wood, braziletto); filed with Dye Woods Logwood (htc:0096) rather than building timber. Layer-1 observations: 67 rows, 1800–1869. Series: HCPP_Annual Statement of Trade ×61; KEW_CUST 5 ×3; KEW_CUST 4 ×3. Units: Tons ×64; Tons.Hundredweights.Quarters.Pounds ×3. Top routes: World → United Kingdom ×11; Other Parts → United Kingdom ×9; Mexico → United Kingdom ×9; Brazil → United Kingdom ×7.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0088 Dye Woods Unenumerated): Brazil and braziletto wood have their own lines to 1870. From 1871 the ledgers name only logwood among the dye woods and enter the rest as 'Dye Woods, Unenumerated'. Before 1871 the lines filed under that heading are camwood, barwood and other minor woods, entered beside this one.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1800,
@@ -42873,6 +43153,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0088/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -44060,6 +44345,9 @@
       ],
       "oe:hasNarrowerKind/#resource": [
         {
+          "@id": "htc:07/0780/#concept"
+        },
+        {
           "@id": "htc:13/1343/#concept"
         }
       ],
@@ -44939,6 +45227,11 @@
           "@id": "htc:05/0502/#concept"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:05/0502/#concept"
+        }
+      ],
       "skos:closeMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q275426"
@@ -45085,6 +45378,12 @@
         }
       ],
       "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:06/0639/#concept"
+        },
+        {
+          "@id": "htc:08/0831/#concept"
+        },
         {
           "@id": "htc:11/1156/#concept"
         }
@@ -45255,6 +45554,11 @@
         },
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:13/1314/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -46618,11 +46922,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_24_Cork_and_Wood",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0439 Wood and Timber Lathwood): A length class. The ledgers divide lathwood at 5 feet to 1841 and enter 'Wood and Timber, Lathwood' in one line from 1842.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1822,
       "oe:lastAttested/#resource": 1842,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:04/0439/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -47062,6 +47377,10 @@
         {
           "@value": "Curated fields — definition use: Previous text was only a cross-reference ('See IVORY').",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0761 Teeth Elephants Sea Cow and Sea Horses): Elephants' teeth have their own line to 1870. From 1871 the ledgers enter them with the sea cow and sea horse teeth ('Teeth, Elephants', Sea Cow, &c.'). Before that the two lines stand side by side.",
+          "@language": "en"
         }
       ],
       "oe:dictionarySource/#resource": [
@@ -47083,6 +47402,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0761/#concept"
         }
       ]
     },
@@ -48563,6 +48887,10 @@
         {
           "@value": "Curated classification (group=grp_natural_dyestuffs; land_basis=terrestrial_forest): Heading is explicitly a dyewood (fustic, Brazil wood, sapan, Nicaragua wood, red/Guinea wood, braziletto); filed with Dye Woods Logwood (htc:0096) rather than building timber. Layer-1 observations: 56 rows, 1856–1869. Series: HCPP_Annual Statement of Trade ×56. Units: Tons ×51; Number ×5. Top routes: World → United Kingdom ×9; Other Parts → United Kingdom ×9; Philippine Islands → United Kingdom ×9; Siam → United Kingdom ×5.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0088 Dye Woods Unenumerated): Sapan wood has its own line to 1870. From 1871 the ledgers name only logwood among the dye woods and enter the rest as 'Dye Woods, Unenumerated'. Before 1871 the lines filed under that heading are camwood, barwood and other minor woods, entered beside this one.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1856,
@@ -48570,6 +48898,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0088/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -48898,6 +49231,16 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0530 Flax Dressed or Undressed): Undressed flax has its own line to 1881; from 1882 the ledgers enter 'Flax, dressed or undressed'.",
+          "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0575 Flax and Tow): From 1826 to 1851 the ledgers enter flax together with tow ('Flax, and Tow or Codilla of Hemp and Flax'); undressed flax has its own line before and after.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
@@ -48906,6 +49249,14 @@
         },
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0530/#concept"
+        },
+        {
+          "@id": "htc:05/0575/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -50498,6 +50849,9 @@
       ],
       "oe:hasNarrowerKind/#resource": [
         {
+          "@id": "htc:04/0473/#concept"
+        },
+        {
           "@id": "htc:16/1653/#concept"
         }
       ],
@@ -51922,6 +52276,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_67_68_Metals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0489 Iron and Steel Old Broken): Old iron: the ledgers enter 'Iron, Old broken and old Cast' to 1870, and old iron and old steel together from 1871 ('Iron, Old broken, and old Steel'). Stray lines headed 'Iron, Old' after 1871 stand beside the joint heading.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1800,
       "oe:lastAttested/#resource": 1896,
       "prov:hadPrimarySource": [
@@ -51933,6 +52293,11 @@
         },
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:04/0489/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -52930,6 +53295,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0711 Paper Making Materials Linen and Cotton Rags): The ledgers enter linen and cotton rags under 'Rags' to 1891 and under 'Paper-making materials' from 1893.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1871,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -52940,6 +53311,19 @@
       "oe:materialConcept/#resource": [
         {
           "@id": "htc:03/0300/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0711/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:09/0909/#concept"
+        },
+        {
+          "@id": "htc:10/1025/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -53283,6 +53667,11 @@
       "oe:materialConcept/#resource": [
         {
           "@id": "htc:03/0300/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:07/0705/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -54824,6 +55213,17 @@
           "@id": "oe:series_kew_cust_4/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:01/0148/#concept"
+        },
+        {
+          "@id": "htc:08/0864/#concept"
+        },
+        {
+          "@id": "htc:13/1319/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q12888135"
@@ -54996,6 +55396,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_08_Animal_Feeding_Stuff",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0323 Oil Seed Cakes): Cotton seed cake has its own line from 1861 to 1870 and from 1892; in other years the ledgers enter 'Oil Seed Cake' in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -55006,6 +55412,11 @@
       "skos:related": [
         {
           "@id": "htc:03/0367/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:03/0323/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -55073,6 +55484,14 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:10/1010/#concept"
+        },
+        {
+          "@id": "htc:11/1148/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -55564,6 +55983,10 @@
         {
           "@value": "Curated classification (group=grp_natural_dyestuffs; land_basis=terrestrial_forest): Heading is explicitly a dyewood (fustic, Brazil wood, sapan, Nicaragua wood, red/Guinea wood, braziletto); filed with Dye Woods Logwood (htc:0096) rather than building timber. Layer-1 observations: 42 rows, 1800–1863. Series: HCPP_Annual Statement of Trade ×40; KEW_CUST 5 ×2. Units: Tons ×42. Top routes: World → United Kingdom ×7; Other Parts → United Kingdom ×6; Mexico → United Kingdom ×6; New Granada → United Kingdom ×5.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (narrower kind of htc:0088 Dye Woods Unenumerated): Nicaragua wood has its own line to 1870. From 1871 the ledgers name only logwood among the dye woods and enter the rest as 'Dye Woods, Unenumerated'. Before 1871 the lines filed under that heading are camwood, barwood and other minor woods, entered beside this one.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1800,
@@ -55584,6 +56007,11 @@
       "skos:related": [
         {
           "@id": "htc:00/0070/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:00/0088/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -55760,11 +56188,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_24_Cork_and_Wood",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0439 Wood and Timber Lathwood): A length class. The ledgers divide lathwood at 5 feet to 1841 and enter 'Wood and Timber, Lathwood' in one line from 1842.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1822,
       "oe:lastAttested/#resource": 1842,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:04/0439/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -56139,6 +56578,10 @@
         {
           "@value": "Curated classification (group=grp_fertilizers_animal_materials; processing_state=unspecified; wd_term=ivory; wd_relation=skos:broadMatch): 'Teeth: Elephants, Sea Cow and Sea Horses' is ivory by weight (cwt; origins Egypt, South Africa, Malta), the same commodity as htc:0224/htc:0609; classifier matched 'horses' and filed it as live draft animals. Layer-1 observations: 41 rows, 1822–1876. Series: HCPP_Annual Statement of Trade ×38; KEW_CUST 4 ×3. Units: CWTS (Hundredweights) ×38; Hundredweights.Quarters.Pounds ×2; (no unit) ×1. Top routes: World → United Kingdom ×3; British Possessions in South Africa → United Kingdom ×3; Egypt → United Kingdom ×3; Malta → United Kingdom ×3.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:0224 Ivory (Elephant Sea Cow Sea Horse or Sea Moose Teeth)): The ledgers head the line 'Ivory: Teeth, Elephants', Sea Cow, &c.' to 1895 and 'Ivory: Teeth, Elephants', Sea-cow, Sea-horse, or Sea-morse' from 1896. To about 1862 this heading holds only the sea cow, sea horse and sea morse teeth, entered beside elephants' teeth.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1822,
@@ -56149,6 +56592,16 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:02/0224/#concept"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:06/0609/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -57200,6 +57653,12 @@
         "@value": "an alkali of commerce obtained by the combustion of sea-weeds. British barilla is the crude soda-ash left from common salt in the carbonate of soda manufactories; a Spanish name for copper-ore in dust. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 38]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0557 Alkali): Barilla is an alkali. The ledgers enter 'Barilla' to 1860 and 'Alkali, Barilla' from 1861 to 1870. From 1871 there is one line, 'Alkali', with no barilla line of its own.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n38"
@@ -57216,6 +57675,11 @@
         },
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0557/#concept"
         }
       ]
     },
@@ -57489,6 +57953,14 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:02/0288/#concept"
+        },
+        {
+          "@id": "htc:04/0499/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -58199,11 +58671,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0530 Flax Dressed or Undressed): Dressed flax has its own line to 1881; from 1882 the ledgers enter 'Flax, dressed or undressed'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0530/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -59473,11 +59956,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0423 Hemp Dressed or Undressed): Dressed hemp has its own line to 1881; from 1882 the ledgers enter 'Hemp, dressed or undressed'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:04/0423/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -59530,11 +60024,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:1361 Paper Making Materials Esparto and other Vegetable Fibres): The ledgers enter esparto as 'Rags, Esparto' or 'Rags, Esparto and other Vegetable Fibres' to 1892, and under 'Paper-making materials' from 1893.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1866,
       "oe:lastAttested/#resource": 1891,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:13/1361/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -59987,6 +60492,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0575 Flax and Tow): Flax tow or codilla has its own line from 1852 to 1896. From 1826 to 1851 it is within 'Flax, and Tow or Codilla of Hemp and Flax', and in 1897 to 1899 the line filed here is 'Flax, Tow' alone.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1827,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
@@ -59995,6 +60506,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0575/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -60156,11 +60672,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_51_52_Chemicals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:1158 Nitrate of Soda): Cubic nitre is nitrate of soda. The ledgers write 'Nitre, Cubic' to 1892 and 'Manures, Nitrate of Soda (Nitre, Cubic)' from 1893.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1891,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:11/1158/#concept"
         }
       ]
     },
@@ -61155,6 +61682,11 @@
           "@id": "htc:00/0070/#concept"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:08/0868/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q1567420"
@@ -61892,6 +62424,12 @@
       "oe:theodoridisBucket/#resource": "manufactured_articles",
       "oe:sitcCode/#resource": "SITC4_55_Oils_Perfumes_Cleansing",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0738 Candles of all Sorts): Stearine candles have their own line to 1881; from 1882 the ledgers enter 'Candles, of all sorts'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
@@ -61907,6 +62445,11 @@
       "skos:related": [
         {
           "@id": "htc:09/0910/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0738/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -62126,6 +62669,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_25_Pulp_and_Waste_Paper",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0851 Other Materials and Pulp of Rags and of Wood for Making Paper): To 1886 the ledgers enter wood pulp with other paper materials ('Rags, Other Materials, and Pulp of Wood, for making Paper'). Pulp has its own line from 1887.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1891,
       "oe:lastAttested/#resource": 1896,
       "prov:hadPrimarySource": [
@@ -62136,6 +62685,16 @@
       "oe:inferredPrimarySource/#resource": [
         {
           "@id": "oe:series_csp_canadian_exports_blankseries/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:16/1658/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:08/0851/#concept"
         }
       ]
     },
@@ -64364,6 +64923,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0705 Linen and Cotton Rags): The ledgers of 1863 to 1870 enter cotton rags on their own; from 1871 linen and cotton rags are one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
@@ -64374,6 +64939,11 @@
       "oe:materialConcept/#resource": [
         {
           "@id": "htc:03/0300/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0705/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -65691,6 +66261,11 @@
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:03/0342/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q901785"
@@ -65791,11 +66366,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0535 Silk Thrown): Thrown silk, all kinds. The ledgers write 'Silk, Thrown, not dyed' to 1826, 'Silk, Thrown' from 1871 to 1896, and 'Silk, Thrown, dyed or not dyed' from 1897. From 1827 to 1870 it is divided by kind and dyeing.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1881,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:05/0535/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -70158,11 +70744,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_32_33_Mineral_Fuels",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0742 Petroleum): Refined petroleum has its own line from 1863 to 1881; from 1882 the ledgers enter petroleum in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1866,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0742/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -70923,11 +71520,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0705 Linen and Cotton Rags): The ledgers of 1861 to 1870 enter linen rags on their own; from 1871 linen and cotton rags are one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0705/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -74673,11 +75281,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_08_Animal_Feeding_Stuff",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0323 Oil Seed Cakes): Rape seed cake has its own line from 1861 to 1870; in other years the ledgers enter 'Oil Seed Cake' in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:03/0323/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -77709,11 +78328,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_32_33_Mineral_Fuels",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0742 Petroleum): Unrefined petroleum has its own line from 1863 to 1881; from 1882 the ledgers enter petroleum in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1866,
       "oe:lastAttested/#resource": 1906,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0742/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -78281,6 +78911,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:08/0834/#concept"
         }
       ],
       "skos:exactMatch": [
@@ -79392,11 +80027,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_67_68_Metals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0484 Zinc Crude in Cakes): 'Zinc, Crude' is a shorter wording of 'Zinc, Crude, in Cakes', used mainly from 1871 to 1875, when the longer wording is rare.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1861,
       "oe:lastAttested/#resource": 1900,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:04/0484/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -80828,6 +81474,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0535 Silk Thrown): One of the five kinds of thrown silk entered from 1827 to 1870; from 1871 the ledgers enter 'Silk, Thrown' in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1836,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
@@ -80836,6 +81488,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0535/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -82992,6 +83649,11 @@
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
       ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:02/0233/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q860451"
@@ -84776,11 +85438,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0535 Silk Thrown): One of the five kinds of thrown silk entered from 1827 to 1870; from 1871 the ledgers enter 'Silk, Thrown' in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0535/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -86408,6 +87081,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0535 Silk Thrown): One of the five kinds of thrown silk entered from 1827 to 1870; from 1871 the ledgers enter 'Silk, Thrown' in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1842,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
@@ -86416,6 +87095,11 @@
         },
         {
           "@id": "oe:series_kew_cust_4/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0535/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -86655,6 +87339,10 @@
         {
           "@value": "Curated classification (group=grp_gums_resins_naval_stores): Oil/spirit of turpentine is a naval store distilled from pine resin, not a potable spirit; classifier matched 'Spirit'. Layer-1 observations: 14 rows, 1856–1876. Series: HCPP_Annual Statement of Trade ×14. Units: CWTS (Hundredweights) ×14. Top routes: World → United Kingdom ×3; France → United Kingdom ×2; United States → United Kingdom ×1; Russia → United Kingdom ×1.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:0578 Turpentine Oil): Oil of turpentine and spirit of turpentine are the same goods. The ledgers write 'Oil or Spirit of Turpentine' from the 1840s to 1860 and 'Oil, Turpentine' before and after. Common turpentine, the raw article, is a different heading.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1856,
@@ -86662,6 +87350,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:05/0578/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -86837,11 +87530,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0535 Silk Thrown): One of the five kinds of thrown silk entered from 1827 to 1870; from 1871 the ledgers enter 'Silk, Thrown' in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0535/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -86889,11 +87593,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0535 Silk Thrown): One of the five kinds of thrown silk entered from 1827 to 1870; from 1871 the ledgers enter 'Silk, Thrown' in one line.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:05/0535/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -86945,6 +87660,12 @@
         "@value": "wicks covered with solidified oil or fat, for giving light. There are many varieties, dips and moulds being chiefly tallow, while hard and composition candles are made of spermaceti, stearine, paraffine, wax, or palm oil. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 77]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0738 Candles of all Sorts): 'Candles, other kinds' (1871 to 1881) stands beside stearine candles; from 1882 the ledgers enter 'Candles, of all sorts'.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n77"
@@ -86955,6 +87676,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:07/0738/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -89254,6 +89980,11 @@
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
       ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:08/0822/#concept"
+        }
+      ],
       "skos:broadMatch": [
         {
           "@id": "http://www.wikidata.org/entity/Q928533"
@@ -90836,11 +91567,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_67_68_Metals",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0484 Zinc Crude in Cakes): Spelter is zinc. The ledgers write 'Spelter or Zinc, Crude in Cakes' to 1860 and 'Zinc, Crude, in Cakes' from 1861.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1881,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:04/0484/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -104859,6 +105601,12 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_26_Textile_Fibres",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (same commodity as htc:0868 Paper Making Materials Pulp of Wood): The ledgers print 'Rags, Pulp of Wood' from 1887 to 1891 and 'Paper-making materials, Pulp of Wood' from 1893. The label of the first heading names rags as well, but the ledger lines filed there say only pulp of wood.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1876,
       "oe:lastAttested/#resource": 1876,
       "prov:hadPrimarySource": [
@@ -104874,6 +105622,11 @@
       "skos:related": [
         {
           "@id": "htc:00/0070/#concept"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:08/0868/#concept"
         }
       ],
       "skos:broadMatch": [
@@ -116037,11 +116790,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_08_Animal_Feeding_Stuff",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0167 Straw): The ledgers enter 'Straw, For Agricultural purposes' from 1887 to 1891 and 'Straw' from 1892.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1891,
       "oe:lastAttested/#resource": 1891,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:01/0167/#concept"
         }
       ],
       "skos:broadMatch": [

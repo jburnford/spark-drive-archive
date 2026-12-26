@@ -1,5 +1,7 @@
 industry_id	industry_label	commodity_id	commodity_label	via_relation	linked_commodity_id	linked_commodity_label	production_role
 oe:ind_brewing_distilling	Brewing, Malting & Distilling	htc:0013	Barley and Rye	includes_kind	htc:0007	Barley	primary_feedstock
+oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0088	Dye Woods Unenumerated	includes_kind	htc:0203	Wood and Timber Dye Woods Fustic	dye_or_colorant
+oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0088	Dye Woods Unenumerated	includes_kind	htc:0536	Wood and Timber Dye Woods Brazil Wood	dye_or_colorant
 oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0206	Cutch and Gambier	includes_kind	htc:0275	Cutch	dye_or_colorant
 oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0308	Wool Cotton	same_commodity	htc:0141	Cotton Raw	primary_feedstock
 oe:ind_calico_printing	Calico Cloth & Calico Printing	htc:0634	Madder and Madder Root	includes_kind	htc:0302	Madder	dye_or_colorant
@@ -17,8 +19,11 @@ oe:ind_chocolate_confectionery	Chocolate & Confectionery	htc:1698	Annotto	includ
 oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	htc:0030	Tallow and Stearine	includes_kind	htc:0022	Tallow	solvent_or_fuel
 oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	htc:0240	Masts and Spars	includes_kind	htc:0126	Masts	primary_feedstock
 oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	htc:0417	Wood and Timber Hewn Oak	same_commodity	htc:0029	Timber Oak	primary_feedstock
+oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	htc:0423	Hemp Dressed or Undressed	includes_kind	htc:0289	Hemp Rough or Undressed	primary_feedstock
 oe:ind_cordage_shipbuilding	Shipbuilding, Rope, Cordage & Sailcloth	htc:0950	Wood and Timber (Not Sawn or Split)	includes_kind	htc:0029	Timber Oak	primary_feedstock
 oe:ind_glass_ceramics	Glassmaking, Pottery & Porcelain	htc:1726	Manganese	same_commodity	htc:0299	Manganese Ore	bleaching_agent
+oe:ind_hats_brushes_upholstery	Hat-Making, Brushes, Upholstery & Turnery	htc:0572	Whalebone	same_commodity	htc:0502	Whale Fins	primary_feedstock
+oe:ind_hats_brushes_upholstery	Hat-Making, Brushes, Upholstery & Turnery	htc:0761	Teeth Elephants Sea Cow and Sea Horses	same_commodity	htc:0224	Ivory (Elephant Sea Cow Sea Horse or Sea Moose Teeth)	primary_feedstock
 oe:ind_hats_brushes_upholstery	Hat-Making, Brushes, Upholstery & Turnery	htc:1181	Tortoise Shell	same_commodity	htc:0942	Tortoise or Turtle Shell Unmanufactured	primary_feedstock
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0023	Hides Untanned Dry	same_commodity	htc:0020	Hides Raw Dry	primary_feedstock
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0030	Tallow and Stearine	includes_kind	htc:0022	Tallow	tanning_or_curing
@@ -28,11 +33,16 @@ oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0060	Hides	include
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0060	Hides	includes_kind	htc:0681	Hides Raw Buffalo Cow or Ox	primary_feedstock
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0206	Cutch and Gambier	includes_kind	htc:0275	Cutch	tanning_or_curing
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0206	Cutch and Gambier	includes_kind	htc:0355	Gambier	tanning_or_curing
+oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0441	Sheep Skins	same_commodity	htc:0034	Skins Furs Pelts Sheep Undressed	primary_feedstock
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0690	Goat Skins	same_commodity	htc:0028	Skins Furs Pelts Goat undressed	primary_feedstock
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:0765	Dye Stuffs Bark	same_commodity	htc:0041	Bark For Tanners and Dyers Use	tanning_or_curing
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:1347	Hides not Tanned Tawed Curried or in any way Dressed Dry	same_commodity	htc:0020	Hides Raw Dry	primary_feedstock
 oe:ind_leather_tanning	Leather Tanning, Tawing & Currying	htc:1388	Hides not Tanned Tawed Curried or in any way Dressed Wet	same_commodity	htc:0026	Hides Raw Wet	primary_feedstock
+oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	htc:1180	Zinc Crude	same_commodity	htc:0484	Zinc Crude in Cakes	primary_feedstock
+oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	htc:1389	Zinc or Spelter Crude in Cakes	same_commodity	htc:0484	Zinc Crude in Cakes	primary_feedstock
 oe:ind_metallurgy_tinplate	Metallurgy, Smelting, Brass & Tinplate	htc:1726	Manganese	same_commodity	htc:0299	Manganese Ore	primary_feedstock
+oe:ind_paper_making	Paper Making & Cardboard	htc:1361	Paper Making Materials Esparto and other Vegetable Fibres	same_commodity	htc:0822	Esparto and other Vegetable Fibres for making Paper	primary_feedstock
+oe:ind_pharmaceuticals	Pharmaceuticals & Druggists' Preparations	htc:1314	Oil Turpentine Oil or Spirit of	same_commodity	htc:0578	Turpentine Oil	primary_feedstock
 oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	htc:0142	India Rubber	same_commodity	htc:0015	Caoutchouc	primary_feedstock
 oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	htc:0569	Seed Oil of All Kinds	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
 oe:ind_rubber_waterproofing	India-Rubber, Gutta-Percha & Waterproofing	htc:0790	Seed Oil	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
@@ -44,5 +54,8 @@ oe:ind_soap_manufacture	Soap Manufacture	htc:0965	Oil Coco-nut	same_commodity	ht
 oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:0142	India Rubber	same_commodity	htc:0015	Caoutchouc	primary_feedstock
 oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:0569	Seed Oil of All Kinds	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
 oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:0790	Seed Oil	same_commodity	htc:1504	Oil Seed	solvent_or_fuel
+oe:ind_varnish_paint_lacquer	Varnish, Paint & Lacquer	htc:1314	Oil Turpentine Oil or Spirit of	same_commodity	htc:0578	Turpentine Oil	solvent_or_fuel
+oe:ind_woollen_silk_dyeing	Woollen, Silk & Worsted Dyeing	htc:0088	Dye Woods Unenumerated	includes_kind	htc:0203	Wood and Timber Dye Woods Fustic	dye_or_colorant
+oe:ind_woollen_silk_dyeing	Woollen, Silk & Worsted Dyeing	htc:0088	Dye Woods Unenumerated	includes_kind	htc:0536	Wood and Timber Dye Woods Brazil Wood	dye_or_colorant
 oe:ind_woollen_silk_dyeing	Woollen, Silk & Worsted Dyeing	htc:0634	Madder and Madder Root	includes_kind	htc:0302	Madder	dye_or_colorant
 oe:ind_woollen_silk_dyeing	Woollen, Silk & Worsted Dyeing	htc:1458	Madder Madder Root Garancine and Munjeet	includes_kind	htc:0302	Madder	dye_or_colorant

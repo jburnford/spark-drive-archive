@@ -9,6 +9,7 @@
     skos:altLabel "sodium carbonate"@en ;
     skos:broader <id/grp/grp_industrial_chemicals_alkalis/#concept> ;
     skos:definition "an alkali of commerce obtained by the combustion of sea-weeds. British barilla is the crude soda-ash left from common salt in the carbonate of soda manufactories; a Spanish name for copper-ore in dust. [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 38]"@en ;
+    skos:editorialNote "Curated link (narrower kind of htc:0557 Alkali): Barilla is an alkali. The ledgers enter 'Barilla' to 1860 and 'Alkali, Barilla' from 1861 to 1870. From 1871 there is one line, 'Alkali', with no barilla line of its own."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0780" ;
     skos:prefLabel "Barilla"@en ;
@@ -22,6 +23,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "mineral" ;
     <ontology/lastAttested/#resource> "1866"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/05/0557/#concept> ;
     <ontology/observationCount/#resource> "39"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_51_52_Chemicals" ;

@@ -7,6 +7,7 @@
 <id/08/0868/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Paper Making Materials Pulp of Wood"@en ;
     skos:broader <id/grp/grp_wood_pulp_fuel/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0851 Other Materials and Pulp of Rags and of Wood for Making Paper): To 1886 the ledgers enter wood pulp with other paper materials ('Rags, Other Materials, and Pulp of Wood, for making Paper'). Pulp has its own line from 1887."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0868" ;
     skos:prefLabel "Paper Making Materials Pulp of Wood"@en ;
@@ -20,8 +21,10 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_forest" ;
     <ontology/lastAttested/#resource> "1896"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/08/0851/#concept> ;
     <ontology/observationCount/#resource> "33"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "processed_pulp" ;
+    <ontology/sameCommodityAs/#resource> <id/16/1658/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_25_Pulp_and_Waste_Paper" ;
     <ontology/substanceHead/#resource> "Paper Making Materials Pulp of Wood" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .

@@ -8,6 +8,7 @@
     rdfs:label "Iron Old"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300011002>, <http://www.wikidata.org/entity/Q677>, <http://zbw.eu/stw/descriptor/14281-3> ;
     skos:broader <id/sub/sub_metals_sem_wd_q677/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0489 Iron and Steel Old Broken): Old iron: the ledgers enter 'Iron, Old broken and old Cast' to 1870, and old iron and old steel together from 1871 ('Iron, Old broken, and old Steel'). Stray lines headed 'Iron, Old' after 1871 stand beside the joint heading."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0689" ;
     skos:prefLabel "Iron Old"@en ;
@@ -21,6 +22,7 @@
     <ontology/landBasis/#resource> "mineral" ;
     <ontology/lastAttested/#resource> "1896"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/04/0489/#concept> ;
     <ontology/observationCount/#resource> "48"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "smelted_semi" ;
     <ontology/sitcCode/#resource> "SITC4_67_68_Metals" ;

@@ -8,6 +8,7 @@
     rdfs:label "Pulp of Rags and Wood"@en ;
     skos:broadMatch <http://www.wikidata.org/entity/Q1567420> ;
     skos:broader <id/sub/sub_bast_plant_wd_q1567420/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0868 Paper Making Materials Pulp of Wood): The ledgers print 'Rags, Pulp of Wood' from 1887 to 1891 and 'Paper-making materials, Pulp of Wood' from 1893. The label of the first heading names rags as well, but the ledger lines filed there say only pulp of wood."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1658" ;
     skos:prefLabel "Pulp of Rags and Wood"@en ;
@@ -26,6 +27,7 @@
     <ontology/materialConcept/#resource> <id/00/0070/#concept> ;
     <ontology/observationCount/#resource> "7"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/08/0868/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;
     <ontology/substanceHead/#resource> "Pulp of Rags and Wood" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .
