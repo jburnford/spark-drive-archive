@@ -425,6 +425,32 @@ def apply_concepts_by_origin(obs, labels, origin_xw, flags_count):
     print("concepts set by origin:", {f"{k[0]} {k[1]}": r["_used"] for k, r in rules.items()})
 
 
+def apply_lines_under_wrong_heading(obs, labels, flags_count):
+    """curated_cust4_lines_under_wrong_heading.tsv: record_id, heading_full (guard), concept_id, concept_label (guard),
+    new_concept_id, new_concept_label (guard), new_unit_norm, evidence. A line the clerk wrote against the wrong
+    printed heading, where the ledger's own abstract shows which heading it belongs to. The wording and unit stay as
+    printed; the concept and the normalised unit are set here, on the basis ledger_abstract_heading, and the line is
+    flagged entered_under_wrong_heading. The build stops on a row that no longer fits its line."""
+    path = OUT / "curated_cust4_lines_under_wrong_heading.tsv"
+    by_id = {r["record_id"]: r for r in obs}
+    problems = []
+    for i, x in enumerate(read_tsv(path), 2):
+        r = by_id.get(x["record_id"])
+        if r is None or (r["heading_full"], r["concept_id"]) != (x["heading_full"], x["concept_id"]):
+            problems.append(f"line {i}: no line {x['record_id']} under {x['heading_full']!r} ({x['concept_id']}) (stale?)")
+            continue
+        if labels.get(x["concept_id"]) != x["concept_label"] or labels.get(x["new_concept_id"]) != x["new_concept_label"]:
+            problems.append(f"line {i}: concept label guard does not match the vocabulary")
+        if not x["evidence"].strip() or not x["new_unit_norm"].strip():
+            problems.append(f"line {i}: no evidence or unit")
+        r["concept_id"], r["concept_label"], r["unit_norm"] = x["new_concept_id"], x["new_concept_label"], x["new_unit_norm"]
+        r["mapping_basis"], r["mapping_relation"] = "ledger_abstract_heading", "exact"
+        r["qa_flags"] = ";".join(f for f in (r["qa_flags"], "entered_under_wrong_heading") if f)
+        flags_count["entered_under_wrong_heading"] += 1
+    if problems:
+        raise SystemExit("curated_cust4_lines_under_wrong_heading.tsv:\n  " + "\n  ".join(problems))
+
+
 def load_origin_crosswalk():
     """curated_cust4_origin_crosswalk.tsv: origin_key, origin_example, action, relation, qid, wd_label, lat, lon,
     coord_source, rationale.
@@ -1470,6 +1496,7 @@ def main():
     mark_unheaded_pages(obs, flags_count)
 
     apply_concepts_by_origin(obs, labels, load_origin_crosswalk(), flags_count)
+    apply_lines_under_wrong_heading(obs, labels, flags_count)
     for rec in obs:
         rec.setdefault("amount_corrected", "")
     fixes = apply_hand_checked_figures(obs, flags_count)
