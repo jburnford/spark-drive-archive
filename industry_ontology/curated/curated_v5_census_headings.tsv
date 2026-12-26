@@ -393,7 +393,7 @@ proc:sauce_condiment_making	1881_EW	Mustard, Vinegar, Spice, Pickle—Maker, Dea
 proc:spice_grinding	1901_EW	Mustard, Vinegar, Spice, Pickle, etc.—Makers	20.1	b32183161_0002 IA p. 95	part	reader 2026-12-15	
 proc:spice_grinding	1881_EW	Mustard, Vinegar, Spice, Pickle—Maker, Dealer	16.3	cu31924063571123 IA p. 35	part	reader 2026-12-15	
 proc:spice_grinding	1841_GB	Mustard-maker	n/a	india.history.resource.75432 IA p. 54	narrower	reader 2026-12-15	
-proc:spice_grinding	1851_GB	Chicory manufacture			narrower	census heading list, 1851 GB: Chicory manufacture (3 pp.)	Chicory manufacture
+proc:chicory_roasting	1851_GB	Chicory manufacture			same	census heading list, 1851 GB: Chicory manufacture (3 pp.)	Moved from proc:spice_grinding when chicory roasting got its own process (2026-12-26).
 proc:baking_powder_health_saline_making	1901_EW	Mustard, Vinegar, Spice, Pickle, etc.—Makers	20.1	b32183161_0002 IA p. 95	part	second reader 2026-12-15	matched to the process before it was split
 proc:baking_powder_health_saline_making	1881_EW	Mustard, Vinegar, Spice, Pickle—Maker, Dealer	16.3	cu31924063571123 IA p. 35	part	second reader 2026-12-15	matched to the process before it was split
 proc:custard_blancmange_powder_making	1901_EW	Mustard, Vinegar, Spice, Pickle, etc.—Makers	20.1	b32183161_0002 IA p. 95	part	second reader 2026-12-15	matched to the process before it was split
@@ -790,3 +790,6 @@ proc:floorcloth_linoleum	1891_SCO	Floor Cloth, Oil Cloth Manufacture	20.1	tenthd
 proc:abrasive_paper	1841_GB	Emery and Glass-paper-maker		india.history.resource.75432 IA p. 32	same	reader 2026-12-15	
 proc:abrasive_paper	1881_SCO	Glass, Emery, Sand Paper Maker	21.3	cu31924005897131 IA p. 594	same	reader 2026-12-15	
 proc:paper_staining	1901_EW	Paper Stainers	17.1		narrower	census heading list, 1901 E&W 17.1: Paper Stainers (57 pp.); Cd. 6320's paper trade excludes paper hangings	Paper staining (wallpaper)
+proc:coffee_roasting	1841_GB	Coffee-roaster	n/a	india.history.resource.75432 IA p. 31	same	census vocabulary 2026-12-15	
+proc:coffee_roasting	1881_EW	Grocer, Tea, Coffee, Chocolate—Maker, Dealer	16.3	cu31924063571123 IA p. 47	part	census vocabulary 2026-12-15	
+proc:tea_blending	1881_EW	Grocer, Tea, Coffee, Chocolate—Maker, Dealer	16.3	cu31924063571123 IA p. 47	part	census vocabulary 2026-12-15	

@@ -17,7 +17,7 @@ never an output.
 
 | Table | One row per |
 |---|---|
-| `curated_v5_trades.tsv` | Cd. 6320 trade heading (118 in the census, 18 government or company bodies merged into a private trade), plus three industries the census misses: slaughtering, felt making, charcoal burning (`census_status = outside_cop`) |
+| `curated_v5_trades.tsv` | Cd. 6320 trade heading (118 in the census, 18 government or company bodies merged into a private trade), plus four industries the census misses: slaughtering, felt making, charcoal burning, and coffee, chicory and tea (`census_status = outside_cop`) |
 | `curated_v5_processes.tsv` | process, with its home trade, `production_function` and `historical_development` (each with its basis; "proposed" until a dated quote), and `census_status` (historical, overseas, to_place) only where it differs from its trade |
 | `curated_v5_process_trades.tsv` | placement of a process in a trade, with the products Cd. 6320 prints for it. A process done the same way in two trades (letterpress printing) is one process placed twice |
 | `curated_v5_census_headings.tsv` | population-census occupation heading related to a process (headings name workers, processes name work: `skos:relatedMatch`) |
