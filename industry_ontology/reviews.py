@@ -17,7 +17,8 @@ ROUND_ORDER = ["pilot_20261217", "pilot_gaps_20261217", "eb_check_20261217", "u_
                "regrade_20261217", "round3_fixes_20261217", "paragraph_rule_20261218", "stage2_20261221",
                "eb1911_20261223", "eb1911_neon_20261225", "eb1797_20261225",
                "change_model_20261226", "baking_20261226", "dairy_20261226",
-               "same_quote_20261226", "coffee_tea_20261226"]
+               "same_quote_20261226", "coffee_tea_20261226",
+               "stranded_imports_20261227"]
 GRADES = {"B", "C", "T", "U"}
 METHODS = {"mechanical", "model_reviewed", "human_adjudicated"}
 
