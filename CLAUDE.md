@@ -42,6 +42,7 @@ and a **year** (of the trade, or of the printing).
 | Text claims (first pass) | Qwen-read claims from period books: produced_in, exported_from, shipped_via… with verbatim quotes | `reviews/2026-12-11/text_pilot/runs/*/claims.jsonl`, `increments/*/claims.jsonl` (untracked); place decisions in `curated_calico_text_place_links.tsv`; printing year of each volume in `layer2_llm/text/text_volumes.tsv` | printed commodity, printed place, volume year |
 | Raw OCR | the full text the claims came from; always grep it before trusting a claim's absence | spark: `/mnt/data/jic823/trade_sources/_ocr_chandra2/` | volume, page |
 | Archive pages | counts of pages naming a commodity and place in archival collections | `layer2_llm/archive/` | concept, place, year |
+| *The Economist* | weekly London market reports, 1843–93 and 1908–15 (growing): goods by origin and year; prices quoted in prose (trial); pages holding price tables | `layer2_llm/economist/` | concept, place, port, year |
 | *Tropical Agriculturist* | fertilisers named by year; Ceylon fertiliser imports | `layer2_llm/ta/` | concept, year |
 | *Timber Trades Journal* | timber shipments between ports, 1874–1900 (counts, not quantities) | `layer2_llm/ttj/` | port, concept, year |
 | Lloyd's Register | ship entities across 81 volumes, 1830-1900 | own repo [jburnford/lloyds_register](https://github.com/jburnford/lloyds_register) (code + derived tables); `lloyds_ships/` here is a frozen copy | ship, port |
@@ -83,7 +84,10 @@ text claims (with quote, page and printing year), all tied to places and sources
   `(ArchivePages)-[:NAMES_PLACE]->(Place)`. `MAY_BE_TRADE` comes from
   `industry_sites/london/curated_draft_industry_v5_trades.tsv` (all rows `proposed` until reviewed). TAKES and
   YIELDS carry `counts` (false for foreign, carried-over or former practice) and `why_not`. A TtjRoute and a
-  TtjCargo that share a port and year are not a shipment. The Economist's produce paragraphs are not loaded.
+  TtjCargo that share a port and year are not a shipment. `(MarketReport)-[:OF]->(Commodity)`,
+  `(MarketReport)-[:NAMES_PLACE]->(Place)`: in how many of that year's *Economist* market reports a place was printed with a commodity
+  (`issues` of `issues_read`). It is evidence that London knew the origin, not a quantity; the paper added and dropped lines, so
+  silence is not a fall in trade.
 - **What the graph was built from:** `MATCH (g:GraphMeta) RETURN g;` gives the commit, branch, whether files were
   uncommitted, the build time and the ledger years. Compare it with your checkout before calling a value missing:
   an old checkout shows less than the graph.
@@ -107,8 +111,8 @@ text claims (with quote, page and printing year), all tied to places and sources
 
 ## Commodity-chain recipe
 
-For "follow the production of X between years A and B" (steps 1–5 are the four tables of
-`commodity_chain.cypher`; then read the sources behind them):
+For "follow the production of X between years A and B" (steps 1–5 are the first four tables of
+`commodity_chain.cypher`, and the fifth is *The Economist*; then read the sources behind them):
 
 1. **Inputs.** End-use network for X's industry (`industry_label`), each with its quote. Add inputs
    the sources name that the network lacks, with a dated quote.

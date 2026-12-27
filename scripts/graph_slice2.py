@@ -33,14 +33,15 @@ What a path means, and does not:
   * ArchivePages are page counts in a finding aid; CeylonImport and TaMentions belong to Ceylon, 1881-1943, and to
     no other place or period.
 
-Not loaded: The Economist's produce paragraphs. They are rebuilt from ocr_13 and are not in the repository
-(build/economist/); add them here when that build is on the machine that builds the graph.
 """
 import csv
+import gzip
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+ECONOMIST_MIN = 10
 
 
 def read_tsv(path):
@@ -284,4 +285,33 @@ def add(W, root, concepts, gaz, place):
                     [nid, r["year"], r["direction"], r["bluebook_label"], r["country_as_printed"], r["quantity"] or None,
                      r["unit"], r["value_rs"] or None, r["table"], r["table_confidence"], "CeylonImport"])
             W.write("rel_of", R3, [nid, r["concept"], "OF"])
+
+    # ------------------------------------------------------------------ The Economist's weekly market reports
+    # one node per commodity, place, role and year; pairs printed in fewer than ECONOMIST_MIN issues in all are left out
+    # (most are a place in the news, or a good the parser took from a neighbouring line)
+    eco = root / "layer2_llm" / "economist"
+    point = {r["qid"]: r for r in read_tsv(eco / "economist_place_coordinates.tsv")}
+    read = {(r["concept_id"], r["year"]): r for r in read_tsv(eco / "economist_market_years.tsv")}
+    W.write("source", ["id:ID", "title", "year:int", "kind", ":LABEL"],
+            ["src:economist", "The Economist, London, weekly market reports (ocr_13)", None, "weekly newspaper", "Source"])
+    with gzip.open(eco / "economist_market_reports.tsv.gz", "rt", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE):
+            if int(r["pair_issues"]) < ECONOMIST_MIN or r["concept_id"] not in concepts:
+                stats["economist_rows_left_out"] += 1
+                continue
+            nid = f"economist:{r['concept_id']}:{r['qid']}:{r['port_id']}:{r['role']}:{r['year']}"
+            y = read[r["concept_id"], r["year"]]
+            W.write("marketreport", ["id:ID", "year:int", "role", "issues:int", "issues_on_commodity:int", "issues_read:int",
+                                     "names_as_printed", "example", "example_date", "example_scan_page:int", ":LABEL"],
+                    [nid, r["year"], r["role"], r["issues"], y["issues"], y["issues_read"], r["names_as_printed"],
+                     r["example"], r["example_date"], r["example_scan_page"], "MarketReport"])
+            W.write("rel_of", R3, [nid, r["concept_id"], "OF"])
+            W.write("rel_in", R3, [nid, "src:economist", "IN"])
+            p = point.get(r["qid"], {})
+            pid = place(r["qid"], r["wd_label"], p.get("lat", ""), p.get("lon", ""), r["qid"])
+            W.write("rel_names_place", R3 + ["role", "as_printed", "grounded_by", "relation"],
+                    [nid, pid, "NAMES_PLACE", r["role"], r["names_as_printed"], "curated_economist_places", r["relation"]])
+            if r["port_id"] in gaz:
+                W.write("rel_at", R3, [nid, r["port_id"], "AT"])
+            stats["economist_rows"] += 1
     return stats

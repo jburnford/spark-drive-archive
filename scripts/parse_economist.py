@@ -22,6 +22,7 @@ import argparse
 import collections
 import csv
 import gzip
+import multiprocessing
 import os
 import re
 import sys
@@ -44,6 +45,8 @@ CONT_ON = re.compile(r'\(?Continued on page (\d+)', re.I)
 LEAD = re.compile(r'^\*\*([^*]{2,60}?)\*\*\s*[.,:;]*\s*[—–-]*\s*(.*)$')
 # Some issues print the lead unbolded: "SUGAR.—After opening the week..."
 LEAD_PLAIN = re.compile(r'^([A-Z][A-Z &\'’-]{1,40}?)\.?\s*[—–]+\s*(.*)$')
+# "Coffee.—The market...": lower case, taken only if the whole lead is curated
+LEAD_TITLE = re.compile(r'^([A-Z][a-z]+(?:[ -][A-Za-z][a-z]+){0,2})\.\s*[—–]+\s*(.*)$')
 # ... or with no dash at all: "RUM steady in value", "BLACK PEPPER quiet" (taken only if the whole lead is curated)
 LEAD_BARE = re.compile(r"^([A-Z][A-Z'’-]{2,}(?:[ -][A-Z'’-]{2,}){0,2})\s+(?=[a-z(])(.*)$")
 # A heading that is not a produce lead: markdown heading, or a line in capitals.
@@ -74,6 +77,8 @@ def load_leads(path):
 def issue_kind(volume_id, first_text):
     if volume_id.endswith('_index'):
         return 'volume_index'
+    if volume_id.endswith('_preliminary-number'):   # August 1843 prospectus number: no day, not a weekly issue
+        return 'preliminary_number'
     if volume_id.endswith('_supplement'):
         if re.search(r'MONTHLY TRADE SUPPLEMENT', first_text, re.I):
             return 'monthly_trade_supplement'
@@ -117,14 +122,17 @@ TABLE_PROSE = re.compile(r'^(Table (with|showing|listing)|(An? )?[Aa]dvertisemen
 PRICE_ROW = re.compile(r'^\W*(duty\b|Timber\s*(&|and)\s*Hewn|[^.]{0,30}\bper (lb|cwt|ton|gal|gallon|cask|case|chest)\b[^.]{0,20}$)', re.I)
 SUMMARY_IN_TEXT = re.compile(r'(?:(?<=[.;] )|^)(?:Market news|An? advertisement|Advertisement) (?:for|of|from) [^.]{0,200}\.')
 PRICE_DOTS = re.compile(r'\.{2,}\s*(spot\s*)?\d+\s+\d')
-PRICE_START = re.compile(r'^\W*(duty\b|per (lb|cwt|ton|gal|gallon|load|standard)\b|Timber\s*(&|and)\s*Hewn)', re.I)
+PRICE_START = re.compile(r'^\W*(duty\b|Ref\.?,? con[td]|per (lb|cwt|ton|gal|gallon|load|standard)\b|Timber\s*(&|and)\s*Hewn)', re.I)
+ETC = re.compile(r'(\b[A-Z][A-Z -]{2,}), ?&c(?=\.? ?(?:\*\*)?\.? ?[—–])')          # "DRUGS, &c.—"
+# price columns run together: "Bengal 12 0 20 0 Madras 10 6 14 0"
+PRICE_COLS = re.compile(r'(?<![\d,/])\d{1,3} \d{1,2}½? \d{1,3} \d{1,2}(?![\d,/])')
 POUNDS_SLASH = re.compile(r'\b\d+/\d+/\d+\b')          # "27/0/0"
 
 
 def price_current(text):
     """True for Price Current rows that ran into the report's text: "duty 5d per lb—Congou—Common... 0 4 1/2 0 5",
     "Per ton St. Petersburg, layer 50 15 0 0", "Para, fine, hard... spot 8 4.", "Manila, boid... 27/0/0 11/0/0"."""
-    if PRICE_START.match(text) or len(POUNDS_SLASH.findall(text)) >= 2:
+    if PRICE_START.match(text) or len(POUNDS_SLASH.findall(text)) >= 2 or len(PRICE_COLS.findall(text[:1500])) >= 3:
         return True
     dots = len(PRICE_DOTS.findall(text))
     return dots >= 2 or (dots == 1 and len(text) < 200)
@@ -135,6 +143,7 @@ TITLE_LINE = re.compile(r"^([A-Z][a-z'’]+[,.]?\s+){0,3}[A-Z][a-z'’]+\.$")
 NOT_MARKET = {'PLANTING', 'PLANTED', 'PLANTATION', 'PLANTATIONS', 'TREES', 'PROPERTIES', 'BROKERS', 'DUTIES',
               'COMPANY', 'COMPANIES', 'SHARES', 'ESTATES', 'INDUSTRY', 'CULTIVATION', 'CONCESSIONS', 'TRADE'}
 INLINE_LEAD = re.compile(r'(?<=[.;:)\d] )(?:\*\*)?([A-Z][A-Z\'’ -]{2,30}?)\.?(?:\*\*)?\s*[—–]+\s*'
+                         r'|(?<=[.;:)\d] )([A-Z][a-z]+(?:[ -][A-Za-z][a-z]+){0,2})\.\s*[—–]+\s*'     # "Coffee.—The quiet tone"
                          r'|(?<=[.;] )(?:\*\*)?([A-Z]{3,}(?:[- ][A-Z]{3,})?)(?:\*\*)?\s+(?=[a-z])')
 PAUSE_PAGES = 1   # an advertisement may interrupt the report; give up after this many scan pages without a lead
 
@@ -153,12 +162,12 @@ def match_lead(raw, leads):
 
 def split_inline(p, leads):
     """OCR sometimes runs two paragraphs together ("100 cases bought in. TEA.—Indian ..."): split them."""
-    out, text, last = [], p['text'], 0
+    out, text = [], ETC.sub(r'\1', p['text'])
     pieces = []
     for m in INLINE_LEAD.finditer(text):
-        printed = m.group(1) or m.group(2)
+        printed = m.group(1) or m.group(2) or m.group(3)
         lead, info = match_lead(printed, leads)
-        if not info or info['kind'] in ('skip', 'caption') or lead != norm_lead(printed):
+        if not info or info['kind'] in ('skip', 'caption', 'sugar_subhead') or lead != norm_lead(printed):
             continue
         pieces.append((m.start(), m.end(), lead, info))
     if not pieces:
@@ -216,6 +225,41 @@ def produce_report_text(article_text, paras, leads, concept_leads=False):
     return '\n'.join(out), names
 
 
+# A good with a section of its own, outside the produce report: "INDIGO." on a line, its report below (1846-1857).
+CAPS_LINE = re.compile(r"^[A-Z][A-Z ,.&'’()—–-]{3,}$")
+OWN_LEADS = {'INDIGO'}
+OWN_MIN = 80            # the first paragraph below the heading must be prose of at least this many characters
+
+
+def para_key(lead, text):
+    return lead, re.sub(r'[^a-z]', '', text.lower())[:150]
+
+
+def own_sections(lines, leads, have):
+    """Paragraphs printed under a good's own heading that the produce report did not take (have: their keys)."""
+    out = []
+    for scan_page, plines in split_pages(lines):
+        rows = [r.strip() for r in plines if r.strip()]
+        for i, s in enumerate(rows[:-1]):
+            lead = norm_lead(s)
+            if lead not in OWN_LEADS or not CAPS_LINE.match(s.strip('*# ')):
+                continue
+            info, text = leads[lead], []
+            for t in rows[i + 1:]:
+                if t.startswith(('<', '#', '**')) or CAPS_LINE.match(t) or TABLE_PROSE.match(t) or LEAD_PLAIN.match(t) \
+                        or len(t) < (40 if text else OWN_MIN) or price_current(t):
+                    break
+                text.append(t)
+            text = ' '.join(text)
+            if not text or para_key(lead, text) in have:
+                continue
+            have.add(para_key(lead, text))
+            out.append(dict(section='own', lead=lead, kind=info['kind'], parent=info['parent'],
+                            concept_id=info['concept_id'], pref_label=info['pref_label'], scan_page=scan_page,
+                            printed_page=printed_page(plines), text=text, continued=0, n_tables=0, split_inline=0, run_on=0))
+    return out
+
+
 def parse_issue(path, leads, unlisted, trace=None):
     """Return the paragraphs of the produce report(s) in one issue. trace: a list to which (line text, event)
     is appended where the report stops or pauses, for diagnosis."""
@@ -232,6 +276,7 @@ def parse_issue(path, leads, unlisted, trace=None):
     # and advertisements. Where it stops or gives up, it is suspended, not ended: the next paragraph that opens
     # with a curated lead takes it up again.
     suspended = None
+    in_sugar = False        # the last lead taken was SUGAR or one of its sub-markets
     LEAD_FIELDS = ('section', 'lead', 'kind', 'parent', 'concept_id', 'pref_label')
 
     def close():
@@ -252,10 +297,16 @@ def parse_issue(path, leads, unlisted, trace=None):
         m = LEAD.match(s) or LEAD_PLAIN.match(s)
         bare = False
         if not m:
-            m, bare = LEAD_BARE.match(s), True
+            m, bare = LEAD_BARE.match(s) or LEAD_TITLE.match(s), True
         if not m:
             return None
         lead, info = match_lead(m.group(1), leads)
+        if info and info['kind'] == 'sugar_subhead':
+            # "MAURITIUS.—" or "REFINED.—" is sugar only inside the sugar report, and only as the whole lead
+            if not in_sugar or lead != norm_lead(m.group(1)):
+                info = None
+            else:
+                info = dict(info, kind='subhead')
         if bare and (not info or lead != norm_lead(m.group(1))):
             return None
         return m, lead, info
@@ -284,7 +335,7 @@ def parse_issue(path, leads, unlisted, trace=None):
             stop('gave up after pause', f'page {scan_page}')
         first_content = True
         for i, raw in enumerate(plines):
-            s = raw.strip()
+            s = ETC.sub(r'\1', raw.strip())
             if not s:
                 continue
             if (PRODUCE.search(s[:60]) and not NOT_HEADING.search(s)) or (not started and MINCING.match(s)):
@@ -323,12 +374,13 @@ def parse_issue(path, leads, unlisted, trace=None):
                 continue
             if not lm and HEADING.match(s) and not s.startswith(('<', '#')):
                 full = match_lead(s, leads)
-                if full[1] and full[0] == norm_lead(s):
+                if full[1] and full[0] == norm_lead(s) and full[1]['kind'] != 'sugar_subhead':
                     if full[1]['kind'] in ('skip', 'caption'):
                         continue             # "SANTOS COFFEE." over its futures table
                     # the lead printed on a line of its own, its paragraph below
                     close(); seen_lead = True; paused = None
                     info = full[1]
+                    in_sugar = 'SUGAR' in (full[0], info['parent'])
                     cur = dict(section=section, lead=full[0], kind=info['kind'], parent=info['parent'],
                                concept_id=info['concept_id'], pref_label=info['pref_label'],
                                scan_page=scan_page, printed_page=ppage, text=[],
@@ -343,6 +395,7 @@ def parse_issue(path, leads, unlisted, trace=None):
                     continue                 # a table caption inside a paragraph
                 if info:
                     close(); seen_lead = True; paused = None
+                    in_sugar = 'SUGAR' in (lead, info['parent'])
                     cur = dict(section=section, lead=lead, kind=info['kind'], parent=info['parent'],
                                concept_id=info['concept_id'], pref_label=info['pref_label'],
                                scan_page=scan_page, printed_page=ppage, text=[m.group(2)],
@@ -391,14 +444,23 @@ def parse_issue(path, leads, unlisted, trace=None):
     # Microfilm sometimes repeats a page (the same printed page filmed twice): keep the first reading.
     kept, seen = [], set()
     for p in paras:
-        key = (p['lead'], re.sub(r'[^a-z]', '', p['text'].lower())[:150])
+        key = para_key(p['lead'], p['text'])
         if not key[1]:
             continue        # a lead whose text was read on a repeated page ("Continued from page 711")
         if key in seen and len(key[1]) > 20:
             continue
         seen.add(key)
         kept.append(p)
-    return kept
+    return kept + own_sections(lines, leads, seen)
+
+
+def read_issue(job):
+    """(kind, paragraphs, unlisted leads) of one issue, for the worker pool."""
+    path, volume_id, leads = job
+    with gzip.open(path, 'rt', encoding='utf-8') as fh:
+        first = fh.read(400)
+    kind, unlisted = issue_kind(volume_id, first), collections.Counter()
+    return kind, parse_issue(path, leads, unlisted) if kind == 'weekly' else [], unlisted
 
 
 def main():
@@ -406,6 +468,7 @@ def main():
     ap.add_argument('--ocr-root', required=True, help='an ocr_13 tree (manifest/ and text/)')
     ap.add_argument('--out', default=os.path.join(REPO, 'build', 'economist'))
     ap.add_argument('--leads-report', action='store_true')
+    ap.add_argument('--jobs', type=int, default=4, help='worker processes')
     a = ap.parse_args()
 
     leads = load_leads(LEADS_TSV)
@@ -415,12 +478,11 @@ def main():
 
     unlisted = collections.Counter()
     issues_out, para_rows = [], []
-    for v in vols:
-        path = os.path.join(a.ocr_root, v['text_path'])
-        with gzip.open(path, 'rt', encoding='utf-8') as fh:
-            first = fh.read(400)
-        kind = issue_kind(v['volume_id'], first)
-        paras = parse_issue(path, leads, unlisted) if kind == 'weekly' else []
+    with multiprocessing.Pool(a.jobs) as pool:
+        parsed = pool.map(read_issue, [(os.path.join(a.ocr_root, v['text_path']), v['volume_id'], leads) for v in vols],
+                          chunksize=20)
+    for v, (kind, paras, missed) in zip(vols, parsed):
+        unlisted.update(missed)
         issues_out.append(dict(volume_id=v['volume_id'], kind=kind, date=v['date'], year=v['year'],
                                volume=v['volume'], pages=v['pages'], produce_paragraphs=len(paras),
                                produce_commodities=len({p['lead'] for p in paras if p['section'] == 'produce'})))
@@ -449,7 +511,7 @@ def main():
         print('weekly issues without one:', ' '.join(missing))
     if a.leads_report:
         print('unlisted bold leads that ended a produce report (count):')
-        for k, n in unlisted.most_common(40):
+        for k, n in unlisted.most_common(150):
             print(f'  {n:4d}  {k}')
 
 
