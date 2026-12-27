@@ -33,6 +33,19 @@ never its cause or what was made at home.
 - **Mahogany:** the fall may be a heading change.
 - **Renamings:** about 210 candidate pairs, mostly food and manufactures, are unread.
 
+## Imported goods whose use in industry is not shown yet
+
+The review of 2026-12-27 looked for the industry behind every import heading without a material (`migration/stranded_imports.py`).
+These name goods that industry probably used, but no usable passage was found in the manuals and encyclopaedias searched:
+
+- **Foods:** peas, millet and dari, condensed milk, nuts, figs, tongues, capers, olives, soy, wine for blending or vinegar.
+- **Metals and stone:** gold ore, platinum, bell metal, metal leaf other than gold, slate, building and paving stone, grindstones and hones,
+  coral and precious stones.
+- **Fibres and skins:** mohair yarn, woollen yarn, heath for brushes, parchment and vellum, furriers' waste.
+- **Woods:** ebony and other furniture woods, birch, maple and beech, hoops, wheel spokes.
+- **Others:** kauri gum, sponge, turnsole, balsam of copaiba, hemp and poppy seed, essential oils under their general heading,
+  and most minor medicinal drugs.
+
 ## Settled
 
 - **Raw turpentine** (2026-12-26): distilling moved from England to the American pine woods. See `curated/curated_v5_changes.tsv`.
