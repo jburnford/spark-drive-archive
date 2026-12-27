@@ -44,6 +44,8 @@ def main():
         for p in csv.DictReader(fh, delimiter='\t'):
             paras_total += 1
             text = re.sub(r'\bSt\. ', 'St ', p['text'])
+            if p['kind'] == 'subhead' and p['parent'] == 'SUGAR' and p['lead'].title() in places:
+                text = f"{p['lead'].title()}: {text}"        # "MAURITIUS.—4,200 bags sold": the heading is the place
             roles = set()
             for m in rx.finditer(text):
                 if NOT_AFTER.match(text[m.end():m.end() + 8]):

@@ -1,0 +1,263 @@
+# Goods named inside the mixed paragraphs of The Economist's produce report (OILS, METALS, DRUGS, FRUIT...), linked to concepts.
+# section: a family of leads (SECTIONS in scripts/build_economist_market_layer.py). form: the printed word, lower case, read only inside that section, where "palm" is palm oil and "straits" is tin.
+# concept_id blank: the good has no concept yet; it is counted in the build report and left out of the layer.
+section	form	concept_id	pref_label	note
+OILS	linseed	htc:1382	Linseed Oil Pure	
+OILS	rape	htc:1686	Rapeseed Oil	
+OILS	ravison	htc:1686	Rapeseed Oil	oil of Black Sea wild rape
+OILS	jamba	htc:1686	Rapeseed Oil	oil of an Indian rape-like seed
+OILS	colza	htc:1686	Rapeseed Oil	
+OILS	cotton	htc:1813	Cotton Seed Oil Unrefined	
+OILS	cottonseed	htc:1813	Cotton Seed Oil Unrefined	
+OILS	olive	htc:0172	Olive Oil	
+OILS	gallipoli	htc:0172	Olive Oil	olive oil named after the port
+OILS	mogador	htc:0172	Olive Oil	olive oil named after the port
+OILS	mogadore	htc:0172	Olive Oil	olive oil named after the port
+OILS	palm	htc:0181	Palm Oil	
+OILS	palm-nut	htc:1875	Palm Oil Refined	
+OILS	cocoa-nut	htc:0965	Oil Coco-nut	
+OILS	cocoanut	htc:0965	Oil Coco-nut	
+OILS	cocoa nut	htc:0965	Oil Coco-nut	
+OILS	cochin	htc:0965	Oil Coco-nut	Cochin coconut oil, the grade named after the port
+OILS	coprah	htc:0965	Oil Coco-nut	coconut oil pressed in Europe from copra
+OILS	copra	htc:0965	Oil Coco-nut	coconut oil pressed in Europe from copra
+OILS	sperm	htc:0849	Spermaceiti or Head Matter (Whale Oils)	
+OILS	spermaceti	htc:0849	Spermaceiti or Head Matter (Whale Oils)	
+OILS	whale	htc:0786	Fish Oil Whale	
+OILS	seal	htc:0449	Fish Oil Seal	
+OILS	southern	htc:0250	Train or Blubber (Whale Oils)	whale oil of the Southern fishery
+OILS	cod	htc:0286	Fish Oil Cod	
+OILS	fish	htc:0157	Fish Oil	
+OILS	castor	htc:0327	Oil Castor	
+OILS	soya			no concept yet for soya bean oil: a gap in the vocabulary
+OILS	petroleum	htc:0742	Petroleum	reported among the oils
+OILS	lard	htc:1070	Oil Lard	
+OILS	turpentine	htc:0578	Turpentine Oil	
+OILS	spirits of turpentine	htc:0578	Turpentine Oil	
+OILS	spirits turpentine	htc:0578	Turpentine Oil	
+METALS	tin plates	htc:1031	Iron Tin Plates	
+METALS	tin	htc:0364	Tin in Blocks Ingots Bars or Slabs	
+METALS	straits	htc:0364	Tin in Blocks Ingots Bars or Slabs	tin named after the Straits Settlements
+METALS	banca	htc:0364	Tin in Blocks Ingots Bars or Slabs	tin named after the island
+METALS	billiton	htc:0364	Tin in Blocks Ingots Bars or Slabs	tin named after the island
+METALS	copper	htc:0288	Copper Unwrought	
+METALS	chili	htc:0288	Copper Unwrought	copper bars named after the country
+METALS	chili bars	htc:0288	Copper Unwrought	
+METALS	wallaroo	htc:0288	Copper Unwrought	
+METALS	walaroo	htc:0288	Copper Unwrought	
+METALS	burra	htc:0288	Copper Unwrought	
+METALS	burra burra	htc:0288	Copper Unwrought	
+METALS	tough cake	htc:0288	Copper Unwrought	
+METALS	spelter	htc:0484	Zinc Crude in Cakes	
+METALS	silesian	htc:0484	Zinc Crude in Cakes	spelter named after the region
+METALS	lead	htc:0700	Lead Pig	
+METALS	pig lead	htc:0700	Lead Pig	
+METALS	scotch pig	htc:0342	Iron Pig	
+METALS	scotch pig iron	htc:0342	Iron Pig	
+METALS	pig iron	htc:0342	Iron Pig	
+METALS	cleveland	htc:0342	Iron Pig	pig iron named after the district
+METALS	iron	htc:0305	Iron	
+METALS	steel	htc:0665	Iron Steel Unwrought	
+METALS	quicksilver	htc:0399	Quicksilver	
+METALS	antimony	htc:led_regulus_of_antimony	Regulus of Antimony	
+METALS	yellow metal	htc:1097	Yellow or Mixed Copper Metal Sheathing	
+METALS	electros	htc:0288	Copper Unwrought	electrolytic copper
+DRUGS	bark	htc:0199	Bark Peruvian	
+DRUGS	cinchona	htc:0199	Bark Peruvian	
+DRUGS	calisaya	htc:doc_calisaya_bark	Calisaya Bark	
+DRUGS	quinine	htc:1685	Quinine and Quinine Salts	
+DRUGS	camphor	htc:1791	Camphor Unrefined	
+DRUGS	opium	htc:0285	Opium	
+DRUGS	ipecacuanha	htc:1943	Radix Ipecacoanhoe	
+DRUGS	aloes	htc:1020	Aloes	
+DRUGS	musk	htc:doc_musk	Musk	
+DRUGS	balsam peru	htc:1532	Balsam Peru	
+DRUGS	balsam capivi	htc:1579	Balsam Copaiba	
+DRUGS	cardamoms	htc:doc_cardamom	Cardamom	
+DRUGS	rhubarb	htc:0682	Rhubarb	
+DRUGS	castor oil	htc:0327	Oil Castor	
+DRUGS	castor-oil	htc:0327	Oil Castor	
+DRUGS	senna	htc:0683	Senna	
+DRUGS	gum arabic	htc:0185	Gum Arabic	
+DRUGS	gum benjamin	htc:1599	Gum Benzoin	
+DRUGS	gum olibanum	htc:1914	Olibanum	
+DRUGS	olibanum	htc:1914	Olibanum	
+DRUGS	kowrie	htc:0799	Gum Kowrie	
+DRUGS	kauri	htc:0799	Gum Kowrie	
+DRUGS	copal	htc:0860	Gum Copal	
+DRUGS	animi	htc:1213	Gum Animi	
+DRUGS	jalap	htc:1201	Jalap	
+DRUGS	beeswax	htc:0129	Bees Wax	
+DRUGS	gambier	htc:0355	Gambier	
+DRUGS	cutch	htc:0275	Cutch	
+DRUGS	turmeric	htc:1377	Turmeric	
+DRUGS	tartaric acid	htc:1142	Tartaric Acid	
+DRUGS	citric acid	htc:doc_citric_acid	Citric Acid	
+DRUGS	cream of tartar	htc:0750	Cream of Tartar	
+DRUGS	star aniseed	htc:doc_star_anise	Star Anise	
+DRUGS	star anise	htc:doc_star_anise	Star Anise	
+DRUGS	sarsaparilla	htc:0400	Sarsaparilla	
+DRUGS	cubebs	htc:1346	Cubebs	
+DRUGS	gamboge	htc:doc_gamboge	Gamboge	
+DRUGS	scammony	htc:1349	Scammony	
+DRUGS	iodine	htc:doc_iodine	Iodine	
+DRUGS	shellac	htc:0983	Gum Lac	
+DRUGS	isinglass	htc:0290	Isinglass	
+DRUGS	tonquin beans	htc:doc_tonka_bean	Tonka Bean	
+DRUGS	vanilloes	htc:doc_vanilla	Vanilla	
+DRUGS	honey	htc:0097	Honey	
+DRUGS	borax	htc:1115	Borax	
+DRUGS	safflower	htc:0339	Safflower	
+DRUGS	galls	htc:0072	Galls	
+DRUGS	myrabolanes	htc:0180	Myrabolans	
+CHEMICALS	sulphate ammonia	htc:doc_sulphate_of_ammonia	Sulphate of Ammonia	
+CHEMICALS	sulphate of ammonia	htc:doc_sulphate_of_ammonia	Sulphate of Ammonia	
+CHEMICALS	bleaching powder	htc:1465	Bleaching Powder	
+CHEMICALS	citric	htc:doc_citric_acid	Citric Acid	
+CHEMICALS	tartaric	htc:1142	Tartaric Acid	
+CHEMICALS	oxalic	htc:doc_oxalic_acid	Oxalic Acid	
+CHEMICALS	chlorate potash	htc:doc_chlorate_of_potash	Chlorate of Potash	
+CHEMICALS	chlorate of potash	htc:doc_chlorate_of_potash	Chlorate of Potash	
+CHEMICALS	soda crystals	htc:1330	Soda Crystals	
+CHEMICALS	soda ash	htc:1227	Soda Ash	
+CHEMICALS	ash	htc:1227	Soda Ash	
+CHEMICALS	caustic	htc:1365	Soda Caustic	
+CHEMICALS	bi-carb	htc:1329	Soda Bicarbonate	
+CHEMICALS	bicarb	htc:1329	Soda Bicarbonate	
+CHEMICALS	cream tartar	htc:0750	Cream of Tartar	
+CHEMICALS	cream of tartar	htc:0750	Cream of Tartar	
+CHEMICALS	quinine	htc:1685	Quinine and Quinine Salts	
+CHEMICALS	sulphate quinine	htc:1685	Quinine and Quinine Salts	
+CHEMICALS	bi-chromate potash	htc:doc_bichromate_of_potash	Bichromate of Potash	
+CHEMICALS	bichromate of potash	htc:doc_bichromate_of_potash	Bichromate of Potash	
+CHEMICALS	iodine	htc:doc_iodine	Iodine	
+CHEMICALS	cinchona bark	htc:0199	Bark Peruvian	
+CHEMICALS	borax	htc:1115	Borax	
+CHEMICALS	sulphate copper			no concept yet for sulphate of copper: a gap in the vocabulary
+GUMS	copal	htc:0860	Gum Copal	
+GUMS	zanzibar animi	htc:1213	Gum Animi	
+GUMS	animi	htc:1213	Gum Animi	
+GUMS	kauri	htc:0799	Gum Kowrie	
+GUMS	kowrie	htc:0799	Gum Kowrie	
+GUMS	damar	htc:doc_dammer	Dammer	
+GUMS	dammar	htc:doc_dammer	Dammer	
+GUMS	damer	htc:doc_dammer	Dammer	
+GUMS	arabic	htc:0185	Gum Arabic	
+GUMS	olibanum	htc:1914	Olibanum	
+GUMS	benjamin	htc:1599	Gum Benzoin	
+GUMS	sandrac	htc:doc_sandarac	Sandarac	
+GUMS	tragacanth	htc:1758	Gum Tragacanth	
+FRUIT	currants	htc:0377	Currants	
+FRUIT	raisins	htc:0178	Raisins	
+FRUIT	sultanas	htc:0178	Raisins	raisins
+FRUIT	valencias	htc:0178	Raisins	raisins when printed alone; Valencia oranges are caught by "oranges"
+FRUIT	valentias	htc:0178	Raisins	
+FRUIT	muscatels	htc:0178	Raisins	
+FRUIT	figs	htc:0474	Figs	
+FRUIT	almonds	htc:0445	Almonds	
+FRUIT	oranges	htc:0659	Oranges	
+FRUIT	lemons	htc:1553	Lemons	
+FRUIT	sours	htc:0659	Oranges	
+FRUIT	sour	htc:0659	Oranges	Seville sour oranges
+FRUIT	brazil nuts	htc:0330	Other Nuts used as Fruit	
+FRUIT	brazil	htc:0330	Other Nuts used as Fruit	Brazil nuts
+FRUIT	barcelona	htc:0330	Other Nuts used as Fruit	Barcelona nuts, hazelnuts
+FRUIT	barcelona nuts	htc:0330	Other Nuts used as Fruit	
+FRUIT	black spanish	htc:0330	Other Nuts used as Fruit	a hazelnut
+FRUIT	spanish nuts	htc:0330	Other Nuts used as Fruit	
+FRUIT	walnuts	htc:0600	Walnuts	
+FRUIT	chestnuts	htc:1234	Chesnuts	
+FRUIT	chesnuts	htc:1234	Chesnuts	
+FRUIT	grapes	htc:0673	Grapes	
+FRUIT	onions	htc:0154	Onions	
+FRUIT	dates	htc:1042	Dates	
+FRUIT	nuts	htc:0962	Nuts	
+FRUIT	cocoa nuts	htc:0843	Cocoa nuts	
+FRUIT	cocoa-nuts	htc:0843	Cocoa nuts	
+FRUIT	cocoanuts	htc:0843	Cocoa nuts	
+SPICES	black pepper	htc:0149	Pepper (Spice)	
+SPICES	white pepper	htc:0149	Pepper (Spice)	
+SPICES	pepper	htc:0149	Pepper (Spice)	
+SPICES	pimento	htc:1001	Pimento	
+SPICES	ginger	htc:0671	Ginger Spice	
+SPICES	nutmegs	htc:0618	Spices Nutmegs	
+SPICES	mace	htc:0980	Mace	
+SPICES	cloves	htc:0573	Spices Cloves	
+SPICES	cassia lignea	htc:0719	Spices Cassia Lignea	
+SPICES	cassia vera	htc:1978	Spices Cassia Vera	
+SPICES	cassia buds	htc:1937	Cassia Buds	
+SPICES	cassia	htc:0719	Spices Cassia Lignea	
+SPICES	cinnamon	htc:0460	Spices Cinnamon	
+SPICES	chillies	htc:doc_capsicum	Capsicum	
+SPICES	saltpetre	htc:0328	Saltpetre	printed under SPICES where the OCR ran two paragraphs together
+SPICES	salt-petre	htc:0328	Saltpetre	
+SPICES	cochineal	htc:0118	Cochineal	
+SPICES	lac dye	htc:0677	Gum Lac, Seed, Shell, Stick, and Dye	
+SPICES	vanilloes	htc:doc_vanilla	Vanilla	
+SEEDS	linseed	htc:0954	Linseed Seeds	
+SEEDS	rapeseed	htc:0231	Seeds Rape	
+SEEDS	rape	htc:0231	Seeds Rape	
+SEEDS	canary	htc:1792	Canary Seeds	
+SEEDS	clover	htc:0241	Clover Seeds	
+SEEDS	mustard	htc:1231	Mustard Seeds	
+SEEDS	poppy	htc:1534	Poppy Seeds	
+SEEDS	hempseed	htc:1137	Hemp Seeds	
+SEEDS	hemp	htc:1137	Hemp Seeds	
+SEEDS	caraway	htc:1385	Seeds Carraway	
+SEEDS	gingelly	htc:doc_sesame	Sesame	
+SEEDS	trefoil	htc:1442	Trefoil Seeds	
+DRYSALTERY	gambier	htc:0355	Gambier	
+DRYSALTERY	terra japonica	htc:0355	Gambier	gambier in this market: see the lead table
+DRYSALTERY	cutch	htc:0275	Cutch	
+DRYSALTERY	turmeric	htc:1377	Turmeric	
+DRYSALTERY	safflower	htc:0339	Safflower	
+DRYSALTERY	galls	htc:0072	Galls	
+DRYSALTERY	myrabolanes	htc:0180	Myrabolans	
+DRYSALTERY	myrabolams	htc:0180	Myrabolans	
+DRYSALTERY	divi divi	htc:0730	Divi Divi	
+DRYSALTERY	divi-divi	htc:0730	Divi Divi	
+DRYSALTERY	cochineal	htc:0118	Cochineal	
+DRYSALTERY	plumbago	htc:0130	Plumbago	
+DRYSALTERY	madder roots	htc:0302	Madder	
+DRYSALTERY	madder	htc:0302	Madder	
+DRYSALTERY	tartaric acid	htc:1142	Tartaric Acid	
+DRYSALTERY	cream of tartar	htc:0750	Cream of Tartar	
+DRYSALTERY	cream tartar	htc:0750	Cream of Tartar	
+DRYSALTERY	valonia	htc:0132	Valonia	
+DRYSALTERY	sumac	htc:0109	Shumach	
+DRYSALTERY	shumac	htc:0109	Shumach	
+DRYSALTERY	lac dye	htc:0677	Gum Lac, Seed, Shell, Stick, and Dye	
+DRYSALTERY	indigo	htc:0062	Indigo	
+DYEWOODS	logwood	htc:0096	Dye Woods Logwood	
+DYEWOODS	fustic	htc:0203	Wood and Timber Dye Woods Fustic	
+DYEWOODS	sapan	htc:0633	Wood and Timber Dye Woods Sapan Wood	
+DYEWOODS	sapan wood	htc:0633	Wood and Timber Dye Woods Sapan Wood	
+DYEWOODS	sapanwood	htc:0633	Wood and Timber Dye Woods Sapan Wood	
+DYEWOODS	bimas	htc:0633	Wood and Timber Dye Woods Sapan Wood	
+DYEWOODS	nicaragua	htc:0751	Wood and Timber Dye Woods Nicaragua Wood	
+DYEWOODS	lima	htc:doc_lima_wood	Lima Wood	
+DYEWOODS	red saunders	htc:doc_red_sanders_wood	Red Sanders Wood	
+DYEWOODS	saunders	htc:doc_red_sanders_wood	Red Sanders Wood	
+DYEWOODS	sanders	htc:doc_red_sanders_wood	Red Sanders Wood	
+DYEWOODS	brazil	htc:0536	Wood and Timber Dye Woods Brazil Wood	
+DYEWOODS	barwood	htc:doc_barwood	Barwood	
+DYEWOODS	camwood	htc:doc_camwood	Camwood	
+LEATHER	raw hides	htc:0060	Hides	
+LEATHER	salted hides	htc:1388	Hides not Tanned Tawed Curried or in any way Dressed Wet	
+LEATHER	dry hides	htc:1347	Hides not Tanned Tawed Curried or in any way Dressed Dry	
+LEATHER	hides	htc:0060	Hides	
+LEATHER	kips	htc:0514	Skins Untanned Calf and Kip	
+LEATHER	leather	htc:0106	Leather	
+LEATHER	butts	htc:0106	Leather	sole leather
+TIMBER	teak	htc:0394	Wood and Timber Hewn Teak	
+TIMBER	mahogany	htc:0182	Mahogany - Furniture, Hardwoods or Veneers	
+TIMBER	cedar	htc:doc_cedar	Cedar	
+TIMBER	deals	htc:0033	Deals	
+TURPENTINE	spirits	htc:0578	Turpentine Oil	
+TURPENTINE	spirit	htc:0578	Turpentine Oil	
+TURPENTINE	american	htc:0578	Turpentine Oil	American spirits
+TURPENTINE	french	htc:0578	Turpentine Oil	French spirits
+TURPENTINE	russian	htc:0578	Turpentine Oil	
+TURPENTINE	rough	htc:0684	Turpentine	
+TURPENTINE	old	htc:0684	Turpentine	rough turpentine of last season
+TURPENTINE	new	htc:0684	Turpentine	rough turpentine of this season

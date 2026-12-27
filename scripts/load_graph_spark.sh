@@ -26,7 +26,7 @@ ssh spark bash -s <<EOF
 set -euo pipefail
 cd $BASE/import
 docker rm -f $NAME >/dev/null 2>&1 || true
-nodes=\$(for f in commodity substance industry place port source flow listing claim trade process material change mapindustry works firm ttjroute ttjcargo archivepages tamentions ceylonimport graphmeta; do printf -- ' --nodes=/import/%s.csv' \$f; done)
+nodes=\$(for f in commodity substance industry place port source flow listing claim trade process material change mapindustry works firm ttjroute ttjcargo archivepages tamentions ceylonimport marketreport graphmeta; do printf -- ' --nodes=/import/%s.csv' \$f; done)
 rels=\$(for f in rel_*.csv; do printf -- ' --relationships=/import/%s' \$f; done)
 docker run --rm --user \$(id -u):\$(id -g) -v $BASE/data:/data -v $BASE/import:/import -v $BASE/logs:/logs $IMAGE \
   neo4j-admin database import full neo4j --overwrite-destination=true --multiline-fields=true \
@@ -62,6 +62,7 @@ CREATE INDEX ttjroute_year IF NOT EXISTS FOR (n:TtjRoute) ON (n.year);
 CREATE INDEX ttjcargo_year IF NOT EXISTS FOR (n:TtjCargo) ON (n.year);
 CREATE INDEX flow_year IF NOT EXISTS FOR (n:Flow) ON (n.year);
 CREATE INDEX listing_edition IF NOT EXISTS FOR (n:Listing) ON (n.edition);
+CREATE INDEX marketreport_year IF NOT EXISTS FOR (n:MarketReport) ON (n.year);
 CREATE INDEX claim_type IF NOT EXISTS FOR (n:Claim) ON (n.claim_type);
 CREATE INDEX claim_year IF NOT EXISTS FOR (n:Claim) ON (n.year_printed);
 CREATE INDEX commodity_label IF NOT EXISTS FOR (n:Commodity) ON (n.label);

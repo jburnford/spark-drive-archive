@@ -1,0 +1,38 @@
+# Open questions
+
+Things the sources have not settled yet. A hunch is marked as one: it is a lead to test, not a finding.
+When a question is answered, add the finding to its curated table with a dated quote and move the line to *Settled*.
+Quantities are CUST 4 imports into the United Kingdom unless stated. A ledger shows the shape of a fall in imports,
+never its cause or what was made at home.
+
+## Falls in imports with no explanation yet
+
+| Question | What is known | Leads |
+|---|---|---|
+| Why did **rape seed** imports fall? | High in the late 1860s to mid 1880s (about 566,000 quarters in 1867, 766,000 in 1883), lower after (about 208,000 in 1899), and uneven from year to year. | Hunch: petroleum displacing rape (colza) oil in lamps and on machinery. Against a simple version of it: in 1873 refined rape oil was itself still displacing fish oils in lamps (CH051), and in 1910 much rape oil was used in place of dear linseed and cotton oils. *The Economist* reports rape oil in over 75% of its weekly issues from 1850 to 1893 and from 1908 to 1915. So the use may have moved rather than ended. |
+| Why did **olive oil** imports fall? | About 38,000 tuns in 1871, then mostly 15,000 to 19,000 through the 1880s and 1890s: a step down from a peak rather than a collapse. | Hunch: mineral oils on machinery, and other oils in soap and wool. Harvests and Italian and Spanish supply also need checking. |
+| Why did **zaffre** (a cobalt colour) disappear? | A small trade: 744 cwt in 1863, 223 cwt in 1867. | It may be a change of heading (cobalt, smalts) or of the form imported, not of use. |
+| Why did **tar** imports fall slowly? | About 168,000 barrels a year in 1864-74, 116,000 in 1895-99. Most of the fall in value is price. Imports held up long after wooden shipbuilding for the British register collapsed (1865-80). | Who used Stockholm tar late in the century: rope, fishing boats, old wooden ships, railway timber? One use ended early: sheep were smeared with tar in the north until grease took over (*Economist*, 22 March 1845), though some still did it in 1850. |
+| Why did **African teak** imports fall? | Falls in 1842-43 and again in 1859-63. One source (Waterston/Simmonds, 1863) says scarcity. | The user's lead: the navy stopped building wooden ships. No source found yet. |
+
+## Gaps the *Economist* shows
+
+- **Soya oil** and **sulphate of copper** are quoted for years (185 and 172 paragraphs) and have no commodity concept.
+- **"Honduras" cochineal** is linked to British Honduras (973 issue-mentions, 1843-82). Hunch: it was grown in Guatemala and only shipped
+  through Belize, so the name would be a route and not a growth. Needs a source.
+- **Cochineal** drops out of the weekly reports: in 63% of issues in 1875-79, 45% in 1880-84, 2% in 1885-89, none after.
+  **Indigo** goes the other way, from about half of the issues in the 1870s to 93% in 1890-93. A paper can also just stop
+  printing a line: **saltpetre** went from 96% to 2% over the same years while imports held near 300,000 cwt. So silence in the
+  reports is a lead, never evidence of a fall by itself.
+- **The weekly trade summary** (short notices without headings, seen for indigo about 1854-69) is not parsed. Indigo looks absent in those
+  years only because its news was printed there. Which other goods were reported the same way is not known.
+
+## Falls that may only be changes of heading
+
+- **Skins:** the headings changed in 1895-96 and the new ones are not mapped.
+- **Mahogany:** the fall may be a heading change.
+- **Renamings:** about 210 candidate pairs, mostly food and manufactures, are unread.
+
+## Settled
+
+- **Raw turpentine** (2026-12-26): distilling moved from England to the American pine woods. See `curated/curated_v5_changes.tsv`.

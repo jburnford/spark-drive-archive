@@ -1,4 +1,4 @@
-# Names printed in The Economist's produce-market paragraphs, as places of the years printed (1870, 1908-1915).
+# Names printed in The Economist's produce-market paragraphs, as places of the years printed (1843-1893, 1908-1915).
 # role: growth (where the goods were grown, mined or made) | shipment (port of shipment that names the goods; stands for its hinterland) | market (where they were sold, priced, delivered or processed) | not_place | hold (needs a decision).
 # relation: exact | wider (the item contains what is meant) | named_for (a trade grade named after the place) | same_area (no period item found; the item covers the same ground).
 # port_id: the port gazetteer id (ports/port_gazetteer.tsv) for shipment and market names, matched by QID and resolved through same_place_as to the kept port; blank when the gazetteer has no such port.
@@ -335,3 +335,100 @@ Panyong	hold						China tea district name: not identified
 Monings	hold						China tea district name: not identified
 Kintucks	hold						China tea district name: not identified
 Panariti	hold						currant district or mark: not identified
+Petersburg	shipment	Q656	Saint Petersburg		exact	wikidata_snapshot_20261109	Petersburg tallow (P.Y.C.), hemp, flax; linseed
+St Petersburg	shipment	Q656	Saint Petersburg		exact	wikidata_snapshot_20261109	as Petersburg
+Black Sea	shipment	Q166	Black Sea		exact	wikidata_snapshot_20261109	Black Sea linseed and wheat: the sea stands for its ports
+Azov	shipment	Q35000	Sea of Azov		exact	wikidata_snapshot_20261109	Azov linseed: the sea stands for its ports, not the town of Azov
+Azoff	shipment	Q35000	Sea of Azov		exact	wikidata_snapshot_20261109	spelling of Azov
+Taganrog	shipment	Q170513	Taganrog	oep:port_taganrog	exact	port_gazetteer	Taganrog linseed
+Riga	shipment	Q1773	Riga	oep:port_riga	exact	port_gazetteer	Riga flax, hemp, linseed
+Memel	shipment	Q776965	Klaipėda	oep:port_memel	exact	port_gazetteer	Memel timber and flax
+Stockholm	shipment	Q1754	Stockholm	oep:port_stockholm	exact	port_gazetteer	Stockholm tar
+Swedish	growth	Q34	Sweden		exact	cust4_origins	Swedish iron, steel and timber
+Silesian	growth	Q81720	Silesia		exact	wikidata_snapshot_20261109	Silesian spelter: the region
+Welsh	growth	Q25	Wales		exact	curated_economist_places	Welsh bars, tin plates
+Scotch	growth	Q22	Scotland		exact	wikidata_snapshot_20261109	Scotch pig iron; also refined sugar of the Clyde
+Staffordshire	growth	Q23105	Staffordshire		exact	wikidata_snapshot_20261109	Staffordshire bars and hoops
+Belgian	growth	Q31	Belgium		exact	cust4_origins	adjective
+Middlesbro	shipment	Q171866	Middlesbrough	oep:port_middlesbrough	exact	port_gazetteer	Cleveland iron, delivered at Middlesbrough
+Glasgow	market	Q4093	Glasgow	oep:port_glasgow	exact	port_gazetteer	the pig iron and refined sugar market
+Bristol	market	Q23154	Bristol	oep:port_bristol	exact	port_gazetteer	sugar and seed market
+Havre	market	Q42810	Le Havre	oep:port_havre	exact	port_gazetteer	coffee, cotton and hide market
+Bordeaux	market	Q1479	Bordeaux	oep:port_bordeaux	exact	port_gazetteer	French turpentine and wine; also a market for Senegal gum: read the context
+Havana	shipment	Q1563	Havana	oep:port_la_habana	exact	port_gazetteer	Havana sugar and tobacco, shipped from Havana
+Porto Rico	growth	Q1183	Puerto Rico		exact	cust4_origins	Porto Rico sugar and coffee
+St Croix	growth	Q642481	Saint Croix		exact	port_gazetteer	St Croix sugar
+St Domingo	growth	Q790	Haiti		same_area	cust4_origins	St Domingo coffee, logwood, honey and mahogany: the trade's name for Hayti, sometimes for the whole island; the ledger link is used
+Berbice	growth	Q675322	Berbice		exact	cust4_origins	Berbice coffee, rum, sugar
+Leewards	growth	Q1796551	British Leeward Islands		same_area	wikidata_snapshot_20261109	Leewards rum: the Leeward Islands
+Tobago	growth	Q185111	Tobago		exact	cust4_origins	Tobago sugar and rum
+Granada	growth	Q769	Grenada		exact	cust4_origins	spelling of Grenada (cocoa, sugar) as in the ledgers
+St Vincent's	growth	Q379656	Saint Vincent		exact	curated_economist_places	as St Vincent (arrowroot)
+Campeachy	shipment	Q61301	San Francisco de Campeche	oep:port_campeche	exact	cust4_origins	Campeachy logwood
+Guatimala	growth	Q774	Guatemala		exact	cust4_origins	Guatimala indigo, coffee, cochineal: the old name also covered neighbouring states
+Caraccas	growth	Q1533	Caracas		exact	curated_economist_places	spelling of Caracas (cocoa, indigo)
+Savanilla	shipment	Q2186176	Puerto Colombia		same_area	wikidata_snapshot_20261109	Savanilla tobacco, coffee, cotton: the roadstead for Barranquilla, where Puerto Colombia was built later
+Chili	growth	Q298	Chile		exact	cust4_origins	Chili copper bars; nitrate
+Chilian	growth	Q298	Chile		exact	cust4_origins	adjective
+Valparaiso	market	Q33986	Valparaíso	oep:port_valparaiso	exact	cust4_origins	charters and prices telegraphed from Valparaiso
+Buenos Ayres	shipment	Q1486	Buenos Aires	oep:port_buenos_aires	exact	cust4_origins	Buenos Ayres hides, wool, tallow
+Monte Video	shipment	Q1335	Montevideo	oep:port_montevideo	exact	cust4_origins	Monte Video hides
+River Plate	shipment	Q35827	Río de la Plata	oep:port_river_plate	exact	port_gazetteer	River Plate hides, tallow, linseed
+South American	growth	Q18	South America		wider	wikidata_snapshot_20261109	South American hides, tallow, bones
+Brazils	growth	Q155	Brazil		exact	cust4_origins	the Brazils
+Rio Janeiro	shipment	Q8678	Rio de Janeiro	oep:port_rio_de_janeiro	exact	port_gazetteer	as Rio
+Paraiba	shipment	Q167436	João Pessoa	oep:port_paraiba	exact	port_gazetteer	Paraiba sugar and cotton
+Maceio	shipment	Q22061230	Maceió	oep:port_maceio	exact	port_gazetteer	Maceio sugar and cotton
+Maroim	shipment	Q609459	Maruim		exact	wikidata_snapshot_20261109	Maroim sugar, Sergipe
+Virginia	growth	Q1370	Virginia		exact	cust4_origins	Virginia tobacco
+Carolina	growth	Q1456	South Carolina		same_area	cust4_origins	Carolina rice; also phosphate
+New Orleans	shipment	Q34404	New Orleans	oep:port_new_orleans	exact	cust4_origins	New Orleans cotton, sugar
+Surat	shipment	Q4629	Surat	oep:port_surat	named_for	port_gazetteer	Surat cotton: the trade's name for cotton of western India, mostly shipped from Bombay
+Broach	growth	Q760153	Bharuch		exact	wikidata_snapshot_20261109	Broach cotton
+Dhollera	shipment	Q2761956	Dholera		exact	wikidata_snapshot_20261109	Dhollera cotton, Gujarat
+Benares	growth	Q79980	Varanasi		named_for	wikidata_snapshot_20261109	Benares sugar and indigo: the city stands for the district
+Mirzapore	hold						Mirzapore indigo and lac dye; the city on the Ganges was not found in the snapshot search
+Tinnevelly	growth	Q213248	Tirunelveli		named_for	wikidata_snapshot_20261109	Tinnevelly cotton, senna: the town stands for the district
+Tinnivelly	growth	Q213248	Tirunelveli		named_for	wikidata_snapshot_20261109	spelling of Tinnevelly
+Coconada	shipment	Q59018	Kakinada	oep:port_cocanada	exact	port_gazetteer	Coconada cotton and seed
+Wynad	growth	Q26777773	Wynaad		same_area	curated_economist_places	spelling of Wynaad
+Burmah	growth	Q2376315	British rule in Myanmar		exact	cust4_origins	spelling of Burma, as in the ledgers
+Burmese	growth	Q2376315	British rule in Myanmar		exact	cust4_origins	adjective
+Arracan	growth	Q233838	Rakhine State		same_area	wikidata_snapshot_20261109	Arracan rice, shipped from Akyab: a division of British Burma from 1826, for which no period item was found
+Pegue	growth	Q1937196	Lower Burma		wider	wikidata_snapshot_20261109	Pegue cutch
+Moumein	shipment	Q685941	Mawlamyine	oep:port_moulmein	exact	port_gazetteer	spelling of Moulmein
+Acheen	growth	Q1061057	Aceh Sultanate		exact	wikidata_snapshot_20261109	Acheen pepper and betel nuts; the sultanate fought the Dutch from 1873
+Trang	growth	Q243805	Trang		exact	wikidata_snapshot_20261109	Trang pepper, southern Siam
+Batavia	shipment	Q3630	Jakarta	oep:port_batavia	exact	port_gazetteer	Batavia rice, coffee, pepper
+Manilla	shipment	Q1461	Manila	oep:port_manila	exact	curated_economist_places	spelling of Manila: hemp, sugar, coffee, indigo
+Zebu	shipment	Q1467	Cebu City	oep:port_cebu	exact	curated_economist_places	spelling of Cebu: hemp, sugar
+Ilo Ilo	shipment	Q459787	Iloilo City		exact	wikidata_snapshot_20261109	Ilo Ilo sugar
+Shanghai	shipment	Q8686	Shanghai	oep:port_shanghai	exact	port_gazetteer	tea, silk; also telegrams from the market there
+Hankow	shipment	Q1208250	Hankou		exact	wikidata_snapshot_20261109	Hankow tea
+Sydney	shipment	Q3130	Sydney	oep:port_sydney_urquhart_1910_sydney	exact	port_gazetteer	Sydney wool, tallow, hides, oil
+New South Wales	growth	Q18348382	New South Wales (Original)		exact	cust4_origins	New South Wales hides, tallow, wool
+Burra	growth	Q1000133	Burra		named_for	wikidata_snapshot_20261109	Burra copper: the Burra Burra mine, South Australia; later a brand
+Wallaroo	shipment	Q3565483	Wallaroo	oep:port_wallaroo	exact	port_gazetteer	Wallaroo copper, South Australia
+Walaroo	shipment	Q3565483	Wallaroo	oep:port_wallaroo	exact	port_gazetteer	spelling of Wallaroo
+Ichaboe	growth	Q1656369	Ichaboe Island		exact	wikidata_snapshot_20261109	Ichaboe guano
+Mogadore	shipment	Q216939	Essaouira	oep:port_mogador	exact	port_gazetteer	Mogadore olive oil, almonds, gum, wax
+Alexandria	shipment	Q87	Alexandria	oep:port_alexandria	exact	port_gazetteer	Egyptian cottonseed, gum, senna
+Teneriffe	growth	Q40846	Tenerife		exact	port_gazetteer	Teneriffe cochineal
+Barcelona	shipment	Q1492	Barcelona	oep:port_barcelona	named_for	port_gazetteer	Barcelona nuts: hazelnuts of Catalonia
+Seville	shipment	Q8717	Seville	oep:port_seville	exact	port_gazetteer	Seville oranges, olive oil
+Malaga	shipment	Q8851	Málaga	oep:port_malaga	exact	port_gazetteer	Malaga raisins, lemons, olive oil, lead
+Almeria	shipment	Q10400	Almería	oep:port_almeria	exact	port_gazetteer	Almeria grapes
+Lisbon	shipment	Q597	Lisbon	oep:port_lisbon	exact	port_gazetteer	Lisbon oranges, onions, lemons
+Oporto	shipment	Q322792	Porto	oep:port_oporto	exact	port_gazetteer	Oporto oranges, cork, wine
+Azores	growth	Q25263	Azores		exact	cust4_origins	oranges, pineapples
+Terceira	growth	Q215074	Terceira Island		exact	wikidata_snapshot_20261109	Terceira oranges
+St Michael	growth	Q209036	São Miguel Island		exact	wikidata_snapshot_20261109	St Michael oranges and pineapples: the island in the Azores
+St Michael's	growth	Q209036	São Miguel Island		exact	wikidata_snapshot_20261109	as St Michael
+Sicily	growth	Q1460	Sicily		exact	cust4_origins	Sicily olive oil, brimstone, sumach, lemons
+Messina	shipment	Q13666	Messina	oep:port_messina	exact	port_gazetteer	Messina oranges, lemons, olive oil
+Palermo	shipment	Q2656	Palermo	oep:port_palermo	exact	port_gazetteer	Palermo oranges, lemons, sumach
+Naples	shipment	Q2634	Naples	oep:port_naples	exact	cust4_origins	Naples lemons
+Gallipoli	shipment	Q52143	Gallipoli	oep:port_gallipoli	exact	port_gazetteer	Gallipoli olive oil: the port in Apulia, not the Dardanelles
+Spain	growth	Q29	Spain		exact	cust4_origins	fruit, lead, quicksilver
+British plantation	not_place						sugar and coffee of the British colonies as a class (by duty), not of the United Kingdom
+British Plantation	not_place						sugar and coffee of the British colonies as a class (by duty), not of the United Kingdom

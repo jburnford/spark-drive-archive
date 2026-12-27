@@ -1,5 +1,5 @@
 # The Economist, "Foreign and Colonial Produce Markets" (Mincing Lane, weekly): the bold words that open each paragraph, linked to a commodity.
-# lead: as printed, upper-cased, punctuation dropped. kind: commodity (one concept) | subhead (a branch of the parent's market; concept may be narrower) | group (several goods in one paragraph: mine its text with the commodity gazetteer) | caption (a table caption inside a paragraph, not a paragraph).
+# lead: as printed, upper-cased, punctuation dropped. kind: commodity (one concept) | subhead (a branch of the parent's market; concept may be narrower) | sugar_subhead (a subhead only while the sugar report is being read: a place name or a bare word such as REFINED) | group (several goods in one paragraph: mine its text with the commodity gazetteer) | caption (a table caption inside a paragraph, not a paragraph).
 # parent: the lead this one sits under (sugar's sub-markets). concept_id: from commodity_gazetteer.tsv, by the printed word; blank for groups.
 # Leads not listed here end nothing and are not read: run parse_economist.py --leads-report to see unlisted leads that follow a produce heading.
 lead	kind	parent	concept_id	pref_label	rationale
@@ -105,9 +105,96 @@ GUM	group				gums (animi, copal, arabic); mine text
 BUM	commodity		htc:0098	Spirits Rum	OCR misreading of RUM (1910-03-12)
 ROBIN	commodity		htc:0562	Rosin	OCR misreading of ROSIN ("ROBIN quiet. Common strained, on spot")
 ROSEN	commodity		htc:0562	Rosin	OCR misreading of ROSIN ("ROSEN quiet. Common strained, on spot")
-BEEF	subhead	SUGAR	htc:0776	Sugar Unrefined Beetroot	OCR misreading of BEET: "BEEF active and dearer ... May, sold, 11s 8½d" are the beet futures under SUGAR
+BEEF	sugar_subhead	SUGAR	htc:0776	Sugar Unrefined Beetroot	OCR misreading of BEET: "BEEF active and dearer ... May, sold, 11s 8½d" are the beet futures under SUGAR
 SHELLS	commodity		htc:0861	Mother of Pearl Shells	"SHELLS (M.O.P.)": the mother-of-pearl shell auctions (Thursday Island, West Australian)
 COCOA SHELL	commodity		htc:0833	Cocoa Husks and Shells	variant of COCOA SHELLS
 LINSEED CAKES	commodity		htc:0166	Oil Cake	linseed cake is oil cake; variant of OIL CAKES
 RICE BRAN	commodity		htc:0036	Bran	bran milled from rice, gazetteer "bran"; not RICE
 TIMBER	group				the wood-market report (Denny, Mott and Dickson; Churchill and Sim): several woods in one paragraph
+COTTON	commodity		htc:0308	Wool Cotton	raw cotton sold in London (Surat, Madras, Bengal); gazetteer form "raw cotton"
+SALTPETRE	commodity		htc:0328	Saltpetre	gazetteer form "saltpetre"; Bengal saltpetre by refraction
+SALT-PETRE	commodity		htc:0328	Saltpetre	spelling of SALTPETRE
+TOBACCO	commodity		htc:0128	Tobacco	gazetteer form "tobacco"
+COCHINEAL	commodity		htc:0118	Cochineal	gazetteer form "cochineal"
+MOLASSES	subhead	SUGAR	htc:0135	Molasses	gazetteer form "molasses"; printed among the sugar sub-markets
+FLAX	commodity		htc:0226	Flax	gazetteer form "flax"
+SILK	commodity		htc:0263	Silk Raw	the London silk market sells raw silk (Bengal, China, Japan); check text for thrown silk and wastes
+WOOL	commodity		htc:0021	Wool	gazetteer form "wool"
+ENGLISH WOOL	commodity		htc:0021	Wool	wool grown in the United Kingdom, so not the ledger's imported wool
+COLONIAL WOOL	commodity		htc:0050	Wool Sheep and Lambs	the London colonial wool sales (Sydney, Port Phillip, Cape); the ledger's heading for imported sheep's wool
+COLONIAL AND FOREIGN WOOL	commodity		htc:0050	Wool Sheep and Lambs	variant of COLONIAL WOOL
+FOREIGN AND COLONIAL WOOL	commodity		htc:0050	Wool Sheep and Lambs	variant of COLONIAL WOOL
+LEATHER	commodity		htc:0106	Leather	gazetteer form "leather"
+LEATHER AND HIDES	group				the Leadenhall and Bermondsey report; leather and raw hides in one paragraph; mine text
+HIDES AND LEATHER	group				variant of LEATHER AND HIDES
+LAC DYE	commodity		htc:0677	Gum Lac, Seed, Shell, Stick, and Dye	gazetteer form "lac dye"; printed by makers' marks (DT, JE)
+LAC-DYE	commodity		htc:0677	Gum Lac, Seed, Shell, Stick, and Dye	spelling of LAC DYE
+SPIRITS TURPENTINE	commodity		htc:0578	Turpentine Oil	spirits of turpentine is the ledger's turpentine oil
+SPIRITS OF TURPENTINE	commodity		htc:0578	Turpentine Oil	variant of SPIRITS TURPENTINE
+NITRATE SODA	commodity		htc:1158	Nitrate of Soda	gazetteer form "nitrate of soda"
+NITRATE OF SODA	commodity		htc:1158	Nitrate of Soda	gazetteer form "nitrate of soda"
+SAFFLOWER	commodity		htc:0339	Safflower	gazetteer form "safflower"
+CUTCH	commodity		htc:0275	Cutch	gazetteer form "cutch"; the extract, not the Indian state
+GUANO	commodity		htc:0271	Guano	gazetteer form "guano"
+TAR	commodity		htc:0207	Tar	gazetteer form "tar"
+OPIUM	commodity		htc:0285	Opium	gazetteer form "opium"
+TURMERIC	commodity		htc:1377	Turmeric	gazetteer form "turmeric"
+LOGWOOD	commodity		htc:0096	Dye Woods Logwood	gazetteer form "logwood"
+GREEN FRUIT	group				oranges, lemons, nuts and other fresh fruit in one paragraph; mine text
+DRY FRUIT	group				currants, raisins, figs in one paragraph; mine text
+SPICES	group				several spices in one paragraph; mine text
+OTHER SPICES	group				the spices not given a paragraph of their own; mine text
+SEEDS	group				clover, linseed, rape and other seeds in one paragraph; mine text
+OIL	group				variant of OILS
+DYEWOODS	group				logwood, fustic, sapan and other woods; mine text
+DYE WOODS	group				variant of DYEWOODS
+OTHER DRYSALTERY GOODS	group				gambier, cutch, turmeric, safflower and others; mine text
+DRYSALTERY GOODS	group				variant of OTHER DRYSALTERY GOODS
+DRYSALTERIES	group				variant of OTHER DRYSALTERY GOODS
+REFINED	sugar_subhead	SUGAR	htc:0360	Sugar	refined sugar, when it follows SUGAR
+REFINED SUGAR	subhead	SUGAR	htc:0360	Sugar	refined sugar
+FOREIGN	sugar_subhead	SUGAR	htc:0360	Sugar	foreign (not British plantation) sugar, when it follows SUGAR
+FOREIGN SUGAR	subhead	SUGAR	htc:0360	Sugar	foreign (not British plantation) sugar
+MAURITIUS	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Mauritius: the heading is the place
+BENGAL	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Bengal: the heading is the place
+MADRAS	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Madras: the heading is the place
+PENANG	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Penang: the heading is the place
+JAVA	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Java: the heading is the place
+MANILLA	sugar_subhead	SUGAR	htc:0360	Sugar	sugar shipped from Manila: the heading is the place
+MANILA	sugar_subhead	SUGAR	htc:0360	Sugar	sugar shipped from Manila: the heading is the place
+SIAM	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Siam: the heading is the place
+CHINA	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of China: the heading is the place
+JAGGERY	subhead	SUGAR	htc:0360	Sugar	raw palm or cane sugar of India, sold in the sugar market
+DRYSALTRY GOODS	group				spelling of DRYSALTERY GOODS
+OTHER DRYSALTRY GOODS	group				spelling of OTHER DRYSALTERY GOODS
+OTHER DRYSALTARY GOODS	group				spelling of OTHER DRYSALTERY GOODS
+OTHER DRY-SALTERY GOODS	group				spelling of OTHER DRYSALTERY GOODS
+DYESTUFFS	group				dyestuffs; mine text
+OTHER DYESTUFFS	group				variant of DYESTUFFS
+OTHER DYE STUFFS	group				variant of DYESTUFFS
+OTHER DYE-STUFFS	group				variant of DYESTUFFS
+OTHER SPICE	group				variant of OTHER SPICES
+DRIED FRUIT	group				variant of DRY FRUIT
+PEARL TAPIOCA	subhead	TAPIOCA	htc:0960	Tapioca	tapioca in pearls (Singapore, Penang)
+GUTTA PERCHA	commodity		htc:0696	Gutta Percha	gazetteer form "gutta percha"
+SHELL LAC	commodity		htc:0983	Gum Lac	spelling of SHELLAC
+STICKLAC	commodity		htc:0677	Gum Lac, Seed, Shell, Stick, and Dye	stick lac
+TERRA JAPONICA	commodity		htc:0355	Gambier	the market of these years used terra japonica for gambier (Singapore), printed beside CUTCH as another article; the gazetteer's older customs sense is cutch
+SHUMAC	commodity		htc:0109	Shumach	gazetteer form "sumach"
+VALONIA	commodity		htc:0132	Valonia	gazetteer form "valonia"
+SAPAN WOOD	commodity		htc:0633	Wood and Timber Dye Woods Sapan Wood	gazetteer form "sapan wood"
+ARROW ROOT	commodity		htc:0451	Arrowroot	spelling of ARROWROOT
+BRIMSTONE	commodity		htc:0430	Brimstone	gazetteer form "brimstone"
+TREACLE	subhead	SUGAR	htc:0135	Molasses	the refiners' syrup, reported with the refined sugar market
+COWRIES	commodity		htc:0294	Shells of all kinds	cowrie shells
+EGYPTIAN	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Egypt: the heading is the place
+NATAL	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Natal: the heading is the place
+SURINAM	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Surinam: the heading is the place
+QUEENSLAND	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Queensland: the heading is the place
+PORTO RICO	sugar_subhead	SUGAR	htc:0360	Sugar	sugar of Porto Rico: the heading is the place
+OTHER FOREIGN	sugar_subhead	SUGAR	htc:0360	Sugar	foreign sugar not named above
+OTHER EAST INDIA	sugar_subhead	SUGAR	htc:0360	Sugar	East India sugar not named above
+MELADO	subhead	SUGAR	htc:0360	Sugar	cane juice boiled but not drained, shipped from Cuba and Porto Rico
+DYE-STUFFS	group				variant of DYESTUFFS
+DYE STUFFS	group				variant of DYESTUFFS
+SPRITS TURPENTINE	commodity		htc:0578	Turpentine Oil	OCR or print variant of SPIRITS TURPENTINE
