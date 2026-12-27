@@ -231,6 +231,57 @@ OWN_LEADS = {'INDIGO'}
 OWN_MIN = 80            # the first paragraph below the heading must be prose of at least this many characters
 
 
+def unspace(s):
+    """"I N D I G O" (letterspaced heading) -> "INDIGO"."""
+    return s.replace(' ', '') if re.fullmatch(r'(?:[A-Z] )+[A-Z]', s) else s
+
+
+# "COMMERCIAL EPITOME. FRIDAY NIGHT.", the editor's summary of the week's trade: short notices on one or several goods, without
+# headings. Printed in nearly every issue from 1849 to 1878 (as COMMERCIAL REVIEW from 1877). It ends at the next report.
+EPITOME = re.compile(r'^\W*COMMERCIAL (EPITOME|REVIEW)\W*((FRIDAY|THURSDAY) (NIGHT|EVENING)\W*)?$')
+EPITOME_DAY = re.compile(r'^\W*[A-Z]+DAY (NIGHT|EVENING)\W*$')
+EPITOME_END = re.compile(r"^\W*(INDIGO|THE COTTON TRADE|COTTON|CORN|COFFEE|SPIRIT OF THE TRADE|EXTRACTS FROM TRADE|"
+                         r"(LONDON |LIVERPOOL )?MARKETS\b|(ANNUAL|MONTHLY) (REVIEW|INDIGO|COTTON)|"
+                         r"AMERICAN (GRAIN|CORN)|STATE OF THE CORN|LIVERPOOL|POSTSCRIPT|THE GAZETTE|INSURANCE|"
+                         r"(COLONIAL|FOREIGN) (AND|&) (FOREIGN|COLONIAL) PRODUCE|TRANSACTIONS OF THE WEEK|FOREIGN CORR|"
+                         r"THE RAILWAY MONITOR|MAILS|FOREIGN MAILS|TO READERS|NOTICES)")
+EPITOME_PAGES = 3       # it never runs longer: past this the end was missed
+
+
+def epitome(lines, have):
+    """Paragraphs of the Commercial Epitome."""
+    out, start = [], None
+    for scan_page, plines in split_pages(lines):
+        if start is not None and scan_page >= start + EPITOME_PAGES:
+            break
+        ppage = printed_page(plines)
+        for i, raw in enumerate(plines):
+            s = raw.strip()
+            if not s:
+                continue
+            if start is None:
+                if EPITOME.match(s):
+                    start = scan_page
+                continue
+            head = unspace(norm_lead(s)) if len(s) < 60 else ''
+            if head and CAPS_LINE.match(s.strip('*# ')) and EPITOME_END.match(head):
+                return out
+            if (i < 8 and len(s) < 60 and RUNNING_HEAD.search(s)) or EPITOME_DAY.match(s) or s.startswith(('<', '#')) \
+                    or CAPS_LINE.match(s.strip('* ')) or TABLE_PROSE.match(s) or LEAD.match(s) or LEAD_PLAIN.match(s) \
+                    or price_current(s):
+                continue
+            if out and out[-1]['scan_page'] == scan_page - 1 and s[:1].islower() and not out[-1]['text'].endswith('.'):
+                out[-1]['text'] += ' ' + s          # run on from the page before
+                out[-1]['run_on'] = 1
+                continue
+            if len(s) < 40 or para_key('COMMERCIAL EPITOME', s) in have:
+                continue
+            have.add(para_key('COMMERCIAL EPITOME', s))
+            out.append(dict(section='epitome', lead='COMMERCIAL EPITOME', kind='group', parent='', concept_id='', pref_label='',
+                            scan_page=scan_page, printed_page=ppage, text=s, continued=0, n_tables=0, split_inline=0, run_on=0))
+    return out
+
+
 def para_key(lead, text):
     return lead, re.sub(r'[^a-z]', '', text.lower())[:150]
 
@@ -241,8 +292,7 @@ def own_sections(lines, leads, have):
     for scan_page, plines in split_pages(lines):
         rows = [r.strip() for r in plines if r.strip()]
         for i, s in enumerate(rows[:-1]):
-            lead = norm_lead(s)
-            if lead not in OWN_LEADS or not CAPS_LINE.match(s.strip('*# ')):
+            if len(s) > 40 or not CAPS_LINE.match(s.strip('*# ')) or (lead := unspace(norm_lead(s))) not in OWN_LEADS:
                 continue
             info, text = leads[lead], []
             for t in rows[i + 1:]:
@@ -451,7 +501,7 @@ def parse_issue(path, leads, unlisted, trace=None):
             continue
         seen.add(key)
         kept.append(p)
-    return kept + own_sections(lines, leads, seen)
+    return kept + own_sections(lines, leads, seen) + epitome(lines, seen)
 
 
 def read_issue(job):

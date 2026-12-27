@@ -13,15 +13,15 @@ Run after `parse_economist.py`, on whatever OCR there is (3,441 volumes on 26 De
     python3 scripts/economist_price_tables.py --ocr-root <ocr_13>       # 1 min
 
 - `economist_market_reports.tsv.gz`: commodity x place x year, with the number of weekly issues that print them together, an
-  example, its date and scan page. 21,223 rows, 171 commodities, 263 places. `curated_economist_group_goods.tsv` reads the
+  example, its date and scan page. 23,892 rows, 191 commodities, 263 places. `curated_economist_group_goods.tsv` reads the
   mixed paragraphs (OILS, METALS, DRUGS…) good by good; `curated_economist_not_origins.tsv` holds pairs that are not origins.
-  The graph takes pairs printed in at least 10 issues over all years (17,180 rows). Of 60 of those rows read against their
+  The graph takes pairs printed in at least 10 issues over all years (19,104 rows). Of 60 of those rows read against their
   text, 5 or 6 were wrong: a destination or a duty, or a good taken from the next line. One since fixed was "British
   plantation" sugar read as British. Rows with one issue and a rare pair are wrong much more often: about 4 in 10.
 - `economist_market_years.tsv`: issues reporting on each commodity, and issues read, by year. The paper changed what it
   printed, so compare both columns, and never read silence as a fall in trade.
 - `economist_prose_prices.tsv` (a trial): prices quoted in the prose for Scotch pig iron, American spirits of turpentine,
-  Petersburg tallow and Calcutta linseed. 6,758 quotations; 33 stand more than 20% from their neighbours and are flagged,
+  Petersburg tallow and Calcutta linseed. 6,870 quotations; 34 stand more than 20% from their neighbours and are flagged,
   not dropped, since some are real jumps. Agreement with neighbours does not check every digit.
 - `economist_price_pages.tsv`: the scan pages with the weekly Price Current, for a second reading by Gemini Neon. The OCR has
   the figures on most such pages of the 1850s, on about half in the 1840s and 1860s, and on one in ten or fewer from 1870:
@@ -29,12 +29,21 @@ Run after `parse_economist.py`, on whatever OCR there is (3,441 volumes on 26 De
 
 The parse itself changed the same day: headings that used to stop the report (SALTPETRE, COCHINEAL, TOBACCO, FLAX, REFINED,
 MAURITIUS…) are now read, headings in lower case too ("Refined.—"), and Price Current rows run into SUGAR are dropped. It went
-from 80,687 to 124,734 paragraphs, 317 of them from OCR that arrived during the day.
+from 80,687 to 124,734 paragraphs on 26 December, and 154,318 with the Commercial Epitome and new OCR on the 27th.
 
-Indigo is the one good found with a section of its own outside the produce report ("INDIGO." on a line, mostly 1845-1853): those 271
-paragraphs are read too (section `own`). From about 1854 to 1869 the paper reports indigo mostly in short notices without a
-heading, in its general summary of the week's trade, which is not parsed: about 20-40 issues a year have one. Until that column is read,
-do not take indigo's low counts in those years as absence; other goods may be reported there as well. Numbers further down this page describe the first parse.
+**The Commercial Epitome** (added 27 December 2026). Beside the produce report the paper printed an editor's summary of the week's
+trade, "COMMERCIAL EPITOME. FRIDAY NIGHT." (COMMERCIAL REVIEW from 1877), in nearly every issue from 1849 to 1878: short notices without headings,
+often on several goods. Its 26,312 paragraphs are read as section `epitome`. It holds what the produce report leaves out: corn
+(wheat, flour, barley, oats, maize, beans, peas), and in these years most of the news of indigo (854 issues, 490 without it), cotton (1,547, 834 without), raw
+silk (1,327, 939) and wool (1,434, 1,049). Most other goods gain little.
+- A place is given to a good only if both stand in one sentence, or the notice names a single good. Of two samples of 45 rows read
+  against their text, about 7 of the first and 5 of the second (after curating) were wrong or doubtful, mostly foreign markets (France, Holland) read as sources.
+  `curated_economist_not_origins.tsv` now has a `section` column: EPITOME rows hold only here.
+- It ends in 1878, so a count over all sections drops there. **To compare years use `issues_produce`**, which leaves the Epitome out;
+  `issues` is for whether a good was reported at all.
+- Indigo also had a section of its own ("INDIGO." on a line, letterspaced in some issues, mostly 1845-1853), read as section `own` (302 paragraphs).
+
+Numbers further down this page describe the first parse.
 
 ## What is parsed
 

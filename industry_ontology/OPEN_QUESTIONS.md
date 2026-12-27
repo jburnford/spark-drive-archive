@@ -24,8 +24,8 @@ never its cause or what was made at home.
   **Indigo** goes the other way, from about half of the issues in the 1870s to 93% in 1890-93. A paper can also just stop
   printing a line: **saltpetre** went from 96% to 2% over the same years while imports held near 300,000 cwt. So silence in the
   reports is a lead, never evidence of a fall by itself.
-- **The weekly trade summary** (short notices without headings, seen for indigo about 1854-69) is not parsed. Indigo looks absent in those
-  years only because its news was printed there. Which other goods were reported the same way is not known.
+- **Read `issues_produce` when comparing years.** The paper's weekly trade summary (Commercial Epitome) ran from 1849 to 1878 only and
+  carried most of the indigo, cotton, raw silk, wool and corn news. Indigo looked absent about 1854-69 only because its news was printed there.
 
 ## Falls that may only be changes of heading
 

@@ -86,7 +86,7 @@ text claims (with quote, page and printing year), all tied to places and sources
   YIELDS carry `counts` (false for foreign, carried-over or former practice) and `why_not`. A TtjRoute and a
   TtjCargo that share a port and year are not a shipment. `(MarketReport)-[:OF]->(Commodity)`,
   `(MarketReport)-[:NAMES_PLACE]->(Place)`: in how many of that year's *Economist* market reports a place was printed with a commodity
-  (`issues` of `issues_read`). It is evidence that London knew the origin, not a quantity; the paper added and dropped lines, so
+  (`issues` of `issues_read`; `issues_produce` leaves out the Commercial Epitome of 1849-1878, so compare years on that). It is evidence that London knew the origin, not a quantity; the paper added and dropped lines, so
   silence is not a fall in trade.
 - **What the graph was built from:** `MATCH (g:GraphMeta) RETURN g;` gives the commit, branch, whether files were
   uncommitted, the build time and the ledger years. Compare it with your checkout before calling a value missing:

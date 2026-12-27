@@ -301,9 +301,9 @@ def add(W, root, concepts, gaz, place):
                 continue
             nid = f"economist:{r['concept_id']}:{r['qid']}:{r['port_id']}:{r['role']}:{r['year']}"
             y = read[r["concept_id"], r["year"]]
-            W.write("marketreport", ["id:ID", "year:int", "role", "issues:int", "issues_on_commodity:int", "issues_read:int",
+            W.write("marketreport", ["id:ID", "year:int", "role", "issues:int", "issues_produce:int", "issues_on_commodity:int", "issues_read:int",
                                      "names_as_printed", "example", "example_date", "example_scan_page:int", ":LABEL"],
-                    [nid, r["year"], r["role"], r["issues"], y["issues"], y["issues_read"], r["names_as_printed"],
+                    [nid, r["year"], r["role"], r["issues"], r["issues_produce"], y["issues"], y["issues_read"], r["names_as_printed"],
                      r["example"], r["example_date"], r["example_scan_page"], "MarketReport"])
             W.write("rel_of", R3, [nid, r["concept_id"], "OF"])
             W.write("rel_in", R3, [nid, "src:economist", "IN"])
