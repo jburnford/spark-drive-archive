@@ -45,6 +45,8 @@ These name goods that industry probably used, but no usable passage was found in
 - **Woods:** ebony and other furniture woods, birch, maple and beech, hoops, wheel spokes.
 - **Others:** kauri gum, sponge, turnsole, balsam of copaiba, hemp and poppy seed, essential oils under their general heading,
   and most minor medicinal drugs.
+- **Fine chemicals** (`migration/fine_chemicals.py`): Thorpe and Ure-Hunt also name silver (for the nitrate), magnesian limestone (for
+  Epsom salts) and coca leaves (for cocaine), which have no link yet. Salicylic acid from carbolic acid has not been read.
 
 ## Settled
 
