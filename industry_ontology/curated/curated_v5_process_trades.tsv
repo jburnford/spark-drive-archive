@@ -457,3 +457,6 @@ trade:iron_and_steel	proc:steel_cementation	in				Missing materials (2026-12-19)
 trade:chemicals_coal_tar_products_drugs_and_perfumery	proc:copperas_making	in				Missing materials (2026-12-19): 1907 prints no copperas line; copperas works returned with the chemical trade.
 trade:iron_and_steel	proc:iron_fining	in			not printed in Cd. 6320	earlier process, placed by its product (malleable bars)
 trade:iron_and_steel	proc:iron_refining	in			not printed in Cd. 6320	step before puddling
+trade:coffee_chicory_tea	proc:coffee_roasting	in			census heading Coffee-roaster (1841 GB, 18 pp.); Cd. 6320 pp. 2, 24 names coffee roasting, grinding and packing, and coffee and chicory mixing, as left out of the census	Added at the user's direction, 2026-12-26.
+trade:coffee_chicory_tea	proc:chicory_roasting	in			census heading Chicory manufacture (1851 GB, 3 pp.)	Added at the user's direction, 2026-12-26.
+trade:coffee_chicory_tea	proc:tea_blending	in			Cd. 6320 pp. 2, 24 names tea blending and packing as left out of the census; no population-census heading separates blending from dealing	Added at the user's direction, 2026-12-26.
