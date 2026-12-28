@@ -2,16 +2,16 @@
 
 250,293 page mentions of 80,250 goods wordings, from 12 collections. A page mention is one page naming one wording; it is not a quantity.
 
-- Mapped to a concept: 101,231 (40%), reaching 965 concepts.
+- Mapped to a concept: 101,237 (40%), reaching 966 concepts.
 - Set aside as not a commodity: 10,705; needing a new concept: 2,744.
-- Unmatched: 135,613 (54%). Wordings on at least 5 pages are in `archive_review_queue.tsv`.
+- Unmatched: 135,607 (54%). Wordings on at least 5 pages are in `archive_review_queue.tsv`.
 - Undated pages: 43,337 (17%) of page mentions carry no year.
 - Not literally on the page: 69,135 (28%) of page mentions are wordings the model normalised; they cannot be checked against the text by search.
 
 | How mapped | Page mentions |
 |---|---|
 | curated | 46,735 |
-| gazetteer_form | 41,124 |
+| gazetteer_form | 41,130 |
 | timber_term | 6,162 |
 | timber_species_and_form | 4,200 |
 | qualified_timber_term | 2,105 |

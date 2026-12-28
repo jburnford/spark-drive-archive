@@ -1152,7 +1152,7 @@ def main():
     #     combined heading whose figures include it (oe:narrowerKindOf), a related concept (rdfs:seeAlso) and a
     #     Wikidata entry found by vector search (exact or close).
     jnl_concepts = []
-    #     Goods the Economist and the Board of Trade Journal quote that no tier names are minted the same way, always as
+    #     Goods the Economist, the Board of Trade Journal and the drug-trade journals quote that no tier names are minted the same way, always as
     #     htc:jnl_* (layer2_llm/economist/curated_economist_minted_concepts.tsv, same columns).
     ta_path = ROOT / "layer2_llm" / "ta" / "curated_ta_minted_concepts.tsv"
     market_path = ROOT / "layer2_llm" / "economist" / "curated_economist_minted_concepts.tsv"
@@ -1500,7 +1500,7 @@ def main():
         f"- **Layer-1 Customs-Enumerated Core (`htc:0001`–`htc:2066`):** **{len(l1_concepts):,}** concepts (enriched with {sum(len(v) for v in l1_extra_alts.values()):,} additional vernacular `altLabel`s from Danika's Drugs Project & 1866 Customs List)",
         f"- **Document-Attested Non-Enumerated Tier (`htc:doc_*`):** **{len(doc_concepts):,}** concepts ({dan_doc:,} from Danika's Drugs / 1866 Customs List + {len(doc_concepts) - dan_doc:,} from the 6 commercial dictionaries; **{wd_doc:,}** grounded to verified Wikidata QIDs; **{tx_doc:,}** with verified CoL/Wikidata Linnaean taxa)",
         f"- **Ledger-Attested Tier (`htc:led_*`):** **{len(led_concepts):,}** concepts for commodities entered under their own heading in the CUST 4 import ledgers or the Ceylon Blue Books' trade ledgers (Layer 2) and named by neither tier above (`layer2_llm/cust4/curated_cust4_minted_concepts.tsv`, `layer2_llm/ta/curated_ta_minted_concepts.tsv`)",
-        f"- **Journal-Attested Tier (`htc:jnl_*`):** **{len(jnl_concepts):,}** goods named in *The Tropical Agriculturist* (fertilisers) or in the market reports of *The Economist* and the *Board of Trade Journal* and entered under no heading of their own in the trade ledgers read so far (`layer2_llm/economist/curated_economist_minted_concepts.tsv` and `layer2_llm/ta/curated_ta_minted_concepts.tsv`, which also mints the ledger-attested fertilisers of the Ceylon Blue Books)",
+        f"- **Journal-Attested Tier (`htc:jnl_*`):** **{len(jnl_concepts):,}** goods named in *The Tropical Agriculturist* (fertilisers) or in the market and trade reports of *The Economist*, the *Board of Trade Journal* and the drug-trade journals and entered under no heading of their own in the trade ledgers read so far (`layer2_llm/economist/curated_economist_minted_concepts.tsv` and `layer2_llm/ta/curated_ta_minted_concepts.tsv`, which also mints the ledger-attested fertilisers of the Ceylon Blue Books)",
         f"- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **{len(l1_concepts) + len(doc_concepts) + len(led_concepts) + len(jnl_concepts):,}** concepts across the four tiers",
         f"- **Total Text-Mining Surface Forms (`commodity_gazetteer.tsv`):** **{len(gaz_rows):,}** form-concept pairs over **{len({g['surface_norm'] for g in gaz_rows}):,}** distinct normalised strings (`prefLabel` + `altLabel` + Latin binomials + curated `text_form` and `source_plant` forms; **{sum(1 for g in gaz_rows if g['ambiguous_alone']):,}** flagged `ambiguous_alone`). A hit is a retrieval candidate, not a classified shipment.",
         "",

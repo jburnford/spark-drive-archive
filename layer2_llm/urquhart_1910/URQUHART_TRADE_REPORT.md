@@ -17,11 +17,12 @@ Made by `scripts/build_urquhart_trade_layer.py`. See README.md for how a term re
 | mapping_basis | items | share |
 |---|---:|---:|
 | concept_label | 6,009 | 47.9% |
-| curated_crosswalk | 4,312 | 34.4% |
+| curated_crosswalk | 4,308 | 34.3% |
 | unmapped | 1,056 | 8.4% |
 | gazetteer_form | 753 | 6.0% |
 | unspecific | 400 | 3.2% |
 | new_concept_needed | 12 | 0.1% |
+| curated_port_reading | 4 | 0.0% |
 
 ## Linked items by level of the target
 

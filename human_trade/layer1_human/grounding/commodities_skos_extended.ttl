@@ -58350,6 +58350,24 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
+<id/jnl/jnl_borneo_camphor/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Borneo Camphor"@en ;
+    rdfs:seeAlso <id/17/1791/#concept> ;
+    skos:altLabel "Baros camphor"@en, "Barus camphor"@en, "Malayan camphor"@en, "Sumatra camphor"@en, "camphor of Borneo"@en, "kapur barus"@en ;
+    skos:broader <id/grp/grp_gums_resins_naval_stores/#concept> ;
+    skos:closeMatch wd:Q27103499 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "jnl_borneo_camphor" ;
+    skos:prefLabel "Borneo Camphor"@en ;
+    skos:scopeNote "Journal-attested commodity: named in the market and trade reports of The Chemist and Druggist and Pharmaceutical Journal, and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Gums, Resins & Naval Stores (Tar, Pitch, Turpentine); its facets are those shared by that group's customs headings and are not attested for this commodity individually. The camphor of Dryobalanops aromatica (borneol), found as crystals in the timber of a tree of Borneo and Sumatra. Not the camphor of commerce (htc:1791), which is distilled from the camphor laurel of Formosa, Japan and China. About 3,000 lb. a year, nearly all of it for China, at 50 to 80 times the price of ordinary camphor (Pharmaceutical Journal, 1880-81, scan p. 817); 'a variety never seen in European commerce' (Chemist and Druggist, 21 May 1887, p. 624). Davidson, The Island of Formosa (1903), p. 443, leaves it out of the world's camphor as not true camphor. Exports from British North Borneo are reported in the Chemist and Druggist, 29 August 1891."@en ;
+    <ontology/attestationBasis/#resource> "journal_attested" ;
+    <ontology/fertilitySource/#resource> "plant" ;
+    <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
+    <ontology/groundingStatus/#resource> "journal_attested_wikidata_close" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
+
 <id/jnl/jnl_nitrate_of_lime/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Nitrate of lime"@en ;
     skos:altLabel "Norwegian saltpetre"@en, "calcium nitrate"@en ;

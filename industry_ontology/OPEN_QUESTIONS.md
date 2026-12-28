@@ -35,6 +35,9 @@ never its cause or what was made at home.
 - **Skins:** the headings changed in 1895-96 and the new ones are not mapped.
 - **Mahogany:** the fall may be a heading change.
 - **Renamings:** about 210 candidate pairs, mostly food and manufactures, are unread.
+- **Camphor:** its own line ends in 1870 and it was probably entered under "Drugs, Unenumerated" from 1871, which fits the peaks of
+  that heading from Japan (1890) and Hong Kong (1895). **1871-74 is not explained:** the drugs from Japan come to only £15 to £305 a year,
+  against £9,016 of crude camphor from Japan in 1870. The figures are machine readings, not checked on the page.
 
 ## Imported goods whose use in industry is not shown yet
 

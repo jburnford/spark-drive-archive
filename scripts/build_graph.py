@@ -32,7 +32,8 @@ How a claim reaches a commodity: its printed commodity, normalised (accents fold
 gazetteer (not one flagged ambiguous when alone) that names one concept. Failing that it reaches a substance group
 (only those labelled "(substance group)", less the broad ones in BROAD_SUBSTANCES): when the form names several
 concepts that all belong to that one group ("rubber"), or when the printed name is the group's own name ("tin",
-"silk", "iron ore"). How it reaches a place: (1) a name the project has already decided (archive places,
+"silk", "iron ore"). Before either, a name that means something else at a place is read by curated_claim_commodity_by_place.tsv
+("camphor" from Borneo: `commodity_basis` curated_by_place). How it reaches a place: (1) a name the project has already decided (archive places,
 CUST 4 origins, the handbook grounding, the port gazetteer and its variants); (2) a reviewed decision in
 curated_calico_text_place_links.tsv whose context (a US state, or a place already placed in the same section, or a
 colony named by the page heading) is found in the claim's section. Names reached neither way stay on the claim as
@@ -521,6 +522,29 @@ def main():
                     return r["qid"], r["wd_label"], (float(r["lat"]), float(r["lon"])), "curated_text_place_links", r["relation"]
         return None
 
+    # a name that means something else at a place ("camphor" from Borneo): curated_claim_commodity_by_place.tsv
+    by_place = defaultdict(dict)
+    for r in read_tsv(GROUND / "curated_claim_commodity_by_place.tsv"):
+        if concepts[r["concept_id"]]["skos_prefLabel"] != r["concept_label"]:
+            raise SystemExit(f"curated_claim_commodity_by_place.tsv: label guard fails for {r['concept_id']}")
+        by_place[r["form"]][r["place_id"]] = r
+
+    def read_by_place(c):
+        rows = by_place.get(ck(c["claim"].get("commodity_as_printed")))
+        for p in (c["claim"].get("places") or []) if rows else []:
+            name = (p.get("read_as"), p.get("as_printed"))
+            hit = decided(name) or by_context(name, c["section_id"])
+            r = rows.get(hit[0]) if hit else None
+            if r and c["volume_id"] not in r["except_volumes"].split("|"):
+                return r
+        return None
+
+    section_reading = {}
+    for c in claims:
+        r = read_by_place(c)
+        if r and r["section_volumes"] and c["volume_id"].startswith(r["section_volumes"]):
+            section_reading[c["section_id"], r["form"]] = r
+
     stats = Counter(stats0)
     unlinked = Counter()
     for i, c in enumerate(claims):
@@ -532,6 +556,9 @@ def main():
         if y is None:
             stats["claim_volume_undated"] += 1
         concept, substance, basis = commodity_of(k.get("commodity_as_printed"))
+        r = read_by_place(c) or section_reading.get((c["section_id"], ck(k.get("commodity_as_printed"))))
+        if r:
+            concept, substance, basis = r["concept_id"], None, "curated_by_place"
         unplaced = []
         for p in k.get("places") or []:
             name = (p.get("read_as"), p.get("as_printed"))

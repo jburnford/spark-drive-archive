@@ -20,6 +20,7 @@ Made by `scripts/build_urquhart_trade_layer.py`. Coverage, by basis and by secto
 | `urquhart_trade_terms.tsv` | Every distinct term: how often and at how many ports it is printed, in imports and exports, and where it is linked. |
 | `urquhart_trade_review_queue.tsv` | Terms with no link yet, most frequent first, with candidate concepts that share a word. |
 | `curated_urquhart_trade_crosswalk.tsv` | Curated term-to-vocabulary decisions, each with a rationale. |
+| `curated_urquhart_trade_port_readings.tsv` | Terms that mean something else at particular ports, each with a rationale. |
 | `curated_urquhart_trade_lists.tsv` | Lists the reading rule gets wrong, read by hand from the printed entry. |
 | `URQUHART_TRADE_REPORT.md` | Coverage of the current build. |
 
@@ -51,7 +52,9 @@ Made by `scripts/build_urquhart_trade_layer.py`. Coverage, by basis and by secto
 
 ## How a term reaches the vocabulary
 
-`mapping_basis`, in order of precedence:
+`mapping_basis`, in order of precedence. Before any of them, `curated_port_reading`: a row of
+`curated_urquhart_trade_port_readings.tsv` for a term that means something else at one port (*camphor* from Borneo and
+Sumatra is Borneo camphor, a different product from the camphor of Formosa and Japan).
 
 1. `curated_crosswalk`: a row of `curated_urquhart_trade_crosswalk.tsv` for the term. A plural term may take
    the row of its singular (*coals* → *coal*), but a singular term never takes a plural row: *cottons* (cotton

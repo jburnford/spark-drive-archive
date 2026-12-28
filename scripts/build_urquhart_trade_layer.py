@@ -4,6 +4,7 @@
 Input : ports/urquhart_1910_ports.jsonl (the `imports` and `exports` fields, as transcribed)
         human_trade/layer1_human/grounding/ (the vocabulary: concepts, gazetteer forms, groups and sectors)
         layer2_llm/urquhart_1910/curated_urquhart_trade_crosswalk.tsv   curated term-to-concept decisions
+        layer2_llm/urquhart_1910/curated_urquhart_trade_port_readings.tsv   terms read differently at particular ports
         layer2_llm/urquhart_1910/curated_urquhart_trade_lists.tsv       lists whose end the rule reads wrongly
 Output: layer2_llm/urquhart_1910/
           urquhart_trade_items.tsv          one row per port, direction (import or export) and item of the list
@@ -196,6 +197,25 @@ def load_crosswalk(targets):
     return keys, patterns
 
 
+def load_port_readings(targets, year):
+    """curated_urquhart_trade_port_readings.tsv: a term that means something else at one port of one edition."""
+    path = OUT / "curated_urquhart_trade_port_readings.tsv"
+    out, problems = {}, []
+    with open(path, encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader((ln for ln in fh if not ln.startswith("#")), delimiter="\t"))
+    for r in rows:
+        k = (r["urquhart_id"], r["direction"], r["term_key"])
+        if not guard_label(targets, r["target_id"], r["target_label"]):
+            problems.append(f"{k}: label guard {r['target_label']!r} fails for {r['target_id']}")
+        if not r["rationale"].strip() or r["relation"] not in {"exact", "narrower", "broader", "close"}:
+            problems.append(f"{k}: needs a relation and a rationale")
+        if r["edition"] == str(year):
+            out[k] = r
+    if problems:
+        raise SystemExit("curated_urquhart_trade_port_readings.tsv:\n  " + "\n  ".join(problems))
+    return out
+
+
 def crosswalk_row(xw_keys, xw_sing, xw_patterns, key):
     """The term's own row; else, for a plural term, the row of the same word in the singular ('coals' -> 'coal');
     else the first pattern. A singular term never takes a plural row: 'cottons' (cotton goods) is not 'cotton'."""
@@ -340,6 +360,7 @@ def build_edition(year, targets, by_label, forms):
                         for (p, k), h in zip(best[2], best[3])]
         return [(item, key, "", "unmapped", "", "")]
 
+    port_readings, port_used = load_port_readings(targets, year), set()
     items, terms = [], {}
     stats = Counter()
     unresolved = []  # "See X" where X is not one port of the book
@@ -377,6 +398,11 @@ def build_edition(year, targets, by_label, forms):
             for item in parts:
                 for part_as_read, key, tid, basis, rel, split_rule in read_term(item):
                     seq += 1
+                    general = (tid, basis, rel)  # the terms table keeps the general reading
+                    here = (p["urquhart_id"], direction[:-1], key)
+                    if here in port_readings:
+                        port_used.add(here)
+                        tid, basis, rel = port_readings[here]["target_id"], "curated_port_reading", port_readings[here]["relation"]
                     v = targets.get(tid, {})
                     items.append({
                         "extraction_layer": "llm_extracted", "urquhart_id": p["urquhart_id"], "port_name": p.get("port_name") or p.get("name_as_printed"),
@@ -392,13 +418,15 @@ def build_edition(year, targets, by_label, forms):
                         "list_flags": ";".join(flags), "list_as_printed": list_text,
                     })
                     t = terms.setdefault(key, {"term_key": key, "examples": Counter(), "mentions": 0,
-                                               "ports": set(), "imports": 0, "exports": 0, "target_id": tid,
-                                               "mapping_basis": basis, "mapping_relation": rel})
+                                               "ports": set(), "imports": 0, "exports": 0, "target_id": general[0],
+                                               "mapping_basis": general[1], "mapping_relation": general[2]})
                     t["examples"][part_as_read] += 1
                     t["mentions"] += 1
                     t["ports"].add(p["urquhart_id"])
                     t[direction] += 1
 
+    if set(port_readings) - port_used:
+        raise SystemExit(f"curated_urquhart_trade_port_readings.tsv: rows that match no item: {sorted(set(port_readings) - port_used)}")
     unused = {(r["_line"], r["term_key"]) for r in list(xw_keys.values()) + xw_patterns if not r["_used"]}
 
     # ---- candidate concepts for unmapped terms: shared words with a vocabulary label ----
