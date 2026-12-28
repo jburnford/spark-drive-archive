@@ -1152,7 +1152,10 @@ def main():
     #     combined heading whose figures include it (oe:narrowerKindOf), a related concept (rdfs:seeAlso) and a
     #     Wikidata entry found by vector search (exact or close).
     jnl_concepts = []
+    #     Goods the Economist and the Board of Trade Journal quote that no tier names are minted the same way, always as
+    #     htc:jnl_* (layer2_llm/economist/curated_economist_minted_concepts.tsv, same columns).
     ta_path = ROOT / "layer2_llm" / "ta" / "curated_ta_minted_concepts.tsv"
+    market_path = ROOT / "layer2_llm" / "economist" / "curated_economist_minted_concepts.tsv"
     if ta_path.exists():
         everything = l1_concepts + doc_concepts + led_concepts
         taken = {c["concept_id"] for c in everything}
@@ -1160,15 +1163,18 @@ def main():
         domain_mode = {}
         for g, cnt in Counter((c["ontology"]["group_id"], c["facets"]["ghost_acres_domain"]) for c in l1_concepts).most_common():
             domain_mode.setdefault(g[0], g[1])
-        with open(ta_path, encoding="utf-8", newline="") as fh:
-            ta_rows = list(csv.DictReader((ln for ln in fh if not ln.startswith("#")), delimiter="\t"))
+        ta_rows = []
+        for path in (ta_path, market_path):
+            if path.exists():
+                with open(path, encoding="utf-8", newline="") as fh:
+                    ta_rows += [{**r, "_file": path.name} for r in csv.DictReader((ln for ln in fh if not ln.startswith("#")), delimiter="\t")]
         new_ids = {r["concept_id"].strip() for r in ta_rows}
         exact_seen = set()
         for i, r in enumerate(ta_rows, 1):
             cid, lbl, grp = r["concept_id"].strip(), r["pref_label"].strip(), r["group_id"].replace("htc:", "").strip()
-            where = f"curated_ta_minted_concepts.tsv row {i}"
+            where, market = f"{r['_file']} {cid}", r["_file"] == market_path.name
             m = re.fullmatch(r"htc:(led|jnl)_[a-z0-9_]+", cid)
-            if not m or cid in taken:
+            if not m or cid in taken or (market and m.group(1) != "jnl"):
                 raise ValueError(f"{where}: {cid!r} is not a new htc:led_ or htc:jnl_ identifier")
             if grp not in v4.GROUPS or v4.GROUPS[grp][0] != r["group_label"]:
                 raise ValueError(f"{where}: group guard {r['group_label']!r} does not match {r['group_id']}")
@@ -1191,7 +1197,10 @@ def main():
             sec = v4.GROUPS[grp][1]
             gd = group_defaults.get(grp, {})
             series = [s.strip() for s in r["attested_in"].split(";") if s.strip()]
-            lead = ("Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, "
+            lead = (f"Journal-attested commodity: named in the market and trade reports of {' and '.join(series)}, and entered under "
+                    "no heading of its own in the trade ledgers read so far."
+                    if market else
+                    "Ledger-attested commodity: entered under its own heading in the trade ledgers of the Ceylon Blue Books, "
                     "read from the page images (Layer 2), and named as a fertiliser in The Tropical Agriculturist."
                     if tier == "ledger_attested" else
                     "Journal-attested commodity: named as a fertiliser in The Tropical Agriculturist (Colombo, 1881-1945), "
@@ -1491,7 +1500,7 @@ def main():
         f"- **Layer-1 Customs-Enumerated Core (`htc:0001`–`htc:2066`):** **{len(l1_concepts):,}** concepts (enriched with {sum(len(v) for v in l1_extra_alts.values()):,} additional vernacular `altLabel`s from Danika's Drugs Project & 1866 Customs List)",
         f"- **Document-Attested Non-Enumerated Tier (`htc:doc_*`):** **{len(doc_concepts):,}** concepts ({dan_doc:,} from Danika's Drugs / 1866 Customs List + {len(doc_concepts) - dan_doc:,} from the 6 commercial dictionaries; **{wd_doc:,}** grounded to verified Wikidata QIDs; **{tx_doc:,}** with verified CoL/Wikidata Linnaean taxa)",
         f"- **Ledger-Attested Tier (`htc:led_*`):** **{len(led_concepts):,}** concepts for commodities entered under their own heading in the CUST 4 import ledgers or the Ceylon Blue Books' trade ledgers (Layer 2) and named by neither tier above (`layer2_llm/cust4/curated_cust4_minted_concepts.tsv`, `layer2_llm/ta/curated_ta_minted_concepts.tsv`)",
-        f"- **Journal-Attested Tier (`htc:jnl_*`):** **{len(jnl_concepts):,}** fertilisers named in *The Tropical Agriculturist* and entered under no heading of their own in the trade ledgers read so far (`layer2_llm/ta/curated_ta_minted_concepts.tsv`, which also mints the ledger-attested fertilisers of the Ceylon Blue Books)",
+        f"- **Journal-Attested Tier (`htc:jnl_*`):** **{len(jnl_concepts):,}** goods named in *The Tropical Agriculturist* (fertilisers) or in the market reports of *The Economist* and the *Board of Trade Journal* and entered under no heading of their own in the trade ledgers read so far (`layer2_llm/economist/curated_economist_minted_concepts.tsv` and `layer2_llm/ta/curated_ta_minted_concepts.tsv`, which also mints the ledger-attested fertilisers of the Ceylon Blue Books)",
         f"- **Total Combined SKOS Concepts (`commodities_skos_extended.ttl`):** **{len(l1_concepts) + len(doc_concepts) + len(led_concepts) + len(jnl_concepts):,}** concepts across the four tiers",
         f"- **Total Text-Mining Surface Forms (`commodity_gazetteer.tsv`):** **{len(gaz_rows):,}** form-concept pairs over **{len({g['surface_norm'] for g in gaz_rows}):,}** distinct normalised strings (`prefLabel` + `altLabel` + Latin binomials + curated `text_form` and `source_plant` forms; **{sum(1 for g in gaz_rows if g['ambiguous_alone']):,}** flagged `ambiguous_alone`). A hit is a retrieval candidate, not a classified shipment.",
         "",

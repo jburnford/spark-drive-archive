@@ -98,7 +98,7 @@ Lists that only refer to another port ('See Suva') are read as that port's list 
 | codilla | 2 | htc:0831 Flax Tow or Codilla of Flax ; htc:0537 Hemp Tow or Codilla of Hemp |
 | coir matting | 2 | htc:1819 Coir Yarn ; htc:1543 Coir Fibre ; htc:0495 Mats and Matting ; htc:1443 Cordage and Cables Coir |
 | cotton-seed oil | 2 | htc:1743 Cotton Seed Oil Refined ; htc:1813 Cotton Seed Oil Unrefined ; htc:0741 Oil Seed Cake Cotton Seed ; htc:1504 Oi |
-| creosote oil | 2 | htc:doc_creosote Creosote ; htc:doc_tung_oil Tung Oil ; htc:doc_rusa_oil Rusa Oil ; htc:doc_neem_oil Neem Oil |
+| creosote oil | 2 | htc:doc_creosote Creosote ; htc:jnl_soya_oil Soya Oil ; htc:doc_tung_oil Tung Oil ; htc:doc_rusa_oil Rusa Oil |
 | crockery ware | 2 | htc:led_spa_ware Spa Ware ; htc:1821 Sanitary Ware ; htc:1340 Lacquered Ware ; htc:1098 Plated and Gilt Ware |
 | cross-ties | 2 | htc:0120 Railroad ties ; htc:0318 Sleepers and Railroad Ties ; htc:1030 Iron Railroad Rails and Tie Rods |
 | Crude oil | 2 | htc:1802 Oil Mineral or Earth Crude ; htc:1056 Oil Mineral Coal and Kerosene Crude ; htc:1613 oils, mineral, coal and ke |

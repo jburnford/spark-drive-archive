@@ -230,7 +230,7 @@ def main():
         })
 
     # Ledger-attested tier (`htc:led_*`, minted from CUST 4 and Ceylon Blue Book ledger headings) and journal-attested
-    # tier (`htc:jnl_*`, fertilisers named only in the Tropical Agriculturist); no Layer-1 rows.
+    # tier (`htc:jnl_*`, goods named only in the Tropical Agriculturist, The Economist or the Board of Trade Journal); no Layer-1 rows.
     for c in led_concepts + jnl_concepts:
         f, ont, prov = c["facets"], c["ontology"], c.get("provenance") or {}
         sec_stats[ont["sector_id"]]["doc_cnt"] += 1
@@ -981,7 +981,7 @@ html.dark .leaflet-tooltip-right::before {{ border-right-color: var(--surface); 
         <option value="customs">Customs-Enumerated Core ({len(concepts):,})</option>
         <option value="doc">Document-Attested Text-Mining ({len(doc_concepts):,})</option>
         <option value="led">Ledger-Attested, CUST 4 and Ceylon Blue Books ({len(led_concepts):,})</option>
-        <option value="jnl">Journal-Attested, Tropical Agriculturist ({len(jnl_concepts):,})</option>
+        <option value="jnl">Journal-Attested ({len(jnl_concepts):,})</option>
       </select>
       <select id="f-sec" onchange="resetAndRender()"><option value="">All 9 Macro-Sectors</option></select>
       <select id="f-grp" onchange="resetAndRender()"><option value="">All 44 Commodity Groups</option></select>
@@ -1614,7 +1614,7 @@ function renderTable() {{
         <td class="mono"><a href="${{recordUrl(c.id)}}" onclick="event.stopPropagation()">${{esc(c.id)}}</a></td>
         <td>
           <strong>${{esc(c.l)}}</strong>
-          ${{c.basis === 'doc' ? ' <span class="badge b-doc" title="Document-attested minor 19th-c. commodity for text mining">Doc-Attested</span>' : c.basis === 'led' ? ' <span class="badge b-doc" title="Entered under its own heading in a trade ledger (CUST 4 or the Ceylon Blue Books), read from the page images">Ledger-Attested</span>' : c.basis === 'jnl' ? ' <span class="badge b-doc" title="Named as a fertiliser in The Tropical Agriculturist; under no heading of its own in the ledgers read so far">Journal-Attested</span>' : ''}}
+          ${{c.basis === 'doc' ? ' <span class="badge b-doc" title="Document-attested minor 19th-c. commodity for text mining">Doc-Attested</span>' : c.basis === 'led' ? ' <span class="badge b-doc" title="Entered under its own heading in a trade ledger (CUST 4 or the Ceylon Blue Books), read from the page images">Ledger-Attested</span>' : c.basis === 'jnl' ? ' <span class="badge b-doc" title="Named in a journal (The Tropical Agriculturist, The Economist or the Board of Trade Journal); under no heading of its own in the ledgers read so far">Journal-Attested</span>' : ''}}
           ${{c.agg ? ' <span class="badge b-agg">Aggregate</span>' : ''}}
           ${{c.def ? ' <span class="badge b-tag" title="Has 19th-century dictionary definition">19c def</span>' : ''}}
           ${{altHtml}}
@@ -1678,7 +1678,7 @@ function renderTable() {{
             </div>
             <div class="detail-box">
               <h4>Archival Provenance &amp; Dictionary Sources</h4>
-              <div><strong>Years:</strong> ${{c.basis === 'doc' ? 'not in the ledgers (dated by its dictionary source)' : c.basis === 'led' ? 'see the ledger layers for the years it is entered' : c.basis === 'jnl' ? 'named in The Tropical Agriculturist (layer2_llm/ta)' : (c.y0 || '?') + '–' + (c.y1 || '?')}}</div>
+              <div><strong>Years:</strong> ${{c.basis === 'doc' ? 'not in the ledgers (dated by its dictionary source)' : c.basis === 'led' ? 'see the ledger layers for the years it is entered' : c.basis === 'jnl' ? 'named in ' + esc((c.ser || []).join(' and ')) : (c.y0 || '?') + '–' + (c.y1 || '?')}}</div>
               <div><strong>Series:</strong> ${{esc(c.ser.join('; ') || 'n/a')}}</div>
               <div><strong>Theodoridis Bucket:</strong> <code>${{c.th}}</code></div>
               ${{c.b1866 ? `<div><strong>1866 SKOS Broader:</strong> <code>htc1866:${{esc(c.b1866)}}</code></div>` : ''}}

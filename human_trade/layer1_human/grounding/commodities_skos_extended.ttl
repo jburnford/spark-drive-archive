@@ -58367,6 +58367,24 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_29_Crude_Animal_Vegetable_Materials" .
 
+<id/jnl/jnl_soya_oil/#concept> a crm:E55_Type, skos:Concept ;
+    rdfs:label "Soya Oil"@en ;
+    rdfs:seeAlso <id/doc/doc_soy_bean/#concept> ;
+    skos:altLabel "soja bean oil"@en, "soy bean oil"@en, "soya bean oil"@en ;
+    skos:broader <id/grp/grp_vegetable_oils/#concept> ;
+    skos:exactMatch wd:Q926892 ;
+    skos:inScheme <id/scheme/#resource> ;
+    skos:notation "jnl_soya_oil" ;
+    skos:prefLabel "Soya Oil"@en ;
+    skos:scopeNote "Journal-attested commodity: named in the market and trade reports of The Economist and Board of Trade Journal, and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Vegetable & Nut Oils (Palm, Olive, Coconut, Linseed); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Quoted in most weekly issues of The Economist from July 1910 to 1915 beside linseed, rape and cotton oils; British mills crushed the Manchurian bean from 1908-09 (Economist, 19 February 1910; Thorpe v, 1913, pp. 100-101)."@en ;
+    <ontology/attestationBasis/#resource> "journal_attested" ;
+    <ontology/fertilitySource/#resource> "oilseed" ;
+    <ontology/ghostAcresDomain/#resource> "fats_oils_soap" ;
+    <ontology/groundingStatus/#resource> "journal_attested_wikidata_exact" ;
+    <ontology/harvestMode/#resource> "unclassified" ;
+    <ontology/landBasis/#resource> "unclassified" ;
+    <ontology/sitcCode/#resource> "SITC4_42_Fixed_Vegetable_Fats_and_Oils" .
+
 <id/jnl/jnl_urea/#concept> a crm:E55_Type, skos:Concept ;
     rdfs:label "Urea (manure)"@en ;
     skos:broader <id/grp/grp_fertilizers_animal_materials/#concept> ;
@@ -60644,7 +60662,7 @@ wd:Q957914 a crm:E55_Type ;
     <ontology/landBasis/#resource> "unclassified" ;
     <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" .
 
-<id/scheme/#resource> dcterms:created "2026-12-26"^^<http://www.w3.org/2001/XMLSchema#date> ;
+<id/scheme/#resource> dcterms:created "2026-12-27"^^<http://www.w3.org/2001/XMLSchema#date> ;
     dcterms:creator "Dr. Jim Clifford & HGIS Lab, University of Saskatchewan"@en ;
     dcterms:description "Four-tier historical archival SKOS vocabulary and thesaurus (9 Macro-Sectors -> 44 Commodity Groups -> Canonical Substance Groups -> 2,066 persistent verbatim British & Canadian customs headings, dual-typed as skos:Concept and crm:E55_Type for LINCS/CIDOC CRM interoperability) enriched with definitions, scopeNotes, synonyms, cross-stage material chains, and verified Linnaean source taxa mined from six 19th-century commercial dictionaries (Simmonds 1892/1854, Mortimer 1823, McCulloch 1880, Watt 1908, Ure) and linked via reversible multi-anchor SKOS mappings to Wikidata (2026-11-09), FAO AGROVOC, ZBW STW Economics, Getty AAT, Catalogue of Life, SITC Rev. 4, and Theodoridis (2018)."@en ;
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;

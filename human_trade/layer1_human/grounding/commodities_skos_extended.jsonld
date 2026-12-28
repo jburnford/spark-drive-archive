@@ -573,7 +573,7 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "dcterms:created": {
-        "@value": "2026-12-26",
+        "@value": "2026-12-27",
         "@type": "xsd:date"
       },
       "owl:versionInfo": "7.2",
@@ -154048,6 +154048,63 @@
         }
       ],
       "oe:fertilitySource/#resource": "animal"
+    },
+    {
+      "@id": "htc:jnl/jnl_soya_oil/#concept",
+      "@type": [
+        "skos:Concept",
+        "crm:E55_Type"
+      ],
+      "rdfs:label": {
+        "@value": "Soya Oil",
+        "@language": "en"
+      },
+      "skos:inScheme": {
+        "@id": "htc:scheme/#resource"
+      },
+      "skos:notation": "jnl_soya_oil",
+      "skos:prefLabel": {
+        "@value": "Soya Oil",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "htc:grp/grp_vegetable_oils/#concept"
+      },
+      "oe:attestationBasis/#resource": "journal_attested",
+      "oe:groundingStatus/#resource": "journal_attested_wikidata_exact",
+      "oe:ghostAcresDomain/#resource": "fats_oils_soap",
+      "oe:landBasis/#resource": "unclassified",
+      "oe:harvestMode/#resource": "unclassified",
+      "oe:sitcCode/#resource": "SITC4_42_Fixed_Vegetable_Fats_and_Oils",
+      "skos:scopeNote": {
+        "@value": "Journal-attested commodity: named in the market and trade reports of The Economist and Board of Trade Journal, and entered under no heading of its own in the trade ledgers read so far. It has no concept in the hand-transcribed customs vocabulary or the other tiers. Placed by hand in Vegetable & Nut Oils (Palm, Olive, Coconut, Linseed); its facets are those shared by that group's customs headings and are not attested for this commodity individually. Quoted in most weekly issues of The Economist from July 1910 to 1915 beside linseed, rape and cotton oils; British mills crushed the Manchurian bean from 1908-09 (Economist, 19 February 1910; Thorpe v, 1913, pp. 100-101).",
+        "@language": "en"
+      },
+      "skos:altLabel": [
+        {
+          "@value": "soya bean oil",
+          "@language": "en"
+        },
+        {
+          "@value": "soy bean oil",
+          "@language": "en"
+        },
+        {
+          "@value": "soja bean oil",
+          "@language": "en"
+        }
+      ],
+      "skos:exactMatch": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q926892"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "htc:doc/doc_soy_bean/#concept"
+        }
+      ],
+      "oe:fertilitySource/#resource": "oilseed"
     },
     {
       "@id": "http://www.wikidata.org/entity/Q10373743",

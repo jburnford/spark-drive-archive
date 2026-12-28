@@ -13,7 +13,7 @@ Run after `parse_economist.py`, on whatever OCR there is (3,441 volumes on 26 De
     python3 scripts/economist_price_tables.py --ocr-root <ocr_13>       # 1 min
 
 - `economist_market_reports.tsv.gz`: commodity x place x year, with the number of weekly issues that print them together, an
-  example, its date and scan page. 23,892 rows, 191 commodities, 263 places. `curated_economist_group_goods.tsv` reads the
+  example, its date and scan page. 23,893 rows, 192 commodities, 263 places. `curated_economist_group_goods.tsv` reads the
   mixed paragraphs (OILS, METALS, DRUGS…) good by good; `curated_economist_not_origins.tsv` holds pairs that are not origins.
   The graph takes pairs printed in at least 10 issues over all years (19,104 rows). Of 60 of those rows read against their
   text, 5 or 6 were wrong: a destination or a duty, or a good taken from the next line. One since fixed was "British
