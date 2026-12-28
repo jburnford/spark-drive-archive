@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TSV = ROOT / "industry_ontology" / "curated" / "curated_v5_changes.tsv"
 SECTIONS = [ROOT / "build" / s / "sections.jsonl" for s in ("econ_history", "botj")]
+OTHER = ROOT / "build" / "other_pages"   # text of the few pages cited from other books
 
 
 def econ(printed, review, head, page):
@@ -203,9 +204,94 @@ CHANGES += [
 ]
 
 
+# Fourth round: the annual reviews of 1895-1899, which reached the OCR on 27-28 December 2026
+CHANGES += [
+    e("building timber", "gained_on", "timber_sawn|battens from Sweden", "prepared boards, planed in Swedish mills before shipment", "partly", 1897, "19 February 1898", "Timber", 17,
+      "The Swedish production of batten sizes is now largely reserved for conversion into prepared boards before shipment.",
+      "The writer ties this to 'the multiplication of planing mills, especially in Sweden', and says battens were becoming dear against deals as a result. CH114 has the same for Norway in 1868.", place="United Kingdom", after="continued, scarcer"),
+    e("building timber", "gained_on", "whitewood and the lowest redwood from the Baltic", "american_spruce|spruce from Canada", "partly", 1897, "19 February 1898", "Timber", 17,
+      "The way in which all British markets for foreign whitewood, and for the lowest classes of redwood, have been influenced and spoilt by the greatly increased supplies of Canadian spruce",
+      "The review of 1898 (18 February 1899, scan image 15) blames the same competition for a fall in Swedish prices. Baltic is our reading of 'foreign'. In the ledger Canada's share of sawn fir by value hardly moved (26% in 1890, 28% in 1897, 26% in 1899): it grew with the whole trade.",
+      place="United Kingdom", after="continued: Sweden still sent as much as Canada"),
+    e("furniture wood", "joined", "mahogany|mahogany from Central America, Mexico and the West Indies", "mahogany|mahogany from Africa", "partly", 1897, "19 February 1898", "Mahogany", 17,
+      "A special feature in the import last year was the heavy increase in shipments from Africa, which adversely affected other descriptions", "In the ledger African origins sent under 1% of mahogany by value in 1890, 31% in 1895, 36% in 1897 and 45% in 1899, mostly from the Gold Coast and French West Africa, and from Lagos in 1899. That the 'other descriptions' were American is from the ledger, not the page.",
+      place="United Kingdom", after="continued", result="agrees"),
+    e("tanning", "joined", "tanned goat skins", "chrome-tanned goat skins", "partly", 1897, "19 February 1898", "Leather", 14,
+      "America still leads in this department, but the merits of the product are gaining a share of appreciation both here and on the Continent.",
+      "The review adds that chrome tanning raised the demand for goat skins in the hair. The review of 1898 found fears for the East Indian tanned goat skin trade borne out only by less trade with America.", place="United Kingdom", after="continued"),
+    e("blue dye", "persisted", "", "indigo|indigo", "", 1895, "22 February 1896", "Indigo", 15,
+      "although it is certain that substitutes have in late years largely displaced Indigo in certain classes of trade, the article still holds its ground in the more important branches",
+      "The substitutes are not named. The review of 1898 (18 February 1899, scan image 13) speaks of a 'scare caused by the reported discovery of an efficient substitute', synthetic indigo, but puts the fall in price mainly down to too large crops.", place="United Kingdom"),
+    e("potash", "joined", "caustic potash made by the old process", "caustic_potash|caustic potash made by electrolysis", "partly", 1896, "20 February 1897", "Chemicals", 12,
+      "the higher strengths of the latter article being now more freely produced by electrolysis", "'The latter article' is caustic potash. The review of 1898 says makers by the old process had been 'rather scared' by it.", place="United Kingdom", after="continued"),
+    e("soap alkali", "persisted", "", "soda made by the Leblanc process", "", 1899, "17 February 1900", "Chemicals", 12,
+      "the Leblanc process appears latterly to have taken a new lease of life; the ammonia soda process pursues an even course, unaffected, apparently, by any competing method",
+      "The same sentence says electrolysis 'continues to gain ground'. Three processes side by side in 1899. The page gives no reason; bleaching powder, a Leblanc product, had risen from 4l. 5s. to 6l. since June.", place="United Kingdom"),
+    e("nitrogen manures", "joined", "nitrate_of_soda|nitrate of soda", "sulphate_of_ammonia|sulphate of ammonia, now also from blast furnaces", "partly", 1896, "20 February 1897", "Chemicals", 12,
+      "The production of sulphate of ammonia has been increasing, with the large quantities now turned out from the blast-furnaces, and a determined effort is being made to increase its use as a fertiliser in place of nitrate of soda",
+      "An effort, not a result: the review of 1898 (scan image 11) says nitrate 'now holds the nitrogen field both in importance of quantity and in cheapness'.", place="United Kingdom", reason="better value at present prices", after="continued, still ahead in 1898"),
+    e("prussiate", "joined", "", "prussiate_of_potash|prussiates of potash and soda made from gas refuse", "partly", 1896, "20 February 1897", "Chemicals", 12,
+      "the decline of about 2½d per lb in values of prussiates of potash and soda, caused through over-production from gas refuse", "The older way of making them is not named on the page.", place="United Kingdom"),
+    e("cordage", "joined", "hemp|Manila hemp", "Mauritius and New Zealand hemp", "partly", 1898, "18 February 1899", "Hemp", 12,
+      "Considerable purchases have been made of Mauritius hemp by manufacturers who, in ordinary years, ignore it altogether.",
+      "The next paragraph says dear Manila also gave 'more scope to the New Zealand hemp growers'. A swing with price during the war in the Philippines, not a lasting change.", place="United Kingdom", reason="Manila hemp dear", after="continued as the main fibre"),
+    e("fish oils", "gained_on", "fish_oil|low quality fish oils", "cottonseed_oil|cotton oil", "partly", 1896, "20 February 1897", "Fish Oils", 16,
+      "The low price of cotton oil has considerably interfered with the trade in low quality fish oils", "The better seal and whale oils kept their price.", place="London", reason="cotton oil cheap", after="continued"),
+    e("fish oils", "supply_shift", "fish_oil|medium qualities of other fish oils", "fish_oil|fish oil from Japan, in tank steamers", "mostly", 1895, "22 February 1896", "Fish Oils", 18,
+      "This description of oil has supplanted to a great extent the medium qualities of other fish oils", "Shipments from Japan fell off again in 1896 (20 February 1897, scan image 16). Seal and whale oils were not affected.", place="London", after="continued"),
+    e("paper", "persisted", "", "esparto|esparto", "", 1897, "19 February 1898", "Esparto", 15,
+      "That it has not only survived, but, in point of quantity, recovered nearly its fullest former vigour, is a proof of its commercial vitality, and capacity of adjustment to new conditions.",
+      "Written by a broker in the trade. It survived wood pulp by getting cheaper: Spanish from 8l. 12s. 6d. in 1883 to between 4l. 10s. and 5l. 7s. 6d. a ton. Scotland used 113,399 tons, over half the import.", place="United Kingdom"),
+    e("ship materials", "gained_on", "iron in new ships", "steel in new ships", "mostly", 1895, "22 February 1896", "Shipbuilding", 24,
+      "No iron sailing vessel appears to have been launched during the year.",
+      "Lloyd's Register figures for the United Kingdom: 98.8% of new steam tonnage was steel and 1.2% iron, mostly trawlers. Of new sailing tonnage 97% was steel and 3% wood. New ships only: older iron and wooden ships were still at sea.", place="United Kingdom", after="continued in trawlers"),
+    e("rape", "supply_shift", "rape_oil|rape oil pressed in England", "rape_oil|rape oil from abroad", "mostly", 1897, "19 February 1898", "Rape Oil", 16,
+      "The supply of English-made oil has, however, again fallen far short of requirements, and the trade has, as is now unfortunately the rule, to depend chiefly upon foreign importations",
+      "Bears on CH083: less rape seed used in England need not mean less rape oil used.", place="United Kingdom", after="continued"),
+    e("tallow", "persisted", "", "tallow|tallow from Russia (P.Y.C., Petersburg yellow candle)", "", 1896, "20 February 1897", "Tallow", 16,
+      "P.Y.C., which is quite a special article, and only used now in small quantities", "The last of the shift in CH108. Priced at 48s. against 21s. to 22s. for fine mutton tallow.", place="London"),
+    e("jute", "joined", "jute_yarn|jute yarn spun in Dundee", "jute_yarn|jute yarn spun in Calcutta", "partly", 1896, "20 February 1897", "Jute", 25,
+      "the introduction for the first time of Calcutta jute yarn for sale to manufacturers here", "The writer thought it 'not likely to become a permanent factor of the trade'.", place="Dundee", reason="Dundee yarn dear", after="continued"),
+    e("silk", "gained_on", "raw_silk|raw silk from Bengal", "raw_silk|raw silk from Canton, filature reeled", "mostly", 1898, "18 February 1899", "Silk", 15,
+      "The bulk of the Canton silk is now filature reeled, and in this shape has very largely taken the place of Bengals",
+      "Two years earlier the same review had Canton silk so poor that 'manufacturers have no inducement to resume its use', and Bengal in favour (20 February 1897, scan image 17). The change was in the reeling, and Bengal could not supply enough.", place="United Kingdom", reason="better reeling; short supply from Bengal", after="continued"),
+    e("ship timber", "supply_shift", "wood_and_timber_hewn_teak|teak from Burma", "wood_and_timber_hewn_teak|teak from Bangkok", "partly", 1895, "22 February 1896", "Teak", 19,
+      "although consumers continue to find the Burmah shipments more reliable for shipbuilding and other constructive purposes, a very sensible difference in price will often cause the substitution of the cheaper wood",
+      "It did not last. In the ledger Siam sent 23% of teak by value in 1895, 13% in 1897 and 2% in 1899; Burma 73%, 78% and 87%.", place="United Kingdom", reason="cheaper", after="continued, still the main supply", result="agrees"),
+    e("linseed", "joined", "linseed|linseed from India", "linseed|linseed from the River Plate", "partly", 1895, "22 February 1896", "Linseed", 17,
+      "The La Plata crop fully made up for the deficiency in the East",
+      "Short crops in India. The ledger has Argentina at about 8% of linseed by value in 1893, 36% in 1895, 22% in 1897 and 18% in 1899, with India ahead again by 1898: a swing between harvests that left a larger Argentine share.", place="United Kingdom", reason="short crops in India", after="continued", result="agrees"),
+    e("building frames", "joined", "brick walls", "rolled steel beams and steel frames", "partly", 1899, "17 February 1900", "Engineering", 21,
+      "the construction of modern hotels and warehouses in this way as independent steel structures enclosed by brick walls is becoming more frequent", "That brick walls had carried the load before is our reading.", place="United Kingdom", after="continued as the outer wall"),
+]
+
+
+# African mahogany, followed through the other layers after the review of 1897 pointed to it
+CHANGES += [
+    dict(case="furniture wood", kind="introduced", newer_id="mat:mahogany", newer_label="mahogany from the Gold Coast", when_stated="1891", from_year="1891", to_year="1891", date_basis="stated",
+         place="Gold Coast", source_year="1924", source_citation="S. J. Duly, Timber and Timber Products (The Resources of the Empire, vol. II; London, 1924), p. 89",
+         quote="It began in the year 1891, when 112,000 cubic feet were exported.",
+         check_note="Written a generation later, but earlier figures bear it out. Ledger, mahogany from the Gold Coast: 45 pounds in 1890, 11,305 in 1891, 36,246 in 1892, 150,455 in 1899. "
+                    "Morel (1902, p. 366) gives West African mahogany landed at Liverpool as 259,000 superficial feet in 1890 and 1,600,000 in 1891. Duly says small samples went in the three years before. "
+                    "The wood is Khaya and Entandrophragma, not American mahogany (Swietenia).", check_result="agrees"),
+    dict(case="furniture wood", kind="joined", older_id="mat:mahogany", older_label="mahogany from the Gold Coast", newer_id="mat:mahogany", newer_label="mahogany from the Ivory Coast", extent="partly",
+         when_stated="1896", from_year="1896", to_year="1896", date_basis="stated", place="Ivory Coast", older_after="continued", source_year="1897",
+         source_citation=botj("August 1897", "quoting the 'Quinzaine Coloniale' on the Ivory Coast", 93, f"1897_{B}the-board-of-trade-journ_1897-08_23_133"),
+         quote="the exportation of mahogany is becoming an important industry on the Ivory Coast",
+         check_note="Mainly from Assinie and Grand Bassam, 'cut by the natives', and bought by England and Germany. The Gold Coast as the older source is from the ledger, which has French West Africa at 50,299 pounds in 1896 and 127,481 in 1897. "
+                    "Urquhart lists mahogany at no African port in 1892, and at Assinie, Grand Bassam, Grand Lahou, Sassandra, Lagos, Forcados and Cape Lopez in 1910.", check_result="agrees"),
+    dict(case="furniture wood", kind="declined", older_id="mat:mahogany", older_label="mahogany from the Gold Coast", extent="partly", when_stated="1901", from_year="1901", to_year="1901", date_basis="stated",
+         place="Gold Coast", reason="workers drawn to the gold mines and the railway; the Ashanti War", older_after="continued: over 3,000,000 cubic feet in 1917 (Duly 1924, p. 89)", source_year="1902",
+         source_citation="E. D. Morel, Affairs of West Africa (London, 1902), ch. XXI, p. 205",
+         quote="In the Gold Coast the falling off which has occurred is due, in the first place, to labour being attracted from the timber to the gold-mining industry, and to the needs of railway construction.",
+         check_note="A check, not an end. Merchants also blamed high freights. Morel names Axim, Twin Rivers, Sekondi and Chama as the Gold Coast centres, and says logs were shipped both by European merchants and by African merchants on commission."),
+]
+
+
 def main():
     if "--check" in sys.argv:
         text = "\n".join(json.loads(l)["text"] for f in SECTIONS for l in open(f, encoding="utf-8"))
+        text += "\n" + "\n".join(f.read_text(encoding="utf-8") for f in OTHER.glob("*.txt"))
         flat = " ".join(text.split())
         missing = [c["quote"] for c in CHANGES if c["quote"] not in flat]
         print(f"{len(CHANGES) - len(missing)}/{len(CHANGES)} quotes found on the page", *missing, sep="\n")

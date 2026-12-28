@@ -6,22 +6,22 @@ OCR, so everything here is rebuilt from ocr_13 rather than kept.
 
 ## Market reports for the graph (2026-12-26)
 
-Run after `parse_economist.py`, on whatever OCR there is (3,441 volumes on 26 December 2026: 1843–1893 and 1908–1915):
+Run after `parse_economist.py`, on whatever OCR there is (3,956 volumes on 28 December 2026: 1843 to October 1900, and 1908–1915):
 
     python3 scripts/build_economist_market_layer.py                     # 12 s
     python3 scripts/economist_prose_prices.py                           # 6 s
     python3 scripts/economist_price_tables.py --ocr-root <ocr_13>       # 1 min
 
 - `economist_market_reports.tsv.gz`: commodity x place x year, with the number of weekly issues that print them together, an
-  example, its date and scan page. 23,893 rows, 192 commodities, 263 places. `curated_economist_group_goods.tsv` reads the
+  example, its date and scan page. 25,295 rows, 192 commodities, 263 places. `curated_economist_group_goods.tsv` reads the
   mixed paragraphs (OILS, METALS, DRUGS…) good by good; `curated_economist_not_origins.tsv` holds pairs that are not origins.
-  The graph takes pairs printed in at least 10 issues over all years (19,104 rows). Of 60 of those rows read against their
+  The graph takes pairs printed in at least 10 issues over all years (20,342 rows). Of 60 of those rows read against their
   text, 5 or 6 were wrong: a destination or a duty, or a good taken from the next line. One since fixed was "British
   plantation" sugar read as British. Rows with one issue and a rare pair are wrong much more often: about 4 in 10.
 - `economist_market_years.tsv`: issues reporting on each commodity, and issues read, by year. The paper changed what it
   printed, so compare both columns, and never read silence as a fall in trade.
 - `economist_prose_prices.tsv` (a trial): prices quoted in the prose for Scotch pig iron, American spirits of turpentine,
-  Petersburg tallow and Calcutta linseed. 6,870 quotations; 34 stand more than 20% from their neighbours and are flagged,
+  Petersburg tallow and Calcutta linseed. 7,265 quotations; 35 stand more than 20% from their neighbours and are flagged,
   not dropped, since some are real jumps. Agreement with neighbours does not check every digit.
 - `economist_price_pages.tsv`: the scan pages with the weekly Price Current, for a second reading by Gemini Neon. The OCR has
   the figures on most such pages of the 1850s, on about half in the 1840s and 1860s, and on one in ten or fewer from 1870:
