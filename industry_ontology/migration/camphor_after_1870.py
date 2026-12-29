@@ -121,7 +121,7 @@ def main():
     add("processes", ["process_id"], process_id=pid, process_label="Celluloid making", home_trade_id=TRADE, production_function="processing", function_basis="proposed; to check",
         historical_development="newly_introduced", development_basis="Thorpe 1912 vol. 1 p. 705: first made by Daniel Spill of Hackney; Spons 1882 p. 615: shown by Parkes before him; to check")
     add("process_trades", ["trade_id", "process_id"], trade_id=TRADE, process_id=pid, placement="in", printed_products="Xylonite and Celluloid Manufactures", printed_page="804",
-        printed_basis="Xylonite and Celluloid Manufactures (exports set beside this trade's output)", note="Proposed: the report names celluloid articles, not the making of the stuff (2026-12-27).")
+        printed_basis="Xylonite and Celluloid Manufactures (exports set beside this trade's output)", note="The report names celluloid articles, not the making of the stuff. Placed here by decision of the project lead (2026-12-29).")
     add("definitions", ["concept_id"], concept_id=pid, definition="Making celluloid by turning paper or cotton into nitrocellulose with acids and working it with camphor and spirit into sheets and blocks.",
         scope_note="Nitrating, washing, mixing with camphor and spirit, rolling, pressing and seasoning. Xylonite is the British name.",
         exclusion_note="Not working celluloid into combs and handles (proc:ivory_turnery). Not coating it for photographs (proc:photographic_materials). Not gun-cotton for explosives (proc:high_explosives).",
