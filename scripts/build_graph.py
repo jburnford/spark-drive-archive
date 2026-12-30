@@ -583,7 +583,7 @@ def main():
                           "review_status", "places_unplaced", ":LABEL"],
                 [cid, k["claim_type"], k.get("commodity_as_printed", ""), basis, k["quote"], k.get("page", ""),
                  k.get("period_as_printed", ""), k.get("time_sense", ""), vol, y, c["_run"], c["section_id"],
-                 c.get("review_status", ""), " | ".join(unplaced), "Claim"])
+                 c.get("review_status", ""), " | ".join(unplaced), "Claim;IndexEntry"])   # read by a model: an index to pages, not evidence
         W.write("rel_in", [":START_ID", ":END_ID", ":TYPE"], [cid, sid, "IN"])
         if concept:
             stats["commodity_linked_" + basis] += 1

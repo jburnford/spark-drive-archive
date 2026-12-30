@@ -1,0 +1,8 @@
+# Places whose item in curated_economist_places.tsv did not yet exist in the earlier years: the item to use in those years (places as they were).
+# qid: the item in curated_economist_places.tsv. from_year, to_year: inclusive.
+qid	from_year	to_year	qid_then	wd_label_then	relation	rationale
+Q129286	1800	1858	Q2001966	Company rule in India	exact	the Raj began in 1858; the CUST 4 origins use this item for the East India Company's territories up to 1860
+Q4126447	1800	1904	Q817165	Bengal Presidency	wider	the province of Eastern Bengal and Assam existed 1905-1912; before that eastern Bengal was in the Bengal Presidency
+Q1649306	1800	1906	Q2642989	British Central Africa Protectorate	exact	renamed Nyasaland in 1907
+Q1301901	1910	1990	Q917867	Natal Province	exact	the colony became a province of the Union of South Africa in 1910
+Q28401203	1901	1990	Q36074	Queensland	exact	the colony became a state of the Commonwealth of Australia in 1901
