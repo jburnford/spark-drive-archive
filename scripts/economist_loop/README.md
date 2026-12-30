@@ -17,3 +17,4 @@ record of it. After changing a script there, copy it here and commit. Paths in t
 - Run now: `systemctl --user start economist-update.service`. Pause: `systemctl --user disable --now economist-update.timer`.
 - A build can add firms to `layer2_llm/firms/firm_id_register.tsv`, which is tracked: commit it from time to time.
 - Don't commit in this worktree during a run: the published commit messages quote its HEAD.
+- **The site ends with 1919 for now** (`LAST_YEAR` in `colab_to_ocr_root.py`). ocr_13 has no such limit and takes every issue read.

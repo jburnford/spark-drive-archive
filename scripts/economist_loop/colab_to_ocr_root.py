@@ -12,11 +12,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OCR13 = os.path.join(HERE, 'ocr13')
 RAW = '/mnt/data/jic823/tropical_cited/ocr/colab'   # read only; filled hourly by sync_colab_ocr.py
 OUT = os.path.join(HERE, 'ocr_plus')
+LAST_YEAR = 1919     # the public site ends with 1919 for now (Jim Clifford, 30 December 2026)
 
 with open(os.path.join(OCR13, 'manifest', 'volumes.tsv'), encoding='utf-8') as fh:
     rd = csv.DictReader(fh, delimiter='\t')
     cols = rd.fieldnames
     rows = list(rd)
+rows = [r for r in rows if int(r['volume_id'][:4]) <= LAST_YEAR]
 for r in rows:
     r['text_path'] = os.path.join(OCR13, r['text_path'])
 have = {r['volume_id'] for r in rows}
@@ -38,9 +40,11 @@ def nice(d):
             pass
     return d
 
-added, waiting = 0, []
+added, waiting, later = 0, [], 0
 for d in sorted(glob.glob(os.path.join(RAW, '*_sim_economist_*'))):
     vid = os.path.basename(d)
+    if int(vid[:4]) > LAST_YEAR:
+        later += 1; continue
     md = os.path.join(d, vid, vid + '.md')
     if vid in have or not os.path.exists(md):
         continue
@@ -69,4 +73,4 @@ rows.sort(key=lambda r: r['volume_id'])
 with open(os.path.join(OUT, 'manifest', 'volumes.tsv'), 'w', encoding='utf-8', newline='') as fh:
     w = csv.DictWriter(fh, cols, delimiter='\t', lineterminator='\n')
     w.writeheader(); w.writerows(rows)
-print(f'{len(rows)} volumes ({added} from Colab); not yet validated: {len(waiting)}')
+print(f'{len(rows)} volumes ({added} from Colab); not yet validated: {len(waiting)}; after {LAST_YEAR}, kept off the site: {later}')
