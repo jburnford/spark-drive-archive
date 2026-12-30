@@ -1,0 +1,9 @@
+[Unit]
+Description=Update the Economist reading sites every 6 hours
+
+[Timer]
+OnCalendar=*-*-* 00/6:41:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

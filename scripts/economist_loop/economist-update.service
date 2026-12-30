@@ -1,0 +1,12 @@
+[Unit]
+Description=Update the Economist reading sites (new OCR, rebuild, publish to GitHub Pages)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/mnt/data/jic823/ghost_acres/worktrees/economist-parse/build/economist_loop
+ExecStart=/mnt/data/jic823/ghost_acres/worktrees/economist-parse/build/economist_loop/run_scheduled.sh
+MemoryMax=40G
+# if one process is stopped for memory, let the wrapper live to record it
+OOMPolicy=continue
+Nice=10
+TimeoutStartSec=3h
