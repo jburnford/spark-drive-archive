@@ -10,7 +10,7 @@
 
   python3 update_economist_site.py [--force] [--dry-run]
 """
-import json, os, subprocess, sys
+import json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WT = '/mnt/data/jic823/ghost_acres/worktrees/economist-parse'
@@ -60,6 +60,22 @@ def readme(name):
             'Search, the issue calendar, and the commodity and place pages are on the hub site\n'
             '([jburnford/the_economist](https://github.com/jburnford/the_economist)).\n\n' + tail)
 
+def push(clone, force=False):
+    """Push main; spark loses its connection now and then, so try for about 20 minutes before giving up."""
+    cmd = 'timeout 900 git push -q ' + ('-f ' if force else '') + '-u origin main'
+    for wait in (30, 120, 300, 600, None):
+        r = subprocess.run(cmd, shell=True, cwd=clone)
+        if r.returncode == 0:
+            return
+        if wait is None:
+            raise SystemExit(f'STOP: could not push {os.path.basename(clone)}; the next run tries again')
+        print(f'{os.path.basename(clone)}: push failed (exit {r.returncode}), trying again in {wait} s', flush=True)
+        time.sleep(wait)
+
+def unpushed(clone):
+    """True when an earlier run committed main but its push failed."""
+    return not DRY and out('git rev-parse main', cwd=clone) != out('git rev-parse -q --verify origin/main || true', cwd=clone)
+
 def publish(name, msg):
     clone = os.path.join(CLONES, name)
     new = not os.path.isdir(clone)
@@ -83,12 +99,14 @@ def publish(name, msg):
         sh('git add -A', cwd=clone)
         if out('git write-tree', cwd=clone) == old_tree:
             sh('git symbolic-ref HEAD refs/heads/main && git reset -q', cwd=clone)
+            if unpushed(clone):
+                print(f'{name}: pushing the commit an earlier run could not'); push(clone, force=True); return
             print(f'{name}: unchanged'); return
         sh(['git', 'commit', '-q', '-m', msg], cwd=clone)
         sh('git branch -M fresh main', cwd=clone)
         if DRY:
             print(f'{name}: committed, not pushed (dry run)'); return
-        sh('git push -q -f -u origin main', cwd=clone)
+        push(clone, force=True)
         sh('git reflog expire --expire=now --all && git gc -q --prune=now', cwd=clone)
         return
     else:
@@ -96,11 +114,13 @@ def publish(name, msg):
     sh(['rsync', '-a', os.path.join(SITES, name) + '/', clone + '/'])
     sh('git add -A', cwd=clone)
     if not out('git status --porcelain', cwd=clone):
+        if unpushed(clone):
+            print(f'{name}: pushing the commit an earlier run could not'); push(clone); return
         print(f'{name}: unchanged'); return
     sh(['git', 'commit', '-q', '-m', msg], cwd=clone)
     if DRY:
         print(f'{name}: committed, not pushed (dry run)'); return
-    sh('git push -q -u origin main', cwd=clone)
+    push(clone)
     if new:
         sh(['gh', 'api', '-X', 'POST', f'repos/{OWNER}/{name}/pages', '-f', 'source[branch]=main', '-f', 'source[path]=/'])
 

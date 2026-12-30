@@ -5,7 +5,7 @@ Builds into ocr12/b13_loop/<stamp> (the builder refuses an existing folder), che
 published is removed or changed, copies text/ and manifest/ into ocr_releases/ocr_13, updates the README's
 Unreleased line, commits and pushes. Prints NO_CHANGE when there is nothing new.
 """
-import csv, datetime, filecmp, re, subprocess, sys
+import csv, datetime, filecmp, re, subprocess, sys, time
 from pathlib import Path
 
 B = Path('/mnt/data/jic823/ocr_inventory_2026-12-16/ocr12')
@@ -17,6 +17,16 @@ out.parent.mkdir(exist_ok=True)
 
 def run(cmd, cwd=None):
     return subprocess.run(cmd, cwd=cwd, check=True, text=True, capture_output=True).stdout
+
+def push():
+    """Push, trying again when spark has lost its connection."""
+    for wait in (30, 120, 300, None):
+        try:
+            return run(['timeout', '300', 'git', 'push', '-q', 'origin', 'HEAD'], cwd=REPO)
+        except subprocess.CalledProcessError as e:
+            if wait is None:
+                sys.exit('STOP: could not push ocr_13; the next run tries again: ' + (e.stderr or '').strip()[-200:])
+            time.sleep(wait)
 
 def rows(p):
     with open(p) as fh:
@@ -40,6 +50,8 @@ if changed:
     sys.exit(f'STOP: {len(changed)} published texts would change, e.g. {changed[:3]}')
 added = sorted(set(new) - set(cur))
 if not added:
+    if run(['git', 'rev-parse', 'HEAD'], cwd=REPO) != run(['git', 'rev-parse', 'origin/main'], cwd=REPO):
+        push()          # a commit an earlier run could not push
     print('NO_CHANGE'); sys.exit(0)
 
 run(['rsync', '-a', str(out / 'text') + '/', str(REPO / 'text') + '/'])
@@ -64,5 +76,5 @@ msg = (f'Add {len(added)} Economist items ({years[0]}–{years[-1]}); unreleased
        if years[0] != years[-1] else f'Add {len(added)} Economist items ({years[0]}); unreleased, goes into the next release')
 run(['git', 'add', '-A'], cwd=REPO)
 run(['git', 'commit', '-q', '-m', msg], cwd=REPO)
-run(['git', 'push', '-q', 'origin', 'HEAD'], cwd=REPO)
+push()
 print('PUSHED', run(['git', 'log', '--oneline', '-1'], cwd=REPO).strip())
