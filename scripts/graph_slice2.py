@@ -42,6 +42,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ECONOMIST_MIN = 10
+# ... and in the year itself: rows resting on one weekly issue were 9% wrong when read (4 of 45), rows with two or more about
+# 2% (9 of 400, two independent readings, 2026-12-30). The single-issue rows stay in the table as finding aids.
+ECONOMIST_MIN_YEAR = 2
 
 
 def read_tsv(path):
@@ -296,7 +299,7 @@ def add(W, root, concepts, gaz, place):
             ["src:economist", "The Economist, London, weekly market reports (ocr_13)", None, "weekly newspaper", "Source"])
     with gzip.open(eco / "economist_market_reports.tsv.gz", "rt", encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE):
-            if int(r["pair_issues"]) < ECONOMIST_MIN or r["concept_id"] not in concepts:
+            if int(r["pair_issues"]) < ECONOMIST_MIN or int(r["issues"]) < ECONOMIST_MIN_YEAR or r["concept_id"] not in concepts:
                 stats["economist_rows_left_out"] += 1
                 continue
             nid = f"economist:{r['concept_id']}:{r['qid']}:{r['port_id']}:{r['role']}:{r['year']}"

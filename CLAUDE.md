@@ -47,7 +47,9 @@ and a **year** (of the trade, or of the printing).
 | *Timber Trades Journal* | timber shipments between ports, 1874–1900 (counts, not quantities) | `layer2_llm/ttj/` | port, concept, year |
 | Lloyd's Register | ship entities across 81 volumes, 1830-1900 | own repo [jburnford/lloyds_register](https://github.com/jburnford/lloyds_register) (code + derived tables); `lloyds_ships/` here is a frozen copy | ship, port |
 
-Text claims are finding aids, not findings: check each one you use against its quote and page.
+Text claims are finding aids, not findings: check each one you use against its quote and page. Anything a model read in a first pass
+(Qwen) is an index only (user, 2026-12-30): it carries the label `IndexEntry` in the graph and never supports a finding by itself.
+The Economist's weekly reports (`MarketReport`) are parsed by rule, not by a model; the graph takes only rows with two or more issues in the year.
 
 ## The working graph (start here for any cross-layer question)
 

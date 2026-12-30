@@ -6,18 +6,22 @@ OCR, so everything here is rebuilt from ocr_13 rather than kept.
 
 ## Market reports for the graph (2026-12-26)
 
-Run after `parse_economist.py`, on whatever OCR there is (3,956 volumes on 28 December 2026: 1843 to October 1900, and 1908–1915):
+Run after `parse_economist.py`, on whatever OCR there is (1843 to spring 1916 on 30 December 2026):
 
     python3 scripts/build_economist_market_layer.py                     # 12 s
     python3 scripts/economist_prose_prices.py                           # 6 s
     python3 scripts/economist_price_tables.py --ocr-root <ocr_13>       # 1 min
 
 - `economist_market_reports.tsv.gz`: commodity x place x year, with the number of weekly issues that print them together, an
-  example, its date and scan page. 25,295 rows, 192 commodities, 263 places. `curated_economist_group_goods.tsv` reads the
+  example, its date and scan page. 23,930 rows, 189 commodities, 279 places. `curated_economist_group_goods.tsv` reads the
   mixed paragraphs (OILS, METALS, DRUGS…) good by good; `curated_economist_not_origins.tsv` holds pairs that are not origins.
-  The graph takes pairs printed in at least 10 issues over all years (20,342 rows). Of 60 of those rows read against their
-  text, 5 or 6 were wrong: a destination or a duty, or a good taken from the next line. One since fixed was "British
-  plantation" sugar read as British. Rows with one issue and a rare pair are wrong much more often: about 4 in 10.
+  **The graph takes a row only if the pair is printed in at least 10 issues over all years and in at least 2 of that year
+  (15,801 rows).** On 30 December 2026 every good-place pair was read in context (about 1,000), after a sample had shown 11% of rows
+  wrong; buyers, markets, destinations, duties and goods run on from the line before are now left out. Two independent
+  readers then graded 200 rows each, drawn at random: 5 and 4 were wrong (2%), 3 and 2 could not be settled. The causes
+  they found have since been fixed as well. Rows resting on one issue were 9% wrong (4 of 45): they stay here as finding
+  aids and are not in the graph. `curated_economist_dated_places.tsv` gives the item a place had in earlier years
+  (Company rule in India to 1858). Trinidad keeps the one colony item the ledgers use for all years.
 - `economist_market_years.tsv`: issues reporting on each commodity, and issues read, by year. The paper changed what it
   printed, so compare both columns, and never read silence as a fall in trade.
 - `economist_prose_prices.tsv` (a trial): prices quoted in the prose for Scotch pig iron, American spirits of turpentine,

@@ -44,13 +44,97 @@ SECTIONS = {
 SECTION_OF = {lead: s for s, leads in SECTIONS.items() for lead in leads.split('|')}
 # After about 1870 a TURPENTINE paragraph that names no kind quotes spirits; before, rough turpentine (its own lead concept).
 SPIRITS_FROM, SPIRITS = 1870, ('htc:0578', 'Turpentine Oil')
+# "COTTON CAKES", "COTTON.—... Russian, £8 10s. Cotton, Egyptian, £4 17s": oil cakes read under the word COTTON
+CAKES, OIL_CAKE = re.compile(r'\bCotton, Egyptian|\bLondon made\b|\bcakes\b', re.I), ('htc:0166', 'Oil Cake')
 NOT_AFTER = re.compile(r'^(?:[- ]?rubber|-RUBBER| Tinto)', re.I)          # as in link_economist_places.py
+# the place is only part of a longer name (British America, Rio Plate, Paraíba), or fruit that has no concept of its own follows it
+PART_OF = re.compile(r"^(?:[à-ÿ]|\s+(?:North )?America\b|\s+(?:Plate|Grande?|Nu[nñ]ez|Hache)\b|\s+(?:pine[- ]?apples?|pines|apples|melons|tomatoes|potatoes)\b)", re.I)
 
 VIA = re.compile(r'\b(?:via|viâ|vid|round|for)\s+(?:the\s+)?$', re.I)     # "to arrive, via Cape", "sold for Bristol": not an origin
 # an uncurated heading run into a paragraph ("HORNS.—Ceylon deer were..."): what follows is another article
-NEXT_HEADING = re.compile(r"(?<=[.;:] )(?!POSTSCRIPT)[A-Z][A-Z'’-]{3,}(?:[ ,&'’.-]+[A-Zc][A-Zc.'’-]*){0,4}\s*[—–]")
+NEXT_HEADING = re.compile(r"(?<=[.;:] )(?!POSTSCRIPT)[A-Z][A-Z'’-]{3,}(?:[ ,&'’.-]+[A-Zc][A-Zc.'’-]*){0,4}\.?\s*[—–]")
 BREAK = re.compile(r'[.;]\s+(?=[A-Z])')
 MAX_BREAKS = 1      # in a mixed paragraph a good is carried on to the next sentence, no further
+
+
+# Words that show a printed place is a buyer, a market, a destination, a unit or a firm, and not where the goods came from
+# (read from the words printed around every nationality name in the reports, 1843-1916).
+ACCOUNT = re.compile(r"^(?:\s+(?:and|or)\s+[A-Z][a-z]+)?\s+accounts?\b|^\s+(?:buyers|buying|orders|consumers|consumption|demand|operators|"
+                     r"speculators|requirements|lbs?\b|pounds?\b|kilos?|guilders|florins|francs|currency|money|cents|advices|"
+                     r"telegrams|cables?\b|mail\b|Government|Company|Trading|Museum|dut(?:y|ies)|treaty|Assembly|Parliament|Chambers?|tariffs?|laws?|possessions|ports|quotations)", re.I)
+CONSUMING = re.compile(r'^(?:England|English|Great Britain|British|United Kingdom|U\.K\.|Holland|Dutch|France|French|Germany|German|Belgium|'
+                       r'Belgian|Europe|European|United States|America|American|Italy|Italian|Austria|Austrian|Russia|Russian)$')
+MARKET = re.compile(r'^\s+(?:markets?|sales?|stocks?|refiners|refineries|manufacturers|fabricants|mills|holders|trade)\b', re.I)
+NOUNS = re.compile(r'^(?:England|Great Britain|United Kingdom|U\.K\.|Holland|France|Germany|Belgium|Europe|United States|America|Italy|Austria|Russia)$')
+AT = re.compile(r'\b(?:in|into|to|for|on|between|than|both|against)\s+(?:the\s+)?$', re.I)
+DEST = re.compile(r'(?:\bto\s+(?:the\s+)?|\bi\.?,?\s+(?:to\s+)?|\bfor\s+(?:the\s+)?|\bc\.? ?(?:and|&) ?f\.?,?\s+|\bc\. ?i\. ?f\.,?\s+|\bsold (?:in|at)\s+)$')
+# "Bombay to Hull", "c.f. and i., Levant", "c. and f., Japan", "the Billiton Company sold in Singapore"
+
+
+MEETING = re.compile(r'\bmeetings? (?:held )?(?:in|at)\s+(?:the\s+)?$')          # 'the quarterly meeting held in Staffordshire'
+
+
+def not_origin(name, before, after):
+    """True when the words around a printed place show that the goods were bought, sold, measured or sent there."""
+    if ACCOUNT.match(after) or DEST.search(before) or MEETING.search(before) or name == 'United Kingdom':
+        return True
+    if name == 'Nicaragua' and before.endswith('Lima '):          # "218 tons Lima Nicaragua": the wood's trade name, shipped from Lima
+        return True
+    return bool(CONSUMING.match(name) and MARKET.match(after) or NOUNS.match(name) and AT.search(before))
+
+
+# Goods named inside a paragraph on one commodity: LINSEED runs on to palm and cocoa-nut oil, SUGAR to coffee, JUTE to Manila
+# hemp. A place printed after another good belongs to that good, so it is not counted here (its own paragraph has it).
+OTHER = ['coco', 'linseed oil', 'linseed cakes?', 'cakes?', 'cocoa[- ]?nuts?', 'cocoa powder', 'cocoa butter', 'cocoa essence', 'palm', 'olive', 'rape',
+         'fish oils?', 'petroleum(?: oil)?', 'spirits', 'turpentine', 'coffee', 'cocoa', 'tea', 'teas', 'sugars?', 'molasses', 'rum', 'manill?a hemp',
+         'hemp', 'jute', 'tallow', 'raw silk', 'silk', 'cotton', 'wool', 'flax', 'indigo', 'hides', 'skins', 'doubloons', 'apples', 'pine ?apples',
+         'melons', 'exchange', 'freights?', 'bank', 'shares', 'debentures', 'shells?', 'wheat', 'flour', 'corn', 'maize', 'copper', 'tin', 'lead',
+         'iron', 'ivory', 'bees ?wax', 'cloves', 'cassia', 'ginger', 'pepper', 'nutmegs', 'mace', 'pimento', 'cinnamon', 'saltpetre', 'rice', 'sago',
+         'tapioca', 'opium', 'camphor', 'tobacco', 'timber', 'coal', 'seeds?', 'linseed', 'rapeseed', 'cotton ?seed', 'copra', 'rubber', 'cochineal',
+         'shellac', 'cutch', 'gambier', 'turmeric', 'safflower', 'logwood', 'fustic', 'currants', 'raisins', 'nuts', 'oranges', 'lemons', 'grapes',
+         'onions', 'butter', 'beef(?= in )', 'pork', 'specie', 'mercury', 'quicksilver', 'spelter', 'zinc', 'steel', 'beet', 'beetroot', 'glucose', 'tar',
+         'lard', 'sperm', 'seal', 'whale', 'castor', 'soya', 'galls', 'myrabolanes', 'gum', 'aloes', 'quinine', 'bark', 'guano']
+OTHER_RX = re.compile(r'(?<![A-Za-z-])(' + '|'.join(sorted(OTHER, key=len, reverse=True)) + r')(?![A-Za-z])', re.I)
+# the words that name the paragraph's own commodity, by lead
+OWN = {'SUGAR': 'castor|sugars?|beet|beetroot|molasses', 'BEET': 'sugars?|beet|beetroot', 'TEA': 'teas?', 'COCOA': 'cocoa', 'COFFEE': 'coffee', 'RUBBER': 'rubber',
+       'LINSEED': 'linseed|seeds?', 'RAPESEED': 'rape|rapeseed|seeds?', 'COTTONSEED': 'cotton ?seed|seeds?|cotton', 'JUTE': 'jute', 'HEMP': 'hemp|manill?a hemp|jute(?= hemp)',
+       'TALLOW': 'tallow|beef(?= in )', 'HIDES': 'hides|skins', 'LEATHER': 'leather|hides|skins', 'COTTON': 'cotton', 'SILK': 'silk|raw silk', 'WOOL': 'wool|skins',
+       'OIL CAKES': 'cotton|cakes?|linseed cakes?|linseed|cotton ?seed|rape|seeds?', 'COPRA': 'copra|cocoa[- ]?nuts?', 'COCOANUT': 'cocoa[- ]?nuts?|nuts', 'BARK': 'bark',
+       'GUTTA PERCHA': 'rubber', 'SAGO': 'sago|flour', 'TAPIOCA': 'tapioca|flour|seeds?', 'PEPPER': 'pepper', 'CASSIA': 'cassia|cinnamon', 'SHELLS': 'shells?',
+       'TURPENTINE': 'turpentine|spirits', 'PETROLEUM': 'petroleum(?: oil)?|spirits', 'BUTTER': 'butter|cocoa(?: butter)?', 'LAC': 'shellac|gum', 'NITRATE': '',
+       'REFINED': 'castor|sugars?|beet|beetroot', 'FOREIGN': 'sugars?|beet|beetroot', 'CAPSICUMS': 'pepper', 'CHILLIES': 'pepper', 'NUTMEGS': 'nutmegs|mace(?= nut)|shells?',
+       'COPPER': 'copper', 'TIN': 'tin', 'QUININE': 'quinine|bark', 'RICE': 'rice|flour|meal', 'FLOUR': 'flour|wheat'}
+
+
+def own_words(lead, label):
+    keys = [k for k in OWN if k in lead.split() or k in lead]
+    own = '|'.join(OWN[k] for k in keys if OWN[k])
+    names = '|'.join(re.escape(w.lower()) + 's?' for w in re.findall(r'[A-Za-z]{3,}', lead + ' ' + label) if w.lower() not in
+                     ('oil', 'spice', 'spices', 'and', 'raw', 'seeds', 'seed', 'foreign', 'cakes', 'dye', 'dyewoods', 'wood', 'woods'))
+    if label == 'Sugar':
+        own += '|sugars?|beet|beetroot'
+    return re.compile(r'^(?:' + '|'.join(x for x in (own, names) if x) + r')$', re.I)
+
+
+def another_good(lead, label, before, cache={}):
+    """The other good named last before a place in a paragraph on one commodity, or None. A new sentence that opens with a number
+    of packages does not clear it; the commodity's own name does."""
+    rx = cache.get((lead, label)) or cache.setdefault((lead, label), own_words(lead, label))
+    for m in reversed(list(OTHER_RX.finditer(before))):
+        return None if rx.match(m.group(1)) else m.group(1).lower()
+    return None
+
+
+def AFTER_GOOD(lead, label, after):
+    """"American apples", "West India pine apples": the good printed straight after the place."""
+    m = re.match(r'^[ -]([a-z]+(?: ?[a-z]+)?)', after)
+    m = m and OTHER_RX.match(m.group(1))
+    return m.group(1).lower() if m and not own_words(lead, label).match(m.group(1)) else None
+
+
+def at_place(heading, places):
+    """True for a heading inside a report that is a place ("NEW ORLEANS.—" under SUGAR): the report goes on after it."""
+    return re.sub(r'[\s.—–]+$', '', heading).title() in places
 
 
 def curated(name):
@@ -112,12 +196,16 @@ def main():
         goods[r['section']][r['form']] = (r['concept_id'], r['pref_label'] or r['form'])
     grx = {s: re.compile(words(g), re.I) for s, g in goods.items()}
 
+    dated = collections.defaultdict(list)                   # qid -> rows: the place's item in earlier years
+    for r in curated('curated_economist_dated_places.tsv'):
+        dated[r['qid']].append(r)
     market_only = {(r['section'], r['name_as_printed'], r['concept_id']) for r in curated('curated_economist_not_origins.tsv')}
 
     issues_read = collections.defaultdict(set)
     years = collections.defaultdict(set)                    # (concept, year) -> issues
     produce = collections.defaultdict(set)                  # the same without the Commercial Epitome (1849-1878)
     cells = {}                                              # (concept, qid, port, role, year) -> cell
+    run_on = collections.Counter()
     no_concept, paras, unplaced = collections.Counter(), 0, 0
     with gzip.open(os.path.join(BUILD, 'economist_produce_paragraphs.tsv.gz'), 'rt', encoding='utf-8') as fh:
         for p in csv.DictReader(fh, delimiter='\t'):
@@ -126,12 +214,16 @@ def main():
             paras += 1
             year, issue = int(p['year']), p['volume_id']
             issues_read[year].add(issue)
-            text = re.sub(r'\bSt\. ', 'St ', p['text'])
+            text = re.sub(r'\bnew (?=Gr[ae]nada)', 'New ', re.sub(r'\bSt\. ', 'St ', p['text']))
+            text = re.sub(r'\bN\.? ?S\.? Wales\b', 'New South Wales', text)
+            text = re.sub(r'Cochin-?china\b', 'Cochin', text)     # the page prints Cochin; the OCR (Chandra 2) wrote Cochinchina, 635 times
             if p['kind'] == 'subhead' and p['parent'] == 'SUGAR' and p['lead'].title() in places:
                 text = f"{p['lead'].title()}: {text}"       # "MAURITIUS.—4,200 bags sold": the heading is the place
-            text = text[:m.start()] if (m := NEXT_HEADING.search(text)) else text
+            text = next((text[:m.start()] for m in NEXT_HEADING.finditer(text) if not at_place(m.group(), places)), text)
             sec = SECTION_OF.get(p['lead'])
             default = (p['concept_id'], p['pref_label']) if p['concept_id'] else None
+            if p['lead'] == 'COTTON' and CAKES.search(text):
+                default = OIL_CAKE
             if sec == 'TURPENTINE' and year >= SPIRITS_FROM:
                 default = SPIRITS
             named = goods_at(text, grx.get(sec), goods.get(sec))
@@ -145,7 +237,10 @@ def main():
             for m in prx.finditer(text):
                 pl = places[m.group(1)]
                 if pl['role'] not in ('growth', 'shipment') or not pl['qid'] or NOT_AFTER.match(text[m.end():m.end() + 8]) \
+                        or PART_OF.match(text[m.end():m.end() + 16]) and m.group(1) not in ('Central', 'South') \
                         or VIA.search(text[max(0, m.start() - 12):m.start()]):
+                    continue
+                if not_origin(m.group(1), text[max(0, m.start() - 30):m.start()], text[m.end():m.end() + 40]):
                     continue
                 if sec == 'EPITOME':
                     if TO.search(text[max(0, m.start() - 20):m.start()]) or text[max(0, m.start() - 8):m.start()] == 'Bank of ':
@@ -153,6 +248,11 @@ def main():
                     g = epitome_good(m.start(), m.end(), text, named)
                 else:
                     g = good_for(m.start(), m.end(), text, named, default)
+                    if g and g[1] == 'Spirits Rum' and re.search(r'\d bags\s+$', text[max(0, m.start() - 12):m.start()]):
+                        continue                            # rum comes in casks and puncheons: bags are the cocoa or coffee run on after it
+                    if not sec and g and (x := another_good(p['lead'], g[1], text[:m.start()]) or AFTER_GOOD(p['lead'], g[1], text[m.end():m.end() + 22])):
+                        run_on[g[1], x] += 1
+                        continue
                 if g and (('', m.group(1), g[0]) in market_only or (sec, m.group(1), g[0]) in market_only):
                     continue
                 if not g or not g[0]:
@@ -161,6 +261,10 @@ def main():
                 years[(g, year)].add(issue)
                 if sec != 'EPITOME':
                     produce[(g, year)].add(issue)
+                for d in dated.get(pl['qid'], ()):
+                    if int(d['from_year']) <= year <= int(d['to_year']):
+                        pl = {**pl, 'qid': d['qid_then'], 'wd_label': d['wd_label_then'], 'relation': d['relation']}
+                        break
                 k = (g, pl['qid'], pl['port_id'], pl['role'], year)
                 c = cells.get(k)
                 if c is None:
