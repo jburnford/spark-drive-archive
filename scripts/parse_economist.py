@@ -72,7 +72,7 @@ def load_leads(path):
 
 
 def issue_kind(volume_id, first_text):
-    if volume_id.endswith('_index'):
+    if re.search(r'_index(_\d+)?$', volume_id):          # IA sometimes adds a second index item: ..._index_0
         return 'volume_index'
     if volume_id.endswith('_preliminary-number'):   # August 1843 prospectus number: no day, not a weekly issue
         return 'preliminary_number'

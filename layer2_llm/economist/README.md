@@ -194,12 +194,26 @@ American, Cape Breton, Straits of Magellan, Baltic Exchange), joined by a hyphen
 halved the Wales and Para tags and cut Gulf of Corinth from 401 mentions to 69. Checked 2026-12-20 against an
 outside review of the site.
 
+Latin names from the vocabulary's source taxa tag an article only as binomials that yield one heading (*Phormium
+tenax*: New Zealand Flax; *Musa textilis*: Abaca; 5 tags on 22 December 2026). A genus alone is not used: in The
+Economist "phoenix" is mostly Phoenix Park, "ficus" the rubber tree (not figs), "malus" malus animus. That keeps
+"cinchona" alone untagged (11 articles), as in the gazetteer's earlier reviewed decision; its period spelling
+"chinchona" is a curated source-plant form and is tagged.
+
 **1843 onwards (added 2026-12-21).** The first issues (September 1843 on, read in a Colab Chandra run and added
 to ocr_13's `main` branch before its next release) print their contents with each leader dash in its own cell
 ("Spain | - | - | - | - | 196") or before the page ("- 281"), and a lone "-" for "same page as above": the parser
 drops leader cells and keeps the page number (`leader_cells`). 11 November 1843 stays partly split: its contents
 table lost the left column's page numbers in the OCR. The August 1843 *Preliminary Number* (a prospectus, printed
 "AUGUST, 1843", no day) is not a weekly issue (`issue_kind` → `preliminary_number`): the calendar links its scan.
+
+**Cut-off pages in 1845–46.** The Colab run caps each page at 16,000 output tokens. Pages that hit the cap are
+counted in column 6 of the run's `_validation.tsv` (55 of 3,417 pages by 21 December 2026, almost all from October
+1845 to February 1846). The one checked (11 October 1845) is a *Railway Monitor* share list from the railway mania:
+whole pages of share prices in tiny type. Chandra reads into the table and stops partway, so the headings and most
+company names survive but the price columns are cut off. The prose is not affected, and Chandra's figures are not
+used here anyway. If those lists are ever wanted, they need a Gemini pass on the page images, like the Prices
+Current.
 
 ## Reading site
 
@@ -210,6 +224,13 @@ to the printed page for each article. The code and data stay here; each site is 
 
 - An article's title is its heading as printed, or its contents title where the heading lost letters ("French F
   Traders"); where the two differ otherwise, the contents title is as often the misread one.
+- A commodity is named by its heading as the source printed it, often the customs ledger's ("Bark Peruvian",
+  "Caoutchouc"). Its page and the list also give what the ontology says (`scripts/economist_site_concepts.py`):
+  the vocabulary's alternative labels and Wikidata label ("rubber", "natural rubber"), the v5 material the
+  crosswalk calls the same goods ("Cinchona bark (Peruvian bark)"), the source taxa with their Wikidata items
+  (*Cinchona*, Q160090), the other headings for the same goods (concept series, or a shared v5 material: Quinine
+  Sulphate of and Quinine and Quinine Salts), narrower kinds, and the sorts filed under a customs heading (Calisaya
+  Bark under Bark Peruvian). The list's filter matches all of these names; they do not tag articles.
 - Each article lists every commodity and place it names (past twenty, folded under "n more"), and the commodity
   and place pages count them all. A place shows the name The Economist prints and the Wikidata label after it where
   they differ ("Bombay (Mumbai)", "India (British Raj)"); adjectives and trade grades are not shown as names. Pages

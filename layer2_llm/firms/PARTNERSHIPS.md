@@ -41,30 +41,45 @@ Every field is as printed (OCR included: "Bookfellers", "Printfellers"). A recor
 
 | Decade | Notices | Partners | Firm | Trade | Address | London yes |
 |---|---|---|---|---|---|---|
-| 1789 | 354 | 96% | 37% | 56% | 55% | 113 |
-| 1790s | 5,357 | 96% | 46% | 55% | 60% | 1,342 |
-| 1800s | 10,613 | 96% | 52% | 64% | 66% | 2,376 |
-| 1810s | 16,831 | 96% | 52% | 72% | 68% | 3,950 |
-| 1820s | 17,615 | 96% | 51% | 79% | 69% | 3,888 |
-| 1830s | 20,131 | 96% | 54% | 83% | 73% | 4,229 |
-| 1840s | 23,553 | 97% | 60% | 88% | 73% | 4,844 |
-| 1850s | 25,148 | 97% | 68% | 90% | 74% | 5,265 |
-| 1860s | 28,282 | 98% | 76% | 91% | 75% | 6,446 |
-| 1870s | 30,880 | 98% | 83% | 94% | 75% | 7,411 |
-| 1880s | 28,346 | 99% | 89% | 96% | 75% | 7,675 |
-| 1890s | 25,829 | 99% | 95% | 96% | 78% | 6,637 |
-| 1900s | 24,232 | 99% | 96% | 97% | 83% | 6,185 |
-| 1910–14 | 10,089 | 99% | 97% | 97% | 85% | 2,474 |
-| **All** | **267,260** | | | | | **62,835** |
+| 1789 | 354 | 96% | 39% | 56% | 59% | 125 |
+| 1790s | 5,357 | 96% | 47% | 56% | 64% | 1,541 |
+| 1800s | 10,613 | 96% | 52% | 64% | 71% | 2,684 |
+| 1810s | 16,831 | 96% | 52% | 72% | 74% | 4,436 |
+| 1820s | 17,615 | 97% | 51% | 79% | 75% | 4,385 |
+| 1830s | 20,131 | 97% | 55% | 84% | 79% | 4,746 |
+| 1840s | 23,553 | 98% | 61% | 88% | 81% | 5,450 |
+| 1850s | 25,148 | 98% | 68% | 90% | 83% | 5,801 |
+| 1860s | 28,282 | 98% | 76% | 92% | 85% | 6,991 |
+| 1870s | 30,880 | 99% | 84% | 95% | 88% | 8,027 |
+| 1880s | 28,346 | 99% | 90% | 96% | 90% | 8,292 |
+| 1890s | 25,829 | 99% | 95% | 97% | 85% | 7,061 |
+| 1900s | 24,232 | 99% | 97% | 97% | 88% | 6,569 |
+| 1910–14 | 10,089 | 100% | 97% | 97% | 88% | 2,598 |
+| **All** | **267,260** | | | | | **68,706** |
 
 How to read the table:
 - **Firm** is low before the 1860s because early notices name the partners, not a style ("the Partnership between
   Seymour and Pittman").
 - **Trade** is low before the 1810s because the trade comes after the place, with no "as", and the old long s is
   read as f.
+- **London** counts a firm whose premises, read up to "dissolved", include a London house, even when a provincial
+  one is printed first ("at Liverpool, and also in Castle-street, Holborn"). The metropolitan parishes of Surrey
+  and Kent, and West Ham with its docks and Silvertown in Essex, count as London, as on the London industry map.
 - **London unknown** (9–36% by decade) means the notice prints a street but no city or county ("of Mincing-lane").
   Most such notices are London. A street gazetteer would settle them: `industry_sites/london/curated_street_lines.tsv`
   is a start.
+
+## Fixes of 21 December 2026
+
+Found while tracing John Knight and Sons, soap makers (York Place, St George's in the East, 1852; Silvertown, 1884–88):
+- A rejected address match ("of Soap and Candle Manufacturers, …") no longer swallows the address inside it
+  ("at York-place, …"): addresses read rose from 200,734 to 221,635 notices.
+- A firm printed where the partners usually are ("between us the undersigned, John Knight and Sons, so far as
+  regards …") is read as the firm.
+- London is judged on all the premises, not only the first; Essex's metropolitan parishes count; street names
+  ("Edgware-road", "Tottenham Court-road", "Hayes-court") no longer read as outer Middlesex places. London notices
+  rose from 62,835 to 68,706. Of the 6,947 notices whose London reading changed, the samples read were right except a
+  handful where a partner's surname is an outer place (Hampton).
 
 ## Checks
 
@@ -107,7 +122,7 @@ independent OCRs of one notice, with the digest's fields parsed separately.
 
 ## What it is good for, and what it is not
 
-- **It gives a London firm list with trades and addresses for 1789–1914**: 62,835 notices marked London, plus most
+- **It gives a London firm list with trades and addresses for 1789–1914**: 68,706 notices marked London, plus most
   of those marked unknown. Each notice names the partners and gives a date. That is a dated census of who traded what
   where, at the moment partnerships changed hands, and enough to build firm histories once notices are linked.
 - **It is not a list of all firms.** Sole traders and companies that never published a dissolution are absent.

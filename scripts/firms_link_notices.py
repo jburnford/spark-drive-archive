@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REC = ROOT / 'build/firms/lg_partnership_records.tsv.gz'
 CURATED = ROOT / 'layer2_llm/firms/curated_firm_links.tsv'
+REGISTER = ROOT / 'layer2_llm/firms/firm_id_register.tsv'
 OUT = ROOT / 'build/firms'
 
 csv.field_size_limit(sys.maxsize)
@@ -90,8 +91,11 @@ def partner_list(s):
         # "Artley. James Light": a signature run into the next name
         for q in re.split(r"(?<=[a-z]{2})\.\s+(?=[A-Z][a-z])", p):
             k = person_key(q)
-            if k and k[1] not in seen:
-                seen.add(k[1])
+            # one person per full name ("Alfred Knight" and "Ambrose Knight" are two A. Knights); a bare
+            # initial counts once
+            key = k and (k[0] or k[1])
+            if k and key not in seen:
+                seen.add(key)
                 out.append((q.strip(), k))
     return out
 
@@ -238,6 +242,68 @@ class UF:
         self.p[hi] = lo
         self.towns[lo] |= self.towns[hi]
         return True
+
+
+def assign_ids(groups, recs):
+    """Keep a firm's id from build to build (firm pages are published under it).
+
+    firm_id_register.tsv lists every id given to a firm of two or more notices, with its notices. A firm keeps the
+    registered id it shares most notices with. A new firm takes the id of its earliest notice (firm_lg<issue>_<offset>).
+    An id whose notices have all gone to firms with other ids is kept as retired, with the id that took most of them,
+    so an old address can be sent on. The register only grows: never edit or reorder it by hand.
+    """
+    reg = []
+    if REGISTER.exists():
+        with open(REGISTER, newline='') as f:
+            reg = list(csv.DictReader(f, delimiter='\t'))
+    notice_reg = collections.defaultdict(list)
+    for r in reg:
+        if r['status'] == 'live':
+            for nid in r['notices'].split():
+                notice_reg[nid].append(r['firm_id'])
+    used, firm_id, members = set(), {}, {}
+    order = sorted(groups.values(), key=lambda ids: -len(ids))   # bigger firms choose first
+    for ids in order:
+        votes = collections.Counter(f for i in ids for f in notice_reg.get(recs[i]['notice_id'], []))
+        fid = next((f for f, _ in votes.most_common() if f not in used), None)
+        if fid is None:
+            fid = 'firm_' + recs[ids[0]]['notice_id']
+            k = 2
+            while fid in used or any(r['firm_id'] == fid for r in reg if r['status'] == 'retired'):
+                fid = f"firm_{recs[ids[0]]['notice_id']}_{k}"
+                k += 1
+        used.add(fid)
+        members[fid] = [recs[i]['notice_id'] for i in ids]
+        for i in ids:
+            firm_id[i] = fid
+    # update the register: live ids with their notices now; retired ids with the id that took most of their notices
+    by_notice = {recs[i]['notice_id']: f for i, f in firm_id.items()}
+    out, seen = [], set()
+    for r in reg:
+        f = r['firm_id']
+        seen.add(f)
+        if f in members and len(members[f]) > 1:
+            out.append({'firm_id': f, 'status': 'live', 'replaced_by': '', 'notices': ' '.join(members[f])})
+        elif f in members:   # now a firm of one notice: still live under the same id
+            out.append({'firm_id': f, 'status': 'live', 'replaced_by': '', 'notices': ' '.join(members[f])})
+        else:
+            took = collections.Counter(by_notice.get(n) for n in r['notices'].split() if by_notice.get(n))
+            out.append({'firm_id': f, 'status': 'retired', 'notices': r['notices'],
+                        'replaced_by': took.most_common(1)[0][0] if took else r.get('replaced_by', '')})
+    # firms of one notice are registered too once a page is made for them (an Economist entry links to them)
+    published = set()
+    tags = ROOT / 'build/firms/economist_firm_tags.tsv'
+    if tags.exists():
+        with open(tags, newline='') as f:
+            published = {r['notice_id'] for r in csv.DictReader(f, delimiter='\t') if r['notice_id']}
+    for f, ns in members.items():
+        if f not in seen and (len(ns) > 1 or published.intersection(ns)):
+            out.append({'firm_id': f, 'status': 'live', 'replaced_by': '', 'notices': ' '.join(ns)})
+    with open(REGISTER, 'w', newline='') as f:
+        w = csv.DictWriter(f, ['firm_id', 'status', 'replaced_by', 'notices'], delimiter='\t', lineterminator='\n')
+        w.writeheader()
+        w.writerows(out)
+    return firm_id
 
 
 def load_curated():
@@ -413,11 +479,7 @@ def main():
     groups = collections.defaultdict(list)
     for i in range(n):
         groups[uf.find(i)].append(i)
-    firm_id = {}
-    for root, ids in groups.items():
-        fid = 'firm_' + recs[ids[0]]['notice_id']
-        for i in ids:
-            firm_id[i] = fid
+    firm_id = assign_ids(groups, recs)
     joined_by = {}
     for a, b, how, ev, sc in pairs:
         joined_by.setdefault(b, how)

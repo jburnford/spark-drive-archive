@@ -78,12 +78,58 @@ rules and on a sample before they are applied to everything.
 ## Status (21 December 2026)
 
 - **Pilot done:** `PILOT_1843_1846.md`.
-- **Step 2, the Gazette partnership parser for 1789–1914, done:** `PARTNERSHIPS.md`. It gives 267,260 records, 62,835
+- **Step 2, the Gazette partnership parser for 1789–1914, done:** `PARTNERSHIPS.md`. It gives 267,260 records, 68,706
   of them in London.
-- **Step 4, identity, first pass done:** `LINKING.md`. 254,221 firms; 9,203 with two or more notices (4,558 in
+- **Step 4, identity, first pass done:** `LINKING.md`. 252,892 firms; 10,171 with two or more notices (5,416 in
   London). Blind check: about 90% of links are the same firm, 4% wrong.
 - **Step 5, trades, first pass done:** `TRADES.md`. The 1,000 commonest trade headings are mapped to v5
   processes and to commodities; 90% of notices have a mapped heading, 39% reach a v5 process.
+- **Step 7, site, first pass done.** The Economist hub has a Firms page, a ranked list (by notices, span of years
+  or Economist articles), and a page per firm: 12,859 firms, the London firms of two or more notices plus every firm
+  an Economist Gazette-list entry links to (`scripts/economist_site_firms.py`). The Economist's Gazette lists are
+  tagged with their firms: 7,901 of 8,813 partnership entries are matched to a Gazette notice
+  (`scripts/firms_economist_tags.py`). Other articles are linked by hand in `curated_economist_firm_articles.tsv`
+  (John Knight, Limited's meetings of 1910–11, to the partnership it continued).
+- **Post Office London Directory 1895, first pass done:** `DIRECTORY.md`. 3,940 London Gazette firms linked to their
+  1895 Commercial entry by name plus street or trade (Fable blind check: 50 of 50 the same firm). Their pages show the
+  entry; London firms with one notice and an entry get a page. 51 OS map works linked to 35 firms (`DIRECTORY.md`).
+
+## Next: the Post Office directory and the rest of the Gazette (plan, 21 December 2026)
+
+So far every firm comes from a Gazette partnership notice. Two more sources widen that: the directories, and the
+Gazette's other notices about firms.
+
+**A. Post Office London Directory, 1895** (`/home/jic823/oe_sources/london_directories`, parsed for the London industry
+map; scans CC BY-NC, Leicester; facts may be cited by part and page; the bulk text stays out of the repository).
+1. Build a directory firm table from the Commercial part (about 133,000 lines): name, trades, address, postal district,
+   part and page. Fold in the Trades part (the same firm under each of its trade headings) and the Street part (which
+   places it on the street layer). Map the trades with the same heading table as the Gazette (`curated_trade_v5.tsv`),
+   plus `curated_directory_trades.tsv`.
+2. Link Gazette firms to directory entries by style and street (or style and trade when the street moved), for firms
+   with notices in 1880–1910. A firm that dissolved in 1884 and is listed in 1895 continued; the directory then gives
+   its 1895 address and works.
+3. Link the OS works firms (`curated_os_works_firms.tsv`) through the directory entry they already cite.
+4. Site: a firm page for every directory firm that links to a Gazette firm, an Economist article or an OS works, and
+   for the directory's works and factory trades (the map's `works` and `process` classes). Every other entry is left
+   off the site: putting the whole directory online would republish the source.
+5. Kelly's Essex (1894) and Northern Suburbs (1896) are parsed the same way, for West Ham, Stratford and the Lea.
+
+Other editions: Leicester's Historical Directories hold other years of the Post Office London Directory. A run of
+editions (one a decade, say) would date firms between Gazette notices. They have to be downloaded, then read with
+Chandra on the clusters.
+
+**B. The rest of the Gazette, 1789–1914** (ocr_11, segmented into notices; the step-0 sample estimates the counts).
+1. Company notices (about 190,000: winding up, meetings, resolutions). Partnerships became limited companies
+   ("John Knight and Sons" → "John Knight, Limited"), so these carry a firm past its last partnership notice. Rules
+   read the company, registered office, liquidator and date.
+2. Bankruptcy notices (about 1 million across commissions, adjudications, meetings, dividends, discharges, receiving
+   orders). Rules read the debtor, address, trade and stage; one bankruptcy's notices are folded into one case. A case
+   links to a firm when a partner and an address match.
+3. Deeds of arrangement and creditors' notices (about 40,000).
+4. Free-text notices the rules miss go to Qwen on Nibi, then a sample is checked here.
+
+Checks before building: whether the issue numbers missing from the download in the 1790s and 1900s–1910s are
+supplements (wartime honours) or ordinary issues with notices.
 
 ## Steps
 

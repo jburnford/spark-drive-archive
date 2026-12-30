@@ -53,6 +53,10 @@ FIRM = re.compile(r'(?i:(?:under|in|by)\s+the\s+(?:(?:name|style|firm|title)(?:,
                   r'["“]?(.{2,120}?)["”]?(?=,?\s+(?:was|were|has|have|had|hath|is|are|and\s+that|at|in\s+the|in\s+[A-Z]|carried|'
                   r'dissolved|as\s|so\s+far|which|No\.|expires?|expired|will|shall|by\s+mutual)\b|;|'
                   r'\.\s+(?=(?:All|The|And|Dated|As|Witness|Any|Such|This|It|Debts|NOTICE|Notice)\b)|\.$|—)')
+# "the Partnership ... between us the undersigned, John Knight and Sons, so far as regards ...": the firm printed
+# where the partners' names usually are
+FIRM_AS_PARTNERS = re.compile(r'(?:between|betwixt)\s+(?:us\s+)?(?:the\s+undersigned,?\s+)?((?:[A-Z][A-Za-z\'’.-]+\s+){1,4}'
+                              r'(?:and|&)\s+(?:Sons?|Co\.?|Company|Brothers))(?=,?\s+(?:so\s+far|as\s+far|carrying|of\s+|at\s+|in\s+))')
 TRADE = re.compile(r'(?:(?i:in\s+the\s+)(?:[Tt]rades?|[Bb]usiness(?:es)?|[Pp]rofession|trade\s+or\s+business|business\s+or\s+trade|'
                    r'business\s+or\s+businesses|trades\s+or\s+businesses)\s+of|carrying\s+on\s+(?:the\s+)?(?:trade|business|'
                    r'businesses|trade\s+or\s+business|business\s+or\s+trade|practice|profession)\s+(?:together\s+)?(?:of|as)|carrying\s+on\s+business\s+(?:together\s+)?as|trading\s+as|'
@@ -85,14 +89,20 @@ DAY = r'(\d{1,2})(?:st|nd|rd|th|d)?\s+(?:day\s+)?of\s+([A-Z][a-z]+),?\s+(?:in\s+
 DISSOLVED_ON = re.compile(r'(?:as\s+(?:on\s+and\s+)?from|on|upon|at|since)\s+the\s+' + DAY)
 DATED = re.compile(r'(?:Dated|dated|witness\s+our\s+hands)[^.]{0,40}?(?:this\s+)?' + DAY)
 SIGNATURE = re.compile(rf"((?:{NAME_WORD}\.?\s+){{1,4}}{NAME_WORD})\.")
-LONDON = re.compile(r'(?i:city\s+of\s+London|county\s+of\s+London)|London(?![-\s]?(?:street|road|lane|place|terrace|wall|bridge))|'
+LONDON = re.compile(r'(?i:city\s+of\s+London|county\s+of\s+London)|London(?![-\s]?(?:street|road|lane|place|terrace))|'
                     r'Westminster|Southwark|Middlesex')
 METRO_SURREY_KENT = re.compile(r'Lambeth|Southwark|Bermondsey|Rotherhithe|Newington|Walworth|Kennington|Camberwell|Peckham|'
                                r'Battersea|Wandsworth|Clapham|Brixton|Stockwell|Vauxhall|Streatham|Tooting|Putney|Greenwich|'
-                               r'Deptford|Woolwich|Lewisham|Blackheath|Charlton|Sydenham|Norwood|Dulwich')
-OUTER_MIDDLESEX = re.compile(r'Uxbridge|Enfield|Edmonton|Tottenham|Harrow|Staines|Hounslow|Brentford|Isleworth|Twickenham|'
+                               r'Deptford|Woolwich|Lewisham|Blackheath|Charlton|Sydenham|Norwood|Dulwich|Blackfriars|Bankside|'
+                               r'Kent[\s-]+road|Borough[\s-]+(?:road|market|High)|Waterloo')
+# West Ham and its docks, in Essex, were industrial London (the London industry map's Silvertown works)
+METRO_ESSEX = re.compile(r'West\s+Ham|Stratford|Silvertown|Canning\s+Town|Plaistow|Forest\s+Gate|North\s+Woolwich|'
+                         r'Victoria\s+Docks?|Custom\s+House|Bow\s+Creek|East\s+Ham|Leyton|Walthamstow|Barking|Old\s+Ford')
+OUTER_MIDDLESEX = re.compile(r'Uxbridge|Enfield|Edmonton|Tottenham(?![\s-]+Court)|Harrow|Staines|Hounslow|Brentford|Isleworth|Twickenham|'
                              r'Teddington|Hampton|Hanwell|Ealing|Acton|Hendon|Finchley|Barnet|Southall|Hayes|Pinner|Edgware|'
                              r'Sunbury|Feltham|Ashford|Stanmore|Ruislip|West\s+Drayton|Cowley|Hillingdon')
+# a street named after an outer place ("Edgware-road", "Hayes-court") is not that place
+OUTER_MIDDLESEX = re.compile(r'(?:' + OUTER_MIDDLESEX.pattern + r')(?![\s-]+(?i:road|street|lane|place|square|terrace|court|row|grove|park|buildings|villas?)\b)')
 NOT_NAME = re.compile(r'\b(?:Company|Co|Street|Lane|Road|Square|Notice|Partnership|Dated|Witness|County|City|London|'
                       r'Limited|Bank|Messrs|Brothers|Sons|Proprietors?|Merchants?|Manufacturers?|Makers?|Dealers?|Brokers?|'
                       r'Agents?|Drapers?|Grocers?|Builders?|Printers?|Spinners?|Founders?|Engineers?|Solicitors?|Surgeons?)\b')
@@ -183,13 +193,30 @@ def trade_of(t):
     return ''
 
 
-def london_of(address, t):
-    s = address or re.split(r'(?i)—?\s*(?:dated|as\s+witness|witness\s+our)', t[:700])[0]
+PLACE_WORD = re.compile(r'(?i)(?:city|county|borough|town|liberty)\s+of|London|Middlesex|Surrey|Kent|Essex')
+PREMISES_END = re.compile(r'(?i)\b(?:ha(?:s|th|ve)|is|are|was|were)\s+(?:this\s+day\s+|been\s+|by\s+)*(?:dissolved|determined|expired)|'
+                          r'\bdissolved\b|—|\bDated\b')
+
+
+def london_of(address, t, premises=''):
+    # judge on all the premises named before "dissolved" (a firm's London house is often printed second:
+    # "at Holland-street, Blackfriars-road, Surrey, and at Greenwich, Kent"); an address that names no county
+    # ("in the parish of Saint James") is judged on the notice's opening instead
     if not address and not re.search(r'(?i)(?:city|county|borough|town)\s+of|London', t[:700]):
         return 'unknown'
+    head = address if PLACE_WORD.search(address) else re.split(r'(?i)—?\s*(?:dated|as\s+witness|witness\s+our)', t[:700])[0]
+    found = {_london(x) for x in (premises if PLACE_WORD.search(premises) else '', head) if x}
+    return next(k for k in ('yes', 'outer', 'no') if k in found or k == 'no')
+
+
+def _london(s):
+    if re.search(r'(?i)(?:city|county)\s+of\s+London', s):
+        return 'yes'
     if LONDON.search(s) and not OUTER_MIDDLESEX.search(s):
         return 'yes'
     if re.search(r'Surrey|Kent', s) and METRO_SURREY_KENT.search(s):
+        return 'yes'
+    if re.search(r'Essex', s) and METRO_ESSEX.search(s):
         return 'yes'
     if OUTER_MIDDLESEX.search(s) and re.search(r'Middlesex', s):
         return 'outer'
@@ -209,10 +236,17 @@ def iso(m):
 def parse(n):
     t = trim_opening(clean(n['text']))
     partners, how = partners_of(t)
-    address = ''
-    for m in ADDRESS.finditer(t[:900]):
+    address, premises = '', ''
+    head, pos = t[:900], 0
+    while True:   # a rejected match must not swallow the address inside it ("of Soap Makers, at York-place, ...")
+        m = ADDRESS.search(head, pos)
+        if not m:
+            break
+        pos = m.start() + 1
         if not (m.group(0).startswith('of') and NOT_ADDRESS_BEFORE.search(t[max(0, m.start() - 25):m.start()])):
             address = re.sub(r'\s+', ' ', m.group(1)).strip(' ,.')
+            end = PREMISES_END.search(t, m.start(1))
+            premises = t[m.start(1):end.start() if end else m.start(1) + 400]
             cut = [x.end() for x in LAST_AT.finditer(address)]   # "the business of Importers ..., at No. 5, X-street": keep from "at"
             if cut and re.search(r'(?i)business|trade|profession', address[:cut[-1]]):
                 address = address[cut[-1]:]
@@ -220,7 +254,7 @@ def parse(n):
     return {
         'notice_id': f"lg{n['issue']}_{n['start']}", 'issue': n['issue'], 'date': n['date'], 'year': n['date'][-4:],
         'lg_type': n['type'], 'partners': '; '.join(partners), 'n_partners': len(partners), 'partners_from': how,
-        'firm': re.sub(r',?\s+(?:and|&)$', '', first(FIRM, t)), 'trade': trade_of(t), 'address': address, 'london': london_of(address, t),
+        'firm': re.sub(r',?\s+(?:and|&)$', '', first(FIRM, t) or first(FIRM_AS_PARTNERS, t)), 'trade': trade_of(t), 'address': address, 'london': london_of(address, t, premises),
         'retiring': first(RETIRING, t), 'continuing': first(CONTINUING, t) or first(CONTINUING2, t),
         'dissolved_on': iso(DISSOLVED_ON.search(t)), 'dated': iso(DATED.search(t)),
         'source_url': n['source_url'], 'text': t[:1500],

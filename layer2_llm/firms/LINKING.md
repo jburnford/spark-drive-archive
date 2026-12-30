@@ -10,8 +10,14 @@ Step 4 of `PLAN.md`. `scripts/firms_link_notices.py` reads the 267,260 Gazette p
 | `firm_link_pairs.tsv.gz` | accepted link | the two notices, the rule, the evidence and its score |
 | `firm_link_queue.tsv` | pair held back | pairs the rules would not link but a reader might |
 
-A firm_id is the id of the firm's earliest notice (`firm_lg{issue}_{offset}`). It changes if the rules join an
-earlier notice to the firm, so don't cite it yet.
+A new firm takes the id of its earliest notice (`firm_lg{issue}_{offset}`). Ids are then kept by
+`firm_id_register.tsv`, since firm pages are published under them:
+- on each rebuild a firm keeps the registered id it shares most notices with;
+- an id whose notices all go to other firms is kept as retired, with the id that took most of them, and its page
+  sends the reader on.
+
+The register lists every firm of two or more notices and every firm an Economist entry links to. It only grows:
+don't edit it by hand.
 
 ## Rules
 
@@ -46,16 +52,19 @@ Then:
 5. **Two printed trades with no trade word in common** (leaving out words like merchant, manufacturer, dealer): not
    linked unless the style and street are the same. This keeps apart John Blackall, shoe and stay maker, and John
    Blackall, ship broker, both in Corbet Court.
-6. **Curated decisions** in `curated_firm_links.tsv` (same or different, with a rationale) override the rules.
+6. **Partners** are told apart by their full names: "Alfred Knight" and "Ambrose Knight" are two people, not one
+   "A. Knight" (before 21 December 2026 the second was dropped, which kept John Knight and Sons of 1852 apart from
+   the same firm in 1884). A bare initial counts once.
+7. **Curated decisions** in `curated_firm_links.tsv` (same or different, with a rationale) override the rules.
 
 ## Result
 
 - 267,260 notices; 1,599 are reprints.
-- **254,221 firms.** 9,203 of them have two or more notices; most firms appear once, when one partnership ended.
-- Links: 8,149 by style, 4,936 by partner and street, 4 curated.
-- **London:** 4,558 firms with two or more notices, joining 10,493 notices. The median span is 5 years and 646 span 20
+- **252,892 firms.** 10,171 of them have two or more notices; most firms appear once, when one partnership ended.
+- Links: 8,592 by style, 6,169 by partner and street, 4 curated.
+- **London:** 5,416 firms with two or more notices, joining 12,540 notices. The median span is 5 years and 784 span 20
   years or more.
-- The largest firm has 10 notices before reprints. Before the scoring and the town guard, common names joined up to
+- The largest firm has 9 notices before reprints. Before the scoring and the town guard, common names joined up to
   60 notices ("Smith Brothers" across trades and towns).
 
 **Linked firms include:**

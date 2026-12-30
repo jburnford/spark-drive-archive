@@ -90,10 +90,19 @@ def main():
     skip = {r['surface_norm'].lower() for r in skip_rows if (r.get('scope') or 'all') == 'all'}
     prose_skip = {key(r['surface_norm'], True) for r in skip_rows if r.get('scope') == 'prose'}
     com = {}
-    for r in read_tsv(GAZ):
+    gaz = read_tsv(GAZ)
+    taxon_concepts = collections.defaultdict(set)
+    for r in gaz:
+        if r['form_type'] == 'latin_binomial' and r['concept_id']:
+            taxon_concepts[r['surface_norm'].strip().lower()].add(r['concept_id'])
+    for r in gaz:
         f = r['surface_norm'].strip().lower()
         if (len(f) < 4 or r['ambiguous_alone'].strip().lower() in ('true', '1', 'yes') or f in skip
-                or not r['concept_id'] or r['form_type'] == 'latin_binomial'):
+                or not r['concept_id']
+                # the ontology's source taxa: a binomial that yields one heading names it precisely (Phormium
+                # tenax, Piper nigrum); a genus alone is too often something else (Phoenix Park, malus animus,
+                # Ficus the rubber tree), and a plant that yields several headings (Cocos nucifera) names none
+                or (r['form_type'] == 'latin_binomial' and (len(f.split()) < 2 or len(taxon_concepts[f]) > 1))):
             continue
         k = key(f, True)
         if k and len(''.join(k)) >= 4:

@@ -53,6 +53,10 @@ import subprocess
 import sys
 import unicodedata
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import economist_site_firms  # noqa: E402
+import economist_site_concepts  # noqa: E402
+
 csv.field_size_limit(sys.maxsize)
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -67,6 +71,10 @@ SEARCH_SUFFIX = '_search'   # a period's index is published as its own site: <pe
 # Period sites. Every article address contains its period's site name: never move a boundary.
 PERIODS = [(1843, 1869), (1870, 1889), (1890, 1907), (1908, 1925)]
 PAGEFIND = 'pagefind@1.6.0'
+PAGEFIND_MIRROR = '/mnt/data/jic823/economist_pagefind'   # --pagefind-host: period sites copied there to index;
+# spark (aarch64, no Node) runs the release binary of the same version: bin/pagefind, from
+# github.com/CloudCannon/pagefind/releases v1.6.0, pagefind-v1.6.0-aarch64-unknown-linux-musl.tar.gz (sha256 checked)
+HAS_FIRMS = False   # set in main() when the firm tables are built
 BIG_TAG_PAGE = 600
 PLACES_TSV = os.path.join(REPO, 'layer2_llm', 'economist', 'curated_economist_places.tsv')
 ADJECTIVE = re.compile(r'(?<!st)(an|ish|ese|ch|ic)$')     # American, British, Chinese, Dutch, Baltic; not Afghanistan      # a commodity or place page with more articles than this is split by year
@@ -187,8 +195,10 @@ h1{font-size:2.4rem;line-height:1.12;margin:.3rem 0 .8rem;font-weight:700;color:
 h2{font-size:1.5rem;line-height:1.2;margin:2.4rem 0 .8rem;font-weight:700;color:var(--title)}
 h3{font-size:1.05rem;margin:1.4rem 0 .4rem;font-weight:700;color:var(--title)}
 .meta,.small{font-size:.85rem;color:var(--muted)}
+.aka{font-size:.85rem;font-style:italic;color:var(--muted)}
+.onto{margin:.2rem 0 .6rem}
 .lede{font-size:1.15rem;color:var(--ink);margin-top:0;max-width:64ch}
-ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:.3rem 0;border-bottom:1px solid var(--rule)}
+ul.plain{list-style:none;padding:0;margin:0}ul.ranked .rank{display:inline-block;min-width:3.2em;color:var(--muted,#666);font-variant-numeric:tabular-nums}ul.plain li{padding:.3rem 0;border-bottom:1px solid var(--rule)}
 /* calendar: each year a line, each issue a stop on it */
 .years{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1.6rem 2rem;align-items:start}
 .year{position:relative;padding-left:1.9rem}
@@ -319,7 +329,7 @@ FILTER_JS = r'''
   const box=document.getElementById('filter'); if(!box) return;
   const items=[...document.querySelectorAll('ul.filtered li')];
   const fold=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  const keys=items.map(li=>fold(li.querySelector('a').textContent));
+  const keys=items.map(li=>fold(li.querySelector('a').textContent+' '+(li.dataset.names||'')));
   box.addEventListener('input',()=>{ const q=fold(box.value.trim());
     items.forEach((li,k)=>{ li.hidden=q!=='' && !keys[k].includes(q); }); });
 })();
@@ -339,7 +349,7 @@ def page(title, body, extra_head='', scripts=''):
 <header class="site"><a class="brand" href="{h()}"><i aria-hidden="true"></i><span>{esc(SITE_TITLE)}
 <small>Global Ghost Acres</small></span></a>
 <nav aria-label="Site"><a href="{h()}">Issues</a><a href="{h('search.html')}">Search</a><a href="{h('commodities.html')}">Commodities</a>
-<a href="{h('places.html')}">Places</a><a href="{h('about.html')}">About</a>
+<a href="{h('places.html')}">Places</a>{('<a href="' + h('firms.html') + '">Firms</a>') if HAS_FIRMS else ''}<a href="{h('about.html')}">About</a><a href="https://jimclifford.ca/">jimclifford.ca</a>
 <button class="mode" id="mode" type="button" aria-pressed="false">Dark mode</button></nav></header>
 {body}
 <script src="{h('assets/mode.js')}"></script>
@@ -520,12 +530,37 @@ def calendar(dates, extras=None):
         for y, months in years.items()) + '</div>'
 
 
+DETAILS = re.compile(r'<dl class="details" data-pagefind-ignore>.*?</dl>', re.S)
+
+
+def same_pages(new, old):
+    """True when Pagefind would index two builds of a site alike: the same files, and the same bytes in each but for
+    the details list (commodity and place tags, citation), which it ignores. .git and README belong to the clone."""
+    def files(root):
+        return {os.path.relpath(os.path.join(d, f), root) for d, dirs, fs in os.walk(root)
+                if not (d == root and dirs.remove('.git') if '.git' in dirs else False) for f in fs} - {'README.md'}
+    if not os.path.isdir(old) or files(new) != files(old):
+        return False
+    for f in files(new):
+        with open(os.path.join(new, f), 'rb') as x, open(os.path.join(old, f), 'rb') as y:
+            x, y = x.read(), y.read()
+        if x != y and not (f.endswith('.html') and DETAILS.sub('', x.decode()) == DETAILS.sub('', y.decode())):
+            return False
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ocr-root', required=True)
     ap.add_argument('--build', default=os.path.join(REPO, 'build', 'economist'))
     ap.add_argument('--out', default=os.path.join(REPO, 'build', 'economist_sites'))
     ap.add_argument('--pagefind', action='store_true', help=f'index each period site with npx {PAGEFIND}')
+    ap.add_argument('--pagefind-host', default='',
+                    help='run Pagefind on this ssh host (spark) instead of here: the 1843-1869 index needs more '
+                         'memory than WSL has (44,409 articles stalled it on 22 December 2026)')
+    ap.add_argument('--published', default='',
+                    help='folder of the published site clones: a period whose pages are all identical to its clone '
+                         'keeps its published index (indexing 1843-1869 again needs 17 GB of memory)')
     a = ap.parse_args()
 
     with open(os.path.join(a.ocr_root, 'manifest', 'volumes.tsv'), encoding='utf-8') as fh:
@@ -548,6 +583,10 @@ def main():
 
     # issue -> scan page -> printed page, from the article rows and the produce paragraphs
     arts = list(read_tsv_gz(os.path.join(a.build, 'economist_articles.tsv.gz')))
+    global HAS_FIRMS
+    firm_data = economist_site_firms.load(REPO)
+    HAS_FIRMS = bool(firm_data)
+    firm_articles = collections.defaultdict(list)
     tags = collections.defaultdict(list)
     for t in read_tsv_gz(os.path.join(a.build, 'economist_article_tags.tsv.gz')):
         tags[(t['volume_id'], t['art_no'])].append(t)
@@ -690,6 +729,12 @@ def main():
             if plc:
                 tag_html += '<dt>Places</dt><dd class="tags">' + tag_list(
                     [(u(HUB, "place/" + t["tag_id"] + ".html"), labels[('p', t['tag_id'])], t["n"]) for t in plc]) + '</dd>'
+            fl = economist_site_firms.article_tags(firm_data, key)
+            if fl:
+                tag_html += '<dt>Firms</dt><dd class="tags">' + tag_list(
+                    [(u(HUB, 'firm/' + f + '.html'), nm, n) for f, nm, n in fl]) + '</dd>'
+                for f, nm, n in fl:
+                    firm_articles[f].append((d, u(P, 'a/' + r['_id'] + '.html'), r['_title']))
             pmap = {s: printed[v].get(s, '') for s in range(max(0, first - 2), min(int(m['pages']), last + 3))}
             body = f'''<div class="reader">
 <span hidden data-pagefind-filter="section">{esc(sec_name)}</span><span hidden data-pagefind-filter="year">{d[:4]}</span>
@@ -786,6 +831,42 @@ if(m) location.replace('/{P}/issues/'+m[1]+'.html');}})();</script>'''
         write(os.path.join(a.out, P, '404.html'), page('Page not found', body))
 
     # tag pages
+    onto = economist_site_concepts.load()
+    kind_of = collections.defaultdict(set)
+    for cid in commodity_idx:
+        for k in onto(cid)['kinds']:
+            kind_of[k].add(cid)
+
+    def com_link(c):
+        return (f'<a href="{u(HUB, "commodity/" + c.replace(":", "-") + ".html")}">{esc(labels[("c", c)])}</a>'
+                if c in commodity_idx else '')
+
+    def concept_html(cid):
+        """The ontology's other names for a heading, the plants that yield it, and its other headings."""
+        o, parts = onto(cid), []
+        if o['aka']:
+            parts.append('Also called ' + ', '.join(esc(n) for n in o['aka']) + '.')
+        if o['taxa']:
+            parts.append('From ' + ', '.join(
+                (f'<a href="https://www.wikidata.org/wiki/{q}"><i>{esc(n)}</i></a>' if q else f'<i>{esc(n)}</i>')
+                for n, q in o['taxa']) + '.')
+        if o['qid']:
+            parts.append(f'Wikidata: <a href="https://www.wikidata.org/wiki/{o["qid"]}">{esc(o["wd_label"] or o["qid"])}</a>.')
+        for title, cs in (('The same goods under another heading', o['same']), ('Narrower kinds', o['kinds']),
+                          ('A kind of', kind_of.get(cid, ()))):
+            links = [com_link(c) for c in sorted(cs, key=lambda c: -len(commodity_idx.get(c, ())))]
+            links = [x for x in links if x]
+            if links:
+                parts.append(f'{title}: ' + ', '.join(links) + '.')
+        return f'<p class="onto">{" ".join(parts)}</p>\n' if parts else ''
+
+    def list_names(kind, tid):
+        if kind != 'c':
+            return ''
+        o = onto(tid)
+        names = o['aka'] + [n for n, _ in o['taxa']]
+        return f' data-names="{esc(" ".join(names))}"' if names else ''
+
     def tag_pages(idx, kind, folder, index_name, heading):
         items = sorted(idx.items(), key=lambda kv: -len(kv[1]))
         noun = 'commodity' if kind == 'c' else 'place'
@@ -799,7 +880,7 @@ if(m) location.replace('/{P}/issues/'+m[1]+'.html');}})();</script>'''
             ext = (f'<a href="https://www.wikidata.org/wiki/{tid}">Wikidata {tid}</a>' if kind == 'p'
                    else f'concept {esc(tid)} in the Global Ghost Acres vocabulary')
             head = f'''<p class="meta"><a href="{u(HUB, index_name)}">{heading}</a> · {ext}</p><h1>{esc(lab)}</h1>
-<p class="small">{len(rows)} articles print a name for this {noun}. A name is a finding aid, not a finding: read
+{concept_html(tid) if kind == 'c' else ''}<p class="small">{len(rows)} articles print a name for this {noun}. A name is a finding aid, not a finding: read
 the article.</p>'''
 
             def year_list(yr):
@@ -820,16 +901,20 @@ the article.</p>'''
                 lst = ''.join(f'<h2>{y}</h2>' + year_list(yr) for y, yr in by_year.items())
             write(os.path.join(hub, folder, name + '.html'), page(lab, f'<main class="page">{head}{lst}</main>'))
         lst = '<ul class="plain filtered">' + ''.join(
-            f'<li><a href="{u(HUB, folder + "/" + tid.replace(":", "-") + ".html")}">{esc(labels[(kind, tid)])}</a> '
-            f'<span class="small">{len(rows)} articles</span></li>' for tid, rows in items) + '</ul>'
+            f'<li{list_names(kind, tid)}><a href="{u(HUB, folder + "/" + tid.replace(":", "-") + ".html")}">{esc(labels[(kind, tid)])}</a> '
+            + (f'<span class="aka">{esc(", ".join(onto(tid)["aka"][:3]))}</span> ' if kind == 'c' and onto(tid)['aka'] else '')
+            + f'<span class="small">{len(rows)} articles</span></li>' for tid, rows in items) + '</ul>'
         body = f'''<main class="page"><h1>{heading}</h1>
-<p class="small">{len(items):,} {heading.lower()} named in the articles, most often named first.</p>
+<p class="small">{len(items):,} {heading.lower()} named in the articles, most often named first.{" Headings are named as the sources printed them (often the customs ledgers); the filter also matches the other names the ontology gives, such as rubber for Caoutchouc or cinchona for Bark Peruvian." if kind == "c" else ""}</p>
 <div class="search-box"><input type="search" id="filter" placeholder="Filter {heading.lower()}…" aria-label="Filter {heading.lower()}"></div>
 {lst}</main>'''
         write(os.path.join(hub, index_name), page(heading, body, scripts=f'<script src="{u(HUB, "assets/filter.js")}"></script>'))
 
     tag_pages(commodity_idx, 'c', 'commodity', 'commodities.html', 'Commodities')
     tag_pages(place_idx, 'p', 'place', 'places.html', 'Places')
+    economist_site_firms.write_pages(firm_data, hub, firm_articles, {
+        'write': write, 'page': page, 'esc': esc, 'u': u, 'nice_date': nice_date, 'HUB': HUB,
+        'commodity_pages': {c.replace(':', '-') for c in commodity_idx}})
 
     # search: every period's Pagefind index (in its own search site), merged in the browser
     pf = live[0] + SEARCH_SUFFIX + '/pagefind/'
@@ -871,6 +956,12 @@ gazetteer and a curated table of growths, ports and markets linked to Wikidata a
 is shown by the name The Economist prints, with the Wikidata label after it where that differs: "Calcutta (Kolkata)",
 "India (British Raj)". A tag says a name is printed in the article; it is a finding aid, not a finding. The produce
 report is tagged from its paragraphs only, not from the advertisements printed among its pages.</p>
+<h2>Firms</h2>
+<p>The <a href="{u(HUB, 'firms.html')}">firm pages</a> come from the <i>London Gazette</i>'s notices of partnerships
+dissolved, 1789–1914, read by rule: partners, firm name, trade and address from each notice, and notices of one firm
+linked by name, partner, street and trade. There is a page for every London firm with two or more notices, and for
+every firm named in The Economist's weekly Gazette lists, where each entry is matched to its Gazette notice. When
+checked, about nine links in ten were right. Each page quotes its notices and links to the Gazette issue.</p>
 <h2>Search</h2>
 <p>Search covers the full text of every article. Each period below is its own site, with its index
 (<a href="https://pagefind.app/">Pagefind</a>) published beside it as a site of its own; the search page asks all of
@@ -893,8 +984,28 @@ address helps others find the text.</p>
 <h1>Search index</h1><p>This site holds the search index for <a href="{u(P)}">{P}</a>. Search it from the
 <a href="{u(HUB, 'search.html')}">search page</a>.</p></main>'''))
             write(os.path.join(a.out, S, '.nojekyll'), '')
-            subprocess.run(['npx', '-y', PAGEFIND, '--site', os.path.join(a.out, P),
-                            '--output-path', os.path.abspath(os.path.join(a.out, S, 'pagefind'))], check=True)
+            out_pf = os.path.abspath(os.path.join(a.out, S, 'pagefind'))
+            if a.published and same_pages(os.path.join(a.out, P), os.path.join(a.published, P)) \
+                    and os.path.exists(os.path.join(a.published, S, 'pagefind', 'pagefind.js')):
+                shutil.copytree(os.path.join(a.published, S, 'pagefind'), out_pf)
+                print(f'{S}: indexed text unchanged, published index reused', flush=True)
+                continue
+            if not a.pagefind_host:
+                # PAGEFIND_BIN: a downloaded release binary, for a machine without Node (spark)
+                binary = os.environ.get('PAGEFIND_BIN')
+                subprocess.run([*([binary] if binary else ['npx', '-y', PAGEFIND]), '--site', os.path.join(a.out, P),
+                                '--output-path', out_pf], check=True)
+                continue
+            # a mirror of the period site on the host, kept only for indexing: the sync makes it match this build
+            # (and drops the last run's pagefind/, which this build never has), Pagefind writes <site>/pagefind
+            # there, and the index comes back here
+            remote = f'{PAGEFIND_MIRROR}/{P}'
+            subprocess.run(['ssh', a.pagefind_host, f'mkdir -p {remote}'], check=True)
+            subprocess.run(['rsync', '-a', '--delete', os.path.join(a.out, P) + '/',
+                            f'{a.pagefind_host}:{remote}/'], check=True)
+            subprocess.run(['ssh', a.pagefind_host, f'cd {remote} && {PAGEFIND_MIRROR}/bin/pagefind --site .'], check=True)
+            os.makedirs(out_pf, exist_ok=True)
+            subprocess.run(['rsync', '-a', f'{a.pagefind_host}:{remote}/pagefind/', out_pf + '/'], check=True)
     print(f'wrote {len(issues)} issues, {n_art} articles, {len(commodity_idx)} commodities, '
           f'{len(place_idx)} places; sites: {HUB}, ' + ', '.join(f'{P} ({sites[P]} issues)' for P in live)
           + f' in {a.out}')
