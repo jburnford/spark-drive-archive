@@ -140,6 +140,7 @@ def main():
         for side in ("good", "older", "newer"):
             for c, f, how in goods_of(r[side]):
                 if (c, side) not in sg: sg.add((c, side)); rg.append([i, c, label[c], side, how, f]); st["goods " + how] += 1; st["goods to a substance"] += c.startswith("htc:sub_")
+        if tier == "leads" and not sg: x["doubts"] = (x["doubts"] + " no_commodity_linked").strip()      # often off the subject: bonds, coin, population
         st["records"] += 1; st["records with a commodity"] += bool(sg); st["records with a place"] += bool(seen)
     ext, op = (".tsv", open) if tier == "events" else (".tsv.gz", lambda p, m, **k: gzip.open(p, m, **k))
     def put(name, h, rs):
