@@ -21,3 +21,6 @@
       set(!root.classList.contains('dark'));
   });
 })();
+
+/* Visitor counter: GoatCounter, no cookies. */
+(function(){if(document.querySelector('script[data-goatcounter]'))return;const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://jimclifford.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.append(s);})();
