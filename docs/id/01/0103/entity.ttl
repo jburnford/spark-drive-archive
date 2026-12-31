@@ -8,6 +8,7 @@
     rdfs:label "Sugar Unrefined Total"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300183931>, <http://www.wikidata.org/entity/Q11002> ;
     skos:broader <id/sub/sub_sugars_swe_wd_q11002/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0360 Sugar): Unrefined sugar is sugar. 'Sugar' alone heads the CUST 4 lines of 1809 to 1842 that give no grade; the ledgers then divide sugar into unrefined and refined, and the market reports go on writing 'Sugar'."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0103" ;
     skos:prefLabel "Sugar Unrefined Total"@en ;
@@ -22,6 +23,7 @@
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/03/0360/#concept> ;
     <ontology/observationCount/#resource> "304"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
     <ontology/sameCommodityAs/#resource> <id/04/0496/#concept> ;
