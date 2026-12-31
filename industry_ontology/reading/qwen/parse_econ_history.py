@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 KINDS = {"supply_shift", "substitution", "use", "process", "obstacle", "holding_on",
          "supply_change", "opening", "rule", "labour", "route"}   # the last five: whole issues only (prompt_econ_articles.md)
 FIELDS = ["finding_id", "volume_id", "review_year", "page", "kind", "good", "other", "direction", "places", "used_in", "cause", "extent",
-          "time", "certainty", "good_in_quote", "quote", "issue_date", "item_id", "item_source", "said_by"]
+          "time", "certainty", "good_in_quote", "quote", "issue_date", "item_id", "item_source", "said_by", "span"]
 
 
 def words(s):
@@ -74,7 +74,7 @@ def main():
             clean = lambda x: re.sub(r"\s+", " ", str(x or "")).strip()
             rows.append([f"{sid}.{len(rows)}", secs[sid]["volume_id"], secs[sid].get("review_year", ""), page[k], f["kind"]] +
                         [clean(f.get(x)) for x in ("good", "other", "direction")] + [clean(pl)] +
-                        [clean(f.get(x)) for x in ("used_in", "cause", "extent", "time", "certainty")] + [where, clean(f["quote"]), secs[sid]["issue_date"], item.get("item_id", ""), clean(item.get("quoted_from")), clean(f.get("said_by"))])
+                        [clean(f.get(x)) for x in ("used_in", "cause", "extent", "time", "certainty")] + [where, clean(f["quote"]), secs[sid]["issue_date"], item.get("item_id", ""), clean(item.get("quoted_from")), clean(f.get("said_by")), clean(f.get("span"))])
     out = Path(a.out or Path(a.raw).with_name("findings.tsv"))
     with open(out, "w", encoding="utf-8", newline="") as h:
         w = csv.writer(h, delimiter="\t", lineterminator="\n"); w.writerow(FIELDS); w.writerows(rows)
