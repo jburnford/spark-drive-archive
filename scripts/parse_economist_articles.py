@@ -424,6 +424,45 @@ def repeated_lines(raw, page_of, long=200):
     return skip
 
 
+# The front page: masthead ("WEEKLY COMMERCIAL TIMES, / Bankers' Gazette, and Railway Monitor:") and contents
+MASTHEAD = re.compile(r"^(A POLITICAL,? LITERARY,? AND GENERAL NEWSPAPER|(MON|TUES|WEDNES|THURS|FRI|SATUR)DAY,? [A-Z]+\.? "
+                      r"\d{1,2},? \d{4}|(TABLE OF )?CONTENTS)\W*$", re.I)
+CONTENTS_LINE = re.compile(r"^[^<]*[A-Za-z)][^<]*?(?:[\s.…:—-]+)\d{1,4}\s*(?:\|.*)?$")
+NOT_CONTENTS = re.compile(r"^\W*(No\.?|Vol\.?)\s*[\d,]+|\b(January|February|March|April|May|June|July|August|September|"
+                          r"October|November|December)\.? \d{1,2},? \d{4}\W*$", re.I)
+CONTENTS_TABLE = re.compile(r"Mails?\b|Corn Returns|Price Current|Share (?:List|Market)|Traffic Returns|Bank Returns|Postscript|"
+                            r"Commercial Epitome|Gazette|Imports and Exports|Produce Markets|Cattle Market|"
+                            r"Business Notes|Notices of Books|Notices and Reports", re.I)
+LEADERS_HEAD = re.compile(r"^\W*The Political Economist\W*$", re.I)
+
+
+def contents_end(raw, begin):
+    """The line after the last contents entry printed from line `begin` on. The contents run on as plain lines
+    ("The Independence of the Council of India 757") or as further tables under the department names; read as
+    text, those names ("THE BANKERS' GAZETTE AND COMMERCIAL TIMES.") would put the leaders in that department."""
+    end, misses, i = begin, 0, begin
+    while i < min(begin + 500, len(raw)) and misses < 12:
+        s = raw[i].strip()
+        if s.startswith('<table'):
+            j = i
+            while j < len(raw) and '</table>' not in raw[j]:
+                j += 1
+            if len(CONTENTS_TABLE.findall(' '.join(raw[i:j + 1]))) >= 2:
+                end, misses = j + 1, 0
+            i = j + 1
+            continue
+        if LEADERS_HEAD.match(s) or len(s) >= 250:
+            break
+        if s and not PAGE.match(s):
+            t = re.sub(r'[*#]', '', s).strip()          # "**Postscript ..... 1318**"
+            if len(t) <= 140 and CONTENTS_LINE.match(t) and not NOT_CONTENTS.search(t):
+                end, misses = i + 1, 0
+            else:
+                misses += 1
+        i += 1
+    return end
+
+
 def parse_issue(path, volume_id, produce_keys=()):
     with gzip.open(path, 'rt', encoding='utf-8') as fh:
         raw = fh.read().split('\n')
@@ -450,13 +489,19 @@ def parse_issue(path, volume_id, produce_keys=()):
                 return int(v) + back
         return None
 
-    toc, start = [], 0
+    toc, start, toc_line = [], 0, None
     for i, ln in enumerate(raw[:2500]):
         if TOC_HEAD.match(ln.strip()):
+            toc_line = i if toc_line is None else toc_line
             toc, end = parse_toc(raw, i)
             if toc:
                 start = end + 1
                 break
+    if toc or toc_line is not None:
+        start = contents_end(raw, start if toc else toc_line + 1)
+    # the front page: until its first real paragraph, a department's name is the masthead or the contents
+    front_page = next((page_of[i] for i in range(start, len(raw)) if page_of[i] is not None and raw[i].strip()), 0)
+    front = True
     toc_norms = [(k, norm(t['title'])) for k, t in enumerate(toc) if not t['header']]
     has_toc = bool(toc_norms)
     # a later contents table: a supplement (the Banking Number) or the next issue bound into the same volume
@@ -544,6 +589,12 @@ def parse_issue(path, volume_id, produce_keys=()):
                 s = rest
         if DATE_ONLY.match(s):
             continue
+        if front:
+            if page_of[i] > front_page or len(s) >= 300:
+                front = False
+            elif MASTHEAD.match(clean_heading(s)) or len(s) < 100 and section_of(clean_heading(s)) \
+                    or re.search(r'WEEKLY COMMERCIAL TIMES\W*$', s, re.I):
+                continue
         first_on_page, last_page = page_of[i] != last_page, page_of[i]
         if CONT_FROM.match(s) and len(s) < 60:
             # "(Continued from page 915.)" before a curated lead: the produce report resumes after the stock tables
