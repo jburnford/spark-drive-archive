@@ -2,7 +2,7 @@
 
 Made by `scripts/link_cust4_urquhart_ports.py`. See README.md (section *Supplying ports*) for the method.
 
-The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,140 flows (origin and commodity), £481,731,975 declared value, from 112 origins.
+The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,188 flows (origin and commodity), £481,731,975 declared value, from 112 origins.
 
 ## Coverage by value
 
@@ -16,11 +16,11 @@ The 1899 ledger, lines mapped to a commodity, without the abstract for all count
 
 | strongest match | value | share |
 |---|---:|---:|
-| same_concept | £159,398,976 | 33.1% |
+| same_concept | £147,421,996 | 30.6% |
 | same_commodity | £20,190,569 | 4.2% |
-| includes_kind | £6,767,843 | 1.4% |
-| term_covers_group | £45,106,240 | 9.4% |
-| same_group | £184,149,021 | 38.2% |
+| includes_kind | £6,767,846 | 1.4% |
+| term_covers_group | £45,372,118 | 9.4% |
+| same_group | £195,860,120 | 40.7% |
 | term_covers_sector | £17,302,020 | 3.6% |
 | residual_heading_in_group | £21,875,474 | 4.5% |
 | none | £26,941,832 | 5.6% |
@@ -40,7 +40,7 @@ The fifty largest flows by declared value, with the ports Urquhart names as expo
 | Egypt | Cotton Raw | £7,743,611 | 28% | same_group | Alexandria | Damietta | Port Said | Port Sudan | Suakin |
 | Denmark (including Iceland and Greenland) | Butter | £7,553,436 | 44% | same_concept | Aalborg | Aarhuus | Assens | Bornholm | Copenhagen (Kjöbenhavn) | Elsinore | Esbjerg | Fredericia | Frederikshavn | Horsens | Kolding | Korsör | Nakskov | Nybor |
 | France | Silk Manufactures Broad Stuffs of Silk or Satin | £6,768,856 | 84% | same_group | Boulogne | Calais | Dieppe | Havre |
-| Germany | Sugar | £6,683,856 | 66% | same_concept | Brake | Bremen | Danzig | Hamburg | Itzehoe | Königsberg | Lübeck | Stettin | Stralsund | Wismar |
+| Germany | Sugar Other Sorts including Sugar Candy | £6,663,791 | 71% | same_group | Brake | Bremen | Danzig | Hamburg | Itzehoe | Königsberg | Lübeck | Stettin | Stralsund | Wismar |
 | United States of America: Ports on the Atlantic | Bacon | £6,552,180 | 63% | same_group | Boston | Buffalo | New York | Philadelphia |
 | United States of America: Ports on the Atlantic | Beef Fresh | £5,711,525 | 78% | same_group | Boston | Buffalo | New York | Philadelphia |
 | Australasia: New South Wales | Wool Sheep and Lambs | £5,692,949 | 24% | same_group | Newcastle | Norfolk Island | Sydney |
@@ -99,7 +99,7 @@ The thirty largest commodities, and the share of their value whose origin has at
 | Wheat Meal and Flour | £10,700,955 | 100% |
 | Tea | £10,620,127 | 98% |
 | Bacon | £10,399,601 | 93% |
-| Sugar | £10,132,396 | 93% |
+| Sugar Other Sorts including Sugar Candy | £9,417,758 | 100% |
 | Goods Unenumerated Manufactured | £8,980,956 | 0% |
 | Oxen and Bulls | £8,470,767 | 100% |
 | Silk Manufactures Broad Stuffs of Silk or Satin | £8,042,123 | 100% |
