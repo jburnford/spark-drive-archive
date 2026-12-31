@@ -13,3 +13,5 @@ python3 scripts/firms_link_notices.py
 python3 scripts/firms_directory_1895.py
 python3 scripts/firms_os_works.py
 python3 scripts/build_economist_site.py --ocr-root $R ${PAGEFIND:-}
+# sitemaps for Search Console, from the pages just built (jimclifford.ca/the_economist/sitemap.xml)
+python3 scripts/build_economist_sitemap.py build/economist_sites
