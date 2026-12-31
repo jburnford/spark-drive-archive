@@ -188,6 +188,37 @@ def epitome_good(a, b, text, named):
     return before[-1] if before else here[0][2] if len({g for _, _, g in here}) == 1 else None
 
 
+# Reports on raw fibres run on to the cloth trade (Manchester, Bradford, Dundee), whose places are buyers of goods or news.
+# Hemp and flax were read too and do not need the rule.
+FIBRES = {'htc:0308', 'htc:0021', 'htc:0050', 'htc:0263', 'htc:0529'}     # cotton, wool, sheep's wool, silk, jute
+CLOTH = re.compile(r"\b(?:shirtings?|cloths?|yarns?|goods|prints|printers|fabrics|piece|domestics|twists?|madapol\w+|cambrics?|muslins?|calicoe?s?|"
+                   r"T[- ]cloths?|drills|velvets?|manufactured|manufactures|manufacturing|plain cottons|hosiery|woollens?|linens?)\b", re.I)
+RAW = re.compile(r"\b(?:cotton|wools?|silks?|flax|hemp|jute|bales?|bls|ballots|bags|serons|tons|cwt|per lb|staples?|crops?|clip|fleeces?|fair|middling|ordinary|sawginned|"
+                 r"growths?|descriptions|sorts|quality|qualities|arrivals|shipments?|receipts|import(?:s|ed)?|candy|d|rains?|monsoon|produce|grades|parcels|sold|growers|planters|deliveries|kuppas|cocoons|harvest|plants|sales|clean|washed|greasy|skin)\b", re.I)
+FIBRE = r"(?:raw |sea island |sheep's )?(?:cottons?|wools?|silks?|flax|hemp|jute)\b"
+RAW_BEFORE = re.compile(r"(?:\b(?:bales?|bls|bags|tons|ballots|serons|cwt)\b(?: of)?|" + FIBRE + r"(?: \w+){0,2} from|\bcrops? (?:of|in))\s+(?:\w+ )?$|[\d,]{2,} $", re.I)
+RAW_AFTER = re.compile(r"\s+(?:and \w+ |\w+ )?" + FIBRE + r"(?! (?:goods|yarns?|cloths?|manufactur\w+|fabrics|piece))", re.I)
+NEWS = re.compile(r"\b(?:war|hostilities|famine|exchanges?|merchants|trade|inquiry|enquiry|advices|telegrams|factories|mills|mail|orders|shippers|money|intelligence)\b", re.I)
+SENT_TO = re.compile(r"\b(?:exports?|exported|shipments?|shipped)\b(?:(?!\bfrom\b)[^.;:])*\b(?:to|for)\s(?!(?:the )?(?:date|that|this|same|end|present|\d|\w+ ult|\w+ inst|arriv))(?:(?!\bfrom\b)[^.;])*$|\bfor Liverpool,? [\d,]+(?:(?!\bfrom\b)[^.;])*$", re.I)
+
+
+def cloth_trade(a, b, text, headed):
+    """True when a place in a report on a raw fibre is named for the trade in cloth, or as where the fibre was sent.
+    Under the fibre's own heading ("Manila quiet") the wording must say so; in the Commercial Epitome, which has no headings,
+    a sentence of trade news (war, exchange, orders) with no fibre, crop, price or quantity in it is left out too."""
+    if text[b:b + 5].lower() == ' red ' or text[b:b + 5].lower() == ' red,':       # Turkey red: a dye and the cloth dyed with it
+        return True
+    start = max([0] + [m.end() for m in SENTENCE.finditer(text) if m.end() <= a])
+    end = min([len(text)] + [m.start() for m in SENTENCE.finditer(text) if m.start() >= b])
+    before, after = text[start:a], text[b:end]
+    if SENT_TO.search(before):
+        return True
+    if RAW_BEFORE.search(before) or RAW_AFTER.match(after):
+        return False
+    sentence = text[start:end]
+    return bool(CLOTH.search(sentence)) or not headed and NEWS.search(sentence) and not RAW.search(sentence) and not re.search(r'\d', sentence)
+
+
 def main():
     places = {r['name_as_printed']: r for r in curated('curated_economist_places.tsv')}
     prx = re.compile(r'(?<![A-Za-z])(' + '|'.join(re.escape(n) for n in sorted(places, key=len, reverse=True)) + r')(?![A-Za-z])')
@@ -199,13 +230,15 @@ def main():
     dated = collections.defaultdict(list)                   # qid -> rows: the place's item in earlier years
     for r in curated('curated_economist_dated_places.tsv'):
         dated[r['qid']].append(r)
-    market_only = {(r['section'], r['name_as_printed'], r['concept_id']) for r in curated('curated_economist_not_origins.tsv')}
+    market_only = collections.defaultdict(list)             # (section, name, concept) -> years left out (blank: every year)
+    for r in curated('curated_economist_not_origins.tsv'):
+        market_only[r['section'], r['name_as_printed'], r['concept_id']].append((int(r.get('from_year') or 0), int(r.get('to_year') or 9999)))
 
     issues_read = collections.defaultdict(set)
     years = collections.defaultdict(set)                    # (concept, year) -> issues
     produce = collections.defaultdict(set)                  # the same without the Commercial Epitome (1849-1878)
     cells = {}                                              # (concept, qid, port, role, year) -> cell
-    run_on = collections.Counter()
+    run_on, cloth = collections.Counter(), collections.Counter()
     no_concept, paras, unplaced = collections.Counter(), 0, 0
     with gzip.open(os.path.join(BUILD, 'economist_produce_paragraphs.tsv.gz'), 'rt', encoding='utf-8') as fh:
         for p in csv.DictReader(fh, delimiter='\t'):
@@ -253,10 +286,13 @@ def main():
                     if not sec and g and (x := another_good(p['lead'], g[1], text[:m.start()]) or AFTER_GOOD(p['lead'], g[1], text[m.end():m.end() + 22])):
                         run_on[g[1], x] += 1
                         continue
-                if g and (('', m.group(1), g[0]) in market_only or (sec, m.group(1), g[0]) in market_only):
+                if g and any(y0 <= year <= y1 for s in {'', sec} for y0, y1 in market_only.get((s, m.group(1), g[0]), ())):
                     continue
                 if not g or not g[0]:
                     unplaced += 1
+                    continue
+                if g[0] in FIBRES and cloth_trade(m.start(), m.end(), text, sec != 'EPITOME'):
+                    cloth[g[1], m.group(1)] += 1
                     continue
                 years[(g, year)].add(issue)
                 if sec != 'EPITOME':
@@ -298,6 +334,7 @@ def main():
     print(f'{paras} paragraphs -> {len(cells)} commodity-place-years, {len({k[0] for k in cells})} commodities, '
           f'{len({k[1] for k in cells})} places, {min(issues_read)}-{max(issues_read)}; {len(years)} commodity-years')
     print(f'place names left out because no good was named with them: {unplaced}')
+    print(f'places in fibre reports left out as cloth trade or destination: {sum(cloth.values())}')
     print('goods without a concept:', dict(no_concept.most_common()))
 
 

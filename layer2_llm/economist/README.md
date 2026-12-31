@@ -42,7 +42,9 @@ often on several goods. Its 26,312 paragraphs are read as section `epitome`. It 
 silk (1,327, 939) and wool (1,434, 1,049). Most other goods gain little.
 - A place is given to a good only if both stand in one sentence, or the notice names a single good. Of two samples of 45 rows read
   against their text, about 7 of the first and 5 of the second (after curating) were wrong or doubtful, mostly foreign markets (France, Holland) read as sources.
-  `curated_economist_not_origins.tsv` now has a `section` column: EPITOME rows hold only here.
+  `curated_economist_not_origins.tsv` now has a `section` column: EPITOME rows hold only here. It also has `from_year` and `to_year` (blank: every year).
+- Reports on cotton, wool, silk and jute run on to the cloth trade, whose places are buyers. `cloth_trade()` leaves those places out ("Turkey red
+  goods", "stocks of shirtings in China"), and places the fibre was sent to.
 - It ends in 1878, so a count over all sections drops there. **To compare years use `issues_produce`**, which leaves the Epitome out;
   `issues` is for whether a good was reported at all.
 - Indigo also had a section of its own ("INDIGO." on a line, letterspaced in some issues, mostly 1845-1853), read as section `own` (302 paragraphs).
