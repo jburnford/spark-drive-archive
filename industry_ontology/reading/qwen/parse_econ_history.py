@@ -15,7 +15,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-KINDS = {"supply_shift", "substitution", "use", "process", "obstacle", "holding_on"}
+KINDS = {"supply_shift", "substitution", "use", "process", "obstacle", "holding_on",
+         "supply_change", "opening", "rule", "labour", "route"}   # the last five: whole issues only (prompt_econ_articles.md)
 FIELDS = ["finding_id", "volume_id", "review_year", "page", "kind", "good", "other", "direction", "places", "used_in", "cause", "extent",
           "time", "certainty", "good_in_quote", "quote", "issue_date", "item_id", "item_source", "said_by"]
 

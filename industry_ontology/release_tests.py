@@ -356,5 +356,15 @@ test("no evidence is 'not known', never an ending: each 'said ended' names its c
      all(not r[s].startswith("said ended") or r[s].split(": ")[1] in {c["change_id"] for c in _ch}
          for r in rd("build/v5_states.tsv") for s in ("s1797", "s1840", "s1890", "s1907")))
 
+_cp = rd("curated/curated_v5_change_places.tsv")
+_cid = {c["change_id"]: c for c in _ch}
+test("each change place names a known change, a role and a place, once",
+     all(r["change_id"] in _cid and r["role"] in ("felt_at", "older_source", "newer_source") and r["place_id"] and r["lat"]
+         and r["relation"] in ("exact", "wider") for r in _cp)
+     and len({(r["change_id"], r["role"], r["place_id"]) for r in _cp}) == len(_cp))
+test("a change place quotes the change record's own words",
+     all(r["as_stated"] == _cid[r["change_id"]][{"felt_at": "place", "older_source": "older_label", "newer_source": "newer_label"}[r["role"]]]
+         for r in _cp))
+
 print(f"\n{len(fails)} failed" if fails else "\nall release tests passed")
 sys.exit(1 if fails else 0)

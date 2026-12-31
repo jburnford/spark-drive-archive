@@ -8,7 +8,7 @@ Nodes                                         Relationships
   Material     {id: mat:…}                       (Material)-[:MAPS_TO {relation, basis}]->(Commodity)
   MapIndustry  {id: draft:…}  the map's list     (MapIndustry)-[:MAY_BE_TRADE {relation, basis, processes}]->(Trade)
   Change       {id: CH001}  a dated claim that   (Change)-[:IN_PROCESS]->(Process), (Change)-[:OLDER|NEWER {as_stated}]->(Material|Process)
-               something changed
+               something changed                (Change)-[:FELT_AT|OLDER_SOURCE|NEWER_SOURCE {relation, as_stated}]->(Place)
   Works        {id: os1893_0565}  one OS label   (MapIndustry)-[:WITHIN {relation}]->(Industry)   the 18 of slice 1
   Firm         {id: firm:…}                      (Works)-[:CLASSED_AS {basis}]->(MapIndustry)
   TtjRoute     shipments between two ports       (Firm)-[:NAMED_AT {check, how, note}]->(Works)
@@ -147,6 +147,12 @@ def add(W, root, concepts, gaz, place):
             if r[side + "_id"] in mats or r[side + "_id"] in procs:
                 W.write("rel_change_" + side, R3 + ["as_stated"],
                         [r["change_id"], r[side + "_id"], side.upper(), r[side + "_label"]])
+    # where a change was felt, and where the goods came from before and after it
+    for r in read_tsv(cur / "curated_v5_change_places.tsv"):
+        place(r["place_id"], r["place_label"], r["lat"], r["lon"], r["place_id"])
+        W.write("rel_change_place", R3 + ["relation", "as_stated"],
+                [r["change_id"], r["place_id"], r["role"].upper(), r["relation"], r["as_stated"]])
+        stats["change_" + r["role"]] += 1
     # why an input has no customs heading: made by another process here, or not yet decided
     for mid in sorted(inputs - mapped):
         stats["input_unmapped_" + ("made_by_a_process" if mid in outputs else "no_route")] += 1

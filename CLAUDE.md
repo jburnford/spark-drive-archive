@@ -78,7 +78,8 @@ text claims (with quote, page and printing year), all tied to places and sources
   `(Flow|Listing|Claim)-[:IN]->(Source)`, `(Commodity)-[:USED_IN]->(Industry)` (inputs),
   `(Commodity)-[:PRODUCT_OF]->(Industry)` (goods the industry makes, such as quinine; never counted as inputs),
   `(Commodity)-[:SAME_GOODS_AS|INCLUDES]-(Commodity)`, `(Commodity)-[:FORM_OF]->(Substance)`,
-  `(Claim)-[:OF_SUBSTANCE]->(Substance)`. Details in `scripts/build_graph.py`.
+  `(Claim)-[:OF_SUBSTANCE]->(Substance)`. `(Change)-[:FELT_AT|OLDER_SOURCE|NEWER_SOURCE]->(Place)` joins a dated change to where it
+  was felt and where the goods came from before and after. Details in `scripts/build_graph.py`.
   Slice 2 (`scripts/graph_slice2.py`, read its docstring before using a path):
   `(Works)-[:CLASSED_AS]->(MapIndustry)-[:MAY_BE_TRADE]->(Trade)<-[:IN_TRADE]-(Process)-[:TAKES|YIELDS]->(Material)-[:MAPS_TO]->(Commodity)`,
   `(Firm)-[:NAMED_AT]->(Works)`, `(MapIndustry)-[:WITHIN]->(Industry)`, `(TtjRoute)-[:FROM_PORT|TO_PORT]->(Port)`,
