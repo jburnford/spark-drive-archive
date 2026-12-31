@@ -110,7 +110,8 @@ RETURN m.label AS material, heading_relation, how, c.label AS heading, li.editio
        collect(DISTINCT po.name) AS ports
 ORDER BY material, heading, edition;
 
-// 6. Text claims (first pass, Qwen: finding aids) naming those headings, by place and period of printing
+// 6. INDEX ONLY, not evidence: pages where a model (Qwen) read that those headings' goods were produced or shipped at a
+//    place, by period of printing. About one claim in ten may be wrong. Read the page before using any of them.
 MATCH (w:Works {id: $works})-[:CLASSED_AS]->(:MapIndustry)-[mt:MAY_BE_TRADE]->(t:Trade)
 CALL { WITH t, mt MATCH (p:Process)-[:IN_TRADE]->(t) WHERE coalesce(mt.processes, '') = '' OR p.id IN split(mt.processes, ';') RETURN p
        UNION WITH t RETURN t AS p }
@@ -131,6 +132,6 @@ WHERE cl.claim_type IN ['produced_in', 'exported_from', 'shipped_via']
 MATCH (cl)-[:NAMES_PLACE]->(pl:Place)
 WITH m, c, how, pl, CASE WHEN cl.year_printed IS NULL THEN 'undated' WHEN cl.year_printed <= 1885 THEN 'to 1885'
                WHEN cl.year_printed <= 1915 THEN '1886-1915' ELSE 'after 1915' END AS period,
-     count(DISTINCT left(cl.quote, 80)) AS claims, collect(DISTINCT cl.volume_id + ' p.' + cl.page)[0..3] AS e_g
-RETURN m.label AS material, how, c.label AS heading, period, pl.label AS place, claims, e_g
-ORDER BY material, period, claims DESC;
+     count(DISTINCT left(cl.quote, 80)) AS pages_to_read, collect(DISTINCT cl.volume_id + ' p.' + cl.page)[0..3] AS e_g
+RETURN m.label AS material, how, c.label AS heading, period, pl.label AS place, pages_to_read, e_g
+ORDER BY material, period, pages_to_read DESC;
