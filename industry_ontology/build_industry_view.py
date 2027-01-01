@@ -300,6 +300,9 @@ def main():
     data = {"W": [w for _, w in WORKS], "V": news, "B": corpus_places(match), "T": trades, "P": procs, "M": mats, "L": links, "C": cites, "F": FAMILY, "H": ch,
             "K": [] if a.public else checks(g, trades, procs, mats, links, defs, news, missing), "review": not a.public}
     page = (HERE / "industry_view_template.html").read_text(encoding="utf-8")
+    if a.public:   # the site's visitor counter (GoatCounter, no cookies); the reading copy is not counted
+        page = page.replace("</head>", '<script data-goatcounter="https://jimclifford.goatcounter.com/count" async '
+                            'src="https://gc.zgo.at/count.js"></script></head>', 1)
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     out = HERE / "build" / ("industry_view_public.html" if a.public else "industry_view.html")
     out.write_text(page.replace("/*DATA*/null", blob), encoding="utf-8")
