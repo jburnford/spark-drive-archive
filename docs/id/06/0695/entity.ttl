@@ -18,6 +18,7 @@
     <ontology/ghostAcresDomain/#resource> "drugs_botanicals_chemicals" ;
     <ontology/groundingStatus/#resource> "local_concept_only" ;
     <ontology/harvestMode/#resource> "cultivated" ;
+    <ontology/hasNarrowerKind/#resource> <id/08/0832/#concept>, <id/11/1177/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;

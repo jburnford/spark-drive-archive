@@ -7,7 +7,7 @@
 <id/15/1522/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Succus Liquoritiae"@en ;
     skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
-    skos:editorialNote "Curated classification (group=grp_drugs_medicinal_botanicals): Named materia medica (castoreum, ginseng, cubebs, scammony, maidenhair, liquorice juice, quassia, cocculus indicus, serpentary, asafoetida, cantharides, hellebore, pipsissewa, ipecacuanha) left in the residual bin. Layer-1 observations: 9 rows, 1800–1800. Series: KEW_CUST 5 ×9. Units: CWTS (Hundredweights) ×9. Top routes: France → United Kingdom ×1; Italy → United Kingdom ×1; World → United Kingdom ×1; Germany → United Kingdom ×1."@en ;
+    skos:editorialNote "Curated classification (group=grp_drugs_medicinal_botanicals): Named materia medica (castoreum, ginseng, cubebs, scammony, maidenhair, liquorice juice, quassia, cocculus indicus, serpentary, asafoetida, cantharides, hellebore, pipsissewa, ipecacuanha) left in the residual bin. Layer-1 observations: 9 rows, 1800–1800. Series: KEW_CUST 5 ×9. Units: CWTS (Hundredweights) ×9. Top routes: France → United Kingdom ×1; Italy → United Kingdom ×1; World → United Kingdom ×1; Germany → United Kingdom ×1."@en, "Curated link (same commodity as htc:0832 Liquorice Juice): Succus liquoritiae is the druggists' Latin for liquorice juice. CUST 4 uses it from 1809 to 1818 and 'Liquorice Juice' from 1820."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1522" ;
     skos:prefLabel "Succus Liquoritiae"@en ;
@@ -22,6 +22,7 @@
     <ontology/lastAttested/#resource> "1800"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/observationCount/#resource> "9"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/08/0832/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" ;
     <ontology/substanceHead/#resource> "Succus Liquoritiae" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .
