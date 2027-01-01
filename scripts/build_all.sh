@@ -25,6 +25,8 @@ PY="${PYTHON:-python3}"
 "$PY" scripts/link_cust4_urquhart_ports.py               # CUST 4 (1899) flows and the ports Urquhart says export the same goods
 "$PY" scripts/unpack_unenumerated_from_books.py          # catalogue of unenumerated commodities
 "$PY" scripts/build_end_use_network.py                   # end-use network and evidence records
+# docs/industries/ is built by hand after a change to the industry ontology (it reads build/graph from scripts/build_graph.py):
+#   python3 industry_ontology/build_v5.py && python3 scripts/build_graph.py && python3 industry_ontology/build_industry_view.py --public
 "$PY" human_trade/scripts/build_skos_html_inspector.py   # HTML inspector and docs/index.html
 "$PY" scripts/build_entity_pages.py
 "$PY" scripts/build_manifest.py

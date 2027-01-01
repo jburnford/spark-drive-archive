@@ -41,7 +41,7 @@ def digest(path: Path) -> str:
 
 
 # Pages under docs/ that are applications, not entity records (no entity.ttl beside them).
-STANDALONE_PAGES = {"london_industry"}
+STANDALONE_PAGES = {"london_industry", "industries"}
 
 
 def record_html_pages():
