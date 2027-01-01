@@ -20,7 +20,9 @@ never its cause or what was made at home.
   by 1914. *The Economist* gives its oil as "nominal" (no sales) from May 1913 into early 1914. No source yet for soya oil in British **soap**. The user, who has worked on British soap making, has not met it there before 1914 either (2026-12-27); the only soap found was made on a small scale at Dairen (*Board of Trade Journal*, 30 June 1910).
   (Sulphate of copper needed no concept: it was already there as Blue Vitriol, and now answers to both names.)
 - **"Honduras" cochineal** is linked to British Honduras (973 issue-mentions, 1843-82). Hunch: it was grown in Guatemala and only shipped
-  through Belize, so the name would be a route and not a growth. Needs a source.
+  through Belize, so the name would be a route and not a growth. Half answered: the *Encyclopaedia Britannica*, 11th ed. (1911), vol. 12,
+  s.v. GUATEMALA (pp. 661-664), says that "between 1825 and 1850 cochineal was largely exported, the centre of production being the Amatitlán
+  district" and that the industry "was ruined by the competition of chemical dyes". Still needs a source for shipment through Belize.
 - **Cochineal** drops out of the weekly reports: in 63% of issues in 1875-79, 45% in 1880-84, 2% in 1885-89, none after.
   *The Economist*'s review of 1887 says its "silvers" (one grade) were getting scarcer, so supply was shrinking as well as use.
   **Indigo** goes the other way, from about half of the issues in the 1870s to 93% in 1890-93. A paper can also just stop
