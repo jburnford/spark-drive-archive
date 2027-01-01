@@ -14,6 +14,18 @@ never its cause or what was made at home.
 | Why did **tar** imports fall slowly? | About 168,000 barrels a year in 1864-74, 116,000 in 1895-99. Most of the fall in value is price. Imports held up long after wooden shipbuilding for the British register collapsed (1865-80). | Who used Stockholm tar late in the century: rope, fishing boats, old wooden ships, railway timber? One use ended early: sheep were smeared with tar in the north until grease took over (*Economist*, 22 March 1845), though some still did it in 1850. |
 | Why did **African teak** imports fall? | Falls in 1842-43 and again in 1859-63. One source (Waterston/Simmonds, 1863) says scarcity. | The user's lead: the navy stopped building wooden ships. No source found yet. Read 2026-12-27: in 1863 private British shipyards used none, while the Government still took a few loads (CH080). So the private yards had already left it, and the navy was one of its last buyers. Indian teak went on in iron ships (CH081). Still no source on when the navy stopped. |
 
+## Shifts of supply with no reason in the sources yet
+
+The shift itself is dated and quoted in `curated/curated_v5_changes.tsv`; the source does not say why it happened (2027-01-01).
+
+| Question | What is known | Leads |
+|---|---|---|
+| Why did **linseed** move from Russia to India in the 1870s (CH180)? | India took the lead in the ledger in 1876, the year before Russia went to war with Turkey. | Hunch: the Suez Canal and Indian railways. No passage read yet. |
+| Why did **molasses** come from the United States from about 1871 (CH182)? | The rise from 7% in 1869 to 41% in 1871 falls with the drop in Cuba's share. | Hunch: syrup from American sugar refineries, and the war in Cuba from 1868. No passage read yet. |
+| Why did **oil cake** come to be mostly American (CH183)? | 9% in 1850, 45% in 1857, already "as usual" in 1871. | None read yet. |
+| Why did Chile stop sending **copper regulus** (CH184)? | 88% in 1866, 2% in 1886. Chile went on sending bars. | Hunch: smelting was finished in Chile. No passage read yet. |
+| Why did **galls** from China and Turkey lead by turns (CH189)? | China 66% in 1878, Turkey 76% in 1897. | None read yet. |
+
 ## Gaps the *Economist* shows
 
 - **Soya** is in the vocabulary since 2026-12-27 (`mat:soya_beans`, `mat:soya_oil`, CH073, CH075-CH079). Still open: how far it fell back in Britain
