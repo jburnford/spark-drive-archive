@@ -3,7 +3,7 @@
 
     python3 industry_ontology/build_v5.py               # first: writes build/graph.json
     python3 industry_ontology/build_industry_view.py    # build/industry_view.html, one self-contained file
-    python3 industry_ontology/build_industry_view.py --public   # without the checks and the marking buttons
+    python3 industry_ontology/build_industry_view.py --public   # docs/industries/index.html, without the checks and the marking buttons
 
 Everything shown comes from build/graph.json and the curated tables. The checks are rules that point at entries worth
 reading; a listed entry is not known to be wrong. Marks made on the page stay in the reader's browser until copied or
@@ -47,6 +47,16 @@ WORKS = [  # citation pattern -> the work; editions of one work are not independ
     (r"Hurst|Lewkowitsch|[Ss]oaps?:|fixed oils", "Oil and soap manuals (Hurst, Lewkowitsch and others)"),
     (r"The Economist|Board of Trade Journal|Chemist and Druggist", "Newspapers and trade journals"),
     (r"", "Other handbooks, directories and reports")]
+
+GITHUB = "https://github.com/jburnford/spark-drive-archive"
+CURATED = GITHUB + "/raw/main/industry_ontology/curated/curated_v5_"
+FONT = ("<style>" + "".join(f'@font-face{{font-family:"Atkinson Next";src:url("../fonts/AtkinsonHyperlegibleNext-{n}.woff") format("woff");font-weight:{w};font-display:swap}}'
+                            for n, w in (("Regular", 400), ("Bold", 700)))
+        + ".back{font-weight:700;color:var(--muted);text-decoration:none}.back:hover{color:var(--title)}footer{border-top:1px solid var(--border);padding:16px 24px 32px;font-size:14px;color:var(--muted)}footer a{color:var(--accent)}</style>")
+BACK = '<a class="back" href="../">Global Ghost Acres</a>'
+FOOT = (f'<footer>Download: <a href="{CURATED}links.tsv">links with their quotes</a>, <a href="{CURATED}materials.tsv">materials</a>, <a href="{CURATED}processes.tsv">processes</a> (TSV). '
+        f'<a href="{GITHUB}/raw/main/human_trade/layer1_human/grounding/end_use_network_links.tsv">The earlier table of 18 industries</a> is kept as a download. '
+        f'Public domain (CC0 1.0). <a href="{GITHUB}">Code and data on GitHub</a>.</footer>')
 
 
 def work(citation):
@@ -304,9 +314,11 @@ def main():
     page = (HERE / "industry_view_template.html").read_text(encoding="utf-8")
     if a.public:   # the site's visitor counter (GoatCounter, no cookies); the reading copy is not counted
         page = page.replace("</head>", '<script data-goatcounter="https://jimclifford.goatcounter.com/count" async '
-                            'src="https://gc.zgo.at/count.js"></script></head>', 1)
+                            'src="https://gc.zgo.at/count.js"></script>' + FONT + "</head>", 1)
+        page = page.replace("<!--SITE-->", BACK, 1).replace("</body>", FOOT + "</body>", 1)
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    out = HERE / "build" / ("industry_view_public.html" if a.public else "industry_view.html")
+    out = ROOT / "docs" / "industries" / "index.html" if a.public else HERE / "build" / "industry_view.html"
+    out.parent.mkdir(exist_ok=True)
     out.write_text(page.replace("/*DATA*/null", blob), encoding="utf-8")
     print(out, f"{out.stat().st_size / 1e6:.1f} MB;", len(links), "links;", {c["k"]: len(c["r"]) for c in data["K"]})
 

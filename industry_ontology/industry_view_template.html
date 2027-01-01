@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Industries and materials</title>
-<script>try{if(localStorage.getItem('tube-mode')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script>(function(){var s=null;try{s=localStorage.getItem('tube-mode')}catch(e){}if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')})()</script>
 <style>
 :root{--bg:#FDFCF9;--surface:#fff;--raised:#F6F4EE;--title:#22272B;--ink:#404040;--muted:#5C6166;--border:#D9D5CB;--soft:#EFECE4;
 --accent:#1F5F96;--accent-soft:#E6EEF6;--line:#2F8F4A;--ring:#22272B;--in:#1F5F96;--aux:#C99700;--out:#A8462A;--none:#E4E0D6;--heat:31,95,150;color-scheme:light}
@@ -39,15 +39,16 @@ td{padding:1px;text-align:center}.ov td{width:34px;height:27px}.ov td button{wid
 .mark{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.mark .btn[aria-pressed=true]{background:var(--title);color:var(--bg)}textarea{width:100%;font:inherit;font-size:14px;background:var(--bg);color:inherit;border:1px solid var(--border);border-radius:6px;padding:6px 8px}
 .ck{border-top:1px solid var(--border);padding:10px 0}.ck summary{cursor:pointer;font-size:18px;color:var(--title);font-weight:700}.ck summary span{font-weight:400;color:var(--muted)}.ck li{margin:5px 0}.ck ul{padding-left:0;list-style:none;max-width:100ch}
 .ck li>button.lnk{font-weight:700}.done{opacity:.55}
-@media(max-width:900px){#wrap{display:block}aside{position:fixed;inset:auto 0 0 0;width:auto;height:60vh;z-index:40;border-top:3px solid var(--line)}.chain{grid-template-columns:1fr;gap:8px}.chain svg{display:none}.mid{position:static}main{padding:16px}}
+@media(max-width:900px){.ov tbody th,.gr tbody th{white-space:normal;min-width:150px;max-width:150px;padding:3px 8px}.ov .sub th{padding-left:16px}#wrap{display:block}aside{position:fixed;inset:auto 0 0 0;width:auto;height:60vh;z-index:40;border-top:3px solid var(--line)}.chain{grid-template-columns:1fr;gap:8px}.chain svg{display:none}.mid{position:static}main{padding:16px}}
 </style></head><body>
-<header><h1>Industries and materials</h1><nav id="nav" aria-label="Views"></nav>
+<header><!--SITE--><h1>Industries and materials</h1><nav id="nav" aria-label="Views"></nav>
 <div class="find"><input id="find" type="search" placeholder="Find a trade, process or material" aria-label="Find a trade, process or material" autocomplete="off"><div id="hits" hidden></div></div>
 <button class="btn" id="mode">Dark mode</button></header>
 <div id="wrap"><main id="main"></main><aside id="side" hidden aria-label="Evidence"></aside></div>
 <script>
 const D=/*DATA*/null,{T,P,M,L,C,F,H,K,W,V,B}=D,PER=['1797','1840–60','1890','1907'],$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cp=c=>{const k=c.split(':')[1],t=k.match(/^(led|doc|jnl)_/);return t?t[1]+'/'+k:k.slice(0,2)+'/'+k}; // path of a commodity record
 const nm=id=>(P[id]||M[id]||T[id]||{l:id}).l,low=s=>s.charAt(0).toLowerCase()+s.slice(1);
 const fams=Object.keys(F),byP={},byM={},pair={};
 for(const l of L){(byP[l.p]??=[]).push(l);(byM[l.m]??=[]).push(l);(pair[l.p+'|'+l.m+'|'+l.r]??=[]).push(l)}
@@ -67,7 +68,7 @@ const KEY=`<div class="key"><span><i class="r0"></i>goes into the product</span>
 function overview(){let open=new Set(arg?[decodeURIComponent(arg)]:[]);
  const cell=(ls,f,a)=>{const n=uniq(ls.filter(l=>M[l.m].f===f).map(l=>l.m)).length;if(!n)return'<td></td>';const o=Math.min(1,.1+Math.log2(n)/6);
   return`<td><button class="${o>.62?'hi':''}" style="background:rgba(var(--heat),${o.toFixed(2)})" data-a="${esc(a)}" data-f="${f}" title="${n} ${F[f].toLowerCase()}">${n}</button></td>`};
- const draw=()=>{$('#main').innerHTML=`<h2>Every trade, every kind of material</h2><p class="lede">Each number counts the different materials of that kind that a sector takes in or turns out. Darker means more. Open a sector to see its trades; click a number to see the materials behind it. A pale, lonely cell is worth a look: it's either a surprise or a mistake.</p>
+ const draw=()=>{$('#main').innerHTML=`<h2>Every trade, every kind of material</h2><p class="lede">Each number counts the different materials of that kind that a sector takes in or turns out. Darker means more. Open a sector to see its trades; click a number to see the materials behind it. ${D.review?"A pale, lonely cell is worth a look: it's either a surprise or a mistake.":'Every link rests on a quoted passage. Language models found and sorted the passages, and not all have been checked by a person, so expect some errors.'}</p>
  <div class="scroll"><table class="ov"><thead><tr><th></th>${fams.map(f=>`<th class="rot"><div>${F[f]}</div></th>`).join('')}</tr></thead><tbody>${sectors.map(s=>{const ts=Object.keys(T).filter(t=>T[t].s===s),all=ts.flatMap(tl);
   return`<tr class="sec"><th><button class="lnk" data-s="${esc(s)}" aria-expanded="${open.has(s)}">${open.has(s)?'▾':'▸'} ${esc(s)}</button></th>${fams.map(f=>cell(all,f,'s:'+s)).join('')}</tr>`+(open.has(s)?ts.filter(t=>tl(t).length).map(t=>`<tr class="sub"><th>${LN('trade',t)}</th>${fams.map(f=>cell(tl(t),f,'t:'+t)).join('')}</tr>`).join(''):'')}).join('')}</tbody></table></div>`;
   $('#main').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){open.has(b.dataset.s)?open.delete(b.dataset.s):open.add(b.dataset.s);const y=$('.scroll').scrollTop;draw();$('.scroll').scrollTop=y}
@@ -100,7 +101,7 @@ function material(id){const m=M[id];if(!m)return materials();const ls=byM[id]||[
  const REL={same_goods:'',joint_heading:' (with other goods)',narrower:' (a kind of it)',broader:' (a wider heading)',aggregate:' (among other goods)'};
  const x=m.x||[],ch=H.filter(h=>h[2]===id||h[4]===id);
  $('#main').innerHTML=`<p class="muted" style="margin:0">${F[m.f]}</p><h2>${esc(m.l)}</h2><p class="lede">${esc(m.d)}</p>${KEY.replace('</div>',`<span>Solid line: two or more works agree. Dashed: one work.</span></div>`)}<div class="chain" id="chain"><svg></svg><div><b>Made by</b>${mk.length?list(mk,true):`<div class="node">No process here makes it.${x.length?' It comes in under the customs headings below.':' No customs heading matches it either, so the chain stops here.'}</div>`}</div><div class="node mid">${esc(m.l)}</div><div><b>Goes into</b>${us.length?list(us,false):'<div class="node">No recorded use: a finished article, or a gap.</div>'}</div></div>
- ${x.length?`<h3>In the customs ledgers</h3><p>${x.slice(0,14).map(c=>`<a href="https://jimclifford.ca/spark-drive-archive/id/${c[0].split(':')[1].startsWith('led_')?'led/':c[0].split(':')[1].startsWith('doc_')?'doc/':c[0].split(':')[1].startsWith('jnl_')?'jnl/':''}${c[0].split(':')[1]}/" target="_blank" style="color:var(--accent)">${esc(c[1])}</a>${REL[c[2]]??` (${esc(c[2].replace(/_/g,' '))})`}${c[3]?` <small class="muted">${esc(c[3])}</small>`:''}`).join('; ')}${x.length>14?`; and ${x.length-14} more`:''}</p>`:''}${ch.length?`<h3>What changed</h3>${chl(ch)}`:''}${B[id]&&B[id].length?`<h3>Places the wider corpus names</h3><p style="max-width:90ch">${B[id].map(([p,n])=>`${esc(p)} <small class="muted">${n}</small>`).join(', ')}</p><p class="muted" style="max-width:90ch"><small>Said to grow, make or ship it. The number is how many volumes say so. Read by machine and not checked.</small></p>`:''}${econ(id)}${D.review?mk2(id):''}`;wires()}
+ ${x.length?`<h3>In the customs ledgers</h3><p>${x.slice(0,14).map(c=>`<a href="https://jimclifford.ca/spark-drive-archive/id/${cp(c[0])}/" target="_blank" style="color:var(--accent)">${esc(c[1])}</a>${REL[c[2]]??` (${esc(c[2].replace(/_/g,' '))})`}${c[3]?` <small class="muted">${esc(c[3])}</small>`:''}`).join('; ')}${x.length>14?`; and ${x.length-14} more`:''}</p>`:''}${ch.length?`<h3>What changed</h3>${chl(ch)}`:''}${B[id]&&B[id].length?`<h3>Places the wider corpus names</h3><p style="max-width:90ch">${B[id].map(([p,n])=>`${esc(p)} <small class="muted">${n}</small>`).join(', ')}</p><p class="muted" style="max-width:90ch"><small>Said to grow, make or ship it. The number is how many volumes say so. Read by machine and not checked.</small></p>`:''}${econ(id)}${D.review?mk2(id):''}`;wires()}
 function econ(id){const e=V.filter(x=>x[5].includes(id)),a=e.filter(x=>x[7]),b=e.filter(x=>!x[7]),li=x=>`<li style="margin:7px 0"><b>${esc(x[0])}</b>: ${esc(x[3])}${x[10]==='happened'||!x[10]?'':` <i>(${esc(x[10])})</i>`}${x[4]?` <small class="muted">“${esc(x[4])}”</small>`:''}</li>`;
  return(a.length?`<h3>In The Economist</h3><ul style="max-width:95ch">${a.slice(0,12).map(li).join('')}</ul>${a.length>12?`<details><summary>${a.length-12} more</summary><ul style="max-width:95ch">${a.slice(12).map(li).join('')}</ul></details>`:''}`:'')+(b.length?`<details><summary>${b.length} machine-read lead${b.length>1?'s':''} from The Economist, unchecked</summary><ul style="max-width:95ch">${b.map(li).join('')}</ul></details>`:'')}
 const mk2=id=>`<div id="mm" style="max-width:420px">${mk('|'+id+'|')}</div>`;

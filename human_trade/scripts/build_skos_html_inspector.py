@@ -45,6 +45,35 @@ OUT_HTML = GROUND / "open_empire_layer1_skos_v4.html"
 DOCS_HTML = REPO_ROOT / "docs" / "index.html"
 
 
+def industry_materials():
+    """Commodity concept -> the materials of the industry ontology it was traded as, with the number of processes that
+    use or make each. A joint or wider customs heading counts only when it covers four materials or fewer (the rule of
+    industry_ontology/build_industry_view.py)."""
+    def rd(name):
+        with open(REPO_ROOT / "industry_ontology" / "curated" / f"curated_v5_{name}.tsv", encoding="utf-8", newline="") as fh:
+            return list(csv.DictReader(fh, delimiter="\t"))
+    procs, every = defaultdict(set), set()
+    for l in rd("links"):
+        if l["process_id"]:
+            every.add(l["process_id"])
+        for m in l["material_ids"].split("; "):
+            procs[m].add(l["process_id"] or l["trade_id"])
+    label = {m["material_id"]: m["material_label"] for m in rd("materials")}
+    own, wide = defaultdict(set), defaultdict(set)
+    for r in rd("material_commodity_crosswalk"):
+        if r["relation"] in ("same_goods", "narrower"):
+            own[r["concept_id"]].add(r["material_id"])
+        elif r["relation"] in ("joint_heading", "aggregate"):
+            wide[r["concept_id"]].add(r["material_id"])
+    out = {}
+    for c in sorted(set(own) | set(wide)):
+        ms = own.get(c) or (wide[c] if len(wide[c]) <= 4 else set())
+        rows = [[m, label[m], len(procs[m])] for m in sorted(ms, key=label.get) if procs[m]]
+        if rows:
+            out[c] = rows
+    return out, len(every)
+
+
 def main():
     concepts = [json.loads(l) for l in open(GROUND / "commodities_concepts.jsonl", encoding="utf-8") if l.strip()]
     doc_path = GROUND / "document_attested_concepts.jsonl"
@@ -55,12 +84,7 @@ def main():
     jnl_concepts = [json.loads(l) for l in open(jnl_path, encoding="utf-8") if l.strip()] if jnl_path.exists() else []
     gaz_path = GROUND / "commodity_gazetteer.tsv"
     gaz_cnt = (sum(1 for _ in open(gaz_path, encoding="utf-8")) - 1) if gaz_path.exists() else 0
-    end_use_path = GROUND / "end_use_network_links.jsonl"
-    if not end_use_path.exists():
-        end_use_path = GROUND / "end_use_pilot_links.jsonl"
-    end_use_links = [json.loads(l) for l in open(end_use_path, encoding="utf-8") if l.strip()] if end_use_path.exists() else []
-    ind_meta_path = GROUND / "end_use_industries.json"
-    ind_meta = json.loads(ind_meta_path.read_text(encoding="utf-8")) if ind_meta_path.exists() else {}
+    materials_by_concept, n_processes = industry_materials()
     places = [json.loads(l) for l in open(GROUND / "places_grounding.jsonl", encoding="utf-8") if l.strip()]
     polity_cnt = sum(1 for _ in open(GROUND / "place_year_polities.tsv", encoding="utf-8")) - 1
 
@@ -916,6 +940,7 @@ html.dark .leaflet-tooltip-right::before {{ border-right-color: var(--surface); 
   <a class="brand" href="{SITE}"><i aria-hidden="true"></i><span>Global Ghost Acres<small>Linked open data</small></span></a>
   <nav aria-label="Site">
     <a href="#downloads">Downloads</a>
+    <a href="{SITE}industries/">Industries</a>
     <a href="{SITE}london_industry/">London industry map</a>
     <a href="{REPO_URL}">GitHub</a>
     <a class="home" href="https://jimclifford.ca/">jimclifford.ca</a>
@@ -943,7 +968,7 @@ html.dark .leaflet-tooltip-right::before {{ border-right-color: var(--surface); 
       <li><a href="{RAW_URL}/commodities_skos_extended.ttl">SKOS vocabulary (Turtle)</a> · <a href="{RAW_URL}/commodities_skos_extended.jsonld">JSON-LD</a></li>
       <li><a href="{RAW_URL}/commodity_gazetteer.tsv">Text-mining gazetteer (TSV)</a></li>
       <li><a href="{RAW_URL}/places_grounding.jsonl">Places (JSONL)</a></li>
-      <li><a href="{RAW_URL}/end_use_network_links.tsv">End-use links (TSV)</a></li>
+      <li><a href="https://github.com/jburnford/spark-drive-archive/raw/main/industry_ontology/curated/curated_v5_links.tsv">Industry links with quotes (TSV)</a> · <a href="{RAW_URL}/end_use_network_links.tsv">earlier 18-industry table</a></li>
       <li><a href="{RAW_URL}/commodities_mappings.sssom.tsv">Mappings (SSSOM)</a></li>
       <li><a href="{CUST4_URL}/cust4_observations.tsv.gz">CUST 4 ledger lines (TSV, gzip)</a></li>
     </ul>
@@ -958,7 +983,7 @@ html.dark .leaflet-tooltip-right::before {{ border-right-color: var(--surface); 
     <button class="tab active" id="btn-concepts" onclick="switchTab('concepts', this)">Commodities Browser ({len(concepts) + len(doc_concepts) + len(led_concepts) + len(jnl_concepts):,})</button>
     <button class="tab" id="btn-vtree" onclick="switchTab('vtree', this)">Visual Tree (Interactive SVG)</button>
     <button class="tab" id="btn-hierarchy" onclick="switchTab('hierarchy', this)">Outline Hierarchy Tree</button>
-    <button class="tab" id="btn-industries" onclick="switchTab('industries', this)">Industries / End-Use Network ({len(ind_meta)})</button>
+    <a class="tab" href="industries/">Industries and materials ({n_processes} processes)</a>
     <button class="tab" id="btn-places" onclick="switchTab('places', this)">Places &amp; Polities (499)</button>
     <button class="tab" id="btn-map" onclick="switchTab('map', this)">Map of Origins ({len(map_places)} places)</button>
     <button class="tab" id="btn-timber" onclick="switchTab('timber', this)">Timber Trade 1874–1900 ({ttj_stats["ports"]} ports)</button>
@@ -1082,20 +1107,6 @@ html.dark .leaflet-tooltip-right::before {{ border-right-color: var(--surface); 
       <strong>4-Tier SKOS Hierarchy Structure:</strong> <code>htc:scheme</code> → <strong>9 Macro-Sectors</strong> (<code>skos:hasTopConcept</code>) → <strong>44 Mid-Level Commodity Groups</strong> (e.g., <em>Stimulant Beverages &amp; Infusions</em> uniting Tea, Coffee &amp; Cocoa; <em>Latexes &amp; Elastic Gums</em> uniting Caoutchouc, India Rubber &amp; Gutta Percha) → <strong>{len(sub_ids)} Substance Groups</strong> (one per distinct substance within a group; their labels never duplicate a customs heading's label, so every <code>skos:prefLabel</code> in the scheme is unique) → <strong>2,066 Verbatim Customs Headings</strong> (0 orphan concepts). Click any leaf chip to inspect it.
     </div>
     <div id="tree-root"></div>
-  </div>
-
-  <!-- TAB 2B: INDUSTRIES / END-USE NETWORK -->
-  <div id="tab-industries" class="panel">
-    <div class="card" style="margin-bottom:14px;">
-      <strong>18-Industry Primary-Source End-Use Network (<code>oe:usedInIndustry</code> / <code>oe:usesCommodityInput</code>):</strong>
-      Every commodity link below is mined from the <strong>full text of 6 19th-century commercial &amp; manufacturing books</strong> (6,648 pages across Ure 1840, Simmonds 1854 &amp; 1892, McCulloch 1880, Mortimer 1823, and Watt 1908) — uniting <strong>Layer-1 customs-enumerated commodities</strong> with <strong>Document-Attested minor inputs (<code>htc:doc_*</code>)</strong> without altering the 4-tier material taxonomy. Links are keyword-mined and then hand-reviewed in part: the sentence counts below are <strong>keyword-matched sentences</strong>, of which up to three per link are quoted verbatim with a citation. Links resting on a single quote are candidates, not findings (see <code>review_status</code> in the downloadable links file). Select any industry pill below or search across all 18 industries.
-    </div>
-    <div class="controls" style="margin-bottom:10px">
-      <input type="text" id="ind-q" placeholder="Filter inputs or search across all 18 industries (e.g. 'palm oil', 'cochineal', 'shellac', 'quicksilver')..." oninput="renderIndustries()">
-      <button onclick="document.getElementById('ind-q').value='';renderIndustries()">Clear Search</button>
-    </div>
-    <div class="controls" id="ind-buttons" style="gap:6px"></div>
-    <div id="ind-content"></div>
   </div>
 
   <!-- TAB 3: PLACES -->
@@ -1379,10 +1390,7 @@ html.dark .leaflet-tooltip-right::before {{ border-right-color: var(--surface); 
 const META = {json.dumps(meta_payload, ensure_ascii=False)};
 const CONCEPTS = {json.dumps(compact, ensure_ascii=False)};
 const PLACES = {json.dumps(compact_places, ensure_ascii=False)};
-const END_USES = {json.dumps(end_use_links, ensure_ascii=False)};
-const IND_META = {json.dumps(ind_meta, ensure_ascii=False)};
-const END_USES_BY_CID = {{}};
-for (const eu of END_USES) {{ (END_USES_BY_CID[eu.commodity_id] = END_USES_BY_CID[eu.commodity_id] || []).push(eu); }}
+const MATERIALS_BY_CID = {json.dumps(materials_by_concept, ensure_ascii=False)};
 const BY_ID = Object.fromEntries(CONCEPTS.map(c => [c.id, c]));
 const LEDGER_YEARS = {json.dumps(led_years, ensure_ascii=False)};
 const LEDGER_CONCEPTS = {json.dumps(led_series, ensure_ascii=False)};
@@ -1656,9 +1664,7 @@ function renderTable() {{
       const matcChips = c.matc.length
         ? c.matc.map(id => `<span class="badge b-comb" onclick="jumpToConcept('${{id}}')">${{id}} ${{esc((BY_ID[id]||{{}}).l || '')}}</span>`).join('')
         : 'none';
-      const indChips = (END_USES_BY_CID[c.id] || []).length
-        ? (END_USES_BY_CID[c.id] || []).map(eu => `<span class="badge b-doc" style="cursor:pointer;margin-right:4px" onclick="switchTab('industries',document.getElementById('btn-industries'));selectIndustry('${{eu.industry_id}}')">${{esc(eu.industry_label)}} (${{eu.production_role.replace(/_/g,' ')}})</span>`).join('')
-        : '';
+      const indChips = (MATERIALS_BY_CID[c.id] || []).map(([id, l, n]) => `<a class="badge b-doc" style="margin-right:4px" href="industries/#material=${{id}}">${{esc(l)}} (${{n}} process${{n === 1 ? '' : 'es'}})</a>`).join('');
 
       htmlRows.push(`
         <tr class="detail-row"><td colspan="7">
@@ -1675,7 +1681,7 @@ function renderTable() {{
               <div style="margin-top:4px"><strong>Combines (<code>oe:combinesConcept</code>):</strong> ${{combChips}}</div>
               <div style="margin-top:4px"><strong>Related (<code>skos:related</code>):</strong> ${{relChips}}</div>
               ${{kinBlock}}
-              ${{indChips ? `<div style="margin-top:6px"><strong>Industrial End-Uses (<code>oe:usedInIndustry</code>; products <code>oe:madeByIndustry</code>):</strong> ${{indChips}}</div>` : ''}}
+              ${{indChips ? `<div style="margin-top:6px"><strong>In the industries:</strong> ${{indChips}}</div>` : ''}}
             </div>
             <div class="detail-box">
               <h4>Archival Provenance &amp; Dictionary Sources</h4>
@@ -2212,162 +2218,6 @@ function renderVTreeInspector(n) {{
   `;
 }}
 
-let activeIndId = 'oe:ind_calico_printing';
-let indBuilt = false;
-const ROLE_ORDER = [
-  ['primary_feedstock', 'Primary Feedstock / Base Material', '#146c43'],
-  ['alkali_or_reagent', 'Alkali, Acid & Chemical Reagent', '#1d4e6b'],
-  ['dye_or_colorant', 'Dyestuff, Dyewood & Pigment', '#8c2d19'],
-  ['mordant_or_fixer', 'Mordant & Colour Fixer', '#6f42c1'],
-  ['tanning_or_curing', 'Tanning, Tawing & Currying Agent', '#8c4a27'],
-  ['thickener_or_sizing', 'Thickener, Gum, Resin & Sizing', '#7a4f01'],
-  ['bleaching_agent', 'Bleaching & Clarifying Agent', '#0d5c75'],
-  ['flavouring_or_scent', 'Flavouring, Spice & Perfume', '#9c4221'],
-  ['solvent_or_fuel', 'Solvent, Flux, Fuel & Lubricant', '#495057'],
-  ['filler_or_admixture', 'Binder, Dairy, Fibre & Admixture', '#4a5568'],
-  ['preservative_or_coating', 'Preservative, Coating & Caulking', '#5c4033'],
-  ['refractory_material', 'Refractory, Crucible & Mould Material', '#8a4b08'],
-  ['product', 'Product of the Industry (made, not an input)', '#1f3a5f'],
-];
-
-function buildIndustryButtons() {{
-  const box = document.getElementById('ind-buttons');
-  if (!box) return;
-  const counts = {{}};
-  for (const r of END_USES) counts[r.industry_id] = (counts[r.industry_id] || 0) + 1;
-  box.innerHTML = Object.entries(IND_META).map(([id, m]) => {{
-    const active = (id === activeIndId);
-    const st = active ? 'background:var(--title);color:var(--bg);border-color:var(--title)' : '';
-    return `<button onclick="selectIndustry('${{id}}')" id="indbtn-${{id}}" style="${{st}}">${{esc(m.label)}} <span style="opacity:0.75">(${{counts[id]||0}})</span></button>`;
-  }}).join('');
-}}
-
-function selectIndustry(indId) {{
-  activeIndId = indId;
-  const qEl = document.getElementById('ind-q');
-  if (qEl) qEl.value = '';
-  buildIndustryButtons();
-  renderIndustries();
-}}
-
-function renderIndustries() {{
-  if (!indBuilt) {{
-    indBuilt = true;
-    buildIndustryButtons();
-  }}
-  const q = ((document.getElementById('ind-q') || {{}}).value || '').trim().toLowerCase();
-
-  // If user typed a search query, search across ALL 18 industries!
-  if (q) {{
-    const hits = END_USES.filter(r =>
-      (r.commodity_label + ' ' + r.commodity_id + ' ' + r.industry_label + ' ' + r.production_role_label + ' ' +
-       (r.evidence_quotes || []).map(x => x.quote).join(' ')).toLowerCase().includes(q)
-    );
-    let html = `<div class="card" style="margin-bottom:14px;border-left:4px solid #b58d3d">
-      <h3 style="margin:0">Cross-Industry Search: “${{esc(q)}}” — ${{hits.length}} attested links across ${{new Set(hits.map(x=>x.industry_id)).size}} industries</h3>
-    </div>`;
-    if (!hits.length) {{
-      document.getElementById('ind-content').innerHTML = html + '<div class="card">No matching commodity-industry links found.</div>';
-      return;
-    }}
-    html += `<div class="card"><table><thead><tr>
-      <th style="width:210px">Industry</th>
-      <th style="width:210px">Commodity &amp; Role</th>
-      <th style="width:95px">Attestation</th>
-      <th>Primary-Source Quotes</th>
-    </tr></thead><tbody>`;
-    for (const r of hits) {{
-      const quotesHtml = (r.evidence_quotes || []).slice(0, 2).map(qt => `
-        <div class="def-quote" style="margin:0 0 5px 0;padding:5px 9px;font-size:0.8rem">
-          “${{esc(qt.quote)}}” <a target="_blank" href="${{esc(qt.uri)}}">[${{esc(qt.citation)}} ↗]</a>
-        </div>`).join('');
-      html += `<tr>
-        <td><a href="#" onclick="selectIndustry('${{r.industry_id}}');return false;" style="font-weight:700">${{esc(r.industry_label)}}</a></td>
-        <td>
-          <a href="#" onclick="jumpToConcept('${{r.commodity_id}}');return false;" style="font-weight:700">${{esc(r.commodity_label)}}</a>
-          <div style="margin-top:2px"><span class="badge b-tag">${{esc(r.production_role_label)}}</span></div>
-        </td>
-        <td><span class="badge b-exact">${{r.book_count}}b / ${{r.mention_count}}m</span></td>
-        <td>${{quotesHtml}}</td>
-      </tr>`;
-    }}
-    html += '</tbody></table></div>';
-    document.getElementById('ind-content').innerHTML = html;
-    return;
-  }}
-
-  const rows = END_USES.filter(x => x.industry_id === activeIndId);
-  const meta = IND_META[activeIndId] || {{ label: activeIndId, desc: '' }};
-  const l1n = rows.filter(x => x.attestation_basis === 'customs_enumerated').length;
-  const docn = rows.length - l1n;
-  const totM = rows.reduce((s, x) => s + (x.mention_count || 0), 0);
-  const totQ = rows.reduce((s, x) => s + (x.evidence_quotes || []).length, 0);
-
-  let html = `
-    <div class="card" style="margin-bottom:14px;border-left:4px solid var(--line)">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-        <h3 style="margin:0;font-size:1.15rem">${{esc(meta.label)}} <span class="mono" style="font-weight:400;color:var(--muted)">(${{activeIndId}})</span></h3>
-        <div>
-          <span class="badge b-exact">${{rows.length}} Attested Inputs</span>
-          <span class="badge b-close">${{l1n}} Layer-1 Customs</span>
-          <span class="badge b-doc">${{docn}} Doc-Attested</span>
-          <span class="badge b-tag">${{fmt(totM)}} Keyword-Matched Sentences</span>
-          <span class="badge b-tag">${{fmt(totQ)}} Verbatim Quotes Shown</span>
-        </div>
-      </div>
-      <p style="margin:8px 0 0 0;color:var(--muted);font-size:0.86rem">${{esc(meta.desc)}}</p>
-    </div>
-  `;
-
-  for (const [rkey, rlbl, rcol] of ROLE_ORDER) {{
-    const rlist = rows.filter(x => x.production_role === rkey);
-    if (!rlist.length) continue;
-    html += `<div class="card" style="margin-bottom:14px;">
-      <h3 style="border-bottom:2px solid ${{rcol}};padding-bottom:6px;margin-bottom:10px;color:${{rcol}}">${{esc(rlbl)}} (${{rlist.length}})</h3>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:230px">Commodity</th>
-            <th style="width:105px">Tier / Rows</th>
-            <th style="width:95px">Attestation</th>
-            <th>Primary-Source Evidence Quotes (Ure 1840, Simmonds 1854/1892, McCulloch 1880, Mortimer 1823, Watt 1908)</th>
-          </tr>
-        </thead>
-        <tbody>`;
-    for (const r of rlist) {{
-      const tierBadge = r.attestation_basis === 'document_attested'
-        ? '<span class="badge b-doc">Doc-Attested</span>'
-        : r.attestation_basis === 'ledger_attested' ? '<span class="badge b-doc">Ledger-Attested</span>'
-        : r.attestation_basis === 'journal_attested' ? '<span class="badge b-doc">Journal-Attested</span>'
-        : `<span class="badge b-close">Layer-1</span><div class="mono" style="color:var(--muted);margin-top:2px">${{fmt(r.layer1_rows)}} rows</div>`;
-      const quotesHtml = (r.evidence_quotes || []).map(q => `
-        <div class="def-quote" style="margin:0 0 6px 0;padding:6px 10px;font-size:0.81rem">
-          “${{esc(q.quote)}}”
-          <div style="font-family:-apple-system,sans-serif;font-size:0.74rem;margin-top:3px">
-            — <a target="_blank" href="${{esc(q.uri)}}">${{esc(q.citation)}} ↗</a>
-          </div>
-        </div>
-      `).join('');
-      html += `
-        <tr>
-          <td>
-            <a href="#" onclick="jumpToConcept('${{r.commodity_id}}');return false;" style="font-weight:700">${{esc(r.commodity_label)}}</a>
-            <div class="mono" style="color:var(--muted)">${{r.commodity_id}}${{r.wikidata_qid ? ` · <a target="_blank" href="https://www.wikidata.org/wiki/${{r.wikidata_qid}}">${{r.wikidata_qid}}</a>` : ''}}</div>
-            <div style="font-size:0.74rem;color:var(--muted)">${{esc(r.commodity_group)}}</div>
-          </td>
-          <td>${{tierBadge}}</td>
-          <td>
-            <span class="badge b-exact">${{r.book_count}} book${{r.book_count>1?'s':''}}</span>
-            <div class="mono" style="color:var(--muted);margin-top:2px">${{r.mention_count}} matched sent.</div>
-          </td>
-          <td>${{quotesHtml}}</td>
-        </tr>`;
-    }}
-    html += `</tbody></table></div>`;
-  }}
-  document.getElementById('ind-content').innerHTML = html;
-}}
-
 function switchTab(name, btn) {{
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -2375,7 +2225,6 @@ function switchTab(name, btn) {{
   document.getElementById('tab-' + name).classList.add('active');
   if (name === 'vtree') buildVTreeData();
   if (name === 'hierarchy') buildTree();
-  if (name === 'industries') renderIndustries();
   if (name === 'places') renderPlaces();
   if (name === 'ledgers') renderLedgers();
   if (name === 'map') openMap();
