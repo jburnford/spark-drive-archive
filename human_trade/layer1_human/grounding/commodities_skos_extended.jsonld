@@ -573,7 +573,7 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "dcterms:created": {
-        "@value": "2026-12-30",
+        "@value": "2027-01-01",
         "@type": "xsd:date"
       },
       "owl:versionInfo": "7.2",
@@ -52775,6 +52775,14 @@
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
         }
+      ],
+      "oe:hasNarrowerKind/#resource": [
+        {
+          "@id": "htc:08/0832/#concept"
+        },
+        {
+          "@id": "htc:11/1177/#concept"
+        }
       ]
     },
     {
@@ -60728,6 +60736,12 @@
         "@value": "the inspissated juice of the liquorice root, boiled to a consistency [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 242]",
         "@language": "en"
       },
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0695 Liquorice): Liquorice juice has its own line in CUST 4 to 1870. From 1871 the ledgers enter root, juice and paste under one heading, 'Liquorice'.",
+          "@language": "en"
+        }
+      ],
       "oe:dictionarySource/#resource": [
         {
           "@id": "https://archive.org/details/b21780535/page/n242"
@@ -60744,6 +60758,16 @@
         },
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:15/1522/#concept"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:06/0695/#concept"
         }
       ]
     },
@@ -80054,11 +80078,22 @@
       "oe:theodoridisBucket/#resource": "raw_materials",
       "oe:sitcCode/#resource": "SITC4_54_Medicinal_Pharmaceutical",
       "oe:isAggregate/#resource": false,
+      "skos:editorialNote": [
+        {
+          "@value": "Curated link (narrower kind of htc:0695 Liquorice): Liquorice paste has its own line in CUST 4 from 1843 to 1870. From 1871 the ledgers enter root, juice and paste under one heading, 'Liquorice'.",
+          "@language": "en"
+        }
+      ],
       "oe:firstAttested/#resource": 1856,
       "oe:lastAttested/#resource": 1866,
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_hcpp_annual_statement_of_trade/#resource"
+        }
+      ],
+      "oe:narrowerKindOf/#resource": [
+        {
+          "@id": "htc:06/0695/#concept"
         }
       ]
     },
@@ -98728,6 +98763,10 @@
         {
           "@value": "Curated classification (group=grp_drugs_medicinal_botanicals): Named materia medica (castoreum, ginseng, cubebs, scammony, maidenhair, liquorice juice, quassia, cocculus indicus, serpentary, asafoetida, cantharides, hellebore, pipsissewa, ipecacuanha) left in the residual bin. Layer-1 observations: 9 rows, 1800–1800. Series: KEW_CUST 5 ×9. Units: CWTS (Hundredweights) ×9. Top routes: France → United Kingdom ×1; Italy → United Kingdom ×1; World → United Kingdom ×1; Germany → United Kingdom ×1.",
           "@language": "en"
+        },
+        {
+          "@value": "Curated link (same commodity as htc:0832 Liquorice Juice): Succus liquoritiae is the druggists' Latin for liquorice juice. CUST 4 uses it from 1809 to 1818 and 'Liquorice Juice' from 1820.",
+          "@language": "en"
         }
       ],
       "oe:firstAttested/#resource": 1800,
@@ -98735,6 +98774,11 @@
       "prov:hadPrimarySource": [
         {
           "@id": "oe:series_kew_cust_5/#resource"
+        }
+      ],
+      "oe:sameCommodityAs/#resource": [
+        {
+          "@id": "htc:08/0832/#concept"
         }
       ]
     },

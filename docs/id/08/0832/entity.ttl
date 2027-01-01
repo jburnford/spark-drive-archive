@@ -8,6 +8,7 @@
     rdfs:label "Liquorice Juice"@en ;
     skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
     skos:definition "the inspissated juice of the liquorice root, boiled to a consistency [P. L. Simmonds, The Commercial Dictionary of Trade Products (1892), scan p. 242]"@en ;
+    skos:editorialNote "Curated link (narrower kind of htc:0695 Liquorice): Liquorice juice has its own line in CUST 4 to 1870. From 1871 the ledgers enter root, juice and paste under one heading, 'Liquorice'."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0832" ;
     skos:prefLabel "Liquorice Juice"@en ;
@@ -21,8 +22,10 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1866"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/06/0695/#concept> ;
     <ontology/observationCount/#resource> "35"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
+    <ontology/sameCommodityAs/#resource> <id/15/1522/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" ;
     <ontology/substanceHead/#resource> "Liquorice Juice" ;
     <ontology/theodoridisBucket/#resource> "raw_materials" .
