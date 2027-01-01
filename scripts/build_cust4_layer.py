@@ -9,6 +9,8 @@ Output: layer2_llm/cust4/
           cust4_headings.tsv          every distinct heading, how it was read, which concept it maps to and why
           cust4_units.tsv             every unit spelling and its normalised key
           cust4_repeated_images.tsv   page images transcribed twice, and the copy left out of the layer
+          cust4_values_partly_read.tsv  values with unread digits that were used all the same, the witness that
+                                      allowed it and the range they can lie in (qa flag value_partly_read)
           cust4_values_withheld.tsv   commodity-years whose value total is known to be short or wrong, left out of
                                       charts and maps (qa flag value_withheld or year_withheld); see
                                       mark_values_withheld and curated_cust4_withheld.tsv
@@ -39,6 +41,7 @@ import csv
 import gzip
 import os
 import re
+import statistics
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -238,13 +241,16 @@ def read_heading(heading, quals, words):
     return s, sorted(set(found))
 
 
-def lsd_to_pounds(s, whole_pounds=False):
+def lsd_to_pounds(s, whole_pounds=False, tenths=False):
     """'117.1.8' (pounds.shillings.pence) -> decimal pounds, or ('', flag). With whole_pounds (ledgers that
-    write values in pounds only), a plain number is that many pounds."""
+    write values in pounds only), a plain number is that many pounds; with tenths (the official values of 1854),
+    114.7 is pounds and tenths of a pound."""
     s = (s or "").strip()
     if not s or s.lower() == "nil":
         return "", ""
     if whole_pounds and re.fullmatch(r"\d+", s):
+        return s, ""
+    if tenths and re.fullmatch(r"\d+\.\d", s):
         return s, ""
     m = re.fullmatch(r"(\d+)\.(\d{1,2})\.(\d{1,2})(?: (1/4|1/2|3/4))?", s)
     if not m:
@@ -677,10 +683,13 @@ def one_edit_variants(digits):
 
 def apply_hand_checked_figures(obs, flags_count):
     """curated_cust4_hand_checked_figures.tsv: record_id, field (amount or value), as_read, corrected, hand_source,
-    evidence. A figure read from the ledger that a hand transcription of the same page reads otherwise, where a
+    evidence. A figure read from the ledger that a hand transcription of the same page, or a person or model looking
+    at the page image again (hand_source "Page image, read <date>"), reads otherwise, where a
     second, independent check agrees with the hand reading: the ledger's own rate on the line (official values
     were a fixed rate per unit), its own sums (England + Scotland = Great Britain), or the countries adding up to
-    the ledger's abstract. A disagreement with the hand transcription alone is not enough: where the ledger's own
+    the ledger's abstract. Two such checks that do not depend on each other (the fixed rate to the penny, and the
+    country's written total) may also correct a value without the page (hand_source names both); one alone may not:
+    clerks sometimes priced a line wrongly. A disagreement with the hand transcription alone is not enough: where the ledger's own
     sums can be tested they mostly hold for this layer's reading. What the ledger shows as read is kept; an amount
     is corrected in amount_corrected, a value in value_pounds (or real_value_pounds). Every row must name a record
     whose figure is still the one read, so that a change in the layer stops the build rather than a wrong fix."""
@@ -701,10 +710,10 @@ def apply_hand_checked_figures(obs, flags_count):
                 continue
             r["amount_corrected"] = new
             before, after = old, new
-        elif field == "value":
-            pf = "value_pounds" if r.get("value_pounds") else "real_value_pounds"
+        elif field in ("value", "real_value"):            # real_value: a line of 1855-1869 that has both
+            pf = "value_pounds" if r.get("value_pounds") and field == "value" else "real_value_pounds"
             af = pf.replace("_pounds", "_as_printed")
-            p, flag = lsd_to_pounds(new, pf == "real_value_pounds" and "." not in new)
+            p, flag = lsd_to_pounds(new, "." not in old and "." not in new)  # 1855 and the real values: whole pounds
             if r[af].strip() != old or flag or not p:
                 problems.append(f"line {i}: {af} read is {r[af]!r}, not {old!r} (or {new!r} is not a sum of money)")
                 continue
@@ -712,7 +721,7 @@ def apply_hand_checked_figures(obs, flags_count):
             r[pf] = p
             field = pf
         else:
-            problems.append(f"line {i}: field must be amount or value, not {field!r}")
+            problems.append(f"line {i}: field must be amount, value or real_value, not {field!r}")
             continue
         r["qa_flags"] = ";".join(f for f in (r["qa_flags"], "figure_corrected_hand_checked") if f)
         flags_count["figure_corrected_hand_checked"] += 1
@@ -734,14 +743,14 @@ def reconcile_quantities_with_abstracts(obs, origin_xw, flags_count):
     """The abstracts give each article's quantity as well as its value (1870 on). Checked against the hand
     transcription of timber (1875-1899), the abstracts' quantities agree with it in 61 of 63 figures, so they are a
     sound total. Where the countries of an article, in one unit, add up to more or less than the abstract's
-    quantity, one line's quantity is corrected when (1) one figure, one slip away from the printed one (see
+    quantity, another figure is proposed for one line when (1) one figure, one slip away from the printed one (see
     one_edit_variants), makes the countries add up to the abstract to within one unit, and no other line or slip
     does; and (2) the line's own value supports the new figure: with it, the line's value per unit is within
     QTY_RATE_FACTOR of the median of the other countries' (at least three of them) and nearer to it than before.
     The second test is needed for quantities: without it a digit added to a small line too often makes up a gap
     left by lines missing or mapped elsewhere, giving a line a price one tenth of every other country's.
-    Only plain whole-number quantities are tested. The figure as read stays in amount_as_printed and
-    amount_numeric; the corrected one is written to amount_corrected."""
+    Only plain whole-number quantities are tested. The proposals are leads and change nothing: see
+    reconcile_with_abstracts. Read on the page, 19 of 35 were wrong, 4 right and the rest not settled."""
     def unit_key(u):
         return re.sub(r"s$", "", (u or "").strip())
 
@@ -795,9 +804,7 @@ def reconcile_quantities_with_abstracts(obs, origin_xw, flags_count):
         far0, far1 = max(p / q0 / med, med * q0 / p), max(p / q1 / med, med * q1 / p)
         if not (far1 <= QTY_RATE_FACTOR and far1 < far0):
             continue
-        r["amount_corrected"] = t
-        r["qa_flags"] = ";".join(f for f in (r["qa_flags"], "quantity_corrected_to_total") if f)
-        flags_count["quantity_corrected_to_total"] += 1
+        flags_count["lead: quantity against the abstract (not applied)"] += 1
         fixes.append({"year": r["year"], "record_id": r["record_id"], "source_file": r["source_file"],
                       "image_seq": r["image_seq"], "row_idx": r["row_idx"], "destination": r["destination"],
                       "origin_as_printed": r["origin_as_printed"], "heading_full": r["heading_full"],
@@ -812,14 +819,17 @@ def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
     """The later ledgers (and a few earlier pages) give, beside the countries, the ledger's own total of each article
     (an abstract, entered under "United Kingdom", "Abstract" or "All Countries", from 1870; other origins marked
     total, such as "Total of Gold and Silver", are not used as an article's total). Where the countries of an article add up to more or less
-    than that total, one line may have been misread. A line is corrected only when the evidence points to it alone:
+    than that total, one line may have been misread. Another figure is proposed when the evidence points to one line alone:
       exact    one figure, one slip away from the printed one (see one_edit_variants), makes the countries add up
                to the abstract to within a pound, and no other line or slip does;
       near     the countries exceed the abstract by at least 10,000 pounds and 2% of it, and one slip that lowers one
                line (and no other) removes 98% of the excess (other small slips remain);
       doubled  the excess is one line entered twice (same origin and figure): the second is kept as repeated_line.
-    Only the figures in pounds are changed; what the ledger shows as read (the *_as_printed columns) is kept, and
-    every change is listed in cust4_figure_corrections.tsv. For 1855-1869, which have no abstracts, the totals of
+    Only `doubled` changes a line. The other two are leads, written to cust4_total_leads.tsv. Until 2027-01-01 they were
+    applied, and most were wrong: where the printed Annual Statement or the country's own written total could decide, the
+    figure as read was right in 87 and the proposal in 30. An article rarely misses its total by one digit alone, and
+    among many lines some digit somewhere often fits the gap. A proposal is applied only through
+    curated_cust4_hand_checked_figures.tsv, once the page, the print or a second written total supports it. For 1855-1869, which have no abstracts, the totals of
     Layer 1's hand transcription of the Annual Statements stand in for them (load_hand_totals). The countries falling short of the abstract is not taken
     as evidence by itself: lines that are missing or mapped to another article do that."""
     cty, ab = defaultdict(list), defaultdict(float)
@@ -886,12 +896,11 @@ def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
                       "figure_before": pounds_str(before), "figure_after": pounds_str(nv) if rule != "doubled" else "",
                       "rule": rule, "slip": how, "countries_minus_total": f"{d:.0f}", "total": f"{a:.0f}",
                       "total_source": source})
-        flag = {"exact": "figure_corrected_to_total", "near": "figure_corrected_near_total",
-                "doubled": "line_entered_twice"}[rule] + ("_hand" if source == "hand_total" else "")
-        if rule == "doubled":
-            r["row_kind"] = "repeated_line"
-        else:
-            r[f] = pounds_str(nv)
+        if rule != "doubled":
+            flags_count["lead: value against the article's total (not applied)"] += 1
+            continue
+        flag = "line_entered_twice" + ("_hand" if source == "hand_total" else "")
+        r["row_kind"] = "repeated_line"
         r["qa_flags"] = ";".join(x for x in (r["qa_flags"], flag) if x)
         flags_count[flag] += 1
     return fixes
@@ -899,6 +908,188 @@ def reconcile_with_abstracts(obs, origin_xw, flags_count, hand_totals):
 
 SUMMARY_MIN_LINES, SUMMARY_DISTINCT_SHARE, SUMMARY_HEADED_SHARE = 4, 0.8, 0.15
 FACING_MIN_LINES, FACING_MATCH_SHARE = 5, 0.3
+
+
+TENTHS_YEARS = ("1854",)  # the ledger of 1854 writes official values in pounds and tenths ("12853.6")
+PARTLY_READ_SPREAD = 0.01  # a value with unread digits is used when those digits cannot change it by more than this
+PARTLY_READ_STEADY = 2.5   # the rate can choose between readings only where the middle half of the lines span less than this
+PARTLY_READ_RATE = 2.5     # and its value per unit is within this factor of the other lines' median (three or more)
+
+
+def apply_value_columns(obs, flags_count):
+    """curated_cust4_value_columns.tsv: page ranges where the transcription put one printed column's figures in
+    another's field. CUST 4/46 (1851) has pages rewritten on forms printed for 1858, whose official-value column is
+    blank; their "Real or Computed Value" was recorded as the official value. The figures are moved to the column
+    they were printed in. A range that matches no value stops the build."""
+    path = OUT / "curated_cust4_value_columns.tsv"
+    for i, x in enumerate(read_tsv(path), 2):
+        if (x["recorded_as"], x["printed_as"]) != ("official_value", "real_value") or not x["rationale"].strip():
+            raise SystemExit(f"curated_cust4_value_columns.tsv line {i}: only official_value -> real_value, with a rationale")
+        n = 0
+        for r in obs:
+            if r["vol_id"] != x["vol_id"] or not int(x["image_from"]) <= int(r["image_seq"] or 0) <= int(x["image_to"]):
+                continue
+            if r.get("real_value_as_printed"):
+                raise SystemExit(f"curated_cust4_value_columns.tsv line {i}: {r['record_id']} already has a real value")
+            if not r.get("value_as_printed"):
+                continue
+            r["real_value_as_printed"], r["real_value_pounds"] = r["value_as_printed"], r["value_pounds"]
+            r["value_as_printed"] = r["value_pounds"] = ""
+            fl = ["real_" + f if f in ("value_not_lsd", "value_lsd_out_of_range") else f
+                  for f in r["qa_flags"].split(";") if f]
+            r["qa_flags"] = ";".join(fl + ["value_column_corrected"])
+            flags_count["value_column_corrected"] += 1
+            n += 1
+        if not n:
+            raise SystemExit(f"curated_cust4_value_columns.tsv line {i}: no value in {x['vol_id']} {x['image_from']}-{x['image_to']}")
+
+
+def partial_readings(printed):
+    """The pounds a value with unread digits can stand for, as [(how, lowest, highest)]. The transcription writes
+    [?] both for a digit it could not read (451615[?]: 4,516,150 to 4,516,159) and, less often, after a digit it
+    doubts (22080[?]: 22,080), so where it ends the figure both readings are given; they differ tenfold and the
+    evidence has to choose. Inside a figure only the first is given: of three such values looked up on the page images
+    (2026-12-31), two with a doubted digit inside (1[?]148, 6[?]210) were wrong when the mark was simply dropped. Empty when the pounds are not written in digits and [?] alone."""
+    m = re.fullmatch(r"((?:\d|\[\?\])+)(\.[^.]*\.[^.]*)?", (printed or "").strip().replace(",", ""))
+    if not m or not re.match(r"\d", m.group(1)):
+        return []
+    s = m.group(1)
+    if "[?]" not in s:
+        return [("pounds_read", int(s), int(s))] if m.group(2) else []
+    got = [("digit_unread", int(s.replace("[?]", "0")), int(s.replace("[?]", "9")))]
+    if re.fullmatch(r"\d+\[\?\]", s):
+        got.append(("digit_doubtful", int(s[:-3]), int(s[:-3])))
+    return got
+
+
+def read_partial_values(obs, origin_xw, flags_count):
+    """Values printed but not wholly read, used where what is unread hardly matters and a second witness agrees.
+
+    Without this a line of several million pounds counts as nothing because its last digit is lost in the gutter
+    (Tea from Bengal, 1889: 451615[?]). Three witnesses are used, all independent of the value's own digits:
+      total: the lines since the last total on the page, with this one, add up to the total printed below them. Where
+             one line of the group is unread, the total less the others is its value, taken if the digits that are
+             read agree with it (pounds_by_total). Where several are, each is taken at its lowest when the total
+             falls within what they can be together (within_total).
+      abstract: the article's readable lines and these, at their lowest, add up to the ledger's own total of the
+             article at the end of the volume, to within a tenth of what is being added (abstract_agrees). It is what
+             settles 1870, whose lines have no quantities and lose their last digit in the gutter.
+      rate : the value per unit is within PARTLY_READ_RATE of the median of the commodity's other lines in that year
+             and unit (three or more), and the unread digits cannot change the value by more than PARTLY_READ_SPREAD
+             (rate_agrees). Where the digits leave two readings, the commodity's price must also be steady: the upper
+             quartile of the lines no more than PARTLY_READ_STEADY times the lower. (Metal, unenumerated, 1897,
+             1[?]148, is 18,148 on the page; its mixed goods have no usual price and "agreed" with 1,148.) The lowest
+             value is used, the unread digits as 0.
+    What was printed stays in value_as_printed. Returns one row per value for cust4_values_partly_read.tsv."""
+    scales = cust4_units.load_scales()
+
+    def pounds(r):
+        return r.get("value_pounds") or r.get("real_value_pounds")
+
+    def field(r):
+        return "value_pounds" if r.get("value_as_printed") else "real_value_pounds"
+
+    def unread(r):
+        return not pounds(r) and any(f in r["qa_flags"].split(";") for f in UNREAD_VALUE)
+
+    rates, groups, run = defaultdict(list), [], defaultdict(list)
+    place = None
+    for r in obs:
+        here = (r["vol_id"], r["image_seq"])
+        if here != place:
+            place, run = here, defaultdict(list)
+        if r["row_kind"] == "country_total":
+            if pounds(r):
+                groups.append((float(pounds(r)), run[r["destination"]]))
+            run[r["destination"]] = []
+        elif r["row_kind"] == "entry":
+            run[r["destination"]].append(r)
+            if pounds(r):
+                q = cust4_units.read_quantity(r["amount_corrected"] or r["amount_as_printed"], r["unit_norm"], scales)
+                if q and q[1]:
+                    rates[r["year"], r["concept_id"], q[0], r["destination"]].append(float(pounds(r)) / float(q[1]))
+    done = {}
+
+    def take(r, value, how, rule, low, high, witness):
+        done[r["record_id"]] = {
+            "year": r["year"], "record_id": r["record_id"], "destination": r["destination"],
+            "origin_as_printed": r["origin_as_printed"], "heading_full": r["heading_full"],
+            "concept_id": r["concept_id"], "amount_as_printed": r["amount_as_printed"],
+            "unit_as_printed": r["unit_as_printed"], "field": field(r),
+            "as_printed": r["value_as_printed"] or r["real_value_as_printed"], "value_used": pounds_str(value),
+            "reading": how, "rule": rule, "lowest": low, "highest": high, "witness": witness}
+        r[field(r)] = pounds_str(value)
+        r["qa_flags"] = ";".join(x for x in (r["qa_flags"], "value_partly_read") if x)
+        flags_count["value_partly_read"] += 1
+
+    for total, rows in groups:
+        missing = [r for r in rows if unread(r)]
+        if not missing or len(rows) < 2:
+            continue
+        rest = total - sum(float(pounds(r)) for r in rows if pounds(r))
+        opts = [partial_readings(r["value_as_printed"] or r["real_value_as_printed"]) for r in missing]
+        if not all(opts):
+            continue
+        if len(missing) == 1:
+            fits = [(how, lo, hi) for how, lo, hi in opts[0]
+                    if lo <= rest < hi + 1 and (how != "digit_unread" or digits_agree(missing[0], int(rest)))]
+            if len(fits) == 1:
+                how, lo, hi = fits[0]
+                take(missing[0], int(rest), how, "pounds_by_total", lo, hi, f"total {pounds_str(total)}")
+        else:
+            lows = [o[0] for o in opts]
+            if (sum(x[1] for x in lows) <= rest < sum(x[2] + 1 for x in lows)
+                    and sum(x[2] - x[1] for x in lows) <= max(10 * len(lows), PARTLY_READ_SPREAD * total)):
+                for r, (how, lo, hi) in zip(missing, lows):
+                    take(r, lo, how, "within_total", lo, hi, f"total {pounds_str(total)}")
+    articles = defaultdict(lambda: [0.0, 0.0, []])   # (year, division, concept): abstract, readable lines, unread lines
+    for r in obs:
+        if r["row_kind"] != "entry" or not r.get("concept_id") or r.get("mapping_basis") == "not_commodity":
+            continue
+        a = articles[r["year"], r["destination"], r["concept_id"]]
+        key = norm_key(r["origin_as_printed"])
+        if (origin_xw.get(key, {}).get("action") == "total" and int(r["year"]) >= 1870
+                and re.search(r"\b(united kingdom|abstract|all countries)\b", key)):
+            a[0] += float(pounds(r) or 0)
+        elif pounds(r):
+            a[1] += float(pounds(r))
+        elif unread(r):
+            a[2].append(r)
+    for (year, div, cid), (total, read, missing) in articles.items():
+        lows = [(partial_readings(r["value_as_printed"] or r["real_value_as_printed"]) or [("", 0, 10 ** 9)])[0]
+                for r in missing]
+        add = sum(x[1] for x in lows)
+        if (total and add and sum(x[2] - x[1] for x in lows) <= 0.1 * add
+                and abs(total - read - add) <= 0.1 * add):
+            for r, (how, lo, hi) in zip(missing, lows):
+                take(r, lo, how, "abstract_agrees", lo, hi, f"abstract {pounds_str(total)}, other lines {pounds_str(round(read))}")
+    for r in obs:
+        if r["row_kind"] != "entry" or not unread(r):
+            continue
+        q = cust4_units.read_quantity(r["amount_corrected"] or r["amount_as_printed"], r["unit_norm"], scales)
+        others = rates.get((r["year"], r["concept_id"], q[0], r["destination"]), []) if q and q[1] else []
+        if len(others) < 3:
+            continue
+        mid = statistics.median(others)
+        quart = statistics.quantiles(others, n=4)
+        steady = quart[0] > 0 and quart[2] <= PARTLY_READ_STEADY * quart[0]
+        fits = []
+        for how, lo, hi in partial_readings(r["value_as_printed"] or r["real_value_as_printed"]):
+            if lo <= 0 or hi - lo > PARTLY_READ_SPREAD * lo or mid <= 0 or (how != "pounds_read" and not steady):
+                continue
+            ratio = lo / float(q[1]) / mid
+            if 1 / PARTLY_READ_RATE <= ratio <= PARTLY_READ_RATE:
+                fits.append((how, lo, hi, ratio))
+        if len(fits) == 1:
+            how, lo, hi, ratio = fits[0]
+            take(r, lo, how, "rate_agrees", lo, hi, f"{ratio:.2f} of the median of {len(others)} lines")
+    return sorted(done.values(), key=lambda x: (x["year"], x["record_id"]))
+
+
+def digits_agree(rec, pounds):
+    """True when the digits read in a printed value stand in the same places in `pounds`."""
+    s = re.match(r"(?:\d|\[\?\])+", (rec["value_as_printed"] or rec["real_value_as_printed"]).strip().replace(",", "")).group(0)
+    return bool(re.fullmatch(s.replace("[?]", r"\d"), str(pounds)))
 
 
 WITHHELD_SHARE = 0.10  # a commodity's year is withheld when lines whose value cannot be read hide this share of it
@@ -1415,7 +1606,7 @@ def main():
                     checks["british+foreign=total", ok] += 1
                     if not ok:
                         qa.append("qty_british_plus_foreign_ne_total")
-            vp, vflag = lsd_to_pounds(v, whole)
+            vp, vflag = lsd_to_pounds(v, whole, r["year"] in TENTHS_YEARS)
             rp, rflag = lsd_to_pounds(rv, whole)
             dp, dflag = lsd_to_pounds(d)
             if vflag:
@@ -1499,9 +1690,14 @@ def main():
     apply_lines_under_wrong_heading(obs, labels, flags_count)
     for rec in obs:
         rec.setdefault("amount_corrected", "")
+    apply_value_columns(obs, flags_count)
     fixes = apply_hand_checked_figures(obs, flags_count)
+    partly = read_partial_values(obs, load_origin_crosswalk(), flags_count)
+    print("values partly read and used:", dict(Counter(x["rule"] for x in partly)))
     fixes += reconcile_with_abstracts(obs, load_origin_crosswalk(), flags_count, load_hand_totals(reg))
     fixes += reconcile_quantities_with_abstracts(obs, load_origin_crosswalk(), flags_count)
+    leads = [x for x in fixes if x["rule"] in ("exact", "near", "exact_quantity")]
+    fixes = [x for x in fixes if x["rule"] not in ("exact", "near", "exact_quantity")]
     print("figures corrected:", dict(Counter((x["field"].split("_")[0], x["rule"]) for x in fixes)))
     mark_abstract_lines(obs, load_origin_crosswalk(), flags_count)
     withheld = mark_values_withheld(obs, labels, flags_count)
@@ -1542,10 +1738,19 @@ def main():
     fix_cols = ["year", "record_id", "source_file", "image_seq", "row_idx", "destination", "origin_as_printed",
                 "heading_full", "concept_id", "field", "as_printed", "figure_before", "figure_after", "rule", "slip",
                 "countries_minus_total", "total", "total_source"]
-    with open(OUT / "cust4_figure_corrections.tsv", "w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fix_cols, delimiter="\t", lineterminator="\n")
+    for name, rows_ in (("cust4_figure_corrections.tsv", fixes), ("cust4_total_leads.tsv", leads)):
+        with open(OUT / name, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=fix_cols, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows_)
+
+    pr_cols = ["year", "record_id", "destination", "origin_as_printed", "heading_full", "concept_id",
+               "amount_as_printed", "unit_as_printed", "field", "as_printed", "value_used", "reading", "rule", "lowest",
+               "highest", "witness"]
+    with open(OUT / "cust4_values_partly_read.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=pr_cols, delimiter="\t", lineterminator="\n")
         w.writeheader()
-        w.writerows(fixes)
+        w.writerows(partly)
 
     wh_cols = ["year", "concept_id", "concept_label", "reason", "ledger_lines", "lines_value_unread", "value_read",
                "value_unread_estimate", "share_unread_estimate", "example_record", "example_origin",

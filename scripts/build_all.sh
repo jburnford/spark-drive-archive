@@ -12,6 +12,9 @@ PY="${PYTHON:-python3}"
 "$PY" human_trade/scripts/build_skos_v4.py               # customs vocabulary (+ curated tables)
 "$PY" scripts/build_commodity_gazetteer.py               # document-attested tier, gazetteer, extended vocabulary
 "$PY" scripts/build_cust4_layer.py                       # Layer 2: CUST 4 ledgers (needs OE_CUST4_ROOT)
+"$PY" scripts/compare_cust4_national_totals.py           # CUST 4: each year against the published total of imports
+"$PY" scripts/check_cust4_official_rates.py             # CUST 4: lines before 1856 to look at again (no figure is changed)
+"$PY" scripts/check_cust4_country_totals.py            # CUST 4: each country against the total written under it
 "$PY" scripts/build_port_gazetteer.py                    # ports of the timber lists and CLIWOC logbooks (needs OE_TTJ_ROOT, OE_CLIWOC_ROOT)
 "$PY" scripts/flag_inland_ports.py                       # coast, lake, river or neither for each port (needs OE_NATURAL_EARTH_ROOT)
 "$PY" scripts/export_linked_places.py                    # port gazetteer in Linked Places format (for the World Historical Gazetteer)

@@ -2,28 +2,28 @@
 
 Made by `scripts/link_cust4_urquhart_ports.py`. See README.md (section *Supplying ports*) for the method.
 
-The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,188 flows (origin and commodity), £481,731,975 declared value, from 112 origins.
+The 1899 ledger, lines mapped to a commodity, without the abstract for all countries: 7,206 flows (origin and commodity), £483,024,191 declared value, from 112 origins.
 
 ## Coverage by value
 
 | link_status | value | share |
 |---|---:|---:|
-| ports_found | £454,790,143 | 94.4% |
-| no_port_exports_it | £24,371,963 | 5.1% |
+| ports_found | £456,073,037 | 94.4% |
+| no_port_exports_it | £24,381,285 | 5.0% |
 | ports_without_export_lists | £876,408 | 0.2% |
 | region_without_ports | £0 | 0.0% |
 | no_urquhart_ports | £1,693,461 | 0.4% |
 
 | strongest match | value | share |
 |---|---:|---:|
-| same_concept | £147,421,996 | 30.6% |
-| same_commodity | £20,190,569 | 4.2% |
+| same_concept | £147,747,784 | 30.6% |
+| same_commodity | £20,190,599 | 4.2% |
 | includes_kind | £6,767,846 | 1.4% |
-| term_covers_group | £45,372,118 | 9.4% |
-| same_group | £195,860,120 | 40.7% |
-| term_covers_sector | £17,302,020 | 3.6% |
-| residual_heading_in_group | £21,875,474 | 4.5% |
-| none | £26,941,832 | 5.6% |
+| term_covers_group | £45,372,175 | 9.4% |
+| same_group | £196,757,439 | 40.7% |
+| term_covers_sector | £17,311,720 | 3.6% |
+| residual_heading_in_group | £21,925,474 | 4.5% |
+| none | £26,951,154 | 5.6% |
 
 Origins with no port in Urquhart: Channel Islands (£1,526,618); Madeira (£64,444); Gibraltar (£48,805); Whale Fisheries:- Northern (£35,592); Western coast of Africa not particularly designated (£11,316); Western Coast of Africa not particularly designated (£4,327); Spanish Possessions in Western Africa (Including Fernando Po) (£2,113); St. Helena (£246)
 
@@ -98,14 +98,14 @@ The thirty largest commodities, and the share of their value whose origin has at
 | Indian Corn or Maize | £12,918,025 | 100% |
 | Wheat Meal and Flour | £10,700,955 | 100% |
 | Tea | £10,620,127 | 98% |
-| Bacon | £10,399,601 | 93% |
+| Bacon | £10,399,664 | 93% |
 | Sugar Other Sorts including Sugar Candy | £9,417,758 | 100% |
 | Goods Unenumerated Manufactured | £8,980,956 | 0% |
 | Oxen and Bulls | £8,470,767 | 100% |
 | Silk Manufactures Broad Stuffs of Silk or Satin | £8,042,123 | 100% |
 | Beef Fresh | £7,345,264 | 98% |
 | Woollen Manufactures | £6,283,992 | 99% |
-| Caoutchouc | £5,929,405 | 83% |
+| Caoutchouc | £5,929,435 | 83% |
 | Cheese | £5,503,025 | 75% |
 | Mutton Fresh | £5,439,917 | 100% |
 | Iron Ore Including Chrome | £5,374,888 | 99% |
