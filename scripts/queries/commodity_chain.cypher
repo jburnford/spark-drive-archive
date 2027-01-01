@@ -82,7 +82,8 @@ RETURN c.label AS input, p.name AS port, editions,
             ELSE '' END AS change, printed
 ORDER BY input, port;
 
-// 4. Text claims (first pass, Qwen): where the input was produced or shipped, by period of printing
+// 4. INDEX ONLY, not evidence: pages where a model (Qwen) read that the input was produced or shipped at a place.
+//    About one claim in ten may be wrong. Read the page before using any of them.
 MATCH (c:Commodity)-[:USED_IN]->(:Industry {label: $industry})
 MATCH (c)-[:SAME_GOODS_AS*0..3]-(x:Commodity)
 OPTIONAL MATCH (x)-[:INCLUDES*0..3]->(down:Commodity)
@@ -109,8 +110,8 @@ MATCH (k)-[n:NAMES_PLACE]->(p:Place)
 WITH c, how, p, CASE WHEN k.year_printed IS NULL THEN 'undated' WHEN k.year_printed <= 1885 THEN 'to 1885'
                 WHEN k.year_printed <= 1915 THEN '1886-1915' ELSE 'after 1915' END AS period,
      count(DISTINCT left(k.quote, 80)) AS claims, collect(DISTINCT k.volume_id + ' p.' + k.page)[0..3] AS e_g
-RETURN c.label AS input, how, period, p.label AS place, claims, e_g
-ORDER BY input, how, period, claims DESC;
+RETURN c.label AS input, how, period, p.label AS place, claims AS pages_to_read, e_g
+ORDER BY input, how, period, pages_to_read DESC;
 
 // 5. The Economist's weekly London market reports: which places were printed with the input, by period.
 //    issues = weekly reports naming the place with it; compare with issues_read, since coverage varies by year.
@@ -121,7 +122,7 @@ UNWIND xs AS s
 MATCH (m:MarketReport)-[:OF]->(s)
 MATCH (m)-[:NAMES_PLACE]->(p:Place)
 WITH c, p, CASE WHEN m.year <= 1860 THEN '1843-1860' WHEN m.year <= 1880 THEN '1861-1880'
-                WHEN m.year <= 1893 THEN '1881-1893' ELSE '1908-1915' END AS period, m
+                WHEN m.year <= 1893 THEN '1881-1893' WHEN m.year <= 1907 THEN '1894-1907' ELSE '1908-1916' END AS period, m
 ORDER BY m.issues DESC
 WITH c, p, period, sum(m.issues) AS issues, min(m.year) AS first, max(m.year) AS last,
      collect(m.example_date + ', scan ' + m.example_scan_page + ': ' + m.example)[0] AS e_g

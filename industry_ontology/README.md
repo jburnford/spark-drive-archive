@@ -26,6 +26,7 @@ never an output.
 | `curated_v5_reading_list.tsv` | lead that is not yet evidence (v4 hypotheses and unread candidates): where to look, and what to look for |
 | `curated_v5_retired_ids.tsv` | draft process id folded or split by the review, and what replaced it |
 | `curated_v5_materials.tsv`, `curated_v5_material_commodity_crosswalk.tsv`, `curated_v5_sectors.tsv` | material, its mapping to a commodity heading, sector; carried over from v4, with materials since split, added and remapped by the scripts in `migration/` |
+| `curated_v5_change_places.tsv` | place of a change statement: where it was felt (`felt_at`), and where the goods came from before and after (`older_source`, `newer_source`), as the polity of its time; `relation = wider` where the place is wider than the words |
 | `curated_v5_definitions.tsv` | definition, scope note, exclusion note and period names of a process or material |
 | `curated_v5_changes.tsv` | change statement: one source saying something was introduced, joined, gained on another, replaced it, declined, ended, moved its supply, changed its function or persisted; with the quote, how its date is known, what became of the older thing, and a check against other evidence |
 | `curated_v5_meanings.tsv` | sense of a word that meant different things at different times (soda, terra japonica, finery, steel) |

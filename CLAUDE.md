@@ -41,13 +41,16 @@ and a **year** (of the trade, or of the printing).
 | Port gazetteer | one entity per port across TTJ, CLIWOC, Lloyd's, Urquhart, enslaved.org | `ports/port_gazetteer.tsv`, `port_name_variants.tsv` | port, QID |
 | Text claims (first pass) | Qwen-read claims from period books: produced_in, exported_from, shipped_via… with verbatim quotes | `reviews/2026-12-11/text_pilot/runs/*/claims.jsonl`, `increments/*/claims.jsonl` (untracked); place decisions in `curated_calico_text_place_links.tsv`; printing year of each volume in `layer2_llm/text/text_volumes.tsv` | printed commodity, printed place, volume year |
 | Raw OCR | the full text the claims came from; always grep it before trusting a claim's absence | spark: `/mnt/data/jic823/trade_sources/_ocr_chandra2/` | volume, page |
+| *Economist* events and leads | dated events in trades and supplies, with quotes: 1,513 checked events; leads from a local model, unread | `layer2_llm/economist/economist_events*.tsv`, `economist_leads*.tsv.gz` | concept or substance, place, year |
 | Archive pages | counts of pages naming a commodity and place in archival collections | `layer2_llm/archive/` | concept, place, year |
 | *The Economist* | weekly London market reports, 1843–93 and 1908–15 (growing): goods by origin and year; prices quoted in prose (trial); pages holding price tables | `layer2_llm/economist/` | concept, place, port, year |
 | *Tropical Agriculturist* | fertilisers named by year; Ceylon fertiliser imports | `layer2_llm/ta/` | concept, year |
 | *Timber Trades Journal* | timber shipments between ports, 1874–1900 (counts, not quantities) | `layer2_llm/ttj/` | port, concept, year |
 | Lloyd's Register | ship entities across 81 volumes, 1830-1900 | own repo [jburnford/lloyds_register](https://github.com/jburnford/lloyds_register) (code + derived tables); `lloyds_ships/` here is a frozen copy | ship, port |
 
-Text claims are finding aids, not findings: check each one you use against its quote and page.
+Text claims are finding aids, not findings: check each one you use against its quote and page. Anything a model read in a first pass
+(Qwen) is an index only (user, 2026-12-30): it carries the label `IndexEntry` in the graph and never supports a finding by itself.
+The Economist's weekly reports (`MarketReport`) are parsed by rule, not by a model; the graph takes only rows with two or more issues in the year.
 
 ## The working graph (start here for any cross-layer question)
 
@@ -76,7 +79,8 @@ text claims (with quote, page and printing year), all tied to places and sources
   `(Flow|Listing|Claim)-[:IN]->(Source)`, `(Commodity)-[:USED_IN]->(Industry)` (inputs),
   `(Commodity)-[:PRODUCT_OF]->(Industry)` (goods the industry makes, such as quinine; never counted as inputs),
   `(Commodity)-[:SAME_GOODS_AS|INCLUDES]-(Commodity)`, `(Commodity)-[:FORM_OF]->(Substance)`,
-  `(Claim)-[:OF_SUBSTANCE]->(Substance)`. Details in `scripts/build_graph.py`.
+  `(Claim)-[:OF_SUBSTANCE]->(Substance)`. `(Change)-[:FELT_AT|OLDER_SOURCE|NEWER_SOURCE]->(Place)` joins a dated change to where it
+  was felt and where the goods came from before and after. Details in `scripts/build_graph.py`.
   Slice 2 (`scripts/graph_slice2.py`, read its docstring before using a path):
   `(Works)-[:CLASSED_AS]->(MapIndustry)-[:MAY_BE_TRADE]->(Trade)<-[:IN_TRADE]-(Process)-[:TAKES|YIELDS]->(Material)-[:MAPS_TO]->(Commodity)`,
   `(Firm)-[:NAMED_AT]->(Works)`, `(MapIndustry)-[:WITHIN]->(Industry)`, `(TtjRoute)-[:FROM_PORT|TO_PORT]->(Port)`,
@@ -88,6 +92,9 @@ text claims (with quote, page and printing year), all tied to places and sources
   `(MarketReport)-[:NAMES_PLACE]->(Place)`: in how many of that year's *Economist* market reports a place was printed with a commodity
   (`issues` of `issues_read`; `issues_produce` leaves out the Commercial Epitome of 1849-1878, so compare years on that). It is evidence that London knew the origin, not a quantity; the paper added and dropped lines, so
   silence is not a fall in trade.
+- **Events and leads from *The Economist*** (`scripts/graph_events.py`): `(Event)-[:ABOUT {side, relation}]->(Commodity|Substance)`,
+  `(Event)-[:AT_PLACE {role}]->(Place)`, `(Event)-[:BEARS_ON]->(Change)`, `(Event)-[:IN]->(Source)`; a lead has the same ties under its own names,
+  `LEAD_ABOUT`, `LEAD_AT`, `LEAD_IN`. Read the next section before using either.
 - **What the graph was built from:** `MATCH (g:GraphMeta) RETURN g;` gives the commit, branch, whether files were
   uncommitted, the build time and the ledger years. Compare it with your checkout before calling a value missing:
   an old checkout shows less than the graph.
@@ -108,6 +115,28 @@ text claims (with quote, page and printing year), all tied to places and sources
   own name ("rubber", "tin"; broad groups such as *wood* or *seed* excluded). Names that reach none are listed in `build/graph/claim_commodities_unlinked.tsv`, so absence in the graph is
   not absence in the sources: grep the raw OCR. Urquhart's broad terms (*gum*, *grain*) reach a
   commodity group, not a concept (`Listing.target_level`).
+
+## Leads are not facts
+
+*The Economist* is in the graph in two tiers. They are kept apart on purpose.
+
+- **`Event`** (`review_status` `checked_two_readers`): drafted from the passage by one reader and tested against it by another. Both read the OCR text,
+  not the page image. Use it as a dated passage, cite the issue and page, and open `page_url` before printing a figure from it.
+- **`Lead`** (`review_status` `qwen_lead_unread`): written by a local model and read by nobody. The quote is in the text word for word; everything
+  else (what replaced what, where, when, why) is the model's reading and is sometimes wrong.
+  Of 40 leads of batch 4 read against their passages, about 37 say what the passage says and 9 or 10 are not worth reading. Leads the builder marks
+  `set_aside` (forecasts, opinion, one season's crop with no cause) stay in the table and are not in the graph.
+
+When you meet a lead:
+
+1. Treat it as a pointer to a passage. **Read the quote, then the passage around it** (`page_url`, or the OCR volume `volume_id` on spark), before you say
+   anything that rests on it.
+2. Never report a lead as a finding, never put one in a table, map, caption or page text, and never count leads as if they were events. "Forty leads mention jute"
+   is a fact about the model, not about jute.
+3. Look first at `doubts` (words the model used that are not in the passage) and at `status` and `certainty`: a prospectus, a forecast and a fact read alike.
+4. If the passage bears it out, say so in your answer with the issue and page, and offer to promote it: write it as an event, have a second reader test it,
+   and rebuild. Do not edit the graph, and do not change a lead's `review_status` without that second reading.
+5. Silence proves nothing: the model misses events, and only some issues have been read.
 
 ## Commodity-chain recipe
 

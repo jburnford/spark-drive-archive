@@ -8,6 +8,7 @@
     rdfs:label "Wool Sheep and Lambs"@en ;
     skos:broadMatch <http://vocab.getty.edu/aat/300014074>, <http://www.wikidata.org/entity/Q42329>, <http://zbw.eu/stw/descriptor/14130-3> ;
     skos:broader <id/sub/sub_animal_fib_wd_q42329/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0021 Wool): Sheep's and lambs' wool is the main kind under the ledgers' class heading 'Wool', and what the market reports mean by 'Wool'."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0050" ;
     skos:prefLabel "Wool Sheep and Lambs"@en ;
@@ -17,10 +18,12 @@
     <ontology/ghostAcresDomain/#resource> "fibres_textiles" ;
     <ontology/groundingStatus/#resource> "grounded_wikidata_v4" ;
     <ontology/harvestMode/#resource> "animal_husbandry" ;
+    <ontology/hasNarrowerKind/#resource> <id/11/1172/#concept>, <id/15/1581/#concept> ;
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_pasture" ;
     <ontology/lastAttested/#resource> "1906"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/00/0021/#concept> ;
     <ontology/observationCount/#resource> "495"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_26_Textile_Fibres" ;

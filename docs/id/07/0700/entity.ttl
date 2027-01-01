@@ -8,6 +8,7 @@
     rdfs:label "Lead Pig"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_4235>, <http://vocab.getty.edu/aat/300011022>, <http://www.wikidata.org/entity/Q708>, <http://zbw.eu/stw/descriptor/14294-1> ;
     skos:broader <id/sub/sub_metals_sem_wd_q708/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0267 Lead Pig and Sheet): Pig lead has its own line in CUST 4 from 1820 to 1842; from 1843 the ledgers enter it with sheet lead as 'Lead, Pig and Sheet', later 'Pig or Sheet'. Small separate lines of pig lead recur after 1862."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0700" ;
     skos:prefLabel "Lead Pig"@en ;
@@ -22,6 +23,7 @@
     <ontology/landBasis/#resource> "mineral" ;
     <ontology/lastAttested/#resource> "1901"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
+    <ontology/narrowerKindOf/#resource> <id/02/0267/#concept> ;
     <ontology/observationCount/#resource> "47"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "smelted_semi" ;
     <ontology/sitcCode/#resource> "SITC4_67_68_Metals" ;

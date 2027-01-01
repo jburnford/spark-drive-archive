@@ -6,18 +6,22 @@ OCR, so everything here is rebuilt from ocr_13 rather than kept.
 
 ## Market reports for the graph (2026-12-26)
 
-Run after `parse_economist.py`, on whatever OCR there is (3,956 volumes on 28 December 2026: 1843 to October 1900, and 1908–1915):
+Run after `parse_economist.py`, on whatever OCR there is (1843 to spring 1916 on 30 December 2026):
 
     python3 scripts/build_economist_market_layer.py                     # 12 s
     python3 scripts/economist_prose_prices.py                           # 6 s
     python3 scripts/economist_price_tables.py --ocr-root <ocr_13>       # 1 min
 
 - `economist_market_reports.tsv.gz`: commodity x place x year, with the number of weekly issues that print them together, an
-  example, its date and scan page. 25,295 rows, 192 commodities, 263 places. `curated_economist_group_goods.tsv` reads the
+  example, its date and scan page. 23,930 rows, 189 commodities, 279 places. `curated_economist_group_goods.tsv` reads the
   mixed paragraphs (OILS, METALS, DRUGS…) good by good; `curated_economist_not_origins.tsv` holds pairs that are not origins.
-  The graph takes pairs printed in at least 10 issues over all years (20,342 rows). Of 60 of those rows read against their
-  text, 5 or 6 were wrong: a destination or a duty, or a good taken from the next line. One since fixed was "British
-  plantation" sugar read as British. Rows with one issue and a rare pair are wrong much more often: about 4 in 10.
+  **The graph takes a row only if the pair is printed in at least 10 issues over all years and in at least 2 of that year
+  (15,801 rows).** On 30 December 2026 every good-place pair was read in context (about 1,000), after a sample had shown 11% of rows
+  wrong; buyers, markets, destinations, duties and goods run on from the line before are now left out. Two independent
+  readers then graded 200 rows each, drawn at random: 5 and 4 were wrong (2%), 3 and 2 could not be settled. The causes
+  they found have since been fixed as well. Rows resting on one issue were 9% wrong (4 of 45): they stay here as finding
+  aids and are not in the graph. `curated_economist_dated_places.tsv` gives the item a place had in earlier years
+  (Company rule in India to 1858). Trinidad keeps the one colony item the ledgers use for all years.
 - `economist_market_years.tsv`: issues reporting on each commodity, and issues read, by year. The paper changed what it
   printed, so compare both columns, and never read silence as a fall in trade.
 - `economist_prose_prices.tsv` (a trial): prices quoted in the prose for Scotch pig iron, American spirits of turpentine,
@@ -38,7 +42,9 @@ often on several goods. Its 26,312 paragraphs are read as section `epitome`. It 
 silk (1,327, 939) and wool (1,434, 1,049). Most other goods gain little.
 - A place is given to a good only if both stand in one sentence, or the notice names a single good. Of two samples of 45 rows read
   against their text, about 7 of the first and 5 of the second (after curating) were wrong or doubtful, mostly foreign markets (France, Holland) read as sources.
-  `curated_economist_not_origins.tsv` now has a `section` column: EPITOME rows hold only here.
+  `curated_economist_not_origins.tsv` now has a `section` column: EPITOME rows hold only here. It also has `from_year` and `to_year` (blank: every year).
+- Reports on cotton, wool, silk and jute run on to the cloth trade, whose places are buyers. `cloth_trade()` leaves those places out ("Turkey red
+  goods", "stocks of shirtings in China"), and places the fibre was sent to.
 - It ends in 1878, so a count over all sections drops there. **To compare years use `issues_produce`**, which leaves the Epitome out;
   `issues` is for whether a good was reported at all.
 - Indigo also had a section of its own ("INDIGO." on a line, letterspaced in some issues, mostly 1845-1853), read as section `own` (302 paragraphs).

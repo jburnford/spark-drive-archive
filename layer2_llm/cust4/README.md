@@ -17,8 +17,15 @@ A new volume needs no code change unless its column layout is new; an unknown la
 | `cust4_review_queue.tsv` | Headings with no concept yet, largest first, with candidate concepts. |
 | `cust4_units.tsv` | Every unit spelling and its normalised key. |
 | `cust4_repeated_images.tsv` | Page images transcribed twice: each image left out of the layer, the image of the same page that is kept, and how many of their lines are the same. Regenerated on every build. |
-| `cust4_figure_corrections.tsv` | Every figure corrected: against the ledger's totals (the countries of an article did not add up to it) or against a hand transcription, with the figure as read, the one used, the slip, and the total or source checked against. Regenerated on every build; see *Checks against the ledgers' totals*. |
-| `curated_cust4_hand_checked_figures.tsv` | Figures read here that a hand transcription of the same page reads otherwise, where a second check (the line's rate, the ledger's own sums, or the abstract) agrees with the hand reading; with the evidence for each. A row whose figure is no longer the one read stops the build. |
+| `cust4_values_partly_read.tsv` | Values with unread digits that are used all the same (flag `value_partly_read`): what was printed, the figure used, the range it can lie in and the witness that allowed it. Regenerated on every build. |
+| `cust4_country_totals.tsv` | Each country's lines against the total the ledger writes under them, for all 18,398 written totals (`scripts/check_cust4_country_totals.py`). |
+| `cust4_total_leads.tsv` | Lines where one other digit would make an article's countries add up to its total. Most such proposals are wrong (see *Checks against the ledgers' totals*): to be looked at on the page, no figure is changed by them. |
+| `cust4_official_rate_leads.tsv` | Lines before 1856 that were probably misread at one digit, largest first, to be looked at on the page; no figure is changed by it (`scripts/check_cust4_official_rates.py`). |
+| `cust4_year_coverage.tsv`, `CUST4_VS_NATIONAL_TOTALS_REPORT.md` | Each year's lines added up against the published total of imports (`scripts/compare_cust4_national_totals.py`). |
+| `curated_printed_import_totals.tsv` | The published total of United Kingdom imports for each year, 1809-1899, with the issue of *The Economist* it was taken from. |
+| `curated_cust4_value_columns.tsv` | Pages whose real values were recorded as official values (1851, Tuscany to Austrian Italy); the builder puts them back in their own column. |
+| `cust4_figure_corrections.tsv` | Every figure corrected (the rows of the hand-checked table) and every line set aside as entered twice, with the figure as read, the one used, and the source or total checked against. Regenerated on every build; see *Checks against the ledgers' totals*. |
+| `curated_cust4_hand_checked_figures.tsv` | Figures misread here, each with its evidence: the page image, a hand transcription or the printed Annual Statement with a second check that agrees, or two written checks that do not depend on each other. A row whose figure is no longer the one read stops the build. |
 | `cust4_origins.tsv` | Every printed country or place of origin, the place it is linked to, and the years it appears in. |
 | `curated_cust4_origin_crosswalk.tsv` | The curated link from each printed origin to a place, with a reason per row. |
 | `curated_cust4_place_groups.tsv` | For the chart over time: the places joined as one present-day country (Hanover, the Hanseatic Towns and Germany as Germany), with a reason per row; rows with no group record places deliberately left as printed. |
@@ -351,7 +358,7 @@ transcription and the mapping:
 
 From 1870 each ledger closes with an abstract: the total of every article over all countries, entered under "United
 Kingdom", "Abstract" or "All Countries". Where the countries of an article do not add up to it, a line has usually
-been misread, and the build corrects a line only when the evidence points to that line alone:
+been misread, and the build looks for the one line that could explain it:
 
 - `exact`: one figure, one slip away from the figure as read (a digit misread, left out, added, or two digits
   swapped), makes the countries add up to the total to within a pound, and no other line or slip does. Figures of
@@ -360,15 +367,17 @@ been misread, and the build corrects a line only when the evidence points to tha
   other) removes 98% of the excess, other small slips remaining.
 - `doubled`: the excess is one line entered twice (same origin and figure); the second is kept as `repeated_line`.
 
-The countries falling short of the total is not taken as evidence on its own, since lines missing or mapped to another
-article do that. Only the figures in pounds change: the `*_as_printed` columns keep what was read, the line carries a
-flag (`figure_corrected_to_total`, `figure_corrected_near_total`, `line_entered_twice`), and every change is listed in
-`cust4_figure_corrections.tsv`. For 1855 to 1869, which have no abstracts, the import totals of Layer 1's hand
-transcription of the Annual Statements stand in where an article has one total for the year (flags ending `_hand`).
-The build corrects 74 figures, 67 against the abstracts and 7 against the hand totals, and sets aside 16 doubled
-lines. Most
-articles that still disagree do so because the abstract's heading and the countries' headings reach different
-concepts, or because several slips fall in one article.
+Only `doubled` changes a line (flag `line_entered_twice`, listed in `cust4_figure_corrections.tsv`). The other two are
+leads for a reader, in `cust4_total_leads.tsv`, and change nothing. For 1855 to 1869, which have no abstracts, the import
+totals of Layer 1's hand transcription of the Annual Statements stand in where an article has one total for the year.
+
+**Until 2027-01-01 `exact` and `near` were applied, and most were wrong.** Tested against witnesses the rule had not used
+(the printed Annual Statements as read in uk-trade-db, and the country's own written total in the ledger), the figure as
+read was right in 87 and the rule's figure in 30. Reading the 35 corrected quantities on the page gave the same result: 19 wrong, 4 right, the rest
+not settled. An article seldom misses its total by one digit alone, since lines are missing or mapped elsewhere, and among its
+many lines some digit somewhere often happens to fit the gap. The 49 proposals that the page, the print or a second written
+total supports are now rows of `curated_cust4_hand_checked_figures.tsv`, with 4 figures where the page and the print agree on
+a third reading; the others were withdrawn and the figures as read restored.
 
 Tallow, checked against the hand transcription (the Annual Statements from 1853; CUST-based accounts before), now
 agrees to within 1% in every year transcribed in full except 1882 (two slips in one article, 0.97) and 1890 (Russia
@@ -386,18 +395,51 @@ heading's rate was right in 2 of 8 cases; the rate is used below only as a secon
 
 The abstracts give each article's quantity too. Checked against a hand transcription of the timber accounts
 (1875-1899), the abstracts' quantities agree in 61 of 63 figures, and the two that differ were misread here. Where the
-countries' quantities of an article, in one unit, do not add up to the abstract, one line's quantity is corrected
-(`exact_quantity`, flag `quantity_corrected_to_total`) when one slip on one line, and no other, makes them add up to
-within one unit, **and** the line's value per unit then lies within 1.5 times the median of the other countries' (at
-least three) and nearer to it than before. Without the second test, a digit added to a small line too often fills a
-gap left by missing lines and gives the line a tenth of every other country's price. The build corrects 8
-quantities this way, among them stearine candles from Belgium in 1875 (149,877 cwt read for 49,877) and slates from
-Portugal in 1895 (1,777,320 read for 1,177,320). The figure as read stays in `amount_as_printed` and
-`amount_numeric`; the corrected one is in `amount_corrected`, which the chart's quantity mode uses.
+countries' quantities of an article, in one unit, do not add up to the abstract, another quantity is proposed for one line
+(`exact_quantity` in `cust4_total_leads.tsv`) when one slip on one line, and no other, makes them add up to within one
+unit, **and** the line's value per unit then lies within 1.5 times the median of the other countries' (at least three) and
+nearer to it than before. These too are leads only, for the reason given above.
+
+### Each year against the published total of imports
+
+The lines of a year should add up to the total of imports published for it. `CUST4_VS_NATIONAL_TOTALS_REPORT.md` makes
+the comparison for every year that has a published total. It is the one check that covers the whole of a volume and owes nothing to this
+layer's reading. It brought out these faults:
+
+- A value with one digit lost in the gutter counted as nothing (Tea from Bengal, 1889, 451615[?]; cotton from the
+  United States, 1846, 132913[?]0). Such a value is now used where the digits that are missing cannot matter and a
+  second witness agrees (`read_partial_values`).
+- Misread leading digits in the largest lines (cotton from the United States, 1852 and 1859), found from the
+  countries' written totals and read again on the page (`curated_cust4_hand_checked_figures.tsv`, "Page image").
+  Arithmetic alone is not enough for this: of 32 further figures it proposed to change, the page supported 11, two of them with a digit other than the one
+  proposed.
+- Single digits misread anywhere in a line, found from the fixed official rates (`scripts/check_cust4_official_rates.py`).
+  Until 1855 the official value is the quantity times a rate that hardly changed, worked to the penny, so a figure that
+  would fit its neighbours' rate with one digit changed was probably misread there. The rate alone does not correct a
+  figure: of 24 such lines of £1,000 or more read on the page, the proposal was right for 18 and wrong for 6, where the
+  clerk had priced the line at another figure. Corrections made this way rest on the page, or on the rate and the
+  country's written total together. The lines still to be looked at are in `cust4_official_rate_leads.tsv`.
+  The ledger's own sums cannot vouch for a reading, since the machine sometimes misread one column and changed the
+  sum to match.
+- CUST 4/46 (1851) has lost its pages for Syria, Egypt and Africa and everything after New Granada. The year is withheld.
+- CUST 4/49 (1854) runs by article and ends at *Oil, Hemp Seed*; the later half of the alphabet is not in it. Its
+  official values are written in pounds and tenths.
+
+### Each country against its written total
+
+Most ledgers write a sum at the foot of each country. `scripts/check_cust4_country_totals.py` compares it with the lines read
+here: 56% of the 18,398 written totals agree to the pound and 21% more to within 1% (the large countries, with most lines, seldom
+agree to the pound). Where a country agrees, its value column has been read correctly. These sums supplied a second
+witness for two further sets of corrections, neither of which looked at the page again:
+
+- 109 values of 1870 to 1899 where the printed Annual Statement has another figure for the line, and that figure makes the
+  country add up to its written total. With the totals moved by a random amount, 1 of 1,930 countries closes this way.
+- 17 values of 1870 to 1899 where the country and the article miss their own totals by the same £100 or more, and one digit
+  changed in the one line that belongs to both puts both right.
 
 ### Figures checked against hand transcriptions
 
-`curated_cust4_hand_checked_figures.tsv` corrects 14 figures (12 quantities, 2 values) where a hand transcription of
+The first 14 rows of `curated_cust4_hand_checked_figures.tsv` (12 quantities, 2 values) are figures where a hand transcription of
 the same page reads the figure otherwise **and** a second check agrees with the hand reading: the line's own rate
 (1820: Canada deals into London, £3,919 13s read for £5,919 13s, which is the Out Ports' rate on the same line), the
 ledger's own sums, or the countries adding up to the abstract (1875: Canada hewn fir 235,310 read for 256,310 and

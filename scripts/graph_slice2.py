@@ -8,7 +8,7 @@ Nodes                                         Relationships
   Material     {id: mat:…}                       (Material)-[:MAPS_TO {relation, basis}]->(Commodity)
   MapIndustry  {id: draft:…}  the map's list     (MapIndustry)-[:MAY_BE_TRADE {relation, basis, processes}]->(Trade)
   Change       {id: CH001}  a dated claim that   (Change)-[:IN_PROCESS]->(Process), (Change)-[:OLDER|NEWER {as_stated}]->(Material|Process)
-               something changed
+               something changed                (Change)-[:FELT_AT|OLDER_SOURCE|NEWER_SOURCE {relation, as_stated}]->(Place)
   Works        {id: os1893_0565}  one OS label   (MapIndustry)-[:WITHIN {relation}]->(Industry)   the 18 of slice 1
   Firm         {id: firm:…}                      (Works)-[:CLASSED_AS {basis}]->(MapIndustry)
   TtjRoute     shipments between two ports       (Firm)-[:NAMED_AT {check, how, note}]->(Works)
@@ -42,6 +42,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ECONOMIST_MIN = 10
+# ... and in the year itself: rows resting on one weekly issue were 9% wrong when read (4 of 45), rows with two or more about
+# 2% (9 of 400, two independent readings, 2026-12-30). The single-issue rows stay in the table as finding aids.
+ECONOMIST_MIN_YEAR = 2
 
 
 def read_tsv(path):
@@ -144,6 +147,12 @@ def add(W, root, concepts, gaz, place):
             if r[side + "_id"] in mats or r[side + "_id"] in procs:
                 W.write("rel_change_" + side, R3 + ["as_stated"],
                         [r["change_id"], r[side + "_id"], side.upper(), r[side + "_label"]])
+    # where a change was felt, and where the goods came from before and after it
+    for r in read_tsv(cur / "curated_v5_change_places.tsv"):
+        place(r["place_id"], r["place_label"], r["lat"], r["lon"], r["place_id"])
+        W.write("rel_change_place", R3 + ["relation", "as_stated"],
+                [r["change_id"], r["place_id"], r["role"].upper(), r["relation"], r["as_stated"]])
+        stats["change_" + r["role"]] += 1
     # why an input has no customs heading: made by another process here, or not yet decided
     for mid in sorted(inputs - mapped):
         stats["input_unmapped_" + ("made_by_a_process" if mid in outputs else "no_route")] += 1
@@ -296,7 +305,7 @@ def add(W, root, concepts, gaz, place):
             ["src:economist", "The Economist, London, weekly market reports (ocr_13)", None, "weekly newspaper", "Source"])
     with gzip.open(eco / "economist_market_reports.tsv.gz", "rt", encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE):
-            if int(r["pair_issues"]) < ECONOMIST_MIN or r["concept_id"] not in concepts:
+            if int(r["pair_issues"]) < ECONOMIST_MIN or int(r["issues"]) < ECONOMIST_MIN_YEAR or r["concept_id"] not in concepts:
                 stats["economist_rows_left_out"] += 1
                 continue
             nid = f"economist:{r['concept_id']}:{r['qid']}:{r['port_id']}:{r['role']}:{r['year']}"

@@ -1,225 +1,449 @@
 # Place names that, printed with this commodity, are not where the goods came from. Read by scripts/build_economist_market_layer.py.
 # section: blank for every report, EPITOME for the Commercial Epitome only, whose notices also cover foreign markets and buyers.
-section	name_as_printed	concept_id	pref_label	rationale
-	Dutch	htc:0364	Tin in Blocks Ingots Bars or Slabs	the Dutch sales: Banca tin sold in Holland by the Netherlands Trading Company, not tin of the Netherlands
-	Holland	htc:0364	Tin in Blocks Ingots Bars or Slabs	as Dutch
-	Spanish	htc:0062	Indigo	trade name for Guatemala and other Central American indigo sold in serons (the paper itself changes to "Central American" in the 1880s), not indigo of Spain
-	Spain	htc:0062	Indigo	trade name for Guatemala and other Central American indigo sold in serons (the paper itself changes to "Central American" in the 1880s), not indigo of Spain
-	France	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	French	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	Germany	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	German	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	Russia	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	Russian	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	England	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	English	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	Europe	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	European	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	America	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	American	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	Great Britain	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	United States	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source
-	Gulf	htc:0308	Wool Cotton	the Gulf ports of the United States, not the Gulf of Corinth
-	Gulf	htc:0062	Indigo	the Persian Gulf, a destination
-	Indian	htc:0047	Indian Corn	part of the name Indian corn
-	India	htc:0047	Indian Corn	part of the name Indian corn
-EPITOME	European	htc:0263	Silk Raw	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0263	Silk Raw	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0001	Wheat	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0001	Wheat	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0022	Tallow	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0022	Tallow	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0226	Flax	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0226	Flax	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0649	Hemp	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0649	Hemp	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0164	Rice	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0164	Rice	a market or a buyer in these notices, not a source
-EPITOME	European	htc:0128	Tobacco	a market or a buyer in these notices, not a source
-EPITOME	Europe	htc:0128	Tobacco	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0263	Silk Raw	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0263	Silk Raw	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0263	Silk Raw	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0263	Silk Raw	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0328	Saltpetre	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0328	Saltpetre	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0328	Saltpetre	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0328	Saltpetre	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0164	Rice	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0164	Rice	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0164	Rice	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0164	Rice	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0138	Cocoa	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0138	Cocoa	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0138	Cocoa	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0138	Cocoa	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0128	Tobacco	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0128	Tobacco	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0128	Tobacco	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0128	Tobacco	a market or a buyer in these notices, not a source
-EPITOME	English	htc:0649	Hemp	a market or a buyer in these notices, not a source
-EPITOME	British	htc:0649	Hemp	a market or a buyer in these notices, not a source
-EPITOME	United Kingdom	htc:0649	Hemp	a market or a buyer in these notices, not a source
-EPITOME	Great Britain	htc:0649	Hemp	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0263	Silk Raw	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0263	Silk Raw	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0111	Coal	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0111	Coal	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0062	Indigo	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0062	Indigo	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0529	Jute	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0529	Jute	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0954	Linseed Seeds	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0954	Linseed Seeds	a market or a buyer in these notices, not a source
-EPITOME	American	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	United States	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	French	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	France	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	French	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	France	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	French	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	France	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	French	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	France	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	French	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	France	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	French	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	France	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	French	htc:0111	Coal	a market or a buyer in these notices, not a source
-EPITOME	France	htc:0111	Coal	a market or a buyer in these notices, not a source
-EPITOME	French	htc:0954	Linseed Seeds	a market or a buyer in these notices, not a source
-EPITOME	France	htc:0954	Linseed Seeds	a market or a buyer in these notices, not a source
-EPITOME	Russian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Russia	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	German	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Germany	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Austrian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Austria	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Austria Hungary	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Austro Hungarian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Hungarian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Dutch	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Holland	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Belgium	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Belgian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source
-EPITOME	Russian	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Russia	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	German	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Germany	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Austrian	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Austria	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Austria Hungary	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Austro Hungarian	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Hungarian	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Dutch	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Holland	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Belgium	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Belgian	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Russian	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Russia	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	German	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Germany	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Austrian	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Austria	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Austria Hungary	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Austro Hungarian	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Hungarian	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Dutch	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Holland	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Belgium	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Belgian	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Russian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Russia	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	German	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Germany	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Austrian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Austria	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Austria Hungary	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Austro Hungarian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Hungarian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Dutch	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Holland	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Belgium	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Belgian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source
-EPITOME	Dutch	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	Holland	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	Belgium	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	Belgian	htc:0021	Wool	a market or a buyer in these notices, not a source
-EPITOME	China	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source
-EPITOME	Indian	htc:0111	Coal	a market or a buyer in these notices, not a source
-EPITOME	India	htc:0111	Coal	a market or a buyer in these notices, not a source
-EPITOME	British India	htc:0111	Coal	a market or a buyer in these notices, not a source
-EPITOME	East India	htc:0111	Coal	a market or a buyer in these notices, not a source
-EPITOME	East Indian	htc:0111	Coal	a market or a buyer in these notices, not a source
-EPITOME	Indian	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	India	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	British India	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	East India	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	East Indian	htc:0305	Iron	a market or a buyer in these notices, not a source
-EPITOME	Indian	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source
-EPITOME	India	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source
-EPITOME	British India	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source
-EPITOME	East India	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source
-EPITOME	East Indian	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source
-EPITOME	Indian	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source
-EPITOME	India	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source
-EPITOME	British India	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source
-EPITOME	East India	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source
-EPITOME	East Indian	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source
-EPITOME	Cape	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	Cape Aloes	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	Sundried Cape	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	Australian	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	Australia	htc:0360	Sugar	a market or a buyer in these notices, not a source
-EPITOME	Cape	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Cape Aloes	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Sundried Cape	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Australian	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Australia	htc:0076	Coffee	a market or a buyer in these notices, not a source
-EPITOME	Cape	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Cape Aloes	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Sundried Cape	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Australian	htc:0081	Tea	a market or a buyer in these notices, not a source
-EPITOME	Australia	htc:0081	Tea	a market or a buyer in these notices, not a source
-	English	htc:doc_blue_vitriol	Blue Vitriol	printed of the next article in the list (vermilion, prussiate of potash), not of the sulphate of copper
-	China	htc:doc_blue_vitriol	Blue Vitriol	printed of vermilion or aniseed in the same list, not of the sulphate of copper
-	Siam	htc:doc_blue_vitriol	Blue Vitriol	a price table run together by the OCR: Siam belongs to a drug
-	Cape	htc:doc_blue_vitriol	Blue Vitriol	a price table run together by the OCR: Cape aloes
+# from_year, to_year: blank for every year.
+section	name_as_printed	concept_id	pref_label	rationale	from_year	to_year
+	Dutch	htc:0364	Tin in Blocks Ingots Bars or Slabs	the Dutch sales: Banca tin sold in Holland by the Netherlands Trading Company, not tin of the Netherlands		
+	Holland	htc:0364	Tin in Blocks Ingots Bars or Slabs	as Dutch		
+	Spanish	htc:0062	Indigo	trade name for Guatemala and other Central American indigo sold in serons (the paper itself changes to "Central American" in the 1880s), not indigo of Spain		
+	Spain	htc:0062	Indigo	trade name for Guatemala and other Central American indigo sold in serons (the paper itself changes to "Central American" in the 1880s), not indigo of Spain		
+	France	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	French	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	Germany	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	German	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	Russia	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	Russian	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	England	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	English	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	Europe	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	European	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	America	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	American	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	Great Britain	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	United States	htc:0062	Indigo	a buyer or a destination of shipments from Calcutta, not a source		
+	Gulf	htc:0308	Wool Cotton	the Gulf ports of the United States, not the Gulf of Corinth		
+	Gulf	htc:0062	Indigo	the Persian Gulf, a destination		
+	Indian	htc:0047	Indian Corn	part of the name Indian corn		
+	India	htc:0047	Indian Corn	part of the name Indian corn		
+EPITOME	European	htc:0263	Silk Raw	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0263	Silk Raw	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0001	Wheat	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0001	Wheat	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0022	Tallow	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0022	Tallow	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0226	Flax	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0226	Flax	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0649	Hemp	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0649	Hemp	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0164	Rice	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0164	Rice	a market or a buyer in these notices, not a source		
+EPITOME	European	htc:0128	Tobacco	a market or a buyer in these notices, not a source		
+EPITOME	Europe	htc:0128	Tobacco	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0263	Silk Raw	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0263	Silk Raw	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0263	Silk Raw	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0263	Silk Raw	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0328	Saltpetre	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0328	Saltpetre	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0328	Saltpetre	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0328	Saltpetre	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0164	Rice	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0164	Rice	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0164	Rice	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0164	Rice	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0138	Cocoa	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0138	Cocoa	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0138	Cocoa	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0138	Cocoa	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0128	Tobacco	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0128	Tobacco	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0128	Tobacco	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0128	Tobacco	a market or a buyer in these notices, not a source		
+EPITOME	English	htc:0649	Hemp	a market or a buyer in these notices, not a source		
+EPITOME	British	htc:0649	Hemp	a market or a buyer in these notices, not a source		
+EPITOME	United Kingdom	htc:0649	Hemp	a market or a buyer in these notices, not a source		
+EPITOME	Great Britain	htc:0649	Hemp	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0263	Silk Raw	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0263	Silk Raw	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0111	Coal	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0111	Coal	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0062	Indigo	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0062	Indigo	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0529	Jute	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0529	Jute	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0954	Linseed Seeds	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0954	Linseed Seeds	a market or a buyer in these notices, not a source		
+EPITOME	American	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	United States	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	French	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	France	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	French	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	France	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	French	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	France	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	French	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	France	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	French	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	France	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	French	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	France	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	French	htc:0111	Coal	a market or a buyer in these notices, not a source		
+EPITOME	France	htc:0111	Coal	a market or a buyer in these notices, not a source		
+EPITOME	French	htc:0954	Linseed Seeds	a market or a buyer in these notices, not a source		
+EPITOME	France	htc:0954	Linseed Seeds	a market or a buyer in these notices, not a source		
+EPITOME	Russian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Russia	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	German	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Germany	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Austrian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Austria	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Austria Hungary	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Austro Hungarian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Hungarian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Dutch	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Holland	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Belgium	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Belgian	htc:0308	Wool Cotton	a market or a buyer in these notices, not a source		
+EPITOME	Russian	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Russia	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	German	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Germany	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Austrian	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Austria	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Austria Hungary	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Austro Hungarian	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Hungarian	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Dutch	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Holland	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Belgium	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Belgian	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Russian	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Russia	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	German	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Germany	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Austrian	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Austria	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Austria Hungary	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Austro Hungarian	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Hungarian	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Dutch	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Holland	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Belgium	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Belgian	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Russian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Russia	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	German	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Germany	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Austrian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Austria	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Austria Hungary	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Austro Hungarian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Hungarian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Dutch	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Holland	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Belgium	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Belgian	htc:0342	Iron Pig	a market or a buyer in these notices, not a source		
+EPITOME	Dutch	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	Holland	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	Belgium	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	Belgian	htc:0021	Wool	a market or a buyer in these notices, not a source		
+EPITOME	China	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source		
+EPITOME	Indian	htc:0111	Coal	a market or a buyer in these notices, not a source		
+EPITOME	India	htc:0111	Coal	a market or a buyer in these notices, not a source		
+EPITOME	British India	htc:0111	Coal	a market or a buyer in these notices, not a source		
+EPITOME	East India	htc:0111	Coal	a market or a buyer in these notices, not a source		
+EPITOME	East Indian	htc:0111	Coal	a market or a buyer in these notices, not a source		
+EPITOME	Indian	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	India	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	British India	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	East India	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	East Indian	htc:0305	Iron	a market or a buyer in these notices, not a source		
+EPITOME	Indian	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source		
+EPITOME	India	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source		
+EPITOME	British India	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source		
+EPITOME	East India	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source		
+EPITOME	East Indian	htc:0288	Copper Unwrought	a market or a buyer in these notices, not a source		
+EPITOME	Indian	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source		
+EPITOME	India	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source		
+EPITOME	British India	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source		
+EPITOME	East India	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source		
+EPITOME	East Indian	htc:0364	Tin in Blocks Ingots Bars or Slabs	a market or a buyer in these notices, not a source		
+EPITOME	Cape	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	Cape Aloes	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	Sundried Cape	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	Australian	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	Australia	htc:0360	Sugar	a market or a buyer in these notices, not a source		
+EPITOME	Cape	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Cape Aloes	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Sundried Cape	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Australian	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Australia	htc:0076	Coffee	a market or a buyer in these notices, not a source		
+EPITOME	Cape	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Cape Aloes	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Sundried Cape	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Australian	htc:0081	Tea	a market or a buyer in these notices, not a source		
+EPITOME	Australia	htc:0081	Tea	a market or a buyer in these notices, not a source		
+	English	htc:doc_blue_vitriol	Blue Vitriol	printed of the next article in the list (vermilion, prussiate of potash), not of the sulphate of copper		
+	China	htc:doc_blue_vitriol	Blue Vitriol	printed of vermilion or aniseed in the same list, not of the sulphate of copper		
+	Siam	htc:doc_blue_vitriol	Blue Vitriol	a price table run together by the OCR: Siam belongs to a drug		
+	Cape	htc:doc_blue_vitriol	Blue Vitriol	a price table run together by the OCR: Cape aloes		
+	Cape	htc:0954	Linseed Seeds	via the Cape: a route, not an origin (read in context, 1843-1916)		
+	Cape Aloes	htc:0954	Linseed Seeds	via the Cape: a route, not an origin (read in context, 1843-1916)		
+	Sundried Cape	htc:0954	Linseed Seeds	via the Cape: a route, not an origin (read in context, 1843-1916)		
+	Ceylon	htc:0954	Linseed Seeds	oils quoted in the linseed paragraph (read in context, 1843-1916)		
+	Cocchin	htc:0954	Linseed Seeds	oils quoted in the linseed paragraph (read in context, 1843-1916)		
+	Cochin	htc:0954	Linseed Seeds	oils quoted in the linseed paragraph (read in context, 1843-1916)		
+	Lagos	htc:0954	Linseed Seeds	oils quoted in the linseed paragraph (read in context, 1843-1916)		
+	Palm Lagos	htc:0954	Linseed Seeds	oils quoted in the linseed paragraph (read in context, 1843-1916)		
+	Gallipoli	htc:0954	Linseed Seeds	oils quoted in the linseed paragraph (read in context, 1843-1916)		
+	Cochinchina	htc:0954	Linseed Seeds	oils quoted in the linseed paragraph (read in context, 1843-1916)		
+	English	htc:0954	Linseed Seeds	linseed cakes and petroleum quoted in the linseed paragraph (read in context, 1843-1916)		
+	American	htc:0954	Linseed Seeds	linseed cakes and petroleum quoted in the linseed paragraph (read in context, 1843-1916)		
+	United States	htc:0954	Linseed Seeds	linseed cakes and petroleum quoted in the linseed paragraph (read in context, 1843-1916)		
+	Cape	htc:0529	Jute	via the Cape: a route, not an origin (read in context, 1843-1916)		
+	Cape Aloes	htc:0529	Jute	via the Cape: a route, not an origin (read in context, 1843-1916)		
+	Sundried Cape	htc:0529	Jute	via the Cape: a route, not an origin (read in context, 1843-1916)		
+	Manila	htc:0529	Jute	Manila hemp quoted in the jute paragraph (read in context, 1843-1916)		
+	Manilla	htc:0529	Jute	Manila hemp quoted in the jute paragraph (read in context, 1843-1916)		
+	Black Singapore	htc:0022	Tallow	vegetable tallow, another good (read in context, 1843-1916)		
+	Singapore	htc:0022	Tallow	vegetable tallow, another good (read in context, 1843-1916)		
+	White Singapore	htc:0022	Tallow	vegetable tallow, another good (read in context, 1843-1916)		
+	British	htc:0081	Tea	buyers or other news, not tea of the place (read in context, 1843-1916)		
+	Great Britain	htc:0081	Tea	buyers or other news, not tea of the place (read in context, 1843-1916)		
+	United Kingdom	htc:0081	Tea	buyers or other news, not tea of the place (read in context, 1843-1916)		
+	Russia	htc:0081	Tea	buyers or other news, not tea of the place (read in context, 1843-1916)		
+	Russian	htc:0081	Tea	buyers or other news, not tea of the place (read in context, 1843-1916)		
+	American	htc:0081	Tea	buyers or other news, not tea of the place (read in context, 1843-1916)		
+	United States	htc:0081	Tea	buyers or other news, not tea of the place (read in context, 1843-1916)		
+	France	htc:0081	Tea	buyers or other news, not tea of the place (read in context, 1843-1916)		
+	French	htc:0081	Tea	buyers or other news, not tea of the place (read in context, 1843-1916)		
+	Dutch	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	Holland	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	Europe	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	European	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	Rio	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	Rio Janeiro	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	Alexandria	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	German	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	Germany	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	France	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	French	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	China	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	Levant	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	British	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	Great Britain	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	United Kingdom	htc:0164	Rice	a destination or a sale term in rice contracts (read in context, 1843-1916)		
+	Dutch	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	Holland	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	Europe	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	European	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	German	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	Germany	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	France	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	French	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	American	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	United States	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	British	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	Great Britain	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	United Kingdom	htc:0076	Coffee	a market or a buyer (read in context, 1843-1916)		
+	Cape	htc:0076	Coffee	the Cape route, or Cap-Haitien in the Havre prices (read in context, 1843-1916)		
+	Cape Aloes	htc:0076	Coffee	the Cape route, or Cap-Haitien in the Havre prices (read in context, 1843-1916)		
+	Sundried Cape	htc:0076	Coffee	the Cape route, or Cap-Haitien in the Havre prices (read in context, 1843-1916)		
+	Mauritius	htc:0076	Coffee	sea-damaged cargo landed there, not coffee of the place (read in context, 1843-1916)		
+	White Mauritius	htc:0076	Coffee	sea-damaged cargo landed there, not coffee of the place (read in context, 1843-1916)		
+	British India	htc:0138	Cocoa	coffee or tea run on after the cocoa report (read in context, 1843-1916)		
+	East India	htc:0138	Cocoa	coffee or tea run on after the cocoa report (read in context, 1843-1916)		
+	East Indian	htc:0138	Cocoa	coffee or tea run on after the cocoa report (read in context, 1843-1916)		
+	India	htc:0138	Cocoa	coffee or tea run on after the cocoa report (read in context, 1843-1916)		
+	Indian	htc:0138	Cocoa	coffee or tea run on after the cocoa report (read in context, 1843-1916)		
+	English	htc:0138	Cocoa	cocoa powder and essence made there, not the bean (read in context, 1843-1916)		
+	France	htc:0138	Cocoa	cocoa powder and essence made there, not the bean (read in context, 1843-1916)		
+	French	htc:0138	Cocoa	cocoa powder and essence made there, not the bean (read in context, 1843-1916)		
+	Dutch	htc:0138	Cocoa	cocoa powder and essence made there, not the bean (read in context, 1843-1916)		
+	Holland	htc:0138	Cocoa	cocoa powder and essence made there, not the bean (read in context, 1843-1916)		
+	British	htc:0138	Cocoa	cocoa powder and essence made there, not the bean (read in context, 1843-1916)		
+	Great Britain	htc:0138	Cocoa	cocoa powder and essence made there, not the bean (read in context, 1843-1916)		
+	United Kingdom	htc:0138	Cocoa	cocoa powder and essence made there, not the bean (read in context, 1843-1916)		
+	Ceylon	htc:0181	Palm Oil	cocoa-nut oil quoted beside palm (read in context, 1843-1916)		
+	Sydney	htc:0181	Palm Oil	cocoa-nut oil quoted beside palm (read in context, 1843-1916)		
+	Dutch	htc:doc_copperah	Copperah	a sale term (read in context, 1843-1916)		
+	Holland	htc:doc_copperah	Copperah	a sale term (read in context, 1843-1916)		
+	Dutch	htc:1792	Canary Seeds	North Holland caraway (read in context, 1843-1916)		
+	Holland	htc:1792	Canary Seeds	North Holland caraway (read in context, 1843-1916)		
+	American	htc:0962	Nuts	apples and pineapples (read in context, 1843-1916)		
+	United States	htc:0962	Nuts	apples and pineapples (read in context, 1843-1916)		
+	St Michael	htc:0962	Nuts	apples and pineapples (read in context, 1843-1916)		
+	St Michael's	htc:0962	Nuts	apples and pineapples (read in context, 1843-1916)		
+	Lisbon	htc:0330	Other Nuts used as Fruit	potatoes, apples and pineapples (read in context, 1843-1916)		
+	British West India	htc:0330	Other Nuts used as Fruit	potatoes, apples and pineapples (read in context, 1843-1916)		
+	West India	htc:0330	Other Nuts used as Fruit	potatoes, apples and pineapples (read in context, 1843-1916)		
+	West Indian	htc:0330	Other Nuts used as Fruit	potatoes, apples and pineapples (read in context, 1843-1916)		
+	St Michael	htc:0330	Other Nuts used as Fruit	potatoes, apples and pineapples (read in context, 1843-1916)		
+	St Michael's	htc:0330	Other Nuts used as Fruit	potatoes, apples and pineapples (read in context, 1843-1916)		
+	Spain	htc:0154	Onions	melons and pineapples (read in context, 1843-1916)		
+	Spanish	htc:0154	Onions	melons and pineapples (read in context, 1843-1916)		
+	British West India	htc:0154	Onions	melons and pineapples (read in context, 1843-1916)		
+	West India	htc:0154	Onions	melons and pineapples (read in context, 1843-1916)		
+	West Indian	htc:0154	Onions	melons and pineapples (read in context, 1843-1916)		
+	St Michael	htc:0154	Onions	melons and pineapples (read in context, 1843-1916)		
+	St Michael's	htc:0154	Onions	melons and pineapples (read in context, 1843-1916)		
+	British West India	htc:1553	Lemons	pineapples (read in context, 1843-1916)		
+	West India	htc:1553	Lemons	pineapples (read in context, 1843-1916)		
+	West Indian	htc:1553	Lemons	pineapples (read in context, 1843-1916)		
+	St Michael	htc:0673	Grapes	pineapples (read in context, 1843-1916)		
+	St Michael's	htc:0673	Grapes	pineapples (read in context, 1843-1916)		
+	British	htc:0983	Gum Lac	other gums and buyers (read in context, 1843-1916)		
+	Great Britain	htc:0983	Gum Lac	other gums and buyers (read in context, 1843-1916)		
+	United Kingdom	htc:0983	Gum Lac	other gums and buyers (read in context, 1843-1916)		
+	British India	htc:0983	Gum Lac	other gums and buyers (read in context, 1843-1916)		
+	East India	htc:0983	Gum Lac	other gums and buyers (read in context, 1843-1916)		
+	East Indian	htc:0983	Gum Lac	other gums and buyers (read in context, 1843-1916)		
+	India	htc:0983	Gum Lac	other gums and buyers (read in context, 1843-1916)		
+	Indian	htc:0983	Gum Lac	other gums and buyers (read in context, 1843-1916)		
+	British	htc:doc_iodine	Iodine	sal ammoniac in the price list (read in context, 1843-1916)		
+	Great Britain	htc:doc_iodine	Iodine	sal ammoniac in the price list (read in context, 1843-1916)		
+	United Kingdom	htc:doc_iodine	Iodine	sal ammoniac in the price list (read in context, 1843-1916)		
+	British India	htc:0364	Tin in Blocks Ingots Bars or Slabs	East India tin is a trade name for Straits and Banca tin (read in context, 1843-1916)		
+	East India	htc:0364	Tin in Blocks Ingots Bars or Slabs	East India tin is a trade name for Straits and Banca tin (read in context, 1843-1916)		
+	East Indian	htc:0364	Tin in Blocks Ingots Bars or Slabs	East India tin is a trade name for Straits and Banca tin (read in context, 1843-1916)		
+	India	htc:0364	Tin in Blocks Ingots Bars or Slabs	East India tin is a trade name for Straits and Banca tin (read in context, 1843-1916)		
+	Indian	htc:0364	Tin in Blocks Ingots Bars or Slabs	East India tin is a trade name for Straits and Banca tin (read in context, 1843-1916)		
+	American	htc:0364	Tin in Blocks Ingots Bars or Slabs	a buyer (read in context, 1843-1916)		
+	United States	htc:0364	Tin in Blocks Ingots Bars or Slabs	a buyer (read in context, 1843-1916)		
+	France	htc:0288	Copper Unwrought	a stock or a buyer (read in context, 1843-1916)		
+	French	htc:0288	Copper Unwrought	a stock or a buyer (read in context, 1843-1916)		
+	British India	htc:0288	Copper Unwrought	a stock or a buyer (read in context, 1843-1916)		
+	East India	htc:0288	Copper Unwrought	a stock or a buyer (read in context, 1843-1916)		
+	East Indian	htc:0288	Copper Unwrought	a stock or a buyer (read in context, 1843-1916)		
+	India	htc:0288	Copper Unwrought	a stock or a buyer (read in context, 1843-1916)		
+	Indian	htc:0288	Copper Unwrought	a stock or a buyer (read in context, 1843-1916)		
+	American	htc:0305	Iron	a buyer (read in context, 1843-1916)		
+	United States	htc:0305	Iron	a buyer (read in context, 1843-1916)		
+	American	htc:0342	Iron Pig	a buyer, or manufactured iron (read in context, 1843-1916)		
+	United States	htc:0342	Iron Pig	a buyer, or manufactured iron (read in context, 1843-1916)		
+	British	htc:0342	Iron Pig	a buyer, or manufactured iron (read in context, 1843-1916)		
+	Great Britain	htc:0342	Iron Pig	a buyer, or manufactured iron (read in context, 1843-1916)		
+	United Kingdom	htc:0342	Iron Pig	a buyer, or manufactured iron (read in context, 1843-1916)		
+	British	htc:0033	Deals	British America (read in context, 1843-1916)		
+	Great Britain	htc:0033	Deals	British America (read in context, 1843-1916)		
+	United Kingdom	htc:0033	Deals	British America (read in context, 1843-1916)		
+	France	htc:0377	Currants	a buyer (read in context, 1843-1916)		
+	French	htc:0377	Currants	a buyer (read in context, 1843-1916)		
+	Russia	htc:0377	Currants	a buyer (read in context, 1843-1916)		
+	Russian	htc:0377	Currants	a buyer (read in context, 1843-1916)		
+	British	htc:0308	Wool Cotton	a market or a buyer (read in context, 1843-1916)		
+	Great Britain	htc:0308	Wool Cotton	a market or a buyer (read in context, 1843-1916)		
+	United Kingdom	htc:0308	Wool Cotton	a market or a buyer (read in context, 1843-1916)		
+	France	htc:0308	Wool Cotton	a market or a buyer (read in context, 1843-1916)		
+	French	htc:0308	Wool Cotton	a market or a buyer (read in context, 1843-1916)		
+	Belgian	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	Belgium	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	Dutch	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	Holland	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	German	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	Germany	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	France	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	French	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	British	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	Great Britain	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	United Kingdom	htc:0001	Wheat	market news of the place, not wheat sent from it (read in context, 1843-1916)		
+	German	htc:0009	Flour	market news (read in context, 1843-1916)		
+	Germany	htc:0009	Flour	market news (read in context, 1843-1916)		
+	British	htc:0021	Wool	a market or a buyer (read in context, 1843-1916)		
+	Great Britain	htc:0021	Wool	a market or a buyer (read in context, 1843-1916)		
+	United Kingdom	htc:0021	Wool	a market or a buyer (read in context, 1843-1916)		
+	American	htc:0021	Wool	a market or a buyer (read in context, 1843-1916)		
+	United States	htc:0021	Wool	a market or a buyer (read in context, 1843-1916)		
+	Europe	htc:0263	Silk Raw	a market, a buyer or the crop at large (read in context, 1843-1916)		
+	European	htc:0263	Silk Raw	a market, a buyer or the crop at large (read in context, 1843-1916)		
+	France	htc:0263	Silk Raw	a market, a buyer or the crop at large (read in context, 1843-1916)		
+	French	htc:0263	Silk Raw	a market, a buyer or the crop at large (read in context, 1843-1916)		
+	Accra	htc:0360	Sugar	Accra is printed under Bengal, for a kind of Bengal date sugar: not the Gold Coast port (read in context, 1843-1916)		
+	Europe	htc:0360	Sugar	European Penang and the like are grades; crop estimates (read in context, 1843-1916)		
+	European	htc:0360	Sugar	European Penang and the like are grades; crop estimates (read in context, 1843-1916)		
+	Petersburg	htc:0360	Sugar	market news, or coffee run on (read in context, 1843-1916)		
+	St Petersburg	htc:0360	Sugar	market news, or coffee run on (read in context, 1843-1916)		
+	Bombay	htc:0360	Sugar	market news, or coffee run on (read in context, 1843-1916)		
+	Colombian	htc:0360	Sugar	market news, or coffee run on (read in context, 1843-1916)		
+	Columbian	htc:0360	Sugar	market news, or coffee run on (read in context, 1843-1916)		
+	New Granada	htc:0360	Sugar	market news, or coffee run on (read in context, 1843-1916)		
+	New Grenada	htc:0360	Sugar	market news, or coffee run on (read in context, 1843-1916)		
+	Spain	htc:0360	Sugar	market news, or coffee run on (read in context, 1843-1916)		
+	Spanish	htc:0360	Sugar	market news, or coffee run on (read in context, 1843-1916)		
+	Rio	htc:0360	Sugar	Rio coffee and Rio Grande (read in context, 1843-1916)		
+	Rio Janeiro	htc:0360	Sugar	Rio coffee and Rio Grande (read in context, 1843-1916)		
+	St Vincent	htc:0699	Sago	arrowroot (read in context, 1843-1916)		
+	St Vincent's	htc:0699	Sago	arrowroot (read in context, 1843-1916)		
+	Vincent	htc:0699	Sago	arrowroot (read in context, 1843-1916)		
+	British India	htc:1914	Olibanum	other gums (read in context, 1843-1916)		
+	East India	htc:1914	Olibanum	other gums (read in context, 1843-1916)		
+	East Indian	htc:1914	Olibanum	other gums (read in context, 1843-1916)		
+	India	htc:1914	Olibanum	other gums (read in context, 1843-1916)		
+	Indian	htc:1914	Olibanum	other gums (read in context, 1843-1916)		
+	Smyrna	htc:1768	Bark	valonia (read in context, 1843-1916)		
+	Dutch	htc:0199	Bark Peruvian	Dutch lbs, a unit (read in context, 1843-1916)		
+	Holland	htc:0199	Bark Peruvian	Dutch lbs, a unit (read in context, 1843-1916)		
+	Zanzibar	htc:0980	Mace	cloves (read in context, 1843-1916)		
+	Zanzibar	htc:0149	Pepper (Spice)	cloves (read in context, 1843-1916)		
+	Rio	htc:0149	Pepper (Spice)	printed Rio, beside Siam and Penang: probably Rhio (Riau), not Brazil (read in context, 1843-1916)		
+	Rio Janeiro	htc:0149	Pepper (Spice)	printed Rio, beside Siam and Penang: probably Rhio (Riau), not Brazil (read in context, 1843-1916)		
+	English	htc:0149	Pepper (Spice)	white pepper decorticated there, not grown (read in context, 1843-1916)		
+	Bengal	htc:0355	Gambier	safflower (read in context, 1843-1916)		
+	Bengal	htc:0275	Cutch	safflower (read in context, 1843-1916)		
+	Guayaquil	htc:0098	Spirits Rum	cocoa and coffee run on after rum (read in context, 1843-1916)		
+	Ceylon	htc:0098	Spirits Rum	cocoa and coffee run on after rum (read in context, 1843-1916)		
+	English	htc:0649	Hemp	a market (read in context, 1843-1916)		
+	British	htc:0649	Hemp	a market (read in context, 1843-1916)		
+	Great Britain	htc:0649	Hemp	a market (read in context, 1843-1916)		
+	United Kingdom	htc:0649	Hemp	a market (read in context, 1843-1916)		
+	France	htc:0328	Saltpetre	a buyer (read in context, 1843-1916)		
+	French	htc:0328	Saltpetre	a buyer (read in context, 1843-1916)		
+	American	htc:0328	Saltpetre	a buyer (read in context, 1843-1916)		
+	United States	htc:0328	Saltpetre	a buyer (read in context, 1843-1916)		
+	Japan	htc:0062	Indigo	sent back from Japan (read in context, 1843-1916)		
+	Trinidad	htc:0076	Coffee	cocoa run on after the coffee report (read in context, 1843-1916)		
+	Havana	htc:0076	Coffee	sugar market news from Havana (read in context, 1843-1916)		
+	Havannah	htc:0076	Coffee	sugar market news from Havana (read in context, 1843-1916)		
+	American	htc:0033	Deals	American spruce and pine deals in the London timber trade are mostly from British North America; the page does not say United States		
+	Rio Grande	htc:0360	Sugar	the page does not say which Rio Grande; the hides are of Rio Grande do Sul, the sugar may be of Rio Grande do Norte		
+	China	htc:0308	Wool Cotton	China buys cotton and cloth in these reports. CUST 4 has almost no raw cotton from China outside the American war (GBP 192 in 1848, 61 in 1857, 74 in 1860), and every quote was read		1861
+	China	htc:0308	Wool Cotton	China buys cotton and cloth in these reports. CUST 4 has almost no raw cotton from China outside the American war (GBP 192 in 1848, 61 in 1857, 74 in 1860), and every quote was read	1866	
+	Alexandria	htc:0308	Wool Cotton	a market quotation for Egyptian cotton-seed on passage, by the ton, not cotton	1899	1899
+	Germany	htc:0021	Wool	a buyer of wool and a market for it in every quote; German wool in the sales is printed "German"		

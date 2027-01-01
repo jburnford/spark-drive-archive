@@ -8,6 +8,7 @@
     rdfs:label "Rice not Rough nor in the Husk"@en ;
     skos:broadMatch <http://aims.fao.org/aos/agrovoc/c_6599>, <http://www.wikidata.org/entity/Q5090>, <http://zbw.eu/stw/descriptor/14095-0> ;
     skos:broader <id/sub/sub_cereals_gr_wd_q5090/#concept> ;
+    skos:editorialNote "Curated link (same commodity as htc:0781 Rice not in the Husk): Two wordings of the line for husked rice: 'not in the Husk' in CUST 4 to 1852 and from 1871, 'not rough nor in the Husk' chiefly from 1855 to 1870."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "0721" ;
     skos:prefLabel "Rice not Rough nor in the Husk"@en ;
@@ -23,6 +24,7 @@
     <ontology/mappingAuthority/#resource> "wikidata_slim:2026-11-09" ;
     <ontology/observationCount/#resource> "45"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "raw_unprocessed" ;
+    <ontology/sameCommodityAs/#resource> <id/07/0781/#concept> ;
     <ontology/sitcCode/#resource> "SITC4_04_Cereals_and_Preparations" ;
     <ontology/substanceHead/#resource> "Rice not Rough nor in the Husk" ;
     <ontology/theodoridisBucket/#resource> "grain_and_flour" .
