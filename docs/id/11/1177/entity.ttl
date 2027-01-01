@@ -7,6 +7,7 @@
 <id/11/1177/#concept> a <http://www.cidoc-crm.org/cidoc-crm/E55_Type>, skos:Concept ;
     rdfs:label "Liquorice Paste"@en ;
     skos:broader <id/grp/grp_drugs_medicinal_botanicals/#concept> ;
+    skos:editorialNote "Curated link (narrower kind of htc:0695 Liquorice): Liquorice paste has its own line in CUST 4 from 1843 to 1870. From 1871 the ledgers enter root, juice and paste under one heading, 'Liquorice'."@en ;
     skos:inScheme <id/scheme/#resource> ;
     skos:notation "1177" ;
     skos:prefLabel "Liquorice Paste"@en ;
@@ -19,6 +20,7 @@
     <ontology/isAggregate/#resource> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
     <ontology/landBasis/#resource> "terrestrial_crop" ;
     <ontology/lastAttested/#resource> "1866"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <ontology/narrowerKindOf/#resource> <id/06/0695/#concept> ;
     <ontology/observationCount/#resource> "18"^^<http://www.w3.org/2001/XMLSchema#integer> ;
     <ontology/processingState/#resource> "unspecified" ;
     <ontology/sitcCode/#resource> "SITC4_54_Medicinal_Pharmaceutical" ;

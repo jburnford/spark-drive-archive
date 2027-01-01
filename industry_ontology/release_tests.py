@@ -348,7 +348,8 @@ test("'replaced' only where a source says the older thing ended",
      all(c["extent"] == "wholly" and "ended" in c["older_after"] for c in _ch if c["kind"] == "replaced"))
 test("every change that names an older thing says what became of it", all(c["older_after"] for c in _ch if c["older_label"]))
 test("no change statement touches a pair the students score first (pairs not named here)",
-     not any((c["process_id"], c[k]) in _hp for c in _ch for k in ("older_id", "newer_id")))
+     # a change that names no process says nothing about use, so it cannot match a sealed trade-level pair (user, 2027-01-01)
+     not any(c["process_id"] and (c["process_id"], c[k]) in _hp for c in _ch for k in ("older_id", "newer_id")))
 test("sumach is recorded for skins, not hides (CH030)",
      all(c["process_id"] == "proc:tawing_light_leather" for c in _ch if "mat:shumach" in (c["older_id"], c["newer_id"])))
 test("gambier links are not filed as cutch (R0719, R0726)", all(L[i]["material_ids"] == "mat:gambier" for i in ("R0719", "R0726")))
