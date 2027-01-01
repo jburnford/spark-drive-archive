@@ -909,6 +909,7 @@ html.dark .leaflet-tooltip-right::before {{ border-right-color: var(--surface); 
 @media (max-width: 600px) {{ header.site nav {{ gap: 4px 14px; font-size: 14px; }} }}
 </style>
 <script>{MODE_HEAD_JS}</script>
+<script data-goatcounter="https://jimclifford.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="site">
