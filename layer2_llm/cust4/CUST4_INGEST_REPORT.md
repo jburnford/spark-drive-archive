@@ -550,27 +550,26 @@ The last column tests this layer's figure against the ledger's own sums on that 
 - `duty_not_lsd`: 3,423
 - `entered_under_wrong_heading`: 1
 - `facing_page_of_previous_image`: 8,939
-- `figure_corrected_hand_checked`: 15
-- `figure_corrected_near_total`: 18
-- `figure_corrected_near_total_hand`: 5
-- `figure_corrected_to_total`: 244
-- `figure_corrected_to_total_hand`: 37
+- `figure_corrected_hand_checked`: 409
 - `heading_not_read`: 12,796
+- `lead: quantity against the abstract (not applied)`: 26
+- `lead: value against the article's total (not applied)`: 259
 - `ledger_page_not_read`: 318,800
 - `line_entered_twice`: 22
 - `origin_is_abstract_or_total`: 11,741
 - `qty_british_plus_foreign_ne_total`: 784
-- `quantity_corrected_to_total`: 35
 - `real_value_not_lsd`: 1,514
 - `summary_of_countries_page`: 967
 - `unheaded_line_equals_country_sum`: 1,007
+- `value_column_corrected`: 565
 - `value_england_plus_scotland_ne_gb`: 375
 - `value_is_declared`: 229,681
 - `value_london_plus_outports_ne_england`: 299
 - `value_lsd_out_of_range`: 1
-- `value_not_lsd`: 6,732
-- `value_withheld`: 7,134
-- `year_withheld`: 75,172
+- `value_not_lsd`: 1,767
+- `value_partly_read`: 1,042
+- `value_withheld`: 3,518
+- `year_withheld`: 85,265
 
 ## Review queue
 
