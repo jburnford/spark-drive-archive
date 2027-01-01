@@ -44,10 +44,11 @@ held = sourced_new(DR)   # raises if an id is missing or repeated across files
 ids = [h for h, _, _ in held]
 test("held-back ids are unique and reader-specific", len(ids) == len(set(ids)) and all(i[0] in "HQS" for i in ids))
 
-# 4. bread rests on held-back links only: visible as such, while the curated output stays empty
+# 4. in the draft bread rested on held-back links only, visible as such; its curated output now comes from the 1907 census (2027-01-01)
 r = D[("bread_baking", "out", "bread")]
 cur_out = [l for l in L.values() if l["process_id"] == "proc:bread_baking" and l["direction"] == "output" and not why_not(l)]
-test("bread: output confirmed only by held-back links", r["confirmed_by"] == "held" and not cur_out,
+test("bread: the draft's output rests on held-back links; the curated one on the census",
+     r["confirmed_by"] == "held" and bool(cur_out) and all(l["evidence_kind"] == "census_return" for l in cur_out),
      f"{r['confirmed_by']} / {len(cur_out)} curated outputs")
 
 # 5. roles the source does not state, and outputs with no rank, confirm no role

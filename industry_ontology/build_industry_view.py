@@ -33,7 +33,8 @@ FAMILY = {  # printed name; the order puts like beside like, so that a stray cel
     "slaughterhouse_residues": "Slaughterhouse", "animal_aromatics": "Animal scents", "fish_marine": "Fish, marine",
     "fats_oils": "Fats, oils", "oilseeds": "Oilseeds", "manure_materials": "Manures", "starch_grain": "Grain, starch",
     "foods": "Foods", "fruit_wine_acids": "Fruit, wine acids", "spices_aromatics": "Spices",
-    "essential_oils": "Essential oils", "drugs_botanicals": "Drugs, plants", "other": "Other"}
+    "essential_oils": "Essential oils", "drugs_botanicals": "Drugs, plants",
+    "finished_goods": "Finished goods", "other": "Other"}
 
 
 ROOT = HERE.parent
@@ -225,7 +226,7 @@ def checks(g, trades, procs, mats, links, defs, news, missing):
     rows = []
     for c in g["changes"]:
         y = c["from_year"] or c["to_year"]
-        if c["kind"] not in ("introduced", "joined", "gained_on") or not y or not c["newer_id"] or c["newer_id"] == c["older_id"] or " from " in c["newer_label"]:
+        if c["kind"] not in ("introduced", "joined") or not y or not c["newer_id"] or c["newer_id"] == c["older_id"] or " from " in c["newer_label"]:
             continue
         for r in (0, 1):
             early = [l for l in pair.get((c["process_id"], c["newer_id"], r), []) if c["from_year"] and SL_TO[SL[l["s"]]] < int(y)]
@@ -246,11 +247,12 @@ def checks(g, trades, procs, mats, links, defs, news, missing):
     add("nowhere", "Comes from nowhere",
         "Used, but made by no process and matched to no customs heading, so its chain stops. Some are home-grown; some need a maker "
         "or a heading.", rows)
+    service = {r["process_id"] for r in rd("processes") if "No product of its own" in r["note"]}
     rows = [[p, "", None, f"Takes in {len({l['m'] for l in by_p[p]})} material{'s' if len({l['m'] for l in by_p[p]}) > 1 else ''}; no product recorded."]
-            for p in sorted(procs, key=lambda p: -len({l["m"] for l in by_p[p]})) if by_p[p] and not any(l["r"] == 2 for l in by_p[p])]
+            for p in sorted(procs, key=lambda p: -len({l["m"] for l in by_p[p]})) if by_p[p] and p not in service and not any(l["r"] == 2 for l in by_p[p])]
     add("noout", "No product recorded",
-        "We know what went in but not what came out, so nothing can be followed onward from here. Most are finished goods that were "
-        "never given an entry. Longest lists first.", rows)
+        "We know what went in but not what came out, so nothing can be followed onward from here. Services such as laundries and "
+        "building, which make no goods of their own, are left out. Longest lists first.", rows)
     known = {m for c in g["changes"] for m in (c["older_id"], c["newer_id"])}
     told = defaultdict(list)
     for e in news:

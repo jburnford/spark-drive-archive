@@ -5,8 +5,8 @@ proc:agricultural_implement_making	Agricultural tool and implement making	trade:
 proc:alkali_ammonia_soda	Alkali making, ammonia-soda process	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:alkali_ammonia_soda		
 proc:alkali_making	Alkali making, Leblanc process (salt cake, hydrochloric acid, recovered sulphur)	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:alkali_making		
 proc:alum_making	Alum and aluminous sulphate making	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:alum_making		
-proc:ammonia_salts	Sulphate of ammonia and ammonia salts	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:ammonia_salts		
-proc:ammunition_making	Ammunition and cartridge making	trade:explosives_ammunition_and_fireworks		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
+proc:ammonia_salts	Sulphate of ammonia and ammonia salts	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	established	"Encyclopaedia Britannica, 3rd ed. (Edinburgh, 1797), s.v. CHEMISTRY: a sal-ammoniac work in Edinburgh ""for several years past"" (R2770). Sulphate of ammonia from gas liquor is the newer branch"	proc:ammonia_salts		
+proc:ammunition_making	Ammunition and cartridge making	trade:explosives_ammunition_and_fireworks		processing	proposed; to check	established	Encyclopaedia Britannica, 3rd ed. (Edinburgh, 1797), s.v. BOMB and GUNNERY: filled shells, fuses and cartridges (R2771-R2774). Percussion caps and metal cartridges are newer			
 proc:antimony_smelting	Antimony smelting	trade:lead_tin_zinc_and_other_metal		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:antimony_smelting		
 proc:arsenic_refining	Arsenic refining	trade:lead_tin_zinc_and_other_metal		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:nickel_cobalt_refining;proc:metal_refining_minor	proc:minor_metal_refining	
 proc:artificial_flower_making	Artificial flower making	trade:artificial_flower_and_ornamental_feather		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
@@ -36,7 +36,7 @@ proc:bone_boiling	Bone boiling and bone products	trade:fertilizer_glue_sheep_dip
 proc:bookbinding	Bookbinding, ruling and gold blocking	trade:printing_and_bookbinding		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:boot_shoe	Boot and shoe making and repairing	trade:boot_and_shoe		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:boot_shoe		
 proc:borax_refining	Borax refining	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
-proc:bottling	Bottling beer, spirits, wines and other liquors	trade:bottling		assembly	proposed; to check	undetermined	proposed; to check			
+proc:bottling	Bottling beer, spirits, wines and other liquors	trade:bottling		assembly	proposed; to check	undetermined	proposed; to check			No product of its own: it puts drink made elsewhere into bottles.
 proc:brass_founding	Brass and other copper-alloy making, casting and rolling	trade:copper_and_brass		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:brass_founding		
 proc:brass_lamp_fittings	Lamp and lighting-fitting making	trade:heating_lighting_ventilating_and_sanitary_engine		assembly	proposed; to check	undetermined	proposed; to check			
 proc:brassware_making	Brass founding and finishing (engineers', plumbers' and builders' brassware)	trade:finished_brass		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
@@ -46,7 +46,7 @@ proc:brewing	Brewing	trade:brewing_and_malting		processing	proposed; to check	es
 proc:brick_making	Brick and roofing tile making (brick-earth)	trade:brick_and_fireclay		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:british_wine_making	British wine making	trade:aerated_waters_cider_british_made_wines_non_alco		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:brush_making	Brush making	trade:brush		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:brush_making		
-proc:building_construction	Building construction and repair	trade:building_and_contracting		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
+proc:building_construction	Building construction and repair	trade:building_and_contracting		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			No product of its own: it puts up buildings on the spot.
 proc:butter_blending	Butter blending	trade:butter_cheese_and_margarine		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check		proc:butter_making	
 proc:butter_making	Butter making (creameries)	trade:butter_cheese_and_margarine		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:cabinet_making	Furniture and cabinet making	trade:furniture_house_furnishings_and_upholstery		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
@@ -75,7 +75,7 @@ proc:chrome_tanning	Chrome tanning	trade:leather		processing	proposed; to check	
 proc:cider_making	Cider and perry making	trade:aerated_waters_cider_british_made_wines_non_alco		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:cigar_making	Cigar making	trade:tobacco		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:tobacco_manufacture		
 proc:cigarette_making	Cigarette making	trade:tobacco		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:tobacco_manufacture		
-proc:civil_engineering	Civil engineering works (railways, roads, bridges, docks, sewers)	trade:building_and_contracting		assembly	proposed; to check	undetermined	proposed; to check			
+proc:civil_engineering	Civil engineering works (railways, roads, bridges, docks, sewers)	trade:building_and_contracting		assembly	proposed; to check	undetermined	proposed; to check			No product of its own: it builds works on the spot.
 proc:clay_pipe_making	Clay tobacco pipe making	trade:china_and_earthenware		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:clay_shale_digging	Brick clay, fireclay and shale digging	trade:quarries_other_than_iron_slate_and_limestone		extraction	Cd. 6320 p. 62	undetermined	proposed; to check			
 proc:clock_making	Clock making	trade:watch_and_clock		assembly	proposed; to check	undetermined	proposed; to check			
@@ -83,7 +83,7 @@ proc:clog_making	Clog making	trade:boot_and_shoe		processing	proposed; to check	
 proc:coal_mining	Coal mining	trade:coal_and_ironstone_mines_under_the_coal_mines_re		extraction	Cd. 6320 p. 42: coal raised at mines	undetermined	proposed; to check			
 proc:cocoa_chocolate_making	Cocoa and chocolate making	trade:cocoa_confectionery_and_fruit_preserving		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:cocoa_confectionery		
 proc:coir_mat_making	Coir mat and matting making	trade:cocoanut_fibre_horsehair_feather_and_sundry_vege		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
-proc:coke_byproduct_recovery	By-product recovery at coke ovens (tar, ammoniacal liquor, benzol)	trade:coke_works_at_collieries		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
+proc:coke_byproduct_recovery	By-product recovery at coke ovens (tar, ammoniacal liquor, benzol)	trade:coke_works_at_collieries		processing	proposed; to check	expanded	"Encyclopaedia Britannica, 3rd ed. (Edinburgh, 1797), s.v. COALERY: ovens built to make coke and collect the tar and alkali ""generally lost by the usual method"" (R2852). Thorpe 1890 still knows only ""several"" such works in England (R1161)"			
 proc:coke_making	Coke making (beehive and by-product ovens)	trade:coke_works_at_collieries		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:coke_making		
 proc:colliery_minerals	Fireclay, shale and stone raised at coal mines	trade:coal_and_ironstone_mines_under_the_coal_mines_re		extraction	Cd. 6320 p. 42	undetermined	proposed; to check			
 proc:compressed_gases	Compressed gas making	trade:chemicals_coal_tar_products_drugs_and_perfumery		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
@@ -107,7 +107,7 @@ proc:currying	Currying (dressing leather with oils and greases)	trade:leather		p
 proc:custard_blancmange_powder_making	Custard and blancmange powder making	trade:preserved_meat_poultry_and_fish_pickle_sauce_and		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check		proc:baking_powder_making	
 proc:cutlery_making	Cutlery making (forging, grinding, hafting)	trade:cutlery		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:cycle_making	Cycle and motor-cycle making	trade:cycle_and_motor		assembly	proposed; to check	undetermined	proposed; to check			
-proc:cycle_motor_repairing	Cycle and motor repairing	trade:cycle_and_motor		utility_service	proposed; to check	undetermined	proposed; to check			
+proc:cycle_motor_repairing	Cycle and motor repairing	trade:cycle_and_motor		utility_service	proposed; to check	undetermined	proposed; to check			No product of its own: it repairs goods that belong to others.
 proc:die_sinking	Die-sinking, relief-stamping and metal stamp making	trade:typefounding_stereotyping_engraving_and_die_sink		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:disinfectants_sheep_dip	Disinfectants, insecticides and sheep dip	trade:fertilizer_glue_sheep_dip_and_disinfectant		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:disinfectants_sheep_dip		
 proc:dog_food_making	Dog biscuit and dog food making	trade:cattle_dog_and_poultry_food		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
@@ -150,7 +150,7 @@ proc:fruit_juice_cordial_making	Fruit juice, syrup and cordial making	trade:aera
 proc:fur_dressing_dyeing	Fur dressing and dyeing	trade:fancy_fur		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:fur_making_up	Fur cutting and making-up	trade:fancy_fur		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:galvanising	Galvanising (sheets and hollow-ware)	trade:galvanised_sheet_hardware_hollow_ware_tinned_and		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:galvanising		
-proc:garment_cleaning_dyeing	Garment cleaning (dry cleaning) and dyeing	trade:laundry_and_cleaning_and_dyeing		utility_service	proposed; to check	undetermined	proposed; to check			
+proc:garment_cleaning_dyeing	Garment cleaning (dry cleaning) and dyeing	trade:laundry_and_cleaning_and_dyeing		utility_service	proposed; to check	undetermined	proposed; to check			No product of its own: it cleans goods that belong to others.
 proc:gas_making	Coal gas making (carbonisation)	trade:gas_undertakings		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:gas_making		
 proc:gas_meter_making	Gas meter making	trade:finished_brass		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:glass_bottle_making	Glass bottle making	trade:glass_stone_roofing_felts_and_miscellaneous		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:glass_making	proc:glass_making	
@@ -196,13 +196,13 @@ proc:lace_dressing	Lace bleaching, dyeing and dressing	trade:lace		processing	pr
 proc:lace_net_making	Machine lace and net making	trade:lace		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:lace_net_making		
 proc:lampblack_making	Lampblack and vegetable black making	trade:paint_colour_and_varnish		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:lard_rendering	Lard rendering	trade:bacon_curing		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
-proc:laundry_work	Laundry work	trade:laundry_and_cleaning_and_dyeing		utility_service	proposed; to check	undetermined	proposed; to check			
+proc:laundry_work	Laundry work	trade:laundry_and_cleaning_and_dyeing		utility_service	proposed; to check	undetermined	proposed; to check			No product of its own: it washes goods that belong to others.
 proc:lead_goods_making	Sheet lead, lead pipe and shot making	trade:lead_tin_zinc_and_other_metal		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:lead_smelting_refining	Lead smelting and re-smelting	trade:lead_tin_zinc_and_other_metal		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:lead_smelting_refining		
 proc:lead_zinc_ore_mining	Lead zinc ore mining	trade:mines_other_than_coal_and_iron		extraction	Cd. 6320 p. 53	undetermined	proposed; to check		proc:nonferrous_ore_mining	
 proc:leather_glove_making	Leather glove making	trade:glove		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:leather_goods_making	Travelling bag and fancy leather goods making	trade:travelling_bag_and_fancy_leather_goods		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
-proc:leather_japanning	Leather japanning and enamelling (patent leather)	trade:leather		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:leather_japanning		
+proc:leather_japanning	Leather japanning and enamelling (patent leather)	trade:leather		processing	proposed; to check	established	Encyclopaedia Britannica, 3rd ed. (Edinburgh, 1797), s.v. JAPANNING: wood or leather japanned with coarse varnish (R3072, R3073)	proc:leather_japanning		
 proc:letterpress_printing	Letterpress printing (books, periodicals, job work)	trade:printing_and_bookbinding		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:lime_burning	Lime burning	trade:limestone_quarries_and_lime_kilns		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:limestone_quarrying	Limestone quarrying	trade:limestone_quarries_and_lime_kilns		extraction	Cd. 6320 p. 60	undetermined	proposed; to check			
@@ -222,7 +222,7 @@ proc:margarine_making	Margarine making	trade:butter_cheese_and_margarine		proces
 proc:marine_engineering	Marine engine and boiler building	trade:shipbuilding_and_marine_engineering		assembly	proposed; to check	undetermined	proposed; to check			
 proc:match_making	Match making	trade:match_and_firelighter		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:match_making		
 proc:meal_milling_other	Barley, bean, pea and other meal milling	trade:grain_milling		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
-proc:meat_fish_preserving	Meat, poultry, game and fish preserving and canning (including meat extracts)	trade:preserved_meat_poultry_and_fish_pickle_sauce_and		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
+proc:meat_fish_preserving	Meat, poultry, game and fish preserving and canning (including meat extracts)	trade:preserved_meat_poultry_and_fish_pickle_sauce_and		processing	proposed; to check	established	Encyclopaedia Britannica, 3rd ed. (Edinburgh, 1797), s.v. SALTING MEAT FOR THE USE OF THE NAVY (R3088-R3090). Sealing in tins is the newer branch			
 proc:metal_bedstead_making	Metallic bedstead and wire mattress making	trade:galvanised_sheet_hardware_hollow_ware_tinned_and		assembly	proposed; to check	undetermined	proposed; to check			
 proc:metal_button_making	Metal button making	trade:needle_pin_fish_hook_and_button		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:millinery	Millinery (trimmed hats and bonnets)	trade:clothing_handkerchief_and_millinery		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
@@ -247,7 +247,7 @@ proc:ornamental_feather_dressing	Ornamental feather dressing (ostrich and other)
 proc:packing_case_making	Packing case, box and trunk making	trade:wooden_crate_case_box_and_trunk		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:paint_colour	Paint and enamel mixing (including ship’s composition and putty)	trade:paint_colour_and_varnish		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:paint_colour		
 proc:paper_bag_making	Paper bag and paper article making	trade:paper		assembly	proposed; to check	undetermined	proposed; to check			
-proc:paper_coating	Paper coating, printing and waterproofing	trade:paper		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
+proc:paper_coating	Paper coating, printing and waterproofing	trade:paper		processing	proposed; to check	established	Encyclopaedia Britannica, 3rd ed. (Edinburgh, 1797), s.v. PAPER: coloured grounds of whiting and size laid on paper (R3118, R3122)			
 proc:paper_making	Paper and board making	trade:paper		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:paper_making		
 proc:paper_staining	Paper staining (wallpaper making)	trade:paper		processing	proposed; to check	undetermined	proposed; to check			Cd. 6320's paper trade prints 'Printed and Coated Papers (not Hangings)'; where the report returns paper hangings is still to check.
 proc:paraffin_wax_refining	Paraffin wax refining	trade:soap_and_candle		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
@@ -305,7 +305,7 @@ proc:sewage_manure_making	Sewage treatment and artificial manure making	trade:lo
 proc:shale_oil_refining	Shale oil refining (burning and lubricating oils, paraffin wax)	trade:shale_oil_works		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:shale_retorting	Shale retorting (crude oil and sulphate of ammonia)	trade:shale_oil_works		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:sheet_plate_glass_making	Sheet and plate glass making	trade:glass_stone_roofing_felts_and_miscellaneous		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:glass_making	proc:glass_making	
-proc:ship_repairing	Ship repairing	trade:shipbuilding_and_marine_engineering		utility_service	proposed; to check	undetermined	proposed; to check			
+proc:ship_repairing	Ship repairing	trade:shipbuilding_and_marine_engineering		utility_service	proposed; to check	undetermined	proposed; to check			No product of its own: it repairs goods that belong to others.
 proc:shirt_underclothing_making	Shirt, collar, underclothing, handkerchief and tie making	trade:clothing_handkerchief_and_millinery		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:shoddy_flock	Rag sorting, carbonizing and pulling (shoddy and mungo)	trade:woollen_and_worsted		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check	proc:shoddy_flock		
 proc:silk_hat_making	Silk and other hat making	trade:hat_bonnet_and_cap		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
@@ -377,10 +377,10 @@ proc:velvet_fustian_cutting	Velvet and fustian cutting	trade:velvet_and_fustian_
 proc:vinegar_making	Vinegar making	trade:aerated_waters_cider_british_made_wines_non_alco		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:vinegar_making		
 proc:walking_stick_making	Walking-stick making	trade:umbrella_and_walking_stick		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
 proc:washing_blue_making	Washing-blue making	trade:manufacture_of_farinaceous_preparations_and_and		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check		proc:cleansing_polishing_articles	
-proc:watch_clock_repairing	Watch, clock and jewellery repairing	trade:watch_and_clock		utility_service	proposed; to check	undetermined	proposed; to check			
+proc:watch_clock_repairing	Watch, clock and jewellery repairing	trade:watch_and_clock		utility_service	proposed; to check	undetermined	proposed; to check			No product of its own: it repairs goods that belong to others.
 proc:watch_making	Watch and chronometer making	trade:watch_and_clock		assembly	proposed; to check	undetermined	proposed; to check			
 proc:water_gas_making	Water gas making and gas enrichment	trade:gas_undertakings		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
-proc:water_supply	Water collection, pumping and supply	trade:waterworks_undertakings		utility_service	proposed; to check	undetermined	proposed; to check			
+proc:water_supply	Water collection, pumping and supply	trade:waterworks_undertakings		utility_service	proposed; to check	undetermined	proposed; to check			No product of its own: it delivers water.
 proc:wheel_axle_making	Railway wheel and axle making	trade:railway_carriage_and_wagon		processing	proposed; to check	newly_introduced	mapped from draft kind new_industrial; to check			
 proc:white_lead_making	White lead making	trade:lead_tin_zinc_and_other_metal		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check	proc:white_lead_making		
 proc:whiting_making	Whiting making	trade:cement		processing	proposed; to check	established	mapped from draft kind traditional_scaled; to check			
