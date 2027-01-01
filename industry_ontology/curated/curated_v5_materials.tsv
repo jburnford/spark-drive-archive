@@ -123,7 +123,7 @@ mat:paints_colours	Paints and colours (manufactured)	substance	dyestuffs_pigment
 mat:varnish	Varnish	substance	resins_gums	
 mat:explosives	Explosives and propellants	substance	alkali_acid	
 mat:gunpowder	Gunpowder	substance	alkali_acid	
-mat:matches	Matches	substance	other	
+mat:matches	Matches	substance	finished_goods	
 mat:sheepskins	Sheepskins (undressed)	substance	hides_skins	
 mat:pulled_wool	Fellmongers' (skin) wool	substance	animal_fibres_hair	Home product of fellmongery (Cd. 6320, p. 656).
 mat:boots_shoes	Boots and shoes	substance	hides_skins	
@@ -156,8 +156,8 @@ mat:linen_piece_goods	Linen piece goods	substance	raw_fibres
 mat:jute_yarn	Jute yarn	substance	raw_fibres	
 mat:cordage	Cordage, ropes and twine	substance	raw_fibres	
 mat:paper	Paper and board	substance	raw_fibres	
-mat:hats	Hats, bonnets and caps	substance	other	
-mat:brushes	Brushes and brooms	substance	other	
+mat:hats	Hats, bonnets and caps	substance	finished_goods	
+mat:brushes	Brushes and brooms	substance	finished_goods	
 mat:rubber_goods	India-rubber goods	substance	latexes	
 mat:joinery	Joinery and other wood manufactures	substance	timber_wood	Product of the 1907 Census trade (Cd. 6320, p. 697).
 mat:staves	Staves	substance	timber_wood	
@@ -173,7 +173,7 @@ mat:steel_ingots	Steel ingots	substance	metals_ores
 mat:brass	Brass	substance	metals_ores	
 mat:tinplate	Tinplate	substance	metals_ores	
 mat:galvanized_sheets	Galvanized sheets	substance	metals_ores	
-mat:ships	Ships	substance	other	
+mat:ships	Ships	substance	finished_goods	
 mat:ivory_articles	Articles of ivory, bone and horn	substance	ivory_horn_shell	Product of the 1907 Census trade (Cd. 6320, p. 803).
 mat:sulphuric_acid	Sulphuric acid	substance	alkali_acid	
 mat:soda_compounds	Soda compounds (as the 1907 Census groups them)	group	alkali_acid	GROUP: a Census product line covering soda ash, caustic, crystals and bicarbonate (Cd. 6320, p. 547).
@@ -551,3 +551,162 @@ mat:soya_beans	Soya beans	substance	oilseeds	Added 2026-12-27 from The Economist
 mat:soya_oil	Soya oil	substance	fats_oils	Added 2026-12-27 from The Economist, the Board of Trade Journal and Thorpe 1912-13.
 mat:celluloid	Celluloid (xylonite)	substance	other	Added 2026-12-27. No customs heading linked yet.
 mat:sunn_hemp	Sunn hemp	substance	raw_fibres	No customs heading linked; The Economist's price list prints 'East Indian Sunn' in 104 lists, 1844 to 1878.
+mat:aerated_waters	Aerated and mineral waters	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:brewed_soft_drinks	Brewed non-alcoholic drinks (ginger beer, herb beer)	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:british_wine	British-made wine	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:cider	Cider and perry	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:cordials	Fruit juices, syrups and cordials	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:bolts_screws_rivets	Bolts, nuts, screws and rivets	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:chains_anchors	Chains and anchors	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:boiler_coverings	Boiler coverings	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:slag_wool	Slag wool (silicate cotton)	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:bacon_hams	Bacon and hams	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:sausages	Sausages and brawn	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:baskets	Baskets and hampers	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:wicker_furniture	Wicker and bamboo furniture	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:billiard_tables	Billiard tables	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:smiths_work	Horseshoes, gates and other smiths' work	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:biscuits_cakes	Biscuits, cakes and pastry	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:bread	Bread	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:bricks_tiles	Bricks and tiles	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:fireclay_goods	Firebricks, retorts and other fireclay goods	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:terracotta	Terracotta and faience	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:canvas_goods	Sails, tents, tarpaulins and other canvas goods	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:waterproofed_canvas	Waterproofed canvas and packing	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:sacks	Bags and sacks	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:cardboard_boxes	Cardboard boxes	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:carriages_carts	Horse-drawn carriages, carts and vans	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:whiting	Whiting (ground and washed chalk)	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:medicines	Medicines and druggists' preparations	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:perfumery	Perfumery and toilet preparations	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:photographic_plates_films	Photographic plates, papers and films	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:textile_finishing_materials	Sizes and finishing materials for textiles	substance	other	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:clay_pipes	Clay tobacco pipes	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:crucibles	Crucibles	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:stoneware_sanitary_ware	Stoneware, red ware and sanitary ware	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:corsets	Corsets and stays	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:canned_fruit	Canned and bottled fruit	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:jam_preserves	Jam, marmalade and preserved fruit	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:sugar_confectionery	Sugar confectionery	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:coir_mats	Coir mats and matting	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:hair_seating	Hair seating and hair cloth	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:wrought_copper	Copper plates, sheets, rods and tubes	substance	metals_ores	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:coppersmiths_work	Coppersmiths' and braziers' work (stills, pans, boilers)	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:cutlery	Cutlery	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:elastic_webs	Elastic webs, braids and cords	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:electric_cables	Telegraph, telephone and power cables	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:electrical_machinery	Electrical machinery and instruments	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:engines	Steam engines	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:ordnance	Guns and ordnance	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:batteries	Electric batteries	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:ammunition	Ammunition and cartridges	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:fireworks	Fireworks and signals	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:dressed_furs	Dressed and dyed furs	substance	hides_skins	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:disinfectants_dips	Disinfectants, insecticides and sheep dips	substance	other	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:mixed_manures	Compound and other manures	substance	manure_materials	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:brassware	Brassware (plumbers', engineers' and cabinet brassfoundry)	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:cased_tubes	Brass-cased tubes	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:gas_meters	Gas meters	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:smoked_fish	Kippers, bloaters and other smoked fish	substance	fish_marine	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:pickled_herrings	Pickled herrings	substance	fish_marine	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:flocks	Flocks for bedding and upholstery	substance	animal_fibres_hair	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:furniture	Furniture	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:bedding	Bedding, mattresses and cushions	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:metal_bedsteads	Metal bedsteads	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:pewter_ware	Pewter ware	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:tinware_japanned	Tinware and japanned goods	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:stoves_hollow_ware	Grates, stoves and cast hollow-ware	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:water_gas	Water gas	substance	coal_carbonisation	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:artificial_stone	Artificial stone and concrete goods	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:asphalt_paving	Asphalt paving blocks	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:road_materials	Road materials and ballast	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:roofing_felt	Roofing felt	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:dressed_stone	Dressed and carved stone	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:leather_gloves	Leather gloves	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:gold_silver_sheet_wire	Gold and silver sheet and wire	substance	metals_ores	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:barley_bean_pea_meal	Barley, bean and pea meal	substance	starch_grain	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:lamps_light_fittings	Lamps and light fittings	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:sanitary_appliances	Sanitary and water appliances of metal	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:hosiery	Hosiery and knitted goods	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:waterproof_cloth	Waterproof cloth and garments	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:reclaimed_rubber	Reclaimed rubber	substance	latexes	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:gum_paste	Gum mucilage and paste	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:printers_rollers	Printers' rollers	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:printers_ink	Printers' ink	substance	dyestuffs_pigments	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:sealing_wax	Sealing wax	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:typing_accessories	Typewriter ribbons and carbon paper	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:writing_ink	Writing ink	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:iron_castings	Iron and steel castings	substance	metals_ores	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:rolled_steel	Rolled and forged steel (plates, rails, sheets, rods)	substance	metals_ores	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:fancy_articles	Fancy articles and cases	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:picture_frames	Picture frames	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:hemp_yarn	Hemp yarn	substance	raw_fibres	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:linen_household_goods	Handkerchiefs and made-up linen	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:sailcloth_canvas	Sailcloth and canvas	substance	raw_fibres	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:lace	Lace and net	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:lead_sheet_pipe	Lead sheet, pipe and shot	substance	lead_products	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:solder_white_metal	Solder and white metals	substance	metals_ores	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:leather_belting	Leather machinery belting	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:locks_hinges	Locks, keys and hinges	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:blacking_polishes	Blacking, blacklead and polishes	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:patent_fuel	Patent fuel (briquettes)	substance	coal_carbonisation	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:stationery	Envelopes and stationery	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:organs	Organs and harmoniums	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:pianos	Pianos	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:metal_buttons	Metal buttons and studs	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:nonmetal_buttons	Buttons of bone, horn, shell and nut	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:needles_fish_hooks	Needles and fish hooks	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:pins_smallwares	Pins, hooks and eyes and buckles	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:oil_shale	Oil shale	substance	coal_carbonisation	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:boiled_linseed_oil	Boiled linseed oil	substance	fats_oils	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:paper_bags	Paper bags	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:coated_paper	Coated, printed and waterproofed papers	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:artists_materials	Artists' colours and materials	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:pencils_crayons	Pencils and crayons	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:pen_nibs	Steel pen nibs	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:plated_goods	Electroplated goods	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:jewellery	Jewellery	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:gold_silver_plate	Gold and silver plate	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:baking_custard_powders	Baking, custard and jelly powders	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:preserved_meat_fish	Tinned and potted meat and fish	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:pickles	Pickles	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:sauces_condiments	Sauces and condiments	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:ground_spices	Ground spices and herbs	substance	spices_aromatics	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:bound_books	Bound books and account books	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:printed_matter	Printed books, newspapers and papers	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:lithographs_plate_prints	Lithographs and plate-printed maps and pictures	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:printing_blocks_plates	Printing blocks and plates	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:printing_type	Printing type	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:nets	Fishing and other nets	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:saddlery_harness	Saddlery and harness	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:artificial_teeth	Artificial teeth	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:optical_instruments	Lenses and optical instruments	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:scientific_instruments	Scientific instruments	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:surgical_dressings	Surgical bandages and dressings	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:surgical_instruments	Surgical and dental instruments	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:artificial_silk	Artificial silk	substance	other	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:silk_piece_goods	Silk cloth and ribbons	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:roofing_slates	Roofing slates and slabs	substance	minerals_clays	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:small_arms	Small arms	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:wood_turnery	Wood turnery	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:black_plates	Black plates (for tinning)	substance	metals_ores	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:edge_tools	Files, saws and edge tools	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:toys	Toys and games	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:photographs	Photographs	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:leather_bags_cases	Leather bags, cases and straps	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:umbrellas	Umbrellas and parasols	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:walking_sticks	Walking sticks	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:clocks	Clocks	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:copper_brass_wire	Copper and brass wire	substance	metals_ores	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:carpets	Carpets and rugs	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:woollen_yarn	Woollen yarn	substance	animal_fibres_hair	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:worsted_cloth	Worsted cloth	substance	animal_fibres_hair	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:scoured_wool	Scoured and sorted wool	substance	animal_fibres_hair	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:creosoted_timber	Creosoted and preserved timber	substance	timber_wood	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:abrasive_paper	Emery paper, glass paper and emery cloth	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:linoleum	Floorcloth and linoleum	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:felt	Felt	substance	animal_fibres_hair	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:wallpaper	Wallpaper (paper hangings)	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:mirrors	Mirrors and silvered glass	substance	finished_goods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:blended_tea	Blended and packed tea	substance	foods	Added 2027-01-01 as the product of a process. No customs heading linked yet.
+mat:sewage_manure	Sewage manure	substance	manure_materials	Added 2027-01-01 as the product of a process. No customs heading linked yet.

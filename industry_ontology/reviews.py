@@ -19,7 +19,7 @@ ROUND_ORDER = ["pilot_20261217", "pilot_gaps_20261217", "eb_check_20261217", "u_
                "change_model_20261226", "baking_20261226", "dairy_20261226",
                "same_quote_20261226", "coffee_tea_20261226",
                "stranded_imports_20261227", "fine_chemicals_20261227", "soya_20261227", "camphor_20261227",
-               "price_lists_20261231"]
+               "price_lists_20261231", "products_20270101"]
 GRADES = {"B", "C", "T", "U"}
 METHODS = {"mechanical", "model_reviewed", "human_adjudicated"}
 

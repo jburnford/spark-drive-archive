@@ -79,3 +79,12 @@ It then folded in the eleven census industries missing from the drafts. The log 
 
 `migration/assign_split_links.py` and `migration/migrate_v4.py` carried the v4 links over. Don't rerun them over
 edited curated tables: they would overwrite the edits.
+
+## Reading it for errors
+
+`python3 industry_ontology/build_industry_view.py` writes `build/industry_view.html`: one file, to open in a browser.
+It shows sectors and trades against families of materials, each trade as a grid of materials by process with the four
+periods in every cell, and each material with what makes it and what uses it. The checks tab lists entries picked out by
+rule; a listed entry is not known to be wrong. Marks are saved as a table of pairs and link ids, for correction in the
+curated tables. `--public` leaves out the checks, the marks and the unread leads. Needs `build/graph.json` and, for the
+places and the newspaper goods, the working graph's files (`scripts/build_graph.py`).
