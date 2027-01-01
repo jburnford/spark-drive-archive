@@ -112,16 +112,19 @@ def load():
 
 
 def matcher(mats):
-    """Commodity concept -> materials, through the crosswalk; a substance group reaches the materials of its members."""
-    by = defaultdict(set)
+    """Commodity concept -> materials, through the crosswalk; a substance group reaches the materials of its members.
+    A joint or wider heading (Tobacco, Guano) counts only when it covers four materials or fewer."""
+    by, wide = defaultdict(set), defaultdict(set)
     for r in rd("material_commodity_crosswalk"):
         if r["relation"] in ("same_goods", "narrower"):
             by[r["concept_id"]].add(r["material_id"])
+        elif r["relation"] in ("joint_heading", "aggregate"):
+            wide[r["concept_id"]].add(r["material_id"])
     group = defaultdict(set)
     f = ROOT / "build" / "graph" / "rel_form_of.csv"
     for r in csv.DictReader(open(f, encoding="utf-8")):
         group[r[":END_ID"]] |= by.get(r[":START_ID"], set())
-    return lambda c: by.get(c) or group.get(c) or set()
+    return lambda c: by.get(c) or group.get(c) or (wide[c] if 0 < len(wide[c]) <= 4 else set())
 
 
 def newspapers(mats, match, leads):
