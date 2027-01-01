@@ -119,11 +119,28 @@ def goods_of(text):
     return got
 
 
+def set_aside(r):
+    """Why a lead is probably not worth a reader's time (market talk, one season's crop, a forecast), or ''.
+
+    A filter for the reader, not a judgement of the lead: nothing is dropped. Made on 60 leads read against their passages, then tried
+    on 44 others graded before the labels were seen: 7 of the 8 it set aside were noise; 9 of the 36 it kept were noise too."""
+    swap = r["older"] and r["newer"]
+    if r["status"] == "expected": return "forecast"
+    if r["certainty"] == "opinion": return "opinion"
+    if "no_relation" in r["doubts"]: return "no relation named"
+    if r["type"] == "change":
+        if r["span"] == "passing": return "passing"
+        if not swap and not r["cause"] and r["span"] == "season": return "one season, no cause"
+        if not swap and not r["cause"] and not r["extent"] and r["relation"] in ("expanded", "declined", "persisted"): return "bare rise or fall"
+    if r["type"] == "opening" and not r["good"]: return "no good named"
+    return ""
+
+
 def main():
     tier, files = sys.argv[1], sys.argv[2:]
     rows = [r for f in files for r in (csv.DictReader(open(f, encoding="utf-8", newline=""), delimiter="\t", **({"quoting": csv.QUOTE_NONE} if tier == "events" else {})))]
     head = "id volume_id issue_date scan_page type relation good older newer where when extent cause span status certainty said_by summary quote review_status".split()
-    if tier == "leads": head.append("doubts")
+    if tier == "leads": head += ["doubts", "set_aside"]
     out, rp, rg, un, st = [], [], [], Counter(), Counter()
     for r in rows:
         i = ("event:" + r["id"]) if tier == "events" else ("lead:" + r["lead_id"]); y = year(r["issue_date"]); where = r["where"] if tier == "events" else r["places"]
@@ -141,6 +158,7 @@ def main():
             for c, f, how in goods_of(r[side]):
                 if (c, side) not in sg: sg.add((c, side)); rg.append([i, c, label[c], side, how, f]); st["goods " + how] += 1; st["goods to a substance"] += c.startswith("htc:sub_")
         if tier == "leads" and not sg: x["doubts"] = (x["doubts"] + " no_commodity_linked").strip()      # often off the subject: bonds, coin, population
+        if tier == "leads": x["set_aside"] = set_aside(r); st["set aside"] += bool(x["set_aside"])
         st["records"] += 1; st["records with a commodity"] += bool(sg); st["records with a place"] += bool(seen)
     ext, op = (".tsv", open) if tier == "events" else (".tsv.gz", lambda p, m, **k: gzip.open(p, m, **k))
     def put(name, h, rs):

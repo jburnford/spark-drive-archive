@@ -3,7 +3,7 @@
   Event  {id: event:NN-n}  one thing that happened to a commodity, trade or place, drafted from the passage by one reader and tested against
                            it by another (review_status checked_two_readers; both read the OCR text, not the page image)
   Lead   {id: lead:...}    the same kind of record written by a local model (Qwen) and read by nobody (review_status qwen_lead_unread).
-                           A lead says where to look. It is not evidence: read its page before using it, and never count leads as events.
+                           A lead says where to look. Leads with a `set_aside` reason (market talk, forecasts) stay in the table and are not loaded. It is not evidence: read its page before using it, and never count leads as events.
 
   (Event)-[:ABOUT {side, relation, as_stated}]->(Commodity|Substance)      side: good | older | newer; relation: names | made_of ("cotton goods")
   (Event)-[:AT_PLACE {role, relation, as_stated}]->(Place)                 role: source | market | works | route | place
@@ -33,17 +33,21 @@ def add(W, root, known, changes, place):
             continue
         node, extra = lab.lower(), ["doubts"] if tier == "leads" else []
         ids = set()
+        aside = set()
         for r in rd(eco / f"economist_{tier}{ext}"):
+            if r.get("set_aside"): aside.add(r["id"]); st["leads_set_aside_not_loaded"] += 1; continue
             ids.add(r["id"])
             W.write(node, ["id:ID", "issue_date", "issue_year:int", "volume_id", "scan_page:int", "page_url"] + FIELDS + extra + [":LABEL"],
                     [r["id"], r["issue_date"], r["issue_date"][-4:], r["volume_id"], r["scan_page"], f"https://archive.org/details/{re.sub(r'^[0-9]{4}_', '', r['volume_id'])}/page/n{r['scan_page']}"]
                     + [r[k] for k in FIELDS + extra] + [lab])
             W.write(f"rel_{node}_in", R3, [r["id"], "src:economist", in_]); st[tier] += 1
         for r in rd(eco / f"economist_{tier}_goods{ext}"):
+            if r["id"] in aside: continue
             assert r["id"] in ids
             if r["concept_id"] not in known: st[f"{tier}_goods_not_in_graph"] += 1; continue
             W.write(f"rel_{node}_about", R3 + ["side", "relation", "as_stated"], [r["id"], r["concept_id"], about, r["side"], r["relation"], r["form"]]); st[f"{tier}_goods"] += 1
         for r in rd(eco / f"economist_{tier}_places{ext}"):
+            if r["id"] in aside: continue
             assert r["id"] in ids
             place(r["place_id"], r["place_label"], r["lat"], r["lon"], r["place_id"] if r["place_id"].startswith("Q") else "")
             W.write(f"rel_{node}_place", R3 + ["role", "relation", "as_stated"], [r["id"], r["place_id"], at, r["role"], r["relation"], r["as_stated"]]); st[f"{tier}_places"] += 1

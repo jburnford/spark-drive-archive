@@ -124,6 +124,8 @@ text claims (with quote, page and printing year), all tied to places and sources
   not the page image. Use it as a dated passage, cite the issue and page, and open `page_url` before printing a figure from it.
 - **`Lead`** (`review_status` `qwen_lead_unread`): written by a local model and read by nobody. The quote is in the text word for word; everything
   else (what replaced what, where, when, why) is the model's reading and is sometimes wrong.
+  Of 40 leads of batch 4 read against their passages, about 37 say what the passage says and 9 or 10 are not worth reading. Leads the builder marks
+  `set_aside` (forecasts, opinion, one season's crop with no cause) stay in the table and are not in the graph.
 
 When you meet a lead:
 
