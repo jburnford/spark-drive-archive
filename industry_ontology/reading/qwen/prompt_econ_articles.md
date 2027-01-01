@@ -24,6 +24,13 @@ Britain: a bounty in France, a mine in Galicia or a strike in Wales all belong h
 - Prices, sales, stocks and market mood by themselves ("dull", "firm", "3d dearer", "deliveries are large").
 - Money, exchange, banks, shares, dividends and company accounts; politics and law with no good or producer in them.
 - A total of imports or exports with no place, cause or change given.
+- The week's trade: stocks, arrivals, cargoes sold or afloat, public sales, "scarce", "in short supply", "less than last week".
+  Keep a crop, a season's or a year's supply, a failure, a new source or a stated cause, even inside a market report.
+- Advertisements and sailing notices.
+- A demand or a price that a supply did not cause or suffer from. A place where the text reports good weather is not an `obstacle`.
+
+Do not pass over: a forecast that a crop will fall short; an old policy or method now judged a failure; a works, line or ring that
+was delayed, broken up or abandoned; a war or a prohibition mentioned only in passing as the reason a supply moved.
 
 A price or a quantity may stand in a quote when the sentence also gives a finding. One finding for one fact.
 
@@ -42,7 +49,7 @@ A price or a quantity may stand in a quote when the sentence also gives a findin
 - `quote`: one unbroken span copied **exactly** from the text, 8 to 45 words, that by itself shows the finding.
 - `page`: the number in the nearest `[p. N]` above the quote.
 
-At most 12 findings, the most telling first. Many sections have none: then answer `{"findings": []}`.
+At most 20 findings, the most telling first. Many sections have none: then answer `{"findings": []}`.
 
 ## Answer
 

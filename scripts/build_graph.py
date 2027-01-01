@@ -600,6 +600,12 @@ def main():
     for k, v in graph_slice2.add(W, ROOT, concepts, gaz, place).items():
         stats["slice2_" + k] += v
 
+    # ------------------------------------------------------------------ slice 3 (scripts/graph_events.py): The Economist's events and Qwen's leads
+    import graph_events
+    changes = {r["change_id"] for r in read_tsv(ROOT / "industry_ontology" / "curated" / "curated_v5_changes.tsv")}
+    for k, v in graph_events.add(W, ROOT, set(concepts) | set(sub_members), changes, place).items():
+        stats["slice3_" + k] += v
+
     # ------------------------------------------------------------------ places and sources last (collected above)
     # a port with no Wikidata item is its own place (some origins and printed names are linked to it): one node
     # with both labels

@@ -7,6 +7,7 @@ Checks: files match MANIFEST.json; Turtle and JSON-LD agree; the extended vocabu
 end-use commodity joins to its concept by IRI; tier filters recover both tiers; hierarchy is a clean tree;
 no attestation date outside the corpus period; every end-use assertion carries evidence. Exit code 1 on failure.
 """
+import csv
 import gzip
 import hashlib
 import json
@@ -27,6 +28,31 @@ def check(name, ok, detail=""):
         FAIL.append(name)
 
 
+def economist_events():
+    """The Economist's checked events and the model's leads: joined up, and never mixed."""
+    eco = ROOT / "layer2_llm" / "economist"
+
+    def rows(name):
+        for p, op in ((eco / f"{name}.tsv", open), (eco / f"{name}.tsv.gz", gzip.open)):
+            if p.exists():
+                with op(p, "rt", encoding="utf-8", newline="") as h:
+                    return list(csv.DictReader((x for x in h if not x.startswith("#")), delimiter="\t"))
+        return []
+
+    for tier, prefix, status in (("events", "event:", "checked_two_readers"), ("leads", "lead:", "qwen_lead_unread")):
+        rs = rows(f"economist_{tier}")
+        if not rs:
+            continue
+        ids = {r["id"] for r in rs}
+        bad = [r["id"] for r in rs if not r["id"].startswith(prefix) or r["review_status"] != status or not r["quote"].strip() or not r["scan_page"].isdigit()]
+        check(f"{len(rs):,} Economist {tier}: own id, own review status, quote and page", not bad and len(ids) == len(rs), bad[:5])
+        loose = {r["id"] for t in ("goods", "places") for r in rows(f"economist_{tier}_{t}")} - ids
+        check(f"Economist {tier}: every goods and place link belongs to a record", not loose, sorted(loose)[:5])
+    ev = {r["id"] for r in rows("economist_events")}
+    ln = {r["event_id"] for r in rows("curated_economist_event_changes")}
+    check("Economist events that bear on a change exist", ln <= ev, sorted(ln - ev))
+
+
 def main():
     man = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
     H = Namespace(man["namespace"])
@@ -37,6 +63,7 @@ def main():
 
     print(f"Vocabulary version {man['vocabulary_version']} (Wikidata snapshot {man['wikidata_snapshot']})")
 
+    economist_events()
     bad = []
     for rel, meta in man["files"].items():
         p = ROOT / rel
