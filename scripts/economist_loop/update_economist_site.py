@@ -8,7 +8,9 @@
 5. Publish each site to its repository (creating it, with Pages on main, if new):
    search sites first, then period sites, then the hub.
 
-  python3 update_economist_site.py [--force] [--dry-run]
+  python3 update_economist_site.py [--force] [--dry-run] [--build-only | --publish-built]
+  --build-only     steps 1-4, then stop, to look at the pages (python3 -m http.server -d build/economist_sites)
+  --publish-built  steps 4-5 with the pages the last build made; reads no new OCR
 """
 import json, os, subprocess, sys, time
 
@@ -19,6 +21,7 @@ CLONES = '/mnt/data/jic823/ghost_acres/sites'
 STAMP = os.path.join(HERE, 'last_publish.json')
 OWNER = 'jburnford'
 DRY = '--dry-run' in sys.argv
+BUILD_ONLY, BUILT = '--build-only' in sys.argv, '--publish-built' in sys.argv
 
 def sh(cmd, **kw):
     print('+', cmd if isinstance(cmd, str) else ' '.join(cmd), flush=True)
@@ -72,6 +75,17 @@ def push(clone, force=False):
         print(f'{os.path.basename(clone)}: push failed (exit {r.returncode}), trying again in {wait} s', flush=True)
         time.sleep(wait)
 
+def catch_up(clone):
+    """Take in commits made on GitHub by someone else (the visitor counter, 31 December 2026), under ours: a push is
+    refused while GitHub has commits this clone lacks. Every build replaces all the pages, so where both changed a
+    page ours is kept; a change made on GitHub to a built page lasts only if the builder makes it too."""
+    subprocess.run('timeout 300 git fetch -q origin main', shell=True, cwd=clone)
+    n = out('git rev-list --count main..origin/main 2>/dev/null || echo 0', cwd=clone)
+    if n not in ('', '0'):
+        print(f'{os.path.basename(clone)}: {n} commit(s) on GitHub that this clone lacked:')
+        print(out('git log --format="  %h %an %s" main..origin/main && git diff --stat main...origin/main | tail -5', cwd=clone), flush=True)
+        sh(['git', 'merge', '-q', '-X', 'ours', '-m', 'Merge changes made on GitHub', 'origin/main'], cwd=clone)
+
 def unpushed(clone):
     """True when an earlier run committed main but its push failed."""
     return not DRY and out('git rev-parse main', cwd=clone) != out('git rev-parse -q --verify origin/main || true', cwd=clone)
@@ -110,6 +124,8 @@ def publish(name, msg):
         sh('git reflog expire --expire=now --all && git gc -q --prune=now', cwd=clone)
         return
     else:
+        if not DRY:
+            catch_up(clone)
         sh("git ls-files -z | grep -zv '^README.md$' | xargs -0 -r git rm -q --", cwd=clone)
     sh(['rsync', '-a', os.path.join(SITES, name) + '/', clone + '/'])
     sh('git add -A', cwd=clone)
@@ -137,21 +153,22 @@ def main():
     # out, until both steps that read its folder are done (an issue's text lands before its metadata)
     sync = open('/mnt/data/jic823/tropical_cited/_work/colab/.sync.lock', 'a')
     fcntl.flock(sync, fcntl.LOCK_EX)
-    if not DRY and '--skip-ocr13' not in sys.argv:   # ocr_13 on GitHub: new items on main, no release (Zenodo waits for the run to end)
+    if not DRY and not BUILT and '--skip-ocr13' not in sys.argv:   # ocr_13 on GitHub: new items on main, no release (Zenodo waits for the run to end)
         r = subprocess.run(f'timeout 1800 python3 {os.path.join(HERE, "spark_ocr13_update.py")}',
                            shell=True, text=True, capture_output=True)
         print(r.stdout.strip(), r.stderr.strip()[-500:], sep='\n')
         if r.returncode:
             sys.exit('STOP: ocr_13 step failed (see above); site not rebuilt')
-    r = out(f'python3 {os.path.join(HERE, "colab_to_ocr_root.py")}')
-    print(r)
+    if not BUILT:
+        print(out(f'python3 {os.path.join(HERE, "colab_to_ocr_root.py")}'))
     sync.close()
     vols = out(f"cut -f1 {os.path.join(HERE, 'ocr_plus', 'manifest', 'volumes.tsv')} | tail -n +2").split('\n')
     last = json.load(open(STAMP)) if os.path.exists(STAMP) else {'volumes': []}
     added = sorted(set(vols) - set(last['volumes']))
     if not added and '--force' not in sys.argv:
         print('no new volumes since the last publish'); return
-    sh(f'PAGEFIND="--pagefind --published /mnt/data/jic823/ghost_acres/sites" PAGEFIND_BIN=/mnt/data/jic823/economist_pagefind/bin/pagefind OE_SOURCES=/mnt/data/jic823/ghost_acres/oe_sources bash {os.path.join(HERE, "run_pipeline.sh")}')
+    if not BUILT:
+        sh(f'PAGEFIND="--pagefind --published /mnt/data/jic823/ghost_acres/sites" PAGEFIND_BIN=/mnt/data/jic823/economist_pagefind/bin/pagefind OE_SOURCES=/mnt/data/jic823/ghost_acres/oe_sources bash {os.path.join(HERE, "run_pipeline.sh")}')
     after = article_counts()
     for s, n in before.items():
         if s in after and after[s] < 0.98 * n:
@@ -164,6 +181,8 @@ def main():
     # weekly issues that split into few articles (a contents table the parser could not read): report, not stop
     thin = out(f"awk -F'\\t' 'NR>1 && $7<8 {{print $1, $7}}' {os.path.join(WT, 'build', 'economist', 'economist_article_issues.tsv')}")
     print('issues with fewer than 8 articles:\n' + (thin or '(none)'))
+    if BUILD_ONLY:
+        print(f'built, not published: {len(added)} new items'); return
     head = out('git rev-parse --short HEAD', cwd=WT)
     years = sorted({v[:4] for v in added})
     msg = (f'Update from ocr_13 + Colab OCR ({len(added)} new items, {years[0]}–{years[-1]}); '

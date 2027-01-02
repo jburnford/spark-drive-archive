@@ -40,7 +40,7 @@ import sys
 csv.field_size_limit(sys.maxsize)
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from parse_economist import LEADS_TSV, PAGE, issue_kind, load_leads, match_lead, norm_lead, printed_page  # noqa: E402
+from parse_economist import LEADS_TSV, PAGE, PRODUCE_TITLE, issue_kind, load_leads, match_lead, norm_lead, printed_page  # noqa: E402
 
 TOC_HEAD = re.compile(r'^(#{1,4}\s*)?\**\s*(TABLE OF )?CONTENTS[.,:]*\**\s*$', re.I)
 TD = re.compile(r'<td[^>]*>(.*?)</td>', re.S)
@@ -54,17 +54,20 @@ BOLD_LINE = re.compile(r'^\*\*([^*]{3,160}?)\*\*\s*[.:]?\s*$')
 CAPS_LINE = re.compile(r'^([A-Z][A-Z0-9 ,.&\'’—–()\-]{7,159})\s*$')
 RUN_IN = re.compile(r'^\*\*([^*]{3,140}?)\*\*\s*[.:]?\s*[—–]+\s*(.*)$')
 
+# Department headings. The names changed on 18 November 1916 (Notes on Business and Finance became Business Notes;
+# Foreign and Colonial, Overseas Correspondence; the Commercial Times, Commercial Reports) and on 14 January 1922
+# (Business Notes became Notes of the Week).
 SECTIONS = [
-    ('notes', re.compile(r'^(NOTES ON BUSINESS AND FINANCE|BUSINESS NOTES)')),
+    ('notes', re.compile(r'^(NOTES ON BUSINESS AND FINANCE|BUSINESS NOTES|NOTES OF THE WEEK$)')),
     ('correspondence', re.compile(r'^(FOREIGN (AND|&) COLONIAL CORRESPONDENCE|FOREIGN CORRESPONDENCE|'
-                                  r'COLONIAL CORRESPONDENCE)')),
+                                  r'COLONIAL CORRESPONDENCE|OVERSEAS CORRESPONDENCE)')),
     ('letters', re.compile(r'^LETTERS TO THE EDITOR')),
-    ('reviews', re.compile(r'^(REVIEWS OF BOOKS|BOOKS RECEIVED)')),
+    ('reviews', re.compile(r'^(REVIEWS OF BOOKS|BOOKS RECEIVED|BOOKS AND PUBLICATIONS$)')),
     ('company_meetings', re.compile(r'^(COMPANY )?MEETINGS\b')),
     ('new_issues', re.compile(r'^(NEW CAPITAL ISSUES|NEW LOANS AND NEW (COS?|COMPANIES)|NEW ISSUES)$')),
     ('statistics', re.compile(r'^(THE )?BANKERS.? GAZETTE|^BANK RETURNS AND MONEY MARKET|^STOCK MARKET PRICES|'
-                              r'^PRICES OF ENGLISH STOCKS|^BANKERS.? PRICE CURRENT|^PUBLIC INCOME AND EX')),
-    ('commercial', re.compile(r'^(THE )?(WEEKLY )?COMMERCIAL TIMES')),
+                              r'^PRICES OF ENGLISH STOCKS|^BANKERS.? PRICE CURRENT|^PUBLIC INCOME AND EX|^GOVERNMENT RETURNS')),
+    ('commercial', re.compile(r'^(THE )?(WEEKLY )?COMMERCIAL TIMES|^COMMERCIAL REPORTS$')),
 ]
 COMPANY = re.compile(r'\b(COMPANY|COMPANIES|LIMITED|LTD|BANK|BANKING|CORPORATION|RAILWAY|INSTITUTION|ASSOCIATION|'
                      r'SOCIETY|TRUST|ESTATES|PLANTATIONS|SYNDICATE|& CO)\b')
@@ -392,7 +395,7 @@ LEAD_LINE = re.compile(r"^\**([A-Z][A-Z &'’-]{2,40}?)\.?\**\s*(?:[.]?\s*[—�
 
 def is_produce(title):
     """The Mincing Lane report ("Foreign and Colonial Produce Markets"), not a company with Produce in its name."""
-    return bool(re.search(r'PRODUCE\s+MARKET', title.upper()))
+    return bool(PRODUCE_TITLE.search(title))
 
 
 def squash(s):
@@ -554,6 +557,7 @@ def parse_issue(path, volume_id, produce_keys=()):
     arts, art, section = [], None, 'leader'
     in_table = False
     produce_seen = False
+    produce_name = 'FOREIGN AND COLONIAL PRODUCE MARKET' if volume_id[:4] < '1921' else 'OVERSEAS PRODUCE MARKETS'
     after_post = set()     # ids of articles begun after the produce Postscript
     last_page = None       # scan page of the last text line read
     matched = set()
@@ -652,10 +656,10 @@ def parse_issue(path, volume_id, produce_keys=()):
             if by_lead or any(k in q for k in produce_keys):
                 if pa is None:
                     keep = art
-                    idx = next((k for k, n in toc_norms if 'PRODUCE MARKET' in n and k not in matched), None)
+                    idx = next((k for k, n in toc_norms if PRODUCE_TITLE.search(n) and k not in matched), None)
                     if idx is not None:
                         matched.add(idx)
-                    new_article('FOREIGN AND COLONIAL PRODUCE MARKET', 'produce_paragraph', i, idx)
+                    new_article(produce_name, 'produce_paragraph', i, idx)
                     pa, art = art, keep if keep is not None else art
                 elif art is not None and art['section'] in ('commercial', 'statistics', 'back_matter'):
                     # the report runs on after the Price Current or the stock tables: follow it
@@ -675,10 +679,10 @@ def parse_issue(path, volume_id, produce_keys=()):
                 continue
         if (MINCING.match(s) and section in ('commercial', 'statistics') and not produce_seen
                 and (art is None or not is_produce(art['title']))):
-            idx = next((k for k, n in toc_norms if 'PRODUCE MARKET' in n and k not in matched), None)
+            idx = next((k for k, n in toc_norms if PRODUCE_TITLE.search(n) and k not in matched), None)
             if idx is not None:
                 matched.add(idx)
-            new_article('FOREIGN AND COLONIAL PRODUCE MARKET', 'dateline', i, idx)
+            new_article(produce_name, 'dateline', i, idx)
             add(art, s, i)
             continue
         gm = GLUED_MEETINGS.match(s)
@@ -698,6 +702,11 @@ def parse_issue(path, volume_id, produce_keys=()):
                 continue
         kind = heading_kind(s)
         run_in = RUN_IN.match(s) if not kind else None
+        if kind and not front and 'LITERARY' in s.upper() and MASTHEAD.match(clean_heading(s)):
+            # the advertisement covers, filmed after the issue (1918 on): the masthead again, then notices
+            section = 'back_matter'
+            new_article('COVER AND ADVERTISEMENTS', 'masthead', i, None)
+            continue
         if kind:
             title = clean_heading(s)
             sec = section_of(title)

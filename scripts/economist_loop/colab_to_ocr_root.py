@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OCR13 = os.path.join(HERE, 'ocr13')
 RAW = '/mnt/data/jic823/tropical_cited/ocr/colab'   # read only; filled hourly by sync_colab_ocr.py
 OUT = os.path.join(HERE, 'ocr_plus')
-LAST_YEAR = 1919     # the public site ends with 1919 for now (Jim Clifford, 30 December 2026)
+LAST_YEAR = 1931     # the public site runs to the end of 1931 (Jim Clifford, 2 January 2027): 1932 enters the US public domain in 2028
 
 with open(os.path.join(OCR13, 'manifest', 'volumes.tsv'), encoding='utf-8') as fh:
     rd = csv.DictReader(fh, delimiter='\t')

@@ -32,7 +32,12 @@ LEADS_TSV = os.path.join(REPO, 'layer2_llm', 'economist', 'curated_economist_pro
 
 PAGE = re.compile(r'^(\d+)-{20,}\s*$')
 # The produce report's own heading, and the postscript that sometimes repeats a few markets on Friday.
-PRODUCE = re.compile(r'(FOREIGN (AND|&|&AMP;) COLONIAL|COLONIAL (AND|&|&AMP;) FOREIGN) PRODUCE MARKET', re.I)
+# The report's name: Foreign and Colonial Produce Markets to summer 1920, then Overseas Produce Markets, and from
+# 1925 Overseas Produce (the short names count only as a line of their own, or in a table of contents, read below)
+PRODUCE = re.compile(r'(FOREIGN (AND|&|&AMP;) COLONIAL|COLONIAL (AND|&|&AMP;) FOREIGN) PRODUCER? MARKET|'
+                     r'^[#*\s]*OVERSEAS PRODUCE( MARKETS?)?[.*\s]*$', re.I)
+# the same names as an article's title
+PRODUCE_TITLE = re.compile(r'PRODUCER?\s+MARKET|^\W*OVERSEAS\s+PRODUCE\W*$', re.I)
 # The report's dateline, which starts it where the OCR lost the heading: "Mincing Lane, February 21."
 MINCING = re.compile(r"^\W*(?:For Reports of To-?Day.{0,90}?)?Mincing\s+lane,?\s+[A-Za-z]+\.?\s+\d{1,2}", re.I)
 POSTSCRIPT = re.compile(r'^(#{1,4}\s*)?\**POSTSCRIPT\b\.?\**\s*(?:\([^)]{0,30}\)\.?)?\s*'
@@ -76,7 +81,7 @@ def issue_kind(volume_id, first_text):
         return 'volume_index'
     if volume_id.endswith('_preliminary-number'):   # August 1843 prospectus number: no day, not a weekly issue
         return 'preliminary_number'
-    if volume_id.endswith('_supplement'):
+    if re.search(r'_supplement(_\d+)?$', volume_id):
         if re.search(r'MONTHLY TRADE SUPPLEMENT', first_text, re.I):
             return 'monthly_trade_supplement'
         if re.search(r'COMMERCIAL HISTORY', first_text, re.I):

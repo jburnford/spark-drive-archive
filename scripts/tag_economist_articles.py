@@ -41,8 +41,7 @@ GAZ = os.path.join(REPO, 'human_trade', 'layer1_human', 'grounding', 'commodity_
 PLACES = os.path.join(REPO, 'layer2_llm', 'economist', 'curated_economist_places.tsv')
 SKIP = os.path.join(REPO, 'layer2_llm', 'economist', 'curated_economist_article_skip_forms.tsv')
 sys.path.insert(0, HERE)
-from parse_economist import LEADS_TSV, load_leads, produce_report_text  # noqa: E402
-PRODUCE_TITLE = re.compile(r'PRODUCE\s+MARKET')
+from parse_economist import LEADS_TSV, PRODUCE_TITLE, load_leads, produce_report_text  # noqa: E402
 
 
 def read_tsv(path):

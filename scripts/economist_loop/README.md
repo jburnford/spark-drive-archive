@@ -17,4 +17,7 @@ record of it. After changing a script there, copy it here and commit. Paths in t
 - Run now: `systemctl --user start economist-update.service`. Pause: `systemctl --user disable --now economist-update.timer`.
 - A build can add firms to `layer2_llm/firms/firm_id_register.tsv`, which is tracked: commit it from time to time.
 - Don't commit in this worktree during a run: the published commit messages quote its HEAD.
-- **The site ends with 1919 for now** (`LAST_YEAR` in `colab_to_ocr_root.py`). ocr_13 has no such limit and takes every issue read.
+- **The site runs to the end of 1931** (`LAST_YEAR` in `colab_to_ocr_root.py`; it stopped at 1919 until 2 January 2027).
+  ocr_13 has no such limit and takes every issue read. The period 1926–1931 is its own site, made when its first issue is read.
+- Commits made on GitHub to a site's repository are merged before each publish (`catch_up`). A change to a built page lasts
+  only if `scripts/build_economist_site.py` makes it too, as it does the GoatCounter line in `assets/mode.js`.

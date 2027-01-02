@@ -69,7 +69,7 @@ HOST = 'https://jimclifford.ca'
 HUB = 'the_economist'
 SEARCH_SUFFIX = '_search'   # a period's index is published as its own site: <period site>_search
 # Period sites. Every article address contains its period's site name: never move a boundary.
-PERIODS = [(1843, 1869), (1870, 1889), (1890, 1907), (1908, 1925)]
+PERIODS = [(1843, 1869), (1870, 1889), (1890, 1907), (1908, 1925), (1926, 1931)]
 PAGEFIND = 'pagefind@1.6.0'
 PAGEFIND_MIRROR = '/mnt/data/jic823/economist_pagefind'   # --pagefind-host: period sites copied there to index;
 # spark (aarch64, no Node) runs the release binary of the same version: bin/pagefind, from
@@ -105,6 +105,25 @@ SECTIONS = [
     ('supplement', 'Supplement (with its own contents)'),
 ]
 SECTION_NAME = dict(SECTIONS)
+# the names the paper printed after it was redesigned (first issue with the name, newest first); the search filter
+# keeps the names above, so that one choice covers every year
+LATER_NAMES = {
+    'notes': [('1922-01-14', 'Notes of the Week'), ('1916-11-18', 'Business Notes')],
+    'correspondence': [('1916-11-18', 'Overseas Correspondence')],
+    'reviews': [('1916-11-18', 'Books and Publications')],
+    'new_issues': [('1916-11-18', 'New Issues')],
+    'commercial': [('1916-11-18', 'Commercial Reports')],
+}
+
+
+def section_name(section, date):
+    """A section's name as printed on that date (ISO)."""
+    for since, name in LATER_NAMES.get(section, ()):
+        if date >= since:
+            return name
+    return SECTION_NAME.get(section, section)
+
+
 SMALL = {'a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'or', 'the', 'to',
          'with', 'its', 'v', 'vs', 'de', 'la', 'du'}
 BOILERPLATE = re.compile(r'^\W*(TERMS OF SUBSCRIPTION|TABLE OF CONTENTS)', re.I)
@@ -370,6 +389,9 @@ MODE_JS = r'''
   sync(); btn.onclick=()=>set(!root.classList.contains('dark'));
   addEventListener('keydown',e=>{if(e.key==='d'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) set(!root.classList.contains('dark'));});
 })();
+
+/* Visitor counter: GoatCounter, no cookies. */
+(function(){if(document.querySelector('script[data-goatcounter]'))return;const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://jimclifford.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.append(s);})();
 '''
 
 
@@ -407,7 +429,7 @@ def tidy_math(s):
 
 
 sys.path.insert(0, HERE)
-from parse_economist import LEADS_TSV, PAGE_TOKEN, load_leads, produce_report_text  # noqa: E402
+from parse_economist import LEADS_TSV, PAGE_TOKEN, PRODUCE_TITLE, load_leads, produce_report_text  # noqa: E402
 LEADS = load_leads(LEADS_TSV)
 
 
@@ -691,7 +713,7 @@ def main():
         for k, r in enumerate(rows):
             key = (v, r['art_no'])
             text = r['text']
-            is_produce = bool(re.search(r'PRODUCE\s+MARKET', r['title'].upper())) and produce.get(v)
+            is_produce = bool(PRODUCE_TITLE.search(r['title'])) and produce.get(v)
             subs = r['subheads'].split(' | ') if r['subheads'] else []
             if is_produce:
                 # the report as the produce parser reads it: its paragraphs, without the advertisements
@@ -719,7 +741,7 @@ def main():
                     + (f', no. {esc(iss)}' if iss else '') + f' ({nice_date(d)})'
                     + (f', p. {esc(r["_page"])}' if r['_page'] else '') + '.')
             url = HOST + u(P, 'a/' + r['_id'] + '.html')
-            sec_name = SECTION_NAME.get(r['section'], r['section'])
+            sec_name = section_name(r['section'], d)
             prev_a = rows[k - 1] if k else None
             next_a = rows[k + 1] if k + 1 < len(rows) else None
             tag_html = ''
@@ -737,7 +759,7 @@ def main():
                     firm_articles[f].append((d, u(P, 'a/' + r['_id'] + '.html'), r['_title']))
             pmap = {s: printed[v].get(s, '') for s in range(max(0, first - 2), min(int(m['pages']), last + 3))}
             body = f'''<div class="reader">
-<span hidden data-pagefind-filter="section">{esc(sec_name)}</span><span hidden data-pagefind-filter="year">{d[:4]}</span>
+<span hidden data-pagefind-filter="section">{esc(SECTION_NAME.get(r['section'], r['section']))}</span><span hidden data-pagefind-filter="year">{d[:4]}</span>
 <span hidden data-pagefind-meta="date">{nice_date(d)}{(' · p. ' + esc(r['_page'])) if r['_page'] else ''}</span>
 <article class="text" data-pagefind-body data-pagefind-sort="date:{d}">
 <p class="meta" data-pagefind-ignore><a href="{u(P, 'issues/' + d + '.html')}">{nice_date(d)}</a> · {esc(sec_name)}
@@ -776,7 +798,7 @@ OCR: Chandra 2, <a href="https://github.com/jburnford/ocr_13">ocr_13</a> (CC0) �
         for r in sorted(rows, key=lambda r: (sec_order.get(r['section'], 99), int(r['art_no']))):
             secs.setdefault(r['section'], []).append(r)
         toc = ''.join(
-            f'<h2 class="sec">{esc(SECTION_NAME.get(s, s))}</h2><ul class="plain toc">' + ''.join(
+            f'<h2 class="sec">{esc(section_name(s, d))}</h2><ul class="plain toc">' + ''.join(
                 f'<li><a href="{u(P, "a/" + r["_id"] + ".html")}">{esc(r["_title"])}</a><span class="pg">'
                 f'{("p. " + esc(r["_page"])) if r["_page"] else ""}</span></li>' for r in rs) + '</ul>'
             for s, rs in secs.items())
@@ -886,7 +908,7 @@ the article.</p>'''
             def year_list(yr):
                 return '<ul class="plain">' + ''.join(
                     f'<li><a href="{u(period_site(dd[:4]), "a/" + uu + ".html")}">{esc(t)}</a> <span class="small">{nice_date(dd)} · '
-                    f'{esc(SECTION_NAME.get(s, s))} · {n} mention{"s" if n > 1 else ""}</span></li>'
+                    f'{esc(section_name(s, dd))} · {n} mention{"s" if n > 1 else ""}</span></li>'
                     for dd, uu, t, s, n in yr) + '</ul>'
             if len(rows) > BIG_TAG_PAGE:
                 # a name printed in thousands of articles (London): one page per year, so each loads quickly

@@ -6,7 +6,8 @@ OCR, so everything here is rebuilt from ocr_13 rather than kept.
 
 ## What is parsed
 
-Each weekly issue's **Foreign and Colonial Produce Markets** report (Mincing Lane, Friday) and the **Postscript**
+Each weekly issue's **Foreign and Colonial Produce Markets** report (Mincing Lane, Friday; *Overseas Produce Markets* from
+summer 1920, *Overseas Produce* from 1925) and the **Postscript**
 that updates some of its markets. Every paragraph opens with its commodity (`**SUGAR.**—`, `COFFEE.—`,
 `JUTE steady…`) and names the growths and shipping ports sold that week (Ceylon and Java tea, Mysore and Coorg
 coffee, Para and plantation rubber, Zanzibar cloves, Calcutta and La Plata linseed…). One row per paragraph:
@@ -159,7 +160,7 @@ stock tables: where the heading is missing, its Mincing Lane dateline starts it;
 Price Current, is put back in it; and a paragraph that `parse_economist.py` found in the report, or that opens with
 a curated lead ("LINSEED.—"), goes to it from under whatever table heading it fell, and the report follows on from
 there. "(Continued from page N.)" before a curated lead takes it up again after the stock tables. The report is
-recognised by its title (Produce Market(s)), not by the word Produce (company meetings such as the East Indian Tea
+recognised by its title (Produce Market(s), or Overseas Produce), not by the word Produce (company meetings such as the East Indian Tea
 and Produce Company). Run `parse_economist.py` first.
 
 The Postscript ends the report, even printed as a plain line ("POSTSCRIPT. Friday Evening."): what follows is
@@ -246,8 +247,8 @@ The full run (about 8,000 items) is too big for one GitHub Pages site (1 GB) and
 
 - `the_economist` (hub, `jburnford/the_economist`): the issue calendar, commodity and place pages, search, about,
   shared CSS and JavaScript, and a 404 page that sends the first, single-site addresses to their period site.
-- `the_economist_<start>_<end>` (`jburnford/the_economist_<start>_<end>`), for 1843–1869, 1870–1889, 1890–1907 and
-  1908–1925: the issue and article pages, `a/<date>/p<printed page>-<title slug>.html`. A period site exists
+- `the_economist_<start>_<end>` (`jburnford/the_economist_<start>_<end>`), for 1843–1869, 1870–1889, 1890–1907,
+  1908–1925 and 1926–1931 (the site ends with 1931): the issue and article pages, `a/<date>/p<printed page>-<title slug>.html`. A period site exists
   once it has an issue.
 - `the_economist_<start>_<end>_search` (`jburnford/the_economist_<start>_<end>_search`): that period's
   [Pagefind](https://pagefind.app/) index (`npx pagefind@1.6.0`, run at build time only; nothing is installed in
