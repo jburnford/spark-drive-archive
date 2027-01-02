@@ -10,6 +10,7 @@ record of it. After changing a script there, copy it here and commit. Paths in t
 | `run_scheduled.sh` | what the service runs: writes `update_MMDD_HHMM.log` and the latest outcome in `last_run.txt`; skips the run when less than 30 GB of memory is available; deletes its own logs after 60 days |
 | `update_economist_site.py` | one update: steps below, checks, then publishes to GitHub Pages. Stops before publishing if a check fails |
 | `spark_ocr13_update.py` | adds newly read items to the ocr_13 repository's `main` |
+| `update_landing.py` | last step of each run: rebuilds [the list of all the OCR](https://jimclifford.ca/ocr/) (jburnford/ocr) from the manifests and publishes it if it changed |
 | `colab_to_ocr_root.py` | joins ocr_13 and the Colab run into one OCR root, `ocr_plus/` |
 | `run_pipeline.sh` | parses, tags, links firms and builds the sites (`scripts/`) |
 

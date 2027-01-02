@@ -28,5 +28,8 @@ record "$START | running | $LOG"
 PYTHONUNBUFFERED=1 python3 update_economist_site.py >> "$LOG" 2>&1
 code=$?
 last=$(grep -v '^[[:space:]]*$' "$LOG" | tail -n 1 | tr '\t' ' ' | cut -c1-300)
-record "$START to $(date '+%H:%M') | exit $code | $last | $LOG"
+# the list of all the OCR, jimclifford.ca/ocr: its own step, so that a failure there leaves the site's result as it is
+landing=$(PYTHONUNBUFFERED=1 timeout 2400 python3 update_landing.py 2>&1 | tail -n 1 | tr '\t' ' ' | cut -c1-250)
+echo "${landing:=landing page: STOP: no answer}" >> "$LOG"
+record "$START to $(date '+%H:%M') | exit $code | $last | $landing | $LOG"
 exit $code
